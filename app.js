@@ -3960,7 +3960,7 @@ function loadFeeSponsorFirms() {
   if(!response.ok)throw new Error(`Sponsor metadata HTTP ${response.status}`);return response.json();
  }).then(payload=>{
   if(payload.meta?.sourceGeneratedAt!==state.data?.meta?.generatedAt||!Array.isArray(payload.firms))throw new Error('Sponsor metadata snapshot mismatch');
-  feeSponsorFirms=payload.firms;
+  feeSponsorFirms=payload.firms.map(f=>f.sponsorNature==='GHW参股34%'||f.sponsorId==='raw-silver-nile-global-investments-limited'?{...f,sponsorNature:'港资'}:f);
   if(state.view==='fees')renderFeeScaleCurvePanel(eligibleFeeRoster());
  }).catch(error=>console.warn('Fee sponsor grouping unavailable:',error.message));
 }
@@ -11135,12 +11135,14 @@ function p0GlobalSearch(){
  const csMatches=buildCornerstoneProfiles().filter(p=>normalizeSearchText([p.name,p.roleLabel,p.profile,...(p.searchNames||[]),...p.signatories.map(s=>s.name),...(p.allocations||[]).map(a=>a.label),...(p.relationships||[]).map(r=>`${r.role} ${r.name}`)].join(' ')).includes(q)).slice(0,4);
  const issuers=(state.data?.records||[]).filter(r=>recordMatchesSearchQuery(r,rawQ)&&!rounds.some(o=>o.issuerId===r.id)).slice(0,6);
  const firms=[...new Map(eligibleFeeRoster().flatMap(r=>r.institutions).filter(i=>i.sponsorId&&normalizeSearchText(i.displayName+' '+i.legalName).includes(q)).map(i=>[i.sponsorId,i])).values()].slice(0,4);
- root.innerHTML=execHits.map(({d,x})=>`<a href="${escapeHtml(p0DossierUrl(d.roundId))}#execution" data-global-round="${escapeHtml(d.roundId)}"><span class="exec-ref-tag">执行参考</span> ${escapeHtml(x.title)} · ${escapeHtml(d.issuer)} (${d.code}) <small>${escapeHtml(x.fact)}</small></a>`).join('')
-  +txs.map(t=>`<a href="${escapeHtml(transactionUrl(t.id))}" data-global-tx="${escapeHtml(t.id)}">交易 · ${escapeHtml(t.name)} (${t.code}) <small>${escapeHtml(t.mechanism)}</small></a>`).join('')
-  +rounds.map(r=>`<a href="${escapeHtml(p0DossierUrl(r.id))}" data-global-round="${escapeHtml(r.id)}">${r.code} · ${escapeHtml(r.name)} <small>${r.route==='bookbuilding'?r.statusLabel+' · '+r.date:r.route==='paused_offer'?r.statusLabel:'新股 · '+r.date}</small></a>`).join('')
-  +csMatches.map(p=>`<button type="button" data-open-cornerstone="${escapeHtml(p.id)}">基石 · ${escapeHtml(p.name)} <small>${escapeHtml(p.archetypeLabel)} · ${escapeHtml(p.deals[0]?.issuer||'')}</small></button>`).join('')
-  +issuers.map(r=>{const regLbl=recordRegimeMeta(r).badges.map(b=>b.label).join(' · ');return `<button type="button" data-global-issuer="${escapeHtml(r.id)}">${escapeHtml(nameParts(r).primary)} <small>项目${regLbl?' · '+escapeHtml(regLbl):''} · ${escapeHtml(statusLabel(r.status))}</small></button>`;}).join('')
-  +firms.map(i=>`<button type="button" data-global-firm="${escapeHtml(i.sponsorId)}">保荐人 · ${escapeHtml(i.displayName)}</button>`).join('')
+ const txStatusMap={active:'进行中',approved:'股东批准',closed:'已完成',implemented:'已实施',terminated:'已终止'};
+ const gsRow=(kindHtml,titleText,codeText,metaText,subText='')=>`<span class="gs-row-top"><span class="gs-title-wrap">${kindHtml}<span class="gs-title">${escapeHtml(titleText)}</span>${codeText?`<span class="gs-code">${escapeHtml(codeText)}</span>`:''}</span>${metaText?`<span class="gs-meta">${escapeHtml(metaText)}</span>`:''}</span>${subText?`<small>${escapeHtml(subText)}</small>`:''}`;
+ root.innerHTML=execHits.map(({d,x})=>`<a href="${escapeHtml(p0DossierUrl(d.roundId))}#execution" data-global-round="${escapeHtml(d.roundId)}">${gsRow('<span class="exec-ref-tag">执行参考</span>',`${x.title} · ${d.issuer}`,d.code,'新股执行档案',x.fact)}</a>`).join('')
+  +txs.map(t=>{const st=[txStatusMap[t.stage?.status]||t.stage?.label||'',t.progressDate||t.stage?.date||''].filter(Boolean).join(' · ');return `<a href="${escapeHtml(transactionUrl(t.id))}" data-global-tx="${escapeHtml(t.id)}">${gsRow('<span class="gs-kind is-tx">交易</span>',t.name,t.code,st,t.mechanism||'')}</a>`;}).join('')
+  +rounds.map(r=>{const kindLbl=r.route==='bookbuilding'?'招股':r.route==='paused_offer'?'搁置':'新股';const metaLbl=r.route==='bookbuilding'?r.statusLabel+' · '+r.date:r.route==='paused_offer'?r.statusLabel:'已上市 · '+(r.listingDate||r.date);return `<a href="${escapeHtml(p0DossierUrl(r.id))}" data-global-round="${escapeHtml(r.id)}">${gsRow(`<span class="gs-kind is-ipo">${kindLbl}</span>`,r.name,r.code,metaLbl)}</a>`;}).join('')
+  +csMatches.map(p=>`<button type="button" data-open-cornerstone="${escapeHtml(p.id)}">${gsRow('<span class="gs-kind">基石</span>',p.name,'',`${p.archetypeLabel}${p.deals?.length?' · '+p.deals.length+'宗':''}`,p.deals?.length?'参投：'+p.deals.slice(0,4).map(d=>d.issuer).join('、'):'')}</button>`).join('')
+  +issuers.map(r=>{const regLbl=recordRegimeMeta(r).badges.map(b=>b.label).join(' · ');return `<button type="button" data-global-issuer="${escapeHtml(r.id)}">${gsRow('<span class="gs-kind">项目</span>',nameParts(r).primary,r.hkexListingStockCode||'',[regLbl,statusLabel(r.status)].filter(Boolean).join(' · '))}</button>`;}).join('')
+  +firms.map(i=>`<button type="button" data-global-firm="${escapeHtml(i.sponsorId)}">${gsRow('<span class="gs-kind">保荐人</span>',i.displayName,'','保荐人龙虎榜 →')}</button>`).join('')
   ||'<p class="search-empty-msg">未找到匹配的已收录资料</p>';
 }
 function p0CohortEntry(r,metric=state.cohortMetric){

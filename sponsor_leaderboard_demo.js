@@ -1572,11 +1572,26 @@ function displayIssuerTypeLabel(rawType) {
   return rawType || "";
 }
 
+const CANONICAL_SPONSOR_NATURES = new Set(["港资", "外资", "中资"]);
+
+function normalizeSponsorNatureValue(rawNature, firm = null) {
+  if (
+    rawNature === "GHW参股34%" ||
+    firm?.sponsorId === "raw-silver-nile-global-investments-limited" ||
+    firm?.canonicalName === "Silver Nile Global Investments Limited"
+  ) {
+    return "港资";
+  }
+  return rawNature || "";
+}
+
 function populateOptions() {
   const facts = state.data?.projectFacts || [];
   const firms = state.data?.firms || [];
   const types = uniqueSorted(facts.map((fact) => fact.issuerType));
-  const natures = uniqueSorted(firms.map((firm) => firm.sponsorNature));
+  const natures = uniqueSorted(
+    firms.map((firm) => normalizeSponsorNatureValue(firm.sponsorNature, firm)).filter((nature) => CANONICAL_SPONSOR_NATURES.has(nature)),
+  );
   els.typeSelect.innerHTML =
     '<option value="all">全部类型</option>' +
     types.map((type) => `<option value="${escapeHtml(type)}">${escapeHtml(type === "其他" ? "港资/海外 (非H股/红筹)" : type)}</option>`).join("");
@@ -3937,7 +3952,12 @@ async function loadData() {
     }
   }
   validatePayload(payload);
-  state.data = applySharedVerifiedKuxinHearing(applySharedConfirmedIntroduction(applySharedConfirmedListing(payload)));
+  const normalizedFirms = payload.firms.map((firm) => {
+    const normalizedNature = normalizeSponsorNatureValue(firm.sponsorNature, firm);
+    return normalizedNature !== firm.sponsorNature ? { ...firm, sponsorNature: normalizedNature } : firm;
+  });
+  const basePayload = normalizedFirms.some((f, i) => f !== payload.firms[i]) ? { ...payload, firms: normalizedFirms } : payload;
+  state.data = applySharedVerifiedKuxinHearing(applySharedConfirmedIntroduction(applySharedConfirmedListing(basePayload)));
   ensureCsrcRecordsLoaded();
 }
 
@@ -3987,7 +4007,7 @@ if (viewRoot) {
 const p0SponsorDefaults=Object.fromEntries(['search','preset','metric','sortKey','sortHeaderKey','sortDir','credit','stage','type','nature','sector','dateField','dateFrom','dateTo','dateQuick'].map(k=>[k,state[k]]));
 let p0SponsorRestoring=false,p0SponsorTrigger=null;
 function p0SponsorUrl(){if(!viewRoot||typeof window==='undefined'||typeof history==='undefined'||p0SponsorRestoring)return;const p=new URLSearchParams(location.search);for(const [k,base] of Object.entries(p0SponsorDefaults)){if(state[k]!==base&&state[k]!=null&&state[k]!=='')p.set('s_'+k,state[k]);else p.delete('s_'+k);}for(const k of ['sponsorA','sponsorB','credit']){if(pkState[k])p.set('pk_'+k,pkState[k]);else p.delete('pk_'+k);}if(p0CompareIds.length)p.set('s_compare',p0CompareIds.join(','));else p.delete('s_compare');history.replaceState({...history.state,scrollY:window.scrollY},'',location.pathname+'?'+p);}
-function p0SponsorRead(){const p=new URLSearchParams(location.search);p0CompareIds=[...new Set((p.get('s_compare')||'').split(',').filter(Boolean))].slice(0,4);for(const [k,base] of Object.entries(p0SponsorDefaults))state[k]=p.has('s_'+k)?p.get('s_'+k):base;for(const k of ['sponsorA','sponsorB','credit'])if(p.has('pk_'+k))pkState[k]=p.get('pk_'+k);}
+function p0SponsorRead(){const p=new URLSearchParams(location.search);p0CompareIds=[...new Set((p.get('s_compare')||'').split(',').filter(Boolean))].slice(0,4);for(const [k,base] of Object.entries(p0SponsorDefaults))state[k]=p.has('s_'+k)?p.get('s_'+k):base;if(state.nature==='GHW参股34%')state.nature='港资';else if(state.nature!=='all'&&!CANONICAL_SPONSOR_NATURES.has(state.nature))state.nature='all';for(const k of ['sponsorA','sponsorB','credit'])if(p.has('pk_'+k))pkState[k]=p.get('pk_'+k);}
 function p0SponsorEmpty(){const labels={search:'搜索',type:'类型',sector:'行业',nature:'性质',stage:'阶段',dateFrom:'起始',dateTo:'截止'};return `<div class="empty-state-row"><p>未找到匹配当前筛选条件的项目</p><div>${Object.entries(labels).filter(([k])=>state[k]!==p0SponsorDefaults[k]).map(([k,l])=>`<button type="button" data-sponsor-clear="${k}">${l}：${escapeHtml(state[k])} ×</button>`).join('')}</div><button type="button" data-sponsor-reset>清除全部筛选，恢复全量</button></div>`;}
 function p0SponsorReset(){Object.assign(state,p0SponsorDefaults);syncControls();render();renderPk();els.searchInput.focus();}
 async function p0SponsorRoute(){const p=new URLSearchParams(location.search),v=p.get('view');if(!['sponsors','sponsorLeaderboard','sponsorPk'].includes(v))return;await ensureInit();if(!state.data)return;p0SponsorRestoring=true;closeDrawer(false);p0SponsorRead();syncControls();render();renderPk();const firm=p.get('firm');if(firm)openDrawer(firm,false);p0SponsorRestoring=false;}
