@@ -490,47 +490,109 @@
       svg += `<rect x="${x + 1}" y="${y + 1}" width="3.5" height="${h - 2}" rx="1.5" fill="${meta.accent}" />`;
     }
 
-    // Header micro-row: Role tag + right-aligned code/jurisdiction
-    const headY = y + 8;
     const leftPad = x + 11;
-    svg += `<rect x="${leftPad}" y="${headY}" width="${tagW}" height="16" rx="2" fill="${meta.tagBg}" />`;
-    svg += `<text x="${leftPad + tagW / 2}" y="${headY + 11.5}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9.5" font-weight="700" fill="${meta.tagFg}">${escapeHtml(roleLabel)}</text>`;
+    if (h <= 68) {
+      const inlineX = leftPad + tagW + 8;
+      const valPillW = subText ? Math.max(58, Math.round(measureTextUnits(subText) * 10.6 + 16)) : 0;
+      const canSingleRowLedger =
+        !rightChip &&
+        !badge &&
+        Boolean(subText) &&
+        inlineX - x + measureTextUnits(title) * 12.8 + valPillW + 22 <= w;
 
-    if (rightChip) {
-      const chipX = x + w - 9 - chipW;
-      const chipFill = code ? "#ffffff" : "#f1f1ec";
-      const chipStroke = code ? "#b8cce0" : "#e2e5e9";
-      const chipFg = code ? "#0f3d5e" : "#5b6673";
-      svg += `<rect x="${chipX}" y="${headY}" width="${chipW}" height="16" rx="2" fill="${chipFill}" stroke="${chipStroke}" stroke-width="0.9" />`;
-      svg += `<text x="${chipX + chipW / 2}" y="${headY + 11.5}" text-anchor="middle" font-family="${escapeHtml(code ? FONT_MONO : FONT_SANS)}" font-size="9.5" font-weight="600" fill="${chipFg}">${escapeHtml(rightChip)}</text>`;
-    }
+      if (canSingleRowLedger) {
+        const cy = y + h / 2;
+        const valX = x + w - 11 - valPillW;
+        svg += `<rect x="${leftPad}" y="${(cy - 8.5).toFixed(1)}" width="${tagW}" height="17" rx="2.5" fill="${meta.tagBg}" />`;
+        svg += `<text x="${leftPad + tagW / 2}" y="${(cy + 3.3).toFixed(1)}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9.5" font-weight="700" fill="${meta.tagFg}">${escapeHtml(roleLabel)}</text>`;
+        svg += `<text x="${inlineX}" y="${(cy + 4.3).toFixed(1)}" font-family="${escapeHtml(FONT_SANS)}" font-size="12.5" font-weight="700" fill="#0f172a">${escapeHtml(title)}</text>`;
+        svg += `<rect x="${valX}" y="${(cy - 10.5).toFixed(1)}" width="${valPillW}" height="21" rx="3" fill="#f8fafc" stroke="#d8e0e8" stroke-width="0.85" />`;
+        svg += `<text x="${valX + valPillW / 2}" y="${(cy + 3.6).toFixed(1)}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="10.6" font-weight="650" fill="#1e293b">${escapeHtml(subText)}</text>`;
+      } else {
+        const hasRow2 = Boolean(subText || badge);
+        const r1Y = hasRow2 ? y + Math.max(7, Math.round((h - 38) / 2)) : Math.round(y + h / 2 - 8);
+        svg += `<rect x="${leftPad}" y="${r1Y}" width="${tagW}" height="16" rx="2" fill="${meta.tagBg}" />`;
+        svg += `<text x="${leftPad + tagW / 2}" y="${r1Y + 11.5}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9.5" font-weight="700" fill="${meta.tagFg}">${escapeHtml(roleLabel)}</text>`;
 
-    // Main title (1 or 2 lines)
-    const titleBaseY =
-      titleLines.length === 1
-        ? h <= 72
-          ? y + 40
-          : y + 44
-        : y + 38;
-    titleLines.forEach((line, idx) => {
-      svg += `<text x="${leftPad}" y="${titleBaseY + idx * 15}" font-family="${escapeHtml(FONT_SANS)}" font-size="12.5" font-weight="700" fill="#0f172a">${escapeHtml(line)}</text>`;
-    });
+        let rightReserved = 10;
+        if (rightChip) {
+          const chipX = x + w - 9 - chipW;
+          const chipFill = code ? "#ffffff" : "#f1f1ec";
+          const chipStroke = code ? "#b8cce0" : "#e2e5e9";
+          const chipFg = code ? "#0f3d5e" : "#5b6673";
+          svg += `<rect x="${chipX}" y="${r1Y}" width="${chipW}" height="16" rx="2" fill="${chipFill}" stroke="${chipStroke}" stroke-width="0.9" />`;
+          svg += `<text x="${chipX + chipW / 2}" y="${r1Y + 11.5}" text-anchor="middle" font-family="${escapeHtml(code ? FONT_MONO : FONT_SANS)}" font-size="9.5" font-weight="600" fill="${chipFg}">${escapeHtml(rightChip)}</text>`;
+          rightReserved = chipW + 14;
+        } else if (badge && subText && w >= 164) {
+          const bW = Math.max(42, Math.round(measureTextUnits(badge) * 9 + 12));
+          const bX = x + w - 9 - bW;
+          svg += `<rect x="${bX}" y="${r1Y}" width="${bW}" height="16" rx="2" fill="#fafaf7" stroke="#d5dce4" stroke-width="0.8" />`;
+          svg += `<text x="${bX + bW / 2}" y="${r1Y + 11.5}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9.2" font-weight="600" fill="#334155">${escapeHtml(badge)}</text>`;
+          rightReserved = bW + 14;
+        }
 
-    // Subtitle / bottom badge
-    const footY = y + h - 11;
-    if (subText) {
-      svg += `<text x="${leftPad}" y="${footY}" font-family="${escapeHtml(FONT_SANS)}" font-size="10.2" font-weight="400" fill="#5b6673">${escapeHtml(subText)}</text>`;
-    } else if (badge) {
-      const bW = Math.min(w - 22, Math.max(48, Math.round(measureTextUnits(badge) * 9.5 + 14)));
-      svg += `<rect x="${leftPad}" y="${y + h - 22}" width="${bW}" height="15" rx="2" fill="#fafaf7" stroke="#d5dce4" stroke-width="0.8" />`;
-      svg += `<text x="${leftPad + bW / 2}" y="${y + h - 11.5}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9.5" font-weight="600" fill="#334155">${escapeHtml(truncateVisual(badge, (bW - 8) / 9.5))}</text>`;
-    }
+        const inlineAvailUnits = Math.max(6, (w - (inlineX - x) - rightReserved) / 12.6);
+        const inlineTitle = truncateVisual(title, inlineAvailUnits);
+        svg += `<text x="${inlineX}" y="${(r1Y + 12.2).toFixed(1)}" font-family="${escapeHtml(FONT_SANS)}" font-size="12.2" font-weight="700" fill="#0f172a">${escapeHtml(inlineTitle)}</text>`;
 
-    if (badge && subText && w >= 164 && !rightChip) {
-      const bW = Math.max(42, Math.round(measureTextUnits(badge) * 9 + 12));
-      const bX = x + w - 9 - bW;
-      svg += `<rect x="${bX}" y="${headY}" width="${bW}" height="16" rx="2" fill="#fafaf7" stroke="#d5dce4" stroke-width="0.8" />`;
-      svg += `<text x="${bX + bW / 2}" y="${headY + 11.5}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9.2" font-weight="600" fill="#334155">${escapeHtml(badge)}</text>`;
+        const footY = y + h - Math.max(8, Math.round((h - 38) / 2));
+        if (subText) {
+          svg += `<text x="${leftPad}" y="${footY}" font-family="${escapeHtml(FONT_SANS)}" font-size="10.2" font-weight="400" fill="#5b6673">${escapeHtml(subText)}</text>`;
+        } else if (badge) {
+          const bW = Math.min(w - 22, Math.max(48, Math.round(measureTextUnits(badge) * 9.5 + 14)));
+          svg += `<rect x="${leftPad}" y="${y + h - 21}" width="${bW}" height="15" rx="2" fill="#fafaf7" stroke="#d5dce4" stroke-width="0.8" />`;
+          svg += `<text x="${leftPad + bW / 2}" y="${y + h - 10.5}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9.5" font-weight="600" fill="#334155">${escapeHtml(truncateVisual(badge, (bW - 8) / 9.5))}</text>`;
+        }
+      }
+    } else {
+      const tightTwoLine = h <= 79 && titleLines.length > 1 && Boolean(subText || badge);
+      // Header micro-row: Role tag + right-aligned code/jurisdiction
+      const headY = tightTwoLine ? y + 6 : y + 8;
+      const headH = tightTwoLine ? 15 : 16;
+      const headTextOff = tightTwoLine ? 10.8 : 11.5;
+      svg += `<rect x="${leftPad}" y="${headY}" width="${tagW}" height="${headH}" rx="2" fill="${meta.tagBg}" />`;
+      svg += `<text x="${leftPad + tagW / 2}" y="${headY + headTextOff}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9.5" font-weight="700" fill="${meta.tagFg}">${escapeHtml(roleLabel)}</text>`;
+
+      if (rightChip) {
+        const chipX = x + w - 9 - chipW;
+        const chipFill = code ? "#ffffff" : "#f1f1ec";
+        const chipStroke = code ? "#b8cce0" : "#e2e5e9";
+        const chipFg = code ? "#0f3d5e" : "#5b6673";
+        svg += `<rect x="${chipX}" y="${headY}" width="${chipW}" height="${headH}" rx="2" fill="${chipFill}" stroke="${chipStroke}" stroke-width="0.9" />`;
+        svg += `<text x="${chipX + chipW / 2}" y="${headY + headTextOff}" text-anchor="middle" font-family="${escapeHtml(code ? FONT_MONO : FONT_SANS)}" font-size="9.5" font-weight="600" fill="${chipFg}">${escapeHtml(rightChip)}</text>`;
+      }
+
+      // Main title (1 or 2 lines)
+      const titleFontSize = tightTwoLine ? "11.8" : "12.5";
+      const titleStep = tightTwoLine ? 13.4 : 15;
+      const titleBaseY =
+        titleLines.length === 1
+          ? h <= 72
+            ? y + 40
+            : y + 44
+          : tightTwoLine
+            ? y + 33.2
+            : y + 38;
+      titleLines.forEach((line, idx) => {
+        svg += `<text x="${leftPad}" y="${(titleBaseY + idx * titleStep).toFixed(1)}" font-family="${escapeHtml(FONT_SANS)}" font-size="${titleFontSize}" font-weight="700" fill="#0f172a">${escapeHtml(line)}</text>`;
+      });
+
+      // Subtitle / bottom badge
+      const footY = tightTwoLine ? y + h - 8.5 : y + h - 11;
+      if (subText) {
+        svg += `<text x="${leftPad}" y="${footY}" font-family="${escapeHtml(FONT_SANS)}" font-size="10.2" font-weight="400" fill="#5b6673">${escapeHtml(subText)}</text>`;
+      } else if (badge) {
+        const bW = Math.min(w - 22, Math.max(48, Math.round(measureTextUnits(badge) * 9.5 + 14)));
+        svg += `<rect x="${leftPad}" y="${y + h - 22}" width="${bW}" height="15" rx="2" fill="#fafaf7" stroke="#d5dce4" stroke-width="0.8" />`;
+        svg += `<text x="${leftPad + bW / 2}" y="${y + h - 11.5}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9.5" font-weight="600" fill="#334155">${escapeHtml(truncateVisual(badge, (bW - 8) / 9.5))}</text>`;
+      }
+
+      if (badge && subText && w >= 164 && !rightChip) {
+        const bW = Math.max(42, Math.round(measureTextUnits(badge) * 9 + 12));
+        const bX = x + w - 9 - bW;
+        svg += `<rect x="${bX}" y="${headY}" width="${bW}" height="${headH}" rx="2" fill="#fafaf7" stroke="#d5dce4" stroke-width="0.8" />`;
+        svg += `<text x="${bX + bW / 2}" y="${headY + headTextOff}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9.2" font-weight="600" fill="#334155">${escapeHtml(badge)}</text>`;
+      }
     }
 
     svg += "</g>";
@@ -6767,18 +6829,28 @@
   function buildRizhaoBlock(c,docs){
     const s="YS-20261127-06117-block",l="四名原股東",r="山東水發",badge=c.stage?.label;
     if(c.stage?.status!=="closed"||docs?.[s]?.caseId!==c.id||!c.terms?.some(t=>t.key==="shares"&&t.value===157730000))return null;
-    const box=(id,panel,x,y,w,h,role,title,subtitle)=>({id,panel,x,y,w,h,role,title,subtitle});
-    const flow=(id,kind,step,x,y,end,label)=>({id,panel:"left",kind,step,pathPoints:[[x,y],[end,y]],labelCenter:[320,y],labelWidth:207,labelHeight:34,label,dashed:false});
-    const topology=finalizeLayout(createDiagramCanvas({width:MASTER_W,height:461,status:"closed",leftTitle:"日照港裕廊H股大宗交易",rightTitle:"四名賣方出售股數",transitionLabel:"山東水發佔已發行總股本約9.50%",outcomeBadge:badge}),[
-      box("l","left",43,125,149,146,"seller",l,"交易後各自不再持有股份"),box("r","left",448,125,157,146,"buyer",r,"山東省國資委最終控制"),
-      box("a","right",721,65,311,58,"seller","巴澳資源","5,852萬股"),box("b","right",721,143,311,58,"seller","青島世紀瑞豐","4,400萬股"),
-      box("c","right",721,221,311,58,"seller","日照興業進出口","3,996萬股"),box("d","right",721,299,311,58,"seller","新加坡陽光石油","1,525萬股")
-    ],[],[flow("asset","shares","①",192,172,448,"1.5773億股已發行H股"),flow("cash","cash","②",448,229,192,"平均每股0.545港元")]);
-    const nodes=[{id:"l",role:"seller",name:l},{id:"r",role:"buyer",name:r}];
+    const box=(id,panel,x,y,w,h,role,title,subtitle,extra)=>({id,panel,x,y,w,h,role,title,subtitle,...(extra||{})});
+    const flow=(id,kind,step,x,y,end,label)=>({id,panel:"left",kind,step,pathPoints:[[x,y],[end,y]],labelCenter:[321,y],labelWidth:206,labelHeight:32,label,dashed:false});
+    const topology=finalizeLayout(createDiagramCanvas({width:MASTER_W,height:408,status:"closed",leftTitle:"日照港裕廊 H 股大宗交易結構",rightTitle:"四名賣方出售股數明細",transitionLabel:"大宗交割",outcomeBadge:badge}),[
+      box("l","left",36,76,162,92,"seller",l,"交易後各自清倉退出"),
+      box("r","left",444,76,168,92,"buyer",r,"山東省國資委最終控制"),
+      box("listed","left",318,266,294,84,"listed","日照港裕廊","H股主板上市 · 發行人未發新股",{code:"06117.HK"}),
+      box("a","right",706,56,336,54,"seller","巴澳資源","5,852萬股"),
+      box("b","right",706,128,336,54,"seller","青島世紀瑞豐","4,400萬股"),
+      box("c","right",706,200,336,54,"seller","日照興業進出口","3,996萬股"),
+      box("d","right",706,272,336,54,"seller","新加坡陽光石油","1,525萬股")
+    ],[
+      {id:"e_exit",panel:"left",from:"l",to:"listed",pathPoints:[[117,168],[117,308],[318,308]],pctLabel:"原持 1.5773億股 → 0%",pillWidth:146,labelCenter:[196,308],dashed:true},
+      {id:"e_hold",panel:"left",from:"r",to:"listed",pathPoints:[[528,168],[528,266]],pctLabel:"成交後約 9.50%",pillWidth:124,labelCenter:[528,217],dashed:false}
+    ],[
+      flow("asset","shares","①",198,101,444,"1.5773億股已發行H股"),
+      flow("cash","cash","②",444,145,198,"平均每股0.545港元")
+    ]);
+    const nodes=[{id:"l",role:"seller",name:l},{id:"r",role:"buyer",name:r},{id:"listed",role:"listed",name:"日照港裕廊",code:"06117.HK"}];
     return validateDiagramSpec({id:c.id,caseId:c.id,code:c.code,name:c.name,mechanism:c.mechanism,stageLabel:badge,stageDate:c.stage.date,archetype:"acquisition",modality:"cash",status:"closed",caseArchetypeLabel:"二級市場大宗交易",caseModalityShortLabel:"港元",
       before:{title:"四名股東轉讓既有H股",nodes,equityLinks:[]},after:{title:"山東水發持股約9.50%",nodes,equityLinks:[],outcomeBadge:badge},
       flows:[{id:"asset",kind:"shares",direction:"ltr",fromLabel:l,toLabel:r,headline:"市場成交1.5773億股既有H股",proposedOrTerminated:false},{id:"cash",kind:"cash",direction:"rtl",fromLabel:r,toLabel:l,headline:"披露平均價每股0.545港元；推算總額約8,596.3萬港元",proposedOrTerminated:false}],
-      annotations:[{tag:"①",title:"已完成的H股轉讓",body:"四名賣方均不再持有股份。"}, {tag:"②",title:"成交後持股",body:"山東水發持股約佔全部已發行股本9.50%。"}],
+      annotations:[{tag:"①",title:"已完成的H股轉讓",body:"四名賣方合計轉讓1.5773億股H股，交易後各自不再持有股份。"}, {tag:"②",title:"成交後持股",body:"山東水發持股約佔全部已發行股本9.50%。"}],
       evidenceLinks:[{documentId:s,pages:[1],label:"原件：各賣方股數、平均價格及成交後持股"}],compactSummary:"成交1.5773億股H股 · 買方持股約9.50%",topology});
   }
 
@@ -10893,20 +10965,42 @@
     );
   }
 
+  function formatGateStageBadge(rawLabel, status) {
+    const raw = String(rawLabel || "交割后").trim();
+    if (measureTextUnits(raw) <= 4.6) return raw;
+    const isTrad = /[股東協議處轉讓發購證監會審計價債權資產條約續訂萬億]/.test(raw);
+    if (/終止|终止|失效|撤回/.test(raw)) return isTrad ? "協議終止" : "协议终止";
+    if (/通函延後|延遲寄發|延期寄發|延寄/.test(raw)) return "延寄通函";
+    if (/待.*股東|股東.*審議|股東.*批准|表決/.test(raw)) return isTrad ? "待股東會" : "待股东会";
+    if (/待寄發|擬刊發|待刊發/.test(raw)) return "待發通函".replace("發", isTrad ? "發" : "发");
+    if (/變更登記|過戶|待交割|達成.*條件|待完成/.test(raw)) return "待交割";
+    if (/受理|審核|審批|監管/.test(raw)) return isTrad ? "監管審批" : "监管审批";
+    if ((/已簽|訂立|框架|租賃|採購/.test(raw)) && status === "active") return isTrad ? "協議已簽" : "协议已签";
+    if (/完成|交割|生效|佔已發行|持股/.test(raw) || status === "closed" || status === "implemented") {
+      return isTrad ? "交割完成" : "交割完成";
+    }
+    if (status === "terminated") return isTrad ? "已終止" : "已终止";
+    if (status === "approved") return isTrad ? "股東批准" : "股东批准";
+    return isTrad ? "推進中" : "推进中";
+  }
+
   function renderTransitionGateSvg(layout) {
     const gx = layout.gateX;
     const gy = Math.round(layout.height / 2);
     const st = STATUS_META[layout.status] || STATUS_META.closed;
     const color = st.gateFill;
-    const label = layout.transitionLabel || "交割后";
-    const pillW = Math.min(50, Math.max(40, Math.round(measureTextUnits(label) * 8.6 + 8)));
+    const fullLabel = String(layout.transitionLabel || "交割后").trim();
+    const shortLabel = formatGateStageBadge(fullLabel, layout.status);
+    const pillW = Math.min(50, Math.max(40, Math.round(measureTextUnits(shortLabel) * 8.6 + 8)));
+    const titleSvg = fullLabel !== shortLabel ? `<title>${escapeHtml(fullLabel)}</title>` : "";
     return (
       `<g class="ddk-svg-gate" aria-hidden="true">` +
+      titleSvg +
       `<line x1="${gx - 18}" y1="${gy - 3}" x2="${gx + 8}" y2="${gy - 3}" stroke="${color}" stroke-width="2" />` +
       `<line x1="${gx - 18}" y1="${gy + 3}" x2="${gx + 8}" y2="${gy + 3}" stroke="${color}" stroke-width="2" />` +
       `<polygon points="${gx + 19},${gy} ${gx + 6},${gy - 9} ${gx + 6},${gy + 9}" fill="${color}" />` +
       `<rect x="${gx - pillW / 2}" y="${gy - 34}" width="${pillW}" height="18" rx="3" fill="#ffffff" stroke="${color}" stroke-width="0.9" />` +
-      `<text x="${gx}" y="${gy - 22}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9" font-weight="700" fill="${color}">${escapeHtml(truncateVisual(label, 5.2))}</text>` +
+      `<text x="${gx}" y="${gy - 22}" text-anchor="middle" font-family="${escapeHtml(FONT_SANS)}" font-size="9" font-weight="700" fill="${color}">${escapeHtml(truncateVisual(shortLabel, 5.2))}</text>` +
       `</g>`
     );
   }
