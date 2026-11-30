@@ -2,6 +2,488 @@
   "asOf": "2026-11-30",
   "cases": [
     {
+      "id": "HK-02565-20261103-pegbio-h-share-placing",
+      "code": "02565",
+      "name": "派格生物：一般授權配售新 H 股",
+      "aliases": [
+        "派格生物",
+        "派格生物醫藥",
+        "派格生物医药",
+        "PegBio",
+        "麥格理",
+        "Macquarie",
+        "一般授權",
+        "新 H 股配售"
+      ],
+      "category": "placing",
+      "headlineKey": "consideration",
+      "parties": {
+        "發行人": "派格生物醫藥（杭州）股份有限公司",
+        "承配人": "不少於六名獨立承配人"
+      },
+      "mechanism": "一般授權下，以每股 2.985 港元配售 26,813,000 股新 H 股，於 11 月 10 日完成。配售價較協議日 H 股收市價折讓 19.00%；配售股佔擴大 H 股 6.50%、擴大全部已發行股份 6.42%。",
+      "terms": [
+        {
+          "key": "consideration",
+          "label": "實際募資總額",
+          "value": 80036805,
+          "unit": "money",
+          "currency": "HKD",
+          "precision": 0,
+          "basis": "實配股數乘配售價；完成公告約 8,004 萬港元",
+          "evidence": {
+            "documentId": "YS-20261110-02565-h-placing-close",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "approximate": false
+        },
+        {
+          "key": "new_shares",
+          "label": "實際配售新 H 股",
+          "value": 26813000,
+          "unit": "shares",
+          "currency": null,
+          "precision": 0,
+          "basis": "實際發行",
+          "evidence": {
+            "documentId": "YS-20261110-02565-h-placing-close",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "approximate": false
+        },
+        {
+          "key": "price_per_share",
+          "label": "每股配售價",
+          "value": 2.985,
+          "unit": "per_share",
+          "currency": "HKD",
+          "precision": 3,
+          "basis": "現金認購",
+          "evidence": {
+            "documentId": "YS-20261110-02565-h-placing-close",
+            "pages": [
+              1
+            ]
+          },
+          "approximate": false
+        },
+        {
+          "key": "net_proceeds",
+          "label": "募資淨額",
+          "value": 77160000,
+          "unit": "money",
+          "currency": "HKD",
+          "precision": 0,
+          "basis": "完成公告，扣除相關費用",
+          "evidence": {
+            "documentId": "YS-20261110-02565-h-placing-close",
+            "pages": [
+              2
+            ]
+          },
+          "approximate": true
+        },
+        {
+          "key": "discount_prev_close",
+          "label": "較協議日 H 股收市價折讓",
+          "value": 19,
+          "unit": "percent",
+          "currency": null,
+          "precision": 2,
+          "basis": "協議日收市價每股 3.685 港元",
+          "evidence": {
+            "documentId": "YS-20261103-02565-h-placing",
+            "pages": [
+              2
+            ]
+          },
+          "approximate": true
+        },
+        {
+          "key": "placing_share_post_issue_pct",
+          "label": "佔擴大 H 股",
+          "value": 6.5,
+          "unit": "percent",
+          "currency": null,
+          "precision": 2,
+          "basis": "完成後 H 股總數 412,815,390 股",
+          "evidence": {
+            "documentId": "YS-20261110-02565-h-placing-close",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "approximate": true
+        },
+        {
+          "key": "placing_share_total_equity_pct",
+          "label": "佔擴大全部已發行股份",
+          "value": 6.42,
+          "unit": "percent",
+          "currency": null,
+          "precision": 2,
+          "basis": "完成後全部已發行股份 417,904,532 股",
+          "evidence": {
+            "documentId": "YS-20261110-02565-h-placing-close",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "approximate": true
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-11-02",
+          "kind": "agreement",
+          "label": "盤後簽署配售協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong",
+          "evidence": {
+            "documentId": "YS-20261103-02565-h-placing",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "date": "2026-11-03",
+          "kind": "first_announcement",
+          "label": "披露一般授權配售新 H 股",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong",
+          "evidence": {
+            "documentId": "YS-20261103-02565-h-placing",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "date": "2026-11-10",
+          "kind": "completion",
+          "label": "新 H 股配售完成",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong",
+          "evidence": {
+            "documentId": "YS-20261110-02565-h-placing-close",
+            "pages": [
+              1,
+              3
+            ]
+          }
+        }
+      ],
+      "processEvents": [],
+      "rules": [
+        {
+          "code": "HKEX:general_mandate",
+          "label": "H 股一般授權",
+          "application": "公告披露依一般授權配發，毋須另行取得股東批准。",
+          "classificationStatus": "applied",
+          "evidence": {
+            "documentId": "YS-20261103-02565-h-placing",
+            "pages": [
+              2
+            ]
+          }
+        }
+      ],
+      "mandates": [
+        {
+          "firm": "Macquarie Capital Limited",
+          "role": "PlacingAgent",
+          "service": "獨家配售代理、整體協調人及 CMI",
+          "side": "發行人",
+          "evidence": {
+            "documentId": "YS-20261103-02565-h-placing",
+            "pages": [
+              1,
+              11
+            ]
+          }
+        }
+      ],
+      "stage": {
+        "date": "2026-11-10",
+        "status": "closed",
+        "eventKind": "completion",
+        "label": "已完成 · 配發 2,681.30 萬股新 H 股"
+      },
+      "progressDate": "2026-11-10",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "intervals": {},
+      "placementProof": {
+        "sourceId": "YS-20261110-02565-h-placing-close",
+        "extraSourceId": "YS-20261103-02565-h-placing",
+        "format": "H",
+        "name": "派格生物",
+        "priceDigits": 3,
+        "period": "2026-11-10",
+        "phase": "closed",
+        "pctBasis": "擴大後 H 股"
+      },
+      "diagramSpec": {
+        "id": "HK-02565-20261103-pegbio-h-share-placing",
+        "caseId": "HK-02565-20261103-pegbio-h-share-placing",
+        "name": "派格生物：一般授權配售新 H 股",
+        "code": "02565",
+        "mechanism": "一般授權下，以每股 2.985 港元配售 26,813,000 股新 H 股，於 11 月 10 日完成。配售價較協議日 H 股收市價折讓 19.00%；配售股佔擴大 H 股 6.50%、擴大全部已發行股份 6.42%。",
+        "stageLabel": "新 H 股配售已完成",
+        "stageDate": "2026-11-10",
+        "archetype": "topup_placing",
+        "modality": "cash",
+        "status": "closed",
+        "caseArchetypeLabel": "一般授權新 H 股配售",
+        "caseModalityShortLabel": "現金認購",
+        "before": {
+          "title": "配售條款",
+          "nodes": [
+            {
+              "id": "l",
+              "role": "listed",
+              "name": "派格生物"
+            },
+            {
+              "id": "r",
+              "role": "buyer",
+              "name": "承配人"
+            }
+          ],
+          "equityLinks": []
+        },
+        "after": {
+          "title": "配售結果",
+          "nodes": [
+            {
+              "id": "l",
+              "role": "listed",
+              "name": "派格生物"
+            },
+            {
+              "id": "r",
+              "role": "buyer",
+              "name": "承配人"
+            }
+          ],
+          "equityLinks": [],
+          "outcomeBadge": "新 H 股配售已完成"
+        },
+        "flows": [
+          {
+            "id": "shares",
+            "kind": "shares",
+            "direction": "ltr",
+            "fromLabel": "派格生物",
+            "toLabel": "承配人",
+            "headline": "發行 26,813,000 股 · 新 H 股",
+            "proposedOrTerminated": false
+          },
+          {
+            "id": "cash",
+            "kind": "cash",
+            "direction": "rtl",
+            "fromLabel": "承配人",
+            "toLabel": "派格生物",
+            "headline": "每股 2.985 港元",
+            "proposedOrTerminated": false
+          }
+        ],
+        "annotations": [
+          {
+            "tag": "①",
+            "title": "股數及募資",
+            "body": "完成公告列示，募集總額約 8003.7 萬港元、淨額約 7716.0 萬港元。"
+          },
+          {
+            "tag": "②",
+            "title": "股份比例",
+            "body": "新股約佔擴大後 H 股的 6.5%。按全部已發行股本計約 6.42%。"
+          }
+        ],
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261110-02565-h-placing-close",
+            "pages": [
+              1,
+              2
+            ],
+            "label": "股份、定價及募資原件"
+          },
+          {
+            "documentId": "YS-20261103-02565-h-placing",
+            "pages": [
+              1
+            ],
+            "label": "配售協議與獨家代理"
+          }
+        ],
+        "compactSummary": "發行 26,813,000 股新 H 股 · 募集總額約 8,004 萬港元 · 2026-11-10 完成",
+        "topology": {
+          "width": 1080,
+          "height": 374,
+          "status": "closed",
+          "terminated": false,
+          "leftTitle": "一般授權新 H 股配售",
+          "rightTitle": "配售規模與分母",
+          "transitionLabel": "現金認購",
+          "outcomeBadge": "新 H 股配售已完成",
+          "terminatedBanner": "",
+          "leftPanel": {
+            "x": 16,
+            "y": 14,
+            "w": 616,
+            "h": 346
+          },
+          "rightPanel": {
+            "x": 684,
+            "y": 14,
+            "w": 380,
+            "h": 346
+          },
+          "gateX": 658,
+          "boxes": [
+            {
+              "id": "L_l",
+              "panel": "left",
+              "role": "listed",
+              "x": 43,
+              "y": 100,
+              "w": 149,
+              "h": 146,
+              "title": "派格生物",
+              "subtitle": "發行人",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"L_l\" data-ddk-bbox=\"43,100,149,146\"><rect x=\"43\" y=\"100\" width=\"149\" height=\"146\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"46.5\" y=\"103.5\" width=\"142\" height=\"139\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"54\" y=\"108\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"81\" y=\"119.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"54\" y=\"144.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">派格生物</text><text x=\"54\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">發行人</text></g>"
+            },
+            {
+              "id": "L_r",
+              "panel": "left",
+              "role": "buyer",
+              "x": 448,
+              "y": 100,
+              "w": 157,
+              "h": 146,
+              "title": "承配人",
+              "subtitle": "不少於六名",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"L_r\" data-ddk-bbox=\"448,100,157,146\"><rect x=\"448\" y=\"100\" width=\"157\" height=\"146\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"449\" y=\"101\" width=\"3.5\" height=\"144\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"459\" y=\"108\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"477\" y=\"119.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"459\" y=\"144.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">承配人</text><text x=\"459\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">不少於六名</text></g>"
+            },
+            {
+              "id": "R_a",
+              "panel": "right",
+              "role": "target",
+              "x": 728,
+              "y": 84,
+              "w": 295,
+              "h": 75,
+              "title": "募集總額約 8003.7 萬港元",
+              "subtitle": "每股 2.985 港元",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"R_a\" data-ddk-bbox=\"728,84,295,75\"><rect x=\"728\" y=\"84\" width=\"295\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"729\" y=\"85\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"739\" y=\"92\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"766\" y=\"103.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"739\" y=\"128.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">募集總額約 8003.7 萬港元</text><text x=\"739\" y=\"148\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">每股 2.985 港元</text></g>"
+            },
+            {
+              "id": "R_b",
+              "panel": "right",
+              "role": "public",
+              "x": 728,
+              "y": 210,
+              "w": 295,
+              "h": 75,
+              "title": "新股佔比約 6.5%",
+              "subtitle": "分母：擴大後 H 股",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"R_b\" data-ddk-bbox=\"728,210,295,75\"><rect x=\"728\" y=\"210\" width=\"295\" height=\"75\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"729\" y=\"211\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"739\" y=\"218\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"766\" y=\"229.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"739\" y=\"254.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">新股佔比約 6.5%</text><text x=\"739\" y=\"274\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">分母：擴大後 H 股</text></g>"
+            }
+          ],
+          "ownershipEdges": [],
+          "txArrows": [
+            {
+              "id": "shares",
+              "panel": "left",
+              "kind": "shares",
+              "group": "shares",
+              "terminated": false,
+              "bidirectional": false,
+              "step": "①",
+              "label": "發行 26,813,000 股",
+              "sublabel": "",
+              "pathPoints": [
+                [
+                  192,
+                  138
+                ],
+                [
+                  448,
+                  138
+                ]
+              ],
+              "pillRect": {
+                "id": "shares_pill",
+                "kind": "tx",
+                "x": 213,
+                "y": 121,
+                "w": 214,
+                "h": 34,
+                "text": "發行 26,813,000 股"
+              },
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"shares\"><path d=\"M 192.0 138.0 L 441.0 138.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"192.0\" cy=\"138.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"448.0,138.0 439.5,142.4 439.5,133.6\" fill=\"#1c3d6e\" /><rect x=\"211\" y=\"119\" width=\"218\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"213\" y=\"121\" width=\"214\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><circle cx=\"226\" cy=\"138\" r=\"7.5\" fill=\"#1c3d6e\" /><text x=\"226\" y=\"141.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"238\" y=\"141.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1c3d6e\">發行 26,813,000 股</text></g>"
+            },
+            {
+              "id": "cash",
+              "panel": "left",
+              "kind": "cash",
+              "group": "cash",
+              "terminated": false,
+              "bidirectional": false,
+              "step": "②",
+              "label": "每股 2.985 港元",
+              "sublabel": "",
+              "pathPoints": [
+                [
+                  448,
+                  209
+                ],
+                [
+                  192,
+                  209
+                ]
+              ],
+              "pillRect": {
+                "id": "cash_pill",
+                "kind": "tx",
+                "x": 213,
+                "y": 192,
+                "w": 214,
+                "h": 34,
+                "text": "每股 2.985 港元"
+              },
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 448.0 209.0 L 199.0 209.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"448.0\" cy=\"209.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"192.0,209.0 200.5,204.6 200.5,213.4\" fill=\"#0d654d\" /><rect x=\"211\" y=\"190\" width=\"218\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"213\" y=\"192\" width=\"214\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><circle cx=\"226\" cy=\"209\" r=\"7.5\" fill=\"#0d654d\" /><text x=\"226\" y=\"212.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">2</text><text x=\"238\" y=\"212.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#0d654d\">每股 2.985 港元</text></g>"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "HK-06117-20261127-shandong-shuifa-block",
       "code": "06117",
       "name": "日照港裕廊：山東水發購入約9.50%股權",
@@ -105564,6 +106046,20 @@
     "29": "s"
   },
   "documents": {
+    "YS-20261103-02565-h-placing": {
+      "id": "YS-20261103-02565-h-placing",
+      "caseId": "HK-02565-20261103-pegbio-h-share-placing",
+      "date": "2026-11-03",
+      "title": "一般授權配售新 H 股",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110300013.pdf"
+    },
+    "YS-20261110-02565-h-placing-close": {
+      "id": "YS-20261110-02565-h-placing-close",
+      "caseId": "HK-02565-20261103-pegbio-h-share-placing",
+      "date": "2026-11-10",
+      "title": "新 H 股配售完成",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1110/2026111000542.pdf"
+    },
     "YS-20261126-01606-purui-equipment-1178": {
       "id": "YS-20261126-01606-purui-equipment-1178",
       "caseId": "HK-01606-20261126-purui-equipment-1178",
