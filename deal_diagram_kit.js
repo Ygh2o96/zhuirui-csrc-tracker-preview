@@ -10627,7 +10627,25 @@
      evidenceLinks:[{documentId:x.circ,pages:[13,14,16,20,40,61],label:"年度上限、監管規則及獨立意見"},{documentId:x.vote,pages:[1,2],label:"獨立股東表決結果"}],compactSummary:"2026–2028 年各年上限 7,000 萬港元 · 供貨議案獲批",topology};
   }
 
+  function buildFusenRetainedControl(c,docs) {
+    const a="YS-20260623-38266d8c2ed9",z="YS-20261130-2026113000924",status="closed";
+    if(![a,z].every(id=>docs?.[id]?.caseId===c.id)||c.stage?.status!==status||c.stage?.date!=="2026-11-30"||!c.events?.some(e=>e.kind==="completion"&&e.state==="actual"&&e.evidence?.documentId===z)||!c.terms?.some(t=>t.key==="consideration"&&t.currency==="CNY"&&t.value===300000000&&t.evidence?.documentId===a)||!c.terms?.some(t=>t.key==="post_completion_interest_pct"&&t.value===66&&t.evidence?.documentId===z))return null;
+    const left="增资流向",right="交割后股权",badge="11月30日完成 · 河南福森继续并表";
+    const box=(id,panel,x,y,w,h,role,title,subtitle)=>({id,panel,x,y,w,h,role,title,subtitle});
+    const investor="南阳产投、河南淅胜",issuer="福森药业",target="河南福森药业";
+    const topology=finalizeLayout(createDiagramCanvas({width:MASTER_W,height:470,status,leftTitle:left,rightTitle:right,transitionLabel:"增资交割",outcomeBadge:badge}),[
+      box("investors","left",42,106,164,124,"buyer",investor,"分别认购2.8亿、0.2亿元"),
+      box("target","left",438,106,178,124,"target",target,"增资认购款接收方"),
+      box("p1","right",724,72,310,73,"listed",issuer+" · 间接持股约66%","原间接权益100% · 保留控制"),
+      box("p2","right",724,168,310,73,"buyer","两名投资者 · 合计约34%","新增注册资本认购"),
+      box("p3","right",724,264,310,73,"target",target,"仍为福森药业附属公司，并表")
+    ],[],[{id:"raise",panel:"left",kind:"cash",step:"①",pathPoints:[[206,146],[438,146]],labelCenter:[322,146],labelWidth:194,labelHeight:34,label:"现金增资 CNY 3.0亿"},{id:"equity",panel:"left",kind:"shares",step:"②",pathPoints:[[438,199],[206,199]],labelCenter:[322,199],labelWidth:194,labelHeight:34,label:"新增注册资本权益"}]);
+    const n=[{id:"issuer",role:"listed",name:issuer},{id:"investors",role:"buyer",name:investor},{id:"target",role:"target",name:target}];
+    return validateDiagramSpec({id:c.id,caseId:c.id,code:c.code,name:c.name,mechanism:c.mechanism,status,stageDate:c.stage.date,stageLabel:badge,archetype:"disposal",modality:"cash",caseArchetypeLabel:"增资摊薄 / 视作出售",caseModalityLabel:"现金增资",caseModalityShortLabel:"现金增资",compactSummary:"河南福森获3.0亿元现金增资 · 福森药业保留约66%，继续并表",topology,before:{title:"交割前权益",nodes:n,equityLinks:[{from:"issuer",to:"target",label:"间接100%",pct:100,style:"solid"}]},after:{title:right,nodes:n,equityLinks:[{from:"issuer",to:"target",label:"间接约66%",pct:66,style:"solid"},{from:"investors",to:"target",label:"合计约34%",pct:34,style:"solid"}],outcomeBadge:badge},flows:[{id:"raise",kind:"cash",direction:"ltr",fromLabel:investor,toLabel:target,headline:"协议现金增资 CNY 3.0亿"},{id:"equity",kind:"shares",direction:"rtl",fromLabel:target,toLabel:investor,headline:"新增注册资本权益约34%"}],annotations:[{tag:"①",title:"交割及合并报表",body:"11月30日完成。增资款进入河南福森；福森药业间接持有扩大后注册资本约66%，河南福森继续并表。",ruleCode:"HKEX:14.29"}],evidenceLinks:[{documentId:a,pages:[6,7],label:"协议现金增资及注册资本"},{documentId:z,pages:[1],label:"交割与继续并表"}]});
+  }
+
   function getSpecForCase(txCase, documents) {
+    if(txCase?.id==="HK-01652-20260618-henan-fusen")return buildFusenRetainedControl(txCase,documents);
     if (txCase?.id==="HK-00854-20260623-willas-yct-supply-caps") {const x=buildWillasSupply(txCase,documents); return x&&validateDiagramSpec(x);}
     if (txCase?.id==="HK-00019-20261123-swire-cathay-secondary") { const x=buildVerifiedSwireSale(txCase,documents); return x&&validateDiagramSpec(x); }
     if(txCase?.id==="HK-00576-20250819-oceanking-absorption")return buildOceankingMerger(txCase,documents);
