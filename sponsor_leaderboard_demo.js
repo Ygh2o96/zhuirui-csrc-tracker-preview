@@ -2402,6 +2402,21 @@ function summarizeSponsorFeesByCurrency(deals,currency='HKD') {
     summary:exact?.text||'— (n=0)',compact:exact?.text||'— (n=0)'};
 }
 
+function summarizeAttributedSponsorFeesUsd(deals, sponsorId, feesApi = window.YingSightOfferingFees) {
+  const samples = [];
+  for (const row of new Map(deals.map(d=>[d.id,d])).values()) {
+    const fee = feesApi?.getAttributedSponsorFee?.(row,sponsorId);
+    const rate = fee?.currency === "RMB" ? ECON_FX_TO_HKD.CNY : ECON_FX_TO_HKD[fee?.currency];
+    if (!rate || !Number.isFinite(fee?.value) || fee.value < 0) continue;
+    samples.push({value:fee.value * rate / ECON_FX_TO_HKD.USD,
+      split:fee.allocationBasis!=='disclosed'});
+  }
+  const vals=samples.map(x=>x.value).sort((a,b)=>a-b);
+  const n=vals.length;
+  const middle=n ? (vals[Math.floor((n-1)/2)] + vals[Math.floor(n/2)]) / 2 : null;
+  return {count:n,total:n ? vals.reduce((s,v)=>s+v,0) : null,median:middle,splitCount:samples.filter(x=>x.split).length};
+}
+
 function sponsorFeeStats(sponsorId) {
   if (!sponsorId || sponsorId.startsWith(BENCHMARK_PREFIX)) return null;
   const cache = ensureExtDataCache();
@@ -2432,10 +2447,8 @@ function sponsorFeeStats(sponsorId) {
   const fixedValues = deals.map((row) => row.fixedBps).filter(isNumber);
   const upperValues = deals.map((row) => row.upperBps).filter(isNumber);
   const feeBreakdown = summarizeSponsorFeesByCurrency(deals);
-  const attributedFeeRows = ['HKD','USD','CNY'].map(currency =>
-    window.YingSightOfferingFees?.summarizeSponsorFees?.(deals.map(d=>d.id),currency,sponsorId))
-    .filter(item=>item?.count>0);
-  const attributedFeeN = attributedFeeRows.reduce((n,item)=>n+item.count,0);
+  const attributedFees = summarizeAttributedSponsorFeesUsd(deals, sponsorId);
+  const attributedFeeN = attributedFees.count;
   const offeredHkdValues = deals
     .map((row) => Number(row.offered?.gross?.value ?? row.gross?.hkd))
     .filter((val) => Number.isFinite(val) && val > 0);
@@ -2485,7 +2498,7 @@ function sponsorFeeStats(sponsorId) {
     coEffBps: coEff.effFixedBps,
     disclosedSponsorFeeN: feeBreakdown.count,
     comparableSponsorFeeN: feeBreakdown.comparableCount,
-    attributedFeeRows,
+    attributedFees,
     attributedFeeN,
     totalOfferedHkdBn,
     sponsorFeeSummary: feeBreakdown.summary,
@@ -2587,10 +2600,10 @@ function renderDrawerInsights(row) {
           <div><span>有效最高总费率</span><strong>${escapeHtml(formatFeeBps(feeStats.effectiveUpperBps ?? feeStats.upperMedianBps))}</strong></div>
         </div>
         ${rolePills ? `<div class="drawer-role-jumps" aria-label="按保荐席位切至费用页">${rolePills}</div>` : ""}
-        ${feeStats.attributedFeeRows.length ? feeStats.attributedFeeRows.map(item=>`<div class="drawer-fee-sponsor-bar">
-          <span>归属保荐费 · ${escapeHtml(item.currency)}${item.splitCount ? ` · 含均分 ${compactNumber(item.splitCount,0)} 宗` : ""}</span>
-          <strong>${escapeHtml(item.text)}</strong>
-        </div>`).join("") : '<div class="drawer-fee-sponsor-bar"><span>归属保荐费</span><strong>待核</strong></div>'}
+        <div class="drawer-fee-sponsor-bar" title="统一折算美元：1 USD = 7.80 HKD；1 CNY = 1.08 HKD">
+          <span>归属保荐费 · 折合 USD${feeStats.attributedFees.splitCount ? ` · 含均分 ${compactNumber(feeStats.attributedFees.splitCount,0)} 宗` : ""}</span>
+          <strong>${feeStats.attributedFeeN ? escapeHtml(`${formatSponsorFeeMoney(feeStats.attributedFees.total,"USD")}${feeStats.attributedFeeN>1 ? ` · 中位 ${formatSponsorFeeMoney(feeStats.attributedFees.median,"USD")}` : ""}`) : "待核"}</strong>
+        </div>
         ${feeStats.pausedN > 0 ? `<div class="drawer-paused-strip">
           <span class="drawer-paused-label">涉及发售搁置（${feeStats.pausedN} 宗）</span>
           <div class="drawer-paused-links">
