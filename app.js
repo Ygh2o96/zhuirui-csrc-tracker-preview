@@ -3993,10 +3993,11 @@ function renderFeeBenchmarkStrip(all) {
   const lowSum=live.reduce((s,r)=>s+Number(r.gross?.lowHkd||0),0);
   const highSum=live.reduce((s,r)=>s+Number(r.gross?.highHkd||0),0);
   const relaunchN=live.filter(r=>r.isRelaunch).length;
+  const plannedStats=p0EffectiveCommissionStats(live,'offered');
   el.hidden=false;
   el.innerHTML=`<div class="stat-cell"><span class="stat-label">正在招股 / 待挂牌新股</span><strong class="stat-val col-num">${live.length} 宗</strong><small class="stat-sub">${relaunchN?`含搁置调价重启 ${relaunchN} 宗（03275 微亿智造）`:'已刊发全球发售招股章程'}</small></div>
    <div class="stat-cell"><span class="stat-label">合计拟募资区间（绿鞋前）</span><strong class="stat-val col-num">HKD ${offeringNumber(lowSum/1e8,2)}–${offeringNumber(highSum/1e8,2)}亿</strong><small class="stat-sub">按招股章程指导价区间计算</small></div>
-   <div class="stat-cell"><span class="stat-label">约定承销费率基准</span><strong class="stat-val col-num">固定 2.50% · 上限 4.00%</strong><small class="stat-sub">含额外酌情奖励上限 1.50%</small></div>`;
+   <div class="stat-cell"><span class="stat-label">约定有效承销费率</span><strong class="stat-val col-num">固定 ${plannedStats.effectiveFixedBps===null?'—':feePercent(plannedStats.effectiveFixedBps)} · 上限 ${plannedStats.effectiveUpperBps===null?'—':feePercent(plannedStats.effectiveUpperBps)}</strong><small class="stat-sub">按拟募资上限加权 · 固定 ${plannedStats.fixedN}/${live.length} 宗 · 上限 ${plannedStats.upperN}/${live.length} 宗</small></div>`;
   return;
  }
  if(state.feePhase==='paused'){
@@ -4022,7 +4023,7 @@ function renderFeeBenchmarkStrip(all) {
   const sponsorBenchmark=p0SponsorFeeBenchmark(subset,'USD-equivalent',state.feeInstitution==='all'?null:state.feeInstitution);
   const active=(t.key==='all'&&state.sizeBand==='all'&&!state.feeMin&&!state.feeMax)||(t.key!=='all'&&state.sizeBand===t.key&&!state.feeMin&&!state.feeMax);
   const subVolume=st.fixedN?`佣金 ${formatChineseUnitAmount(st.fixedComm,'HKD')} / 募资 ${formatChineseUnitAmount(st.fixedGross,'HKD')}`:(st.grossN?`总募资 ${formatChineseUnitAmount(st.totalGross,'HKD')}`:'—');
-  return `<button type="button" class="stat-cell is-clickable fee-tier-card${active?' is-active':''}" data-fee-tier="${t.key}" aria-pressed="${active}" title="有效佣金率 = 该档位所有项目佣金总和 ÷ 发行规模总和"><span class="stat-label">${t.label} <em>${subset.length} 宗</em></span><strong class="stat-val col-num">${st.effectiveFixedBps!==null?feePercent(st.effectiveFixedBps):'—'} <small>有效固定 · 上限 ${st.effectiveUpperBps!==null?feePercent(st.effectiveUpperBps):'—'}</small></strong><small class="stat-sub">${escapeHtml(subVolume)} · ${sponsorBenchmark.scope==='institution'?'归属':'整单'}保荐费（折合 USD） ${escapeHtml(sponsorBenchmark.text)}</small></button>`;
+  return `<button type="button" class="stat-cell is-clickable fee-tier-card${active?' is-active':''}" data-fee-tier="${t.key}" aria-pressed="${active}" title="有效佣金率 = 该档位所有项目佣金总和 ÷ 发行规模总和"><span class="stat-label">${t.label} <em>${subset.length} 宗</em></span><strong class="stat-val col-num">${st.effectiveFixedBps!==null?feePercent(st.effectiveFixedBps):'—'} <small>有效固定 · 上限 ${st.effectiveUpperBps!==null?feePercent(st.effectiveUpperBps):'—'}</small></strong><small class="stat-sub">${escapeHtml(subVolume)}${st.fixedN!==subset.length?` · 固定佣金 ${st.fixedN}/${subset.length} 宗`:''} · ${sponsorBenchmark.scope==='institution'?'归属':'整单'}保荐费（折合 USD） ${escapeHtml(sponsorBenchmark.text)}</small></button>`;
  }).join('');
 }
 
@@ -4064,11 +4065,11 @@ function renderFeeScaleCurvePanel(all, rows = null) {
  const W = FEE_CURVE_STAGE.W, H = FEE_CURVE_STAGE.H, padL = 44, padR = 16, padT = 18, padB = 34;
  const minLog = Math.log10(80), maxLog = Math.log10(60000);
  const rawPts = listed.map(r => {
-  const gross = p0FeeAmount(r, basis);
-  if (gross === null || gross <= 0 || typeof r.fixedBps !== "number" || !Number.isFinite(r.fixedBps)) return null;
+  const {gross,fixedComm} = p0DealCommissionAmounts(r, basis);
+  if (!Number.isFinite(gross) || gross <= 0 || !Number.isFinite(fixedComm)) return null;
   const matched = matchedIds.has(r.id);
   const instRole = hasInstFilter ? feeSponsorRoleForRow(r, state.feeInstitution) : (r.institutions.length === 1 ? "sole" : "joint");
-  return { r, grossM: gross / 1e6, gross, fixedPct: r.fixedBps / 100, matched, instRole };
+  return { r, grossM: gross / 1e6, gross, fixedPct: fixedComm / gross * 100, matched, instRole };
  }).filter(Boolean);
  if (!rawPts.length) {
   panel.hidden = true;
@@ -4108,7 +4109,7 @@ function renderFeeScaleCurvePanel(all, rows = null) {
   const roleNote = hasInstFilter && p.instRole !== "none"
    ? ` · ${activeInstName}：${feeSponsorRoleLabel(p.instRole)}`
    : ` · ${p.r.institutions.length === 1 ? "独家保荐" : `联席保荐(${p.r.institutions[0]?.displayName || ""}牵头)`}`;
-  return `${p.r.name} (${p.r.code}.HK)${roleNote} · 募资 ${formatChineseUnitAmount(p.gross, "HKD")} · 固定佣金 ${feePercent(p.r.fixedBps)}`;
+  return `${p.r.name} (${p.r.code}.HK)${roleNote} · 募资 ${formatChineseUnitAmount(p.gross, "HKD")} · 固定佣金 ${feePercent(p.fixedPct*100)}`;
  };
 
  let dotsSvg = "";
@@ -4219,8 +4220,8 @@ function renderFeeScaleCurvePanel(all, rows = null) {
  if (String(state.feeQuery || "").trim()) filterSummaryTags.push(`“${String(state.feeQuery).trim()}”`);
  const unplottedMatched = Math.max(0, activeRows.length - litPts.length);
  const summaryMeta = hasActiveFilter
-  ? `点亮 ${litPts.length} / ${pts.length} 宗散点${filterSummaryTags.length ? `（${escapeHtml(filterSummaryTags.join(" · "))}）` : ""}${unplottedMatched ? ` · 另 ${unplottedMatched} 宗待核/条件费率` : ""}`
-  : `${pts.length} 宗定价样本 · 悬浮散点看项目详情 · 点击直达档案`;
+  ? `点亮 ${litPts.length} / ${pts.length} 宗散点${filterSummaryTags.length ? `（${escapeHtml(filterSummaryTags.join(" · "))}）` : ""}${unplottedMatched ? ` · 另 ${unplottedMatched} 宗未纳入固定费率比较` : ""}`
+  : `固定佣金散点 ${pts.length} / ${listed.length} 宗${unplottedMatched ? ` · 另 ${unplottedMatched} 宗未纳入固定费率比较` : ''}`;
 
  const isOpen = feeCurveExpanded ?? (hasActiveFilter || !window.matchMedia?.("(max-width: 767px)").matches);
  panel.hidden = false;
@@ -4274,7 +4275,7 @@ function showFeeDotPopover(dotEl, pinned = false) {
   <div class="fdp-sponsors">${instHtml}</div>
   <dl class="fdp-grid">
    <div><dt>发行规模</dt><dd class="col-num">${escapeHtml(formatChineseUnitAmount(pt.gross, "HKD"))}</dd></div>
-   <div><dt>固定佣金</dt><dd class="col-num"><strong>${feePercent(r.fixedBps)}</strong>${dc.fixedComm !== null ? ` <em>(${escapeHtml(formatChineseUnitAmount(dc.fixedComm, "HKD"))})</em>` : ""}</dd></div>
+   <div><dt>固定佣金</dt><dd class="col-num"><strong>${feePercent(pt.fixedPct*100)}</strong>${dc.fixedComm !== null ? ` <em>(${escapeHtml(formatChineseUnitAmount(dc.fixedComm, "HKD"))})</em>` : ""}</dd></div>
    <div><dt>项目总经济</dt><dd class="col-num">${escapeHtml(econTotalStr)}${escapeHtml(econPerStr)}</dd></div>
    <div><dt>上限 / 保荐费</dt><dd class="col-num">${r.upperBps != null ? feePercent(r.upperBps) : "—"} · ${escapeHtml(spText)}</dd></div>
   </dl>
