@@ -3903,14 +3903,53 @@ function p0ComparableSponsorFee(r,currency='HKD') {
  const value=Number(sp.value)*multiplier;if(!Number.isFinite(value))return null;
  return {roundId:r.id,currency,value,scope:'engagement',originalScope:sp.scope,originalValue:Number(sp.value),multiplier,source};
 }
-function p0SponsorFeeBenchmark(rows,currency='HKD') {
- const samples=[...new Map(rows.map(r=>[r.id,r])).values()].map(r=>p0ComparableSponsorFee(r,currency)).filter(Boolean);
+function p0SponsorFeeByInstitution(row, currency, institution) {
+ const total = p0ComparableSponsorFee(row, currency);
+ if (!total || !institution || institution === 'all') return null;
+ const sponsors = new Map();
+ for (const item of row.institutions || []) {
+  if (!item.legalEntityId || !item.sponsorId || (item.role && item.role !== 'sponsor')) return null;
+  if (sponsors.has(item.legalEntityId) && sponsors.get(item.legalEntityId).sponsorId !== item.sponsorId) return null;
+  sponsors.set(item.legalEntityId, item);
+ }
+ const count = sponsors.size;
+ if (!count || (total.originalScope === 'sole_sponsor' && count !== 1) ||
+     (total.originalScope === 'per_sponsor' && total.multiplier !== count)) return null;
+ const cents = Math.round(total.value * 100);
+ if (!Number.isSafeInteger(cents) || Math.abs(cents / 100 - total.value) > 1e-8) return null;
+ const known = new Map();
+ for (const x of row.sponsorFee?.institutionAmounts || []) {
+  const amount = Number(x.value), c = Math.round(amount * 100);
+  const url = (x.source || '').split('#')[0];
+  if (x.value == null || String(x.value).trim() === '' || !sponsors.has(x.legalEntityId) ||
+      known.has(x.legalEntityId) || x.currency !== currency || !Number.isSafeInteger(c) ||
+      c < 0 || Math.abs(c / 100 - amount) > 1e-8 || !url || !(row.sources || []).includes(url)) return null;
+  known.set(x.legalEntityId, c);
+ }
+ if (total.originalScope === 'per_sponsor' && known.size) return null;
+ const remaining = cents - [...known.values()].reduce((s,v)=>s+v,0);
+ const unknown = [...sponsors.keys()].filter(k=>!known.has(k)).sort();
+ if (remaining < 0 || (!unknown.length && remaining !== 0)) return null;
+ const shares = [];
+ for (const [key,item] of sponsors) {
+  if (!feeInstMatches(item,institution)) continue;
+  const i=unknown.indexOf(key);
+  const value=known.get(key) ?? (Math.floor(remaining / unknown.length) + (i < remaining % unknown.length ? 1 : 0));
+  const basis=known.has(key)||count===1||total.originalScope==='per_sponsor'?'disclosed':known.size?'remainder_split':'equal_split';
+  shares.push({value,basis});
+ }
+ if (!shares.length) return null;
+ const basis = shares.some(x=>x.basis==='remainder_split')?'remainder_split':shares.some(x=>x.basis==='equal_split')?'equal_split':'disclosed';
+ return {...total,value:shares.reduce((s,x)=>s+x.value,0)/100,allocationBasis:basis};
+}
+function p0SponsorFeeBenchmark(rows,currency='HKD',institution=null) {
+ const samples=[...new Map(rows.map(r=>[r.id,r])).values()].map(r=>institution?p0SponsorFeeByInstitution(r,currency,institution):p0ComparableSponsorFee(r,currency)).filter(Boolean);
  const values=samples.map(f=>f.value).sort((a,b)=>a-b),n=values.length;
  const statistic=n>=3?'median':n===2?'range':n===1?'single':'none';
  const label={median:'中位',range:'区间',single:'单笔',none:''}[statistic];
  const amount=n>=3?formatChineseUnitAmount(p0Quantile(values,.5),currency):n===2?`${formatChineseUnitAmount(values[0],currency)}–${formatChineseUnitAmount(values[1],currency).replace(currency+' ','')}`:n===1?formatChineseUnitAmount(values[0],currency):'—';
  const compact=`${label?label+' ':''}${amount}`;
- return {currency,scope:'engagement',count:n,statistic,median:n>=3?p0Quantile(values,.5):null,samples,compact,text:`${compact} · n=${n}`};
+ return {currency,scope:institution?'institution':'engagement',count:n,splitCount:samples.filter(x=>x.allocationBasis&&x.allocationBasis!=='disclosed').length,statistic,median:n>=3?p0Quantile(values,.5):null,samples,compact,text:`${compact} · n=${n}`};
 }
 let feeSponsorFirms=null,feeSponsorFirmsLoad=null;
 function loadFeeSponsorFirms() {
@@ -3969,7 +4008,7 @@ function renderFeeBenchmarkStrip(all) {
  el.innerHTML=tiers.map(t=>{
   const subset=pool.filter(t.filter);
   const st=p0EffectiveCommissionStats(subset,basis);
-  const sponsorBenchmark=p0SponsorFeeBenchmark(subset,p0SponsorComparisonCurrency());
+  const sponsorBenchmark=p0SponsorFeeBenchmark(subset,p0SponsorComparisonCurrency(),state.feeInstitution==='all'?null:state.feeInstitution);
   const active=(t.key==='all'&&state.sizeBand==='all'&&!state.feeMin&&!state.feeMax)||(t.key!=='all'&&state.sizeBand===t.key&&!state.feeMin&&!state.feeMax);
   const subVolume=st.fixedN?`佣金 ${formatChineseUnitAmount(st.fixedComm,'HKD')} / 募资 ${formatChineseUnitAmount(st.fixedGross,'HKD')}`:(st.grossN?`总募资 ${formatChineseUnitAmount(st.totalGross,'HKD')}`:'—');
   return `<button type="button" class="stat-cell is-clickable fee-tier-card${active?' is-active':''}" data-fee-tier="${t.key}" aria-pressed="${active}" title="有效佣金率 = 该档位所有项目佣金总和 ÷ 发行规模总和"><span class="stat-label">${t.label} <em>${subset.length} 宗</em></span><strong class="stat-val col-num">${st.effectiveFixedBps!==null?feePercent(st.effectiveFixedBps):'—'} <small>有效固定 · 上限 ${st.effectiveUpperBps!==null?feePercent(st.effectiveUpperBps):'—'}</small></strong><small class="stat-sub">${escapeHtml(subVolume)} · ${escapeHtml(sponsorBenchmark.currency)} 整单保荐费 ${escapeHtml(sponsorBenchmark.text)}</small></button>`;
@@ -4560,7 +4599,8 @@ if (typeof window !== "undefined") {
     getDisclosure:roundId=>structuredClone(eligibleOfferingFees().find(f=>f.roundId===roundId)||null),
     getRound:roundId=>structuredClone(eligibleFeeRoster().find(r=>r.id===roundId)||null),
     getComparableSponsorFee:(roundId,currency='HKD')=>structuredClone(p0ComparableSponsorFee(eligibleFeeRoster().find(r=>r.id===roundId),currency)),
-    summarizeSponsorFees:(roundIds,currency='HKD')=>structuredClone(p0SponsorFeeBenchmark(eligibleFeeRoster().filter(r=>roundIds.includes(r.id)),currency))});
+    getAttributedSponsorFee:(round,institution)=>structuredClone(p0SponsorFeeByInstitution(round,round?.sponsorFee?.currency,institution)),
+    summarizeSponsorFees:(roundIds,currency='HKD',institution=null)=>structuredClone(p0SponsorFeeBenchmark(eligibleFeeRoster().filter(r=>roundIds.includes(r.id)),currency,institution))});
 }
 
 function eligibleOfferingDossiers() {
@@ -10713,7 +10753,7 @@ function p0EffectiveSponsorFee(r) {
  const rec=state.data?.records?.find(x=>x.id===r.issuerId);
  const ft=rec?.listingFeeTerms;
  const fb=ft?.fee||ft?.feeApprox;
- if(!fb||fb.value==null||!Number.isFinite(Number(fb.value)))return null;
+ if(!fb||fb.value==null||!Number.isFinite(Number(fb.value))||!ft?.url||!(r.sources||[]).includes(ft.url)||r.route==='listed_offering'&&r.id!==`offering:${r.code}:${rec?.hkexProspectusDate}`)return null;
  const page=Array.isArray(fb.pages)&&fb.pages[0]?fb.pages[0]:null;
  const source=ft?.url?(page?`${ft.url}#page=${page}`:ft.url):'';
  const scopeLabel=r.institutions?.length===1?'独家':'招股书披露';

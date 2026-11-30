@@ -958,17 +958,9 @@ function sponsorAttributedEconomics(firm, creditMode = state.credit, stage = sta
     } else if (Number.isFinite(gross) && gross > 0 && isNumber(row.fixedBps)) {
       commHkd += (gross * (row.fixedBps / 10000)) / sponsorCount;
     }
-    const sp = row.sponsorFee;
+    const sp = window.YingSightOfferingFees?.getAttributedSponsorFee?.(row,firm.sponsorId);
     const fx = sp?.currency ? ECON_FX_TO_HKD[sp.currency] : null;
-    if (sp && sp.value != null && fx) {
-      const val = Number(sp.value);
-      if (Number.isFinite(val) && val >= 0) {
-        let mult = null;
-        if (["sole_sponsor", "joint_aggregate", "engagement"].includes(sp.scope)) mult = 1;
-        else if (sp.scope === "per_sponsor" && Number.isInteger(sp.perSponsorCount) && sp.perSponsorCount >= 1) mult = sp.perSponsorCount;
-        if (mult !== null) spFeeHkd += (val * mult * fx) / sponsorCount;
-      }
-    }
+    if (sp && fx) spFeeHkd += sp.value * fx;
   }
   let dealCount = matched.length;
   if (stage !== "applying" && state.type === "all" && state.sector === "all") {
@@ -2440,6 +2432,10 @@ function sponsorFeeStats(sponsorId) {
   const fixedValues = deals.map((row) => row.fixedBps).filter(isNumber);
   const upperValues = deals.map((row) => row.upperBps).filter(isNumber);
   const feeBreakdown = summarizeSponsorFeesByCurrency(deals);
+  const attributedFeeRows = ['HKD','USD','CNY'].map(currency =>
+    window.YingSightOfferingFees?.summarizeSponsorFees?.(deals.map(d=>d.id),currency,sponsorId))
+    .filter(item=>item?.count>0);
+  const attributedFeeN = attributedFeeRows.reduce((n,item)=>n+item.count,0);
   const offeredHkdValues = deals
     .map((row) => Number(row.offered?.gross?.value ?? row.gross?.hkd))
     .filter((val) => Number.isFinite(val) && val > 0);
@@ -2489,6 +2485,8 @@ function sponsorFeeStats(sponsorId) {
     coEffBps: coEff.effFixedBps,
     disclosedSponsorFeeN: feeBreakdown.count,
     comparableSponsorFeeN: feeBreakdown.comparableCount,
+    attributedFeeRows,
+    attributedFeeN,
     totalOfferedHkdBn,
     sponsorFeeSummary: feeBreakdown.summary,
     sponsorFeeCompact: feeBreakdown.compact,
@@ -2578,10 +2576,10 @@ function renderDrawerInsights(row) {
       feeHtml = `<section class="drawer-insight-panel drawer-fee-panel">
         <div class="drawer-insight-head">
           <h4>期内发行与承销费用实绩</h4>
-          <span>HKD 整单明确金额（样本 ${compactNumber(feeStats.comparableSponsorFeeN, 0)} 宗）</span>
+          <span>保荐费已核 ${compactNumber(feeStats.attributedFeeN, 0)} / ${compactNumber(feeStats.n, 0)} 宗</span>
         </div>
         <div class="drawer-fee-grid">
-          <div><span>归属总经济（联席平分）</span><strong>${escapeHtml(formatHkdMillionsShort(row.econTotalHkdM))}</strong>${totalEconBreak ? `<small>${escapeHtml(totalEconBreak)}</small>` : ""}</div>
+          <div><span>归属总经济</span><strong>${escapeHtml(formatHkdMillionsShort(row.econTotalHkdM))}</strong>${totalEconBreak ? `<small>${escapeHtml(totalEconBreak)}</small>` : ""}</div>
           <div><span>SP 人均经济</span><strong>${escapeHtml(formatHkdMillionsPerPerson(row.econPerSponsorPrincipalHkdM, "SP"))}</strong>${spEconBreak ? `<small>${escapeHtml(spEconBreak)}</small>` : ""}</div>
           <div><span>Rep 人均经济（含非SP RO）</span><strong>${escapeHtml(formatHkdMillionsPerPerson(row.econPerExecutionStaffHkdM, "人"))}</strong>${execEconBreak ? `<small>${escapeHtml(execEconBreak)}</small>` : ""}</div>
           <div><span>期内定价新股 / 募资</span><strong>${compactNumber(feeStats.n, 0)} 宗 · ${escapeHtml(formatOfferedHkdYi(feeStats.totalOfferedHkdBn))}</strong></div>
@@ -2589,10 +2587,10 @@ function renderDrawerInsights(row) {
           <div><span>有效最高总费率</span><strong>${escapeHtml(formatFeeBps(feeStats.effectiveUpperBps ?? feeStats.upperMedianBps))}</strong></div>
         </div>
         ${rolePills ? `<div class="drawer-role-jumps" aria-label="按保荐席位切至费用页">${rolePills}</div>` : ""}
-        <div class="drawer-fee-sponsor-bar">
-          <span>所涉项目整单保荐费 · HKD</span>
-          <strong>${escapeHtml(feeStats.sponsorFeeSummary)}</strong>
-        </div>
+        ${feeStats.attributedFeeRows.length ? feeStats.attributedFeeRows.map(item=>`<div class="drawer-fee-sponsor-bar">
+          <span>归属保荐费 · ${escapeHtml(item.currency)}${item.splitCount ? ` · 含均分 ${compactNumber(item.splitCount,0)} 宗` : ""}</span>
+          <strong>${escapeHtml(item.text)}</strong>
+        </div>`).join("") : '<div class="drawer-fee-sponsor-bar"><span>归属保荐费</span><strong>待核</strong></div>'}
         ${feeStats.pausedN > 0 ? `<div class="drawer-paused-strip">
           <span class="drawer-paused-label">涉及发售搁置（${feeStats.pausedN} 宗）</span>
           <div class="drawer-paused-links">
