@@ -7149,8 +7149,10 @@
   }
 
   function buildVerifiedOceanVivo(c,docs){
-    const cl="YS-20261102-32f4f29d41c2", upd="YS-20261120-d55b54403fab", delay="YS-20261029-d6852276fdec",dt="2026-11-20";
-    if(c.stage?.status!=="active"||c.stage?.date!==dt||c.stage?.eventKind!=="supplement"||[cl,upd,delay].some(x=>docs?.[x]?.caseId!==c.id))return null;
+    const cl="YS-20261102-32f4f29d41c2", upd="YS-20261120-d55b54403fab", delay="YS-20261029-d6852276fdec",latest="YS-20261130-01748-precondition-extension", dt=c.stage?.date;
+    if(c.stage?.status!=="active"||!["2026-11-20","2026-11-30"].includes(dt)||c.stage?.eventKind!=="supplement"||[cl,upd,delay].some(x=>docs?.[x]?.caseId!==c.id))return null;
+    const extended=dt==="2026-11-30";
+    if(extended&&(docs?.[latest]?.caseId!==c.id||docs?.[latest]?.date!==dt||!c.processEvents?.some(e=>e.date===dt&&e.kind==="supplement"&&e.state==="actual"&&e.evidence?.documentId===latest)))return null;
     const term=(k,v)=>c.terms?.some(t=>t.key===k&&t.value===v);
     if(!term("side_purchase_shares",32354686)||!term("post_side_purchase_pct",28.07)||!term("offer_shares",316501343)||!term("offer_price",2.21)||!term("offer_cash_cap",699467968))return null;
     const left="陈延标",right="Ocean Vivo",badge="另购股份已交割 · 自愿要约待先决条件";
@@ -7165,8 +7167,8 @@
       caseArchetypeLabel:"另行购股及拟自愿全面现金要约",caseModalityShortLabel:"现金",before:{title:"另行购股协议",nodes,equityLinks:[]},after:{title:"另购交割、余股待要约",nodes,equityLinks:[],outcomeBadge:badge},
       flows:[{id:"block",kind:"shares",direction:"ltr",fromLabel:left,toLabel:right,headline:"另行买卖 32,354,686 股已于 11 月 2 日交割"},{id:"offer",kind:"cash",direction:"ltr",fromLabel:right,toLabel:"适用余股股东",headline:"拟每股 2.21 港元现金收购余股",proposedOrTerminated:true}],
       annotations:[{tag:"①",title:"单独股份协议",body:"Ocean Vivo 于 11 月 2 日完成向陈延标另行购股，与一致行动人合计持有 123,498,657 股，约占当时已发行股份 28.07%。"},
-      {tag:"②",title:"自愿全面现金要约",body:"余股拟覆盖 316,501,343 股。按每股 2.21 港元、全数接纳及股本不变，现金上限约 7.0 亿港元。11 月 20 日公告委任独立财务顾问。"}],
-      evidenceLinks:[{documentId:cl,pages:[1,2],label:"联合公告：另行购股交割及余股规模"},{documentId:delay,pages:[2],label:"余股要约先决条件"},{documentId:upd,pages:[1],label:"独立财务顾问委任"}],compactSummary:"另购股份已交割 · 合持 28.07% · 余股要约待先决条件",topology};
+      {tag:"②",title:"自愿全面现金要约",body:"余股拟覆盖 316,501,343 股。按每股 2.21 港元、全数接纳及股本不变，现金上限约 7.0 亿港元。11 月 20 日公告委任独立财务顾问。"+(extended?" 复牌先决条件最后截止日已延至 12 月 30 日，股份仍停牌。":"")}],
+      evidenceLinks:[{documentId:cl,pages:[1,2],label:"联合公告：另行购股交割及余股规模"},{documentId:delay,pages:[2],label:"余股要约先决条件"},{documentId:upd,pages:[1],label:"独立财务顾问委任"},...(extended?[{documentId:latest,pages:[2],label:"联合公告：复牌先决条件延期至12月30日"}]:[])],compactSummary:"另购股份已交割 · 合持 28.07% · 余股要约待先决条件",topology};
   }
 
   function buildVerifiedZhidaHPlacement(c,docs) {
