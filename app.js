@@ -3945,13 +3945,22 @@ function p0SponsorFeeByInstitution(row, currency, institution) {
  return {...total,value:shares.reduce((s,x)=>s+x.value,0)/100,allocationBasis:basis};
 }
 function p0SponsorFeeBenchmark(rows,currency='HKD',institution=null) {
- const samples=[...new Map(rows.map(r=>[r.id,r])).values()].map(r=>institution?p0SponsorFeeByInstitution(r,currency,institution):p0ComparableSponsorFee(r,currency)).filter(Boolean);
+ const normalized=currency==='USD-equivalent';
+ const shown=normalized?'USD':currency;
+ const samples=[...new Map(rows.map(r=>[r.id,r])).values()].map(r=>{
+  const native=normalized?r.sponsorFee?.currency:currency;
+  const fee=institution?p0SponsorFeeByInstitution(r,native,institution):p0ComparableSponsorFee(r,native);
+  if(!fee||!normalized)return fee;
+  const rate=FEE_FX_TO_HKD[fee.currency];
+  return rate ? {...fee,value:fee.value*rate/USD_HKD_PEG,currency:'USD'} : null;
+ }).filter(Boolean);
  const values=samples.map(f=>f.value).sort((a,b)=>a-b),n=values.length;
  const statistic=n>=3?'median':n===2?'range':n===1?'single':'none';
  const label={median:'中位',range:'区间',single:'单笔',none:''}[statistic];
- const amount=n>=3?formatChineseUnitAmount(p0Quantile(values,.5),currency):n===2?`${formatChineseUnitAmount(values[0],currency)}–${formatChineseUnitAmount(values[1],currency).replace(currency+' ','')}`:n===1?formatChineseUnitAmount(values[0],currency):'—';
+ const mid=n?(values[Math.floor((n-1)/2)]+values[Math.floor(n/2)])/2:null;
+ const amount=n>=3?formatChineseUnitAmount(mid,shown):n===2?`${formatChineseUnitAmount(values[0],shown)}–${formatChineseUnitAmount(values[1],shown).replace(shown+' ','')}`:n===1?formatChineseUnitAmount(values[0],shown):'—';
  const compact=`${label?label+' ':''}${amount}`;
- return {currency,scope:institution?'institution':'engagement',count:n,splitCount:samples.filter(x=>x.allocationBasis&&x.allocationBasis!=='disclosed').length,statistic,median:n>=3?p0Quantile(values,.5):null,samples,compact,text:`${compact} · n=${n}`};
+ return {currency:shown,scope:institution?'institution':'engagement',count:n,total:n?values.reduce((a,b)=>a+b,0):null,splitCount:samples.filter(x=>x.allocationBasis&&x.allocationBasis!=='disclosed').length,statistic,median:mid,samples,compact,text:`${compact} · n=${n}`};
 }
 let feeSponsorFirms=null,feeSponsorFirmsLoad=null;
 function loadFeeSponsorFirms() {
@@ -4010,10 +4019,10 @@ function renderFeeBenchmarkStrip(all) {
  el.innerHTML=tiers.map(t=>{
   const subset=pool.filter(t.filter);
   const st=p0EffectiveCommissionStats(subset,basis);
-  const sponsorBenchmark=p0SponsorFeeBenchmark(subset,p0SponsorComparisonCurrency(),state.feeInstitution==='all'?null:state.feeInstitution);
+  const sponsorBenchmark=p0SponsorFeeBenchmark(subset,'USD-equivalent',state.feeInstitution==='all'?null:state.feeInstitution);
   const active=(t.key==='all'&&state.sizeBand==='all'&&!state.feeMin&&!state.feeMax)||(t.key!=='all'&&state.sizeBand===t.key&&!state.feeMin&&!state.feeMax);
   const subVolume=st.fixedN?`佣金 ${formatChineseUnitAmount(st.fixedComm,'HKD')} / 募资 ${formatChineseUnitAmount(st.fixedGross,'HKD')}`:(st.grossN?`总募资 ${formatChineseUnitAmount(st.totalGross,'HKD')}`:'—');
-  return `<button type="button" class="stat-cell is-clickable fee-tier-card${active?' is-active':''}" data-fee-tier="${t.key}" aria-pressed="${active}" title="有效佣金率 = 该档位所有项目佣金总和 ÷ 发行规模总和"><span class="stat-label">${t.label} <em>${subset.length} 宗</em></span><strong class="stat-val col-num">${st.effectiveFixedBps!==null?feePercent(st.effectiveFixedBps):'—'} <small>有效固定 · 上限 ${st.effectiveUpperBps!==null?feePercent(st.effectiveUpperBps):'—'}</small></strong><small class="stat-sub">${escapeHtml(subVolume)} · ${escapeHtml(sponsorBenchmark.currency)} ${sponsorBenchmark.scope==='institution'?'归属':'整单'}保荐费 ${escapeHtml(sponsorBenchmark.text)}</small></button>`;
+  return `<button type="button" class="stat-cell is-clickable fee-tier-card${active?' is-active':''}" data-fee-tier="${t.key}" aria-pressed="${active}" title="有效佣金率 = 该档位所有项目佣金总和 ÷ 发行规模总和"><span class="stat-label">${t.label} <em>${subset.length} 宗</em></span><strong class="stat-val col-num">${st.effectiveFixedBps!==null?feePercent(st.effectiveFixedBps):'—'} <small>有效固定 · 上限 ${st.effectiveUpperBps!==null?feePercent(st.effectiveUpperBps):'—'}</small></strong><small class="stat-sub">${escapeHtml(subVolume)} · ${sponsorBenchmark.scope==='institution'?'归属':'整单'}保荐费（折合 USD） ${escapeHtml(sponsorBenchmark.text)}</small></button>`;
  }).join('');
 }
 
@@ -4032,7 +4041,7 @@ function renderFeeScaleCurvePanel(all, rows = null) {
   return;
  }
  loadFeeSponsorFirms();
- const currency = p0SponsorComparisonCurrency();
+ const currency = 'USD-equivalent';
  const basis = state.shoeBasis || "offered";
  const listed = all.filter(r => r.route === "listed_offering");
  const activeRows = Array.isArray(rows) ? rows : filterFeeRoster(all, feeRosterCriteria());
@@ -4161,7 +4170,7 @@ function renderFeeScaleCurvePanel(all, rows = null) {
   const st = p0EffectiveCommissionStats(subset, basis);
   const effFix = st.effectiveFixedBps;
   const barW = effFix != null ? Math.min(100, Math.max(8, effFix / 320 * 100)) : 0;
-  const sponsorBenchmark = p0SponsorFeeBenchmark(subset, currency);
+  const sponsorBenchmark = p0SponsorFeeBenchmark(subset, currency, roleKey ? state.feeInstitution : null);
   const isRoleActive = Boolean(roleKey && state.feeSponsorRole === roleKey);
   const rowAttrs = [
    campKey ? `data-fee-camp="${escapeHtml(campKey)}"` : "",
@@ -4171,7 +4180,7 @@ function renderFeeScaleCurvePanel(all, rows = null) {
   return `<tr ${rowAttrs}>
    <th scope="row"><div class="fee-camp-row-title">${dotCls ? `<i class="fee-camp-dot ${dotCls}"></i>` : ""}<strong>${escapeHtml(label)}</strong></div><small>${subset.length} 宗 · 总募资 ${st.grossN ? formatChineseUnitAmount(st.totalGross, "HKD") : "—"}</small></th>
    <td class="col-num"><div class="fee-camp-bar-cell"><strong>${effFix != null ? feePercent(effFix) : "—"}</strong>${st.fixedN ? `<small class="fee-camp-comm-sub">佣金 ${escapeHtml(formatChineseUnitAmount(st.fixedComm, "HKD"))}</small>` : ""}<span class="fee-camp-bar" aria-hidden="true"><i class="${dotCls}" style="width:${barW.toFixed(1)}%"></i></span></div></td>
-   <td class="col-num"><span class="fee-camp-sp">${escapeHtml(sponsorBenchmark.compact)}</span><small class="fee-camp-sample">n=${sponsorBenchmark.count}</small></td>
+   <td class="col-num"><span class="fee-camp-sp">${escapeHtml(sponsorBenchmark.compact)}</span><small class="fee-camp-sample">${sponsorBenchmark.count} / ${subset.length} 宗</small></td>
   </tr>`;
  };
 
@@ -4184,7 +4193,7 @@ function renderFeeScaleCurvePanel(all, rows = null) {
   const soleRows = instPool.filter(r => feeSponsorRoleForRow(r, state.feeInstitution) === "sole");
   const leadRows = instPool.filter(r => feeSponsorRoleForRow(r, state.feeInstitution) === "joint_lead");
   const coRows = instPool.filter(r => feeSponsorRoleForRow(r, state.feeInstitution) === "joint_co");
-  rightPanelTitle = `${activeInstName || "已选机构"} · 保荐角色 · ${currency} 整单明确金额`;
+  rightPanelTitle = `${activeInstName || "已选机构"} · 保荐角色 · 折合 USD`;
   rightHeadCol = "机构角色 / 总募资";
   campTbodyHtml = [
    renderBreakdownRow("独家保荐", soleRows, { roleKey: "sole", dotCls: "is-role-sole" }),
@@ -4193,8 +4202,8 @@ function renderFeeScaleCurvePanel(all, rows = null) {
    renderBreakdownRow("该机构合计", instPool, { roleKey: "all" })
   ].join("");
  } else {
-  const camps = p0FeeSponsorCamps(listed);
-  rightPanelTitle = `保荐阵营 · ${currency} 整单明确金额`;
+  const camps = p0FeeSponsorCamps(activeRows.filter(r => r.route === 'listed_offering'));
+  rightPanelTitle = `保荐阵营 · 折合 USD`;
   rightHeadCol = "保荐阵营 / 总募资";
   campTbodyHtml = feeSponsorFirms
    ? camps.map(c => renderBreakdownRow(c.label, c.rows, { campKey: c.key })).join("")
@@ -4227,7 +4236,7 @@ function renderFeeScaleCurvePanel(all, rows = null) {
    <div class="fee-camp-panel">
     <h4>${escapeHtml(rightPanelTitle)}</h4>
     <table class="fee-camp-table">
-     <thead><tr><th scope="col">${escapeHtml(rightHeadCol)}</th><th scope="col" class="col-num">有效佣金率 (Σ佣/Σ募)</th><th scope="col" class="col-num">整单保荐费</th></tr></thead>
+     <thead><tr><th scope="col">${escapeHtml(rightHeadCol)}</th><th scope="col" class="col-num">有效佣金率 (Σ佣/Σ募)</th><th scope="col" class="col-num">${hasInstFilter?'归属':'整单'}保荐费</th></tr></thead>
      <tbody>${campTbodyHtml}</tbody>
     </table>
    </div>
