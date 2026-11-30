@@ -10923,6 +10923,8 @@
     // For ordinary Chapter 14A fallback cases, keep the source-backed text
     // rather than inventing a waiver, issuance, or post-closing capital structure.
     if (ordinaryConnectedFallback(txCase) || nonUnderwrittenRightsFallback(txCase)) return null;
+    // Without a case-specific diagram, the top-up atlas cannot establish an old-share sale.
+    if (detectArchetype(txCase) === "topup_placing") return null;
     return deriveDiagramFromCase(txCase);
   }
 
