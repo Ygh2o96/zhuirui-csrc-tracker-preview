@@ -4941,11 +4941,11 @@ function p0IssuerInternationalPlacing(roundId) {
  },new Map());
  const pairNote=x=>{
   const e=exactPairs.get(x.id);
-  return e?` <small>同一主体基石获配 ${escapeHtml(offeringNumber(e.cornerstoneShares))} 股 ${feeRosterSource(e.cornerstoneSource,"基石原件 ↗")}</small>`:'';
+  return e?` <small>同一主体基石获配 ${escapeHtml(offeringNumber(e.cornerstoneShares))} ${cornerstoneUnit(offer.unit)} ${feeRosterSource(e.cornerstoneSource,"基石原件 ↗")}</small>`:'';
  };
  const extra=(offer.issuerPlacementSourceNotes||[]).filter(n=>rows.some(x=>x.id===n.relatedPlacementId&&x.shares===n.disclosedShares)&&n.manager&&n.source&&n.fundSource&&Array.isArray(n.funds)&&n.funds.length);
  const foot=extra.map(n=>`<details class="deal-light-detail"><summary>受托披露 · ${escapeHtml(n.manager)}</summary><p>${escapeHtml(n.role)} · ${escapeHtml(offeringNumber(n.disclosedShares))} 股。${escapeHtml(n.channel)} ${feeRosterSource(n.source,"承配原件 ↗")}</p><p>${n.fundGroup ? escapeHtml(n.fundGroup)+" 子基金："+escapeHtml(n.funds.slice(0,-1).join("、"))+"；另有 "+escapeHtml(n.funds.at(-1)) : "披露基金："+escapeHtml(n.funds.join("、"))}。${feeRosterSource(n.fundSource,"基金名录 ↗")}</p></details>`).join('');
- return `<section class="deal-section" id="issuer-international-placing"><details class="deal-light-detail"><summary>国际配售 · 另列承配 ${rows.length} 笔</summary><ul>${rows.map(x=>`<li>${escapeHtml(x.displayName)} · ${escapeHtml(offeringNumber(x.shares))} 股 · <strong>${escapeHtml(formatChineseUnitAmount(Number(x.amountHkd),"HKD"))}</strong> ${feeRosterSource(x.source,"配发原件 ↗")}${pairNote(x)}</li>`).join('')}</ul>${foot}</details></section>`;
+ return `<section class="deal-section" id="issuer-international-placing"><details class="deal-light-detail"><summary>国际配售 · 另列承配 ${rows.length} 笔</summary><ul>${rows.map(x=>`<li>${escapeHtml(x.displayName)} · ${escapeHtml(offeringNumber(x.shares))} ${cornerstoneUnit(offer.unit)} · <strong>${escapeHtml(formatChineseUnitAmount(Number(x.amountHkd),"HKD"))}</strong> ${feeRosterSource(x.source,"配发原件 ↗")}${pairNote(x)}</li>`).join('')}</ul>${foot}</details></section>`;
 }
 
 function p0CornerstoneOnlyDossier(offer){
@@ -6073,7 +6073,7 @@ function renderCornerstoneAdditionalPlacing(allocations, roundId, profileId, rou
     .filter(x => x && Number.isSafeInteger(x.shares) && x.shares > 0 && Number.isFinite(Number(x.amountHkd)) && Number(x.amountHkd) > 0 && x.source);
   if (!entries.length) return "";
   return `<details class="cs-acct-fold"><summary>另获国际配售</summary><ul>${entries.map(x =>
-    `<li>${escapeHtml(x.displayName || x.legalName)} · ${escapeHtml(offeringNumber(x.shares))} 股 · ${escapeHtml(formatChineseUnitAmount(Number(x.amountHkd), "HKD"))} ${feeRosterSource(x.source, "配发原件 ↗")}</li>`
+    `<li>${escapeHtml(x.displayName || x.legalName)} · ${escapeHtml(offeringNumber(x.shares))} ${cornerstoneUnit(x.unit)} · ${escapeHtml(formatChineseUnitAmount(Number(x.amountHkd), "HKD"))} ${feeRosterSource(x.source, "配发原件 ↗")}</li>`
   ).join("")}</ul></details>`;
 }
 
