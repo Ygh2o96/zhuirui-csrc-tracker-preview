@@ -9097,7 +9097,7 @@ function transactionMatchesCategory(row, cat) {
       return c === cat;
   }
 }
-const FIRST_BATCH_PENDING_DIAGRAMS = new Set(["HK-00931-20260814-wellfire-subscription"]);
+const FIRST_BATCH_PENDING_DIAGRAMS = new Set([]);
 const TX_LEAD_IB_ROLES = new Set(["Sponsor", "FA", "RestructuringFA", "PlacingAgent", "Underwriter"]);
 const transactionIsLeadIB = m => TX_LEAD_IB_ROLES.has(m.role) && m.service !== "listing_rules_forecast_due_enquiry";
 const TX_ROLE_SORT_RANK = {
