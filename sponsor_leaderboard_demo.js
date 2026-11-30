@@ -3363,6 +3363,7 @@ function projectLine(fact) {
       ? `<button type="button" class="deal-jump-btn" data-open-regulatory="${escapeHtml(fact.issuerId)}">监管档案 →</button>`
       : "";
   const dealContextLine = (() => {
+    if (fact.issuerListingDecision) return `${fact.issuerListingDecision.decisionDate} · ${fact.issuerListingDecision.labelZh}`;
     if (fact.hkexStage === "listed") {
       const mcapVal = isNumber(fact.listingMarketCapHkdBn) && fact.listingMarketCapHkdBn > 0
         ? fact.listingMarketCapHkdBn
@@ -3387,7 +3388,7 @@ function projectLine(fact) {
     <small class="deal-context-line">${escapeHtml(dealContextLine)}</small>
     ${matchedFeeSummary ? `<small class="deal-fee-badge${matchedRound?.route === "paused_offer" ? " is-paused" : ""}">${escapeHtml(matchedFeeSummary)}</small>` : ""}
     <small>
-      ${escapeHtml(fact.applicationStatusLabelZh || fact.hkexPublicStatus || "未见港交所申请状态")}${fact.hkexReturnedApplication?.date ? " · " + escapeHtml(fact.hkexReturnedApplication.date) : ""} · 备案 ${escapeHtml(fact.statusLabelZh || fact.status || "待核")} · ${escapeHtml(displayIssuerTypeLabel(fact.issuerType) || "类型待核")} ·
+      ${escapeHtml(fact.applicationStatusLabelZh || fact.hkexPublicStatus || "未见港交所申请状态")}${fact.hkexReturnedApplication?.date ? " · " + escapeHtml(fact.hkexReturnedApplication.date) : ""} · ${fact.issuerListingDecision ? "历史备案" : "备案"} ${escapeHtml(fact.statusLabelZh || fact.status || "待核")} · ${escapeHtml(displayIssuerTypeLabel(fact.issuerType) || "类型待核")} ·
       首次 A1 ${escapeHtml(formatDate(fact.a1Date))}${fact.currentA1Date && fact.currentA1Date !== fact.a1Date ? ` · 最近 A1 ${escapeHtml(fact.currentA1Date)}` : ""} · ${fact.noticeDateBasis === "reverse_takeover_signature_date" ? "反向收购备案通知" : fact.noticeSupersededByCurrentFiling ? "历史通知 / Historical notice" : "通知"} ${fact.noticeDate ? escapeHtml(formatDate(fact.noticeDate)) : fact.csrcFilingRequired === false ? "无需备案" : "未见备案通知书"}${listingDateText}
     </small>
     <small>本行计入的保荐机构 · ${escapeHtml((fact.sourceSponsorLegalNames || fact.sponsorLegalNames || []).join(" / ") || fact.sponsorLegalName)}</small>
@@ -3957,7 +3958,8 @@ async function loadData() {
     return normalizedNature !== firm.sponsorNature ? { ...firm, sponsorNature: normalizedNature } : firm;
   });
   const basePayload = normalizedFirms.some((f, i) => f !== payload.firms[i]) ? { ...payload, firms: normalizedFirms } : payload;
-  state.data = applySharedVerifiedKuxinHearing(applySharedConfirmedIntroduction(applySharedConfirmedListing(basePayload)));
+  const reconciledPayload = applySharedVerifiedKuxinHearing(applySharedConfirmedIntroduction(applySharedConfirmedListing(basePayload)));
+  state.data = typeof applyIssuerListingDecisionsToSponsor === "function" ? applyIssuerListingDecisionsToSponsor(reconciledPayload) : reconciledPayload;
   ensureCsrcRecordsLoaded();
 }
 

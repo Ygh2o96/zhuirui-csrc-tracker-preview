@@ -110,6 +110,7 @@ const state = {
 };
 
 const statusLabels = {
+  issuer_terminated_listing: ["公司已终止赴港上市", "Hong Kong listing plan terminated by issuer"],
   notice_issued: ["已发通知书", "Notice issued"],
   regulator_opinion: ["征询监管意见中", "Regulator opinion"],
   supplement_requested: ["补充材料", "Supplement requested"],
@@ -446,6 +447,52 @@ function formatPending() {
 
 function isAhCandidate(record) {
   return Boolean(record.isAH) || Boolean(record.aShareCode) || String(record.aShareStatus || "").includes("A-share listed");
+}
+
+// Issuer decisions are a separate source from the historical HKEX and CSRC status.
+const issuerListingDecisionFacts = [{"issuerId":"zhe jiang hai liang co., ltd.","name":"ZHE JIANG HAI LIANG CO., LTD.","aShareCode":"002203","currentA1Date":"2026-08-30","kind":"issuer_board_terminated_h_share_listing","decisionDate":"2026-11-26","announcedDate":"2026-11-27","documentNumber":"2026-094","labelZh":"公司已终止赴港上市","labelEn":"Hong Kong listing plan terminated by issuer","url":"https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2026/2026-11/2026-11-27/12726991.PDF#page=1"}];
+function matchingIssuerListingDecision(row, isSponsorFact = false) {
+ return issuerListingDecisionFacts.find(f =>
+   (isSponsorFact ? row.issuerId : row.id) === f.issuerId && row.issuerName === f.name &&
+   (isSponsorFact || row.aShareCode === f.aShareCode) && row.currentA1Date === f.currentA1Date &&
+   !row.hkexListingDate && !row.listingDate && !row.hkexListingStockCode &&
+   !(row.hkexLatestDocumentDate > f.announcedDate));
+}
+function withIssuerListingDecisionSource(row, f) {
+ const existing = row.sourceLinks || [];
+ return existing.some(s => s.url === f.url) ? existing : [...existing, {label:"公司公告：终止赴港上市", url:f.url}];
+}
+function applyIssuerListingDecisions(payload) {
+ if (!Array.isArray(payload?.records)) return payload;
+ const changed = [];
+ const records = payload.records.map(row => {
+   const f = matchingIssuerListingDecision(row);
+   if (!f || row.practicalStage !== "applying" || row.issuerListingDecision?.documentNumber === f.documentNumber) return row;
+   changed.push(row);
+   return {...row, issuerListingDecision:f, priorCsrcStatus:row.status, status:"issuer_terminated_listing",
+     practicalStage:"other", hkexApplicationStatusGroup:"inactive", hkexApplicationStatusLabelZh:f.labelZh,
+     applicationPipelineEligible:false, sourceLinks:withIssuerListingDecisionSource(row,f)};
+ });
+ if (!changed.length) return payload;
+ const s = payload.summary || {};
+ const counts = {...s.statusCounts};
+ for (const row of changed) if (Number.isFinite(counts[row.status])) counts[row.status]--;
+ counts.issuer_terminated_listing = (counts.issuer_terminated_listing || 0) + changed.length;
+ let summary = {...s,statusCounts:counts};
+ if (s.practicalStageCounts) summary.practicalStageCounts = {...s.practicalStageCounts,
+   applying:s.practicalStageCounts.applying - changed.length, other:s.practicalStageCounts.other + changed.length};
+ if (Number.isFinite(s.regulatorOpinion)) summary.regulatorOpinion -= changed.filter(r=>r.status==="regulator_opinion").length;
+ return {...payload,records,summary};
+}
+function applyIssuerListingDecisionsToSponsor(payload) {
+ if (!Array.isArray(payload?.projectFacts)) return payload;
+ const projectFacts = payload.projectFacts.map(row => {
+   const f = matchingIssuerListingDecision(row,true);
+   if (!f || row.hkexStage !== "applying" || row.issuerListingDecision?.documentNumber === f.documentNumber) return row;
+   return {...row, issuerListingDecision:f, hkexStage:"other", applicationStatusGroup:"inactive",
+     applicationStatusLabelZh:f.labelZh, sourceLinks:withIssuerListingDecisionSource(row,f)};
+ });
+ return projectFacts.some((row,i) => row !== payload.projectFacts[i]) ? {...payload,projectFacts} : payload;
 }
 
 function isHkexListed(record) {
@@ -2976,6 +3023,7 @@ const offeringNoticeEvidence = [
 ];
 
 function currentOfferingNotice(record) {
+  if (record.issuerListingDecision) return null;
   if (record.hkexListingDate || record.practicalStage === "listed" ||
       /^(listed|withdrawn|rejected|returned)$/i.test(record.hkexPublicStatus || "") ||
       /^(listed|withdrawn|rejected|returned)$/.test(record.hkexApplicationStatusGroup || "")) return null;
@@ -6900,6 +6948,8 @@ function renderHkexPostings(record) {
 }
 
 function renderHkexStatusEvidence(record) {
+  const decision = record.issuerListingDecision;
+  if (decision) return `<p>${escapeHtml(decision.decisionDate)} · ${escapeHtml(decision.labelZh)} · <a href="${escapeHtml(decision.url)}" target="_blank" rel="noreferrer">公司公告 ${escapeHtml(decision.documentNumber)} ↗</a></p>`;
   if (record.hkexReturnedApplication) return `<p>港交所于 ${escapeHtml(record.hkexReturnedApplication.date)} 发回本次上市申请。<a href="https://www1.hkexnews.hk/ncms/json/eds/appreturned_sehk_e.json" target="_blank" rel="noreferrer">港交所已发回申请名单</a></p>`;
   if (record.hkexApplicationProofEvidence) return `<p>港交所曾于 ${escapeHtml(record.hkexApplicationProofEvidence.date)} 刊发申请版本。当前名册未列示本次申请状态。</p>`;
   return "";
@@ -6991,7 +7041,7 @@ function renderListingCell(record, showStockCode = true) {
     return `<span class="date-primary">${formatDate(listingDate)}</span><span class="date-secondary">RTO完成 Completed</span>${secondaryHtml}`;
   }
   if (!showStockCode) return formatDate(listingDate);
-  if (!listingDate && record.hkexPublicStatus === "Active") return "尚无本次上市日";
+  if (!listingDate && !record.issuerListingDecision && record.hkexPublicStatus === "Active") return "尚无本次上市日";
   return `<span class="date-primary">${formatDate(listingDate)}</span>${secondaryHtml}`;
 }
 
@@ -8478,7 +8528,7 @@ function latestHkexDoc(record) {
 
 function directoryActivityDate(record) {
   const doc = latestHkexDoc(record);
-  return [record.hkexLatestDocumentDate, doc.date, record.currentA1Date, listingOrCompletionDate(record), record.noticeDate, record.a1Date].filter(Boolean).sort().pop() || "";
+  return [record.issuerListingDecision?.announcedDate, record.hkexLatestDocumentDate, doc.date, record.currentA1Date, listingOrCompletionDate(record), record.noticeDate, record.a1Date].filter(Boolean).sort().pop() || "";
 }
 
 function directoryRecent30Cutoff() {
@@ -10416,7 +10466,7 @@ async function loadData() {
     return response.json();
   };
   const [tracker, fees, dossiers, transactions, roster] = await Promise.allSettled([read(DATA_URL), read(OFFERING_FEES_URL), read(OFFERING_DOSSIERS_URL), read(TRANSACTION_CASES_URL), read(FEE_ROSTER_URL)]);
-  state.data = tracker.status === "fulfilled" ? applyVerifiedKuxinHearing(applyIssuerDisclosedRegulatoryFact(applyConfirmedIntroductionListing(applyPublishedListingFact(applyVerifiedReceiptCycles(tracker.value))))) : emptyPayload(`无法读取 ${DATA_URL}，请检查本地 server。`);
+  state.data = tracker.status === "fulfilled" ? applyIssuerListingDecisions(applyVerifiedKuxinHearing(applyIssuerDisclosedRegulatoryFact(applyConfirmedIntroductionListing(applyPublishedListingFact(applyVerifiedReceiptCycles(tracker.value)))))) : emptyPayload(`无法读取 ${DATA_URL}，请检查本地 server。`);
   if (typeof window !== "undefined") window.__yingsightCsrcRecords = state.data.records || [];
   state.feeData = fees.status === "fulfilled" ? fees.value : null;
   state.feeRosterData = roster.status === "fulfilled" ? roster.value : null;
