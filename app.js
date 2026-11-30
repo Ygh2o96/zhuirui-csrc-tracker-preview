@@ -9097,7 +9097,7 @@ function transactionMatchesCategory(row, cat) {
       return c === cat;
   }
 }
-const FIRST_BATCH_PENDING_DIAGRAMS = new Set([]);
+const FIRST_BATCH_PENDING_DIAGRAMS = new Set(["HK-08412-20261126-qi-new-share-subscription","HK-02012-20251221-specific-mandate-placing","HK-09639-20261028-general-mandate-placing","HK-00931-20260814-wellfire-subscription","HK-00858-20261030-usmart-placing"]);
 const TX_LEAD_IB_ROLES = new Set(["Sponsor", "FA", "RestructuringFA", "PlacingAgent", "Underwriter"]);
 const transactionIsLeadIB = m => TX_LEAD_IB_ROLES.has(m.role) && m.service !== "listing_rules_forecast_due_enquiry";
 const TX_ROLE_SORT_RANK = {
