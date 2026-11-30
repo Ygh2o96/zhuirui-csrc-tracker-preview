@@ -3905,6 +3905,10 @@
     },
 
     "HK-02885-20261109-liye": function (txCase) {
+      const composite = (txCase.events || []).some(e => e.kind === "composite_dispatch" && e.state === "actual");
+      const closed = (txCase.events || []).some(e => ["offer_close", "final_closing", "close_of_offer"].includes(e.kind) && e.state === "actual");
+      const offerStage = closed ? "要约已截止" : composite ? "要约开放接纳" : "待综合文件";
+      const stageNote = closed ? "要约已截止，最终结果见时间线。" : composite ? "11月30日已寄发综合文件并开放接纳；预计12月21日16:00截止。" : "待寄发综合要约文件。";
       return {
         id: txCase.id,
         caseId: txCase.id,
@@ -3920,14 +3924,14 @@
         before: {
           title: "交易前股权架构",
           nodes: [
-            { id: "seller", role: "seller", name: "Peiport Alpha Limited", sublabel: "原控股股东 · 出售方", badge: "出让 70%", tier: 0 },
-            { id: "public", role: "public", name: "其余独立股东", sublabel: "含 2,000万股不接纳承诺", badge: "要约范围 30%", tier: 0 },
+            { id: "seller", role: "seller", name: "Peiport Alpha Limited", sublabel: "原持 75% · 出让 70%", badge: "原持 3.00亿股", tier: 0 },
+            { id: "public", role: "public", name: "其余独立股东", sublabel: "交割前公众持股", badge: "25%", tier: 0 },
             { id: "listed", role: "listed", name: "彼岸控股", code: "02885.HK", sublabel: "港交所主板上市主体", tier: 1 },
             { id: "buyer", role: "buyer", name: "香港立业集团有限公司", sublabel: "外部收购方 · 强制要约人", badge: "拟入主 70%", tier: 2 },
           ],
           equityLinks: [
-            { from: "seller", to: "listed", label: "70%（2.80亿股）", pct: 70, style: "solid" },
-            { from: "public", to: "listed", label: "30%（1.20亿股）", pct: 30, style: "dashed" },
+            { from: "seller", to: "listed", label: "75%（3.00亿股）", pct: 75, style: "solid" },
+            { from: "public", to: "listed", label: "25%（1.00亿股）", pct: 25, style: "dashed" },
           ],
         },
         flows: [
@@ -3969,20 +3973,20 @@
           title: "交割后股权架构",
           nodes: [
             { id: "buyer_after", role: "buyer", name: "香港立业集团有限公司", sublabel: "新任控股股东", badge: "控股权已交割", tier: 0 },
-            { id: "public_after", role: "public", name: "公众及不接纳承诺股东", sublabel: "含 2,000万股不接纳承诺", badge: "待综合文件", tier: 0 },
+            { id: "public_after", role: "public", name: "公众及不接纳承诺股东", sublabel: "公众 25% · 卖方余股 5%", badge: offerStage, tier: 0 },
             { id: "listed_after", role: "listed", name: "彼岸控股", code: "02885.HK", sublabel: "港交所主板维持上市", tier: 1 },
           ],
           equityLinks: [
-            { from: "buyer_after", to: "listed_after", label: "≥ 70% 控股权", pct: 70, style: "solid" },
-            { from: "public_after", to: "listed_after", label: "≤ 30% 余下股份", pct: 30, style: "dashed" },
+            { from: "buyer_after", to: "listed_after", label: "70%（要约结果前）", pct: 70, style: "solid" },
+            { from: "public_after", to: "listed_after", label: "30%（25%公众＋5%卖方）", pct: 30, style: "dashed" },
           ],
-          outcomeBadge: "立业集团 ≥70% 控股 · 维持上市",
+          outcomeBadge: "控股交易交割时：立业 70%",
         },
         annotations: [
           { tag: "①", title: "买方、卖方与标的", body: "香港立业集团有限公司向 Peiport Alpha Limited 收购彼岸控股（02885.HK）70% 股权（2.80亿股），随后向余下股东提全面要约。", ruleCode: null },
           { tag: "②", title: "两步现金对价", body: "控股权对价 HKD 2.338亿（每股 HKD 0.835）；余下 1.20亿股要约总值 HKD 1.002亿，扣 2,000万股不接纳承诺后最高现金 HKD 8,350万。", ruleCode: null },
           { tag: "③", title: "监管规则与中介", body: "收购 70% 触发《收购守则》Rule 26.1 强制无条件现金要约；申万宏源融资任要约方 FA，Austrax Capital 任独董会 IFA。", ruleCode: "TC:26.1" },
-          { tag: "④", title: "审批与交割状态", body: "2026-11-09 首次公告，2026-11-16 控股权已交割；目前处于待寄发综合要约文件阶段。", ruleCode: null },
+          { tag: "④", title: "审批与交割状态", body: `11月9日首次公告；11月16日控股权已交割。${stageNote}`, ruleCode: null },
         ],
         topology: buildOfferTopology({
           status: txCase.stage?.status || "active",
@@ -3995,12 +3999,12 @@
           sellerName: "Peiport Alpha",
           sellerSub: "原控股股东 · 卖方",
           publicName: "其余独立股东",
-          publicSub: "含 2,000万股不接纳承诺",
+          publicSub: "交割前公众持股",
           listedName: "彼岸控股",
           code: "02885.HK",
           listedSub: "港交所主板上市主体",
-          beforeSellerPct: "70% · 2.80亿股",
-          beforePublicPct: "30% · 1.20亿股",
+          beforeSellerPct: "75% · 3.00亿股",
+          beforePublicPct: "25% · 1.00亿股",
           step1CashLabel: "现金 HKD 2.338亿 购 70%",
           step1CashSub: "HKD 0.835/股 · 11-16 已交割",
           step1SharesLabel: "70%股",
@@ -4008,11 +4012,11 @@
           step2MgoSub: "1.20亿股总值 HKD 1.002亿 · 扣 2,000万股承诺后最高现金 HKD 8,350万",
           afterBuyerSub: "控股权已交割",
           afterPublicName: "公众及不接纳股东",
-          afterPublicSub: "待综合要约文件",
+          afterPublicSub: `公众 25% · 卖方余股 5% · ${offerStage}`,
           afterListedSub: "港交所主板维持上市",
-          afterBuyerPct: "≥70% 控股权",
-          afterPublicPct: "≤30% 余下股份",
-          outcomeBadge: "立业集团 ≥70% 控股 · 维持上市",
+          afterBuyerPct: "70% · 2.80亿股",
+          afterPublicPct: "30% · 1.20亿股",
+          outcomeBadge: "控股交易交割时：立业 70%",
         }),
       };
     },
