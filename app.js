@@ -3621,7 +3621,9 @@ function p0PoolSponsorFeeMedian(rows) {
  const [cur, vals] = [...srcMap.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))[0];
  return formatChineseUnitAmount(p0Quantile(vals, 0.5), cur);
 }
-const FEE_FX_TO_HKD = { HKD: 1, USD: 7.8, CNY: 1.08, RMB: 1.08 };
+// Fixed comparison rates; preserve issuer-disclosed native amounts and transaction FX.
+const USD_HKD_PEG = 7.80;
+const FEE_FX_TO_HKD = Object.freeze({ HKD: 1, USD: USD_HKD_PEG, CNY: 1.08, RMB: 1.08 });
 function p0DealSponsorFeeHkd(row) {
  if (!row) return { hkd: null, raw: null, confirmed: false };
  const sp = p0EffectiveSponsorFee(row);
@@ -4593,7 +4595,7 @@ function handleFeeRosterClick(event) {
 }
 
 if (typeof window !== "undefined") {
-  window.YingSightOfferingFees=Object.freeze({schemaVersion:3,
+  window.YingSightOfferingFees=Object.freeze({schemaVersion:3,fxToHkd:FEE_FX_TO_HKD,
     getRows:()=>structuredClone(eligibleFeeRoster()),
     select:criteria=>structuredClone(filterFeeRoster(eligibleFeeRoster(),criteria)),
     getDisclosure:roundId=>structuredClone(eligibleOfferingFees().find(f=>f.roundId===roundId)||null),
@@ -5453,7 +5455,7 @@ function computeCornerstoneProfilesRaw(coverage = eligibleCornerstoneCoverage())
 }
 
 
-const CS_HKD_PER_USD = 7.78;
+const CS_HKD_PER_USD = USD_HKD_PEG;
 const CS_PAGE_SIZE = 40;
 const csQuoteStore = new Map();
 let csQuotesFetchPromise = null;
@@ -6105,7 +6107,7 @@ function renderCornerstones() {
 
   const metaEl = document.getElementById("csCoverageMeta");
   if (metaEl) {
-    metaEl.textContent = `覆盖 ${coverage.length} 宗新股（有基石 ${known} 宗 · 无基石 ${none} 宗）· 回报按各笔适用的禁售期限封顶 · 汇率 US$1=HK$${CS_HKD_PER_USD}`;
+    metaEl.textContent = `覆盖 ${coverage.length} 宗新股（有基石 ${known} 宗 · 无基石 ${none} 宗）· 回报按各笔适用的禁售期限封顶 · 汇率 US$1=HK$${CS_HKD_PER_USD.toFixed(2)}`;
   }
 
   // Compute market-wide ticket distribution & lockup-capped return summary

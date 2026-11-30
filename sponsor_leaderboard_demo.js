@@ -639,7 +639,7 @@ function timingSample(record, metric, field, currentReceiptField, stage, listing
 }
 // END shared tracker timing
 
-const ECON_FX_TO_HKD = { HKD: 1, USD: 7.8, CNY: 1.08 };
+const ECON_FX_TO_HKD = window.YingSightOfferingFees?.fxToHkd || Object.freeze({HKD:1});
 const FA_ELIGIBLE_TX_ROLES = new Set(["FA", "PlacingAgent", "Underwriter", "Sponsor", "RestructuringFA"]);
 const TX_FIRM_AFFILIATE_ALIASES = {
   "thehongkongandshanghaibankingcorporationlimited": "hsbc",
@@ -2600,7 +2600,7 @@ function renderDrawerInsights(row) {
           <div><span>有效最高总费率</span><strong>${escapeHtml(formatFeeBps(feeStats.effectiveUpperBps ?? feeStats.upperMedianBps))}</strong></div>
         </div>
         ${rolePills ? `<div class="drawer-role-jumps" aria-label="按保荐席位切至费用页">${rolePills}</div>` : ""}
-        <div class="drawer-fee-sponsor-bar" title="统一折算美元：1 USD = 7.80 HKD；1 CNY = 1.08 HKD">
+        <div class="drawer-fee-sponsor-bar" title="港元按 1 USD = ${ECON_FX_TO_HKD.USD?.toFixed(2) || '—'} HKD；人民币按比较汇率 1 CNY = ${ECON_FX_TO_HKD.CNY?.toFixed(2) || '—'} HKD">
           <span>归属保荐费 · 折合 USD${feeStats.attributedFees.splitCount ? ` · 含均分 ${compactNumber(feeStats.attributedFees.splitCount,0)} 宗` : ""}</span>
           <strong>${feeStats.attributedFeeN ? escapeHtml(`${formatSponsorFeeMoney(feeStats.attributedFees.total,"USD")}${feeStats.attributedFeeN>1 ? ` · 中位 ${formatSponsorFeeMoney(feeStats.attributedFees.median,"USD")}` : ""}`) : "待核"}</strong>
         </div>
