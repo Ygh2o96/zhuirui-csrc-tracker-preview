@@ -9395,13 +9395,19 @@ function transactionDecimalDigits(value) {
 function transactionExactAmount(term, minimum = 0) {
   const decimals = Math.max(transactionDecimalDigits(term.value), minimum);
   const prefix = `${term.approximate ? "约 " : ""}${term.currency ? term.currency + " " : ""}`;
-  return `${prefix}${term.value.toLocaleString("en-US", {minimumFractionDigits:minimum,maximumFractionDigits:decimals})}${["per_share", "price_per_share"].includes(term.unit) ? "/股" : term.unit === "shares" ? " 股" : ""}`;
+  return `${prefix}${term.value.toLocaleString("en-US", {minimumFractionDigits:minimum,maximumFractionDigits:decimals})}${["per_share", "price_per_share", "price"].includes(term.unit) ? "/股" : term.unit === "shares" ? " 股" : ""}`;
 }
 function transactionAmount(term) {
+  if (term?.unit === "date") {
+    const v = term.value;
+    if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return "—";
+    const d = new Date(v + "T00:00:00Z");
+    return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === v ? v : "—";
+  }
   if (!term || !Number.isFinite(term.value)) return "—";
   if (term.unit === "ratio") return term.value.toFixed(term.precision) + " : 1";
   if (term.unit === "percent") return term.value.toFixed(term.precision) + "%";
-  if (["per_share", "price_per_share"].includes(term.unit)) return transactionExactAmount(term, 2);
+  if (["per_share", "price_per_share", "price"].includes(term.unit)) return transactionExactAmount(term, 2);
   if (["money", "shares"].includes(term.unit)) {
     const n = Math.abs(term.value);
     if (n < 1e4) return transactionExactAmount(term);
@@ -9412,10 +9418,10 @@ function transactionAmount(term) {
   return `${term.value.toLocaleString("en-US",{minimumFractionDigits:term.precision,maximumFractionDigits:term.precision})}${term.unit === "shares" ? " 股" : ""}`;
 }
 function transactionDisplayAmount(term) {
-  if (!term || !Number.isFinite(term.value)) return "—";
   const text = transactionAmount(term);
-  if (!["money","shares","per_share","price_per_share"].includes(term.unit)) return escapeHtml(text);
-  return `<span class="amt-cn" title="${escapeHtml(transactionExactAmount(term, ["per_share","price_per_share"].includes(term.unit) || !Number.isInteger(term.value) ? 2 : 0))}">${escapeHtml(text)}</span>`;
+  if (text === "—") return text;
+  if (!["money","shares","per_share","price_per_share","price"].includes(term.unit)) return escapeHtml(text);
+  return `<span class="amt-cn" title="${escapeHtml(transactionExactAmount(term, ["per_share","price_per_share","price"].includes(term.unit) || !Number.isInteger(term.value) ? 2 : 0))}">${escapeHtml(text)}</span>`;
 }
 function transactionTerm(row, key) { return (row.terms || []).find(t => t.key === key); }
 function transactionHeadlineTerm(row) {
