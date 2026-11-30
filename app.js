@@ -8261,7 +8261,7 @@ function renderDetail(record) {
       </div>
       <div class="detail-header-actions">
         ${matchedRound ? `<a class="dossier-jump-btn" href="${escapeHtml(p0DossierUrl(matchedRound.id))}" data-global-round="${escapeHtml(matchedRound.id)}">${matchedRound.route === "paused_offer" ? "搁置发售档案" : "发行与费用档案"} (${escapeHtml(matchedRound.code)}) →</a>` : ""}
-        ${matchedTx ? `<a class="dossier-jump-btn is-tx" href="${escapeHtml(transactionUrl(matchedTx.id))}" data-global-tx="${escapeHtml(matchedTx.id)}">${record.specialListingRoute === "rto" ? "RTO 反向收购先例拆解" : "交易与重组先例"} →</a>` : ""}
+        ${matchedTx ? `<a class="dossier-jump-btn is-tx" href="${escapeHtml(transactionUrl(matchedTx.id))}" data-global-tx="${escapeHtml(matchedTx.id)}">交易先例 →</a>` : ""}
       </div>
     </div>
     ${p0RegulatoryTimeline(record.id, { includeLiveTail: true, compactHeader: true })}
@@ -8603,7 +8603,7 @@ function renderDirectory() {
     ].filter(Boolean).join("");
     const crossLinks = [
       matchedRound ? `<button type="button" class="cross-link-chip${matchedRound.route === "paused_offer" ? " is-paused" : matchedRound.route === "bookbuilding" ? " is-live" : ""}" data-dir-round="${escapeHtml(matchedRound.id)}">${matchedRound.route === "bookbuilding" ? "招股档案" : matchedRound.route === "paused_offer" ? "搁置档案" : "费用档案"} ↗</button>` : "",
-      matchedTx ? `<button type="button" class="cross-link-chip is-tx" data-dir-tx="${escapeHtml(matchedTx.id)}">${spRoute === "rto" ? "RTO 拆解" : "重组先例"} ↗</button>` : ""
+      matchedTx ? `<button type="button" class="cross-link-chip is-tx" data-dir-tx="${escapeHtml(matchedTx.id)}">交易先例 ↗</button>` : ""
     ].filter(Boolean).join("");
 
     // Col 2: HKEX + CSRC unified status (zero empty holes)
@@ -9415,7 +9415,7 @@ function renderIssuerRelatedTransactions(issuerId) {
     return records.some(r => r.id === issuerId);
   });
   if (!cases.length) return "";
-  return `<div class="issuer-tx-crosslinks">${cases.map(c => `<a class="action-link-btn" href="${escapeHtml(transactionUrl(c.id))}" data-global-tx="${escapeHtml(c.id)}">关联并购／重组先例：${escapeHtml(c.name)} (${c.code}) · ${escapeHtml(c.mechanism)} ↗</a>`).join("")}</div>`;
+  return `<div class="issuer-tx-crosslinks">${cases.map(c => `<a class="action-link-btn" href="${escapeHtml(transactionUrl(c.id))}" data-global-tx="${escapeHtml(c.id)}">交易先例：${escapeHtml(c.name)} (${c.code}) · ${escapeHtml(c.mechanism)} ↗</a>`).join("")}</div>`;
 }
 function transactionSelection() {
   const valid = new Set((state.transactionData?.cases || []).map(r=>r.id));
