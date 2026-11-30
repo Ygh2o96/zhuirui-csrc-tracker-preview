@@ -6885,13 +6885,22 @@
 
   function buildEvidencedRightsIssue(c,docs) {
     const x=c.rightsExecution;
-    if(!x||!["excess","placement","best_efforts"].includes(x.method)||!docs?.[x.evidence?.documentId]||
+    if(!x||!["excess","placement","best_efforts","partial_backstop"].includes(x.method)||!docs?.[x.evidence?.documentId]||
        docs[x.evidence.documentId].caseId!==c.id||!x.evidence?.pages?.length) return null;
+    if(x.method==="partial_backstop"){
+      const source="YS-20261028-01029-2026102800043", update="YS-20261130-01029-2026113001405";
+      if(c.id!=="HK-01029-20261028-irc-partial-rights"||x.evidence.documentId!==source||
+         c.stage?.status!=="active"||c.stage?.date!=="2026-11-30"||c.stage?.eventKind!=="dispatch_extension"||
+         docs?.[update]?.caseId!==c.id||!c.processEvents?.some(e=>e.date===c.stage.date&&e.kind==="dispatch_extension"&&e.state==="actual"&&e.evidence?.documentId===update)||
+         !c.terms?.some(t=>t.key==="post_nonpublic_aggregate_cap_pct"&&t.value===75&&t.evidence?.documentId===source)||
+         !c.terms?.some(t=>t.key==="subscription_price"&&t.value===0.315&&t.currency==="HKD"&&t.evidence?.documentId===source)||
+         !c.mandates?.some(m=>m.role==="Underwriter"&&m.firm==="Axioma Capital FZE LLC"&&m.evidence?.documentId===source))return null;
+    }
     const price=c.terms?.find(t=>t.key==="subscription_price"&&t.currency==="HKD"&&t.value>0);
     if(!price||!c.stage?.label||!c.stage.date) return null;
     const s=c.stage.status, done=s==="closed"||s==="implemented", i=x.issuerLabel, sh="合資格股東";
-    const mode={excess:"非包銷 · 額外供股申請",placement:"非包銷 · 餘股盡力配售",best_efforts:"先補償配售 · 餘股盡力包銷"}[x.method];
-    const detail={excess:"剩餘股份可申請額外認購",placement:"未認購股份按盡力基準配售",best_efforts:"補償配售後的餘股按協議盡力包銷"}[x.method];
+    const mode={excess:"非包銷 · 額外供股申請",placement:"非包銷 · 餘股盡力配售",best_efforts:"先補償配售 · 餘股盡力包銷",partial_backstop:"补偿配售 · 有条件部分包销"}[x.method];
+    const detail={excess:"剩餘股份可申請額外認購",placement:"未認購股份按盡力基準配售",best_efforts:"補償配售後的餘股按協議盡力包銷",partial_backstop:"扩大后非公众合计持股上限75%"}[x.method];
     const badge=mode+" · "+c.stage.label;
     const term="每股 "+price.value.toString()+" 港元";
     const box=(id,panel,x,y,w,h,role,title,subtitle)=>({id,panel,x,y,w,h,role,title,subtitle});
@@ -6911,7 +6920,7 @@
       flows:[{id:"shares",kind:"shares",direction:"ltr",fromLabel:i,toLabel:sh,headline:"按配額發行供股股份",proposedOrTerminated:!done},
         {id:"cash",kind:"cash",direction:"rtl",fromLabel:sh,toLabel:i,headline:"實際認購額按"+term+"計",proposedOrTerminated:!done}],
       annotations:[{tag:"①",title:mode,body:c.mechanism},{tag:"②",title:"進度",body:c.stage.label+"（"+c.stage.date+"）"}],
-      evidenceLinks:[{documentId:x.evidence.documentId,pages:x.evidence.pages,label:"原件：供股方式與認購安排"}],
+      evidenceLinks:[{documentId:x.evidence.documentId,pages:x.evidence.pages,label:"原件：供股方式與認購安排"},...(x.method==="partial_backstop"?[{documentId:"YS-20261130-01029-2026113001405",pages:[1,2],label:"原件：通函及时间表延期"}]:[])],
       compactSummary:i+" · "+term+" · "+mode,topology};
   }
 
