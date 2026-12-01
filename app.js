@@ -1094,6 +1094,28 @@ const traditionalToSimplified = {
   "鴿": "鸽", "麵": "面", "臺": "台", "証": "证"
 };
 
+// Presentation only: the licensed entity, sponsor ID and ranking inputs stay unchanged.
+const guolianCapitalMarketName = "Guolian Securities International Capital Market Co., Limited";
+const guolianCapitalMarketEarlierLabel = "国联证券国际资本市场";
+const guolianCapitalMarketDisplay = "国联国际";
+
+function yingsightGuolianDisplay(name) {
+  const value = String(name || "").trim();
+  return value.toLowerCase() === guolianCapitalMarketName.toLowerCase() ||
+    value === guolianCapitalMarketEarlierLabel || value === "國聯證券國際資本市場"
+    ? guolianCapitalMarketDisplay : "";
+}
+
+function withSponsorRosterDisplay(roster) {
+  if (!Array.isArray(roster?.rows) || !Array.isArray(roster?.paused)) return roster;
+  function round(row) {
+    if (!row.institutions?.some(i => i.sponsorId === "guolian" && yingsightGuolianDisplay(i.legalName))) return row;
+    return { ...row, institutions: row.institutions.map(i => i.sponsorId === "guolian" && yingsightGuolianDisplay(i.legalName)
+      ? { ...i, displayName: guolianCapitalMarketDisplay } : i) };
+  }
+  return { ...roster, rows: roster.rows.map(round), paused: roster.paused.map(round) };
+}
+
 const sponsorShortNameCache = new Map();
 
 function sponsorShortName(name) {
@@ -1103,7 +1125,7 @@ function sponsorShortName(name) {
   if (cached !== undefined) return cached;
   const registered = state.data?.meta?.sponsorEntities?.[raw];
   const matched = sponsorDisplayRules.find((rule) => rule.pattern.test(raw));
-  const result = registered?.shortNameZh || matched?.shortName || raw;
+  const result = yingsightGuolianDisplay(raw) || registered?.shortNameZh || matched?.shortName || raw;
   sponsorShortNameCache.set(raw, result);
   return result;
 }
@@ -1112,6 +1134,7 @@ function sponsorSearchAliases(name) {
   const raw = String(name || "").trim();
   const matched = sponsorDisplayRules.find((rule) => rule.pattern.test(raw) || rule.shortName === raw);
   const registered = state.data?.meta?.sponsorEntities?.[raw];
+  if (yingsightGuolianDisplay(raw)) return [guolianCapitalMarketDisplay, "國聯國際", guolianCapitalMarketEarlierLabel, registered?.legalNameZh, registered?.ce].filter(Boolean);
   if (registered) return [registered.shortNameZh, registered.legalNameZh, registered.ce];
   return matched ? [matched.shortName, ...(matched.aliases || [])] : [];
 }
@@ -11060,7 +11083,7 @@ function ensureFeesAndRosterLoaded() {
   const read = readJsonUrl;
   bundleFetchPromises.feesRoster = Promise.allSettled([read(OFFERING_FEES_URL), read(FEE_ROSTER_URL)]).then(([fees, roster]) => {
     state.feeData = fees.status === "fulfilled" ? fees.value : null;
-    state.feeRosterData = roster.status === "fulfilled" ? roster.value : null;
+    state.feeRosterData = roster.status === "fulfilled" ? withSponsorRosterDisplay(roster.value) : null;
     if (state.data && typeof window !== "undefined") {
       window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
     }

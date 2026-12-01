@@ -4061,6 +4061,12 @@ async function loadData() {
   validatePayload(payload);
   const normalizedFirms = payload.firms.map((firm) => {
     const normalizedNature = normalizeSponsorNatureValue(firm.sponsorNature, firm);
+    const short = firm.sponsorId === "guolian" && typeof yingsightGuolianDisplay === "function"
+      ? yingsightGuolianDisplay(firm.canonicalName) : "";
+    if (short && firm.displayNameZh !== short) {
+      return { ...firm, sponsorNature: normalizedNature, displayNameZh: short,
+        aliases: [...new Set([...(firm.aliases || []), firm.displayNameZh, "國聯國際"])] };
+    }
     return normalizedNature !== firm.sponsorNature ? { ...firm, sponsorNature: normalizedNature } : firm;
   });
   const basePayload = normalizedFirms.some((f, i) => f !== payload.firms[i]) ? { ...payload, firms: normalizedFirms } : payload;
