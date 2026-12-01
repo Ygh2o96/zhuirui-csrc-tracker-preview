@@ -6009,10 +6009,10 @@ function refreshActiveDossierLiveReturns() {
 }
 
 // Delegated <0.1ms cross-highlight between 3-Ring SVG arcs and Cap-Table rows
-if (typeof document !== "undefined") {
+if (globalThis.document && typeof globalThis.document.addEventListener === "function") {
   let activeSliceHost = null;
   let activeSliceKey = "";
-  document.addEventListener("pointerover", (e) => {
+  globalThis.document.addEventListener("pointerover", (e) => {
     const t = e.target.closest?.("[data-ipo-slice]");
     if (!t) {
       if (activeSliceHost) {
@@ -6134,7 +6134,8 @@ function renderIpoValuationLadderModule(profile, opts = {}) {
   const tickVals = [];
   for (let v = 0; v <= maxV - tickStep * 0.15; v += tickStep) tickVals.push(v);
 
-  const xOf = idx => padL + (idx / (pts.length - 1)) * (W - padL - padR);
+  const innerPadX = 34;
+  const xOf = idx => (padL + innerPadX) + (idx / (pts.length - 1)) * (W - padL - padR - innerPadX * 2);
   const yOf = val => padT + (1 - Math.max(0, Number(val) || 0) / maxV) * (H - padT - padB);
   const grid = tickVals.map(v => `<line class="val-ladder-grid" x1="${padL}" x2="${W - padR}" y1="${yOf(v).toFixed(1)}" y2="${yOf(v).toFixed(1)}" /><text class="val-ladder-y" x="${padL - 8}" y="${(yOf(v) + 3.5).toFixed(1)}" text-anchor="end">${v}</text>`).join("");
 
@@ -7469,116 +7470,131 @@ function csReturnToneClass(pct) {
 const CS_SYNOPTIC_CAMPS = [
   { key: "sovereign", label: "主权 / 养老金", short: "主权养老", zone: "cool" },
   { key: "international", label: "国际长线资管", short: "国际长线", zone: "cool" },
-  { key: "hedge_fund", label: "知名对冲 / 多空", short: "对冲多空", zone: "cool" },
-  { key: "pe_vc", label: "私募股权 PE/VC", short: "私募股权", zone: "cool" },
-  { key: "multi_am", label: "私募 / 多策略专户", short: "多策略专户", zone: "cool" },
+  { key: "fundamental_pe", label: "PE/VC 与基本面私募", short: "PE/基本面", zone: "cool" },
+  { key: "hedge_struct", label: "量化对冲 / 掉期通道", short: "对冲/通道", zone: "cool" },
   { key: "public_fund", label: "内地公募 / 险资理财", short: "公募险资", zone: "warm" },
-  { key: "strategic", label: "产业战投 / 国资", short: "产业国资", zone: "warm" },
-  { key: "hk_family", label: "家族办公室 / 个人", short: "家族个人", zone: "warm" },
+  { key: "strategic", label: "产业战投 / 商业集团", short: "产业商业", zone: "warm" },
+  { key: "state_capital", label: "国资平台 / 政策基金", short: "国资政策", zone: "warm" },
+  { key: "opaque_spv", label: "单一载体 / 个人及其他", short: "单一/个人", zone: "warm" },
 ];
 
 const CS_CAMP_LABEL_BY_KEY = Object.fromEntries(CS_SYNOPTIC_CAMPS.map(c => [c.key, c.label]));
 
 const CS_INSTITUTION_CAMP_OVERRIDES = {
-  "cs:institution:indus-capital": "hedge_fund",
-  "cs:institution:bain-credit-03308": "pe_vc",
-  "cs:institution:hhlra": "hedge_fund",
-  "cs:institution:aspex-master": "hedge_fund",
-  "cs:institution:perseverance-sg": "hedge_fund",
-  "cs:institution:gaoyi-am": "hedge_fund",
-  "cs:institution:janchor": "hedge_fund",
-  "cs:institution:wt-am": "hedge_fund",
-  "cs:institution:cloudalpha": "hedge_fund",
-  "cs:institution:greenwoods-hk": "hedge_fund",
-  "cs:institution:greenwoods-sh": "hedge_fund",
-  "cs:institution:3w": "hedge_fund",
-  "cs:institution:foresight-hk": "hedge_fund",
-  "cs:institution:hao-advisors": "hedge_fund",
-  "cs:institution:pinpoint-hk": "hedge_fund",
-  "cs:institution:tairen-alpha": "hedge_fund",
-  "cs:institution:millennium-sg": "hedge_fund",
-  "cs:institution:ivyrock-hk": "hedge_fund",
-  "cs:institution:rime-capital": "hedge_fund",
-  "cs:institution:ghisallo-master-00501": "hedge_fund",
-  "cs:institution:beijing-yian-befar-scheme": "hedge_fund",
-  "cs:institution:cpe-gof2": "pe_vc",
-  "cs:institution:boyu-sg": "pe_vc",
-  "cs:institution:yunfeng-capital": "pe_vc",
-  "cs:institution:yf-joint-03308": "pe_vc",
-  "cs:institution:tiger-global": "pe_vc",
-  "cs:institution:general-atlantic": "pe_vc",
-  "cs:institution:true-light-i": "pe_vc",
-  "cs:institution:cdh-global": "pe_vc",
-  "cs:institution:jadestone-vc": "pe_vc",
-  "cs:institution:emerald-chuangke": "pe_vc",
-  "cs:institution:gba-homeland": "pe_vc",
-  "cs:institution:gbadfm": "pe_vc",
-  "cs:institution:yonggang-fairshore-swap": "strategic",
-  "cs:institution:xiamen-advanced": "strategic",
-  "cs:institution:jsc-qizhi": "strategic",
-  "cs:institution:jsc-yongxin-i": "strategic",
+  "cs:institution:gic": "sovereign",
+  "cs:institution:temasek": "sovereign",
+  "cs:institution:adia": "sovereign",
+  "cs:institution:qia-rayyan": "sovereign",
+  "cs:institution:cpp-investments": "sovereign",
+  "cs:institution:cpp-sma-hhlra": "sovereign",
+  "cs:institution:ngs-super": "sovereign",
+  "cs:institution:indus-capital": "international",
   "cs:institution:value-partners-group": "international",
   "cs:institution:value-partners-hk": "international",
   "cs:institution:value-partners-vpl": "international",
   "cs:institution:mirae-securities-kr": "international",
   "cs:institution:mirae-securities-hk": "international",
   "cs:institution:orix-asia-am": "international",
+  "cs:institution:hhlra": "fundamental_pe",
+  "cs:institution:cpe-gof2": "fundamental_pe",
+  "cs:institution:aspex-master": "fundamental_pe",
+  "cs:institution:boyu-sg": "fundamental_pe",
+  "cs:institution:perseverance-sg": "fundamental_pe",
+  "cs:institution:gaoyi-am": "fundamental_pe",
+  "cs:institution:janchor": "fundamental_pe",
+  "cs:institution:wt-am": "fundamental_pe",
+  "cs:institution:cloudalpha": "fundamental_pe",
+  "cs:institution:greenwoods-hk": "fundamental_pe",
+  "cs:institution:greenwoods-sh": "fundamental_pe",
+  "cs:institution:yunfeng-capital": "fundamental_pe",
+  "cs:institution:yf-joint-03308": "fundamental_pe",
+  "cs:institution:3w": "fundamental_pe",
+  "cs:institution:foresight-hk": "fundamental_pe",
+  "cs:institution:hao-advisors": "fundamental_pe",
+  "cs:institution:pinpoint-hk": "fundamental_pe",
+  "cs:institution:bain-credit-03308": "fundamental_pe",
+  "cs:institution:tairen-alpha": "fundamental_pe",
+  "cs:institution:true-light-i": "fundamental_pe",
+  "cs:institution:ivyrock-hk": "fundamental_pe",
+  "cs:institution:emerald-chuangke": "fundamental_pe",
+  "cs:institution:tiger-global": "fundamental_pe",
+  "cs:institution:jadestone-vc": "fundamental_pe",
+  "cs:institution:general-atlantic": "fundamental_pe",
+  "cs:institution:formosa-opportunity": "fundamental_pe",
+  "cs:institution:cdh-global": "fundamental_pe",
+  "cs:institution:rime-capital": "fundamental_pe",
+  "cs:institution:beijing-yian-befar-scheme": "fundamental_pe",
+  "cs:institution:millennium-sg": "hedge_struct",
+  "cs:institution:ghisallo-master-00501": "hedge_struct",
   "cs:institution:dongfanghong": "public_fund",
   "cs:institution:hgci": "public_fund",
-  "cs:institution:china-orient-amc": "multi_am",
-  "cs:institution:first-seafront-am": "multi_am",
-  "cs:institution:formosa-opportunity": "multi_am",
+  "cs:institution:beijing-chipone": "strategic",
+  "cs:institution:yonggang-fairshore-swap": "strategic",
+  "cs:institution:luhua-daosheng": "strategic",
+  "cs:institution:deliante-tsai-family": "strategic",
+  "cs:cheng": "strategic",
+  "cs:successful-lotus": "strategic",
+  "cs:institution:jsc-qizhi": "state_capital",
+  "cs:institution:xiamen-advanced": "state_capital",
+  "cs:institution:gba-homeland": "state_capital",
+  "cs:institution:gbadfm": "state_capital",
+  "cs:institution:sinochem": "state_capital",
+  "cs:institution:pudong-cayman-pst": "state_capital",
+  "cs:institution:china-orient-amc": "state_capital",
+  "cs:institution:jsc-yongxin-i": "state_capital",
+  "cs:institution:shanghai-jingshi-xcmg": "state_capital",
+  "cs:institution:binzhou-guotou-investment": "state_capital",
+  "cs:institution:nexchip-industrial": "state_capital",
+  "cs:institution:first-seafront-am": "opaque_spv",
+  "cs:institution:haikou-lanxin-zhitong": "opaque_spv",
+  "cs:thalassa": "opaque_spv",
+  "cs:elbe": "opaque_spv",
 };
 
-function csClassifyTextBlob(headTxt, blob, rels = []) {
-  if (/\b(GIC Private|Temasek|Taibai Investments|Aranda Investments|Qatar Investment Authority|Al-Rayyan|Abu Dhabi Investment Authority|\bADIA\b|Canada Pension Plan|CPP Investments|NGS Super)\b/i.test(headTxt)) {
+function csClassifyTextBlob(headTxt, blob, rels = [], type = "disclosed") {
+  if (type === "sovereign" || type === "pension" || /\b(GIC Private|Temasek|Taibai Investments|Aranda Investments|Qatar Investment Authority|Al-Rayyan|Abu Dhabi Investment Authority|\bADIA\b|Canada Pension Plan|CPP Investments|NGS Super)\b/i.test(headTxt)) {
     return "sovereign";
   }
-  if (/\b(JPMorgan Asset|J\.P\. Morgan Investment|BlackRock|UBS Asset Management|FIL Investment|Fidelity Management & Research|Fidelity International|FMR Participating|Schroder|Wellington Management|Baillie Gifford|Baring Asset|Eastspring|First Sentier|Ninety One|abrdn Asia|Aberdeen|Oaktree Capital|RBC Global Asset|加皇環球|Goldman Sachs Asset Management|Principal Asset Management|Manulife Investment|Loomis,\s*Sayles|Natixis|AXA Investment|BNP Paribas|Templeton Asset|Lion Global Investors|Great Eastern|Mirae Asset|未来资产|ORIX Asia|Value Partners|惠理)\b/i.test(blob)) {
+  if (type === "international" || /\b(JPMorgan Asset|J\.P\. Morgan Investment|BlackRock|UBS Asset Management|FIL Investment|Fidelity Management & Research|Fidelity International|FMR Participating|Schroder|Wellington Management|Baillie Gifford|Baring Asset|Eastspring|First Sentier|Ninety One|abrdn Asia|Aberdeen|Oaktree Capital|\bOaktree\b|RBC Global Asset|加皇環球|Goldman Sachs Asset Management|Principal Asset Management|Manulife Investment|Loomis,\s*Sayles|Natixis|AXA Investment|BNP Paribas|Templeton Asset|Lion Global Investors|Great Eastern|Mirae Asset|未来资产|未來資產|ORIX Asia|Value Partners|惠理|Indus Capital|TT International|TT Emerging Markets|Jupiter Global Master|Worldwide Healthcare Partners|Exome Asset)\b/i.test(blob)) {
     return "international";
   }
-  if (/\b(HHLR|高瓴|Aspex|Perseverance|高毅|Gaoyi|Greenwoods|景林|Janchor|WT Asset|CloudAlpha|3W Fund|3W Global|Pinpoint|保银|Hao Advisors|Hao Great China|Tairen|Indus Capital|Millennium|Integrated Core Strategies|Jane Street|Jump Trading|Qube Master|Qube Research|Marshall Wace|Schonfeld|Verition|Jain Global|LMR Partners|Polymer Asia|柏骏|North Rock|Dymon Asia|Ovata|Ghisallo|Burkehill|Arrowpoint|Factorial|Regal Partners|\bREGAL\b|IvyRock|常春藤|Springs Capital|淡水泉|Athos|Trivest|TAL China|TAL Funds|Hel Ved|Valliance|Optimas|MY\.Alpha|MY Asian Opportunities|Alphahill|Wind Sabre|Panjing|盘京|Harbourview Investment|Foresight Fund|睿远|RIME Capital|Stoneylake|Brilliance|Brilliant Partners|Seven Grand|Arc Avenue|Enreal China|LVC SG|Golden Valley Value|Isometry|Wisdomshire|睿郡|Longrising|源乐晟|Yuanfeng Asset|源峰|Guanlan|观澜|觀瀾|Jinchou|金筹|Beijing Yian|北京益安|RTW Investments|RTW Master|RTW Funds|OrbiMed Genesis|OrbiMed Capital|Biotech Growth Trust|Cormorant|Deerfield|SymBiosis|GaoTeng|高腾|Dream’ee|Ignis Prime)\b/i.test(blob)) {
-    return "hedge_fund";
-  }
-  if (/\b(CPE Global|CPE Bodhi|CPE Redwood|CPE Rosewood|China Pinnacle|Boyu|博裕|Yunfeng|云锋|YF Capital|New Alternative|IDG Capital|IDG Breyer|General Atlantic|泛大西洋|Tiger Global|Internet Fund IIIA|SVF II|SoftBank Vision|软银愿景|True Light|HSG Growth|HongShan|红杉|Qiming|启明|Primavera|春华|Orchid Asia|兰馨亚洲|CDH Global|CDH Golden|鼎晖|PAG Capital|Bain Capital|GRANITE ASIA|纪源|Huadeng|华登|Oriza|元禾|Zhongxin Venture|Zhongxin Suzhou|SummitVista|SummitView|Digital Vista|Digital Horizon|Jadestone|兰璞|Eastern Bell|钟鼎|CBC Group|OrbiMed Asia Partners|TruMed|AMR Action Fund|AGIC Partners|Ti-Capital|Invus|MPC VII|Greater Bay Area Homeland|大湾区共同家园|Greater Bay Area Development|Martis Fund|Duckling Fund|Mingxin Growth|Atlas Venture|Orbit Venture|Focustar|Hong Kong BoYue|SCV Delta|Apex Insight|Crestline|Kangchengheng|HK BVF)\b/i.test(blob)
-      || (/Venture Partners|Venture Capital|创业投资|风险投资|创投/i.test(blob) && !/国资|国有|State-owned/i.test(blob))) {
-    return "pe_vc";
-  }
-  if (/基金管理有限公司|基金管理股份有限公司|理财有限责任公司|理財有限責任公司|人寿|人壽|保险股份|保險股份|太保|平安资产管理|平安資管|新华资产管理|大家保险|阳光人寿|国华人寿|泰康|工银理财|中邮理财|光大理财|中银理财|招银理财|广发基金|易方达|汇添富|华夏基金|嘉实|富国基金|博时|大成基金|南方基金|天弘|工银瑞信|China Southern Asset|Tianhong|ICBCUBS|Everbright Wealth|Bank of China Wealth|Ping An of China Asset|Ping An Life|CPIC|New China Asset Management|Sunshine Life|Dajia Life|Guohua Life|Fullgoal|Harvest Global|China Universal Asset|China Asset Management|Bosera|GF Fund|GF Management|GF International Investment|E Fund|Franklin Templeton Sealand/i.test(blob)) {
+  if (type === "public_fund" || type === "bank_wm" || type === "insurance"
+      || (!/私募基金|Private Fund|Wind Sabre|Infore Funds|Jiujiu|Jinxiu|锦绣中和|闵行金投|Minhang/i.test(blob)
+        && (/理财有限责任公司|理財有限責任公司|人寿|人壽|保险股份|保險股份|太保|平安资产管理|平安資管|新华资产管理|大家保险|阳光人寿|国华人寿|泰康|工银理财|中邮理财|光大理财|中银理财|招银理财|信银理财|兴银理财|广发基金|易方达|汇添富|华夏基金|嘉实|富国基金|博时|大成基金|南方基金|天弘|工银瑞信|中信保诚|CITIC-Prudential|东方红|东证资管|Orient Asset Management \(Hong Kong\)|China Southern Asset|Tianhong Asset|ICBCUBS|Everbright Wealth|Bank of China Wealth|Ping An of China Asset|Ping An Life|\bCPIC\b|New China Asset Management|Sunshine Life|Dajia Life|Guohua Life|Fullgoal|Harvest Global|China Universal Asset|China Asset Management|Bosera|GF Fund|GF Management|GF International Investment|\bE Fund\b|Franklin Templeton Sealand|Da Cheng International/i.test(blob)
+          || (!/私募基金管理|Private Fund/i.test(blob) && /基金管理(有限|股份有限)公司/.test(blob))))) {
     return "public_fund";
   }
-  if (/Chow Tai Fook|\bCTFE\b|周大福|Kerry Holdings|Nova Kerry|嘉里控股|Pacific Century|李泽楷|Richard Li|Deliante|蔡衍明|Family Office|家族办公室|家族信托|Family OFC|Wang Xuning|Goldshore|盧德燕|Midea Development Holding|Jiang Nanchun|Top New Development|Shilin Huang|Peak View Capital|KUNG Hung Ka|Wealth Strategy|Ye Guofu|叶国富|金君|朱国栋|Zhu Guodong|Zhang Jianbin|Ruihua \(International\)|\bRuihua\b/i.test(blob)
-      || /^(Mr\.|Ms\.|Dr\.|Mrs\.|Miss\b)/i.test(headTxt)
-      || (!/Lens Technology|藍思科技|Guangdong OPlus|Hengtong Optic/i.test(blob) && rels.some(r => /^(个人认购方|個人認購方|唯一股东|唯一股東|唯一持有人|唯一直接股东|最终实益拥有人|最終實益擁有人|最终控制人|最終控制人)$/.test(r.role) && !/Limited|Ltd|Inc|Corp|Group|Fund|Holdings|公司|集团|合伙|基金|国资|财政|委员会/i.test(r.name || "") && !/Asset Management|Capital Management|Advisors|Management Limited|Master Fund/i.test(headTxt)))) {
-    return "hk_family";
+  if (/Greater Bay Area Homeland|大湾区共同家园|Greater Bay Area Development|大湾区发展基金|China Orient|中国东方资产|东方国际资产|\bCNCB\b|China CITIC Bank|中信银行|CITIC Industrial|中信实业|CITIC Securities Asset Management|中信證券資產管理|Yuexiu|越秀|CFTC Asset|外贸信托|CMBC International|民生商银|China Merchants Securities|招商证券|Shenwan Hongyuan|申万宏源|Caitong Funds|财通|Minhang Financial|闵行金投|Sino IC Leasing|芯鑫租赁|Sinochem|中国中化|Shanghai Jingshi|上海经石|徐工|Binzhou Guotou|滨州国投|Nexchip|合肥晶合|\bOriza\b|元禾|Zhongxin Suzhou|Zhongxin Venture|Hua Yuan International|Chinese Consortium|中方财团|国资委|国有资产|State-owned|人民政府|财政|高新区|开发区|管委会|城投|产投|科创|国控|国投|国惠|山东发展|Shandong Development|Guohui|河南农投|陕西启源|Qiyuan Hong Kong|浦东新区|Pudong Science|上海陆家嘴|Shanghai Lujiazui|Hefei Construction|合肥建投|Hefei Jianhui|Beijing E-Town|亦庄|E-Town|Etown SP|Shenghai SP|Jingxin SP|Yongxin II SP|Yongxin I SP|Qizhi SP|环泉|璟泉|Suzhou High-tech|Taihu Golden Valley|Suzhou Mosu|苏州高铁新城|Dongguan Technology|Xiongan|雄安|Baoyue Lake|Airport Technology|郑州航空港|Xuancheng Kaibo|Deqing County|Wuhu Fanchang|Nanjing Biotech|Jiangxi Guokong|江西銅業|\bJCC\b|Beijing Financial Street|金融街资本|Jinan Shizhong|Luoyang Guohong|Jiande State-owned|Shunde District|Shanghai CM Digital|四川璞信|Pu Xin|中国国有资本风险投资|China Venture Capital Innovation|SCGC Capital|深创投/i.test(blob)) {
+    return "state_capital";
   }
-  if (/江苏永钢|Yonggang|Yonglian|永联|Binzhou Guotou|滨州国投|Nexchip|晶合集成|国资委|国有资产|State-owned|人民政府|财政|高新区|开发区|管委会|城投|产投|科创|国控|国投|国惠|山东发展|Shandong Development|Guohui|河南农投|陕西启源|浦东新区|上海陆家嘴|Shanghai Lujiazui|Hefei Construction|合肥建投|Hefei Jianhui|Beijing E-Town|亦庄|Shenghai SP|Jingxin SP|Yongxin II SP|Suzhou High-tech|Taihu Golden Valley|Suzhou Mosu|苏州高铁新城|Dongguan Technology|Xiongan|雄安|Jiangxi Guokong|Beijing Financial Street|金融街资本|Jinan Shizhong|Deqing County|Wuhu Fanchang|Nanjing Biotech|四川璞信|中国国有资本风险投资|SCGC Capital|深创投|晟天实业|XINWUTANG|实业集团|控股集团|科技股份|电子股份|医药股份|生物股份|半导体|微电子|新能源|光伏|汽车|制造|贸易|既有股东|现有股东|Semiconductor|Microelectronics|Electronics|Optic-electric|Optical|Solar|Pharmaceutical|Biotech|Biosciences|Automotive|Automobile|Telecom|Packaging|Tire/i.test(blob)
-      || /\b(Tencent|腾讯|Huang River|TPP Fund|Alibaba|阿里巴巴|Alisoft|BYD\b|比亚迪|Charoen Pokphand|正大|Black Dragon CP|Sinochem|中国中化|Victory Giant|胜宏科技|Hongxing International|大族数控|Mason Electronics|中际旭创|InnoLight|VERTEXVEST|奇瑞|Chery|江波龙|Longsys|歌尔|Goertek|思特威|Smartsens|集创北方|Chipone|剑桥科技|Cambridge Industries|OmniVision|WILL Semiconductor|豪威|Huaqin|华勤|HQ TELECOM|Tongfu|通富微电|Ocean Fine|Sky Giant|GigaDevice|兆易创新|Xiaomi|小米|Green Better|Lenovo|联想|聯想|Mercedes-Benz|Glencore|Trafigura|Mercuria|Kingboard|建滔|\bKHL\b|TCL Industries|Metazone Link|Sunny Optical|舜宇|MediaTek|联发科|Qualcomm|高通|Desay SV|德赛西威|Joyson|均胜|Sungrow|阳光电源|Jinkosolar|晶科|Sunwoda|欣旺达|CNGR|中伟|Capchem|新宙邦|Lens Technology|藍思科技|Maxwell|迈为|Hengtong|亨通|Digital China|神州数码|Kingsoft Cloud|金山云|Fourth Paradigm|第四范式|Full Truck|满帮|Honor|荣耀|Youngor|雅戈尔|Sanjin|桂林三金|Junshi|君实|China Hongqiao|中国宏桥|Wanguo Gold|万国黄金|Fosun|复星|CITIC Industrial|中信实业|Wilmar|丰益|Amlogic|晶晨|Ingenic|北京君正|香港君正|Awinic|艾为|Chipmore|颀中|Biwin|佰维|Montage|澜起|Prinx Chengshan|浦林成山|Meiko|Yuto|裕同|HOSIN|宏芯宇|七彩虹|FS\.COM|Everest Medicine|云顶新耀|Yeebo|亿都|Tanwan|贪玩|Guangdong OPlus|Longhorn|豪恩|Erik Selin)\b/i.test(blob)) {
+  if (/\b(HHLR|高瓴|CPE Bodhi|CPE Redwood|CPE Rosewood|CPE Global|CPE Investment|CPE 源峰|Aspex|Boyu|博裕|Tropical Terrain|Perseverance|高毅|Gaoyi|Greenwoods|景林|Yunfeng|YF Capital|云锋|New Alternative Limited|New Golden Future|Janchor|WT Asset|CloudAlpha|3W Fund|3W Global|Foresight Fund|Foresight Global Superior|睿远|Hao Advisors|Hao Great China|Pinpoint|保银|Bain Capital|BCC Asia|Tairen|IDG Capital|IDG Breyer|IDG 资本|True Light|IvyRock|常春藤|Emerald Prime|创客天地|Tiger Global|老虎环球|Internet Fund IIIA|Jadestone|兰璞|General Atlantic|泛大西洋|Huadeng|华登|Walden International|SummitVista|SummitView|Digital Vista|Digital Horizon|武岳峰|HSG Growth|HongShan|SCC Foresight|红杉|Kangchengheng|康成亨|Qiming|启明|Formosa Opportunity|Primavera|春华|Ti-Capital|同创伟业|Yong Rong|涌容|HK BVF|China Pinnacle|CDH Global|CDH Golden|CDH Investment|鼎晖|Orchid Asia|兰馨亚洲|Wind Sabre|Ruihua|瑞华|RIME Capital|Focustar|Invus|Brilliance|Brilliant Partners|Panjing|盘京|Harbourview Investment|Alphahill|OrbiMed|AMR Action|PAG Capital|\bPAG\b|太盟|GRANITE ASIA|GGV|纪源|HEL VED|Hel Ved|TAL Funds|Trivest Advisors|Arc Avenue|Enreal China|LVC SG|Golden Valley Value|Golden Valley Global|Loyal Valley|正心谷|Longrising|源乐晟|Springs Capital|淡水泉|Yuanfeng|源峰|Jinchou|无锡金筹|Guanlan|觀瀾|观澜|Beijing Yian|北京益安|GaoTeng|高腾|TruMed|RTW Investments|RTW Master|RTW Funds|Wisdomshire|睿郡|SymBiosis|Cormorant|Deerfield|Isometry|Eastern Bell|钟鼎|LYFE Capital|洲嶺|Lake Bleu|LBC HK|清池|LAV Star|礼来亚洲|VVC Technology|Vertex China|祥峰|Duckling Fund|Grandiflora Hook|Martis Fund|Pulsating Star|MPC VII|Heading Pioneer 10|Sage Partners|銳智資本)\b/i.test(blob)) {
+    return "fundamental_pe";
+  }
+  if (/\b(Jane Street|Millennium|Integrated Core Strategies|Jump Trading|Qube Master|Qube Research|Marshall Wace|Schonfeld|Verition|Jain Global|LMR Partners|LMR Multi-Strategy|Polymer Asia|Polymer Capital|柏骏|North Rock|Dymon Asia|Ovata Capital|\bOvata\b|Ghisallo|Burkehill|Arrowpoint|Factorial Master|Factorial Management|\bFMF\b|Athos Capital|\bAthos\b|MY\.Alpha|MY Asian Opportunities|Optimas Capital|\bOptimas\b|Valliance|Regal Partners|\bREGAL\b|Oasis Management|Oasis Investments|Infini Capital|Infini Global|Seven Grand|Enhanced Investment Products|Kaifeng|凯丰|Point72|Citadel|Balyasny|DE Shaw|Two Sigma|Susquehanna|Morgan Stanley & Co\. International|CICC Financial Trading|\bCICCFT\b|CSC OTC Swap|China Securities \(International\)|Huatai Capital Investment|HUATAI CAPITAL INVESTMENT|Guotai Junan Investments|China Galaxy International|OTC [Ss]wap|Back-to-back TRS)\b/i.test(blob)) {
+    return "hedge_struct";
+  }
+  if (type === "strategic" || /\b(Tencent|腾讯|Huang River|Prosper High|TPP Fund|Alibaba|阿里巴巴|Alisoft|BYD\b|比亚迪|Charoen Pokphand|正大|Black Dragon CP|Black Dragon AP|Wilmar|丰益|Victory Giant|胜宏科技|Hongxing International|Huizhou Hongda|大族数控|Mason Electronics|中际旭创|InnoLight|VERTEXVEST|奇瑞|Chery|江波龙|Longsys|歌尔|Goertek|思特威|Smartsens|集创北方|Chipone|剑桥科技|Cambridge Industries|OmniVision|WILL Semiconductor|WILL semiconductor|豪威|Huaqin|华勤|HQ TELECOM|Tongfu|通富微电|Ocean Fine|Sky Giant|GigaDevice|兆易创新|Xiaomi|小米|Green Better|Lenovo|联想|聯想|Mercedes-Benz|Glencore|Trafigura|Mercuria|Kingboard|建滔|\bKHL\b|TCL Industries|Metazone Link|Sunny Optical|舜宇|MediaTek|联发科|Qualcomm|高通|Desay SV|德赛西威|Joyson|均胜|Sungrow|阳光电源|Jinkosolar|JinkoSolar|Jinko Holdings|晶科|Sunwoda|欣旺达|CNGR|中伟|Capchem|新宙邦|Lens Technology|藍思科技|Chau Kwan Fei|Maxwell|迈为|Hengtong|亨通|Digital China|神州数码|Kingsoft Cloud|金山云|Fourth Paradigm|第四范式|Full Truck|满帮|Honor|荣耀|Youngor|雅戈尔|Sanjin|桂林三金|Junshi|君实|China Hongqiao|中国宏桥|Wanguo Gold|万国黄金|ZIJINNING|紫金矿业|Fosun|Luminous Horizon|复星|Amlogic|晶晨|Ingenic|北京君正|香港君正|Awinic|艾为|Chipmore|颀中|Biwin|佰维|Montage|澜起|Prinx Chengshan|浦林成山|Meiko|Yuto|裕同|HOSIN|宏芯宇|七彩虹|FS\.COM|Everest Medicine|云顶新耀|Yeebo|亿都|Tanwan|贪玩|Guangdong OPlus|Sky Royal|Longhorn|豪恩|Erik Selin|Transsion|传音|傳音|江苏永钢|Yonggang|Yonglian|永联|Luhua Daosheng|鲁花|XINWUTANG|Li Ning|Great China Motivation|Haitian International|IEIT SYSTEMS|ZTE\b|WuXi Biologics|iSoftStone|Hesai|Kingmed|KingMed|58\.com|CYGG Holding|Mininglamp|利欧集团|Leo Group|Luster LightTech|Topstar|Teamsun|Enginetech|Sinohealth|Xiamen Guangpu|CR Construction|華曦達|Streamax|锐明技术|Fuhuida|Jiaxing ZMAX|George Kent|Chow Tai Fook|\bCTFE\b|周大福|Kerry Holdings|Nova Kerry|嘉里控股|Pacific Century|李泽楷|Richard Li|Deliante|蔡衍明|Infore Funds|盈峰|Midea Development|美的发展|Wang Xuning|Jiang Nanchun|Top New Development|Shilin Huang|Peak View Capital|Ye Guofu|叶国富|KUNG Hung Ka|Wealth Strategy|Xiaopeng He|Andrew Y Yan)\b/i.test(blob)) {
     return "strategic";
   }
-  return "multi_am";
+  return "opaque_spv";
 }
 
 const csCampBucketMemo = new WeakMap();
 function csInferCampBucket(p) {
-  if (!p || typeof p !== "object") return "multi_am";
+  if (!p || typeof p !== "object") return "opaque_spv";
   if (csCampBucketMemo.has(p)) return csCampBucketMemo.get(p);
   const id = String(p.id || "");
   let out = CS_INSTITUTION_CAMP_OVERRIDES[id] || "";
   if (!out) {
     const a = p.archetype || "disclosed";
-    if (a === "sovereign" || a === "pension") out = "sovereign";
-    else if (a === "international") out = "international";
-    else if (a === "public_fund" || a === "bank_wm" || a === "insurance") out = "public_fund";
-    else if (a === "strategic") out = "strategic";
-    else if (a === "hk_family" || a === "individual") out = "hk_family";
+    if (CS_CAMP_LABEL_BY_KEY[a]) out = a;
     else {
       const sigTxt = (p.signatories || []).map(s => s.name).join(" ");
       const rels = p.relationships || [];
       const relTxt = rels.map(r => `${r.role}:${r.name}`).join(" ");
       const headTxt = `${p.name || ""} ${sigTxt}`;
       const blob = `${headTxt} ${p.roleLabel || ""} ${p.archetypeLabel || ""} ${p.profile || ""} ${relTxt}`;
-      out = csClassifyTextBlob(headTxt, blob, rels);
+      out = csClassifyTextBlob(headTxt, blob, rels, a);
     }
   }
   csCampBucketMemo.set(p, out);
@@ -7593,7 +7609,7 @@ function csDisplayArchetypeLabel(p) {
 
 function csMatchesArchetypeFilter(p, filterKey) {
   if (!filterKey || filterKey === "all") return true;
-  if (filterKey === "asset_mgmt") return ["hedge_fund", "pe_vc", "multi_am"].includes(csInferCampBucket(p));
+  if (filterKey === "asset_mgmt") return ["fundamental_pe", "hedge_struct"].includes(csInferCampBucket(p));
   if (CS_SYNOPTIC_CAMPS.some(c => c.key === filterKey)) return csInferCampBucket(p) === filterKey;
   return (p.archetype || "disclosed") === filterKey;
 }
@@ -7677,6 +7693,7 @@ let csThermoState = {
   mode: "rolling3m",
   metric: "usd",
   includeAnchors: false,
+  macroCollapsed: false,
   idx: -1,
   collapsed: false,
   playing: false,
@@ -7685,13 +7702,56 @@ let csThermoState = {
   lastSig: "",
 };
 let csSynopticMemo = { coverage: null, profiles: null, data: null };
-const CS_SYNOPTIC_GEOM = { W: 920, H: 150, padL: 46, padR: 16, topY: 8, bandH: 108, volTop: 123, volH: 20 };
+let csThermoDomRefs = null;
 
-function csSynopticXAt(i, n) {
-  const { W, padL, padR } = CS_SYNOPTIC_GEOM;
+// Update-friendly month-end close & liquidity baseline (auto-extended or overridden if offering_dossiers.json provides cornerstoneCoverage.macroMonthly["YYYY-MM"])
+// Units: adt = HKEX Main Board average daily turnover (HK$亿/日); sbNet = Southbound Stock Connect net buy (HK$亿); sbShare = Southbound single-sided share of HKEX turnover (%)
+const CS_DEFAULT_MACRO_CLOSES = {
+  "2025-09": { hsi: 26855.56, hstech: 6465.66, adt: 3165.2, sbNet: 1885.2, sbShare: 24.9, days: 22, csi300: 4640.69, sp500: 6688.46, us10y: 4.15 },
+  "2025-10": { hsi: 25906.65, hstech: 5908.08, adt: 2746.2, sbNet: 925.0, sbShare: 21.0, days: 20, csi300: 4640.67, sp500: 6840.20, us10y: 4.09 },
+  "2025-11": { hsi: 25858.89, hstech: 5599.11, adt: 2305.2, sbNet: 1218.9, sbShare: 21.2, days: 20, csi300: 4526.66, sp500: 6849.09, us10y: 4.02 },
+  "2025-12": { hsi: 25630.54, hstech: 5515.98, adt: 1858.8, sbNet: 229.3, sbShare: 22.5, days: 21, csi300: 4629.94, sp500: 6845.50, us10y: 4.15 },
+  "2026-01": { hsi: 27387.11, hstech: 5718.18, adt: 2720.9, sbNet: 689.7, sbShare: 21.2, days: 21, csi300: 4706.34, sp500: 6939.03, us10y: 4.24 },
+  "2026-02": { hsi: 26630.54, hstech: 5137.84, adt: 2466.4, sbNet: 905.7, sbShare: 17.4, days: 17, csi300: 4710.65, sp500: 6878.88, us10y: 3.95 },
+  "2026-03": { hsi: 24788.14, hstech: 4649.82, adt: 3038.2, sbNet: 614.0, sbShare: 22.3, days: 22, csi300: 4450.05, sp500: 6528.52, us10y: 4.32 },
+  "2026-04": { hsi: 25776.53, hstech: 4871.32, adt: 2533.8, sbNet: 565.4, sbShare: 21.3, days: 19, csi300: 4807.31, sp500: 7209.01, us10y: 4.38 },
+  "2026-05": { hsi: 25182.39, hstech: 4884.23, adt: 2927.7, sbNet: -35.5, sbShare: 20.4, days: 19, csi300: 4892.12, sp500: 7580.06, us10y: 4.44 },
+  "2026-06": { hsi: 22881.02, hstech: 4472.23, adt: 3189.9, sbNet: 271.1, sbShare: 20.4, days: 21, csi300: 4979.43, sp500: 7499.36, us10y: 4.47 },
+  "2026-07": { hsi: 25884.43, hstech: 4829.22, adt: 3071.6, sbNet: 628.7, sbShare: 21.0, days: 22, csi300: 4588.20, sp500: 7489.72, us10y: 4.74 },
+  "2026-08": { hsi: 25566.99, hstech: 4619.87, adt: 2532.1, sbNet: 103.8, sbShare: 21.2, days: 21, csi300: 4625.09, sp500: 7686.14, us10y: 4.75 },
+  "2026-09": { hsi: 24613.27, hstech: 4253.89, adt: 2018.2, sbNet: 607.8, sbShare: 20.0, days: 22, csi300: 4357.62, sp500: 7651.54, us10y: 5.29 },
+  "2026-10": { hsi: 23294.42, hstech: 3754.90, adt: 1805.8, sbNet: -279.5, sbShare: 16.3, days: 20, csi300: 3985.50, sp500: 7580.07, us10y: 4.93 },
+  "2026-11": { hsi: 22902.43, hstech: 3671.79, adt: 2260.8, sbNet: 166.7, sbShare: 19.6, days: 21, csi300: 4114.32, sp500: 7344.73, us10y: 4.96 },
+};
+
+const CS_MACRO_METRICS = [
+  { key: "hsi", name: "恒生指数", code: "HSI", kind: "index", stroke: "#284664" },
+  { key: "hstech", name: "恒生科技", code: "HSTECH", kind: "index", stroke: "#3b6b69" },
+  { key: "adt", name: "港股日均成交", code: "", kind: "adt", stroke: "#576b7c" },
+  { key: "sbNet", name: "南向港股通", code: "", kind: "southbound", stroke: "#9c6b3b" },
+  { key: "csi300", name: "沪深 300", code: "CSI", kind: "index", stroke: "#8a6d43" },
+  { key: "sp500", name: "标普 500", code: "SPX", kind: "index", stroke: "#5c6f82" },
+  { key: "us10y", name: "10Y 美债", code: "US10Y", kind: "yield", stroke: "#965446" },
+];
+
+function csShiftYearMonth(ym, deltaMonths) {
+  const [y, m] = String(ym || "").split("-").map(Number);
+  if (!y || !m) return "";
+  const total = y * 12 + (m - 1) + deltaMonths;
+  const ny = Math.floor(total / 12);
+  const nm = (total % 12) + 1;
+  return `${ny}-${String(nm).padStart(2, "0")}`;
+}
+
+function csSynopticGeomForCount(n) {
+  const W = Math.max(1120, Math.max(1, n) * 84);
+  return { W, H: 208, padL: 38, padR: 8, barPad: 16, topY: 8, bandH: 158, volTop: 176, volH: 24 };
+}
+
+function csSynopticXAt(i, n, geom = csSynopticGeomForCount(n)) {
+  const { W, padL, padR, barPad } = geom;
   if (n <= 1) return (padL + W - padR) / 2;
-  const colW = (W - padL - padR) / n;
-  return padL + (i + 0.5) * colW;
+  return (padL + barPad) + (i / (n - 1)) * (W - padL - padR - barPad * 2);
 }
 
 function stopCsSynopticPlay() {
@@ -7834,10 +7894,64 @@ function ensureCsSynopticData(coverage, profiles) {
     }
     const startM = months[sliceIdxs[0]];
     const label = isRolling && startM !== m ? `${startM.slice(5)}–${m.slice(5)}月滚动` : `${m}`;
+    const mNum = Number(m.slice(5));
+    const shortMonth = idx === 0 || mNum === 1 ? `${m.slice(2, 4)}·${mNum}月` : `${mNum}月`;
+
+    const macroTable = Object.assign({}, CS_DEFAULT_MACRO_CLOSES, state.dossierData?.cornerstoneCoverage?.macroMonthly || {});
+    const refMonth = csShiftYearMonth(m, isRolling ? -3 : -1);
+    const curMacro = macroTable[m] || null;
+    const refMacro = macroTable[refMonth] || null;
+    const winMonths = isRolling ? [csShiftYearMonth(m, -2), csShiftYearMonth(m, -1), m] : [m];
+    const prevAdtMonths = isRolling ? [csShiftYearMonth(m, -5), csShiftYearMonth(m, -4), csShiftYearMonth(m, -3)] : [csShiftYearMonth(m, -1)];
+    const calcWindowLiq = ymList => {
+      let turnSum = 0, daySum = 0, sbNetSum = 0, sbTurnSum = 0, hasAdt = false, hasSb = false;
+      for (const ym of ymList) {
+        const row = macroTable[ym];
+        if (!row) continue;
+        const d = Number(row.days) > 0 ? Number(row.days) : 20;
+        if (Number.isFinite(Number(row.adt))) {
+          hasAdt = true;
+          const t = Number(row.adt) * d;
+          turnSum += t;
+          daySum += d;
+          if (Number.isFinite(Number(row.sbShare))) sbTurnSum += t * (Number(row.sbShare) / 100);
+        }
+        if (Number.isFinite(Number(row.sbNet))) {
+          hasSb = true;
+          sbNetSum += Number(row.sbNet);
+        }
+      }
+      return {
+        adt: hasAdt && daySum > 0 ? turnSum / daySum : null,
+        sbNet: hasSb ? sbNetSum : null,
+        sbShare: hasAdt && turnSum > 0 && sbTurnSum > 0 ? (sbTurnSum / turnSum) * 100 : (curMacro && Number.isFinite(Number(curMacro.sbShare)) ? Number(curMacro.sbShare) : null),
+      };
+    };
+    const curLiq = calcWindowLiq(winMonths);
+    const prevLiq = calcWindowLiq(prevAdtMonths);
+
+    const macro = {};
+    for (const mk of CS_MACRO_METRICS) {
+      if (mk.kind === "adt") {
+        const chg = curLiq.adt != null && prevLiq.adt != null && prevLiq.adt > 0 ? ((curLiq.adt / prevLiq.adt) - 1) * 100 : null;
+        macro[mk.key] = { close: curLiq.adt, chg };
+      } else if (mk.kind === "southbound") {
+        macro[mk.key] = { close: curLiq.sbNet, chg: curLiq.sbShare };
+      } else {
+        const curV = curMacro && Number.isFinite(Number(curMacro[mk.key])) ? Number(curMacro[mk.key]) : null;
+        const refV = refMacro && Number.isFinite(Number(refMacro[mk.key])) ? Number(refMacro[mk.key]) : null;
+        let chg = null;
+        if (curV != null && refV != null && refV !== 0) {
+          chg = mk.kind === "yield" ? Math.round((curV - refV) * 100) : ((curV / refV) - 1) * 100;
+        }
+        macro[mk.key] = { close: curV, chg };
+      }
+    }
+
     return {
       idx,
       month: m,
-      shortMonth: `${Number(m.slice(5))}月`,
+      shortMonth,
       label,
       csOffers,
       totalOffers,
@@ -7849,6 +7963,7 @@ function ensureCsSynopticData(coverage, profiles) {
       usdPct: Object.fromEntries(CS_SYNOPTIC_CAMPS.map(c => [c.key, totalUsd > 0 ? (usdByCamp[c.key] / totalUsd) * 100 : 0])),
       cntPct: Object.fromEntries(CS_SYNOPTIC_CAMPS.map(c => [c.key, totalCnt > 0 ? (cntByCamp[c.key] / totalCnt) * 100 : 0])),
       topLeaderByCamp,
+      macro,
     };
   });
 
@@ -7879,41 +7994,91 @@ function updateCsSynopticFrame(nextIdx, synData = csSynopticMemo.data) {
   const pctMap = isUsd ? frame.usdPct : frame.cntPct;
   const basePctMap = isUsd ? baseFrame.usdPct : baseFrame.cntPct;
 
-  const root = document.getElementById("csThermometer");
-  if (!root) return;
-  const slider = root.querySelector("#csSynopticSlider");
-  if (slider && Number(slider.value) !== idx) slider.value = String(idx);
+  const refs = csThermoDomRefs;
+  if (!refs || !refs.root || !refs.root.isConnected) return;
+  if (refs.slider && Number(refs.slider.value) !== idx) refs.slider.value = String(idx);
 
-  const cursor = root.querySelector("#csSynopticCursor");
-  if (cursor) cursor.setAttribute("transform", `translate(${csSynopticXAt(idx, n).toFixed(1)},0)`);
+  const geom = csSynopticGeomForCount(n);
+  const curX = csSynopticXAt(idx, n, geom);
+  if (refs.cursor) refs.cursor.setAttribute("transform", `translate(${curX.toFixed(1)},0)`);
 
-  root.querySelectorAll("[data-cs-syn-tick],[data-cs-vol-bar]").forEach(el => {
-    const t = Number(el.dataset.csSynTick ?? el.dataset.csVolBar);
-    el.classList.toggle("is-current", t === idx);
-  });
+  if (refs.scrollWrap && refs.scrollWrap.scrollWidth > refs.scrollWrap.clientWidth + 4) {
+    const ratio = curX / geom.W;
+    const pxX = ratio * refs.scrollWrap.scrollWidth;
+    const pad = 48;
+    if (pxX < refs.scrollWrap.scrollLeft + pad) refs.scrollWrap.scrollLeft = Math.max(0, pxX - pad);
+    else if (pxX > refs.scrollWrap.scrollLeft + refs.scrollWrap.clientWidth - pad) refs.scrollWrap.scrollLeft = pxX - refs.scrollWrap.clientWidth + pad;
+  }
 
-  const pillEl = root.querySelector("[data-cs-syn-period]");
-  if (pillEl) pillEl.textContent = frame.label;
-  const statEl = root.querySelector("[data-cs-syn-stat]");
-  if (statEl) {
+  for (let i = 0; i < refs.tickEls.length; i++) refs.tickEls[i]?.classList.toggle("is-current", i === idx);
+  for (let i = 0; i < refs.barEls.length; i++) refs.barEls[i]?.classList.toggle("is-current", i === idx);
+
+  if (refs.pillEl) refs.pillEl.textContent = frame.label;
+  if (refs.statEl) {
     const coolShare = CS_SYNOPTIC_CAMPS.filter(c => c.zone === "cool").reduce((s, c) => s + (pctMap[c.key] || 0), 0).toFixed(1);
     const warmShare = CS_SYNOPTIC_CAMPS.filter(c => c.zone === "warm").reduce((s, c) => s + (pctMap[c.key] || 0), 0).toFixed(1);
     const ancHint = csThermoState.includeAnchors && frame.anchorUsd > 0 ? `（含锚定国配 ${formatCsUsd(frame.anchorUsd)}）` : "";
-    statEl.textContent = `${frame.csOffers} 宗项目 · ${formatCsUsd(frame.totalUsd)}${ancHint} · 外资/对冲/PE ${coolShare}% vs 公募险资/产业国资/家族 ${warmShare}%`;
+    refs.statEl.textContent = `${frame.csOffers} 宗项目 · ${formatCsUsd(frame.totalUsd)}${ancHint} · 境外市场化与对冲 ${coolShare}% vs 境内/产业/国资/其他 ${warmShare}%`;
   }
 
+  const winSuffix = csThermoState.mode === "rolling3m" ? "3M" : "1M";
+  for (const mk of CS_MACRO_METRICS) {
+    const mData = frame.macro?.[mk.key];
+    const valEl = refs.macroValEls[mk.key];
+    const chgEl = refs.macroChgEls[mk.key];
+    const dotEl = refs.macroDotEls[mk.key];
+    if (valEl) {
+      if (mData?.close == null) {
+        valEl.textContent = "—";
+      } else if (mk.kind === "yield") {
+        valEl.textContent = `${mData.close.toFixed(2)}%`;
+      } else if (mk.kind === "adt") {
+        valEl.textContent = `${Math.round(mData.close).toLocaleString("en-US")}亿`;
+      } else if (mk.kind === "southbound") {
+        const v = Math.round(mData.close);
+        valEl.textContent = `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toLocaleString("en-US")}亿`;
+      } else {
+        valEl.textContent = Math.round(mData.close).toLocaleString("en-US");
+      }
+    }
+    if (chgEl) {
+      if (mData?.chg == null) {
+        chgEl.textContent = "—";
+        chgEl.className = "cs-macro-chg is-flat";
+      } else if (mk.kind === "southbound") {
+        chgEl.textContent = `占比 ${mData.chg.toFixed(1)}%`;
+        chgEl.className = `cs-macro-chg ${mData.close > 0 ? "is-up" : mData.close < 0 ? "is-down" : "is-flat"}`;
+      } else if (mk.kind === "yield") {
+        const bp = mData.chg;
+        chgEl.textContent = `${winSuffix} ${bp > 0 ? "+" : bp < 0 ? "−" : ""}${Math.abs(bp)}bp`;
+        chgEl.className = `cs-macro-chg ${bp > 3 ? "is-rate-up" : bp < -3 ? "is-rate-down" : "is-flat"}`;
+      } else {
+        const p = mData.chg;
+        chgEl.textContent = `${winSuffix} ${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p).toFixed(1)}%`;
+        chgEl.className = `cs-macro-chg ${p > 0.15 ? "is-up" : p < -0.15 ? "is-down" : "is-flat"}`;
+      }
+    }
+    const pts = refs.macroPts[mk.key];
+    if (dotEl && pts && pts[idx]) {
+      dotEl.setAttribute("cx", pts[idx][0]);
+      dotEl.setAttribute("cy", pts[idx][1]);
+    }
+  }
+
+  const barPx = refs.root.clientWidth || 1200;
   for (const c of CS_SYNOPTIC_CAMPS) {
     const pct = pctMap[c.key] || 0;
     const delta = pct - (basePctMap[c.key] || 0);
-    const seg = root.querySelector(`[data-cs-live-seg="${c.key}"]`);
+    const seg = refs.segEls[c.key];
     if (seg) {
+      const segPx = (pct / 100) * barPx;
       seg.style.width = `${Math.max(0, pct).toFixed(2)}%`;
-      seg.textContent = pct >= 8 ? `${c.short} ${pct.toFixed(0)}%` : pct >= 4 ? `${pct.toFixed(0)}%` : "";
+      seg.textContent = segPx >= 90 ? `${c.short} ${pct.toFixed(0)}%` : segPx >= 34 ? `${pct.toFixed(0)}%` : "";
       seg.title = `${c.label}：${pct.toFixed(1)}%（${formatCsUsd(frame.usdByCamp[c.key])} · ${frame.cntByCamp[c.key]} 笔）`;
     }
-    const valEl = root.querySelector(`[data-cs-card-pct="${c.key}"]`);
+    const valEl = refs.pctEls[c.key];
     if (valEl) valEl.textContent = `${pct.toFixed(1)}%`;
-    const deltaEl = root.querySelector(`[data-cs-card-delta="${c.key}"]`);
+    const deltaEl = refs.deltaEls[c.key];
     if (deltaEl) {
       if (idx === 0 || Math.abs(delta) < 0.15) {
         deltaEl.textContent = idx === 0 ? "基准期" : "持平";
@@ -7924,7 +8089,7 @@ function updateCsSynopticFrame(nextIdx, synData = csSynopticMemo.data) {
         deltaEl.className = `cs-synoptic-delta ${up ? "is-warm" : "is-cool"}`;
       }
     }
-    const subEl = root.querySelector(`[data-cs-card-sub="${c.key}"]`);
+    const subEl = refs.subEls[c.key];
     if (subEl) {
       const volTxt = isUsd ? formatCsUsd(frame.usdByCamp[c.key]) : `${frame.cntByCamp[c.key]} 笔`;
       const leader = frame.topLeaderByCamp[c.key];
@@ -7948,17 +8113,19 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
   if (csThermoState.idx < 0 || csThermoState.idx >= n) csThermoState.idx = n - 1;
 
   const activeArch = state.csArchetype || "all";
-  const sig = `${coverage.length}|${csThermoState.mode}|${csThermoState.metric}|${csThermoState.includeAnchors ? 1 : 0}|${csThermoState.collapsed ? 1 : 0}|${activeArch}`;
-  if (sig === csThermoState.lastSig && thermoEl.children.length > 0) {
+  const sig = `${coverage.length}|${n}|${csThermoState.mode}|${csThermoState.metric}|${csThermoState.includeAnchors ? 1 : 0}|${csThermoState.macroCollapsed ? 1 : 0}|${csThermoState.collapsed ? 1 : 0}|${activeArch}`;
+  if (sig === csThermoState.lastSig && thermoEl.children?.length > 0 && csThermoDomRefs?.root === thermoEl) {
     updateCsSynopticFrame(csThermoState.idx, synData);
     return;
   }
   csThermoState.lastSig = sig;
   thermoEl.classList.toggle("is-collapsed", csThermoState.collapsed);
+  thermoEl.classList.toggle("is-macro-collapsed", csThermoState.macroCollapsed);
 
-  const { W, H, padL, padR, topY, bandH, volTop, volH } = CS_SYNOPTIC_GEOM;
+  const geom = csSynopticGeomForCount(n);
+  const { W, H, padL, padR, topY, bandH, volTop, volH } = geom;
   const plotLeft = padL, plotRight = W - padR, plotW = plotRight - plotLeft;
-  const xEdge = i => i === 0 ? plotLeft : i === n - 1 ? plotRight : csSynopticXAt(i, n);
+  const xEdge = i => i === 0 ? plotLeft : i === n - 1 ? plotRight : csSynopticXAt(i, n, geom);
   const isUsd = csThermoState.metric === "usd";
 
   const yStacks = series.map(f => {
@@ -7974,20 +8141,17 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
     return bounds;
   });
 
-  const campGrads = [
-    ["sovereign", "#0c2340", "#163a5f"],
-    ["international", "#1d4e89", "#2b6cb0"],
-    ["hedge_fund", "#0f766e", "#149187"],
-    ["pe_vc", "#3b6998", "#5182b3"],
-    ["multi_am", "#5b7c8d", "#7395a7"],
-    ["public_fund", "#c97a16", "#df942b"],
-    ["strategic", "#b53d2a", "#ce533e"],
-    ["hk_family", "#7c4d79", "#966393"],
-  ];
-  const defsHtml = `<defs>
-    <clipPath id="csSynPlotClip"><rect x="${plotLeft}" y="${topY}" width="${plotW}" height="${bandH}" rx="4" /></clipPath>
-    ${campGrads.map(([k, c0, c1]) => `<linearGradient id="csGrad-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c0}" stop-opacity="0.96"/><stop offset="100%" stop-color="${c1}" stop-opacity="0.90"/></linearGradient>`).join("")}
-  </defs>`;
+  // Mineral matte palette harmonized with #f6f6f3 / #fcfcfa editorial paper
+  const campColors = {
+    sovereign: "#213547",
+    international: "#385773",
+    fundamental_pe: "#3b6b69",
+    hedge_struct: "#668487",
+    public_fund: "#b48348",
+    strategic: "#a35b4b",
+    state_capital: "#854f59",
+    opaque_spv: "#8b7f76",
+  };
 
   const bandPaths = CS_SYNOPTIC_CAMPS.map(c => {
     let dTop = `M ${xEdge(0).toFixed(1)} ${yStacks[0][c.key][0].toFixed(1)}`;
@@ -8003,41 +8167,75 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
       dBot += ` C ${xm.toFixed(1)} ${y1.toFixed(1)}, ${xm.toFixed(1)} ${y0.toFixed(1)}, ${x0.toFixed(1)} ${y0.toFixed(1)}`;
     }
     dBot += " Z";
-    const isMatch = activeArch === "all" || activeArch === c.key || (activeArch === "asset_mgmt" && ["hedge_fund", "pe_vc", "multi_am"].includes(c.key));
-    const dimmed = !isMatch ? ' style="opacity:0.26"' : "";
-    return `<path class="cs-synoptic-band" data-cs-archetype="${c.key}" d="${dTop}${dBot}" fill="url(#csGrad-${c.key})" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"${dimmed}><title>${escapeHtml(c.label)}（点击筛选此类机构）</title></path>`;
+    const isMatch = activeArch === "all" || activeArch === c.key || (activeArch === "asset_mgmt" && ["fundamental_pe", "hedge_struct"].includes(c.key));
+    const dimmed = !isMatch ? ' style="opacity:0.24"' : "";
+    return `<path class="cs-synoptic-band" data-cs-archetype="${c.key}" d="${dTop}${dBot}" fill="${campColors[c.key]}" stroke="rgba(252,252,250,0.28)" stroke-width="0.45"${dimmed}><title>${escapeHtml(c.label)}（点击筛选此类机构）</title></path>`;
   }).join("");
 
-  // Weather-forecast cold/warm front contour between Offshore/Alt (multi_am bottom) & Onshore/Strategic
-  let isoPath = `M ${xEdge(0).toFixed(1)} ${yStacks[0].multi_am[1].toFixed(1)}`;
+  // Clean Version-1 paper-ivory contour between Offshore Market/Tactical (hedge_struct bottom) & Onshore/Industrial/State/Other
+  let isoPath = `M ${xEdge(0).toFixed(1)} ${yStacks[0].hedge_struct[1].toFixed(1)}`;
   for (let i = 1; i < n; i++) {
     const x0 = xEdge(i - 1), x1 = xEdge(i), xm = (x0 + x1) / 2;
-    const y0 = yStacks[i - 1].multi_am[1], y1 = yStacks[i].multi_am[1];
+    const y0 = yStacks[i - 1].hedge_struct[1], y1 = yStacks[i].hedge_struct[1];
     isoPath += ` C ${xm.toFixed(1)} ${y0.toFixed(1)}, ${xm.toFixed(1)} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`;
   }
 
   const maxVol = Math.max(1, ...series.map(f => isUsd ? f.totalUsd : f.totalCnt));
   const colW = plotW / Math.max(1, n);
-  const barW = Math.min(26, Math.max(9, colW * 0.56));
+  const barW = Math.min(26, Math.max(11, colW * 0.32));
   const volBars = series.map((f, i) => {
     const v = isUsd ? f.totalUsd : f.totalCnt;
-    const bh = Math.max(2.5, (v / maxVol) * volH);
-    const x = csSynopticXAt(i, n) - barW / 2;
+    const bh = Math.max(3, (v / maxVol) * volH);
+    const x = csSynopticXAt(i, n, geom) - barW / 2;
     const y = volTop + (volH - bh);
     return `<rect class="cs-synoptic-vol-bar${i === csThermoState.idx ? " is-current" : ""}" data-cs-vol-bar="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" />`;
   }).join("");
 
   const yAxisTicks = [0, 50, 100].map(pct => {
     const y = topY + (pct / 100) * bandH;
-    return `<text x="${padL - 8}" y="${(y + 3.2).toFixed(1)}" text-anchor="end" font-size="9.5" font-family="var(--font-mono)" fill="#64748b">${100 - pct}%</text>`;
+    const dy = pct === 0 ? 8 : pct === 100 ? 0 : 3.5;
+    return `<text x="${padL - 8}" y="${(y + dy).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" font-family="var(--font-mono)" fill="#78828f">${100 - pct}%</text>`;
   }).join("");
 
-  const initX = csSynopticXAt(csThermoState.idx, n).toFixed(1);
+  // Precompute inline macro sparklines (68x16) and cursor coordinates
+  const macroPts = {};
+  const macroCardsHtml = CS_MACRO_METRICS.map(mk => {
+    const vals = series.map(f => f.macro?.[mk.key]?.close);
+    const valid = vals.filter(v => v != null);
+    const minV = valid.length ? Math.min(...valid) : 0;
+    const maxV = valid.length ? Math.max(...valid) : 1;
+    const span = maxV - minV || 1;
+    const sw = 54, sh = 15, px = 3, py = 2.5;
+    const pts = vals.map((v, i) => {
+      const sx = n <= 1 ? sw / 2 : px + (i / (n - 1)) * (sw - px * 2);
+      const sy = v == null ? sh / 2 : py + (1 - (v - minV) / span) * (sh - py * 2);
+      return [sx.toFixed(1), sy.toFixed(1)];
+    });
+    macroPts[mk.key] = pts;
+    const poly = pts.filter((_, i) => vals[i] != null).map(p => `${p[0]},${p[1]}`).join(" ");
+    const initPt = pts[csThermoState.idx] || ["27.0", "7.5"];
+    return `<div class="cs-macro-cell">
+      <div class="cs-macro-top">
+        <span class="cs-macro-name">${escapeHtml(mk.name)}${mk.code ? ` <i>${escapeHtml(mk.code)}</i>` : ""}</span>
+        <span class="cs-macro-chg is-flat" data-cs-macro-chg="${mk.key}">—</span>
+      </div>
+      <div class="cs-macro-bot">
+        <strong class="cs-macro-val" data-cs-macro-val="${mk.key}">—</strong>
+        <svg class="cs-macro-spark" viewBox="0 0 ${sw} ${sh}" aria-hidden="true">
+          ${poly ? `<polyline points="${poly}" fill="none" stroke="${mk.stroke}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />` : ""}
+          <circle data-cs-macro-dot="${mk.key}" cx="${initPt[0]}" cy="${initPt[1]}" r="2.3" fill="${mk.stroke}" />
+        </svg>
+      </div>
+    </div>`;
+  }).join("");
+
+  const initX = csSynopticXAt(csThermoState.idx, n, geom).toFixed(1);
+  const svgWidthStyle = n > 14 ? ` style="width:${((n / 13.5) * 100).toFixed(1)}%;min-width:100%"` : "";
   thermoEl.innerHTML = `
     <div class="cs-synoptic-topbar">
       <div class="cs-synoptic-title-group">
         <h3>基石与锚定资金冷暖锋面</h3>
-        <span class="cs-synoptic-kicker">Synoptic Capital Front · 穿透实质 8 类机构气象图</span>
+        <span class="cs-synoptic-kicker">Synoptic Capital Front · 宏观水位与 8 层资金光谱</span>
       </div>
       <div class="cs-synoptic-controls">
         <div class="cs-synoptic-seg-group" role="group" aria-label="配售范围口径">
@@ -8052,29 +8250,28 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
           <button type="button" class="cs-synoptic-seg-btn${csThermoState.metric === "usd" ? " is-active" : ""}" data-cs-thermo-metric="usd">按金额 USD</button>
           <button type="button" class="cs-synoptic-seg-btn${csThermoState.metric === "count" ? " is-active" : ""}" data-cs-thermo-metric="count">按出手笔数</button>
         </div>
+        <button type="button" class="tx-lanes-toggle-btn" data-cs-thermo-macro-toggle aria-expanded="${!csThermoState.macroCollapsed}">${csThermoState.macroCollapsed ? "宏观水位 ▾" : "宏观水位 ▴"}</button>
         <button type="button" class="tx-lanes-toggle-btn" data-cs-thermo-collapse aria-expanded="${!csThermoState.collapsed}">${csThermoState.collapsed ? "展开气象图 ▾" : "收起 ▴"}</button>
       </div>
     </div>
     <div class="cs-synoptic-body">
+      <div class="cs-macro-strip" role="region" aria-label="同期二级市场与美元利率基准">${macroCardsHtml}</div>
       <div class="cs-synoptic-stage">
-        <svg class="cs-synoptic-svg" id="csSynopticSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2026年港股新股基石及锚定投资者8类资金构成月度迁移锋面图">
-          ${defsHtml}
-          ${yAxisTicks}
-          <g clip-path="url(#csSynPlotClip)">
+        <div class="cs-synoptic-scroll" data-cs-syn-scroll>
+          <svg class="cs-synoptic-svg" id="csSynopticSvg" viewBox="0 0 ${W} ${H}"${svgWidthStyle} role="img" aria-label="港股新股基石及锚定投资者资金构成月度迁移锋面图">
+            ${yAxisTicks}
             ${bandPaths}
-            <path d="${isoPath}" fill="none" stroke="rgba(15,23,42,0.22)" stroke-width="2.6" pointer-events="none" />
-            <path d="${isoPath}" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-dasharray="5 3" pointer-events="none" />
-          </g>
-          <rect x="${plotLeft}" y="${topY}" width="${plotW}" height="${bandH}" rx="4" fill="none" stroke="rgba(15,23,42,0.12)" stroke-width="0.8" pointer-events="none" />
-          <line x1="${plotLeft}" y1="${volTop + volH}" x2="${plotRight}" y2="${volTop + volH}" stroke="#e2e8f0" stroke-width="0.9" />
-          <text x="${padL - 8}" y="${volTop + 14}" text-anchor="end" font-size="9" font-weight="600" fill="#64748b">量能</text>
-          ${volBars}
-          <g id="csSynopticCursor" class="cs-synoptic-cursor" transform="translate(${initX},0)">
-            <line class="cs-synoptic-cursor-line" x1="0" y1="${topY - 2}" x2="0" y2="${volTop + volH}" />
-            <circle class="cs-synoptic-cursor-cap" cx="0" cy="${topY}" r="3.4" />
-            <circle class="cs-synoptic-cursor-cap" cx="0" cy="${volTop + volH}" r="2.6" />
-          </g>
-        </svg>
+            <path d="${isoPath}" fill="none" stroke="rgba(252,252,250,0.92)" stroke-width="1.35" pointer-events="none" />
+            <line x1="${plotLeft}" y1="${volTop + volH}" x2="${plotRight}" y2="${volTop + volH}" stroke="#e6e5df" stroke-width="1" />
+            <text x="${padL - 8}" y="${volTop + 17}" text-anchor="end" font-size="10" font-weight="600" fill="#78828f">量能</text>
+            ${volBars}
+            <g id="csSynopticCursor" class="cs-synoptic-cursor" transform="translate(${initX},0)">
+              <line class="cs-synoptic-cursor-line" x1="0" y1="${topY - 2}" x2="0" y2="${volTop + volH}" />
+              <circle class="cs-synoptic-cursor-cap" cx="0" cy="${topY}" r="3.8" />
+              <circle class="cs-synoptic-cursor-cap" cx="0" cy="${volTop + volH}" r="3" />
+            </g>
+          </svg>
+        </div>
       </div>
       <div class="cs-synoptic-scrubber-bar">
         <button type="button" class="cs-synoptic-play-btn${csThermoState.playing ? " is-playing" : ""}" data-cs-thermo-play aria-pressed="${csThermoState.playing}">${csThermoState.playing ? "⏸ 暂停" : "▶ 播放锋面"}</button>
@@ -8099,6 +8296,30 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
       </div>
     </div>
   `;
+
+  // Cache all DOM pointers once for O(1) zero-lag scrubbing at 120fps
+  const scrollWrap = thermoEl.querySelector("[data-cs-syn-scroll]");
+  if (scrollWrap && scrollWrap.scrollWidth > scrollWrap.clientWidth) {
+    scrollWrap.scrollLeft = scrollWrap.scrollWidth;
+  }
+  csThermoDomRefs = {
+    root: thermoEl,
+    scrollWrap,
+    slider: thermoEl.querySelector("#csSynopticSlider"),
+    cursor: thermoEl.querySelector("#csSynopticCursor"),
+    pillEl: thermoEl.querySelector("[data-cs-syn-period]"),
+    statEl: thermoEl.querySelector("[data-cs-syn-stat]"),
+    tickEls: Array.from(thermoEl.querySelectorAll("[data-cs-syn-tick]")),
+    barEls: Array.from(thermoEl.querySelectorAll("[data-cs-vol-bar]")),
+    segEls: Object.fromEntries(CS_SYNOPTIC_CAMPS.map(c => [c.key, thermoEl.querySelector(`[data-cs-live-seg="${c.key}"]`)])),
+    pctEls: Object.fromEntries(CS_SYNOPTIC_CAMPS.map(c => [c.key, thermoEl.querySelector(`[data-cs-card-pct="${c.key}"]`)])),
+    deltaEls: Object.fromEntries(CS_SYNOPTIC_CAMPS.map(c => [c.key, thermoEl.querySelector(`[data-cs-card-delta="${c.key}"]`)])),
+    subEls: Object.fromEntries(CS_SYNOPTIC_CAMPS.map(c => [c.key, thermoEl.querySelector(`[data-cs-card-sub="${c.key}"]`)])),
+    macroValEls: Object.fromEntries(CS_MACRO_METRICS.map(m => [m.key, thermoEl.querySelector(`[data-cs-macro-val="${m.key}"]`)])),
+    macroChgEls: Object.fromEntries(CS_MACRO_METRICS.map(m => [m.key, thermoEl.querySelector(`[data-cs-macro-chg="${m.key}"]`)])),
+    macroDotEls: Object.fromEntries(CS_MACRO_METRICS.map(m => [m.key, thermoEl.querySelector(`[data-cs-macro-dot="${m.key}"]`)])),
+    macroPts,
+  };
   updateCsSynopticFrame(csThermoState.idx, synData);
 }
 
@@ -9580,8 +9801,8 @@ function renderMetrics() {
   const preMid=p0Quantile(preDone,.5),preWaitMid=p0Quantile(preWait,.5);
   const removedN=preRecords.length-records.length;
   const excludedLabelTxt=activeExcludes.map(k=>TRACKER_EXCLUDE_OPTIONS.find(o=>o.key===k)?.fullLabel||k).join('、');
-  const midDelta=(doneN&&preDone.length&&allMid!=null&&preMid!=null)?Math.round((allMid-preMid)*10)/10:null;
-  const deltaBadge=midDelta===null?'':midDelta===0?'（与剔除前持平）':`（较剔除前 ${midDelta>0?'+':''}${formatDayValue(midDelta)}d）`;
+  const midDelta=(doneN&&preDone.length&&allMid!=null&&preMid!=null)?(Math.ceil(allMid)-Math.ceil(preMid)):null;
+  const deltaBadge=midDelta===null?'':`（较剔除前 ${midDelta>=0?'+':'-'}${integerFormatter.format(Math.abs(midDelta))}d）`;
   const nonCohortOnly=doneN===preDone.length&&waitN===preWait.length&&activeExcludes.every(k=>k==='confidential'||k==='special');
   excludeCompareStrip=`<div class="cohort-exclude-summary" role="status">
    <div class="cohort-exclude-left">
@@ -9597,8 +9818,8 @@ function renderMetrics() {
 
  const overallMidWatermark=isFiltered&&baseTotal?.doneN&&baseTotal.mid!=null
   ? (() => {
-      const diff=doneN&&allMid!=null?Math.round((allMid-baseTotal.mid)*10)/10:null;
-      const diffTxt=diff===null?'':diff===0?' · 与全样本持平':` · ${diff<0?`快 ${formatDayValue(Math.abs(diff))}d`:`慢 +${formatDayValue(diff)}d`}`;
+      const diff=doneN&&allMid!=null?(Math.ceil(allMid)-Math.ceil(baseTotal.mid)):null;
+      const diffTxt=diff===null?'':` · ${diff<0?`-${integerFormatter.format(Math.abs(diff))}d`:`+${integerFormatter.format(diff)}d`}`;
       return ` <em class="stat-wm-ref" title="未筛选同阶段全样本中位 ${formatDayValue(baseTotal.mid)}d（n=${baseTotal.doneN}）">全样本 ${formatDayValue(baseTotal.mid)}d${diffTxt}</em>`;
     })()
   : '';
@@ -9695,15 +9916,31 @@ function renderMetrics() {
   const rn=ref.n??ref.doneN;
   if(!(rn>=1))return '';
   if(mid!=null){
-   const d=Math.round((mid-ref.mid)*10)/10;
+   const dispMid=Math.ceil(mid),dispRef=Math.ceil(ref.mid);
+   const deltaDays=dispMid-dispRef;
    let rankTxt='';
    if(pts?.length===1&&Array.isArray(ref.pts)&&ref.pts.length>=3){
-    const fasterOrEq=ref.pts.filter(v=>v<=pts[0]).length;
-    const pctRank=Math.max(1,Math.round(fasterOrEq/ref.pts.length*100));
-    rankTxt=` · 批内前${pctRank}%`;
+    const val=pts[0],total=ref.pts.length;
+    let less=0,greater=0;
+    for(let k=0;k<total;k++){
+     if(ref.pts[k]<val)less++;
+     else if(ref.pts[k]>val)greater++;
+    }
+    const eq=Math.max(1,total-less-greater);
+    const midPos=(less+eq*0.5)/total;
+    const isSlowHalf=deltaDays>0||(deltaDays===0&&midPos>0.5);
+    if(isSlowHalf){
+     const tailCnt=eq>1?(greater+eq*0.5):(greater+eq);
+     const tailPct=Math.min(50,Math.max(1,Math.round(tailCnt/total*100)));
+     rankTxt=` · 批内最后${tailPct}%`;
+    }else{
+     const headCnt=eq>1?(less+eq*0.5):(less+eq);
+     const headPct=Math.min(50,Math.max(1,Math.round(headCnt/total*100)));
+     rankTxt=` · 批内前${headPct}%`;
+    }
    }
-   const deltaStr=d===0?'持平':(d<0?`${formatDayValue(d)}d`:`+${formatDayValue(d)}d`);
-   const toneCls=d<-0.5?'is-faster':d>0.5?'is-slower':'';
+   const deltaStr=deltaDays<0?`-${integerFormatter.format(Math.abs(deltaDays))}d`:`+${integerFormatter.format(deltaDays)}d`;
+   const toneCls=deltaDays<0?'is-faster':deltaDays>0?'is-slower':'';
    return ` <em class="cohort-wm-inline ${toneCls}" title="同批全样本中位 ${formatDayValue(ref.mid)}d（办结 ${rn} 宗）">/ 全样本 ${formatDayValue(ref.mid)}d (${deltaStr}${rankTxt})</em>`;
   }
   return ` <em class="cohort-wm-inline">全样本中位 ${formatDayValue(ref.mid)}d</em>`;
@@ -9812,8 +10049,8 @@ function renderDays(record) {
   const rowWait=(typeof vNotice==='number'||typeof trackerRowDays!=='function')?null:trackerRowDays(record,'a1ToNotice');
   const recWait=(typeof vNotice==='number'||typeof trackerNoticeWait!=='function')?null:trackerNoticeWait(record);
   const mainTxt=typeof vNotice==='number'
-   ? 'A1→备案 '+formatDayValue(vNotice)+'d'
-   : (typeof rowWait?.days==='number'?`${rowWait.label?rowWait.label+' ':''}${formatDayValue(rowWait.days)}d`:(rowWait?.label||'—'));
+   ? 'A1→备案 <strong>'+formatDayValue(vNotice)+'</strong>d'
+   : (typeof rowWait?.days==='number'?`${rowWait.label?rowWait.label+' ':''}<strong>${formatDayValue(rowWait.days)}</strong>d`:(rowWait?.label||'—'));
   const subTxt=typeof vNotice==='number'
    ? (typeof vRecvNotice==='number'?'接收→备案 '+formatDayValue(vRecvNotice)+'d':'')
    : (typeof recWait?.days==='number'?`接收→备案 ${recWait.label||'已等'} ${formatDayValue(recWait.days)}d`:(recWait?.label?`接收状态：${recWait.label}`:''));
@@ -9822,14 +10059,14 @@ function renderDays(record) {
   return `<div class="days-stack"${tipAttr}><span class="single-days">${mainTxt}</span><small class="days-sub">${escapeHtml(subTxt)}</small></div>`;
  }
  if(metric==='a1ToListing'){
-  const mainTxt=typeof v==='number'?formatDayValue(v)+'d':entry?.pending?'已等 '+formatDayValue(entry.days)+'d':'—';
+  const mainTxt=typeof v==='number'?'<strong>'+formatDayValue(v)+'</strong>d':entry?.pending?'已等 <strong>'+formatDayValue(entry.days)+'</strong>d':'—';
   const subTxt=typeof vNotice==='number'
    ? 'A1→备案 '+formatDayValue(vNotice)+'d'+(typeof vRecvNotice==='number'?' · 接收→备案 '+formatDayValue(vRecvNotice)+'d':'')
    : '';
   if(!subTxt)return `<span class="single-days">${mainTxt}</span>`;
   return `<div class="days-stack"><span class="single-days">${mainTxt}</span><small class="days-sub">${subTxt}</small></div>`;
  }
- const mainTxt=typeof vRecv==='number'?formatDayValue(vRecv)+'d':entry?.pending?'已等 '+formatDayValue(entry.days)+'d':'—';
+ const mainTxt=typeof vRecv==='number'?'<strong>'+formatDayValue(vRecv)+'</strong>d':entry?.pending?'已等 <strong>'+formatDayValue(entry.days)+'</strong>d':'—';
  if(typeof vNotice==='number'){
   const subTxt='A1→备案 '+formatDayValue(vNotice)+'d'+(typeof vRecvNotice==='number'?'（接收→备案 '+formatDayValue(vRecvNotice)+'d）':'');
   return `<div class="days-stack"><span class="single-days">${typeof vRecv==='number'?'A1→接收 '+mainTxt:mainTxt}</span><small class="days-sub">${subTxt}</small></div>`;
@@ -11043,10 +11280,10 @@ function bindCornerstoneControls() {
     const rect = svg.getBoundingClientRect();
     if (rect.width <= 0) return;
     const relX = (e.clientX - rect.left) / rect.width;
-    const { W, padL, padR } = CS_SYNOPTIC_GEOM;
-    const padLFrac = padL / W, padRFrac = padR / W;
-    const norm = Math.max(0, Math.min(0.9999, (relX - padLFrac) / (1 - padLFrac - padRFrac)));
-    const idx = Math.floor(norm * syn.months.length);
+    const { W, padL, padR, barPad } = csSynopticGeomForCount(syn.months.length);
+    const padLFrac = (padL + barPad) / W, padRFrac = (padR + barPad) / W;
+    const norm = Math.max(0, Math.min(1, (relX - padLFrac) / (1 - padLFrac - padRFrac)));
+    const idx = Math.round(norm * (syn.months.length - 1));
     stopCsSynopticPlay();
     updateCsSynopticFrame(idx, syn);
   };
@@ -11076,6 +11313,18 @@ function bindCornerstoneControls() {
     if (metricBtn) {
       csThermoState.metric = metricBtn.dataset.csThermoMetric || "usd";
       renderCsSynopticThermometer(document.getElementById("csThermometer"), ensureCornerstoneCache().coverage, ensureCornerstoneCache().profiles, false);
+      return;
+    }
+    const macroToggleBtn = e.target.closest("[data-cs-thermo-macro-toggle]");
+    if (macroToggleBtn) {
+      csThermoState.macroCollapsed = !csThermoState.macroCollapsed;
+      const tEl = document.getElementById("csThermometer");
+      if (tEl) {
+        tEl.classList.toggle("is-macro-collapsed", csThermoState.macroCollapsed);
+        macroToggleBtn.setAttribute("aria-expanded", String(!csThermoState.macroCollapsed));
+        macroToggleBtn.textContent = csThermoState.macroCollapsed ? "宏观水位 ▾" : "宏观水位 ▴";
+        csThermoState.lastSig = "";
+      }
       return;
     }
     const collapseBtn = e.target.closest("[data-cs-thermo-collapse]");

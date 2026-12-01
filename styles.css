@@ -324,25 +324,27 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  color: #334155;
-  opacity: 0.23;
-  transition: opacity 160ms ease, color 160ms ease;
+  overflow: hidden;
+  opacity: 0.36;
+  filter: contrast(1.04);
+  transition: opacity 160ms ease, transform 160ms ease;
   cursor: help;
   flex: none;
 }
 
 .brand-webb-cameo:hover {
-  opacity: 0.62;
-  color: var(--accent);
+  opacity: 0.85;
+  transform: scale(1.06);
 }
 
-.brand-webb-cameo svg {
-  width: 20px;
-  height: 20px;
+.brand-webb-cameo img {
+  width: 24px;
+  height: 24px;
   display: block;
+  border-radius: 50%;
 }
 
 #mobileViewTitle {
@@ -8284,7 +8286,7 @@ ul.offering-cornerstone-members li p {
     display: none;
   }
 
-  /* Cornerstones Mobile Cards — 5-Column UBO-First Layout (zero clipped columns at 390px) */
+  /* Cornerstones Mobile Cards — 6-Column UBO-First Layout (zero clipped columns at 390px) */
   #cornerstoneListWrap .table-wrap {
     border: 0;
     background: transparent;
@@ -8323,33 +8325,49 @@ ul.offering-cornerstone-members li p {
     max-width: none;
   }
 
-  .cs-table th[scope="row"] {
+  .cs-table th[scope="row"].cs-ubo-cell {
     grid-column: 1 / -1;
     grid-row: 1;
+    min-width: 0;
     padding-bottom: 6px;
     border-bottom: 1px solid var(--soft-line);
   }
 
-  .cs-table td:nth-child(2) {
+  .cs-table td.cs-cat-td {
     grid-column: 1 / 2;
     grid-row: 2;
     text-align: left;
   }
 
-  .cs-table td:nth-child(4) {
+  .cs-table td.cs-return-cell {
     grid-column: 2 / 3;
     grid-row: 2;
     text-align: right;
   }
 
-  .cs-table td:nth-child(3) {
+  .cs-table td.cs-ticket-cell {
     grid-column: 1 / -1;
     grid-row: 3;
+    text-align: left;
+    white-space: normal;
   }
 
-  .cs-table td:nth-child(5) {
+  .cs-table td.cs-ticket-cell .cs-ticket-main {
+    justify-content: flex-start;
+  }
+
+  .cs-table td.cs-ticket-cell .cs-whisker-svg {
+    margin: 3px auto 2px 0;
+  }
+
+  .cs-table td.cs-deals-td {
     grid-column: 1 / -1;
     grid-row: 4;
+  }
+
+  .cs-table td.cs-sponsors-td {
+    grid-column: 1 / -1;
+    grid-row: 5;
     padding-top: 6px;
     border-top: 1px dashed var(--soft-line);
   }
@@ -10601,6 +10619,11 @@ ul.offering-cornerstone-members li p {
   min-width: 108px;
 }
 
+.single-days strong {
+  font-weight: 660;
+  color: var(--ink);
+}
+
 .days-stack {
   display: flex;
   flex-direction: column;
@@ -10679,12 +10702,13 @@ ul.offering-cornerstone-members li p {
 }
 
 /* 3. Cornerstone List Table: Ticket Whisker, Lockup-Capped Return & Co-Banks */
-.cs-table {
-  min-width: 1020px;
-}
-
-.cs-ubo-cell {
-  max-width: 280px;
+@media (min-width: 721px) {
+  .cs-table {
+    min-width: 1020px;
+  }
+  .cs-ubo-cell {
+    max-width: 280px;
+  }
 }
 
 .cs-ubo-bg {
@@ -11664,20 +11688,112 @@ ul.offering-cornerstone-members li p {
   margin-bottom: 0;
 }
 
+.cs-thermometer-wrap.is-macro-collapsed .cs-macro-strip {
+  display: none;
+}
+
+.cs-macro-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.cs-macro-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 6px 9px 5px;
+  background: #f8f8f5;
+  border: 1px solid var(--soft-line);
+  border-radius: 4px;
+  min-width: 0;
+}
+
+.cs-macro-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cs-macro-name {
+  font-size: 11px;
+  font-weight: 620;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-macro-name i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 550;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+.cs-macro-chg {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 680;
+  white-space: nowrap;
+}
+
+.cs-macro-chg.is-up { color: #2b6e58; }
+.cs-macro-chg.is-down { color: #9c4436; }
+.cs-macro-chg.is-rate-up { color: #965446; }
+.cs-macro-chg.is-rate-down { color: #365c78; }
+.cs-macro-chg.is-flat { color: var(--muted); }
+
+.cs-macro-bot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cs-macro-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 720;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.cs-macro-spark {
+  width: 54px;
+  height: 15px;
+  flex: none;
+  overflow: visible;
+}
+
 .cs-synoptic-stage {
   position: relative;
   border: 1px solid var(--soft-line);
-  border-radius: 6px;
-  background: linear-gradient(180deg, #f8fafc 0%, #fcfcfa 100%);
+  border-radius: 4px;
+  background: #fcfcfa;
   padding: 8px 10px 6px;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
+}
+
+.cs-synoptic-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
 }
 
 .cs-synoptic-svg {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 164px;
   cursor: ew-resize;
   user-select: none;
 }
@@ -11687,12 +11803,12 @@ ul.offering-cornerstone-members li p {
 }
 
 .cs-synoptic-svg:hover .cs-synoptic-band {
-  opacity: 0.93;
+  opacity: 0.94;
 }
 
 .cs-synoptic-band:hover {
   opacity: 1 !important;
-  filter: brightness(1.08);
+  filter: brightness(1.07);
 }
 
 .cs-synoptic-cursor {
@@ -11703,32 +11819,32 @@ ul.offering-cornerstone-members li p {
 
 .cs-synoptic-cursor-line {
   stroke: #0f172a;
-  stroke-width: 1.5;
-  stroke-dasharray: 3 2;
+  stroke-width: 1.75;
+  stroke-dasharray: 3.5 2.5;
   pointer-events: none;
 }
 
 .cs-synoptic-cursor-cap {
   fill: #0f172a;
   stroke: #ffffff;
-  stroke-width: 1;
+  stroke-width: 1.2;
   pointer-events: none;
 }
 
 .cs-synoptic-vol-bar {
   fill: #94a3b8;
-  opacity: 0.46;
+  opacity: 0.52;
   cursor: pointer;
   transition: opacity 140ms ease, fill 140ms ease;
 }
 
 .cs-synoptic-vol-bar:hover {
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 .cs-synoptic-vol-bar.is-current {
-  fill: #0f3d5e;
-  opacity: 0.92;
+  fill: #0b1f3a;
+  opacity: 0.94;
 }
 
 .cs-synoptic-scrubber-bar {
@@ -11826,17 +11942,17 @@ ul.offering-cornerstone-members li p {
 .cs-thermo-live-bar {
   display: flex;
   width: 100%;
-  height: 24px;
-  border-radius: 4px;
+  height: 28px;
+  border-radius: 5px;
   overflow: hidden;
   gap: 1px;
   background: var(--line);
-  margin-bottom: 9px;
+  margin-bottom: 10px;
 }
 
 .cs-thermo-live-seg {
   border: 0;
-  padding: 0 3px;
+  padding: 0 4px;
   height: 100%;
   min-width: 0;
   display: inline-flex;
@@ -11846,43 +11962,43 @@ ul.offering-cornerstone-members li p {
   cursor: pointer;
   color: #ffffff;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 650;
+  font-size: 11px;
+  font-weight: 680;
   white-space: nowrap;
-  transition: width 130ms cubic-bezier(0.22, 1, 0.36, 1), filter 100ms ease;
+  transition: width 150ms cubic-bezier(0.22, 1, 0.36, 1), filter 100ms ease;
 }
 
 .cs-thermo-live-seg:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.09);
 }
 
 .cs-thermo-live-seg.is-active {
   box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 3.5px #0f172a;
 }
 
-.cs-camp-sovereign { background: #0e2a47; }
-.cs-camp-international { background: #215794; }
-.cs-camp-hedge_fund { background: #0f766e; }
-.cs-camp-pe_vc { background: #3f6d9c; }
-.cs-camp-multi_am { background: #608091; }
-.cs-camp-asset_mgmt { background: #0f766e; }
-.cs-camp-public_fund { background: #cc7d18; }
-.cs-camp-strategic { background: #b8412e; }
-.cs-camp-hk_family { background: #81527e; }
+.cs-camp-sovereign { background: #213547; }
+.cs-camp-international { background: #385773; }
+.cs-camp-fundamental_pe { background: #3b6b69; }
+.cs-camp-hedge_struct { background: #668487; }
+.cs-camp-asset_mgmt { background: #3b6b69; }
+.cs-camp-public_fund { background: #b48348; }
+.cs-camp-strategic { background: #a35b4b; }
+.cs-camp-state_capital { background: #854f59; }
+.cs-camp-opaque_spv { background: #8b7f76; }
 
 .cs-synoptic-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
 }
 
 .cs-synoptic-card {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 7px 9px;
+  gap: 4px;
+  padding: 9px 11px;
   border: 1px solid var(--soft-line);
-  border-radius: 4px;
+  border-radius: 5px;
   background: #fafaf7;
   text-align: left;
   cursor: pointer;
@@ -11904,14 +12020,14 @@ ul.offering-cornerstone-members li p {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 11.5px;
+  font-weight: 680;
   color: var(--ink);
 }
 
 .cs-synoptic-swatch {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 2px;
   flex: none;
 }
@@ -11925,8 +12041,8 @@ ul.offering-cornerstone-members li p {
 }
 
 .cs-synoptic-card-val strong {
-  font-size: 13.5px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 750;
   color: var(--ink);
 }
 
@@ -11955,6 +12071,12 @@ ul.offering-cornerstone-members li p {
   text-overflow: ellipsis;
 }
 
+@media (max-width: 1360px) {
+  .cs-macro-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1080px) {
   .cs-synoptic-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -11962,6 +12084,15 @@ ul.offering-cornerstone-members li p {
 }
 
 @media (max-width: 720px) {
+  .cs-macro-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cs-macro-name i {
+    display: none;
+  }
+  .cs-synoptic-svg {
+    min-width: 640px;
+  }
   .cs-synoptic-scrubber-bar {
     grid-template-columns: 1fr;
     gap: 6px;
