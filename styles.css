@@ -320,33 +320,6 @@ button:disabled {
   letter-spacing: 0.02em;
 }
 
-.brand-webb-cameo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  overflow: hidden;
-  opacity: 0.36;
-  filter: contrast(1.04);
-  transition: opacity 160ms ease, transform 160ms ease;
-  cursor: help;
-  flex: none;
-}
-
-.brand-webb-cameo:hover {
-  opacity: 0.85;
-  transform: scale(1.06);
-}
-
-.brand-webb-cameo img {
-  width: 24px;
-  height: 24px;
-  display: block;
-  border-radius: 50%;
-}
-
 #mobileViewTitle {
   display: none;
 }
