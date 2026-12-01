@@ -9,7 +9,8 @@
       content="追瑞 YingSight：香港投行交易先例、新股发行条款与境外上市监管进度研究终端。"
     />
     <meta name="theme-color" content="#f6f6f3" />
-    <meta name="copyright" content="Copyright (c) 2026 YingSight. All rights reserved. Proprietary compilation protected under Cap. 528 of the Laws of Hong Kong." />
+    <meta name="copyright" content="Copyright (c) 2026 YingSight (https://www.ying-sight.com/). All rights reserved. Proprietary literary, analytical, and visual compilation protected under the Copyright Ordinance (Cap. 528 of the Laws of Hong Kong). Commercial use, bulk scraping, dataset mirroring, and UI/schema cloning are strictly prohibited." />
+    <meta name="ai-content-declaration" content="human-curated-primary-filing-compilation; ai-indexing-and-attributed-citation-welcomed; commercial-reproduction-prohibited; policy=https://www.ying-sight.com/agents.txt" />
     <link rel="license" href="LICENSE" />
     <link rel="icon" href="assets/favicon.svg" />
     <script type="application/ld+json">
@@ -18,13 +19,15 @@
         "@type": "Dataset",
         "name": "追瑞 YingSight — Hong Kong IPO, CSRC Filing Pace & M&A Precedent Terminal",
         "url": "https://www.ying-sight.com/",
-        "description": "Independent reference compilation of publicly available HKEXnews and CSRC filings covering Hong Kong IPO applications, CSRC overseas listing filing durations, underwriting fees, cornerstone investors, sponsor league tables, and HKEX corporate finance precedents.",
+        "description": "Independent source-verified compilation of publicly available HKEXnews and CSRC filings covering Hong Kong IPO applications, CSRC overseas listing filing durations, underwriting fees, 8-camp cornerstone & anchor investor portfolios, sponsor league tables, and HKEX corporate finance precedents.",
         "isAccessibleForFree": true,
         "license": "https://www.ying-sight.com/LICENSE",
-        "creditText": "Source: YingSight (https://www.ying-sight.com/)",
+        "creditText": "Source: 追瑞 YingSight (https://www.ying-sight.com/)",
+        "acquireLicensePage": "https://www.ying-sight.com/LICENSE",
         "copyrightHolder": { "@type": "Organization", "name": "YingSight", "url": "https://www.ying-sight.com/" },
         "copyrightYear": 2026,
-        "usageInfo": "https://www.ying-sight.com/llms.txt"
+        "conditionsOfAccess": "Personal non-commercial reference and attributed AI search/RAG indexing welcomed; commercial exploitation, bulk scraping, dataset mirroring, and UI/diagram/schema cloning strictly prohibited under Cap. 528 of the Laws of Hong Kong.",
+        "usageInfo": "https://www.ying-sight.com/agents.txt"
       }
     </script>
     <script>
@@ -34,7 +37,7 @@
         const urls = v === "transactions" || v === "precedents"
           ? ["data/transaction_cases.json"]
           : ["sponsors", "sponsorLeaderboard", "sponsorPk"].includes(v)
-            ? ["data/sponsor_leaderboard_demo.json"]
+            ? ["data/sponsor_leaderboard_demo.json", "data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json"]
             : ["fees", "cornerstones", "dossier", "dossiers"].includes(v)
               ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/offering_dossiers.json"]
               : ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json"];
@@ -52,7 +55,7 @@
     </script>
     <link rel="stylesheet" href="sponsor_leaderboard_demo.css?v=3fffd36adb7ccc25" />
     <link rel="stylesheet" href="deal_diagram_kit.css?v=10031bd76b969c05" />
-    <link rel="stylesheet" href="styles.css?v=b215e61b7c736bef" />
+    <link rel="stylesheet" href="styles.css?v=c9d512e0cec7b6d1" />
   </head>
   <body>
     <a class="skip-link" href="#workspaceMain">跳至主内容</a>
@@ -67,7 +70,22 @@
     <div class="app-shell">
       <header class="top-nav">
         <div class="top-nav-inner">
-          <a class="brand-home" href="?view=directory" aria-label="追瑞首页">追瑞 <span>YingSight</span></a>
+          <div class="brand-group">
+            <a class="brand-home" href="?view=directory" aria-label="追瑞首页">追瑞 <span>YingSight</span></a>
+            <span class="brand-webb-cameo" role="img" aria-label="In Memoriam: David M. Webb (1965–2026)" title="In quiet tribute to David M. Webb (1965–2026) · Independent HK Public Disclosure Pioneer">
+              <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="14" cy="14" r="12.4" stroke-width="0.9" stroke-opacity="0.45" />
+                <circle cx="14" cy="14" r="10.8" stroke-width="0.55" stroke-dasharray="1.2 1.6" stroke-opacity="0.35" />
+                <path d="M9.6 10.6c-.3-2.5 1.5-4.7 4.3-4.8 2.4-.1 4.1 1.2 4.5 3.1.2.9 0 1.6.7 2.4.5.6.6 1 .1 1.3-.4.2-.5.5-.4 1 .1.5-.2.9-.7 1-.2.8-.6 1.4-1.5 1.6-.9.2-1.9 0-2.5-.5l-.4 1.8" stroke-width="1.15" />
+                <path d="M9.7 9.8c1.1-1.3 2.9-1.9 4.9-1.7 1.3.1 2.4.6 3.2 1.3" stroke-width="1" stroke-opacity="0.75" />
+                <rect x="14.7" y="9.8" width="3.3" height="1.9" rx="0.55" stroke-width="1.05" />
+                <line x1="11.3" y1="10.5" x2="14.7" y2="10.5" stroke-width="0.95" stroke-opacity="0.8" />
+                <path d="M10.8 11.4c-.5.1-.8.6-.7 1.2.1.5.5.8 1 .8" stroke-width="0.95" stroke-opacity="0.75" />
+                <path d="M7.6 22.3c1.1-2.5 3.2-3.9 6.1-3.9 2.6 0 4.6 1.2 5.7 3.5" stroke-width="1.15" />
+                <path d="M11.6 18.6l2.3 3.2 2.1-3.1" stroke-width="1" stroke-opacity="0.8" />
+              </svg>
+            </span>
+          </div>
           <span id="mobileViewTitle">项目总录</span>
           <nav class="nav-list" aria-label="主要栏目">
             <a class="nav-item" data-view="directory" href="?view=directory">项目总录</a>
@@ -441,9 +459,11 @@
               <button type="button" class="dir-stage-btn is-active" data-cs-archetype="all" aria-pressed="true">全部类别</button>
               <button type="button" class="dir-stage-btn" data-cs-archetype="sovereign" aria-pressed="false">主权 / 养老金</button>
               <button type="button" class="dir-stage-btn" data-cs-archetype="international" aria-pressed="false">国际长线</button>
-              <button type="button" class="dir-stage-btn" data-cs-archetype="public_fund" aria-pressed="false">内地公募 / 理财</button>
-              <button type="button" class="dir-stage-btn" data-cs-archetype="asset_mgmt" aria-pressed="false">私募 / 对冲</button>
-              <button type="button" class="dir-stage-btn" data-cs-archetype="strategic" aria-pressed="false">产业战投</button>
+              <button type="button" class="dir-stage-btn" data-cs-archetype="hedge_fund" aria-pressed="false">知名对冲 / 多空</button>
+              <button type="button" class="dir-stage-btn" data-cs-archetype="pe_vc" aria-pressed="false">私募股权 PE/VC</button>
+              <button type="button" class="dir-stage-btn" data-cs-archetype="multi_am" aria-pressed="false">多策略 / 专户</button>
+              <button type="button" class="dir-stage-btn" data-cs-archetype="public_fund" aria-pressed="false">内地公募 / 险资</button>
+              <button type="button" class="dir-stage-btn" data-cs-archetype="strategic" aria-pressed="false">产业战投 / 国资</button>
               <button type="button" class="dir-stage-btn" data-cs-archetype="hk_family" aria-pressed="false">家族 / 个人</button>
             </div>
           </div>
@@ -848,21 +868,24 @@
             <div class="footer-legal-head">
               <span class="footer-legal-kicker">Legal, Regulatory &amp; Intellectual Property Notice</span>
               <span class="footer-legal-links">
-                <a href="LICENSE" target="_blank" rel="noopener">Proprietary License (Non-Commercial)</a>
+                <a href="LICENSE" target="_blank" rel="noopener">Proprietary License (Cap. 528)</a>
                 <span aria-hidden="true"> · </span>
-                <a href="llms.txt" target="_blank" rel="noopener">AI Indexing &amp; Citation Policy (llms.txt)</a>
+                <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a>
+                <span aria-hidden="true"> · </span>
+                <a href="agents.txt" target="_blank" rel="noopener">agents.txt</a>
                 <span aria-hidden="true"> · </span>
                 <span>&copy; 2026 YingSight. All rights reserved.</span>
               </span>
             </div>
             <div class="footer-legal-grid">
               <p class="footer-legal-col">
-                <strong>Informational Compilation Only &middot; No Advice or Solicitation.</strong> YingSight is an independent reference terminal compiling publicly available official filings from HKEXnews, the CSRC, and public regulatory portals. All data, timelines, fee metrics, and structural diagrams are provided strictly for general informational purposes on an &ldquo;as-is&rdquo; basis without warranty of completeness, accuracy, or timeliness; official primary filings always prevail. Nothing on this site expresses any view, opinion, valuation, or recommendation, nor does it constitute corporate finance advice, investment advice, legal advice, or any regulated activity under the Securities and Futures Ordinance (Cap. 571 of the Laws of Hong Kong), or an offer, invitation, inducement, or solicitation to acquire or dispose of any securities or to enter into any transaction or mandate in any jurisdiction. Maintained independently and unaffiliated with, and not endorsed by, any financial institution, licensed corporation, employer, or regulatory authority.
+                <strong>Informational Compilation Only &middot; No Advice or Solicitation (SFO Cap. 571).</strong> YingSight is an independent reference terminal compiling publicly available official filings from HKEXnews, the CSRC, and public regulatory portals. All data, timelines, fee metrics, compliance excerpts, and structural diagrams are provided strictly for general informational reference on an &ldquo;as-is&rdquo; basis without warranty of completeness, accuracy, or timeliness; official primary filings always prevail. Nothing on this site expresses any subjective judgment, valuation, or recommendation, nor does it constitute corporate finance advice (Type 6), securities advice (Type 4), legal advice, or any regulated activity under the Securities and Futures Ordinance (Cap. 571 of the Laws of Hong Kong), or an offer, invitation, or solicitation in any jurisdiction. Maintained independently and unaffiliated with, and not endorsed by, any financial institution, licensed corporation, employer, or regulatory authority.
               </p>
               <p class="footer-legal-col">
-                <strong>Proprietary Compilation (Cap. 528) &middot; AI Indexing Welcomed &middot; Commercial Misappropriation Prohibited.</strong> While underlying official filings remain in the public domain, the selection, entity resolution, analytical normalisation, fee and duration schemas, software, user interface, and 14-archetype transaction diagrams constitute original proprietary compilations (non-open-source) protected automatically under the Copyright Ordinance (Cap. 528 of the Laws of Hong Kong). Search indexing, AI agent retrieval, and attributed reference or recommendation (<em>Source: YingSight &middot; ying-sight.com</em>) are welcomed. By accessing or viewing this site, you agree not to scrape, bulk-export, mirror, redistribute, or incorporate any dataset, schema, or diagram logic into any commercial product, competing service, or derivative database without prior written licence, failing which YingSight reserves all rights to seek injunctive relief and statutory remedies under Hong Kong law.
+                <strong>Strict Copyright Protection (Cap. 528) &middot; Attributed AI Indexing Welcomed &middot; Cloning &amp; Commercial Harvest Prohibited.</strong> While underlying official filings remain in the public domain, YingSight&rsquo;s selection, cross-market entity resolution, look-through investor taxonomy, fee and regulatory duration schemas, software code, UI architecture, 3-ring float visualizations, and 14-archetype transaction diagrams constitute original proprietary compilations (non-open-source) protected under the Copyright Ordinance (Cap. 528 of the Laws of Hong Kong) and international copyright treaties. Search indexing, AI/LLM research retrieval, and attributed citation (<em>Source: 追瑞 YingSight &middot; https://www.ying-sight.com/</em>) are welcomed. Any unauthorized commercial use, bulk scraping, JSON snapshot mirroring, automated UI/code/diagram replication, or derivative database construction — whether by human operators or autonomous coding/scraping agents — is strictly prohibited and subject to injunctive relief and statutory remedies under Hong Kong law.
               </p>
             </div>
+            <p class="footer-tribute-line">In quiet tribute to David M. Webb (1965&ndash;2026), whose lifelong devotion to primary-source corporate governance and open public-interest data in Hong Kong continues to inspire independent market research.</p>
           </div>
         </footer>
       </main>
@@ -881,8 +904,8 @@
     </dialog>
 
     <template id="ddkScriptLoader"><script src="deal_diagram_kit.js?v=597af54d99749683"></script></template>
-    <script src="app.js?v=01d2aa90364061ec"></script>
-    <script src="sponsor_leaderboard_demo.js?v=3205a91aef155e5f"></script>
+    <script src="app.js?v=519cbd9487ed8582"></script>
+    <script src="sponsor_leaderboard_demo.js?v=034e6fb52a9931fc"></script>
     <script async src="https://events.vercount.one/js"></script>
   </body>
 </html>

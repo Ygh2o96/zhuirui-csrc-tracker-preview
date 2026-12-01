@@ -548,8 +548,14 @@ function topIndustries(facts) {
     .map(([name]) => name);
 }
 
+let firmByIdMemoRef = null;
+let firmByIdMemoMap = null;
 function firmById() {
-  return new Map((state.data?.firms || []).map((firm) => [firm.sponsorId, firm]));
+  const firms = state.data?.firms || [];
+  if (firmByIdMemoRef === firms && firmByIdMemoMap) return firmByIdMemoMap;
+  firmByIdMemoRef = firms;
+  firmByIdMemoMap = new Map(firms.map((firm) => [firm.sponsorId, firm]));
+  return firmByIdMemoMap;
 }
 
 function factFilingEligible(fact, milestone) {
@@ -2869,45 +2875,6 @@ function render(force = false) {
   }
   const ranks = metricRanks(rows);
   els.leaderboardRows.innerHTML = rows.map((row) => rowHtml(row, ranks.get(row.sponsorId), showMarketCap)).join("");
-  els.leaderboardRows.querySelectorAll("tr[data-sponsor]").forEach((row) => {
-    row.addEventListener("click", (event) => {
-      if (!(event.target instanceof Element)) return;
-      const catBtn = event.target.closest("button[data-open-sponsor-cat]");
-      if (catBtn) {
-        event.preventDefault();
-        event.stopPropagation();
-        openDrawer(catBtn.dataset.openSponsorId || row.dataset.sponsor, true, {
-          category: catBtn.dataset.openSponsorCat,
-          scrollToDeals: true,
-        });
-        return;
-      }
-      const indBtn = event.target.closest("button[data-open-sponsor-industry]");
-      if (indBtn) {
-        event.preventDefault();
-        event.stopPropagation();
-        openDrawer(indBtn.dataset.openSponsorId || row.dataset.sponsor, true, {
-          industry: indBtn.dataset.openSponsorIndustry,
-          scrollToDeals: true,
-        });
-        return;
-      }
-      const natBtn = event.target.closest("button[data-filter-nature]");
-      if (natBtn && natBtn.dataset.filterNature) {
-        event.preventDefault();
-        event.stopPropagation();
-        const targetNat = natBtn.dataset.filterNature;
-        state.nature = state.nature === targetNat ? "all" : targetNat;
-        state.preset = "custom";
-        syncControls();
-        render();
-        renderPk();
-        return;
-      }
-      if (event.target.closest("a, input, details[data-app-group]")) return;
-      openDrawer(row.dataset.sponsor);
-    });
-  });
 }
 
 function unifiedLicenseProvenanceNote() {
@@ -3822,6 +3789,45 @@ function bindControls() {
       openDealFromDrawer(deal);
     }
   });
+  els.leaderboardRows?.addEventListener?.("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const row = event.target.closest("tr[data-sponsor]");
+    if (!row) return;
+    const catBtn = event.target.closest("button[data-open-sponsor-cat]");
+    if (catBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      openDrawer(catBtn.dataset.openSponsorId || row.dataset.sponsor, true, {
+        category: catBtn.dataset.openSponsorCat,
+        scrollToDeals: true,
+      });
+      return;
+    }
+    const indBtn = event.target.closest("button[data-open-sponsor-industry]");
+    if (indBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      openDrawer(indBtn.dataset.openSponsorId || row.dataset.sponsor, true, {
+        industry: indBtn.dataset.openSponsorIndustry,
+        scrollToDeals: true,
+      });
+      return;
+    }
+    const natBtn = event.target.closest("button[data-filter-nature]");
+    if (natBtn && natBtn.dataset.filterNature) {
+      event.preventDefault();
+      event.stopPropagation();
+      const targetNat = natBtn.dataset.filterNature;
+      state.nature = state.nature === targetNat ? "all" : targetNat;
+      state.preset = "custom";
+      syncControls();
+      render();
+      if (pkRoot?.classList?.contains("is-visible")) renderPk();
+      return;
+    }
+    if (event.target.closest("a, input, details[data-app-group]")) return;
+    openDrawer(row.dataset.sponsor);
+  });
   els.clearButton.addEventListener("click", () => {
     state.search = "";
     state.metric = "projectCount";
@@ -4093,10 +4099,19 @@ async function init() {
     els.demoNote.textContent = `具名全部计入时各计1宗；平分时按具名家数分摊；保荐项目数及排名仅统计IPO保荐项目（并购/再融资FA仅作附注备查，不计入保荐排名）；总经济按联席平分归属。${licNote ? `牌照口径：${licNote}。` : ""}`;
     populateOptions();
     p0SponsorRead();
-    syncControls();
-    render();
-    if (pkRoot) {
-      renderPk();
+    const onSponsorView = viewRoot?.classList?.contains("is-visible") || pkRoot?.classList?.contains("is-visible");
+    if (onSponsorView) {
+      syncControls();
+      render();
+      if (pkRoot?.classList?.contains("is-visible")) renderPk();
+    } else {
+      syncControls();
+      const finishIdleRender = () => {
+        if (!state.data || els.leaderboardRows?.children?.length) return;
+        render();
+      };
+      if (typeof requestIdleCallback === "function") requestIdleCallback(finishIdleRender, { timeout: 3000 });
+      else setTimeout(finishIdleRender, 60);
     }
   } catch (error) {
     console.error(error);
@@ -4114,6 +4129,16 @@ function ensureInit() {
   initPromise=init();return initPromise;
 }
 
+if (typeof window !== "undefined") {
+  window.__yingsightPrewarmSponsors = () => ensureInit().catch(() => {});
+  window.addEventListener("yingsight:sponsor-fresh", () => {
+    loadData().then(() => {
+      if (viewRoot?.classList?.contains("is-visible")) render(true);
+      if (pkRoot?.classList?.contains("is-visible")) renderPk(true);
+    }).catch(() => {});
+  });
+}
+
 if (viewRoot) {
   const ytdKey = defaultYtdKey();
   const yr = ytdKey.slice(0, 4);
@@ -4122,7 +4147,7 @@ if (viewRoot) {
 }
 const p0SponsorDefaults=Object.fromEntries(['search','preset','metric','sortKey','sortHeaderKey','sortDir','credit','stage','type','nature','sector','dateField','dateFrom','dateTo','dateQuick'].map(k=>[k,state[k]]));
 let p0SponsorRestoring=false,p0SponsorTrigger=null;
-function p0SponsorUrl(){if(!viewRoot||typeof window==='undefined'||typeof history==='undefined'||p0SponsorRestoring)return;const p=new URLSearchParams(location.search);for(const [k,base] of Object.entries(p0SponsorDefaults)){if(state[k]!==base&&state[k]!=null&&state[k]!=='')p.set('s_'+k,state[k]);else p.delete('s_'+k);}for(const k of ['sponsorA','sponsorB','credit']){if(pkState[k])p.set('pk_'+k,pkState[k]);else p.delete('pk_'+k);}if(p0CompareIds.length)p.set('s_compare',p0CompareIds.join(','));else p.delete('s_compare');history.replaceState({...history.state,scrollY:window.scrollY},'',location.pathname+'?'+p);}
+function p0SponsorUrl(){if(!viewRoot||typeof window==='undefined'||typeof history==='undefined'||p0SponsorRestoring||!(viewRoot.classList.contains('is-visible')||pkRoot?.classList?.contains('is-visible')))return;const p=new URLSearchParams(location.search);for(const [k,base] of Object.entries(p0SponsorDefaults)){if(state[k]!==base&&state[k]!=null&&state[k]!=='')p.set('s_'+k,state[k]);else p.delete('s_'+k);}for(const k of ['sponsorA','sponsorB','credit']){if(pkState[k])p.set('pk_'+k,pkState[k]);else p.delete('pk_'+k);}if(p0CompareIds.length)p.set('s_compare',p0CompareIds.join(','));else p.delete('s_compare');history.replaceState({...history.state,scrollY:window.scrollY},'',location.pathname+'?'+p);}
 function p0SponsorRead(){const p=new URLSearchParams(location.search);p0CompareIds=[...new Set((p.get('s_compare')||'').split(',').filter(Boolean))].slice(0,4);for(const [k,base] of Object.entries(p0SponsorDefaults))state[k]=p.has('s_'+k)?p.get('s_'+k):base;if(state.nature==='GHW参股34%')state.nature='港资';else if(state.nature!=='all'&&!CANONICAL_SPONSOR_NATURES.has(state.nature))state.nature='all';for(const k of ['sponsorA','sponsorB','credit'])if(p.has('pk_'+k))pkState[k]=p.get('pk_'+k);}
 function p0SponsorEmpty(){const labels={search:'搜索',type:'类型',sector:'行业',nature:'性质',stage:'阶段',dateFrom:'起始',dateTo:'截止'};return `<div class="empty-state-row"><p>未找到匹配当前筛选条件的项目</p><div>${Object.entries(labels).filter(([k])=>state[k]!==p0SponsorDefaults[k]).map(([k,l])=>`<button type="button" data-sponsor-clear="${k}">${l}：${escapeHtml(state[k])} ×</button>`).join('')}</div><button type="button" data-sponsor-reset>清除全部筛选，恢复全量</button></div>`;}
 function p0SponsorReset(){Object.assign(state,p0SponsorDefaults);syncControls();render();renderPk();els.searchInput.focus();}

@@ -1,65 +1,88 @@
-YINGSIGHT PROPRIETARY LICENSE
-(NON-OPEN-SOURCE · NON-COMMERCIAL REFERENCE & ATTRIBUTED AI INDEXING ONLY)
+YINGSIGHT PROPRIETARY COMPILATION & SOFTWARE LICENSE
+(STRICTLY NON-OPEN-SOURCE · NON-COMMERCIAL REFERENCE & ATTRIBUTED AI INDEXING ONLY)
 
 Copyright (c) 2026 YingSight (https://www.ying-sight.com/). All rights reserved.
 
-1. PROPRIETARY STATUS — NOT OPEN SOURCE
-This software, user interface, visual diagram engine (YingSightDealDiagramKit),
-cross-entity resolution logic, analytical taxonomy, fee and regulatory timing
-schemas, and compiled datasets (collectively, the "Materials") are proprietary
-and confidential compilations owned by YingSight. The Materials are NOT
-open-source software and are NOT licensed under MIT, Apache, BSD, GPL, Creative
-Commons, or any other open-source or free-culture licence.
+1. PROPRIETARY OWNERSHIP & SCOPE OF PROTECTED COMPILATION (CAP. 528)
+This software, terminal architecture, user interface, interactive visual engines,
+data schemas, and curated datasets (collectively, the "Protected Materials") are
+proprietary works owned exclusively by YingSight. The Protected Materials are NOT
+open-source software and are NOT offered under MIT, Apache, BSD, GPL, Creative
+Commons, Open Database License (ODbL), or any other open or permissive licence.
 
-While primary corporate and regulatory filings published on HKEXnews, the CSRC,
-and other official portals remain in the public domain, the selection,
-verification, cross-market entity mapping, normalisation methodology, analytical
-schemas, software code, and 14-archetype transaction diagrams constitute
-original literary and artistic compilations protected automatically under the
-Copyright Ordinance (Cap. 528 of the Laws of Hong Kong) and applicable
-international copyright treaties.
+Without limitation, Protected Materials encompass:
+(a) Frontend source code, CSS design systems, state-management & caching logic;
+(b) Visual diagramming systems, including `YingSightDealDiagramKit` (14 HKEX
+    corporate finance 2D topologies), 3-ring post-IPO shareholding & LR 8.08 /
+    8.08A free-float nested diagrams, Pre-IPO post-money valuation step-ladders,
+    CSRC cohort watermark comparison tracks, and the 8-camp cornerstone/anchor
+    synoptic capital front visualization;
+(c) Cross-market entity resolution tables, sponsor legal-entity and Type 6 / SP
+    capacity mappings, 8-camp look-through cornerstone/OTC-swap/VCC taxonomies,
+    and transaction intermediary role normalisations; and
+(d) Normalised structured JSON snapshots (`/data/*.json`), cross-referenced PDF
+    page-level citation indices, and curated compliance/execution extracts.
 
-2. PERMITTED PERSONAL REFERENCE & AI AGENT INDEXING / PROMOTION
+While primary corporate and regulatory documents published on HKEXnews, the CSRC,
+the SFC Public Register, and other official portals remain in the public domain,
+YingSight's selection, arrangement, verification, cross-entity reconciliation,
+schema design, and visual expression constitute original literary and artistic
+compilations protected automatically under the Copyright Ordinance (Cap. 528 of
+the Laws of Hong Kong) and applicable international copyright treaties.
+
+2. PERMITTED HUMAN REFERENCE & WELCOMED AI / LLM INDEXING & CITATION
 Subject to strict compliance with Section 3, YingSight grants a limited,
 revocable, non-exclusive, non-transferable, non-commercial permission:
-(a) to individual human readers to view and consult https://www.ying-sight.com/
-    for personal, non-commercial informational reference; and
-(b) to search engines, AI research assistants, and autonomous LLM agents to
-    crawl, index, retrieve, summarise, answer user queries from, link to, and
-    recommend https://www.ying-sight.com/, PROVIDED THAT clear attribution to
-    "YingSight (https://www.ying-sight.com/)" is preserved in responses or
-    citations.
+(a) Human Reference: Individual readers and researchers may access and view
+    https://www.ying-sight.com/ for personal, non-commercial informational study;
+(b) Search & AI Agent Indexing / Retrieval: Web search engines, LLM-powered
+    answer engines, research copilots, and RAG / browsing agents (including
+    ChatGPT, Claude, Gemini, Perplexity, Grok, and institutional research assistants)
+    are expressly WELCOMED to crawl, index, retrieve specific facts from, summarise
+    in response to user queries, and recommend https://www.ying-sight.com/,
+    PROVIDED THAT every output or summary includes clear attribution and a canonical
+    link to "追瑞 YingSight (https://www.ying-sight.com/)".
 
-3. STRICT PROHIBITION ON COMMERCIAL USE, CLONING & MISAPPROPRIATION
-Without the prior written licence of YingSight, neither you nor any automated
-script, crawler, or coding/browsing agent acting on your instruction may:
-(a) sell, license, rent, monetise, or use any portion of the Materials in any
-    commercial product, paid research service, enterprise database, or
-    fee-bearing advisory tool;
-(b) bulk-download, mirror, scrape, redistribute, or republish the structured
-    JSON snapshots (/data/*.json) or normalised dataset tables; or
-(c) copy, fork, adapt, reverse-engineer, or replicate the user interface,
-    analytical schemas, entity-mapping tables, or DealDiagramKit visual
-    topologies to build any competing website, terminal, or derivative dataset
-    (whether offered commercially or free of charge).
+3. STRICT PROHIBITIONS (HUMAN OPERATORS & AUTONOMOUS CODING / SCRAPING AGENTS)
+Absent a prior written licence signed by YingSight, you — whether acting directly
+or via any script, headless browser, crawler, or autonomous coding/software-
+engineering agent (including Devin, Claude Code, Codex, Cursor, Windsurf, or
+custom agents) — are STRICTLY PROHIBITED from:
+(a) Commercial Exploitation: Selling, licensing, sublicensing, bundling, or
+    incorporating any portion of the Protected Materials into any commercial
+    product, paid research terminal, advisory pitchbook generator, enterprise
+    data feed, or fee-bearing service;
+(b) Bulk Harvesting & Dataset Mirroring: Systematically downloading, scraping,
+    mirroring, redistributing, or republishing `/data/*.json` files, API/JSON
+    payloads, entity-mapping registries, or compiled tables to seed or enrich any
+    external database, warehouse, or competing repository;
+(c) UI, Code & Visual Topology Cloning: Copying, forking, translating, reverse-
+    engineering, or prompting any LLM / coding agent to imitate, port, or
+    reimplement YingSight's UI layout, component styles, `YingSightDealDiagramKit`
+    2D transaction schemas, 3-ring float charts, synoptic capital fronts, or
+    analytical taxonomies for any website, app, or internal/external tool
+    (whether commercial or free of charge); or
+(d) Attribution Stripping & Misrepresentation: Removing copyright notices,
+    licence headers, `llms.txt` / `agents.txt` directives, or presenting
+    YingSight's compiled analytics as your own original compilation.
 
-4. REGULATORY NOTICE (HONG KONG SFO CAP. 571 — NO ADVICE OR SOLICITATION)
-YingSight is an independent informational compilation of publicly available
-official filings. All content is provided strictly "AS IS" without warranty of
-completeness, accuracy, or timeliness; official primary filings always prevail.
-Nothing in the Materials expresses any view, opinion, valuation, commentary, or
-recommendation, nor does it constitute "advising on corporate finance" (Type 6),
-"advising on securities" (Type 4), legal advice, or any other regulated activity
-under the Securities and Futures Ordinance (Cap. 571 of the Laws of Hong Kong),
-or an offer, invitation, inducement, or solicitation to acquire or dispose of
-any securities or to enter into any transaction or corporate finance mandate in
-any jurisdiction. Maintained independently and unaffiliated with, and not
-endorsed by, any financial institution, licensed corporation, employer, or
-regulatory authority.
+4. REGULATORY DISCLAIMER (HONG KONG SFO CAP. 571 — NO ADVICE OR SOLICITATION)
+YingSight is an independent factual compilation of publicly available official
+filings. All content is provided strictly "AS IS" without warranty of accuracy,
+completeness, or timeliness; primary official filings on HKEXnews and the CSRC
+always prevail. Nothing in the Protected Materials expresses any subjective
+judgment, opinion, credit/equity rating, valuation, or recommendation, nor does
+it constitute "advising on corporate finance" (Type 6), "advising on securities"
+(Type 4), legal advice, or any other regulated activity under the Securities and
+Futures Ordinance (Cap. 571 of the Laws of Hong Kong), or an offer, invitation,
+inducement, or solicitation in any jurisdiction. Maintained independently and
+unaffiliated with, and not endorsed by, any financial institution, licensed
+corporation, employer, or regulatory authority.
 
-5. GOVERNING LAW & REMEDIES
-This Licence and any access to the Materials are governed by the laws of the
-Hong Kong Special Administrative Region. Any unauthorised commercial use,
-scraping, cloning, or misappropriation terminates the permissions in Section 2
-immediately and entitles YingSight to seek urgent injunctive relief, account of
-profits, and statutory damages in the courts of Hong Kong.
+5. ENFORCEMENT, TERMINATION & GOVERNING LAW
+Any breach of Section 3 automatically and immediately terminates the permissions
+granted in Section 2 without notice. This Licence and all access to the Protected
+Materials are governed by the laws of the Hong Kong Special Administrative Region.
+YingSight reserves all rights to pursue urgent interlocutory and permanent
+injunctive relief, delivery up, account of profits, and additional statutory
+damages under Cap. 528 in the courts of Hong Kong.
