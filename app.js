@@ -536,6 +536,15 @@ function applyConfirmedIntroductionListing(payload) {
   }
   return {...payload, records, summary};
 }
+function renderIssuerFullCirculationSubmissions(record) {
+  const fmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+  return (record.fullCirculationStatusItems || [])
+    .filter(item => item.filingType === "全流通" && item.statusStage === "submitted_by_issuer" &&
+      item.sourceKind === "issuer_hkex_filing" && /^https:\/\/www1\.hkexnews\.hk\/listedco\//.test(item.sourceUrl || "") &&
+      /^\d{4}-\d{2}-\d{2}$/.test(item.submittedDate || "") && Number.isSafeInteger(item.shareCount) && item.shareCount > 0)
+    .map(item => `<div class="timeline-row"><span>全流通申请已递交 · ${fmt.format(item.shareCount)} 股</span><strong><a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noreferrer">${escapeHtml(item.submittedDate)} ↗</a></strong></div>`)
+    .join("");
+}
 function applyPublishedListingFact(payload) {
   const fact=pendingPublishedListingFact;
   if (!Array.isArray(payload?.records) || payload.records.some(r=>r.hkexListingStockCode===fact.r.hkexListingStockCode)) return payload;
@@ -10736,6 +10745,7 @@ function renderDetail(record) {
           `}
           <div class="timeline-row"><span>${record.csrcReceivedDateIsAsOf ? "首轮接收状态" : "首轮接收"}</span><strong>${renderReceivedDateValue(record.csrcFirstReceivedDate || record.csrcReceivedDate, record.csrcReceivedDateIsAsOf)}</strong></div>
           <div class="timeline-row"><span title="后续备案轮次接收 Later-cycle received">${isLaterCycleReceived(record) ? "后续备案轮次接收" : (record.csrcCurrentReceivedDateIsAsOf ? "当前接收状态" : "当前接收")}</span><strong>${renderReceivedDateValue(record.csrcCurrentReceivedDate, record.csrcCurrentReceivedDateIsAsOf)}</strong></div>
+          ${renderIssuerFullCirculationSubmissions(record)}
           ${(record.fullCirculationNotices || []).filter((item) => /^https?:\/\//.test(item.sourceUrl || "")).map((item) =>
             `<div class="timeline-row"><span>全流通备案通知书</span><strong><a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noreferrer" title="${escapeHtml(item.title || "")}">${escapeHtml(item.noticeDate || item.publishedDate || "查看通知书")} ↗</a></strong></div>`
           ).join("")}

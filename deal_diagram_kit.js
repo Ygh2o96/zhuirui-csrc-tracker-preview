@@ -6207,24 +6207,29 @@
   }
   function buildOrientalAcquisition(c,docs) {
     const id="HK-03958-20260506-shanghai-securities",a="YS-20261125-9ff064851fca",d="YS-20261030-819ccc6f36b2",r="YS-20261118-0b6542517441",w="YS-20260824-4368788fe9ca";
-    if(c.code!=="03958"||c.category!=="major_acquisition"||c.stage?.status!=="approved"||c.stage?.eventKind!=="asset_transfer"||c.stage?.date!=="2026-11-24"||!c.processEvents?.some(e=>e.state==="actual"&&e.kind==="asset_transfer"&&e.date===c.stage.date&&e.evidence?.documentId===a)||[...(c.events||[]),...(c.processEvents||[])].some(e=>e.state==="actual"&&(e.date>"2026-11-24"||["completion","closed","settlement"].includes(e.kind))))return null;
+    const z="YS-20261201-03958-2026120103695", done=c.stage?.status==="closed";
+    const history=[...(c.events||[]),...(c.processEvents||[])];
+    if(c.code!=="03958"||c.category!=="major_acquisition"||!c.processEvents?.some(e=>e.state==="actual"&&e.kind==="asset_transfer"&&e.date==="2026-11-24"&&e.evidence?.documentId===a))return null;
+    if(done){
+      if(c.stage.eventKind!=="completion"||c.stage.date!=="2026-11-30"||docs?.[z]?.caseId!==id||docs[z].url!=="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103695.pdf"||!history.some(e=>e.state==="actual"&&e.kind==="completion"&&e.date===c.stage.date&&e.evidence?.documentId===z)||history.some(e=>e.state==="actual"&&e.date>c.stage.date))return null;
+    }else if(c.stage?.status!=="approved"||c.stage?.eventKind!=="asset_transfer"||c.stage?.date!=="2026-11-24"||history.some(e=>e.state==="actual"&&(e.date>"2026-11-24"||["completion","closed","settlement"].includes(e.kind))))return null;
     for(const [doc,url] of [[a,"https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-25/600958_20261125_VYBI.pdf"],[d,"https://www.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103002175_c.pdf"],[r,"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1118/2026111801509.pdf"],[w,"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082402029.pdf"]])if(docs?.[doc]?.caseId!==id||docs[doc].url!==url)return null;
-    for(const [key,val,unit,ccy,doc] of [["consideration",25120000000,"money","CNY",d],["cash_consideration",1570000000,"money","CNY",d],["share_consideration",23550000000,"money","CNY",d],["consideration_shares",2288629735,"shares",undefined,r]])if(!c.terms?.some(t=>t.key===key&&t.value===val&&t.unit===unit&&t.currency===ccy&&t.evidence?.documentId===doc))return null;
-    const name="东方证券",target="上海证券",outcome="标的已过户 · 现金与代价股份待交收";
+    for(const [key,val,unit,ccy,doc] of [["consideration",25120000000,"money","CNY",d],["cash_consideration",1570000000,"money","CNY",done?z:d],["share_consideration",23550000000,"money","CNY",d],["consideration_shares",2288629735,"shares",undefined,done?z:r]])if(!c.terms?.some(t=>t.key===key&&t.value===val&&t.unit===unit&&t.currency===ccy&&t.evidence?.documentId===doc))return null;
+    const name="东方证券",target="上海证券",outcome=done?"交易完成 · 代价 A 股已登记":"标的已过户 · 现金与代价股份待交收";
     const box=(id,x,y,title,subtitle,role,panel="left")=>({id,panel,x,y,w:180,h:75,title,subtitle,role});
-    const topology=finalizeLayout(createDiagramCanvas({width:MASTER_W,height:500,status:"approved",leftTitle:"对价待交收 · 人民币 251.2 亿元",rightTitle:"标的股权 · 已过户",transitionLabel:"11 月 24 日",outcomeBadge:outcome}),
+    const topology=finalizeLayout(createDiagramCanvas({width:MASTER_W,height:500,status:done?"closed":"approved",leftTitle:done?"代价股份已登记 · 现金另付":"对价待交收 · 人民币 251.2 亿元",rightTitle:"标的股权 · 已过户",transitionLabel:done?"11 月 30 日":"11 月 24 日",outcomeBadge:outcome}),
      [box("L_b",34,179,name,"买方 · A＋H","buyer"),box("L_cash",433,77,"国泰海通","唯一现金收款方","seller"),box("L_share",433,312,"五家交易对方","含国泰海通","seller"),box("R_b",767,80,name,"买方","listed","right"),box("R_t",767,304,target,"已成为直接全资子公司","target","right")],
      [{id:"E_after",panel:"right",from:"R_b",to:"R_t",pctLabel:"直接持股 100%",labelCenter:[857,225],pillWidth:130}],
      [{id:"A_cash",step:"①",panel:"left",kind:"cash",label:"待付现金 15.7 亿元",labelCenter:[343,113],labelWidth:158,labelHeight:35,pathPoints:[[214,197],[252,197],[252,113],[433,113]]},
-      {id:"A_share",step:"②",panel:"left",kind:"shares",label:"待发行代价 A 股",labelCenter:[343,351],labelWidth:158,labelHeight:35,pathPoints:[[214,234],[252,234],[252,351],[433,351]]}]);
-    return {id,caseId:id,code:c.code,name,mechanism:c.mechanism,archetype:"acquisition",modality:"mixed",status:"approved",stageLabel:outcome,stageDate:c.stage.date,caseModalityShortLabel:"发行 A 股＋现金",
-      before:{title:"对价待交收",nodes:[{id:"b",role:"buyer",name},{id:"t",role:"target",name:target}],equityLinks:[]},
+      {id:"A_share",step:"②",panel:"left",kind:"shares",label:done?"已登记代价 A 股":"待发行代价 A 股",labelCenter:[343,351],labelWidth:158,labelHeight:35,pathPoints:[[214,234],[252,234],[252,351],[433,351]]}]);
+    return {id,caseId:id,code:c.code,name,mechanism:c.mechanism,archetype:"acquisition",modality:"mixed",status:done?"closed":"approved",stageLabel:outcome,stageDate:c.stage.date,caseModalityShortLabel:"发行 A 股＋现金",
+      before:{title:done?"股份已登记 · 现金另付":"对价待交收",nodes:[{id:"b",role:"buyer",name},{id:"t",role:"target",name:target}],equityLinks:[]},
       after:{title:"股权过户",nodes:[{id:"b2",role:"buyer",name},{id:"t2",role:"target",name:target}],equityLinks:[{from:"b2",to:"t2",label:"直接持股 100%",pct:100,style:"solid"}],outcomeBadge:outcome},
-      flows:[{id:"cash",kind:"cash",direction:"ltr",fromLabel:name,toLabel:"国泰海通",step:"1",headline:"待付现金 15.7 亿元"},{id:"shares",kind:"shares",direction:"ltr",fromLabel:name,toLabel:"五家交易对方",step:"2",headline:"待发行 2,288,629,735 股 A 股"}],
-      annotations:[{tag:"①",title:"股份对价",body:"百联集团、国泰海通、上海国际集团投资、上海国际集团、上海城投集团合计拟获发 2,288,629,735 股 A 股，对价人民币 235.5 亿元；除息后发行价 10.29 元／股。"},
-      {tag:"②",title:"现金及新增股份",body:"现金人民币 15.7 亿元待向国泰海通支付；代价股份仍待发行、登记及上市。"},
+      flows:[{id:"cash",kind:"cash",direction:"ltr",fromLabel:name,toLabel:"国泰海通",step:"1",headline:"待付现金 15.7 亿元"},{id:"shares",kind:"shares",direction:"ltr",fromLabel:name,toLabel:"五家交易对方",step:"2",headline:done?"已发行并登记 2,288,629,735 股 A 股":"待发行 2,288,629,735 股 A 股"}],
+      annotations:[{tag:"①",title:"股份对价",body:"百联集团、国泰海通、上海国际集团投资、上海国际集团、上海城投集团合计"+(done?"已获发":"拟获发")+" 2,288,629,735 股 A 股，对价人民币 235.5 亿元；除息后发行价 10.29 元／股。"},
+      {tag:"②",title:"现金及新增股份",body:done?"12 月 1 日公告确认交易已完成；现金人民币 15.7 亿元仍按协议向国泰海通支付。":"现金人民币 15.7 亿元待向国泰海通支付；代价股份仍待发行、登记及上市。"},
       {tag:"③",title:"重大收购及清洗豁免",body:"香港证监会执行人员于 8 月 21 日有条件授出清洗豁免；8 月 24 日相关股东决议通过。"}],
-      evidenceLinks:[{documentId:a,pages:[1,2],label:"上交所 · 标的股权过户及待办"},{documentId:d,pages:[14,15,37,39],label:"重组报告书 · 五家交易对方及对价"},{documentId:r,pages:[1],label:"同意注册 · 代价 A 股"},{documentId:w,pages:[17,18],label:"股东投票及清洗豁免"}],topology,compactSummary:"上海证券 100% 已过户 · 代价 A 股与现金待交收"};
+      evidenceLinks:[...(done?[{documentId:z,pages:[1,2],label:"12 月 1 日公告 · 交割及登记"}]:[]),{documentId:a,pages:[1,2],label:"上交所 · 标的股权过户及待办"},{documentId:d,pages:[14,15,37,39],label:"重组报告书 · 五家交易对方及对价"},{documentId:r,pages:[1],label:"同意注册 · 代价 A 股"},{documentId:w,pages:[17,18],label:"股东投票及清洗豁免"}],topology,compactSummary:done?"上海证券 100% 已过户 · 代价 A 股已登记 · 现金另付":"上海证券 100% 已过户 · 代价 A 股与现金待交收"};
   }
 
 
@@ -8810,6 +8815,20 @@
     return validateDiagramSpec({id:c.id,caseId:c.id,name:c.name,code:c.code,mechanism:c.mechanism,archetype:"acquisition",modality:"cash",status,stageDate:date,stageLabel:badge,caseArchetypeLabel:f?"協議收購及可能強制要約":"協議收購及擬自願要約",caseModalityLabel:"現金",caseModalityShortLabel:"現金",topology,compactSummary:badge,before:{title:left,nodes,equityLinks:[]},after:{title:right,nodes,equityLinks:[],outcomeBadge:badge},flows:[{id:"main",kind:"shares",direction:"ltr",fromLabel:seller,toLabel:buyer,headline:f?"擬轉讓約2.391億股":"擬轉讓約3.337億股",proposedOrTerminated:true}],annotations:[{tag:"①",title:"最新先決條件進展",body:f?"11月26日反壟斷條件達成；其餘條件仍須達成或獲豁免。綜合要約於交割後才作出。":"11月6日公告確認協議條件1、7及12已達成；其餘未達成。"}],evidenceLinks:[{documentId:a,pages:f?[2,3,4,11]:[2,3,5,10,12],label:"初始公告：協議及可能要約條款"},{documentId:z,pages:[1,2],label:"最新公布的審批及先決條件"}]});
   }
   function buildStrongOrLfg(c,docs) {
+    if(c.id==="HK-03938-20260109-fortune-origin-control"&&c.stage?.date==="2026-12-01"){
+      const x="YS-20261201-03938-2026120103621", status="active", date="2026-12-01",seller="Lego Financial",buyer="Fortune Origin",left="兩批股份擬交割",right="持股與要約觸發",badge="補充協議已簽 · 首批股份待交割";
+      const points=[["first_tranche_shares",83333333],["remaining_block_shares",216158855],["full_close_pct",61.06]];
+      if(c.stage.status!==status||c.stage.eventKind!=="supplement"||docs?.[x]?.caseId!==c.id||docs[x].url!=="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103621.pdf"||!c.processEvents?.some(e=>e.state==="actual"&&e.date==="2026-11-30"&&e.kind==="supplement"&&e.evidence?.documentId===x)||!points.every(([k,v])=>c.terms?.some(t=>t.key===k&&t.value===v&&t.evidence?.documentId===x))||[...(c.events||[]),...(c.processEvents||[])].some(e=>e.state==="actual"&&(e.date>date||["completion","first_tranche_completion","offer_close","control_completion","termination","dispatch"].includes(e.kind))))return null;
+      const box=(id,panel,x,y,w,h,role,title,subtitle)=>({id,panel,x,y,w,h,role,title,subtitle});
+      const topology=finalizeLayout(createDiagramCanvas({width:MASTER_W,height:470,status,leftTitle:left,rightTitle:right,transitionLabel:"每股 0.60 港元",outcomeBadge:badge}),[
+       box("s","left",42,106,160,124,"seller",seller,"協議賣方"),box("b","left",444,106,161,124,"buyer",buyer,"協議買方"),
+       box("a","right",724,72,310,70,"target","首批 8,333.3 萬股 · 約 16.99%","待款項到帳及分拆股證"),
+       box("r2","right",724,164,310,75,"creditor","餘下約 2.16 億股 · 約 44.07%","待證監會批准持牌法團股東變更等"),
+       box("r3","right",724,260,310,76,"creditor","完整交割後 · 約 61.06%","屆時觸發股份及購股權要約")
+      ],[],[{id:"main",panel:"left",kind:"shares",step:"①",pathPoints:[[202,169],[444,169]],labelCenter:[322,169],labelWidth:205,labelHeight:35,label:"約 2.995 億股 · 分兩批",proposedOrTerminated:true}]);
+      const nodes=[{id:"s",role:"seller",name:seller},{id:"b",role:"buyer",name:buyer}];
+      return validateDiagramSpec({id:c.id,caseId:c.id,name:c.name,code:c.code,mechanism:c.mechanism,archetype:"acquisition",modality:"mixed",status,stageDate:date,stageLabel:badge,caseArchetypeLabel:"擬議控股權轉讓",caseModalityShortLabel:"現金及票據",topology,compactSummary:badge,before:{title:left,nodes,equityLinks:[]},after:{title:right,nodes,equityLinks:[],outcomeBadge:badge},flows:[{id:"main",kind:"shares",direction:"ltr",fromLabel:seller,toLabel:buyer,headline:"擬分兩批轉讓299,492,188 股",proposedOrTerminated:true}],annotations:[{tag:"①",title:"首批不單獨觸發",body:"首批待款項到帳及股證分拆；餘下股份交割後才提出股份及購股權要約。"},{tag:"②",title:"長停及綜合文件",body:"剩餘條件長停延至 2027 年 2 月 28 日中午。新寄發時限已申請，執行人員表示有意同意。"}],evidenceLinks:[{documentId:x,pages:[3,4,5,6,7],label:"補充協議 · 兩批股份及寄發延期"}]});
+    }
     const s=c.code==="00852",a=s?"YS-20260225-d4cf56a4292e":"YS-20260109-6e0a7fb6ec51",z=s?"YS-20261103-a35c4dfe466d":"YS-20261030-79d63f5ef2ae",date=s?"2026-11-03":"2026-10-30";
     const ts=s?[["block_pct",49.06],["block_shares",1041746000]]:[["control_total",179695312.8],["control_cash_component",120000000],["control_note_face",59695312.8],["block_shares",299492188],["offer_price",.6],["offer_total_cash_no_exercise",118788430.05]];
     if(![a,z].every(x=>docs?.[x]?.caseId===c.id)||c.stage?.status!=="active"||c.stage.date!==date||!ts.every(([k,v])=>c.terms?.some(t=>t.key===k&&t.value===v&&t.evidence?.documentId===a))||[...(c.events??[]),...(c.processEvents??[])].some(e=>e.state==="actual"&&(e.date>date||["completion","control_completion","termination","dispatch","offer_close"].includes(e.kind))))return null;
