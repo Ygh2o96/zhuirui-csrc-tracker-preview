@@ -9612,6 +9612,7 @@ function transactionTitleLink(row,origin="list"){
  return '<a class="transaction-title-link" data-tx-open="'+escapeHtml(row.id)+'" data-tx-origin="'+origin+'" href="'+escapeHtml(transactionUrl(row.id))+'"><strong>'+escapeHtml(row.name)+'</strong> <span class="mono-code">'+row.code+'</span></a>';
 }
 const TRANSACTION_MANDATE_LABELS = {
+ "Accountant:target_special_audit": "会计师｜标的专项审计",
  "IFA:scheme_opinion": "IFA 独立财务顾问｜协议安排意见",
  "IFA:takeovers_profit_forecast": "IFA 独立财务顾问｜Rule 10 盈利预测报告",
  "Accountant:takeovers_profit_forecast": "申报会计师｜Rule 10 盈利预测报告",
