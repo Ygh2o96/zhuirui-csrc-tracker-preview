@@ -3659,24 +3659,6 @@ function feeInstitutionLabel(inst, all = eligibleFeeRoster()) {
  const hit = all.flatMap(r => r.institutions || []).find(i => feeInstMatches(i, inst));
  return hit?.displayName || "";
 }
-function p0PoolSponsorFeeMedian(rows) {
- const exactByCur = new Map(), allByCur = new Map();
- for (const r of rows) {
-  const sp = p0EffectiveSponsorFee(r);
-  if (!sp || sp.value == null || !Number.isFinite(Number(sp.value))) continue;
-  const val = Number(sp.value);
-  if (!allByCur.has(sp.currency)) allByCur.set(sp.currency, []);
-  allByCur.get(sp.currency).push(val);
-  if (!sp.approximate && sp.exactComparisonEligible !== false) {
-   if (!exactByCur.has(sp.currency)) exactByCur.set(sp.currency, []);
-   exactByCur.get(sp.currency).push(val);
-  }
- }
- const srcMap = exactByCur.size ? exactByCur : allByCur;
- if (!srcMap.size) return "—";
- const [cur, vals] = [...srcMap.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))[0];
- return formatChineseUnitAmount(p0Quantile(vals, 0.5), cur);
-}
 // Fixed comparison rates; preserve issuer-disclosed native amounts and transaction FX.
 const USD_HKD_PEG = 7.80;
 const FEE_FX_TO_HKD = Object.freeze({ HKD: 1, USD: USD_HKD_PEG, CNY: 1.08, RMB: 1.08 });
@@ -3796,7 +3778,7 @@ function filterFeeRoster(rows,c={}) {
    (!c.institution||c.institution==='all'||r.institutions.some(i=>feeInstMatches(i,c.institution)))&&
    feeMatchesSponsorRole(r,c.institution||'all',c.sponsorRole||'all')&&
    (!c.currency||c.currency==='all'||r.currencies.includes(c.currency))&&(!c.type||c.type==='all'||r.issuerType===c.type||(c.type==='a_h'&&r.isAH))&&
-   (!c.dateFrom||r.date>=c.dateFrom)&&(!c.dateTo||r.date<=c.dateTo)&&(!c.exactSponsorAmountsOnly||(r.sponsorFee&&!r.sponsorFee.approximate&&r.sponsorFee.exactComparisonEligible!==false))&&
+   (!c.dateFrom||r.date>=c.dateFrom)&&(!c.dateTo||r.date<=c.dateTo)&&
    (range.every(v=>v===null)||(isPlannedRoute(r)?((range[0]===null||r.gross.highHkd>=range[0])&&(range[1]===null||r.gross.lowHkd!==null&&r.gross.lowHkd<=range[1])):(amount!==null&&(range[0]===null||amount>=range[0])&&(range[1]===null||amount<=range[1]))));
  });
  const direction=c.dir==='asc'?1:-1;
@@ -3938,18 +3920,18 @@ function renderFeeInsightStrip(all, rows = null) {
   <div class="stat-cell"><span class="stat-label">${narrowed?'当前筛选 · 绿鞋行使率':'超额配股权（绿鞋）行使率'}</span><strong class="stat-val col-num">${shoeExRate}</strong><small class="stat-sub">有绿鞋且状态已披露 ${shoeConfirmed.length} 宗：全额 ${shoeFull} · 部分 ${shoePart} · 已行使待细分 ${shoeDegreePending} · 未行使 ${shoeNone}</small></div>`;
 }
 
-// Exact comparisons use whole-engagement amounts in one explicitly selected currency.
-// Individual-case disclosure (including approximate and per-sponsor fees) stays unchanged.
+// Use all whole-engagement amounts supported by issuer disclosure.
+// Preserve the native currency, wording and legal sponsor scope on each case.
 function p0SponsorComparisonCurrency() {
  return ['HKD','USD','CNY'].includes(state.feeCurrency)?state.feeCurrency:'HKD';
 }
 function p0ComparableSponsorFee(r,currency='HKD') {
  if(!r||r.route!=='listed_offering')return null;
  const sp=p0EffectiveSponsorFee(r);
- if(!sp||sp.currency!==currency||sp.approximate||sp.exactComparisonEligible===false)return null;
+ if(!sp||sp.currency!==currency)return null;
  if(sp.value===null||sp.value===undefined||String(sp.value).trim()===''||!Number.isFinite(Number(sp.value))||Number(sp.value)<0)return null;
  const source=sp.source||'',documentUrl=source.split('#')[0];
- if(!/^https:\/\//.test(source)||!(r.sources||[]).includes(documentUrl))return null;
+ if(!/^https:\/\//.test(source)||!(r.sources||[]).some(url=>typeof url==='string'&&url.split('#')[0]===documentUrl))return null;
  let multiplier=1;
  // An unreviewed tracker amount may already be an aggregate; count is not amount scope.
  if(sp.fallback)return null;
@@ -4002,13 +3984,7 @@ function p0SponsorFeeByInstitution(row, currency, institution) {
 }
 function p0SponsorFeeDisclosureCoverage(rows) {
  const deals=[...new Map(rows.filter(r=>r.route==='listed_offering').map(r=>[r.id,r])).values()];
- const disclosed=deals.filter(r=>{
-  const sp=r.sponsorFee;
-  if (!sp?.source || !/^https:\/\//.test(sp.source) || sp.value==null || String(sp.value).trim()==='' ||
-      !Number.isFinite(Number(sp.value)) || Number(sp.value)<0) return false;
-  if (sp.scope==='per_sponsor') return Number.isInteger(sp.perSponsorCount) && sp.perSponsorCount>=1;
-  return ['sole_sponsor','joint_aggregate','engagement'].includes(sp.scope);
- });
+ const disclosed=deals.filter(r=>p0ComparableSponsorFee(r,r.sponsorFee?.currency));
  return {total:deals.length,reported:disclosed.length};
 }
 function p0SponsorFeeBenchmark(rows,currency='HKD',institution=null) {
@@ -4089,10 +4065,10 @@ function renderFeeBenchmarkStrip(all) {
   const st=p0EffectiveCommissionStats(subset,basis);
   const sponsorBenchmark=p0SponsorFeeBenchmark(subset,'USD-equivalent',state.feeInstitution==='all'?null:state.feeInstitution);
   const feeCoverage = state.feeInstitution==='all' ? p0SponsorFeeDisclosureCoverage(subset) : null;
-  const coverageText = feeCoverage?.total ? ` · 保荐费披露 ${feeCoverage.reported}/${feeCoverage.total} 宗` : '';
+  const coverageText = feeCoverage?.total && feeCoverage.reported!==feeCoverage.total ? ` · 已披露 ${feeCoverage.reported}/${feeCoverage.total} 宗` : '';
   const active=(t.key==='all'&&state.sizeBand==='all'&&!state.feeMin&&!state.feeMax)||(t.key!=='all'&&state.sizeBand===t.key&&!state.feeMin&&!state.feeMax);
   const subVolume=st.fixedN?`佣金 ${formatChineseUnitAmount(st.fixedComm,'HKD')} / 发售额 ${formatChineseUnitAmount(st.fixedGross,'HKD')}`:(st.grossN?`发售总额 ${formatChineseUnitAmount(st.totalGross,'HKD')}`:'—');
-  return `<button type="button" class="stat-cell is-clickable fee-tier-card${active?' is-active':''}" data-fee-tier="${t.key}" aria-pressed="${active}" title="有效佣金率 = 该档位所有项目佣金总和 ÷ 发行规模总和"><span class="stat-label">${t.label} <em>${subset.length} 宗</em></span><strong class="stat-val col-num">${st.effectiveFixedBps!==null?feePercent(st.effectiveFixedBps):'—'} <small>有效固定 · 上限 ${st.effectiveUpperBps!==null?feePercent(st.effectiveUpperBps):'—'}</small></strong><small class="stat-sub">${escapeHtml(subVolume)}${st.fixedN!==subset.length?` · 固定佣金 ${st.fixedN}/${subset.length} 宗`:''}${escapeHtml(coverageText)} · ${sponsorBenchmark.scope==='institution'?'归属':'整单'}保荐费基准（折合 USD） ${escapeHtml(sponsorBenchmark.text)}</small></button>`;
+  return `<button type="button" class="stat-cell is-clickable fee-tier-card${active?' is-active':''}" data-fee-tier="${t.key}" aria-pressed="${active}" title="有效佣金率 = 该档位所有项目佣金总和 ÷ 发行规模总和"><span class="stat-label">${t.label} <em>${subset.length} 宗</em></span><strong class="stat-val col-num">${st.effectiveFixedBps!==null?feePercent(st.effectiveFixedBps):'—'} <small>有效固定 · 上限 ${st.effectiveUpperBps!==null?feePercent(st.effectiveUpperBps):'—'}</small></strong><small class="stat-sub">${escapeHtml(subVolume)}${st.fixedN!==subset.length?` · 固定佣金 ${st.fixedN}/${subset.length} 宗`:''}${escapeHtml(coverageText)} · ${sponsorBenchmark.scope==='institution'?'归属':'整单'}保荐费（折合 USD） ${escapeHtml(sponsorBenchmark.text)}</small></button>`;
  }).join('');
 }
 
@@ -10862,7 +10838,6 @@ function p0EffectiveSponsorFee(r) {
   currency:fb.currency,
   value:fb.value,
   approximate:Boolean(ft?.feeApprox&&!ft?.fee),
-  exactComparisonEligible:false,
   scope:r.institutions?.length===1?'sole_sponsor':'disclosed',
   scopeLabel,
   source,
