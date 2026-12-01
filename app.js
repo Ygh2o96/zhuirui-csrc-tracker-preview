@@ -3462,7 +3462,15 @@ const RELAUNCH_COMPARISONS = {
   }
 };
 
-function liveBookbuildingOffers() {
+function bookbuildingTiming(row, nowMs = Date.now()) {
+  const value = row?.publicOfferClosesAt;
+  if (typeof value !== "string" || !/T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return row;
+  const deadline = Date.parse(value);
+  if (!Number.isFinite(deadline) || nowMs < deadline) return row;
+  return {...row, publicOfferClosed:true, statusLabel:"认购已截止",
+    subStatusLabel:"待发售价及配发结果" + (row.expectedListingDate ? " · 预计 " + row.expectedListingDate.slice(5) + " 挂牌" : "")};
+}
+function liveBookbuildingOffers(nowMs = Date.now()) {
   const listedCodes = new Set(eligibleFeeRoster().filter(r => r.route === "listed_offering").map(r => r.code));
   const roster=state.feeRosterData;
   if (roster?.schemaVersion !== 3 || !Array.isArray(roster.bookbuilding)) return [];
@@ -3470,7 +3478,7 @@ function liveBookbuildingOffers() {
   // An accepted final round retires all same-stock bookbuilding rows, never the separately archived paused round.
   return roster.bookbuilding.filter(r=>r.route==="bookbuilding" && r.stage==="bookbuilding"
     && r.id===r.roundId && r.id===`offering:${r.code}:${r.prospectusDate}`
-    && issuers.has(r.issuerId) && !listedCodes.has(r.code));
+    && issuers.has(r.issuerId) && !listedCodes.has(r.code)).map(r=>bookbuildingTiming(r, nowMs));
 }
 
 function findAnyOfferingRound(roundId) {
@@ -3508,7 +3516,7 @@ function renderRelaunchComparisonPanel(codeOrRoundId = "03275", opts = {}) {
     <path d="M ${r1x2} 69 L ${r2x2} 104" class="rl-delta-connector" />
     <text x="${((Number(r1x1) + Number(r2x1)) / 2 - 6).toFixed(1)}" y="88" text-anchor="end" class="rl-delta-pill">${lowCutPct}%</text>
     <text x="${((Number(r1x2) + Number(r2x2)) / 2 + 8).toFixed(1)}" y="88" text-anchor="start" class="rl-delta-pill">${highCutPct}%</text>
-    <text x="${W1 - pR}" y="116" text-anchor="end" class="rl-row-tag is-live">重启 11-23（招股中）</text>
+    <text x="${W1 - pR}" y="116" text-anchor="end" class="rl-row-tag is-live">11-23 重启招股</text>
     <rect x="${r2xf}" y="106" width="${(Number(r2x1) - Number(r2xf)).toFixed(1)}" height="17" rx="3" class="rl-bar-floor" />
     <rect x="${r2x1}" y="106" width="${(Number(r2x2) - Number(r2x1)).toFixed(1)}" height="17" rx="4" class="rl-bar-r2" />
     <circle cx="${r2xm}" cy="114.5" r="3.8" class="rl-mid-r2" />
@@ -3895,7 +3903,7 @@ function renderFeeRosterControls(all) {
  const pendingActualCount=state.feePhase==='listed'&&state.shoeBasis==='actual'?all.filter(r=>r.route==='listed_offering'&&!r.actual?.gross).length:0;
  const pendingActualHint=pendingActualCount>0?`<span class="basis-stabilising-hint">（注：东山精密 02384 等 ${pendingActualCount} 宗稳价期刚届满或待刊发绿鞋结果，切回「绿鞋前最终额」可看全量）</span>`:'';
  const liveBannerHtml=state.feePhase==='listed'&&bookRows.length>0
-  ? `<div class="fee-live-banner" role="region" aria-label="当前招股与待挂牌新股"><span class="fee-live-dot"></span><strong>招股中 · ${bookRows.length} 宗</strong><div class="fee-live-items">${bookRows.map(b=>`<button type="button" class="fee-live-chip${b.isRelaunch?' is-relaunch':''}" data-fee-phase="bookbuilding"><b>${escapeHtml(b.code)} ${escapeHtml(b.name)}</b><span>${escapeHtml(b.isRelaunch?'搁置后降价~27%重启 · '+b.bookWindow+'招股':b.subStatusLabel)}</span></button>`).join('')}</div><button type="button" class="action-link-btn" data-fee-phase="bookbuilding">招股中与重启对比剖析 →</button></div>`
+  ? `<div class="fee-live-banner" role="region" aria-label="当前招股与待挂牌新股"><span class="fee-live-dot"></span><strong>招股与待挂牌 · ${bookRows.length} 宗</strong><div class="fee-live-items">${bookRows.map(b=>`<button type="button" class="fee-live-chip${b.isRelaunch?' is-relaunch':''}" data-fee-phase="bookbuilding"><b>${escapeHtml(b.code)} ${escapeHtml(b.name)}</b><span>${escapeHtml(b.isRelaunch&&!b.publicOfferClosed?'搁置后降价~27%重启 · '+b.bookWindow+'招股':b.subStatusLabel)}</span></button>`).join('')}</div><button type="button" class="action-link-btn" data-fee-phase="bookbuilding">招股中与重启对比剖析 →</button></div>`
   : '';
  const phaseTabs=[['listed','已定价发售'],...(counts.bookbuilding>0||state.feePhase==='bookbuilding'?[['bookbuilding','招股中']]:[]),['paused','搁置发售'],['other','转板与介绍']];
  root.innerHTML=`<div class="fee-roster-toolbar"><div class="fee-phase-tabs" role="group" aria-label="发售类别">${phaseTabs.map(([k,l])=>`<button type="button" data-fee-phase="${k}" aria-pressed="${state.feePhase===k}">${l}<span>${counts[k]}</span></button>`).join('')}</div><button type="button" class="action-link-btn fee-paused-workbench-link" data-jump-view="pausedOfferings">发售搁置专题工作台 →</button></div>
@@ -3992,6 +4000,17 @@ function p0SponsorFeeByInstitution(row, currency, institution) {
  const basis = shares.some(x=>x.basis==='remainder_split')?'remainder_split':shares.some(x=>x.basis==='equal_split')?'equal_split':'disclosed';
  return {...total,value:shares.reduce((s,x)=>s+x.value,0)/100,allocationBasis:basis};
 }
+function p0SponsorFeeDisclosureCoverage(rows) {
+ const deals=[...new Map(rows.filter(r=>r.route==='listed_offering').map(r=>[r.id,r])).values()];
+ const disclosed=deals.filter(r=>{
+  const sp=r.sponsorFee;
+  if (!sp?.source || !/^https:\/\//.test(sp.source) || sp.value==null || String(sp.value).trim()==='' ||
+      !Number.isFinite(Number(sp.value)) || Number(sp.value)<0) return false;
+  if (sp.scope==='per_sponsor') return Number.isInteger(sp.perSponsorCount) && sp.perSponsorCount>=1;
+  return ['sole_sponsor','joint_aggregate','engagement'].includes(sp.scope);
+ });
+ return {total:deals.length,reported:disclosed.length};
+}
 function p0SponsorFeeBenchmark(rows,currency='HKD',institution=null) {
  const normalized=currency==='USD-equivalent';
  const shown=normalized?'USD':currency;
@@ -4069,9 +4088,11 @@ function renderFeeBenchmarkStrip(all) {
   const subset=pool.filter(t.filter);
   const st=p0EffectiveCommissionStats(subset,basis);
   const sponsorBenchmark=p0SponsorFeeBenchmark(subset,'USD-equivalent',state.feeInstitution==='all'?null:state.feeInstitution);
+  const feeCoverage = state.feeInstitution==='all' ? p0SponsorFeeDisclosureCoverage(subset) : null;
+  const coverageText = feeCoverage?.total ? ` · 保荐费披露 ${feeCoverage.reported}/${feeCoverage.total} 宗` : '';
   const active=(t.key==='all'&&state.sizeBand==='all'&&!state.feeMin&&!state.feeMax)||(t.key!=='all'&&state.sizeBand===t.key&&!state.feeMin&&!state.feeMax);
-  const subVolume=st.fixedN?`佣金 ${formatChineseUnitAmount(st.fixedComm,'HKD')} / 募资 ${formatChineseUnitAmount(st.fixedGross,'HKD')}`:(st.grossN?`总募资 ${formatChineseUnitAmount(st.totalGross,'HKD')}`:'—');
-  return `<button type="button" class="stat-cell is-clickable fee-tier-card${active?' is-active':''}" data-fee-tier="${t.key}" aria-pressed="${active}" title="有效佣金率 = 该档位所有项目佣金总和 ÷ 发行规模总和"><span class="stat-label">${t.label} <em>${subset.length} 宗</em></span><strong class="stat-val col-num">${st.effectiveFixedBps!==null?feePercent(st.effectiveFixedBps):'—'} <small>有效固定 · 上限 ${st.effectiveUpperBps!==null?feePercent(st.effectiveUpperBps):'—'}</small></strong><small class="stat-sub">${escapeHtml(subVolume)}${st.fixedN!==subset.length?` · 固定佣金 ${st.fixedN}/${subset.length} 宗`:''} · ${sponsorBenchmark.scope==='institution'?'归属':'整单'}保荐费（折合 USD） ${escapeHtml(sponsorBenchmark.text)}</small></button>`;
+  const subVolume=st.fixedN?`佣金 ${formatChineseUnitAmount(st.fixedComm,'HKD')} / 发售额 ${formatChineseUnitAmount(st.fixedGross,'HKD')}`:(st.grossN?`发售总额 ${formatChineseUnitAmount(st.totalGross,'HKD')}`:'—');
+  return `<button type="button" class="stat-cell is-clickable fee-tier-card${active?' is-active':''}" data-fee-tier="${t.key}" aria-pressed="${active}" title="有效佣金率 = 该档位所有项目佣金总和 ÷ 发行规模总和"><span class="stat-label">${t.label} <em>${subset.length} 宗</em></span><strong class="stat-val col-num">${st.effectiveFixedBps!==null?feePercent(st.effectiveFixedBps):'—'} <small>有效固定 · 上限 ${st.effectiveUpperBps!==null?feePercent(st.effectiveUpperBps):'—'}</small></strong><small class="stat-sub">${escapeHtml(subVolume)}${st.fixedN!==subset.length?` · 固定佣金 ${st.fixedN}/${subset.length} 宗`:''}${escapeHtml(coverageText)} · ${sponsorBenchmark.scope==='institution'?'归属':'整单'}保荐费基准（折合 USD） ${escapeHtml(sponsorBenchmark.text)}</small></button>`;
  }).join('');
 }
 
@@ -8492,7 +8513,7 @@ function latestHkexDoc(record) {
   const roundCount = docs.filter(d => /Application Proof/i.test(d.label || "")).length || apps.length;
   const liveBook = liveBookbuildingOffers().find(b => b.issuerId === record.id);
   if (liveBook) {
-    return { kind: "bookbuilding", labelZh: liveBook.isRelaunch ? "搁置后重启招股中" : "公开招股中", date: liveBook.prospectusDate, url: liveBook.sources?.[0] || "", count: docs.length, roundCount, liveBook };
+    return { kind: "bookbuilding", labelZh: liveBook.publicOfferClosed ? liveBook.statusLabel : liveBook.isRelaunch ? "搁置后重启招股中" : "公开招股中", date: liveBook.prospectusDate, url: liveBook.sources?.[0] || "", count: docs.length, roundCount, liveBook };
   }
   const notice = currentOfferingNotice(record);
   if (notice) {
@@ -8721,7 +8742,7 @@ function renderDirectory() {
 
     // Col 2: HKEX + CSRC unified status (zero empty holes)
     const hkexStagePill = doc.kind === "bookbuilding"
-      ? '<span class="dir-hkex-pill is-live">招股中</span>'
+      ? `<span class="dir-hkex-pill is-live">${escapeHtml(doc.liveBook?.publicOfferClosed ? doc.liveBook.statusLabel : "招股中")}</span>`
       : doc.kind === "paused_offer"
         ? '<span class="dir-hkex-pill is-paused">发售搁置</span>'
         : stage === "listed"
