@@ -27,9 +27,32 @@
         "usageInfo": "https://www.ying-sight.com/llms.txt"
       }
     </script>
+    <script>
+      (() => {
+        if (typeof fetch !== "function" || location.protocol === "file:" || String(location.hostname || "").endsWith(".invalid")) return;
+        const v = new URLSearchParams(location.search).get("view") || "directory";
+        const urls = v === "transactions" || v === "precedents"
+          ? ["data/transaction_cases.json"]
+          : ["sponsors", "sponsorLeaderboard", "sponsorPk"].includes(v)
+            ? ["data/sponsor_leaderboard_demo.json"]
+            : ["fees", "cornerstones", "dossier", "dossiers"].includes(v)
+              ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/offering_dossiers.json"]
+              : ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json"];
+        const early = {};
+        for (const u of urls) {
+          const p = fetch(u, { cache: "no-cache" }).then(r => {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          });
+          p.catch(() => {});
+          early[u] = p;
+        }
+        window.__ysEarlyJson = early;
+      })();
+    </script>
     <link rel="stylesheet" href="sponsor_leaderboard_demo.css?v=3fffd36adb7ccc25" />
     <link rel="stylesheet" href="deal_diagram_kit.css?v=10031bd76b969c05" />
-    <link rel="stylesheet" href="styles.css?v=c4b0f59d22e17820" />
+    <link rel="stylesheet" href="styles.css?v=b4717468a01472ba" />
   </head>
   <body>
     <a class="skip-link" href="#workspaceMain">跳至主内容</a>
@@ -857,9 +880,9 @@
       <div id="globalSearchResults"></div>
     </dialog>
 
-    <script src="deal_diagram_kit.js?v=3db2fcbbfbc157f9"></script>
-    <script src="app.js?v=aac828e4754f16b5"></script>
-    <script src="sponsor_leaderboard_demo.js?v=a1b3301f9753bf43"></script>
-    <script defer src="https://events.vercount.one/js"></script>
+    <template id="ddkScriptLoader"><script src="deal_diagram_kit.js?v=597af54d99749683"></script></template>
+    <script src="app.js?v=fe689f56da9caada"></script>
+    <script src="sponsor_leaderboard_demo.js?v=9d0ff72381be8e04"></script>
+    <script async src="https://events.vercount.one/js"></script>
   </body>
 </html>

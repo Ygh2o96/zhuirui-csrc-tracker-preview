@@ -296,13 +296,19 @@ function isNumber(value) {
   return typeof value === "number" && Number.isFinite(value);
 }
 
+const compactNumberFormatters = new Map();
 function compactNumber(value, digits = 0) {
   if (!isNumber(value)) return "待披露";
   const rounded = Number(value.toFixed(digits));
-  return new Intl.NumberFormat("zh-Hans", {
-    maximumFractionDigits: digits,
-    minimumFractionDigits: digits,
-  }).format(rounded);
+  let fmt = compactNumberFormatters.get(digits);
+  if (!fmt) {
+    fmt = new Intl.NumberFormat("zh-Hans", {
+      maximumFractionDigits: digits,
+      minimumFractionDigits: digits,
+    });
+    compactNumberFormatters.set(digits, fmt);
+  }
+  return fmt.format(rounded);
 }
 
 function compactCredit(value) {
@@ -720,7 +726,7 @@ function ensureExtDataCache() {
   if (extDataCache && extDataCache.feesApi === feesApi && extDataCache.txApi === txApi && extDataCache.cacheKey === cacheKey) {
     return extDataCache;
   }
-  const rawRows = feesApi?.getRows?.();
+  const rawRows = feesApi?.isReady?.() !== false ? feesApi?.getRows?.() : [];
   const rosterRows = Array.isArray(rawRows) ? rawRows : [];
   const roundByIssuer = new Map();
   const roundByCode = new Map();
@@ -743,7 +749,7 @@ function ensureExtDataCache() {
       });
     }
   }
-  const rawCases = txApi?.getCases?.();
+  const rawCases = txApi?.isReady?.() !== false ? txApi?.getCases?.() : [];
   const txCases = Array.isArray(rawCases) ? rawCases : [];
   const mandatesByTxId = new Map();
   const enrichByTxId = new Map();
@@ -2337,13 +2343,31 @@ function syncGlobalCsrcRecords() {
 function ensureCsrcRecordsLoaded() {
   syncGlobalCsrcRecords();
   if (csrcRecordsById || csrcLoadPromise) return csrcLoadPromise;
+  if (typeof window !== "undefined" && typeof window.__yingsightEnsureTrackerRecords === "function") {
+    csrcLoadPromise = window.__yingsightEnsureTrackerRecords()
+      .then((records) => {
+        if (Array.isArray(records) && records.length) {
+          indexCsrcRecords(records);
+          if (state.data) {
+            lastBoardRenderSig = "";
+            lastPkRenderSig = "";
+            if (viewRoot?.classList?.contains?.("is-visible")) render();
+            if (pkRoot?.classList?.contains?.("is-visible")) renderPk();
+          }
+        }
+      })
+      .catch(() => {});
+    return csrcLoadPromise;
+  }
   if (typeof window === "undefined" || typeof fetch !== "function" || window.location?.protocol === "file:") return null;
-  csrcLoadPromise = fetch(CSRC_TRACKER_URL, { cache: "default" })
+  csrcLoadPromise = fetch(CSRC_TRACKER_URL, { cache: "no-cache" })
     .then((res) => (res.ok ? res.json() : null))
     .then((payload) => {
       if (Array.isArray(payload?.records)) {
         indexCsrcRecords(payload.records);
         if (state.data) {
+          lastBoardRenderSig = "";
+          lastPkRenderSig = "";
           if (viewRoot?.classList?.contains?.("is-visible")) render();
           if (pkRoot?.classList?.contains?.("is-visible")) renderPk();
         }
@@ -2786,9 +2810,43 @@ function rowHtml(row, rank, showMarketCap) {
   </tr>`;
 }
 
-function render() {
+let lastBoardRenderSig = "";
+let lastPkRenderSig = "";
+
+function currentBoardRenderSig() {
+  const dynKey = typeof window !== "undefined" && typeof window.__yingsightDataKey === "function" ? window.__yingsightDataKey() : "";
+  return [
+    extDataEpoch,
+    dynKey,
+    csrcRecordsById?.size || 0,
+    state.search,
+    state.preset,
+    state.metric,
+    state.sortKey,
+    state.sortHeaderKey,
+    state.sortDir,
+    state.credit,
+    state.stage,
+    state.type,
+    state.nature,
+    state.sector,
+    state.dateField,
+    state.dateFrom,
+    state.dateTo,
+    state.dateQuick,
+    p0CompareIds.join(","),
+  ].join("|");
+}
+
+function render(force = false) {
   if (!state.data) return;
   p0SponsorUrl();
+  const sig = currentBoardRenderSig();
+  if (!force && sig === lastBoardRenderSig && els.leaderboardRows?.children?.length) {
+    p0CompareBar();
+    return;
+  }
+  lastBoardRenderSig = sig;
   const facts = creditedFacts(filteredFacts());
   const rows = aggregateFacts(facts);
   const showMarketCap = shouldShowMarketCap(rows);
@@ -3103,9 +3161,29 @@ function populatePkOptions(rows) {
   pkEls.creditSelect.value = pkState.credit;
 }
 
-function renderPk() {
+function renderPk(force = false) {
   p0SponsorUrl();
   if (!state.data || !pkRoot || !pkEls.versus || !pkEls.metrics) return;
+  if (viewRoot && !pkRoot.classList.contains("is-visible") && !force) return;
+  const dynKey = typeof window !== "undefined" && typeof window.__yingsightDataKey === "function" ? window.__yingsightDataKey() : "";
+  const narrow = typeof window !== "undefined" && Boolean(window.matchMedia?.("(max-width:767px)").matches);
+  const pkSig = [
+    extDataEpoch,
+    dynKey,
+    pkState.sponsorA,
+    pkState.sponsorB,
+    pkState.credit,
+    pkState.sector,
+    pkState.dateField,
+    pkState.dateFrom,
+    pkState.dateTo,
+    pkState.dateQuick,
+    p0CompareIds.join(","),
+    p0CompareOffset,
+    narrow ? "m" : "d",
+  ].join("|");
+  if (!force && pkSig === lastPkRenderSig && pkEls.metrics.children.length) return;
+  lastPkRenderSig = pkSig;
   const scopedFacts = pkFilteredFacts();
   const rows = aggregateFactsForCredit(scopedFacts, pkState.credit);
   const comparisonRows = rowsWithBenchmarks(rows);
@@ -3648,8 +3726,15 @@ function bindControls() {
   ["searchInput", "metricSelect", "creditSelect", "stageSelect", "typeSelect", "natureSelect", "sectorSelect", "dateFieldSelect", "dateFrom", "dateTo"].forEach((id) => {
     if (id === "searchInput") {
       els[id].addEventListener("input", () => {
-        window.clearTimeout(searchRenderTimer);
-        searchRenderTimer = window.setTimeout(readControls, 180);
+        if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+          if (searchRenderTimer) window.cancelAnimationFrame(searchRenderTimer);
+          searchRenderTimer = window.requestAnimationFrame(() => {
+            searchRenderTimer = null;
+            readControls();
+          });
+        } else {
+          readControls();
+        }
       });
     } else {
       els[id].addEventListener("change", readControls);
@@ -3939,8 +4024,24 @@ function loadBundledData() {
   });
 }
 
-async function loadData() {
-  let payload = window.location.protocol === "file:" ? await loadBundledData() : null;
+async function fetchRawSponsorPayload() {
+  if (window.location.protocol === "file:") {
+    const bundled = await loadBundledData();
+    if (bundled) return bundled;
+  }
+  if (typeof window !== "undefined" && typeof window.__yingsightLoadSponsorPayload === "function") {
+    try {
+      return await window.__yingsightLoadSponsorPayload();
+    } catch (error) {
+      const bundled = await loadBundledData();
+      if (bundled) {
+        console.warn(`Falling back to bundled demo data after JSON load failed: ${error.message}`);
+        return bundled;
+      }
+      throw error;
+    }
+  }
+  let payload = null;
   if (!payload) {
     try {
       const response = await fetch(DATA_URL, { cache: "no-cache" });
@@ -3952,6 +4053,11 @@ async function loadData() {
       console.warn(`Falling back to bundled demo data after JSON load failed: ${error.message}`);
     }
   }
+  return payload;
+}
+
+async function loadData() {
+  const payload = await fetchRawSponsorPayload();
   validatePayload(payload);
   const normalizedFirms = payload.firms.map((firm) => {
     const normalizedNature = normalizeSponsorNatureValue(firm.sponsorNature, firm);
@@ -3960,7 +4066,9 @@ async function loadData() {
   const basePayload = normalizedFirms.some((f, i) => f !== payload.firms[i]) ? { ...payload, firms: normalizedFirms } : payload;
   const reconciledPayload = applySharedVerifiedKuxinHearing(applySharedConfirmedIntroduction(applySharedConfirmedListing(basePayload)));
   state.data = typeof applyIssuerListingDecisionsToSponsor === "function" ? applyIssuerListingDecisionsToSponsor(reconciledPayload) : reconciledPayload;
-  ensureCsrcRecordsLoaded();
+  lastBoardRenderSig = "";
+  lastPkRenderSig = "";
+  syncGlobalCsrcRecords();
 }
 
 async function init() {
@@ -4012,9 +4120,9 @@ function p0SponsorUrl(){if(!viewRoot||typeof window==='undefined'||typeof histor
 function p0SponsorRead(){const p=new URLSearchParams(location.search);p0CompareIds=[...new Set((p.get('s_compare')||'').split(',').filter(Boolean))].slice(0,4);for(const [k,base] of Object.entries(p0SponsorDefaults))state[k]=p.has('s_'+k)?p.get('s_'+k):base;if(state.nature==='GHW参股34%')state.nature='港资';else if(state.nature!=='all'&&!CANONICAL_SPONSOR_NATURES.has(state.nature))state.nature='all';for(const k of ['sponsorA','sponsorB','credit'])if(p.has('pk_'+k))pkState[k]=p.get('pk_'+k);}
 function p0SponsorEmpty(){const labels={search:'搜索',type:'类型',sector:'行业',nature:'性质',stage:'阶段',dateFrom:'起始',dateTo:'截止'};return `<div class="empty-state-row"><p>未找到匹配当前筛选条件的项目</p><div>${Object.entries(labels).filter(([k])=>state[k]!==p0SponsorDefaults[k]).map(([k,l])=>`<button type="button" data-sponsor-clear="${k}">${l}：${escapeHtml(state[k])} ×</button>`).join('')}</div><button type="button" data-sponsor-reset>清除全部筛选，恢复全量</button></div>`;}
 function p0SponsorReset(){Object.assign(state,p0SponsorDefaults);syncControls();render();renderPk();els.searchInput.focus();}
-async function p0SponsorRoute(){const p=new URLSearchParams(location.search),v=p.get('view');if(!['sponsors','sponsorLeaderboard','sponsorPk'].includes(v))return;await ensureInit();if(!state.data)return;p0SponsorRestoring=true;closeDrawer(false);p0SponsorRead();syncControls();render();renderPk();const firm=p.get('firm');if(firm)openDrawer(firm,false);p0SponsorRestoring=false;}
+async function p0SponsorRoute(){const p=new URLSearchParams(location.search),v=p.get('view');if(!['sponsors','sponsorLeaderboard','sponsorPk'].includes(v))return;await ensureInit();if(!state.data)return;p0SponsorRestoring=true;closeDrawer(false);p0SponsorRead();syncControls();if(v==='sponsorPk')renderPk();else render();const firm=p.get('firm');if(firm)openDrawer(firm,false);p0SponsorRestoring=false;}
 if(viewRoot&&typeof window!=='undefined')window.addEventListener('yingsight:view',e=>{if(['sponsorLeaderboard','sponsorPk'].includes(e.detail.view))p0SponsorRoute();});
-if(viewRoot&&typeof window!=='undefined')window.addEventListener('yingsight:fees-ready',()=>{extDataEpoch+=1;if(state.data){render();if(pkRoot)renderPk();}});
+if(viewRoot&&typeof window!=='undefined')window.addEventListener('yingsight:fees-ready',()=>{extDataEpoch+=1;if(state.data){if(viewRoot.classList.contains('is-visible'))render();if(pkRoot?.classList?.contains('is-visible'))renderPk();}});
 if(viewRoot&&typeof window!=='undefined')window.addEventListener('popstate',()=>{if(els.drawer)closeDrawer(false);p0SponsorRoute();});
 viewRoot?.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.hasAttribute('data-sponsor-reset'))p0SponsorReset();if(el.dataset.sponsorClear){state[el.dataset.sponsorClear]=p0SponsorDefaults[el.dataset.sponsorClear];syncControls();render();renderPk();els.searchInput.focus();}});
 if(viewRoot)document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!els.drawer?.classList.contains('is-open'))return;const items=[...els.drawer.querySelectorAll('button,a[href],summary,input,select,[tabindex="0"]')].filter(x=>!x.hidden),first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}});

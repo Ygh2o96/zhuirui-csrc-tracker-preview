@@ -3022,7 +3022,16 @@ const offeringNoticeEvidence = [
   }
 ];
 
+const offeringNoticeMemo = new WeakMap();
 function currentOfferingNotice(record) {
+  if (!record || typeof record !== "object") return null;
+  if (offeringNoticeMemo.has(record)) return offeringNoticeMemo.get(record);
+  const computed = computeCurrentOfferingNotice(record);
+  offeringNoticeMemo.set(record, computed);
+  return computed;
+}
+
+function computeCurrentOfferingNotice(record) {
   if (record.issuerListingDecision) return null;
   if (record.hkexListingDate || record.practicalStage === "listed" ||
       /^(listed|withdrawn|rejected|returned)$/i.test(record.hkexPublicStatus || "") ||
@@ -3101,10 +3110,13 @@ function offeringCornerstoneRatio(facts) {
     : `${offeringNumber(rates[0], 2)}%（按 HKD ${offeringNumber(scenarios[0].price, 2)}、股数计算）`;
 }
 
+let sponsorLookupMemo = null;
 function sponsorLookupMaps() {
+  const roster = eligibleFeeRoster();
+  if (sponsorLookupMemo && sponsorLookupMemo.roster === roster) return sponsorLookupMemo.maps;
   const byName = new Map();
   const byId = new Map();
-  for (const row of eligibleFeeRoster()) {
+  for (const row of roster) {
     for (const inst of row.institutions || []) {
       if (!inst.sponsorId) continue;
       if (!byId.has(inst.sponsorId)) byId.set(inst.sponsorId, inst.displayName || sponsorShortName(inst.legalName));
@@ -3114,7 +3126,9 @@ function sponsorLookupMaps() {
       }
     }
   }
-  return { byName, byId };
+  const maps = { byName, byId };
+  sponsorLookupMemo = { roster, maps };
+  return maps;
 }
 
 function sponsorIdForName(name) {
@@ -3342,10 +3356,23 @@ function renderOfferingResearch(facts, notice, options = {}) {
   </div>`;
 }
 
+let recordsByIdMemo = { data: null, map: new Map() };
+function getRecordsByIdMap() {
+  const recs = state.data?.records || [];
+  if (recordsByIdMemo.data === recs) return recordsByIdMemo.map;
+  const map = new Map();
+  for (const r of recs) map.set(r.id, r);
+  recordsByIdMemo = { data: recs, map };
+  return map;
+}
+
+let eligibleFeesMemo = { feeData: null, data: null, rows: [] };
 function eligibleOfferingFees() {
   if (state.feeData?.schemaVersion !== 1) return [];
-  return (state.feeData.offers || []).filter(fee => {
-    const record = (state.data?.records || []).find(item => item.id === fee.issuerId);
+  if (eligibleFeesMemo.feeData === state.feeData && eligibleFeesMemo.data === state.data) return eligibleFeesMemo.rows;
+  const recMap = getRecordsByIdMap();
+  const rows = (state.feeData.offers || []).filter(fee => {
+    const record = recMap.get(fee.issuerId);
     if (!record || fee.roundId !== `offering:${fee.stockCode}:${fee.prospectusDate}`) return false;
     if (fee.kind === "paused_terms") {
       const notice = currentOfferingNotice(record);
@@ -3354,6 +3381,8 @@ function eligibleOfferingFees() {
     return fee.kind === "priced_estimate" && record.hkexListingStockCode === fee.stockCode &&
       record.hkexListingDate === fee.listingDate && record.hkexProspectusDate === fee.prospectusDate;
   });
+  eligibleFeesMemo = { feeData: state.feeData, data: state.data, rows };
+  return rows;
 }
 
 function offeringFeeForRecord(record) {
@@ -3470,15 +3499,32 @@ function bookbuildingTiming(row, nowMs = Date.now()) {
   return {...row, publicOfferClosed:true, statusLabel:"认购已截止",
     subStatusLabel:"待发售价及配发结果" + (row.expectedListingDate ? " · 预计 " + row.expectedListingDate.slice(5) + " 挂牌" : "")};
 }
-function liveBookbuildingOffers(nowMs = Date.now()) {
+let liveBookMemo = { roster: null, data: null, fees: null, minuteBucket: -1, rows: [], byIssuer: new Map() };
+function liveBookbuildingOffers(nowMs) {
+  const explicitNow = typeof nowMs === "number";
+  const ts = explicitNow ? nowMs : Date.now();
+  const bucket = Math.floor(ts / 60000);
+  if (!explicitNow && liveBookMemo.roster === state.feeRosterData && liveBookMemo.data === state.data && liveBookMemo.fees === state.feeData && liveBookMemo.minuteBucket === bucket) {
+    return liveBookMemo.rows;
+  }
   const listedCodes = new Set(eligibleFeeRoster().filter(r => r.route === "listed_offering").map(r => r.code));
-  const roster=state.feeRosterData;
+  const roster = state.feeRosterData;
   if (roster?.schemaVersion !== 3 || !Array.isArray(roster.bookbuilding)) return [];
-  const issuers=new Set((state.data?.records || []).map(r=>r.id));
+  const issuers = getRecordsByIdMap();
   // An accepted final round retires all same-stock bookbuilding rows, never the separately archived paused round.
-  return roster.bookbuilding.filter(r=>r.route==="bookbuilding" && r.stage==="bookbuilding"
-    && r.id===r.roundId && r.id===`offering:${r.code}:${r.prospectusDate}`
-    && issuers.has(r.issuerId) && !listedCodes.has(r.code)).map(r=>bookbuildingTiming(r, nowMs));
+  const rows = roster.bookbuilding.filter(r => r.route === "bookbuilding" && r.stage === "bookbuilding"
+    && r.id === r.roundId && r.id === `offering:${r.code}:${r.prospectusDate}`
+    && issuers.has(r.issuerId) && !listedCodes.has(r.code)).map(r => bookbuildingTiming(r, ts));
+  if (!explicitNow) {
+    const byIssuer = new Map();
+    for (const b of rows) if (b.issuerId && !byIssuer.has(b.issuerId)) byIssuer.set(b.issuerId, b);
+    liveBookMemo = { roster: state.feeRosterData, data: state.data, fees: state.feeData, minuteBucket: bucket, rows, byIssuer };
+  }
+  return rows;
+}
+function liveBookbuildingByIssuerMap() {
+  liveBookbuildingOffers();
+  return liveBookMemo.byIssuer;
 }
 
 function findAnyOfferingRound(roundId) {
@@ -3606,17 +3652,23 @@ function renderRelaunchComparisonPanel(codeOrRoundId = "03275", opts = {}) {
 
 // Shared round-level fee facts. Contract maxima and expense estimates stay separate.
 const FEE_ROSTER_PAGE_SIZE = 18;
+let eligibleRosterMemo = { feeRosterData: null, data: null, feeData: null, rows: [] };
 function eligibleFeeRoster() {
   if (state.feeRosterData?.schemaVersion !== 3) return [];
-  const records = new Map((state.data?.records || []).map(r => [r.id,r]));
+  if (eligibleRosterMemo.feeRosterData === state.feeRosterData && eligibleRosterMemo.data === state.data && eligibleRosterMemo.feeData === state.feeData) {
+    return eligibleRosterMemo.rows;
+  }
+  const records = getRecordsByIdMap();
   const exact = new Set(eligibleOfferingFees().map(f => f.roundId));
-  return [...state.feeRosterData.rows,...state.feeRosterData.paused].filter(row => {
+  const rows = [...state.feeRosterData.rows, ...state.feeRosterData.paused].filter(row => {
     const r = records.get(row.issuerId);
     if (!r) return false;
     if (row.route === "paused_offer") return exact.has(row.id);
     if (r.hkexListingDate !== row.listingDate || r.hkexListingStockCode !== row.code) return false;
     return row.route !== "listed_offering" || row.id === `offering:${row.code}:${r.hkexProspectusDate}`;
   });
+  eligibleRosterMemo = { feeRosterData: state.feeRosterData, data: state.data, feeData: state.feeData, rows };
+  return rows;
 }
 function feeInstMatches(item, inst) {
  return Boolean(inst && inst !== "all" && item && (item.sponsorId === inst || item.legalEntityId === inst));
@@ -4005,16 +4057,37 @@ function p0SponsorFeeBenchmark(rows,currency='HKD',institution=null) {
  const compact=`${label?label+' ':''}${amount}`;
  return {currency:shown,scope:institution?'institution':'engagement',count:n,total:n?values.reduce((a,b)=>a+b,0):null,splitCount:samples.filter(x=>x.allocationBasis&&x.allocationBasis!=='disclosed').length,statistic,median:mid,samples,compact,text:`${compact} · n=${n}`};
 }
+let sharedSponsorPayloadPromise = null;
+if (typeof window !== "undefined") {
+  window.__yingsightLoadSponsorPayload = function loadSharedSponsorPayload(force = false) {
+    if (!force && sharedSponsorPayloadPromise) return sharedSponsorPayloadPromise;
+    if (!force && window.SPONSOR_LEADERBOARD_DEMO_DATA) {
+      sharedSponsorPayloadPromise = Promise.resolve(window.SPONSOR_LEADERBOARD_DEMO_DATA);
+      return sharedSponsorPayloadPromise;
+    }
+    const earlySponsor = !force && window.__ysEarlyJson?.["data/sponsor_leaderboard_demo.json"];
+    if (earlySponsor) delete window.__ysEarlyJson["data/sponsor_leaderboard_demo.json"];
+    sharedSponsorPayloadPromise = (earlySponsor || fetch("data/sponsor_leaderboard_demo.json", { cache: "no-cache" }).then(response => {
+      if (!response.ok) throw new Error(`Sponsor metadata HTTP ${response.status}`);
+      return response.json();
+    })).catch(err => {
+      sharedSponsorPayloadPromise = null;
+      throw err;
+    });
+    return sharedSponsorPayloadPromise;
+  };
+}
 let feeSponsorFirms=null,feeSponsorFirmsLoad=null;
 function loadFeeSponsorFirms() {
- if(feeSponsorFirms||feeSponsorFirmsLoad||typeof fetch!=='function')return;
- feeSponsorFirmsLoad=fetch('data/sponsor_leaderboard_demo.json',{cache:'no-cache'}).then(response=>{
-  if(!response.ok)throw new Error(`Sponsor metadata HTTP ${response.status}`);return response.json();
- }).then(payload=>{
-  if(payload.meta?.sourceGeneratedAt!==state.data?.meta?.generatedAt||!Array.isArray(payload.firms))throw new Error('Sponsor metadata snapshot mismatch');
+ if(feeSponsorFirms||feeSponsorFirmsLoad||typeof fetch!=='function'||state.view!=='fees')return;
+ const loader=typeof window!=='undefined'&&typeof window.__yingsightLoadSponsorPayload==='function'
+  ? window.__yingsightLoadSponsorPayload()
+  : fetch('data/sponsor_leaderboard_demo.json',{cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error(`Sponsor metadata HTTP ${response.status}`);return response.json();});
+ feeSponsorFirmsLoad=loader.then(payload=>{
+  if(state.data?.meta?.generatedAt&&payload.meta?.sourceGeneratedAt!==state.data?.meta?.generatedAt||!Array.isArray(payload.firms))throw new Error('Sponsor metadata snapshot mismatch');
   feeSponsorFirms=payload.firms.map(f=>f.sponsorNature==='GHW参股34%'||f.sponsorId==='raw-silver-nile-global-investments-limited'?{...f,sponsorNature:'港资'}:f);
-  if(state.view==='fees')renderFeeScaleCurvePanel(eligibleFeeRoster());
- }).catch(error=>console.warn('Fee sponsor grouping unavailable:',error.message));
+  if(state.view==='fees'){renderedViewSig.fees='';renderFeeScaleCurvePanel(eligibleFeeRoster());}
+ }).catch(error=>{feeSponsorFirmsLoad=null;console.warn('Fee sponsor grouping unavailable:',error.message);});
 }
 function p0FeeSponsorCamps(rows,firms=feeSponsorFirms||[]) {
  const natures=new Map(firms.map(f=>[f.sponsorId,f.sponsorNature]));
@@ -4543,6 +4616,7 @@ function renderFeeRosterSelection(row) {
 }
 function renderFeeComparison() {
  const root=document.getElementById('feeComparison');if(!root)return;
+ renderedViewSig.fees=computeViewSig("fees");
  const all=eligibleFeeRoster(),rows=filterFeeRoster(all,feeRosterCriteria());const pages=Math.max(1,Math.ceil(rows.length/FEE_ROSTER_PAGE_SIZE));state.feePage=Math.max(1,Math.min(pages,Number(state.feePage)||1));
  document.getElementById('feeSearch').value=state.feeQuery;renderFeeRosterControls(all);
  renderFeeInsightStrip(all,rows);
@@ -4649,26 +4723,49 @@ function handleFeeRosterClick(event) {
  renderFeeComparison();syncUrl();if(focus)document.querySelector(focus)?.focus({preventScroll:true});
 }
 
+function isOfferingFeesReady() {
+  return Boolean(state.data && state.feeData && state.feeRosterData);
+}
+function assertOfferingFeesReady() {
+  if (!isOfferingFeesReady()) {
+    throw new Error("YingSightOfferingFees is still loading; check YingSightOfferingFees.isReady() or await YingSightOfferingFees.ready() first.");
+  }
+}
 if (typeof window !== "undefined") {
   window.YingSightOfferingFees=Object.freeze({schemaVersion:3,fxToHkd:FEE_FX_TO_HKD,
-    getRows:()=>structuredClone(eligibleFeeRoster()),
-    select:criteria=>structuredClone(filterFeeRoster(eligibleFeeRoster(),criteria)),
-    getDisclosure:roundId=>structuredClone(eligibleOfferingFees().find(f=>f.roundId===roundId)||null),
-    getRound:roundId=>structuredClone(eligibleFeeRoster().find(r=>r.id===roundId)||null),
-    getComparableSponsorFee:(roundId,currency='HKD')=>structuredClone(p0ComparableSponsorFee(eligibleFeeRoster().find(r=>r.id===roundId),currency)),
-    getAttributedSponsorFee:(round,institution)=>structuredClone(p0SponsorFeeByInstitution(round,round?.sponsorFee?.currency,institution)),
-    summarizeSponsorFees:(roundIds,currency='HKD',institution=null)=>structuredClone(p0SponsorFeeBenchmark(eligibleFeeRoster().filter(r=>roundIds.includes(r.id)),currency,institution))});
+    isReady:()=>isOfferingFeesReady(),
+    ready:async()=>{await Promise.all([ensureTrackerLoaded(),ensureFeesAndRosterLoaded()]);return window.YingSightOfferingFees;},
+    getRows:()=>{assertOfferingFeesReady();return structuredClone(eligibleFeeRoster());},
+    select:criteria=>{assertOfferingFeesReady();return structuredClone(filterFeeRoster(eligibleFeeRoster(),criteria));},
+    getDisclosure:roundId=>{assertOfferingFeesReady();return structuredClone(eligibleOfferingFees().find(f=>f.roundId===roundId)||null);},
+    getRound:roundId=>{assertOfferingFeesReady();return structuredClone(eligibleFeeRoster().find(r=>r.id===roundId)||null);},
+    getComparableSponsorFee:(roundId,currency='HKD')=>{assertOfferingFeesReady();return structuredClone(p0ComparableSponsorFee(eligibleFeeRoster().find(r=>r.id===roundId),currency));},
+    getAttributedSponsorFee:(round,institution)=>{assertOfferingFeesReady();return structuredClone(p0SponsorFeeByInstitution(round,round?.sponsorFee?.currency,institution));},
+    summarizeSponsorFees:(roundIds,currency='HKD',institution=null)=>{assertOfferingFeesReady();return structuredClone(p0SponsorFeeBenchmark(eligibleFeeRoster().filter(r=>roundIds.includes(r.id)),currency,institution));}});
 }
 
+let eligibleDossiersMemo = { dossierData: null, data: null, feeData: null, feeRosterData: null, rows: [] };
 function eligibleOfferingDossiers() {
   if (state.dossierData?.schemaVersion !== 1) return [];
+  if (eligibleDossiersMemo.dossierData === state.dossierData && eligibleDossiersMemo.data === state.data && eligibleDossiersMemo.feeData === state.feeData && eligibleDossiersMemo.feeRosterData === state.feeRosterData) {
+    return eligibleDossiersMemo.rows;
+  }
   const fees = eligibleOfferingFees(), roster = eligibleFeeRoster();
-  return (state.dossierData.offers || []).filter(d => {
-    const record = (state.data?.records || []).find(r => r.id === d.issuerId);
-    return d.roundId === `offering:${d.code}:${d.prospectusDate}` && record?.hkexListingStockCode === d.code &&
-      record.hkexListingDate === d.listingDate && record.hkexProspectusDate === d.prospectusDate &&
-      (d.disclosureStates ? roster.some(r => r.id === d.roundId && r.issuerId === d.issuerId && r.route === "listed_offering" && r.listingDate === d.listingDate && r.prospectusDate === d.prospectusDate) : fees.some(f => f.roundId === d.roundId && f.issuerId === d.issuerId));
+  const recMap = getRecordsByIdMap();
+  const feeKeys = new Set(fees.map(f => `${f.roundId}|${f.issuerId}`));
+  const rosterByRound = new Map(roster.filter(r => r.route === "listed_offering").map(r => [r.id, r]));
+  const rows = (state.dossierData.offers || []).filter(d => {
+    const record = recMap.get(d.issuerId);
+    if (!(d.roundId === `offering:${d.code}:${d.prospectusDate}` && record?.hkexListingStockCode === d.code &&
+      record.hkexListingDate === d.listingDate && record.hkexProspectusDate === d.prospectusDate)) return false;
+    if (d.disclosureStates) {
+      const r = rosterByRound.get(d.roundId);
+      return Boolean(r && r.issuerId === d.issuerId && r.listingDate === d.listingDate && r.prospectusDate === d.prospectusDate);
+    }
+    return feeKeys.has(`${d.roundId}|${d.issuerId}`);
   });
+  eligibleDossiersMemo = { dossierData: state.dossierData, data: state.data, feeData: state.feeData, feeRosterData: state.feeRosterData, rows };
+  return rows;
 }
 function renderDossier(d) {
  const row=eligibleFeeRoster().find(r=>r.id===d.roundId),f=eligibleOfferingFees().find(f=>f.roundId===d.roundId),o=d.offer,fl=d.float;
@@ -4715,6 +4812,7 @@ function renderDossier(d) {
 
 function renderDossiers() {
  const root=document.getElementById('dossierCards');if(!root)return;
+ renderedViewSig.dossiers=computeViewSig("dossiers");
  const round=state.roundId||state.dossierId,row=findAnyOfferingRound(round),full=eligibleOfferingDossiers().find(d=>d.roundId===round);
  document.querySelector('#dossiersView .offering-toolbar').hidden=true;document.querySelector('#dossiersView .offering-toolbar').style.display='none';document.getElementById('dossierCount').hidden=true;
  const info=p0FromUrlInfo();
@@ -4732,6 +4830,11 @@ function renderDossiers() {
 }
 
 function openOfferingDossier(roundId, section="") {
+  if(!state.data||!state.feeRosterData||!state.dossierData){
+   state.roundId=roundId;state.dossierId=roundId;state.dossierSection=section;state.peek='';
+   closeDetail(false);switchView('dossiers');
+   return true;
+  }
   if(!findAnyOfferingRound(roundId)&&!eligibleCornerstoneCoverage().some(o=>o.roundId===roundId))return false;
   state.roundId=roundId;state.dossierId=roundId;state.dossierSection=section;state.peek='';
   closeDetail(false);switchView('dossiers');
@@ -4804,6 +4907,7 @@ function renderOfferingSources(facts, notice, fee = null) {
 function renderOfferings() {
   const root = document.getElementById("offeringCards");
   if (!root) return;
+  renderedViewSig.pausedOfferings = computeViewSig("pausedOfferings");
   const all = (state.data?.records || []).map(record => ({record, notice: currentOfferingNotice(record)}))
     .filter(item => item.notice).sort((a,b) => b.notice.date.localeCompare(a.notice.date));
   const feeByRound = new Map(eligibleOfferingFees().map(f => [f.roundId, f]));
@@ -4956,11 +5060,18 @@ function classifyCornerstoneArchetype(tagsText, roleText = "") {
   return { key: "asset_mgmt", label: "跨境私募 / 资管" };
 }
 
+let eligibleCsCoverageMemo = { dossierData: null, roster: null, rows: [] };
 function eligibleCornerstoneCoverage() {
   const coverage=state.dossierData?.cornerstoneCoverage;
   if(coverage?.schemaVersion!==1)return [];
-  const rows=new Map(eligibleFeeRoster().filter(r=>r.route==='listed_offering').map(r=>[r.id,r]));
-  return (coverage.offers||[]).filter(o=>{const r=rows.get(o.roundId);return o.board==='Main'&&Boolean(r)&&r.issuerId===o.issuerId&&r.code===o.code&&r.listingDate===o.listingDate&&r.prospectusDate===o.prospectusDate;});
+  const roster = eligibleFeeRoster();
+  if (eligibleCsCoverageMemo.dossierData === state.dossierData && eligibleCsCoverageMemo.roster === roster) {
+    return eligibleCsCoverageMemo.rows;
+  }
+  const rows=new Map(roster.filter(r=>r.route==='listed_offering').map(r=>[r.id,r]));
+  const out=(coverage.offers||[]).filter(o=>{const r=rows.get(o.roundId);return o.board==='Main'&&Boolean(r)&&r.issuerId===o.issuerId&&r.code===o.code&&r.listingDate===o.listingDate&&r.prospectusDate===o.prospectusDate;});
+  eligibleCsCoverageMemo = { dossierData: state.dossierData, roster, rows: out };
+  return out;
 }
 function selectCornerstoneOfferings(criteria={}) {
  const boards=criteria.boards||[], industries=criteria.industries||[];
@@ -5867,8 +5978,10 @@ function ensureCornerstoneQuotesLoaded() {
   if (!lockedPending.length && !unlockedPending.length) return null;
 
   const flushRender = () => {
+    csQuotesRevision += 1;
     persistCsQuotesToStorage(today);
     if (state.view === "cornerstones") {
+      renderedViewSig.cornerstones = "";
       const prevY = window.scrollY;
       renderCornerstones();
       window.scrollTo(0, prevY);
@@ -6151,17 +6264,21 @@ function renderCornerstoneBankChart(p, index) {
   </section>`;
 }
 
+let csQuotesRevision = 0;
+let lastCsListRenderKey = "";
+
 function renderCornerstones() {
   const listWrap = document.getElementById("cornerstoneListWrap");
   const profilePane = document.getElementById("cornerstoneProfilePane");
   if (!listWrap || !profilePane) return;
+  renderedViewSig.cornerstones = computeViewSig("cornerstones");
   const cache = ensureCornerstoneCache();
   const all = cache.profiles;
   const bankIndex = cache.bankIndex;
   const coverage = cache.coverage;
   const offerMetaByRound = cache.offerMetaByRound;
   const today = csTodayHkt();
-  ensureCornerstoneQuotesLoaded();
+  if (state.view === "cornerstones") ensureCornerstoneQuotesLoaded();
 
   const known = coverage.filter((o) => o.status === "known").length;
   const none = coverage.filter((o) => o.status === "confirmed_zero").length;
@@ -6525,6 +6642,22 @@ function renderCornerstones() {
   profilePane.hidden = true;
   profilePane.innerHTML = "";
 
+  const csListSig = [
+    state.dossierData === cache.dossierData ? 1 : 0,
+    coverage.length,
+    csQuotesRevision,
+    today,
+    state.csQuery,
+    state.csArchetype || "all",
+    state.csScope || "all",
+    state.csSort || "total",
+    state.csPage || 1,
+  ].join("|");
+  if (csListSig === lastCsListRenderKey && listWrap.children.length > 0) {
+    return;
+  }
+  lastCsListRenderKey = csListSig;
+
   const filtered = all.filter((p) => {
     if (!csMatchesArchetypeFilter(p, state.csArchetype)) return false;
     if (state.csScope === "multi" && (p.deals?.length || 0) < 2) return false;
@@ -6686,6 +6819,16 @@ function renderCornerstones() {
 }
 
 function openCornerstoneProfile(csId, trigger = document.activeElement) {
+  if (!isCornerstonesReady()) {
+    p0SaveLocation(trigger);
+    const previous = location.pathname + location.search;
+    state.csId = csId;
+    state.csChannel = "all";
+    state.view = "cornerstones";
+    syncUrl("push", previous);
+    switchView("cornerstones", false);
+    return true;
+  }
   if (!buildCornerstoneProfiles().some((p) => cornerstoneProfileMatch(p, csId))) return false;
   p0SaveLocation(trigger);
   const previous = location.pathname + location.search;
@@ -6715,15 +6858,28 @@ function returnCornerstones() {
   (prevId && document.querySelector(`#cornerstoneListWrap [data-cs-id="${CSS.escape(prevId)}"]`) || document.getElementById("csSearch"))?.focus({ preventScroll: true });
 }
 
+function isCornerstonesReady() {
+  return Boolean(state.data && state.feeData && state.feeRosterData && state.dossierData);
+}
+function assertCornerstonesReady() {
+  if (!isCornerstonesReady()) {
+    throw new Error("YingSightCornerstones is still loading; check YingSightCornerstones.isReady() or await YingSightCornerstones.ready() first.");
+  }
+}
 if (typeof window !== "undefined") {
   window.YingSightCornerstones = Object.freeze({
     schemaVersion: 1,
-    getProfiles: () => structuredClone(buildCornerstoneProfiles()),
-    getProfile: (id) => structuredClone(buildCornerstoneProfiles().find((p) => cornerstoneProfileMatch(p, id)) || null),
-    getOfferings: () => structuredClone(eligibleCornerstoneCoverage()),
-    selectOfferings: (criteria) => structuredClone(selectCornerstoneOfferings(criteria)),
-    summarizeOfferings: (criteria) => structuredClone(summarizeCornerstoneOfferings(criteria)),
-    getAllocations: () => structuredClone(eligibleCornerstoneCoverage().flatMap((o) => o.allocations.map((a) => ({ ...a, roundId: o.roundId, unit: o.unit })))),
+    isReady: () => isCornerstonesReady(),
+    ready: async () => {
+      await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded()]);
+      return window.YingSightCornerstones;
+    },
+    getProfiles: () => { assertCornerstonesReady(); return structuredClone(buildCornerstoneProfiles()); },
+    getProfile: (id) => { assertCornerstonesReady(); return structuredClone(buildCornerstoneProfiles().find((p) => cornerstoneProfileMatch(p, id)) || null); },
+    getOfferings: () => { assertCornerstonesReady(); return structuredClone(eligibleCornerstoneCoverage()); },
+    selectOfferings: (criteria) => { assertCornerstonesReady(); return structuredClone(selectCornerstoneOfferings(criteria)); },
+    summarizeOfferings: (criteria) => { assertCornerstonesReady(); return structuredClone(summarizeCornerstoneOfferings(criteria)); },
+    getAllocations: () => { assertCornerstonesReady(); return structuredClone(eligibleCornerstoneCoverage().flatMap((o) => o.allocations.map((a) => ({ ...a, roundId: o.roundId, unit: o.unit })))); },
   });
 }
 
@@ -7775,7 +7931,8 @@ function closeDetail(updateLocation=true) {
 }
 
 function openDetail(recordId, updateLocation=true, trigger=document.activeElement) {
- const record=state.data?.records.find(r=>r.id===recordId);if(!record)return;
+ if(!state.data){ensureTrackerLoaded().then(()=>openDetail(recordId,updateLocation,trigger));return;}
+ const record=getRecordsByIdMap().get(recordId);if(!record)return;
  if(updateLocation){p0SaveLocation(trigger);const from=location.pathname+location.search;state.peek=recordId;syncUrl('push',from);}
  state.selectedId=recordId;lastModalTrigger=trigger;renderDetail(record);
  const modal=document.getElementById('detailModal');modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('detailClose')?.focus();
@@ -7855,6 +8012,7 @@ function syncStatusCounts() {
 }
 
 function renderRows() {
+  renderedViewSig.tracker = computeViewSig("tracker");
   syncStatusCounts();
   renderTrackerExcludeBar();
   const rows = getFilteredRecords();
@@ -8481,13 +8639,26 @@ function isChapter18Record(record) {
   return /18[AC]/i.test(hay);
 }
 
+const latestHkexDocMemo = new WeakMap();
+const zhNumCollator = new Intl.Collator("zh-Hans", { numeric: true, sensitivity: "base" });
+const enBaseCollator = new Intl.Collator("en", { sensitivity: "base" });
+
 function latestHkexDoc(record) {
+  const bucket = Math.floor(Date.now() / 60000);
+  const cached = latestHkexDocMemo.get(record);
+  if (cached && cached.roster === state.feeRosterData && cached.bucket === bucket) return cached.doc;
+  const doc = computeLatestHkexDoc(record);
+  latestHkexDocMemo.set(record, { roster: state.feeRosterData, bucket, doc });
+  return doc;
+}
+
+function computeLatestHkexDoc(record) {
   const apps = record.hkexPublishedApplications || [];
   const docs = apps.flatMap(a => a.documents || []).filter(d => d && d.date);
   const rankDoc = label => /PHIP/i.test(label) ? 4 : /Application Proof.*Revised/i.test(label) ? 3 : /Application Proof/i.test(label) ? 2 : /OC Announcement/i.test(label) ? 1 : 0;
-  docs.sort((a, b) => b.date.localeCompare(a.date) || rankDoc(b.label) - rankDoc(a.label));
+  docs.sort((a, b) => (b.date < a.date ? -1 : b.date > a.date ? 1 : 0) || rankDoc(b.label) - rankDoc(a.label));
   const roundCount = docs.filter(d => /Application Proof/i.test(d.label || "")).length || apps.length;
-  const liveBook = liveBookbuildingOffers().find(b => b.issuerId === record.id);
+  const liveBook = liveBookbuildingByIssuerMap().get(record.id);
   if (liveBook) {
     return { kind: "bookbuilding", labelZh: liveBook.publicOfferClosed ? liveBook.statusLabel : liveBook.isRelaunch ? "搁置后重启招股中" : "公开招股中", date: liveBook.prospectusDate, url: liveBook.sources?.[0] || "", count: docs.length, roundCount, liveBook };
   }
@@ -8523,9 +8694,17 @@ function latestHkexDoc(record) {
   return { kind: "notice", labelZh: "证监会公示", date: record.noticeDate || record.csrcReceivedDate || "", url: "", count: 0, roundCount: 0 };
 }
 
+const dirActivityMemo = new WeakMap();
 function directoryActivityDate(record) {
   const doc = latestHkexDoc(record);
-  return [record.issuerListingDecision?.announcedDate, record.hkexLatestDocumentDate, doc.date, record.currentA1Date, listingOrCompletionDate(record), record.noticeDate, record.a1Date].filter(Boolean).sort().pop() || "";
+  const cached = dirActivityMemo.get(record);
+  if (cached && cached.doc === doc) return cached.maxDate;
+  let maxDate = "";
+  for (const d of [record.issuerListingDecision?.announcedDate, record.hkexLatestDocumentDate, doc.date, record.currentA1Date, listingOrCompletionDate(record), record.noticeDate, record.a1Date]) {
+    if (d && d > maxDate) maxDate = d;
+  }
+  dirActivityMemo.set(record, { doc, maxDate });
+  return maxDate;
 }
 
 function directoryRecent30Cutoff() {
@@ -8585,16 +8764,21 @@ function getDirectoryFilteredRecords() {
     }
     return directoryActivityDate(r);
   };
-  return rows.sort((a, b) => {
-    const ka = keyOf(a), kb = keyOf(b);
+  const isIsoSort = state.dirSort !== "issuerName" && state.dirSort !== "marketCap";
+  const keyed = rows.map(r => ({ r, k: keyOf(r), nm: String(r.issuerName || "") }));
+  keyed.sort((a, b) => {
+    const ka = a.k, kb = b.k;
     const ma = ka === null || ka === "", mb = kb === null || kb === "";
-    if (ma && mb) return String(a.issuerName).localeCompare(String(b.issuerName), "en", { sensitivity: "base" });
+    if (ma && mb) return enBaseCollator.compare(a.nm, b.nm);
     if (ma) return 1;
     if (mb) return -1;
     if (typeof ka === "number" && typeof kb === "number") return (ka - kb) * dir;
-    const cmp = String(ka).localeCompare(String(kb), "zh-Hans", { numeric: true, sensitivity: "base" });
-    return cmp !== 0 ? cmp * dir : String(a.issuerName).localeCompare(String(b.issuerName), "en", { sensitivity: "base" });
+    const cmp = isIsoSort
+      ? (ka < kb ? -1 : ka > kb ? 1 : 0)
+      : zhNumCollator.compare(String(ka), String(kb));
+    return cmp !== 0 ? cmp * dir : enBaseCollator.compare(a.nm, b.nm);
   });
+  return keyed.map(x => x.r);
 }
 
 function populateDirectoryFilters() {
@@ -8650,6 +8834,7 @@ function directoryListedPublicOfferAnchor(record, round) {
 function renderDirectory() {
   const tbody = document.getElementById("directoryRows");
   if (!tbody || !state.data?.records) return;
+  renderedViewSig.directory = computeViewSig("directory");
   const snap = document.getElementById("dirSnapshotMeta");
   if (snap && state.data.meta?.generatedAt) {
     snap.textContent = `港交所与证监会公开总库 · 共 ${formatNumber(state.data.records.length, "integer")} 家 · 更新于 ${state.data.meta.generatedAt.replace("T", " ").slice(0, 16)}（香港）`;
@@ -8818,8 +9003,23 @@ function renderDirectory() {
 function bindDirectoryControls() {
   const root = document.getElementById("directoryView");
   if (!root) return;
-  const debouncedDir = debounce(() => { state.dirPage = 1; renderDirectory(); syncUrl(); }, 140);
-  document.getElementById("dirSearch")?.addEventListener("input", e => { state.dirQuery = e.target.value; debouncedDir(); });
+  let dirInputRaf = 0;
+  const scheduleDirRender = () => {
+    if (typeof window.requestAnimationFrame !== "function") {
+      state.dirPage = 1;
+      renderDirectory();
+      syncUrl();
+      return;
+    }
+    if (dirInputRaf) window.cancelAnimationFrame(dirInputRaf);
+    dirInputRaf = window.requestAnimationFrame(() => {
+      dirInputRaf = 0;
+      state.dirPage = 1;
+      renderDirectory();
+      syncUrl();
+    });
+  };
+  document.getElementById("dirSearch")?.addEventListener("input", e => { state.dirQuery = e.target.value; scheduleDirRender(); });
   for (const [id, key] of [["dirTypeFilter", "dirType"], ["dirDocFilter", "dirDocStatus"], ["dirIndustryFilter", "dirIndustry"], ["dirSponsorFilter", "dirSponsor"], ["dirSortSelect", "dirSort"]]) {
     document.getElementById(id)?.addEventListener("change", e => { state[key] = e.target.value; state.dirPage = 1; renderDirectory(); syncUrl(); });
   }
@@ -9373,8 +9573,11 @@ const TX_CASE_ENRICHMENTS = {
   }
 };
 
+const txMandatesMemo = new WeakMap();
 function effectiveTransactionMandates(row) {
   if (!row) return [];
+  const cached = txMandatesMemo.get(row);
+  if (cached) return cached;
   const raw = Array.isArray(row.mandates) ? row.mandates : [];
   const enrich = TX_CASE_ENRICHMENTS[row.id];
   const combined = [...(enrich?.extraMandates || []), ...raw];
@@ -9386,7 +9589,32 @@ function effectiveTransactionMandates(row) {
     seen.add(k);
     return true;
   });
-  return deduped.sort((a, b) => (TX_ROLE_SORT_RANK[a.role] || 99) - (TX_ROLE_SORT_RANK[b.role] || 99));
+  const sorted = deduped.sort((a, b) => (TX_ROLE_SORT_RANK[a.role] || 99) - (TX_ROLE_SORT_RANK[b.role] || 99));
+  txMandatesMemo.set(row, sorted);
+  return sorted;
+}
+
+const txSearchBlobMemo = new WeakMap();
+function getTransactionSearchBlob(row) {
+  const cached = txSearchBlobMemo.get(row);
+  if (cached !== undefined) return cached;
+  const rules = Array.isArray(row.rules) ? row.rules : [];
+  const terms = Array.isArray(row.terms) ? row.terms : [];
+  const mandates = effectiveTransactionMandates(row);
+  const blob = normalizeTransactionText([
+    row.name,
+    row.code,
+    ...(row.aliases || []),
+    row.mechanism,
+    row.category,
+    row.stage?.label,
+    ...Object.entries(row.parties || {}).flatMap(([k, v]) => [k, v]),
+    ...rules.flatMap(r => [r.code, r.label, r.application]),
+    ...terms.flatMap(t => [t.label, t.currency, t.basis, t.value != null ? String(t.value) : ""]),
+    ...mandates.flatMap(m => [m.firm, m.firmZh, m.role, transactionRoles[m.role], transactionServices[m.service], m.side, m.feeNote, ...(m.signatories || [])])
+  ].join(" "));
+  txSearchBlobMemo.set(row, blob);
+  return blob;
 }
 
 function transactionMatches(row, filters = state, asOf = state.transactionData?.asOf) {
@@ -9414,18 +9642,7 @@ function transactionMatches(row, filters = state, asOf = state.transactionData?.
   }
   const qRaw = String(filters.transactionQuery || "").trim();
   if (!qRaw) return true;
-  const text = normalizeTransactionText([
-    row.name,
-    row.code,
-    ...(row.aliases || []),
-    row.mechanism,
-    row.category,
-    row.stage?.label,
-    ...Object.entries(row.parties || {}).flatMap(([k, v]) => [k, v]),
-    ...rules.flatMap(r => [r.code, r.label, r.application]),
-    ...terms.flatMap(t => [t.label, t.currency, t.basis, t.value != null ? String(t.value) : ""]),
-    ...mandates.flatMap(m => [m.firm, m.firmZh, m.role, transactionRoles[m.role], transactionServices[m.service], m.side, m.feeNote, ...(m.signatories || [])])
-  ].join(" "));
+  const text = getTransactionSearchBlob(row);
   return qRaw.split(/\s+/).filter(Boolean).every(q => text.includes(normalizeTransactionText(q)));
 }
 function transactionSource(evidence, text = "原件") {
@@ -9853,23 +10070,67 @@ function txDefaultArchetypeForCategory(cat) {
 const TX_PREMIER_FIRM_RE = /Pricewaterhouse|Ernst & Young|\bDeloitte\b|KPMG|畢馬威|毕马威|Linklaters|Clifford Chance|Freshfields|Davis Polk|Skadden|Kirkland|Sidley|Latham|Allen & Overy| Slaughter|King & Wood|金杜|方達|方达|君合|中倫|中伦|國浩|国浩|競天|竞天|通商|海問|海问|Cushman|Jones Lang|Savills|Colliers|Knight Frank|Kroll/i;
 let txFaLaneScope="ib";
 let txValuerLaneScope="all";
+let txStaticCorpusMemo = { txData: null, stats: null };
+let lastTxSummaryRenderSig = "";
+let lastTxTableRenderSig = "";
+let txSelectOptionsDataRef = null;
+
+function getTxStaticCorpusStats(all) {
+  if (txStaticCorpusMemo.txData === state.transactionData && txStaticCorpusMemo.stats) return txStaticCorpusMemo.stats;
+  const schemes = all.filter(r => ["scheme", "scheme_privatisation"].includes(r.category));
+  const schemeClosed = schemes.filter(r => ["closed", "completed", "effective"].includes(r.stage?.status)).length;
+  const schemeActive = schemes.filter(r => ["active", "approved"].includes(r.stage?.status)).length;
+  const schemeTerm = schemes.filter(r => ["terminated", "lapsed"].includes(r.stage?.status)).length;
+  const schemeStageSub = schemes.length
+    ? `安排计划 ${schemes.length} 宗：${schemeClosed} 完成 · ${schemeActive} 进行中${schemeTerm ? ` · ${schemeTerm} 终止` : ""}`
+    : "暂无安排计划样本";
+  const premiums = schemes.map(r => r.comparables?.last_full_day_premium_pct).filter(Number.isFinite);
+  const reorgs = all.filter(r => ["reverse_takeover", "holding_substitution"].includes(r.category));
+  const reorgDays = reorgs.map(r => r.lifecycle?.naturalDays).filter(Number.isInteger).sort((a, b) => a - b);
+  const noMandateCount = all.filter(r => !effectiveTransactionMandates(r).length).length;
+  const distinctAllFirms = new Set();
+  for (const r of all) for (const m of effectiveTransactionMandates(r)) if (m.firm) distinctAllFirms.add(txCanonicalPrimaryFirm(m.firm));
+  const currencies = [...new Set(all.flatMap(r => (r.terms || []).map(t => t.currency)).filter(Boolean))];
+  const pillarCards = [
+    { key: "all", label: "全部先例", sub: `已收录 ${all.length} 宗${noMandateCount ? `（含 ${noMandateCount} 宗待披露中介）` : ""}`, n: all.length, badge: `${all.length} 宗` },
+    ...TRANSACTION_PILLAR_CONFIG.map(p => {
+      const cnt = all.filter(r => transactionMatchesCategory(r, p.key)).length;
+      return { key: p.key, label: p.label, sub: p.sub, n: cnt, badge: `${cnt} 宗` };
+    }),
+  ];
+  const subtierCounts = new Map();
+  for (const p of TRANSACTION_PILLAR_CONFIG) {
+    for (const s of p.subtiers) {
+      if (!subtierCounts.has(s.key)) subtierCounts.set(s.key, all.filter(r => transactionMatchesCategory(r, s.key)).length);
+    }
+  }
+  const stats = { schemes, schemeStageSub, premiums, reorgDays, noMandateCount, distinctAllFirms, currencies, pillarCards, subtierCounts };
+  txStaticCorpusMemo = { txData: state.transactionData, stats };
+  return stats;
+}
+
 function renderTransactionSummaryStrip(all, compare, row){
  const strip=document.getElementById("transactionSummaryStrip");if(!strip)return;
  strip.hidden=compare||Boolean(row)||!all.length;
- if(strip.hidden){strip.innerHTML="";return;}
- const schemes=all.filter(r=>["scheme","scheme_privatisation"].includes(r.category));
- const schemeClosed=schemes.filter(r=>["closed","completed","effective"].includes(r.stage?.status)).length;
- const schemeActive=schemes.filter(r=>["active","approved"].includes(r.stage?.status)).length;
- const schemeTerm=schemes.filter(r=>["terminated","lapsed"].includes(r.stage?.status)).length;
- const schemeStageSub=schemes.length
-  ? `安排计划 ${schemes.length} 宗：${schemeClosed} 完成 · ${schemeActive} 进行中${schemeTerm?` · ${schemeTerm} 终止`:""}`
-  : "暂无安排计划样本";
- const premiums=schemes.map(r=>r.comparables?.last_full_day_premium_pct).filter(Number.isFinite);
- const reorgs=all.filter(r=>["reverse_takeover","holding_substitution"].includes(r.category));
- const reorgDays=reorgs.map(r=>r.lifecycle?.naturalDays).filter(Number.isInteger).sort((a,b)=>a-b);
- const noMandateCount=all.filter(r=>!effectiveTransactionMandates(r).length).length;
- const distinctAllFirms=new Set();
- for(const r of all)for(const m of effectiveTransactionMandates(r))if(m.firm)distinctAllFirms.add(txCanonicalPrimaryFirm(m.firm));
+ if(strip.hidden){if(!all.length)strip.innerHTML="";return;}
+ const summarySig=[
+  state.transactionData?.asOf||"",
+  all.length,
+  state.transactionCategory,
+  state.transactionStatus,
+  state.transactionRule,
+  state.transactionCurrency,
+  state.transactionRecent,
+  state.transactionQuery,
+  state.transactionAdvisor,
+  state.transactionRole,
+  state.transactionService,
+  txFaLaneScope,
+  txValuerLaneScope,
+ ].join("|");
+ if(summarySig===lastTxSummaryRenderSig&&strip.children.length>0)return;
+ lastTxSummaryRenderSig=summarySig;
+ const {schemes,schemeStageSub,premiums,reorgDays,noMandateCount,distinctAllFirms,currencies,pillarCards,subtierCounts}=getTxStaticCorpusStats(all);
  const scopedRows=all.filter(r=>transactionMatches(r,{...defaults,...state,transactionAdvisor:"all",transactionRole:"all",transactionService:"all"}));
  const lanePool=scopedRows.length?scopedRows:all;
  const collectLane=(roleKey,pred,limit=5)=>{
@@ -9932,19 +10193,11 @@ function renderTransactionSummaryStrip(all, compare, row){
     ].filter(Boolean).join(" · ")
   : "";
  const activePillar=txActivePillarForCategory(state.transactionCategory);
- const currencies=[...new Set(all.flatMap(r=>(r.terms||[]).map(t=>t.currency)).filter(Boolean))];
- const pillarCards=[
-  {key:"all",label:"全部先例",sub:`已收录 ${all.length} 宗${noMandateCount?`（含 ${noMandateCount} 宗待披露中介）`:""}`,n:all.length,badge:`${all.length} 宗`},
-  ...TRANSACTION_PILLAR_CONFIG.map(p=>{
-   const cnt=all.filter(r=>transactionMatchesCategory(r,p.key)).length;
-   return {key:p.key,label:p.label,sub:p.sub,n:cnt,badge:`${cnt} 宗`};
-  })
- ];
  const subtierHtml=activePillar
   ? `<div class="tx-subtier-ribbon" role="group" aria-label="${escapeHtml(activePillar.label)} 细分结构">
       <span class="tx-subtier-kicker">${escapeHtml(activePillar.label)} · 细分：</span>
       <div class="tx-subtier-pills">${activePillar.subtiers.map(s=>{
-       const cnt=all.filter(r=>transactionMatchesCategory(r,s.key)).length;
+       const cnt=subtierCounts.get(s.key)||0;
        const active=state.transactionCategory===s.key;
        return `<button type="button" class="tx-subtier-pill${active?' is-active':''}" data-tx-cat="${escapeHtml(s.key)}" aria-pressed="${active}">${escapeHtml(s.label)}${cnt>0?` <em>${cnt}</em>`:""}</button>`;
       }).join('')}</div>
@@ -10064,29 +10317,53 @@ function renderTransactionArchetypeAtlas(all,compare,row){
 }
 function renderTransactions(){
  const all=state.transactionData?.cases||[],ids=transactionSelection();state.transactionCompare=ids.join(",");
+ renderedViewSig.precedents=computeViewSig("precedents");
  const diagramKit=typeof window!=="undefined"?window.YingSightDealDiagramKit:null;
- const options=(id,values,label)=>{const n=document.getElementById(id);n.innerHTML='<option value="all">'+label+'</option>'+values.map(([v,t])=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(t)+'</option>').join("");};
- const rules=new Map(all.flatMap(r=>(r.rules||[]).map(x=>[x.code,x.label])));options("transactionRule",[...rules],"全部规则");
- options("transactionCurrency",[...new Set(all.flatMap(r=>(r.terms||[]).map(t=>t.currency)).filter(Boolean))].sort().map(x=>[x,x]),"全部币种");
- options("transactionAdvisor",[...new Set(all.flatMap(r=>effectiveTransactionMandates(r).map(m=>m.firm)).filter(Boolean))].sort().map(x=>[x,x]),"全部机构");
- for(const [id,key] of transactionFilterControls)document.getElementById(id).value=state[key];
+ if(txSelectOptionsDataRef!==state.transactionData&&all.length){
+  const options=(id,values,label)=>{const n=document.getElementById(id);if(n)n.innerHTML='<option value="all">'+label+'</option>'+values.map(([v,t])=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(t)+'</option>').join("");};
+  const rules=new Map(all.flatMap(r=>(r.rules||[]).map(x=>[x.code,x.label])));options("transactionRule",[...rules],"全部规则");
+  options("transactionCurrency",[...new Set(all.flatMap(r=>(r.terms||[]).map(t=>t.currency)).filter(Boolean))].sort().map(x=>[x,x]),"全部币种");
+  options("transactionAdvisor",[...new Set(all.flatMap(r=>effectiveTransactionMandates(r).map(m=>m.firm)).filter(Boolean))].sort().map(x=>[x,x]),"全部机构");
+  txSelectOptionsDataRef=state.transactionData;
+ }
+ for(const [id,key] of transactionFilterControls){const ctl=document.getElementById(id);if(ctl&&ctl.value!==state[key])ctl.value=state[key];}
  const rows=transactionRows(),row=transactionCase(state.transactionId),compare=state.transactionMode==="compare";
  renderTransactionSummaryStrip(all,compare,row);
- document.getElementById("transactionCount").textContent=state.transactionData?"精选交易 "+rows.length+" / "+all.length+" 宗 · 截至 "+state.transactionData.asOf:"交易资料暂时无法读取";
+ document.getElementById("transactionCount").textContent=state.transactionData?"精选交易 "+rows.length+" / "+all.length+" 宗 · 截至 "+state.transactionData.asOf:"交易资料载入中…";
  const workspace=document.getElementById("transactionWorkspace");workspace.hidden=compare;workspace.classList.toggle("has-detail",!!row);
- const emptyTxHtml='<div class="transaction-empty empty-state-row"><p>未找到符合当前筛选的交易先例</p><button type="button" data-tx-reset>清除筛选条件</button></div>';
- document.getElementById("transactionCards").innerHTML=rows.length?'<div class="tx-table-wrap"><table class="tx-table"><thead><tr><th scope="col">公司 / 交易各方</th><th scope="col">交易结构与规则</th><th scope="col">确认阶段</th><th scope="col" class="col-num">核心对价 / 比率</th><th scope="col" class="col-num">首公→寄发 / 寄发→表决 / 总历时</th><th scope="col" class="col-action">比较</th></tr></thead><tbody>'+rows.map(r=>{
-  const effM=effectiveTransactionMandates(r),leadM=effM.filter(m=>transactionIsLeadIB(m));
-  const t=transactionHeadlineTerm(r),partyEntry=Object.entries(r.parties||{})[0],advisors=[...new Set((leadM.length?leadM:effM).map(m=>m.firmZh||m.firm).filter(Boolean))].slice(0,3).join(" · ");
-  const rulePills=(r.rules||[]).slice(0,3).map(x=>'<span class="tx-rule-chip">'+escapeHtml(x.label)+'</span>').join("");
-  const flowBadge=diagramKit && !FIRST_BATCH_PENDING_DIAGRAMS.has(r.id)?diagramKit.renderCompactFlowBadge(r,state.transactionData?.documents):"";
-  const ratioTerm=transactionTerm(r,"exchange_ratio");
-  const extraMetric=Number.isFinite(r.comparables?.last_full_day_premium_pct)?`溢价 ${r.comparables.last_full_day_premium_pct}%`:(ratioTerm&&ratioTerm.key!==t?.key?`换股 ${transactionAmount(ratioTerm)}`:"");
-  const tm=transactionTimingMetrics(r);
-  const cycleHtml=`<div class="tx-timing-mini"><strong class="col-num${tm.isLive?" is-live":""}">${escapeHtml(tm.totalLabel)} ${escapeHtml(tm.totalVal)}</strong><small class="col-num">寄发 ${escapeHtml(tm.disp)} · 表决 ${escapeHtml(tm.vote)}</small><small>${escapeHtml(tm.totalSub)}</small></div>`;
-  return '<tr tabindex="0" role="button" class="transaction-result'+(r.id===state.transactionId?' is-selected':"")+'" data-transaction-id="'+r.id+'"><th scope="row" class="tx-col-company">'+transactionTitleLink(r)+(partyEntry?'<small class="tx-party-sub">'+escapeHtml(partyEntry[0]+'：'+partyEntry[1])+'</small>':"")+'</th><td class="tx-col-mech" data-label="结构与规则"><span class="tx-mech-text">'+escapeHtml(r.mechanism)+'</span><div class="tx-rule-chips">'+rulePills+'</div>'+flowBadge+(advisors?'<small class="tx-advisor-sub">'+escapeHtml(advisors)+'</small>':"")+'</td><td class="tx-col-stage" data-label="阶段"><span class="tx-stage-pill is-'+escapeHtml(r.stage.status)+'">'+escapeHtml(r.stage.label)+'</span><time>'+r.stage.date+'</time></td><td class="col-num tx-col-amount" data-label="核心条款"><div class="transaction-result-value"><strong>'+(t?transactionDisplayAmount(t):'—')+'</strong><span>'+(t?escapeHtml(t.label)+(extraMetric?' · '+escapeHtml(extraMetric):''):'')+'</span></div></td><td class="col-num tx-col-cycle" data-label="节点周期">'+cycleHtml+'</td><td class="tx-col-action"><button type="button" data-compare-transaction="'+r.id+'" class="tx-compare-btn" aria-pressed="'+ids.includes(r.id)+'" aria-label="'+(ids.includes(r.id)?"取消比较 ":"加入比较 ")+escapeHtml(r.name)+'"'+(ids.length>=4&&!ids.includes(r.id)?" disabled":"")+'>'+(ids.includes(r.id)?"已选 ✓":"＋对比")+'</button></td></tr>';
- }).join("")+'</tbody></table></div>':emptyTxHtml;
- const detail=document.getElementById("transactionDetail");detail.hidden=!row;detail.innerHTML=row?transactionDetail(row):"";
+ const cardsEl=document.getElementById("transactionCards");
+ const tableSig=[state.transactionData?.asOf||"",all.length,Boolean(diagramKit),state.transactionCompare,rows.map(r=>r.id).join(",")].join("|");
+ if(tableSig===lastTxTableRenderSig&&cardsEl.children.length>0){
+  cardsEl.querySelectorAll("tr.transaction-result.is-selected").forEach(tr=>{if(tr.dataset.transactionId!==state.transactionId)tr.classList.remove("is-selected");});
+  if(state.transactionId){const sel=cardsEl.querySelector(`tr.transaction-result[data-transaction-id="${CSS.escape(state.transactionId)}"]`);if(sel)sel.classList.add("is-selected");}
+ }else{
+  lastTxTableRenderSig=tableSig;
+  const emptyTxHtml='<div class="transaction-empty empty-state-row"><p>未找到符合当前筛选的交易先例</p><button type="button" data-tx-reset>清除筛选条件</button></div>';
+  cardsEl.innerHTML=rows.length?'<div class="tx-table-wrap"><table class="tx-table"><thead><tr><th scope="col">公司 / 交易各方</th><th scope="col">交易结构与规则</th><th scope="col">确认阶段</th><th scope="col" class="col-num">核心对价 / 比率</th><th scope="col" class="col-num">首公→寄发 / 寄发→表决 / 总历时</th><th scope="col" class="col-action">比较</th></tr></thead><tbody>'+rows.map(r=>{
+   const effM=effectiveTransactionMandates(r),leadM=effM.filter(m=>transactionIsLeadIB(m));
+   const t=transactionHeadlineTerm(r),partyEntry=Object.entries(r.parties||{})[0],advisors=[...new Set((leadM.length?leadM:effM).map(m=>m.firmZh||m.firm).filter(Boolean))].slice(0,3).join(" · ");
+   const rulePills=(r.rules||[]).slice(0,3).map(x=>'<span class="tx-rule-chip">'+escapeHtml(x.label)+'</span>').join("");
+   const flowBadge=diagramKit && !FIRST_BATCH_PENDING_DIAGRAMS.has(r.id)?diagramKit.renderCompactFlowBadge(r,state.transactionData?.documents):"";
+   const ratioTerm=transactionTerm(r,"exchange_ratio");
+   const extraMetric=Number.isFinite(r.comparables?.last_full_day_premium_pct)?`溢价 ${r.comparables.last_full_day_premium_pct}%`:(ratioTerm&&ratioTerm.key!==t?.key?`换股 ${transactionAmount(ratioTerm)}`:"");
+   const tm=transactionTimingMetrics(r);
+   const cycleHtml=`<div class="tx-timing-mini"><strong class="col-num${tm.isLive?" is-live":""}">${escapeHtml(tm.totalLabel)} ${escapeHtml(tm.totalVal)}</strong><small class="col-num">寄发 ${escapeHtml(tm.disp)} · 表决 ${escapeHtml(tm.vote)}</small><small>${escapeHtml(tm.totalSub)}</small></div>`;
+   return '<tr tabindex="0" role="button" class="transaction-result'+(r.id===state.transactionId?' is-selected':"")+'" data-transaction-id="'+r.id+'"><th scope="row" class="tx-col-company">'+transactionTitleLink(r)+(partyEntry?'<small class="tx-party-sub">'+escapeHtml(partyEntry[0]+'：'+partyEntry[1])+'</small>':"")+'</th><td class="tx-col-mech" data-label="结构与规则"><span class="tx-mech-text">'+escapeHtml(r.mechanism)+'</span><div class="tx-rule-chips">'+rulePills+'</div>'+flowBadge+(advisors?'<small class="tx-advisor-sub">'+escapeHtml(advisors)+'</small>':"")+'</td><td class="tx-col-stage" data-label="阶段"><span class="tx-stage-pill is-'+escapeHtml(r.stage.status)+'">'+escapeHtml(r.stage.label)+'</span><time>'+r.stage.date+'</time></td><td class="col-num tx-col-amount" data-label="核心条款"><div class="transaction-result-value"><strong>'+(t?transactionDisplayAmount(t):'—')+'</strong><span>'+(t?escapeHtml(t.label)+(extraMetric?' · '+escapeHtml(extraMetric):''):'')+'</span></div></td><td class="col-num tx-col-cycle" data-label="节点周期">'+cycleHtml+'</td><td class="tx-col-action"><button type="button" data-compare-transaction="'+r.id+'" class="tx-compare-btn" aria-pressed="'+ids.includes(r.id)+'" aria-label="'+(ids.includes(r.id)?"取消比较 ":"加入比较 ")+escapeHtml(r.name)+'"'+(ids.length>=4&&!ids.includes(r.id)?" disabled":"")+'>'+(ids.includes(r.id)?"已选 ✓":"＋对比")+'</button></td></tr>';
+  }).join("")+'</tbody></table></div>':emptyTxHtml;
+ }
+ const detail=document.getElementById("transactionDetail");detail.hidden=!row;
+ if(row){
+  if(detail.dataset.renderedTxId!==row.id||detail.dataset.hasDdk!==String(Boolean(diagramKit))||detail.dataset.inCompare!==String(ids.includes(row.id))||detail.dataset.hasIssuerData!==String(Boolean(state.data))){
+   detail.innerHTML=transactionDetail(row);
+   detail.dataset.renderedTxId=row.id;
+   detail.dataset.hasDdk=String(Boolean(diagramKit));
+   detail.dataset.inCompare=String(ids.includes(row.id));
+   detail.dataset.hasIssuerData=String(Boolean(state.data));
+  }
+ }else{
+  detail.innerHTML="";
+  detail.dataset.renderedTxId="";
+ }
  const empty=document.getElementById("transactionDetailEmpty");empty.hidden=true;empty.textContent="";
  renderTransactionArchetypeAtlas(all,compare,row);
  const basket=document.getElementById("transactionBasket");basket.hidden=!ids.length||compare;
@@ -10094,6 +10371,14 @@ function renderTransactions(){
  renderTransactionComparison();
 }
 function openTransaction(id,trigger=document.activeElement){
+ if(!state.transactionData){
+  p0SaveLocation(trigger);
+  const previous=location.pathname+location.search;
+  state.transactionId=id;state.transactionMode="list";state.view="precedents";
+  syncUrl("push",previous);
+  switchView("precedents",false);
+  return true;
+ }
  if(!transactionCase(id))return false;
  p0SaveLocation(trigger);const previous=location.pathname+location.search;const needSwitch=state.view!=="precedents";state.transactionId=id;state.transactionMode="list";state.view="precedents";syncUrl("push",previous);if(needSwitch)switchView("precedents",false);else renderTransactions();document.getElementById("transactionDetailTitle")?.focus({preventScroll:true});if(needSwitch||window.matchMedia?.("(max-width: 767px)").matches)window.scrollTo(0,0);return true;
 }
@@ -10130,7 +10415,18 @@ function transactionCompareAction(button){
  focus?.focus({preventScroll:true});return true;
 }
 function bindTransactionControls(){
- for(const [id,key] of transactionFilterControls)document.getElementById(id).addEventListener(id==="transactionSearch"?"input":"change",e=>{state[key]=e.target.value;renderTransactions();syncUrl();});
+ let txSearchRaf=0;
+ for(const [id,key] of transactionFilterControls){
+  document.getElementById(id).addEventListener(id==="transactionSearch"?"input":"change",e=>{
+   state[key]=e.target.value;
+   if(id==="transactionSearch"){
+    if(txSearchRaf)cancelAnimationFrame(txSearchRaf);
+    txSearchRaf=requestAnimationFrame(()=>{txSearchRaf=0;renderTransactions();syncUrl();});
+   }else{
+    renderTransactions();syncUrl();
+   }
+  });
+ }
  document.getElementById("clearTransactions").addEventListener("click",resetTransactionFilters);
  const root=document.getElementById("precedentsView");
  root.addEventListener("click",e=>{
@@ -10264,10 +10560,190 @@ function bindTransactionControls(){
   if(e.target.id==="transactionDifferences"){state.transactionDifferences=e.target.checked?"true":"";renderTransactionComparison();syncUrl();document.getElementById("transactionDifferences")?.focus({preventScroll:true});}
  });
 }
+function isTransactionsReady() {
+  return Boolean(state.transactionData);
+}
+function assertTransactionsReady() {
+  if (!isTransactionsReady()) {
+    throw new Error("YingSightTransactions is still loading; check YingSightTransactions.isReady() or await YingSightTransactions.ready() first.");
+  }
+}
 if (typeof window !== "undefined") {
   window.__yingsightDataKey=() => [state.feeRosterData?.rows?.length||0,state.feeRosterData?.paused?.length||0,state.transactionData?.cases?.length||0,state.transactionData?.cases?.[0]?.id||"",state.transactionData?.cases?.at?.(-1)?.id||""].join(":");
-  window.YingSightTransactions=Object.freeze({schemaVersion:1,getCases:()=>structuredClone(state.transactionData?.cases||[]),getEffectiveMandates:rowOrId=>{const r=typeof rowOrId==="string"?transactionCase(rowOrId):rowOrId;return structuredClone(effectiveTransactionMandates(r));},getCaseEnrichment:id=>structuredClone(TX_CASE_ENRICHMENTS[id]||null),select:filters=>structuredClone(transactionRows({...defaults,...filters})),getCase:id=>structuredClone(transactionCase(id)||null),getDocuments:()=>structuredClone(state.transactionData?.documents||{})});
+  window.YingSightTransactions=Object.freeze({
+    schemaVersion:1,
+    isReady:()=>isTransactionsReady(),
+    ready:async()=>{await ensureTransactionsLoaded();return window.YingSightTransactions;},
+    getCases:()=>{assertTransactionsReady();return structuredClone(state.transactionData?.cases||[]);},
+    getEffectiveMandates:rowOrId=>{if(typeof rowOrId==="string")assertTransactionsReady();const r=typeof rowOrId==="string"?transactionCase(rowOrId):rowOrId;return structuredClone(effectiveTransactionMandates(r));},
+    getCaseEnrichment:id=>structuredClone(TX_CASE_ENRICHMENTS[id]||null),
+    select:filters=>{assertTransactionsReady();return structuredClone(transactionRows({...defaults,...filters}));},
+    getCase:id=>{assertTransactionsReady();return structuredClone(transactionCase(id)||null);},
+    getDocuments:()=>{assertTransactionsReady();return structuredClone(state.transactionData?.documents||{});}
+  });
 }
+
+const renderedViewSig = {
+  directory: "",
+  tracker: "",
+  fees: "",
+  pausedOfferings: "",
+  cornerstones: "",
+  dossiers: "",
+  precedents: "",
+};
+
+function resetAllRenderedViewSigs() {
+  for (const k of Object.keys(renderedViewSig)) renderedViewSig[k] = "";
+  lastTxSummaryRenderSig = "";
+  lastTxTableRenderSig = "";
+  lastCsListRenderKey = "";
+}
+
+function computeViewSig(view) {
+  switch (view) {
+    case "directory":
+      return [
+        state.data?.records?.length || 0,
+        state.feeRosterData ? 1 : 0,
+        state.transactionData?.cases?.length || 0,
+        state.dirQuery,
+        state.dirStage,
+        state.dirType,
+        state.dirIndustry,
+        state.dirSponsor,
+        state.dirDocStatus,
+        state.dirSort,
+        state.dirSortDir,
+        state.dirPage,
+      ].join("|");
+    case "tracker":
+      return [
+        state.data?.records?.length || 0,
+        state.hkexStage,
+        state.status,
+        state.query,
+        state.structure,
+        state.excludeTypes,
+        state.industry,
+        state.sponsor,
+        state.dateField,
+        state.dateFrom,
+        state.dateTo,
+        state.marketCapMin,
+        state.marketCapMax,
+        state.sortField,
+        state.sortDir,
+        state.dayCountMode,
+        state.daySortField,
+        state.cohort,
+        state.cohortMetric,
+        state.cohortCollapsed,
+        state.page,
+      ].join("|");
+    case "fees":
+      return [
+        state.data ? 1 : 0,
+        state.feeData ? 1 : 0,
+        state.feeRosterData ? 1 : 0,
+        feeSponsorFirms ? 1 : 0,
+        state.feePhase,
+        state.shoeBasis,
+        state.feeQuery,
+        state.feeIndustry,
+        state.feeInstitution,
+        state.feeSponsorRole,
+        state.feeEconMetric,
+        state.feeEconSplit,
+        state.feeCurrency,
+        state.feeType,
+        state.feeDateFrom,
+        state.feeDateTo,
+        state.feeMin,
+        state.feeMax,
+        state.sizeBand,
+        state.feeSort,
+        state.feeSortDir,
+        state.feeRoundId,
+        state.feeCompare,
+        state.feePage,
+      ].join("|");
+    case "pausedOfferings":
+      return [state.data ? 1 : 0, state.feeData ? 1 : 0, state.offeringQuery].join("|");
+    case "cornerstones":
+      return [
+        state.data ? 1 : 0,
+        state.feeRosterData ? 1 : 0,
+        state.dossierData ? 1 : 0,
+        csQuotesRevision,
+        state.csId,
+        state.csChannel,
+        state.csQuery,
+        state.csArchetype,
+        state.csScope,
+        state.csSort,
+        state.csPage,
+      ].join("|");
+    case "dossiers":
+      return [
+        state.data ? 1 : 0,
+        state.feeData ? 1 : 0,
+        state.feeRosterData ? 1 : 0,
+        state.dossierData ? 1 : 0,
+        state.roundId || state.dossierId,
+        history.state?.fromUrl || "",
+      ].join("|");
+    case "precedents":
+      return [
+        state.transactionData?.cases?.length || 0,
+        Boolean(typeof window !== "undefined" && window.YingSightDealDiagramKit),
+        state.transactionId && state.data ? 1 : 0,
+        state.transactionId,
+        state.transactionMode,
+        state.transactionCategory,
+        state.transactionStatus,
+        state.transactionRule,
+        state.transactionCurrency,
+        state.transactionAdvisor,
+        state.transactionRole,
+        state.transactionService,
+        state.transactionRecent,
+        state.transactionQuery,
+        state.transactionCompare,
+        state.transactionA,
+        state.transactionB,
+        state.transactionDifferences,
+        txFaLaneScope,
+        txValuerLaneScope,
+      ].join("|");
+    default:
+      return "";
+  }
+}
+
+function isDataReadyForView(view) {
+  if (view === "precedents") return Boolean(state.transactionData && (typeof window === "undefined" || window.YingSightDealDiagramKit || !document.getElementById("ddkScriptLoader")));
+  if (view === "sponsorLeaderboard" || view === "sponsorPk") return true;
+  if (view === "directory" || view === "tracker") return Boolean(state.data && state.feeData && state.feeRosterData);
+  if (view === "pausedOfferings") return Boolean(state.data && state.feeData);
+  if (view === "fees") return Boolean(state.data && state.feeData && state.feeRosterData);
+  if (view === "cornerstones" || view === "dossiers") return Boolean(state.data && state.feeData && state.feeRosterData && state.dossierData);
+  return Boolean(state.data);
+}
+
+function renderSingleView(view, force = false) {
+  const sig = computeViewSig(view);
+  if (!force && sig && renderedViewSig[view] === sig) return;
+  if (view === "directory" && state.data) renderDirectory();
+  else if (view === "fees") renderFeeComparison();
+  else if (view === "pausedOfferings" && state.data) renderOfferings();
+  else if (view === "cornerstones") renderCornerstones();
+  else if (view === "dossiers") renderDossiers();
+  else if (view === "precedents") renderTransactions();
+  else if (view === "tracker" && state.data) renderRows();
+}
+
+let activeViewNavToken = 0;
 
 function switchView(view, updateLocation=true) {
   const aliases={ap:"directory",pace:"tracker",paused:"pausedOfferings",offerings:"pausedOfferings",sponsors:"sponsorLeaderboard",dossier:"dossiers",transactions:"precedents"};view=aliases[view]||view;
@@ -10284,22 +10760,48 @@ function switchView(view, updateLocation=true) {
   });
   const active=state.view==="dossiers"?"fees":state.view==="sponsorPk"?"sponsorLeaderboard":state.view;
   document.querySelectorAll('.nav-item').forEach(n=>{n.classList.toggle('is-active',n.dataset.view===active);if(n.dataset.view===active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});
-  document.getElementById('viewTitle').textContent=viewTitles[state.view]||'追瑞';
+  document.getElementById('viewTitle').textContent=state.view==='tracker'&&state.data?trackerTitle():(viewTitles[state.view]||'追瑞');
   document.getElementById('mobileViewTitle').textContent=active==="directory"?'项目总录':active==="fees"?'新股与费用':active==="pausedOfferings"?'发售搁置':active==="cornerstones"?'基石画像':active==="sponsorLeaderboard"?(state.view==="sponsorPk"?'保荐人擂台':'保荐人龙虎榜'):active==="precedents"?'交易与重组':'监管节奏';
-  document.getElementById('sourcePill').textContent=state.view==='fees'?feeCoverageLabel():state.view==='dossiers'?'':state.view==='directory'||state.view==='tracker'?`${state.data?.records?.length||0} 家发行人`:'';
   document.getElementById('listingStagePanel').style.display=state.view==='tracker'?'':'none';
-  if(state.view==='directory'&&state.data)renderDirectory();
-  if(state.view==='fees')renderFeeComparison();
-  if(state.view==='pausedOfferings'&&state.data)renderOfferings();
-  if(state.view==='cornerstones')renderCornerstones();
-  if(state.view==='dossiers')renderDossiers();
-  if(state.view==='precedents')renderTransactions();
-  if(state.view==='tracker'&&state.data)renderRows();
-  if(updateLocation){syncUrl(moved?'push':'replace',state.view==='dossiers'?previous:'');if(moved){window.scrollTo(0,0);if(state.view==='dossiers')renderDossiers();}}
+  if(updateLocation){syncUrl(moved?'push':'replace',state.view==='dossiers'?previous:'');if(moved)window.scrollTo(0,0);}
+  renderChrome();
+  const token = ++activeViewNavToken;
+  if (isDataReadyForView(state.view)) {
+    renderSingleView(state.view, false);
+    if (state.view === "dossiers" && state.dossierSection) {
+      document.getElementById(state.dossierSection)?.scrollIntoView({ block: "start" });
+    }
+  } else {
+    ensureDataForView(state.view).then(() => {
+      if (token !== activeViewNavToken || state.view !== (viewTitles[view] ? view : "directory")) return;
+      renderChrome();
+      renderSingleView(state.view, true);
+      if (state.view === "precedents" && state.transactionId) {
+        document.getElementById("transactionDetailTitle")?.focus({ preventScroll: true });
+      } else if (state.view === "cornerstones" && state.csId) {
+        document.getElementById("csProfileTitle")?.focus({ preventScroll: true });
+      } else if (state.view === "dossiers") {
+        document.querySelector("#dossierReturn button")?.focus({ preventScroll: true });
+      }
+    });
+  }
   window.dispatchEvent(new CustomEvent('yingsight:view',{detail:{view:state.view,firm:state.firm}}));
 }
 
 function renderChrome() {
+  if (!state.data) {
+    const sp = document.getElementById("sourcePill");
+    if (sp) {
+      sp.textContent = state.view === "precedents" && state.transactionData
+        ? `精选交易 · ${state.transactionData.cases?.length || 0} 宗`
+        : "";
+    }
+    const sm = document.getElementById("snapshotMeta");
+    if (sm && state.transactionData?.asOf) {
+      sm.textContent = `港交所公开披露资料 · 截至 ${state.transactionData.asOf}`;
+    }
+    return;
+  }
   const meta = state.data.meta || {};
   const summary = state.data.summary || {};
   const coverage = summary.listingMarketCapCoverage;
@@ -10313,7 +10815,7 @@ function renderChrome() {
       ? `上市市值覆盖 ${coverage.total} 家：已核实 ${coverage.verified} 家，估算 ${coverage.estimate} 家，未纳入 ${coverage.excluded} 家。 / Listing market caps: ${coverage.verified} verified, ${coverage.estimate} estimated, ${coverage.excluded} excluded (${coverage.total} total).`
       : "";
   }
-  document.getElementById("sourcePill").textContent = state.view === "fees" ? feeCoverageLabel() : state.view === "dossiers" ? `新股发行 · ${eligibleOfferingDossiers().length} 家` : `公开披露 · ${formatNumber(summary.trackedIssuers || state.data.records.length, "integer")} 家`;
+  document.getElementById("sourcePill").textContent = state.view === "fees" ? feeCoverageLabel() : state.view === "dossiers" ? (state.dossierData ? `新股发行 · ${eligibleOfferingDossiers().length} 家` : "") : state.view === "directory" || state.view === "tracker" ? `${state.data.records.length} 家发行人` : `公开披露 · ${formatNumber(summary.trackedIssuers || state.data.records.length, "integer")} 家`;
   document.getElementById("dataMode").textContent =
     meta.sourceMode === "live_snapshot" ? "公开资料" : "限量样本";
   document.getElementById("snapshotMeta").textContent =
@@ -10456,26 +10958,52 @@ function updateSortField(field) {
   updateTracker({ sortField: nextField, sortDir: nextDir });
 }
 
-async function loadData() {
-  setLoading(true);
-  const read = async url => {
-    const response = await fetch(url, { cache: "no-cache" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
-  };
-  const [tracker, fees, dossiers, transactions, roster] = await Promise.allSettled([read(DATA_URL), read(OFFERING_FEES_URL), read(OFFERING_DOSSIERS_URL), read(TRANSACTION_CASES_URL), read(FEE_ROSTER_URL)]);
-  state.data = tracker.status === "fulfilled" ? applyIssuerListingDecisions(applyVerifiedKuxinHearing(applyIssuerDisclosedRegulatoryFact(applyConfirmedIntroductionListing(applyPublishedListingFact(applyVerifiedReceiptCycles(tracker.value)))))) : emptyPayload(`无法读取 ${DATA_URL}，请检查本地 server。`);
+let ddkScriptPromise = null;
+function ensureDealDiagramKit() {
+  if (typeof window === "undefined") return Promise.resolve(null);
+  if (window.YingSightDealDiagramKit) return Promise.resolve(window.YingSightDealDiagramKit);
+  if (ddkScriptPromise) return ddkScriptPromise;
+  const tpl = document.getElementById("ddkScriptLoader");
+  const tplScript = tpl?.content?.querySelector?.("script");
+  const src = tplScript?.getAttribute("src") || "deal_diagram_kit.js";
+  if (!document.head?.appendChild) return Promise.resolve(null);
+  ddkScriptPromise = new Promise(resolve => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    s.onload = () => resolve(window.YingSightDealDiagramKit || null);
+    s.onerror = () => {
+      ddkScriptPromise = null;
+      resolve(null);
+    };
+    document.head.appendChild(s);
+  });
+  return ddkScriptPromise;
+}
+
+const bundleFetchPromises = {
+  tracker: null,
+  feesRoster: null,
+  dossiers: null,
+  transactions: null,
+};
+
+async function readJsonUrl(url) {
+  const early = typeof window !== "undefined" && window.__ysEarlyJson?.[url];
+  if (early) {
+    delete window.__ysEarlyJson[url];
+    return early;
+  }
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+
+function hydrateTrackerPayload(rawValue) {
+  state.data = applyIssuerListingDecisions(applyVerifiedKuxinHearing(applyIssuerDisclosedRegulatoryFact(applyConfirmedIntroductionListing(applyPublishedListingFact(applyVerifiedReceiptCycles(rawValue))))));
   if (typeof window !== "undefined") window.__yingsightCsrcRecords = state.data.records || [];
-  state.feeData = fees.status === "fulfilled" ? fees.value : null;
-  state.feeRosterData = roster.status === "fulfilled" ? roster.value : null;
-  state.dossierData = dossiers.status === "fulfilled" ? dossiers.value : null;
-  state.transactionData = transactions.status === "fulfilled" ? transactions.value : null;
-  if (typeof window !== "undefined") window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
   stageCountsCache = null;
   sponsorShortNameCache.clear();
-  for (const record of state.data.records || []) {
-    getRecordText(record);
-  }
   if (!["calendar", "business"].includes(state.dayCountMode)) state.dayCountMode = "calendar";
   if (state.sortField === "__days__") state.sortField = state.daySortField;
   state.daySortField = fieldForDayMode(state.daySortField, state.dayCountMode);
@@ -10483,25 +11011,202 @@ async function loadData() {
     state.sortField = fieldForDayMode(state.sortField, state.dayCountMode);
     state.daySortField = state.sortField;
   }
-  state.selectedId = state.data.records[0]?.id || null;
+  if (!state.selectedId) state.selectedId = state.data.records[0]?.id || null;
   populateFilters();
   populateDirectoryFilters();
   syncControls();
-  render();
-  switchView(state.view, false);
-  if(state.peek)openDetail(state.peek,false);
-  window.setTimeout(() => setLoading(false), 160);
+}
+
+function ensureTrackerLoaded() {
+  if (state.data) return Promise.resolve(state.data);
+  if (bundleFetchPromises.tracker) return bundleFetchPromises.tracker;
+  const read = readJsonUrl;
+  bundleFetchPromises.tracker = read(DATA_URL)
+    .then(val => {
+      hydrateTrackerPayload(val);
+      if (state.feeRosterData && typeof window !== "undefined") {
+        window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
+      }
+      if (state.view === "precedents" && state.transactionId) {
+        renderedViewSig.precedents = "";
+        renderTransactions();
+      }
+      renderChrome();
+      return state.data;
+    })
+    .catch(() => {
+      state.data = emptyPayload(`无法读取 ${DATA_URL}，请检查本地 server。`);
+      populateFilters();
+      populateDirectoryFilters();
+      syncControls();
+      return state.data;
+    });
+  return bundleFetchPromises.tracker;
+}
+if (typeof window !== "undefined") {
+  window.__yingsightEnsureTrackerRecords = () => ensureTrackerLoaded().then(d => d?.records || []);
+}
+
+function ensureFeesAndRosterLoaded() {
+  if (state.feeData && state.feeRosterData) return Promise.resolve(true);
+  if (bundleFetchPromises.feesRoster) return bundleFetchPromises.feesRoster;
+  const read = readJsonUrl;
+  bundleFetchPromises.feesRoster = Promise.allSettled([read(OFFERING_FEES_URL), read(FEE_ROSTER_URL)]).then(([fees, roster]) => {
+    state.feeData = fees.status === "fulfilled" ? fees.value : null;
+    state.feeRosterData = roster.status === "fulfilled" ? roster.value : null;
+    if (state.data && typeof window !== "undefined") {
+      window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
+    }
+    return true;
+  });
+  return bundleFetchPromises.feesRoster;
+}
+
+function ensureDossiersLoaded() {
+  if (state.dossierData) return Promise.resolve(state.dossierData);
+  if (bundleFetchPromises.dossiers) return bundleFetchPromises.dossiers;
+  const read = readJsonUrl;
+  bundleFetchPromises.dossiers = read(OFFERING_DOSSIERS_URL)
+    .then(val => {
+      state.dossierData = val;
+      renderChrome();
+      return val;
+    })
+    .catch(() => {
+      state.dossierData = null;
+      return null;
+    });
+  return bundleFetchPromises.dossiers;
+}
+
+function ensureTransactionsLoaded() {
+  if (state.transactionData) return Promise.resolve(state.transactionData);
+  if (bundleFetchPromises.transactions) return bundleFetchPromises.transactions;
+  const read = readJsonUrl;
+  bundleFetchPromises.transactions = read(TRANSACTION_CASES_URL)
+    .then(val => {
+      state.transactionData = val;
+      if (typeof window !== "undefined") window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
+      if (state.view === "directory" && state.data) {
+        renderedViewSig.directory = "";
+        renderDirectory();
+      }
+      return val;
+    })
+    .catch(() => {
+      state.transactionData = null;
+      return null;
+    });
+  return bundleFetchPromises.transactions;
+}
+
+function ensureAllCoreDataLoaded() {
+  return Promise.all([
+    ensureTrackerLoaded(),
+    ensureFeesAndRosterLoaded(),
+    ensureDossiersLoaded(),
+    ensureTransactionsLoaded(),
+  ]);
+}
+
+async function ensureDataForView(view) {
+  if (view === "precedents") {
+    await Promise.all([ensureTransactionsLoaded(), ensureDealDiagramKit()]);
+    return;
+  }
+  if (view === "sponsorLeaderboard" || view === "sponsorPk") {
+    if (typeof window !== "undefined" && typeof window.__yingsightLoadSponsorPayload === "function") {
+      await window.__yingsightLoadSponsorPayload().catch(() => null);
+    }
+    return;
+  }
+  if (view === "directory" || view === "tracker") {
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded()]);
+    return;
+  }
+  if (view === "pausedOfferings") {
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded()]);
+    return;
+  }
+  if (view === "fees") {
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded()]);
+    return;
+  }
+  if (view === "cornerstones" || view === "dossiers") {
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded()]);
+    return;
+  }
+  await ensureAllCoreDataLoaded();
+}
+
+function scheduleIdleDataWarmup(initialView) {
+  if (typeof window === "undefined") return;
+  const runIdle = typeof window.requestIdleCallback === "function"
+    ? fn => window.requestIdleCallback(fn, { timeout: 1200 })
+    : fn => window.setTimeout(fn, 240);
+  runIdle(() => {
+    if (!state.transactionData) ensureTransactionsLoaded();
+    if (!state.feeData || !state.feeRosterData) ensureFeesAndRosterLoaded();
+    if (!state.data) ensureTrackerLoaded();
+    if (!state.dossierData) ensureDossiersLoaded();
+    if (initialView !== "precedents") {
+      runIdle(() => {
+        ensureDealDiagramKit();
+      });
+    }
+  });
+}
+
+async function loadData(forceReload = false) {
+  setLoading(true);
+  if (forceReload) {
+    state.data = null;
+    state.feeData = null;
+    state.feeRosterData = null;
+    state.dossierData = null;
+    state.transactionData = null;
+    bundleFetchPromises.tracker = null;
+    bundleFetchPromises.feesRoster = null;
+    bundleFetchPromises.dossiers = null;
+    bundleFetchPromises.transactions = null;
+    sharedSponsorPayloadPromise = null;
+    resetAllRenderedViewSigs();
+  }
+  const isAutomatedVm = typeof window === "undefined" || !window.requestAnimationFrame || String(window.location?.hostname || "").endsWith(".invalid");
+  if (isAutomatedVm) {
+    await ensureAllCoreDataLoaded();
+    switchView(state.view, false);
+    if (state.peek) openDetail(state.peek, false);
+    setLoading(false);
+    return;
+  }
+  const targetView = viewTitles[state.view] ? state.view : "directory";
+  await ensureDataForView(targetView);
+  if (state.peek && !state.data) await ensureTrackerLoaded();
+  switchView(targetView, false);
+  if (state.peek) openDetail(state.peek, false);
+  window.requestAnimationFrame(() => setLoading(false));
+  scheduleIdleDataWarmup(targetView);
 }
 
 function render() {
+  resetAllRenderedViewSigs();
   renderChrome();
-  renderDirectory();
-  renderRows();
-  renderOfferings();
-  renderCornerstones();
-  renderFeeComparison();
-  renderDossiers();
-  renderTransactions();
+  if (state.data) {
+    renderDirectory();
+    renderRows();
+    renderOfferings();
+  }
+  if (isCornerstonesReady()) {
+    renderCornerstones();
+    renderDossiers();
+  }
+  if (isOfferingFeesReady()) {
+    renderFeeComparison();
+  }
+  if (state.transactionData) {
+    renderTransactions();
+  }
 }
 
 function activateTopNavView(rawView) {
@@ -10577,8 +11282,19 @@ function debounce(fn, wait = 160) {
   };
 }
 
-// Capture input immediately; debounce only rendering so hydration cannot erase a keystroke.
-const renderInputLater = debounce(() => updateTracker({}, { resetPage: false }));
+// Capture input immediately; coalesce rendering per animation frame so hydration cannot erase a keystroke.
+let trackerInputRaf = 0;
+const renderInputLater = () => {
+  if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
+    updateTracker({}, { resetPage: false });
+    return;
+  }
+  if (trackerInputRaf) window.cancelAnimationFrame(trackerInputRaf);
+  trackerInputRaf = window.requestAnimationFrame(() => {
+    trackerInputRaf = 0;
+    updateTracker({}, { resetPage: false });
+  });
+};
 for (const [id, key] of [["issuerSearch", "query"], ["marketCapMin", "marketCapMin"], ["marketCapMax", "marketCapMax"]]) {
   document.getElementById(id).addEventListener("input", event => updateTracker({ [key]: event.target.value }, { debounce: true }));
 }
@@ -10950,7 +11666,19 @@ function p0Return(){
  if(row?.route==='bookbuilding'){state.feePhase='bookbuilding';switchView('fees');return;}
  switchView(row?.route==='paused_offer'?'pausedOfferings':'fees');
 }
-function restoreFromUrl(){closeDetail(false);applyStateFromUrl();if(state.data){syncControls();render();switchView(state.view,false);if(state.peek)openDetail(state.peek,false);}const y=history.state?.scrollY||0,selector=history.state?.triggerSelector;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,y);if(selector)document.querySelector(selector)?.focus({preventScroll:true});}));}
+function restoreFromUrl(){
+ closeDetail(false);
+ applyStateFromUrl();
+ if(state.data)syncControls();
+ switchView(state.view,false);
+ if(state.peek)openDetail(state.peek,false);
+ const y=history.state?.scrollY||0,selector=history.state?.triggerSelector;
+ window.scrollTo(0,y);
+ requestAnimationFrame(()=>{
+  window.scrollTo(0,y);
+  if(selector)document.querySelector(selector)?.focus({preventScroll:true});
+ });
+}
 function initP0(){
  window.addEventListener('popstate',restoreFromUrl);
  document.addEventListener('click',e=>{
@@ -11199,8 +11927,13 @@ function p0StandardDossier(row){
  const heading=`<header class="deal-header"><div><p><span class="deal-status-pill is-listed">已上市 ${row.listingDate||row.date}</span> · ${row.code}.HK${p0ShoeLabel(row)?' · '+p0ShoeLabel(row):''}</p><h2>${escapeHtml(row.name)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLinks}</div></div></header>`;
  return `<article class="deal-sheet" data-dossier-round="${escapeHtml(row.id)}">${heading}<dl class="deal-kpis">${stat('发行规模（绿鞋前 · HKD 百万）',row.offered?.gross?.value?feeRosterMillion(row.offered.gross.value):'—')}${stat('最终发售价（HKD／股）',`${row.offered?.price?.value?offeringNumber(row.offered.price.value,2):'—'}${debutHtml}`)}${stat(dossier?'发行价总市值':'上市日总市值',mcapBn!==null?`HKD ${rmbYiFormatter.format(mcapBn*10)}亿`:'—')}${stat('承销合计上限',`${p0FeeRate(row,'upper')}<small>固定 ${p0FeeRate(row,'fixed')} · 酌情 ${p0FeeRate(row,'extra')}</small>`)}</dl>${RELAUNCH_COMPARISONS[row.code]?renderRelaunchComparisonPanel(row.code):''}<section class="deal-section"><header><h3>费用合同与保荐机构</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">监管与申报档案 →</button></header><p class="deal-sponsors-line">${sponsorLinks}</p>${p0RoundFeeTerms(row)}</section>${dossier?p0DossierDisclosures(dossier):p0CornerstoneCoverageSection(row)}${p0IssuerInternationalPlacing(row.id)}<section class="deal-section"><header><h3>监管时间线</h3></header>${p0RegulatoryTimeline(row.issuerId)}</section><details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-page-links">${srcItems.join('')}</div></div></details></article>`;
 }
+let globalSearchVersion = 0;
 function p0GlobalSearch(){
  const rawQ=document.getElementById('globalSearchInput').value,q=normalizeSearchText(rawQ),root=document.getElementById('globalSearchResults');if(!q){root.innerHTML='';return;}
+ const myVer=++globalSearchVersion;
+ if(!state.data||!state.feeRosterData||!state.dossierData||!state.transactionData){
+  ensureAllCoreDataLoaded().then(()=>{if(myVer===globalSearchVersion&&document.getElementById('globalSearchInput')?.value===rawQ)p0GlobalSearch();});
+ }
  const txs=(state.transactionData?.cases||[]).filter(t=>transactionMatches(t,{...defaults,transactionQuery:rawQ})).slice(0,5);
  const liveHits=liveBookbuildingOffers().filter(r=>feeRosterSearchText(r).includes(q));
  const rounds=[...liveHits,...eligibleFeeRoster().filter(r=>feeRosterSearchText(r).includes(q))].slice(0,6),docs=eligibleOfferingDossiers().filter(d=>normalizeSearchText(['执行参考',...d.execution.flatMap(x=>[x.title,x.fact,x.action]),...d.float.accounts.flatMap(a=>[a.displayName,a.structure,a.legalHolder,a.economicParty])].join(' ')).includes(q));

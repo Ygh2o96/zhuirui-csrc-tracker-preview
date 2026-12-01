@@ -1148,7 +1148,15 @@
   /* =========================================================================
      3. 2D TOPOLOGY BUILDERS (HAND-CRAFTED PER ARCHETYPE & VERIFIED DEAL)
      ========================================================================= */
+  let compactMetadataOnly = false;
+  const fullSpecMemo = new WeakMap();
+  const compactBadgeMemo = new WeakMap();
+
   function finalizeLayout(canvas, boxDefs, edgeDefs, arrowDefs) {
+    if (compactMetadataOnly) {
+      canvas._compactStub = true;
+      return canvas;
+    }
     const byId = new Map();
     for (const b of boxDefs) {
       const rendered = drawEntityBox(b);
@@ -4535,7 +4543,7 @@
       assertOptionalString(note.ruleCode, `${prefix}.ruleCode`);
     }
 
-    if (spec.topology) {
+    if (spec.topology && !spec.topology._compactStub) {
       const lint = lintDiagramGeometry(spec.topology);
       if (!lint.ok) {
         throw new Error(`Invalid DiagramSpec geometry: ${lint.errors.join("; ")}`);
@@ -4647,6 +4655,7 @@
   }
 
   function synthesizeTopologyFromSpec(spec) {
+    if (compactMetadataOnly) return { _compactStub: true };
     const findByRole = (stage, role, fallback) => {
       const n = (stage.nodes || []).find((x) => x.role === role);
       return n ? n.name : fallback;
@@ -11142,14 +11151,22 @@
     if (!txCaseOrSpec || typeof txCaseOrSpec !== "object") {
       throw new Error("renderDealDiagram requires a transaction case or DiagramSpec object");
     }
+    if (!compactMetadataOnly) {
+      const hit = fullSpecMemo.get(txCaseOrSpec);
+      if (hit && hit.docs === documents) return hit.spec;
+    }
     if (txCaseOrSpec.before && txCaseOrSpec.after && txCaseOrSpec.flows) {
       if (!txCaseOrSpec.topology && CASE_SPECIFIC_TOPOLOGY_REQUIRED.has(txCaseOrSpec.archetype)) return null;
       const spec = txCaseOrSpec.topology
         ? txCaseOrSpec
-        : { ...txCaseOrSpec, topology: synthesizeTopologyFromSpec(txCaseOrSpec) };
-      return validateDiagramSpec(spec);
+        : { ...txCaseOrSpec, topology: compactMetadataOnly ? { _compactStub: true } : synthesizeTopologyFromSpec(txCaseOrSpec) };
+      const validated = validateDiagramSpec(spec);
+      if (!compactMetadataOnly) fullSpecMemo.set(txCaseOrSpec, { docs: documents, spec: validated });
+      return validated;
     }
-    return getSpecForCase(txCaseOrSpec, documents);
+    const computed = getSpecForCase(txCaseOrSpec, documents);
+    if (!compactMetadataOnly) fullSpecMemo.set(txCaseOrSpec, { docs: documents, spec: computed });
+    return computed;
   }
 
   // These are case timeline sources, not chart-specific evidence. Keep them
@@ -11435,27 +11452,45 @@
   }
 
   function renderCompactFlowBadge(txCase, documents) {
-    const spec = resolveSpec(txCase, documents);
+    if (txCase && typeof txCase === "object") {
+      const hit = compactBadgeMemo.get(txCase);
+      if (hit && hit.docs === documents) return hit.html;
+    }
+    let spec;
+    const prevMode = compactMetadataOnly;
+    compactMetadataOnly = true;
+    try {
+      spec = resolveSpec(txCase, documents);
+    } finally {
+      compactMetadataOnly = prevMode;
+    }
+    let html = "";
     if (!spec) {
       const nonUnderwritten = nonUnderwrittenRightsFallback(txCase);
-      if (!nonUnderwritten && !ordinaryConnectedFallback(txCase)) return "";
-      const label = nonUnderwritten ? "供股 · 不设包销" : txCase.category === "continuing_connected" ? "持续关连交易" :
-        txCase.category === "vsa_vsd" ? "非常重大收购及出售 · 关连交易" : "关连交易";
-      const stage = txCase.stage?.label || "";
-      return `<div class="ddk-compact-flow" data-ddk-case="${escapeHtml(txCase.id || "")}"><span class="ddk-cf-archetype">${escapeHtml(label)}</span>${stage ? `<span class="ddk-cf-summary">${escapeHtml(stage)}</span>` : ""}</div>`;
-    }
-    const archInfo = ARCHETYPES[spec.archetype];
-    const modalityInfo = MODALITY_BADGES[spec.modality];
-    const caseAttr = spec.caseId || spec.id || spec.archetype;
-    const summary =
-      spec.compactSummary ||
-      `${spec.flows[0].headline} → ${spec.after.outcomeBadge}`;
+      if (nonUnderwritten || ordinaryConnectedFallback(txCase)) {
+        const label = nonUnderwritten ? "供股 · 不设包销" : txCase.category === "continuing_connected" ? "持续关连交易" :
+          txCase.category === "vsa_vsd" ? "非常重大收购及出售 · 关连交易" : "关连交易";
+        const stage = txCase.stage?.label || "";
+        html = `<div class="ddk-compact-flow" data-ddk-case="${escapeHtml(txCase.id || "")}"><span class="ddk-cf-archetype">${escapeHtml(label)}</span>${stage ? `<span class="ddk-cf-summary">${escapeHtml(stage)}</span>` : ""}</div>`;
+      }
+    } else {
+      const archInfo = ARCHETYPES[spec.archetype];
+      const modalityInfo = MODALITY_BADGES[spec.modality];
+      const caseAttr = spec.caseId || spec.id || spec.archetype;
+      const summary =
+        spec.compactSummary ||
+        `${spec.flows[0].headline} → ${spec.after.outcomeBadge}`;
 
-    return `<div class="ddk-compact-flow is-status-${escapeHtml(spec.status)} is-modality-${escapeHtml(spec.modality)}" data-ddk-case="${escapeHtml(caseAttr)}" data-ddk-archetype="${escapeHtml(spec.archetype)}">
+      html = `<div class="ddk-compact-flow is-status-${escapeHtml(spec.status)} is-modality-${escapeHtml(spec.modality)}" data-ddk-case="${escapeHtml(caseAttr)}" data-ddk-archetype="${escapeHtml(spec.archetype)}">
       <span class="ddk-cf-archetype">${escapeHtml(spec.caseArchetypeLabel || archInfo.shortZh)}</span>
       <span class="ddk-cf-modality is-modality-${escapeHtml(spec.modality)}">${escapeHtml(spec.caseModalityShortLabel || modalityInfo.shortZh)}</span>
       <span class="ddk-cf-summary">${escapeHtml(summary)}</span>
     </div>`;
+    }
+    if (txCase && typeof txCase === "object") {
+      compactBadgeMemo.set(txCase, { docs: documents, html });
+    }
+    return html;
   }
 
   /* =========================================================================

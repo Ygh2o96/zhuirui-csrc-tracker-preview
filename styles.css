@@ -441,12 +441,30 @@ button:disabled {
   padding: 16px 24px 48px;
 }
 
-.view-panel {
-  display: none;
+.view-panel:not(.is-visible) {
+  display: block;
+  content-visibility: hidden;
+  contain-intrinsic-size: 0px 0px;
+  height: 0;
+  min-height: 0;
+  max-height: 0;
+  overflow: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  pointer-events: none;
 }
 
 .view-panel.is-visible {
   display: block;
+  content-visibility: visible;
+}
+
+.dir-row,
+.transaction-result,
+.cs-row,
+.fee-clickable-row {
+  contain: layout style;
 }
 
 /* ==========================================================================
@@ -5330,7 +5348,18 @@ ul.offering-cornerstone-members li p {
   display: block;
 }
 
-.transaction-workspace.has-detail .transaction-results{display:none}
+.transaction-workspace.has-detail .transaction-results {
+  content-visibility: hidden;
+  contain-intrinsic-size: 0px 0px;
+  height: 0;
+  min-height: 0;
+  max-height: 0;
+  overflow: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  pointer-events: none;
+}
 
 .tx-table-wrap {
   background: var(--surface);
@@ -8196,6 +8225,8 @@ ul.offering-cornerstone-members li p {
 
   .tx-table tbody tr {
     display: grid;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 156px;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px 10px;
     padding: 12px;
