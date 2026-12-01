@@ -9391,7 +9391,7 @@ function transactionRoleMatches(mandate, roleFilter) {
   if (!roleFilter || roleFilter === "all") return true;
   const raw = String(mandate?.role || "").trim();
   const rl = raw.toLowerCase();
-  if (roleFilter === "FA_IB") return ["fa", "sponsor", "placingagent", "underwriter", "restructuringfa"].includes(rl);
+  if (roleFilter === "FA_IB") return ["fa", "sponsor", "placingagent", "placing agent", "underwriter", "restructuringfa"].includes(rl);
   if (roleFilter === "FA") return rl === "fa";
   if (roleFilter === "IFA") return rl === "ifa";
   if (roleFilter === "Valuer") return rl === "valuer";
@@ -9443,6 +9443,7 @@ const TX_FIRM_SHORT_LABELS = {
   "Ignite Capital (Asia Pacific) Limited": "Ignite Capital",
   "Veda Capital Limited": "智略资本",
   "Maxa Capital Limited": "迈时资本",
+  "Maxa Asset Management Limited": "迈时资产管理",
   "Messis Capital Limited": "大有融资",
   "Octal Capital Limited": "八方金融",
   "Grand Moore Capital Limited": "中毅资本",
@@ -10132,8 +10133,9 @@ function renderTransactionSummaryStrip(all, compare, row){
  lastTxSummaryRenderSig=summarySig;
  const {schemes,schemeStageSub,premiums,reorgDays,noMandateCount,distinctAllFirms,currencies,pillarCards,subtierCounts}=getTxStaticCorpusStats(all);
  const scopedRows=all.filter(r=>transactionMatches(r,{...defaults,...state,transactionAdvisor:"all",transactionRole:"all",transactionService:"all"}));
- const lanePool=scopedRows.length?scopedRows:all;
- const collectLane=(roleKey,pred,limit=5)=>{
+ const lanePool=scopedRows;
+ const expandedAdvisorLanes=new Set([...strip.querySelectorAll("details[data-tx-full-advisors][open]")].map(e=>e.dataset.txFullAdvisors));
+ const collectLane=(roleKey,pred)=>{
   const map=new Map();
   for(const r of lanePool){
    for(const m of effectiveTransactionMandates(r)){
@@ -10153,8 +10155,7 @@ function renderTransactionSummaryStrip(all, compare, row){
    }
   }
   return [...map.values()]
-   .sort((a,b)=>(b.caseIds.size-a.caseIds.size)||(Number(b.isIB)-Number(a.isIB))||a.firm.localeCompare(b.firm))
-   .slice(0,limit);
+   .sort((a,b)=>(b.caseIds.size-a.caseIds.size)||(Number(b.isIB)-Number(a.isIB))||a.firm.localeCompare(b.firm));
  };
  const faList=collectLane(
   "FA_IB",
@@ -10185,6 +10186,12 @@ function renderTransactionSummaryStrip(all, compare, row){
   if(rls.length===1&&rls[0]==="TrafficConsultant")return "TrafficConsultant";
   return "Valuer";
  };
+ const showLane=(id,list,chip,empty="当前筛选暂无")=>{
+  if(!list.length)return `<span class="tx-lane-empty">${empty}</span>`;
+  const featured=list.slice(0,5).map(chip).join("");
+  if(list.length<=5)return featured;
+  return featured+`<details data-tx-full-advisors="${id}"${expandedAdvisorLanes.has(id)?" open":""}><summary>查看全部 ${list.length} 家</summary><div class="tx-advisor-pills">${list.slice(5).map(chip).join("")}</div></details>`;
+ };
  const hasIntermediaryFilter=(state.transactionAdvisor&&state.transactionAdvisor!=="all")||(state.transactionRole&&state.transactionRole!=="all");
  const activeFilterLabel=hasIntermediaryFilter
   ? [
@@ -10213,21 +10220,21 @@ function renderTransactionSummaryStrip(all, compare, row){
   <div class="tx-lanes-grid">
    <div class="tx-advisor-lane" data-tx-lane="fa">
     <div class="tx-lane-head">
-     <span class="tx-lane-title">FA · 保荐承销</span>
+     <span class="tx-lane-title">FA · 保荐／配售</span>
      <div class="tx-lane-scopes" role="group" aria-label="FA席位口径">
       <button type="button" class="tx-lane-scope-btn${txFaLaneScope==="ib"?" is-active":""}" data-tx-fa-scope="ib" aria-pressed="${txFaLaneScope==="ib"}">投行</button>
       <button type="button" class="tx-lane-scope-btn${txFaLaneScope==="cf"?" is-active":""}" data-tx-fa-scope="cf" aria-pressed="${txFaLaneScope==="cf"}">专牌</button>
       <button type="button" class="tx-lane-scope-btn${txFaLaneScope==="all"?" is-active":""}" data-tx-fa-scope="all" aria-pressed="${txFaLaneScope==="all"}">全部</button>
      </div>
     </div>
-    <div class="tx-advisor-pills">${faList.length?faList.map(e=>renderLaneChip(e,"FA_IB","")).join(""):`<span class="tx-lane-empty">当前筛选暂无</span>`}</div>
+    <div class="tx-advisor-pills">${showLane("fa",faList,e=>renderLaneChip(e,"FA_IB",""),"当前筛选暂无")}</div>
    </div>
    <div class="tx-advisor-lane" data-tx-lane="ifa">
     <div class="tx-lane-head">
      <span class="tx-lane-title">独立财顾 IFA</span>
      <small class="tx-lane-sub">14A / 私有化 / 要约</small>
     </div>
-    <div class="tx-advisor-pills">${ifaList.length?ifaList.map(e=>renderLaneChip(e,"IFA","")).join(""):`<span class="tx-lane-empty">当前筛选暂无</span>`}</div>
+    <div class="tx-advisor-pills">${showLane("ifa",ifaList,e=>renderLaneChip(e,"IFA",""),"当前筛选暂无")}</div>
    </div>
    <div class="tx-advisor-lane" data-tx-lane="valuer">
     <div class="tx-lane-head">
@@ -10239,21 +10246,21 @@ function renderTransactionSummaryStrip(all, compare, row){
       <button type="button" class="tx-lane-scope-btn${txValuerLaneScope==="special"?" is-active":""}" data-tx-valuer-scope="special" aria-pressed="${txValuerLaneScope==="special"}">船舶专项</button>
      </div>
     </div>
-    <div class="tx-advisor-pills">${valuerList.length?valuerList.map(e=>renderLaneChip(e,valuerRoleFor(e),txValuerLaneScope==="all"?txValuerSpecialtyTag(e.mandates):"")).join(""):`<span class="tx-lane-empty">当前细分暂无</span>`}</div>
+    <div class="tx-advisor-pills">${showLane("valuer",valuerList,e=>renderLaneChip(e,valuerRoleFor(e),txValuerLaneScope==="all"?txValuerSpecialtyTag(e.mandates):""),"当前细分暂无")}</div>
    </div>
    <div class="tx-advisor-lane" data-tx-lane="accountant">
     <div class="tx-lane-head">
      <span class="tx-lane-title">会计师 · 核数师</span>
      <small class="tx-lane-sub">盈利预测 / 备考鉴证</small>
     </div>
-    <div class="tx-advisor-pills">${acctList.length?acctList.map(e=>renderLaneChip(e,"Accountant","")).join(""):`<span class="tx-lane-empty">当前筛选暂无</span>`}</div>
+    <div class="tx-advisor-pills">${showLane("accountant",acctList,e=>renderLaneChip(e,"Accountant",""),"当前筛选暂无")}</div>
    </div>
    <div class="tx-advisor-lane" data-tx-lane="legal">
     <div class="tx-lane-head">
      <span class="tx-lane-title">各方律所</span>
      <small class="tx-lane-sub">重组 / 跨境 / 境内</small>
     </div>
-    <div class="tx-advisor-pills">${legalList.length?legalList.map(e=>renderLaneChip(e,"Legal",txLegalRoleTag(e.mandates))).join(""):`<span class="tx-lane-empty">通函原件提取中</span>`}</div>
+    <div class="tx-advisor-pills">${showLane("legal",legalList,e=>renderLaneChip(e,"Legal",txLegalRoleTag(e.mandates)),"通函原件提取中")}</div>
    </div>
   </div>
  </div>`;
