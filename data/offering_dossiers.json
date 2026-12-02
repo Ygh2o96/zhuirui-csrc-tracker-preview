@@ -49239,7 +49239,28 @@
             "lockupEndDate": "2027-01-13",
             "lockupLastRestrictedDate": "2027-01-12",
             "quantity": 1426200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Etown SP",
+                "role": "JSC International Investment Fund SPC 代表该分隔投资组合认购",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=422"
+              },
+              {
+                "name": "璟泉亦智（北京）国际股权投资基金",
+                "role": "Etown SP 全资持有人；产业升级基金为99.8%有限合伙人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=422"
+              },
+              {
+                "name": "北京经济技术开发区财政国资局",
+                "role": "发行人披露为该笔基石与既有股东产业升级基金二期的共同最终控制人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=418"
+              },
+              {
+                "name": "产业升级基金二期",
+                "role": "发行人既有股东；与该笔基石同受最终控制的紧密联系人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=423"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201324.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201324.pdf#page=5"
@@ -53540,7 +53561,23 @@
             "lockupEndDate": "2026-08-04",
             "lockupLastRestrictedDate": "2026-08-03",
             "quantity": 1072000,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "China Qingdao Development (Holdings) Group Company Limited",
+                "role": "Nice First 的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0127/2026012700009.pdf#page=269"
+              },
+              {
+                "name": "青岛城市建设投资（集团）有限责任公司",
+                "role": "China Qingdao Development 的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0127/2026012700009.pdf#page=269"
+              },
+              {
+                "name": "青岛市国资委",
+                "role": "青岛城投的全资出资方（招股书披露持股链）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0127/2026012700009.pdf#page=269"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020302602.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020302602.pdf#page=5"
