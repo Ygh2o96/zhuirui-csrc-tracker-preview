@@ -22822,7 +22822,23 @@
             "lockupEndDate": "2026-12-29",
             "lockupLastRestrictedDate": "2026-12-28",
             "quantity": 1733400,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Cormorant Global Healthcare Master Fund, LP",
+                "role": "配发公告所列获配主体；开曼私募基金，招股书披露无单一有限合伙人持有30%或以上权益",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800025.pdf#page=250"
+              },
+              {
+                "name": "Cormorant Global Healthcare GP, LLC",
+                "role": "基金普通合伙人；招股书披露为基金的最终实益拥有人及控制实体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800025.pdf#page=250"
+              },
+              {
+                "name": "Bihua Chen",
+                "role": "该普通合伙人的全资拥有人及控制人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800025.pdf#page=250"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062603033.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062603033.pdf#page=5",
