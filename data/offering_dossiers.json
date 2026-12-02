@@ -35207,7 +35207,23 @@
             "lockupEndDate": "2026-11-13",
             "lockupLastRestrictedDate": "2026-11-12",
             "quantity": 974200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "LAV Fund VI, L.P.",
+                "role": "LAV Star 的全资母基金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500024_c.pdf#page=286"
+              },
+              {
+                "name": "LAV GP VI, L.P.",
+                "role": "母基金的普通合伙人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500024_c.pdf#page=286"
+              },
+              {
+                "name": "LAV Corporate VI GP, Ltd.",
+                "role": "LAV GP VI 的普通合伙人，由施毅博士全资持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500024_c.pdf#page=286"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051201406.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051201406.pdf#page=5"
@@ -35224,7 +35240,23 @@
             "lockupEndDate": "2026-11-13",
             "lockupLastRestrictedDate": "2026-11-12",
             "quantity": 974200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "LAV Fund VI Opportunities, L.P.",
+                "role": "LAV Star Opportunities 的全资母基金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500024_c.pdf#page=286"
+              },
+              {
+                "name": "LAV GP VI Opportunities, L.P.",
+                "role": "母基金的普通合伙人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500024_c.pdf#page=286"
+              },
+              {
+                "name": "LAV Corporate VI GP Opportunities, Ltd.",
+                "role": "LAV GP VI Opportunities 的普通合伙人，由施毅博士全资持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500024_c.pdf#page=286"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051201406.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051201406.pdf#page=5"
@@ -35325,7 +35357,28 @@
             "lockupEndDate": "2026-11-13",
             "lockupLastRestrictedDate": "2026-11-12",
             "quantity": 974200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "First Quarter Moon OFC",
+                "role": "Phecda Fund 所属香港开放式基金公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500024_c.pdf#page=287"
+              },
+              {
+                "name": "上弦月资产管理有限公司",
+                "role": "基金的全权投资管理人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500024_c.pdf#page=287"
+              },
+              {
+                "name": "运通电子有限公司",
+                "role": "披露持有子基金48.4%权益；未按持有人拆分基石获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500024_c.pdf#page=287"
+              },
+              {
+                "name": "北京赛微电子股份有限公司（300456.SZ）",
+                "role": "运通电子的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500024_c.pdf#page=287"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051201406.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051201406.pdf#page=6"
@@ -59379,7 +59432,13 @@
             "lockupEndDate": "2026-07-09",
             "lockupLastRestrictedDate": "2026-07-08",
             "quantity": 539800,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Cai Dong Chen",
+                "role": "招股书列为该认购主体的全资持有人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000029.pdf#page=505"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701900.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701900.pdf#page=6",
