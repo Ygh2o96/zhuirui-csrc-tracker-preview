@@ -3311,8 +3311,23 @@
             "quantity": 111664000,
             "relationships": [
               {
-                "name": "Hefei State-owned Capital Venture Capital Co., Ltd.",
-                "role": "普通合伙人",
+                "name": "合肥建投新兴产业股权投资基金合伙企业（有限合伙）",
+                "role": "签约及获配基金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=245"
+              },
+              {
+                "name": "合肥国有资本创业投资有限公司",
+                "role": "普通合伙人，持 0.02%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=245"
+              },
+              {
+                "name": "合肥市建设投资控股（集团）有限公司",
+                "role": "持基金 99.98% 并全资持有普通合伙人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=245"
+              },
+              {
+                "name": "合肥市人民政府国有资产监督管理委员会",
+                "role": "全资持有合肥建投集团",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=245"
               }
             ],
@@ -3595,8 +3610,18 @@
             "quantity": 38708000,
             "relationships": [
               {
+                "name": "Grit No.1 Family OFC",
+                "role": "代表 Grit No.1 Equity Fund 子基金签约",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=248"
+              },
+              {
                 "name": "Grit Asset Management Limited",
-                "role": "投资管理人",
+                "role": "伞型基金投资管理人；管理人股权与基金份额分列",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=248"
+              },
+              {
+                "name": "Grit No.1 Equity Fund",
+                "role": "子基金；招股书披露子基金及伞型基金均无单一持有人达 30%",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=248"
               }
             ],
