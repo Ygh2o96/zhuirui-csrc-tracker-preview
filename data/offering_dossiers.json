@@ -21731,7 +21731,28 @@
             "lockupEndDate": "2026-12-30",
             "lockupLastRestrictedDate": "2026-12-29",
             "quantity": 518800,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Nova Kerry Inc.",
+                "role": "配发公告所列获配主体；基石投资协议签约方",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=422"
+              },
+              {
+                "name": "Advantage China Consumer Fund（ACCF Capital）",
+                "role": "Nova Kerry 的全资母公司；同一基石投资协议签约方",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=422"
+              },
+              {
+                "name": "JW New Energy Limited",
+                "role": "持有 ACCF Capital 90% 权益",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=261"
+              },
+              {
+                "name": "Jun Wang 博士",
+                "role": "JW New Energy Limited 的全资拥有人",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=261"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5"
@@ -33276,7 +33297,28 @@
             "lockupEndDate": "2026-11-20",
             "lockupLastRestrictedDate": "2026-11-19",
             "quantity": 1484600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Disruptive Innovation Investment Fund SP",
+                "role": "Cithara Global Multi-Strategy SPC 的分隔投资组合；配发公告所列获配主体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051200017.pdf#page=227"
+              },
+              {
+                "name": "Cithara Investment International Limited",
+                "role": "该子组合的投资管理人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051200017.pdf#page=227"
+              },
+              {
+                "name": "张俊（Zhang Jun）",
+                "role": "投资管理人的最终全资拥有人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051200017.pdf#page=227"
+              },
+              {
+                "name": "Song Yan",
+                "role": "招股书披露持有该子组合超过30%实益权益",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051200017.pdf#page=227"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0519/2026051901261.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0519/2026051901261.pdf#page=5"
@@ -34258,7 +34300,18 @@
             "lockupEndDate": "2026-11-13",
             "lockupLastRestrictedDate": "2026-11-12",
             "quantity": 3730000,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Huadeng Technology Piovt Ventures Ltd",
+                "role": "基石投资协议签约方；配发公告简称 Huadeng Technology",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500020_c.pdf#page=385"
+              },
+              {
+                "name": "Huadeng Technology Piovt Ventures Ltd",
+                "role": "招股书披露为英属维尔京群岛公司；无股东持股达30%；该公司及联属公司具半导体及AI产业和投资背景",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500020_c.pdf#page=244"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051201482.pdf#page=7",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051201482.pdf#page=7",
