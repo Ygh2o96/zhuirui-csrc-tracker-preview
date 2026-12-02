@@ -3342,6 +3342,25 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "46999100.00",
+                "basis": "separate_international_placing",
+                "displayName": "Ocean Fine Industrial",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 30322000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              },
+              {
+                "amountHkd": "29998700.00",
+                "basis": "separate_international_placing",
+                "displayName": "Ms. Bao Qin（关联方）",
+                "relationToCornerstone": "close_associate",
+                "shares": 19354000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8",
+                "relationshipSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
             ]
           },
           {
@@ -3370,6 +3389,16 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "81911300.00",
+                "basis": "separate_international_placing",
+                "displayName": "Chipmore International",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 52846000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
             ]
           },
           {
@@ -3403,6 +3432,16 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "14994700.00",
+                "basis": "separate_international_placing",
+                "displayName": "Mega Prime",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 9674000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
             ]
           },
           {
@@ -3441,6 +3480,16 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "14994700.00",
+                "basis": "separate_international_placing",
+                "displayName": "Poly Platinum",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 9674000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
             ]
           },
           {
@@ -3497,6 +3546,17 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "9997500.00",
+                "basis": "separate_international_placing",
+                "displayName": "Mr. Wang Zhaoyi（关联方）",
+                "relationToCornerstone": "close_associate",
+                "shares": 6450000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8",
+                "relationshipSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
             ]
           },
           {
@@ -3543,6 +3603,16 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "19477300.00",
+                "basis": "separate_international_placing",
+                "displayName": "Grit No.1 Equity Fund",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 12566000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
             ]
           }
         ],
