@@ -37330,12 +37330,22 @@
               {
                 "name": "GF Management Co., Ltd.",
                 "role": "酌情管理人",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=239"
               },
               {
                 "name": "GF International Investment Management Limited",
                 "role": "酌情管理人",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=239"
+              },
+              {
+                "name": "广发基金管理有限公司",
+                "role": "单独签约：承诺110万美元，最终获配仅列广发基金合计",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=476"
+              },
+              {
+                "name": "广发国际资产管理有限公司",
+                "role": "单独签约：承诺390万美元，最终获配仅列广发基金合计",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=476"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703526.pdf#page=6",
@@ -37381,12 +37391,27 @@
               {
                 "name": "Mirae Asset Securities (HK) Limited",
                 "role": "基金管理人",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=240"
+              },
+              {
+                "name": "Mirae Asset Securities (HK) Limited",
+                "role": "代表基金签署基石投资协议",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=477"
               },
               {
                 "name": "Mirae Asset Visionary X Fund",
                 "role": "列名基金载体",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=240"
+              },
+              {
+                "name": "Mirae Asset Securities Co., Ltd.",
+                "role": "签约管理人直接母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=240"
+              },
+              {
+                "name": "Mirae Asset Capital Co., Ltd.",
+                "role": "签约管理人上层控制方",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=240"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703526.pdf#page=6",
@@ -37432,12 +37457,17 @@
               {
                 "name": "ICBC Wealth Management Co., Ltd.",
                 "role": "酌情管理人",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=240"
+              },
+              {
+                "name": "ICBC Wealth Management Co., Ltd.",
+                "role": "代表所管理的理财产品签约；产品未列名",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=477"
               },
               {
                 "name": "Industrial and Commercial Bank of China Limited",
                 "role": "管理人直接母公司",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=240"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703526.pdf#page=6",
@@ -37459,12 +37489,17 @@
               {
                 "name": "Ping An of China Asset Management (Hong Kong) Company Limited",
                 "role": "签约投资管理人",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=477"
               },
               {
                 "name": "Ping An Life Insurance Company of China, Ltd.",
-                "role": "委托管理的保险机构",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "role": "委托管理的保险机构及签约管理人直接母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=240"
+              },
+              {
+                "name": "Ping An Insurance (Group) Company of China, Ltd.",
+                "role": "签约管理人上层母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=240"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703526.pdf#page=6",
