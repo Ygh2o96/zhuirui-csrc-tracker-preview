@@ -7281,18 +7281,26 @@ function computeCornerstoneProfilesRaw(coverage = eligibleCornerstoneCoverage())
     }
   }
   const merged=cornerstoneMergeProfiles(profiles);
-  const gf=merged.find(p=>p.id==="cs:institution:gf-fund");
-  const planned=merged.find(p=>p.id==="cs:gf"&&p.deals.length===1
-    &&p.deals[0].roundId==="offering:00054:2026-10-30"&&p.deals[0].status==="paused"
-    &&p.signatories.some(s=>s.name==="GF Fund Management Co., Ltd.")
-    &&p.signatories.some(s=>s.name==="GF International Investment Management Limited"));
-  if(!gf||!planned||gf.deals.some(d=>d.roundId===planned.deals[0].roundId))return cornerstoneSortProfiles(merged);
-  const deal={...planned.deals[0],roleTag:"拟认购："+planned.signatories.map(s=>s.name).join(" / "),
-    source:planned.sources[0]?.url};
-  return cornerstoneSortProfiles(merged.filter(p=>p!==planned).map(p=>p===gf?{
-    ...gf,aliases:[...new Set([...gf.aliases,planned.id])],deals:[...gf.deals,deal],
-    sources:cornerstoneUniq([...gf.sources,...planned.sources],s=>s.url)
-  }:p));
+  const hemeiRound="offering:00054:2026-10-30";
+  const verifiedPausedInstitutions=[
+    ["cs:gf","cs:institution:gf-fund",["GF Fund Management Co., Ltd.","GF International Investment Management Limited"]],
+    ["cs:cuam","cs:institution:china-universal",["China Universal Asset Management Co., Ltd.","China Universal Asset Management (Hong Kong) Company Limited"]],
+    ["cs:fullgoal","cs:institution:fullgoal",["Fullgoal Fund Management Co., Ltd.","Fullgoal Asset Management (HK) Limited"]],
+    ["cs:efund","cs:institution:e-fund",["E Fund Management Co., Ltd."]]
+  ];
+  for(const [legacyId,institutionId,signers] of verifiedPausedInstitutions){
+    const institution=merged.find(p=>p.id===institutionId);
+    const planned=merged.find(p=>p.id===legacyId&&p.deals.length===1
+      &&p.deals[0].roundId===hemeiRound&&p.deals[0].status==="paused"
+      &&p.signatories.length===signers.length&&signers.every(name=>p.signatories.some(s=>s.name===name)));
+    if(!institution||!planned||institution.deals.some(d=>d.roundId===hemeiRound))continue;
+    const deal={...planned.deals[0],roleTag:"拟认购："+planned.signatories.map(s=>s.name).join(" / "),
+      source:planned.sources[0]?.url};
+    merged[merged.indexOf(institution)]={...institution,aliases:[...new Set([...institution.aliases,planned.id])],
+      deals:[...institution.deals,deal],sources:cornerstoneUniq([...institution.sources,...planned.sources],s=>s.url)};
+    merged.splice(merged.indexOf(planned),1);
+  }
+  return cornerstoneSortProfiles(merged);
 }
 
 
@@ -7859,7 +7867,16 @@ const CS_SYNOPTIC_CAMPS = [
 
 const CS_CAMP_LABEL_BY_KEY = Object.fromEntries(CS_SYNOPTIC_CAMPS.map(c => [c.key, c.label]));
 
-const CS_INSTITUTION_CAMP_OVERRIDES = {"cs:institution:morgan-stanley-msip":"conduit_spc",
+const CS_INSTITUTION_CAMP_OVERRIDES = {
+  "cs:allocation:6f21b415963dea7b976b":"opaque_spv", // 09615 Ruihua, single-owner securities investment company.
+
+  "cs:allocation:443c5ff852e91638ce9f":"state_capital", // SUNMI: Jiashan county public capital via both LPs.
+
+  // Confirmed from the named subscribers' own prospectuses; keep ownership text out of fallback category decisions.
+  "cs:allocation:15b64ef5b12fae649473":"state_capital", // 03268: government-backed capital; separately managed by Shenchantou.
+  "cs:allocation:fdb0ba011ff633db9673":"fundamental_pe", // 09856: independent SBVA GP chain, not its separately identified LP.
+  "cs:allocation:1ea1326a700fe0b980c9":"opaque_spv", // 06938: separately owned biotech equity-investment vehicle.
+"cs:institution:morgan-stanley-msip":"conduit_spc",
   "cs:institution:gic": "sovereign",
   "cs:institution:temasek": "sovereign",
   "cs:institution:adia": "sovereign",
