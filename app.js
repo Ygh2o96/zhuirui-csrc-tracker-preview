@@ -16183,12 +16183,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         shortLabel = idx === 0 || mNum === 1 || mNum === 7 ? `${key.slice(2, 4)}·${key.slice(5)}` : `${mNum}月`;
         const m0 = shiftMonth(key, -2);
         const spanTxt = m0 ? `${m0.slice(5)}–${key.slice(5)}月滚动` : "近3月滚动";
-        label = partial && throughDate
-          ? `截至 ${key}（${spanTxt} · 至 ${throughDate}）`
-          : `截至 ${key}（${spanTxt}）`;
+        label = `截至 ${key}（${spanTxt}）`;
       } else {
         shortLabel = `${key.slice(2, 4)}Q${key.slice(5)}`;
-        label = partial && throughDate ? `${key}（截至 ${throughDate}）` : key;
+        label = key;
       }
 
       return {
@@ -16244,8 +16242,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         const qEnd = quarterEndDate(q);
         const partial = Boolean(cutoffIso && qEnd && qEnd > cutoffIso);
         const throughDate = partial ? cutoffIso : qEnd;
-        const label = partial && throughDate ? `${q}（截至 ${throughDate}）` : q;
-        const frame = summarizeFrame(q, `${q.slice(2, 4)}Q${q.slice(5)}`, label, byQ.get(q) || [], pillars, valueFn, idx);
+        const frame = summarizeFrame(q, `${q.slice(2, 4)}Q${q.slice(5)}`, q, byQ.get(q) || [], pillars, valueFn, idx);
         frame.partial = partial;
         frame.throughDate = throughDate;
         return frame;
@@ -16280,9 +16277,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         const partial = Boolean(cutoffIso && mEnd && mEnd > cutoffIso);
         const throughDate = partial ? cutoffIso : mEnd;
         const spanTxt = winStart !== m ? `${winStart.slice(5)}–${m.slice(5)}月滚动` : "近3月滚动";
-        const label = partial && throughDate
-          ? `截至 ${m}（${spanTxt} · 至 ${throughDate}）`
-          : `截至 ${m}（${spanTxt}）`;
+        const label = `截至 ${m}（${spanTxt}）`;
         const frame = summarizeFrame(m, shortLabel, label, bucket, pillars, valueFn, idx);
         frame.partial = partial;
         frame.throughDate = throughDate;
@@ -16315,6 +16310,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     const mcapByPillar = {};
     const procByPillar = {};
     const topDealByPillar = {};
+    const valByTrack = {};
+    const cntByTrack = {};
+    const mcapByTrack = {};
     for (const p of pillars) {
       valByPillar[p.id] = 0;
       cntByPillar[p.id] = 0;
@@ -16335,6 +16333,14 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       if (!(v > 0)) continue;
       valByPillar[pid] += v;
       cntByPillar[pid] += 1;
+      const tid = item.primaryTrackId;
+      if (tid) {
+        valByTrack[tid] = (valByTrack[tid] || 0) + v;
+        cntByTrack[tid] = (cntByTrack[tid] || 0) + 1;
+        if (item.mcapHkdYi) {
+          mcapByTrack[tid] = (mcapByTrack[tid] || 0) + item.mcapHkdYi;
+        }
+      }
       if (item.mcapHkdYi) {
         mcapByPillar[pid] += item.mcapHkdYi;
         totalMcapYi += item.mcapHkdYi;
@@ -16384,6 +16390,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       cntByPillar,
       mcapByPillar,
       procByPillar,
+      valByTrack,
+      cntByTrack,
+      mcapByTrack,
       pctByPillar,
       topDealByPillar,
       leaderId,
@@ -16461,8 +16470,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   }
 
   function geomForCount(n) {
-    const W = Math.max(1080, Math.max(1, n) * 74);
-    return { W, H: 214, padL: 42, padR: 12, barPad: 18, topY: 10, bandH: 160, volTop: 180, volH: 24 };
+    const barPad = n > 24 ? 10 : 18;
+    return { W: 1184, H: 214, padL: 42, padR: 12, barPad, topY: 10, bandH: 160, volTop: 180, volH: 24 };
   }
 
   function xAt(i, n, geom) {
@@ -16551,44 +16560,96 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   }
 
   function renderWindowTracksContent(frame, data) {
-    if (ui.metric !== "proceeds" || !frame?.centsByTrack) return "";
+    if (!frame) return "";
     const filterPid = ui.pillar || "";
+    const scopeName = filterPid ? (data.pillarById.get(filterPid)?.shortLabel || filterPid) : "全部九大板块";
+
+    if (ui.metric === "proceeds" && frame.centsByTrack) {
+      const entries = [];
+      let sumCents = 0;
+      let sumCnt = 0;
+      for (const [tid, c] of Object.entries(frame.centsByTrack)) {
+        const cnt = frame.cntByTrack?.[tid] || 0;
+        if (!(c > 0) || !(cnt > 0)) continue;
+        const t = data.trackById.get(tid);
+        const pid = t?.pillarId || "";
+        if (filterPid && pid !== filterPid) continue;
+        entries.push({ tid, pid, label: t?.shortLabel || t?.label || tid, fullLabel: t?.label || tid, cents: c, cnt });
+        sumCents += c;
+        sumCnt += cnt;
+      }
+      entries.sort((a, b) => b.cents - a.cents || b.cnt - a.cnt || a.tid.localeCompare(b.tid));
+      if (!entries.length) {
+        return `
+          <div class="sa-win-tracks-head">
+            <span class="sa-win-tracks-title">当期行业明细 · ${esc(scopeName)}</span>
+            <span class="sa-win-tracks-sum" data-gross-cents="0" data-deal-count="0">当期无现金发售挂牌</span>
+          </div>
+          <div class="sa-win-tracks-list"></div>
+        `;
+      }
+      const chips = entries.map((e) => {
+        const isAct = ui.track === e.tid && !ui.aiFacet;
+        return `<button type="button" class="sa-win-track-chip${isAct ? " is-active" : ""}" data-sa-track="${esc(e.tid)}" data-gross-cents="${e.cents}" data-deal-count="${e.cnt}" title="${esc(e.fullLabel)}：${esc(formatExactHkdFromCents(e.cents))}（${e.cnt} 宗）">
+          <i class="sa-swatch sa-p-${esc(e.pid)}"></i>
+          <span>${esc(e.label)}</span>
+          <strong>${esc(formatProceedsFromCents(e.cents, false))}</strong>
+          <em>${e.cnt}宗</em>
+        </button>`;
+      }).join("");
+      return `
+        <div class="sa-win-tracks-head">
+          <span class="sa-win-tracks-title">当期行业明细 · ${esc(scopeName)}（共 ${entries.length} 条挂牌主赛道）</span>
+          <span class="sa-win-tracks-sum" data-sa-win-tracks-sum data-gross-cents="${sumCents}" data-deal-count="${sumCnt}">合计 ${sumCnt} 宗 · ${esc(formatProceedsFromCents(sumCents, true))}（${esc(formatExactHkdFromCents(sumCents))}）</span>
+        </div>
+        <div class="sa-win-tracks-list">${chips}</div>
+      `;
+    }
+
+    const trackSource = frame.valByTrack || {};
     const entries = [];
-    let sumCents = 0;
+    let sumMcap = 0;
     let sumCnt = 0;
-    for (const [tid, c] of Object.entries(frame.centsByTrack)) {
+    for (const [tid, val] of Object.entries(trackSource)) {
       const cnt = frame.cntByTrack?.[tid] || 0;
-      if (!(c > 0) || !(cnt > 0)) continue;
+      if (!(val > 0) || !(cnt > 0)) continue;
       const t = data.trackById.get(tid);
       const pid = t?.pillarId || "";
       if (filterPid && pid !== filterPid) continue;
-      entries.push({ tid, pid, label: t?.shortLabel || t?.label || tid, fullLabel: t?.label || tid, cents: c, cnt });
-      sumCents += c;
+      const mcapYi = frame.mcapByTrack?.[tid] || 0;
+      entries.push({ tid, pid, label: t?.shortLabel || t?.label || tid, fullLabel: t?.label || tid, val, mcapYi, cnt });
+      sumMcap += mcapYi;
       sumCnt += cnt;
     }
-    entries.sort((a, b) => b.cents - a.cents || b.cnt - a.cnt || a.tid.localeCompare(b.tid));
-    const scopeName = filterPid ? (data.pillarById.get(filterPid)?.shortLabel || filterPid) : "全部九大板块";
+    entries.sort((a, b) => b.val - a.val || b.mcapYi - a.mcapYi || b.cnt - a.cnt || a.tid.localeCompare(b.tid));
     if (!entries.length) {
       return `
         <div class="sa-win-tracks-head">
-          <span class="sa-win-tracks-title">当期主赛道募资构成（${esc(scopeName)}）</span>
-          <span class="sa-win-tracks-sum" data-gross-cents="0" data-deal-count="0">当期无现金发售挂牌</span>
+          <span class="sa-win-tracks-title">当期行业明细 · ${esc(scopeName)}</span>
+          <span class="sa-win-tracks-sum">当期无挂牌样本</span>
         </div>
+        <div class="sa-win-tracks-list"></div>
       `;
     }
+    const isMcap = ui.metric === "mcap";
     const chips = entries.map((e) => {
       const isAct = ui.track === e.tid && !ui.aiFacet;
-      return `<button type="button" class="sa-win-track-chip${isAct ? " is-active" : ""}" data-sa-track="${esc(e.tid)}" data-gross-cents="${e.cents}" data-deal-count="${e.cnt}" title="${esc(e.fullLabel)}：${esc(formatExactHkdFromCents(e.cents))}（${e.cnt} 宗）">
+      const valTxt = isMcap ? formatHkdYi(e.mcapYi) : `${e.cnt}宗`;
+      const subTxt = isMcap ? `${e.cnt}宗` : (e.mcapYi > 0 ? formatHkdYi(e.mcapYi) : "");
+      return `<button type="button" class="sa-win-track-chip${isAct ? " is-active" : ""}" data-sa-track="${esc(e.tid)}" data-deal-count="${e.cnt}" title="${esc(e.fullLabel)}：${e.cnt} 宗${e.mcapYi > 0 ? ` · 上市总市值 ${formatHkdYi(e.mcapYi)}` : ""}">
         <i class="sa-swatch sa-p-${esc(e.pid)}"></i>
         <span>${esc(e.label)}</span>
-        <strong>${esc(formatProceedsFromCents(e.cents, false))}</strong>
-        <em>${e.cnt}宗</em>
+        <strong>${esc(valTxt)}</strong>
+        ${subTxt ? `<em>${esc(subTxt)}</em>` : ""}
       </button>`;
     }).join("");
+    const sumLabel = isMcap
+      ? `合计 ${sumCnt} 宗 · 上市总市值 ${formatHkdYi(sumMcap)}`
+      : `合计 ${sumCnt} 宗挂牌${sumMcap > 0 ? `（对应总市值 ${formatHkdYi(sumMcap)}）` : ""}`;
     return `
       <div class="sa-win-tracks-head">
         <span class="sa-win-tracks-title">当期行业明细 · ${esc(scopeName)}（共 ${entries.length} 条挂牌主赛道）</span>
-        <span class="sa-win-tracks-sum" data-sa-win-tracks-sum data-gross-cents="${sumCents}" data-deal-count="${sumCnt}">合计 ${sumCnt} 宗 · ${esc(formatProceedsFromCents(sumCents, true))}（${esc(formatExactHkdFromCents(sumCents))}）</span>
+        <span class="sa-win-tracks-sum" data-sa-win-tracks-sum data-deal-count="${sumCnt}">${esc(sumLabel)}</span>
       </div>
       <div class="sa-win-tracks-list">${chips}</div>
     `;
@@ -16872,7 +16933,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 
     const maxVol = Math.max(1, ...series.map((f) => f.totalVal));
     const colW = plotW / Math.max(1, n);
-    const barW = Math.min(28, Math.max(9, colW * 0.34));
+    const barW = Math.min(26, Math.max(7.5, colW * 0.36));
     const volBars = series.map((f, i) => {
       const bh = Math.max(3, (f.totalVal / maxVol) * volH);
       const x = xAt(i, n, geom) - barW / 2;
@@ -16892,7 +16953,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     }).join("");
 
     const initX = xAt(ui.frameIdx, n, geom).toFixed(1);
-    const svgWidthStyle = n > 18 ? ` style="width:${((n / 16) * 100).toFixed(1)}%;min-width:100%"` : "";
+    const svgDenseCls = n > 20 ? " is-dense" : "";
 
     // Thin tick labels cleanly when rolling3m has 30+ months
     const tickStep = n > 24 ? 3 : n > 16 ? 2 : 1;
@@ -16920,18 +16981,20 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       </button>`;
     }).join("");
 
-    const isProceeds = ui.metric === "proceeds";
     const metaThrough = data.atlasProceedsMeta?.throughDate || "2026-11-25";
-    const winTracksHtml = isProceeds
-      ? `<div class="sa-win-tracks" data-sa-win-tracks role="region" aria-label="当期主赛道募资构成"></div>
-         <p class="sa-syn-footnote">统计口径：港交所主板 New Listing Report 2023Q1 起逐宗公开及国际发售总额（含实际行使绿鞋按原挂牌日归属；剔除介绍上市、GEM转主板及 De-SPAC；最新窗口统计截至 ${esc(metaThrough)}；上市总市值、挂牌宗数、备案节奏及新股与费用页均保持原覆盖口径）。</p>`
-      : "";
+    const footnoteTxt = ui.metric === "proceeds"
+      ? `统计口径：港交所主板 New Listing Report 2023Q1 起逐宗公开及国际发售总额（含实际行使绿鞋按原挂牌日归属；剔除介绍上市、GEM转主板及 De-SPAC；最新统计截至 ${metaThrough}；新股与费用页保持原计费口径）。`
+      : ui.metric === "mcap"
+        ? `统计口径：港交所主板 2023-03-31（2023Q2）起已挂牌发行人上市首日总市值（不含库存股；A+H 分别按两地收盘价折算港币合计；按主赛道唯一归口防重计）。`
+        : `统计口径：港交所主板 2023-03-31（2023Q2）起已挂牌发行人宗数（含现金 IPO、介绍上市、De-SPAC 及 GEM转主板；按主赛道唯一归口防重计）。`;
+    const winTracksHtml = `<div class="sa-win-tracks" data-sa-win-tracks role="region" aria-label="当期行业明细"></div>
+       <p class="sa-syn-footnote" title="${esc(footnoteTxt)}">${esc(footnoteTxt)}</p>`;
 
     return `
       <div class="sa-syn-body">
         <div class="sa-syn-stage">
           <div class="sa-syn-scroll" data-sa-syn-scroll>
-            <svg class="sa-syn-svg" id="saSynSvg" viewBox="0 0 ${W} ${H}"${svgWidthStyle} role="img" aria-label="港股 IPO 九大板块风格变迁光谱图">
+            <svg class="sa-syn-svg${svgDenseCls}" id="saSynSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="港股 IPO 九大板块风格变迁光谱图">
               ${yAxisTicks}
               ${bandPaths}
               <line x1="${plotLeft}" y1="${volTop + volH}" x2="${plotRight}" y2="${volTop + volH}" stroke="#e6e5df" stroke-width="1" />
