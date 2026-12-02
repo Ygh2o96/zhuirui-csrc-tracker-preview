@@ -7479,12 +7479,13 @@ function csReturnToneClass(pct) {
 const CS_SYNOPTIC_CAMPS = [
   { key: "sovereign", label: "主权 / 养老金", short: "主权养老", zone: "cool" },
   { key: "international", label: "国际长线资管", short: "国际长线", zone: "cool" },
-  { key: "fundamental_pe", label: "PE/VC 与基本面私募", short: "PE/基本面", zone: "cool" },
-  { key: "hedge_struct", label: "量化对冲 / 掉期通道", short: "对冲/通道", zone: "cool" },
+  { key: "fundamental_pe", label: "PE/VC 与旗舰私募", short: "PE/旗舰私募", zone: "cool" },
+  { key: "hedge_multi", label: "国际对冲 / 多策略", short: "对冲多策略", zone: "cool" },
   { key: "public_fund", label: "内地公募 / 险资理财", short: "公募险资", zone: "warm" },
   { key: "strategic", label: "产业战投 / 商业集团", short: "产业商业", zone: "warm" },
   { key: "state_capital", label: "国资平台 / 政策基金", short: "国资政策", zone: "warm" },
-  { key: "opaque_spv", label: "单一载体 / 个人及其他", short: "单一/个人", zone: "warm" },
+  { key: "conduit_spc", label: "券商通道 / 精品专户", short: "通道/专户", zone: "warm" },
+  { key: "opaque_spv", label: "单一壳公司 / 个人", short: "壳公司/个人", zone: "warm" },
 ];
 
 const CS_CAMP_LABEL_BY_KEY = Object.fromEntries(CS_SYNOPTIC_CAMPS.map(c => [c.key, c.label]));
@@ -7531,15 +7532,15 @@ const CS_INSTITUTION_CAMP_OVERRIDES = {
   "cs:institution:general-atlantic": "fundamental_pe",
   "cs:institution:formosa-opportunity": "fundamental_pe",
   "cs:institution:cdh-global": "fundamental_pe",
-  "cs:institution:rime-capital": "fundamental_pe",
-  "cs:institution:beijing-yian-befar-scheme": "fundamental_pe",
-  "cs:institution:millennium-sg": "hedge_struct",
-  "cs:institution:ghisallo-master-00501": "hedge_struct",
+  "cs:institution:millennium-sg": "hedge_multi",
+  "cs:institution:ghisallo-master-00501": "hedge_multi",
   "cs:institution:dongfanghong": "public_fund",
   "cs:institution:hgci": "public_fund",
   "cs:institution:beijing-chipone": "strategic",
   "cs:institution:yonggang-fairshore-swap": "strategic",
   "cs:institution:luhua-daosheng": "strategic",
+  "cs:institution:nexchip-industrial": "strategic",
+  "cs:institution:shanghai-jingshi-xcmg": "strategic",
   "cs:institution:deliante-tsai-family": "strategic",
   "cs:cheng": "strategic",
   "cs:successful-lotus": "strategic",
@@ -7551,40 +7552,58 @@ const CS_INSTITUTION_CAMP_OVERRIDES = {
   "cs:institution:pudong-cayman-pst": "state_capital",
   "cs:institution:china-orient-amc": "state_capital",
   "cs:institution:jsc-yongxin-i": "state_capital",
-  "cs:institution:shanghai-jingshi-xcmg": "state_capital",
   "cs:institution:binzhou-guotou-investment": "state_capital",
-  "cs:institution:nexchip-industrial": "state_capital",
-  "cs:institution:first-seafront-am": "opaque_spv",
-  "cs:institution:haikou-lanxin-zhitong": "opaque_spv",
-  "cs:thalassa": "opaque_spv",
+  "cs:institution:first-seafront-am": "conduit_spc",
+  "cs:institution:rime-capital": "conduit_spc",
+  "cs:institution:beijing-yian-befar-scheme": "conduit_spc",
+  "cs:institution:haikou-lanxin-zhitong": "conduit_spc",
+  "cs:thalassa": "conduit_spc",
   "cs:elbe": "opaque_spv",
 };
 
 function csClassifyTextBlob(headTxt, blob, rels = [], type = "disclosed") {
-  if (type === "sovereign" || type === "pension" || /\b(GIC Private|Temasek|Taibai Investments|Aranda Investments|Qatar Investment Authority|Al-Rayyan|Abu Dhabi Investment Authority|\bADIA\b|Canada Pension Plan|CPP Investments|NGS Super)\b/i.test(headTxt)) {
+  // Tier 1: Sovereign wealth funds & statutory/occupational pension boards
+  if (type === "sovereign" || type === "pension" || /\b(GIC Private|Temasek|Taibai Investments|Aranda Investments|Qatar Investment Authority|Al-Rayyan|Abu Dhabi Investment Authority|ADIA|Canada Pension Plan|CPP Investments|NGS Super|Norges Bank|Mubadala)\b/i.test(headTxt) || /新加坡政府投资|淡马锡|淡馬錫|阿布扎比投资局|卡塔尔投资局/.test(headTxt)) {
     return "sovereign";
   }
-  if (type === "international" || /\b(JPMorgan Asset|J\.P\. Morgan Investment|BlackRock|UBS Asset Management|FIL Investment|Fidelity Management & Research|Fidelity International|FMR Participating|Schroder|Wellington Management|Baillie Gifford|Baring Asset|Eastspring|First Sentier|Ninety One|abrdn Asia|Aberdeen|Oaktree Capital|\bOaktree\b|RBC Global Asset|加皇環球|Goldman Sachs Asset Management|Principal Asset Management|Manulife Investment|Loomis,\s*Sayles|Natixis|AXA Investment|BNP Paribas|Templeton Asset|Lion Global Investors|Great Eastern|Mirae Asset|未来资产|未來資產|ORIX Asia|Value Partners|惠理|Indus Capital|TT International|TT Emerging Markets|Jupiter Global Master|Worldwide Healthcare Partners|Exome Asset)\b/i.test(blob)) {
+  // Tier 2: Global & regional regulated fiduciary long-only asset managers / foreign insurers (never IB principal/swap desks)
+  if (type === "international" || /\b(JPMorgan Asset|J\.P\. Morgan Investment|BlackRock|UBS Asset Management|FIL Investment|Fidelity Management & Research|Fidelity International|FMR Participating|Schroder|Wellington Management|Baillie Gifford|Baring Asset|Eastspring|First Sentier|Ninety One|abrdn Asia|Aberdeen|Oaktree Capital|Oaktree|RBC Global Asset|Goldman Sachs Asset Management|Morgan Stanley Investment Management|Principal Asset Management|Manulife Investment|Loomis,\s*Sayles|Natixis|AXA Investment|BNP Paribas Clean Energy|Templeton Asset|Lion Global Investors|Great Eastern|Mirae Asset|ORIX Asia|Value Partners|Indus Capital|TT International|TT Emerging Markets|Jupiter Global Master|Worldwide Healthcare Partners|Exome Asset)\b/i.test(blob) || /加皇環球|未来资产|未來資產|惠理集团|惠理基金/.test(blob)) {
     return "international";
   }
+  // Tier 5 (checked early for clean QDII/insurer look-through): Mainland CSRC mutual funds, insurers & bank WM subsidiaries
   if (type === "public_fund" || type === "bank_wm" || type === "insurance"
-      || (!/私募基金|Private Fund|Wind Sabre|Infore Funds|Jiujiu|Jinxiu|锦绣中和|闵行金投|Minhang/i.test(blob)
-        && (/理财有限责任公司|理財有限責任公司|人寿|人壽|保险股份|保險股份|太保|平安资产管理|平安資管|新华资产管理|大家保险|阳光人寿|国华人寿|泰康|工银理财|中邮理财|光大理财|中银理财|招银理财|信银理财|兴银理财|广发基金|易方达|汇添富|华夏基金|嘉实|富国基金|博时|大成基金|南方基金|天弘|工银瑞信|中信保诚|CITIC-Prudential|东方红|东证资管|Orient Asset Management \(Hong Kong\)|China Southern Asset|Tianhong Asset|ICBCUBS|Everbright Wealth|Bank of China Wealth|Ping An of China Asset|Ping An Life|\bCPIC\b|New China Asset Management|Sunshine Life|Dajia Life|Guohua Life|Fullgoal|Harvest Global|China Universal Asset|China Asset Management|Bosera|GF Fund|GF Management|GF International Investment|\bE Fund\b|Franklin Templeton Sealand|Da Cheng International/i.test(blob)
-          || (!/私募基金管理|Private Fund/i.test(blob) && /基金管理(有限|股份有限)公司/.test(blob))))) {
+      || (!/私募基金|Private Fund|Wind Sabre|Infore Funds|Jiujiu|Jinxiu|锦绣中和|闵行金投|Minhang|Yuexiu|越秀|First Seafront|前海国际基金|前海國際基金/i.test(blob)
+        && (/理财有限责任公司|理財有限責任公司|人寿|人壽|保险股份|保險股份|太保|平安资产管理|平安資管|新华资产管理|大家保险|阳光人寿|国华人寿|泰康|工银理财|中邮理财|光大理财|中银理财|招银理财|信银理财|兴银理财|China Everbright Bank|广发基金|廣發基金|易方达|易方達|汇添富|匯添富|华夏基金|華夏基金|嘉实|嘉實|富国基金|富國基金|博时|博時|大成基金|大成國際|南方基金|天弘|工银瑞信|工銀瑞信|中信保诚|CITIC-Prudential|东方红|东证资管|Orient Asset Management \(Hong Kong\)|China Southern Asset|Tianhong Asset|Tianhong Fund|ICBCUBS|Everbright Wealth|Bank of China Wealth|Ping An of China Asset|Ping An Life|\bCPIC\b|New China Asset Management|Sunshine Life|Dajia Life|Guohua Life|Fullgoal|Harvest Global|China Universal Asset|China Asset Management|Bosera|GF Fund|GF Management|GF International Investment|\bE Fund\b|Franklin Templeton Sealand|Da Cheng International/i.test(blob)
+          || (!/私募基金管理|Private Fund|前海国际|前海國際|源峰基金/i.test(blob) && /基金管理(有限|股份有限)公司/.test(blob))))) {
     return "public_fund";
   }
-  if (/Greater Bay Area Homeland|大湾区共同家园|Greater Bay Area Development|大湾区发展基金|China Orient|中国东方资产|东方国际资产|\bCNCB\b|China CITIC Bank|中信银行|CITIC Industrial|中信实业|CITIC Securities Asset Management|中信證券資產管理|Yuexiu|越秀|CFTC Asset|外贸信托|CMBC International|民生商银|China Merchants Securities|招商证券|Shenwan Hongyuan|申万宏源|Caitong Funds|财通|Minhang Financial|闵行金投|Sino IC Leasing|芯鑫租赁|Sinochem|中国中化|Shanghai Jingshi|上海经石|徐工|Binzhou Guotou|滨州国投|Nexchip|合肥晶合|\bOriza\b|元禾|Zhongxin Suzhou|Zhongxin Venture|Hua Yuan International|Chinese Consortium|中方财团|国资委|国有资产|State-owned|人民政府|财政|高新区|开发区|管委会|城投|产投|科创|国控|国投|国惠|山东发展|Shandong Development|Guohui|河南农投|陕西启源|Qiyuan Hong Kong|浦东新区|Pudong Science|上海陆家嘴|Shanghai Lujiazui|Hefei Construction|合肥建投|Hefei Jianhui|Beijing E-Town|亦庄|E-Town|Etown SP|Shenghai SP|Jingxin SP|Yongxin II SP|Yongxin I SP|Qizhi SP|环泉|璟泉|Suzhou High-tech|Taihu Golden Valley|Suzhou Mosu|苏州高铁新城|Dongguan Technology|Xiongan|雄安|Baoyue Lake|Airport Technology|郑州航空港|Xuancheng Kaibo|Deqing County|Wuhu Fanchang|Nanjing Biotech|Jiangxi Guokong|江西銅業|\bJCC\b|Beijing Financial Street|金融街资本|Jinan Shizhong|Luoyang Guohong|Jiande State-owned|Shunde District|Shanghai CM Digital|四川璞信|Pu Xin|中国国有资本风险投资|China Venture Capital Innovation|SCGC Capital|深创投/i.test(blob)) {
-    return "state_capital";
-  }
-  if (/\b(HHLR|高瓴|CPE Bodhi|CPE Redwood|CPE Rosewood|CPE Global|CPE Investment|CPE 源峰|Aspex|Boyu|博裕|Tropical Terrain|Perseverance|高毅|Gaoyi|Greenwoods|景林|Yunfeng|YF Capital|云锋|New Alternative Limited|New Golden Future|Janchor|WT Asset|CloudAlpha|3W Fund|3W Global|Foresight Fund|Foresight Global Superior|睿远|Hao Advisors|Hao Great China|Pinpoint|保银|Bain Capital|BCC Asia|Tairen|IDG Capital|IDG Breyer|IDG 资本|True Light|IvyRock|常春藤|Emerald Prime|创客天地|Tiger Global|老虎环球|Internet Fund IIIA|Jadestone|兰璞|General Atlantic|泛大西洋|Huadeng|华登|Walden International|SummitVista|SummitView|Digital Vista|Digital Horizon|武岳峰|HSG Growth|HongShan|SCC Foresight|红杉|Kangchengheng|康成亨|Qiming|启明|Formosa Opportunity|Primavera|春华|Ti-Capital|同创伟业|Yong Rong|涌容|HK BVF|China Pinnacle|CDH Global|CDH Golden|CDH Investment|鼎晖|Orchid Asia|兰馨亚洲|Wind Sabre|Ruihua|瑞华|RIME Capital|Focustar|Invus|Brilliance|Brilliant Partners|Panjing|盘京|Harbourview Investment|Alphahill|OrbiMed|AMR Action|PAG Capital|\bPAG\b|太盟|GRANITE ASIA|GGV|纪源|HEL VED|Hel Ved|TAL Funds|Trivest Advisors|Arc Avenue|Enreal China|LVC SG|Golden Valley Value|Golden Valley Global|Loyal Valley|正心谷|Longrising|源乐晟|Springs Capital|淡水泉|Yuanfeng|源峰|Jinchou|无锡金筹|Guanlan|觀瀾|观澜|Beijing Yian|北京益安|GaoTeng|高腾|TruMed|RTW Investments|RTW Master|RTW Funds|Wisdomshire|睿郡|SymBiosis|Cormorant|Deerfield|Isometry|Eastern Bell|钟鼎|LYFE Capital|洲嶺|Lake Bleu|LBC HK|清池|LAV Star|礼来亚洲|VVC Technology|Vertex China|祥峰|Duckling Fund|Grandiflora Hook|Martis Fund|Pulsating Star|MPC VII|Heading Pioneer 10|Sage Partners|銳智資本)\b/i.test(blob)) {
+  // Tier 3: Institutional PE/VC/Crossover GPs & flagship fundamental research-driven equity managers (including penetrated TRS)
+  if (/\b(HHLR|Hillhouse|CPE Bodhi|CPE Redwood|CPE Rosewood|CPE Global|CPE Investment|China Pinnacle|Yuanfeng|Aspex|Boyu|Tropical Terrain|Arcane Nexus|Perseverance|Gaoyi|Greenwoods|Yunfeng|YF Capital|New Alternative Limited|New Golden Future|Janchor|WT Asset|CloudAlpha|3W Fund|3W Global|Foresight Fund|Foresight Global Superior|Vision Fund 1 SP|Global Superior Choice Fund 1 SP|Horizon Next SP|Horizon Fund 1 SP|Hao Advisors|Hao Great China|Pinpoint|Bain Capital|BCC Asia|Tairen|IDG Capital|IDG Breyer|True Light|IvyRock|Emerald Prime|Tiger Global|Internet Fund IIIA|Jadestone|General Atlantic|Huadeng|Walden International|SummitVista|SummitView|Digital Vista|Digital Horizon|HSG Growth|HongShan|SCC Foresight|Kangchengheng|Qiming|Formosa Opportunity|Primavera|Ti-Capital|HK BVF|CDH Global|CDH Golden|CDH Investment|Orchid Asia|Scene Cloud|Wind Sabre|Ruihua|Focustar|Invus|Brilliance|Brilliant Partners|Panjing|Harbourview Investment|Alphahill|OrbiMed|AMR Action|PAG Capital|\bPAG\b|GRANITE ASIA|GGV|HEL VED|Hel Ved|TAL Funds|Trivest Advisors|Arc Avenue|Enreal China|LVC SG|Golden Valley Value|Golden Valley Global|Loyal Valley|Longrising|Springs Capital|GaoTeng|Gaoteng|TruMed|RTW Investments|RTW Master|RTW Funds|Wisdomshire|SymBiosis|Cormorant|Deerfield|Isometry|Eastern Bell|LYFE Capital|Lake Bleu|LBC HK|LAV Star|VVC Technology|Vertex China|Duckling Fund|Grandiflora Hook|Martis Fund|Pulsating Star|MPC VII|Heading Pioneer 10|Sage Partners|AGIC Partners|AGIC Fund|Asia-Germany Industrial)\b/i.test(blob)
+      || /高瓴|源峰|博裕|高毅|景林|云锋|雲鋒|睿远|睿遠|保银|保銀|IDG\s*资本|创客天地|老虎环球|兰璞|泛大西洋|华登|武岳峰|红杉|紅杉|康成亨|启明|啟明|春华|同创伟业|鼎晖|鼎暉|兰馨亚洲|瑞华|盘京|太盟|纪源|正心谷|源乐晟|淡水泉|高腾|睿郡|钟鼎|洲嶺|清池|礼来亚洲|祥峰|成为资本|经纬创投|銳智資本|汉德/.test(blob)) {
     return "fundamental_pe";
   }
-  if (/\b(Jane Street|Millennium|Integrated Core Strategies|Jump Trading|Qube Master|Qube Research|Marshall Wace|Schonfeld|Verition|Jain Global|LMR Partners|LMR Multi-Strategy|Polymer Asia|Polymer Capital|柏骏|North Rock|Dymon Asia|Ovata Capital|\bOvata\b|Ghisallo|Burkehill|Arrowpoint|Factorial Master|Factorial Management|\bFMF\b|Athos Capital|\bAthos\b|MY\.Alpha|MY Asian Opportunities|Optimas Capital|\bOptimas\b|Valliance|Regal Partners|\bREGAL\b|Oasis Management|Oasis Investments|Infini Capital|Infini Global|Seven Grand|Enhanced Investment Products|Kaifeng|凯丰|Point72|Citadel|Balyasny|DE Shaw|Two Sigma|Susquehanna|Morgan Stanley & Co\. International|CICC Financial Trading|\bCICCFT\b|CSC OTC Swap|China Securities \(International\)|Huatai Capital Investment|HUATAI CAPITAL INVESTMENT|Guotai Junan Investments|China Galaxy International|OTC [Ss]wap|Back-to-back TRS)\b/i.test(blob)) {
-    return "hedge_struct";
+  // Tier 4: Independent global/Asian multi-strategy, event-driven & quant hedge funds (zero unpenetrated broker conduits)
+  if (/\b(Jane Street|Millennium|Integrated Core Strategies|Jump Trading|Qube Master|Qube Research|Marshall Wace|Schonfeld|Verition|Jain Global|LMR Partners|LMR Multi-Strategy|Polymer Asia|Polymer Capital|North Rock|Dymon Asia|Ovata Capital|\bOvata\b|Ghisallo|Burkehill|Arrowpoint|Factorial Master|Factorial Management|\bFMF\b|Athos Capital|\bAthos\b|MY\.Alpha|MY Asian Opportunities|Optimas Capital|\bOptimas\b|Valliance|Regal Partners|\bREGAL\b|Oasis Management|Oasis Investments|Infini Capital|Infini Global|Seven Grand|Enhanced Investment Products|Kaifeng|Point72|Citadel|Balyasny|DE Shaw|Two Sigma|Susquehanna)\b/i.test(blob)
+      || /柏骏资本|凯丰|凱豐/.test(blob)) {
+    return "hedge_multi";
   }
-  if (type === "strategic" || /\b(Tencent|腾讯|Huang River|Prosper High|TPP Fund|Alibaba|阿里巴巴|Alisoft|BYD\b|比亚迪|Charoen Pokphand|正大|Black Dragon CP|Black Dragon AP|Wilmar|丰益|Victory Giant|胜宏科技|Hongxing International|Huizhou Hongda|大族数控|Mason Electronics|中际旭创|InnoLight|VERTEXVEST|奇瑞|Chery|江波龙|Longsys|歌尔|Goertek|思特威|Smartsens|集创北方|Chipone|剑桥科技|Cambridge Industries|OmniVision|WILL Semiconductor|WILL semiconductor|豪威|Huaqin|华勤|HQ TELECOM|Tongfu|通富微电|Ocean Fine|Sky Giant|GigaDevice|兆易创新|Xiaomi|小米|Green Better|Lenovo|联想|聯想|Mercedes-Benz|Glencore|Trafigura|Mercuria|Kingboard|建滔|\bKHL\b|TCL Industries|Metazone Link|Sunny Optical|舜宇|MediaTek|联发科|Qualcomm|高通|Desay SV|德赛西威|Joyson|均胜|Sungrow|阳光电源|Jinkosolar|JinkoSolar|Jinko Holdings|晶科|Sunwoda|欣旺达|CNGR|中伟|Capchem|新宙邦|Lens Technology|藍思科技|Chau Kwan Fei|Maxwell|迈为|Hengtong|亨通|Digital China|神州数码|Kingsoft Cloud|金山云|Fourth Paradigm|第四范式|Full Truck|满帮|Honor|荣耀|Youngor|雅戈尔|Sanjin|桂林三金|Junshi|君实|China Hongqiao|中国宏桥|Wanguo Gold|万国黄金|ZIJINNING|紫金矿业|Fosun|Luminous Horizon|复星|Amlogic|晶晨|Ingenic|北京君正|香港君正|Awinic|艾为|Chipmore|颀中|Biwin|佰维|Montage|澜起|Prinx Chengshan|浦林成山|Meiko|Yuto|裕同|HOSIN|宏芯宇|七彩虹|FS\.COM|Everest Medicine|云顶新耀|Yeebo|亿都|Tanwan|贪玩|Guangdong OPlus|Sky Royal|Longhorn|豪恩|Erik Selin|Transsion|传音|傳音|江苏永钢|Yonggang|Yonglian|永联|Luhua Daosheng|鲁花|XINWUTANG|Li Ning|Great China Motivation|Haitian International|IEIT SYSTEMS|ZTE\b|WuXi Biologics|iSoftStone|Hesai|Kingmed|KingMed|58\.com|CYGG Holding|Mininglamp|利欧集团|Leo Group|Luster LightTech|Topstar|Teamsun|Enginetech|Sinohealth|Xiamen Guangpu|CR Construction|華曦達|Streamax|锐明技术|Fuhuida|Jiaxing ZMAX|George Kent|Chow Tai Fook|\bCTFE\b|周大福|Kerry Holdings|Nova Kerry|嘉里控股|Pacific Century|李泽楷|Richard Li|Deliante|蔡衍明|Infore Funds|盈峰|Midea Development|美的发展|Wang Xuning|Jiang Nanchun|Top New Development|Shilin Huang|Peak View Capital|Ye Guofu|叶国富|KUNG Hung Ka|Wealth Strategy|Xiaopeng He|Andrew Y Yan)\b/i.test(blob)) {
+  // Tier 6: Industrial corporates, supply-chain strategics & flagship commercial groups (checked before state/conduit for operating industrials & corporate TRS)
+  if (type === "strategic"
+      || /\b(Tencent|Huang River|Prosper High|TPP Fund|Alibaba|Alisoft|\bBYD\b|Charoen Pokphand|Black Dragon CP|Black Dragon AP|Wilmar|Victory Giant|Hongxing International|Huizhou Hongda|Mason Electronics|InnoLight|VERTEXVEST|Chery|Longsys|Goertek|Smartsens|Chipone|Cambridge Industries|CIG SHANGHAI|OmniVision|WILL Semiconductor|Huaqin|HQ TELECOM|Tongfu|Ocean Fine|Sky Giant|GigaDevice|Xiaomi|Green Better|Lenovo|Mercedes-Benz|Glencore|Trafigura|Mercuria|Kingboard|\bKHL\b|TCL Industries|Metazone Link|Sunny Optical|MediaTek|Qualcomm|Desay SV|Joyson|Sungrow|Jinkosolar|JinkoSolar|Jinko Holdings|Sunwoda|CNGR|Capchem|Lens Technology|Chau Kwan Fei|Maxwell|Hengtong|Digital China|Kingsoft Cloud|Fourth Paradigm|Full Truck|Honor Information|Youngor|Sanjin|Junshi|China Hongqiao|Wanguo Gold|ZIJINNING|Fosun|Luminous Horizon|Amlogic|Ingenic|Awinic|Chipmore|Biwin|Montage|Prinx Chengshan|Meiko|Yuto|HOSIN|FS\.COM|Everest Medicine|Yeebo|Tanwan|Guangdong OPlus|Sky Royal|Longhorn|Erik Selin|Transsion|Yonggang|Yonglian|Luhua Daosheng|XINWUTANG|Li Ning|Great China Motivation|Haitian International|IEIT SYSTEMS|\bZTE\b|WuXi Biologics|iSoftStone|Hesai|Kingmed|58\.com|CYGG Holding|Mininglamp|Leo Group|Luster LightTech|Topstar|Teamsun|Enginetech|Sinohealth|Xiamen Guangpu|CR Construction|Streamax|Fuhuida|Jiaxing ZMAX|George Kent|Intera Mining|Monterey Park Finance|DYNAMIC HOLDING|Nexchip|Shanghai Jingshi|\bJCC\b|Chow Tai Fook|\bCTFE\b|Kerry Holdings|Nova Kerry|Pacific Century|Richard Li|Deliante|Infore Funds|Midea Development|Wang Xuning|Jiang Nanchun|Top New|Shilin Huang|Peak View Capital|Ye Guofu|KUNG Hung Ka|Wealth Strategy|Xiaopeng He|Andrew Y Yan)\b/i.test(blob)
+      || /腾讯|騰訊|阿里巴巴|比亚迪|比亞迪|正大|丰益|胜宏科技|勝宏科技|大族数控|中际旭创|奇瑞|江波龙|歌尔|思特威|集创北方|剑桥科技|豪威|华勤|通富微电|通富微電|兆易创新|小米|联想|聯想|建滔|舜宇|联发科|高通|德赛西威|均胜|阳光电源|陽光電源|晶科|欣旺达|中伟|中偉|新宙邦|蓝思科技|藍思科技|迈为|亨通|神州数码|金山云|第四范式|满帮|荣耀信息|雅戈尔|桂林三金|君实|中国宏桥|万国黄金|萬國黃金|紫金矿业|紫金礦業|复星|晶晨|北京君正|香港君正|艾为|颀中|佰维|澜起|瀾起|浦林成山|裕同|宏芯宇|七彩虹|飞速创新|飛速創新|云顶新耀|亿都|贪玩|欧加控股|豪恩|传音|傳音|江苏永钢|永联|永卓控股|鲁花|利欧集团|软通动力|华曦达|華曦達|锐明技术|金诚信|金誠信|臻鼎科技|定颖|定穎|晶合集成|徐工|江西铜业|江西銅業|晟天实业|晟天實業|周大福|嘉里控股|李泽楷|蔡衍明|盈峰|美的发展|叶国富/.test(blob)) {
     return "strategic";
   }
+  // Tier 7: SASAC investment/holding platforms, municipal LGFVs, government guidance funds & state AMC/financial groups
+  if (/\b(Greater Bay Area Homeland|Greater Bay Area Development|China Orient|\bCNCB\b|China CITIC Bank|CITIC Industrial|Yuexiu|Minhang Financial|Sino IC Leasing|Sinochem|Binzhou Guotou|\bOriza\b|Zhongxin Suzhou|Zhongxin Venture|Hua Yuan International|Chinese Consortium|State-owned|Shandong Development|Guohui|Qiyuan Hong Kong|Pudong Science|Shanghai Lujiazui|Hefei Construction|Hefei Jianhui|Hong Kong Xinyao|V-Capital|Wuxi Guolian|Huizhou Huilian|Beijing E-Town|E-Town|Etown SP|Shenghai SP|Jingxin SP|Yongxin II SP|Yongxin I SP|Qizhi SP|Suzhou High-tech|Taihu Golden Valley|Suzhou Mosu|Dongguan Technology|Xiongan|Baoyue Lake|Airport Technology|Xuancheng Kaibo|Deqing County|Wuhu Fanchang|Nanjing Biotech|Jiangxi Guokong|Beijing Financial Street|Jinan Shizhong|Luoyang Guohong|Jiande State-owned|Shunde District|CM Shanghai Fund|Pu Xin|China Venture Capital Innovation|SCGC Capital)\b/i.test(blob)
+      || /大湾区共同家园|大灣區共同家園|大湾区发展基金|中国东方资产|中國東方資產|东方国际资产|中信银行|信银（香港）投资|中信实业|越秀|闵行金投|芯鑫租赁|中国中化|滨州国投|元禾|中新创投|中方财团|国资委|國資委|国有资产|國有資產|国有资本|國有資本|人民政府|财政|高新区|开发区|管委会|城投|产投|產投|科创|国控|國控|国投|國投|国惠|國惠|山东发展|山東發展|河南农投|陕西启源|陝西啟源|浦东新区|上海陆家嘴|合肥建投|合肥建匯|合肥市創新科技|无锡国联|惠州惠联|亦庄|环泉|璟泉|苏州高铁新城|雄安|郑州航空港|金融街资本|四川璞信|深创投/.test(blob)) {
+    return "state_capital";
+  }
+  // Tier 8: Unpenetrated broker principal/TRS conduits, boutique Type-9 / SPC / OFC / LPF sub-funds & small private mandates
+  if (/\b(Morgan Stanley & Co\. International|CICC Financial Trading|\bCICCFT\b|CSC OTC Swap|China Securities \(International\)|Huatai Capital Investment|Guotai Junan Investments|China Galaxy International|CITIC Securities International Capital|CITIC Securities Asset Management|China Merchants Securities Investment|Shenwan Hongyuan|Caitong Funds|CFTC Asset|CMBC International|First Seafront|RIME Capital|Yong Rong|Dream’ee|Dream'ee|Oakwise|Cithara|IFUND|Golden K2|Jinyi Capital|JinYi|Thalassa|Seascape Synergy|Sinofortune|Libra Stable|First Quarter Moon|AHGO SPC|Qianhai Starlight|Victory Securities|Winner Global Fund|SR Wealth|Hong Tai Securities|New Harvest Wealth|Roofer Asset|S Harmony Asset|Stoneylake Asset|Grit Asset|China Alpha Fund|Yishao Capital|New Asia Ferrell|Golden Continent|Wuxi Jinchou|Qingdao Guanlan|Splendid Zhonghe|Jinxiu 608|Jiujiu Hengxin|Haojun Investment|Tenbagger Capital|Hengbang|Virtues Capital|Vision Capital|Shanghai Intewise|All View Focus|Foresight Capital Steady Growth|Spring River Greater China Fund|Himension Fund|Master Fund|Fund L\.P\.|Fund LP|Investment L\.P\.|\bSPC\b|\bOFC\b|\bLPF\b|Open-ended Fund Company|Segregated Portfolio|OTC [Ss]wap|Back-to-back TRS|Private Securities Investment Fund)\b/i.test(blob)
+      || /前海国际基金|前海國際基金|中信證券資產管理|招商证券资产|申万宏源|财通|外贸信托|民生商银|涌容|觀瀾投資|观澜投资|无锡金筹|锦绣中和|北京益安|海口澜鑫志同|有限合伙基金|有限合夥基金|独立投资组合|獨立投資組合|酌情管理人|酌情投资管理人|酌情投資管理人|签约投资管理人|基金投资管理人/.test(blob)) {
+    return "conduit_spc";
+  }
+  // Tier 9: Unlicensed single-deal BVI/Cayman/HK corporate shells, private family trusts & natural-person subscribers
   return "opaque_spv";
 }
 
@@ -7618,7 +7637,7 @@ function csDisplayArchetypeLabel(p) {
 
 function csMatchesArchetypeFilter(p, filterKey) {
   if (!filterKey || filterKey === "all") return true;
-  if (filterKey === "asset_mgmt") return ["fundamental_pe", "hedge_struct"].includes(csInferCampBucket(p));
+  if (filterKey === "asset_mgmt") return ["fundamental_pe", "hedge_multi", "conduit_spc"].includes(csInferCampBucket(p));
   if (CS_SYNOPTIC_CAMPS.some(c => c.key === filterKey)) return csInferCampBucket(p) === filterKey;
   return (p.archetype || "disclosed") === filterKey;
 }
@@ -8027,7 +8046,7 @@ function updateCsSynopticFrame(nextIdx, synData = csSynopticMemo.data) {
     const coolShare = CS_SYNOPTIC_CAMPS.filter(c => c.zone === "cool").reduce((s, c) => s + (pctMap[c.key] || 0), 0).toFixed(1);
     const warmShare = CS_SYNOPTIC_CAMPS.filter(c => c.zone === "warm").reduce((s, c) => s + (pctMap[c.key] || 0), 0).toFixed(1);
     const ancHint = csThermoState.includeAnchors && frame.anchorUsd > 0 ? `（含锚定国配 ${formatCsUsd(frame.anchorUsd)}）` : "";
-    refs.statEl.textContent = `${frame.csOffers} 宗项目 · ${formatCsUsd(frame.totalUsd)}${ancHint} · 境外市场化与对冲 ${coolShare}% vs 境内/产业/国资/其他 ${warmShare}%`;
+    refs.statEl.textContent = `${frame.csOffers} 宗项目 · ${formatCsUsd(frame.totalUsd)}${ancHint} · 国际与独立买方 ${coolShare}% vs 境内/产业/国资/通道及个人 ${warmShare}%`;
   }
 
   const winSuffix = csThermoState.mode === "rolling3m" ? "3M" : "1M";
@@ -8152,14 +8171,15 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
 
   // Mineral matte palette harmonized with #f6f6f3 / #fcfcfa editorial paper
   const campColors = {
-    sovereign: "#213547",
-    international: "#385773",
-    fundamental_pe: "#3b6b69",
-    hedge_struct: "#668487",
-    public_fund: "#b48348",
+    sovereign: "#1e3246",
+    international: "#345470",
+    fundamental_pe: "#376765",
+    hedge_multi: "#5c7c81",
+    public_fund: "#b5854b",
     strategic: "#a35b4b",
-    state_capital: "#854f59",
-    opaque_spv: "#8b7f76",
+    state_capital: "#844e58",
+    conduit_spc: "#756c63",
+    opaque_spv: "#988d82",
   };
 
   const bandPaths = CS_SYNOPTIC_CAMPS.map(c => {
@@ -8176,16 +8196,16 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
       dBot += ` C ${xm.toFixed(1)} ${y1.toFixed(1)}, ${xm.toFixed(1)} ${y0.toFixed(1)}, ${x0.toFixed(1)} ${y0.toFixed(1)}`;
     }
     dBot += " Z";
-    const isMatch = activeArch === "all" || activeArch === c.key || (activeArch === "asset_mgmt" && ["fundamental_pe", "hedge_struct"].includes(c.key));
+    const isMatch = activeArch === "all" || activeArch === c.key || (activeArch === "asset_mgmt" && ["fundamental_pe", "hedge_multi", "conduit_spc"].includes(c.key));
     const dimmed = !isMatch ? ' style="opacity:0.24"' : "";
     return `<path class="cs-synoptic-band" data-cs-archetype="${c.key}" d="${dTop}${dBot}" fill="${campColors[c.key]}" stroke="rgba(252,252,250,0.28)" stroke-width="0.45"${dimmed}><title>${escapeHtml(c.label)}（点击筛选此类机构）</title></path>`;
   }).join("");
 
-  // Clean Version-1 paper-ivory contour between Offshore Market/Tactical (hedge_struct bottom) & Onshore/Industrial/State/Other
-  let isoPath = `M ${xEdge(0).toFixed(1)} ${yStacks[0].hedge_struct[1].toFixed(1)}`;
+  // Clean Version-1 paper-ivory contour between Independent Buy-Side (hedge_multi bottom) & Onshore/Industrial/State/Conduit/Other
+  let isoPath = `M ${xEdge(0).toFixed(1)} ${yStacks[0].hedge_multi[1].toFixed(1)}`;
   for (let i = 1; i < n; i++) {
     const x0 = xEdge(i - 1), x1 = xEdge(i), xm = (x0 + x1) / 2;
-    const y0 = yStacks[i - 1].hedge_struct[1], y1 = yStacks[i].hedge_struct[1];
+    const y0 = yStacks[i - 1].hedge_multi[1], y1 = yStacks[i].hedge_multi[1];
     isoPath += ` C ${xm.toFixed(1)} ${y0.toFixed(1)}, ${xm.toFixed(1)} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`;
   }
 
@@ -8244,7 +8264,7 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
     <div class="cs-synoptic-topbar">
       <div class="cs-synoptic-title-group">
         <h3>基石与锚定资金冷暖锋面</h3>
-        <span class="cs-synoptic-kicker">Synoptic Capital Front · 宏观水位与 8 层资金光谱</span>
+        <span class="cs-synoptic-kicker">Synoptic Capital Front · 宏观水位与 9 层资金光谱</span>
       </div>
       <div class="cs-synoptic-controls">
         <div class="cs-synoptic-seg-group" role="group" aria-label="配售范围口径">

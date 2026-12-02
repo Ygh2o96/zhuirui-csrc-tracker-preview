@@ -11949,19 +11949,20 @@ ul.offering-cornerstone-members li p {
   box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 3.5px #0f172a;
 }
 
-.cs-camp-sovereign { background: #213547; }
-.cs-camp-international { background: #385773; }
-.cs-camp-fundamental_pe { background: #3b6b69; }
-.cs-camp-hedge_struct { background: #668487; }
-.cs-camp-asset_mgmt { background: #3b6b69; }
-.cs-camp-public_fund { background: #b48348; }
+.cs-camp-sovereign { background: #1e3246; }
+.cs-camp-international { background: #345470; }
+.cs-camp-fundamental_pe { background: #376765; }
+.cs-camp-hedge_multi { background: #5c7c81; }
+.cs-camp-asset_mgmt { background: #376765; }
+.cs-camp-public_fund { background: #b5854b; }
 .cs-camp-strategic { background: #a35b4b; }
-.cs-camp-state_capital { background: #854f59; }
-.cs-camp-opaque_spv { background: #8b7f76; }
+.cs-camp-state_capital { background: #844e58; }
+.cs-camp-conduit_spc { background: #756c63; }
+.cs-camp-opaque_spv { background: #988d82; }
 
 .cs-synoptic-cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
