@@ -49989,19 +49989,34 @@
             "quantity": 1935600,
             "relationships": [
               {
+                "name": "Factorial Master Fund",
+                "role": "基石协议签约主体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=507"
+              },
+              {
                 "name": "Factorial Management Limited",
-                "role": "酌情管理人",
+                "role": "基金全权投资管理人",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=333"
               },
               {
                 "name": "Barun Agarwal",
-                "role": "管理人的股东",
+                "role": "管理人创办人、投资总监及全资股东",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=333"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "displayName": "Factorial Master Fund",
+                "basis": "separate_international_placing",
+                "shares": 802000,
+                "amountHkd": "22616400.00",
+                "relationToCornerstone": "disclosed_name",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+              }
             ]
           },
           {
