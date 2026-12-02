@@ -2385,9 +2385,13 @@ button.cohort-month:hover {
 }
 
 .date-cell,
-.listing-date-cell {
+.listing-date-cell,
+.tracker-table td.date-cell,
+.tracker-table td.listing-date-cell {
   min-width: 90px;
   white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 .date-primary {
@@ -2410,6 +2414,7 @@ button.cohort-month:hover {
   text-align: right;
   white-space: nowrap;
   font-weight: 600;
+  line-height: 1.35;
 }
 
 .type-cell {
@@ -11536,6 +11541,10 @@ ul.offering-cornerstone-members li p {
 /* ==========================================================================
    Institutional English Legal, Regulatory (SFO Cap. 571) & IP Notice Footer
    ========================================================================== */
+.tx-pagination-bar {
+  margin-top: 10px;
+}
+
 .footer-clarify-whisper {
   margin: 10px 0 0;
   display: flex;

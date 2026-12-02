@@ -83,6 +83,7 @@ const defaults = {
   transactionService: "all",
   transactionRecent: "all",
   transactionCompare: "",
+  transactionPage: 1,
   view: "directory",
   dateField: "a1Date",
   dateFrom: "",
@@ -235,7 +236,7 @@ const trackedStateKeys = [
   "dossierQuery",
   "dossierId",
   "dossierSection",
-  "transactionQuery", "transactionCategory", "transactionStatus", "transactionRole", "transactionService", "transactionRecent", "transactionCompare",
+  "transactionQuery", "transactionCategory", "transactionStatus", "transactionRole", "transactionService", "transactionRecent", "transactionCompare", "transactionPage",
   "dateField",
   "dateFrom",
   "dateTo",
@@ -12824,18 +12825,25 @@ function renderTransactions(){
  }
  for(const [id,key] of transactionFilterControls){const ctl=document.getElementById(id);if(ctl&&ctl.value!==state[key])ctl.value=state[key];}
  const rows=transactionRows(),row=transactionCase(state.transactionId),compare=state.transactionMode==="compare";
+ const TX_PAGE_SIZE=25;
+ const txPageCount=Math.max(1,Math.ceil(rows.length/TX_PAGE_SIZE));
+ state.transactionPage=Math.max(1,Math.min(txPageCount,Number(state.transactionPage)||1));
+ const txStart=(state.transactionPage-1)*TX_PAGE_SIZE;
+ const pageRows=rows.slice(txStart,txStart+TX_PAGE_SIZE);
+ const txEnd=txStart+pageRows.length;
  renderTransactionSummaryStrip(all,compare,row);
- document.getElementById("transactionCount").textContent=state.transactionData?"精选交易 "+rows.length+" / "+all.length+" 宗 · 截至 "+state.transactionData.asOf:"交易资料载入中…";
+ document.getElementById("transactionCount").textContent=state.transactionData?"精选交易 "+rows.length+" / "+all.length+" 宗"+(txPageCount>1?" · 第 "+state.transactionPage+"/"+txPageCount+" 页":"")+" · 截至 "+state.transactionData.asOf:"交易资料载入中…";
  const workspace=document.getElementById("transactionWorkspace");workspace.hidden=compare;workspace.classList.toggle("has-detail",!!row);
  const cardsEl=document.getElementById("transactionCards");
- const tableSig=[state.transactionData?.asOf||"",all.length,Boolean(diagramKit),state.transactionCompare,rows.map(r=>r.id).join(",")].join("|");
- if(tableSig===lastTxTableRenderSig&&cardsEl.children.length>0){
+ const tableSig=[state.transactionData?.asOf||"",all.length,Boolean(diagramKit),state.transactionCompare,state.transactionPage,rows.length,pageRows.map(r=>r.id).join(",")].join("|");
+ if(tableSig===lastTxTableRenderSig&&(cardsEl.children?cardsEl.children.length>0:Boolean(cardsEl.innerHTML))){
   cardsEl.querySelectorAll("tr.transaction-result.is-selected").forEach(tr=>{if(tr.dataset.transactionId!==state.transactionId)tr.classList.remove("is-selected");});
   if(state.transactionId){const sel=cardsEl.querySelector(`tr.transaction-result[data-transaction-id="${CSS.escape(state.transactionId)}"]`);if(sel)sel.classList.add("is-selected");}
  }else{
   lastTxTableRenderSig=tableSig;
   const emptyTxHtml='<div class="transaction-empty empty-state-row"><p>未找到符合当前筛选的交易先例</p><button type="button" data-tx-reset>清除筛选条件</button></div>';
-  cardsEl.innerHTML=rows.length?'<div class="tx-table-wrap"><table class="tx-table"><thead><tr><th scope="col">公司 / 交易各方</th><th scope="col">交易结构与规则</th><th scope="col">确认阶段</th><th scope="col" class="col-num">核心对价 / 比率</th><th scope="col" class="col-num">首公→寄发 / 寄发→表决 / 总历时</th><th scope="col" class="col-action">比较</th></tr></thead><tbody>'+rows.map(r=>{
+  const txPagHtml=txPageCount>1?'<div class="pagination-bar tx-pagination-bar"><div class="pagination-copy"><strong>第 '+(txStart+1)+'–'+txEnd+' 宗</strong><span>共 '+rows.length+' 宗交易先例 · 第 '+state.transactionPage+' / '+txPageCount+' 页</span></div><div class="pagination-actions"><button type="button" data-tx-page="'+(state.transactionPage-1)+'"'+(state.transactionPage<=1?' disabled':'')+'>上一页</button><button type="button" data-tx-page="'+(state.transactionPage+1)+'"'+(state.transactionPage>=txPageCount?' disabled':'')+'>下一页</button></div></div>':"";
+  cardsEl.innerHTML=rows.length?'<div class="tx-table-wrap"><table class="tx-table"><thead><tr><th scope="col">公司 / 交易各方</th><th scope="col">交易结构与规则</th><th scope="col">确认阶段</th><th scope="col" class="col-num">核心对价 / 比率</th><th scope="col" class="col-num">首公→寄发 / 寄发→表决 / 总历时</th><th scope="col" class="col-action">比较</th></tr></thead><tbody>'+pageRows.map(r=>{
    const effM=effectiveTransactionMandates(r),leadM=effM.filter(m=>transactionIsLeadIB(m));
    const t=transactionHeadlineTerm(r),partyEntry=Object.entries(r.parties||{})[0],advisors=[...new Set((leadM.length?leadM:effM).map(m=>m.firmZh||m.firm).filter(Boolean))].slice(0,3).join(" · ");
    const rulePills=(r.rules||[]).slice(0,3).map(x=>'<span class="tx-rule-chip">'+escapeHtml(x.label)+'</span>').join("");
@@ -12845,7 +12853,7 @@ function renderTransactions(){
    const tm=transactionTimingMetrics(r);
    const cycleHtml=`<div class="tx-timing-mini"><strong class="col-num${tm.isLive?" is-live":""}">${escapeHtml(tm.totalLabel)} ${escapeHtml(tm.totalVal)}</strong><small class="col-num">寄发 ${escapeHtml(tm.disp)} · 表决 ${escapeHtml(tm.vote)}</small><small>${escapeHtml(tm.totalSub)}</small></div>`;
    return '<tr tabindex="0" role="button" class="transaction-result'+(r.id===state.transactionId?' is-selected':"")+'" data-transaction-id="'+r.id+'"><th scope="row" class="tx-col-company">'+transactionTitleLink(r)+(partyEntry?'<small class="tx-party-sub">'+escapeHtml(partyEntry[0]+'：'+partyEntry[1])+'</small>':"")+'</th><td class="tx-col-mech" data-label="结构与规则"><span class="tx-mech-text">'+escapeHtml(r.mechanism)+'</span><div class="tx-rule-chips">'+rulePills+'</div>'+flowBadge+(advisors?'<small class="tx-advisor-sub">'+escapeHtml(advisors)+'</small>':"")+'</td><td class="tx-col-stage" data-label="阶段"><span class="tx-stage-pill is-'+escapeHtml(r.stage.status)+'">'+escapeHtml(r.stage.label)+'</span><time>'+r.stage.date+'</time></td><td class="col-num tx-col-amount" data-label="核心条款"><div class="transaction-result-value"><strong>'+(t?transactionDisplayAmount(t):'—')+'</strong><span>'+(t?escapeHtml(t.label)+(extraMetric?' · '+escapeHtml(extraMetric):''):'')+'</span></div></td><td class="col-num tx-col-cycle" data-label="节点周期">'+cycleHtml+'</td><td class="tx-col-action"><button type="button" data-compare-transaction="'+r.id+'" class="tx-compare-btn" aria-pressed="'+ids.includes(r.id)+'" aria-label="'+(ids.includes(r.id)?"取消比较 ":"加入比较 ")+escapeHtml(r.name)+'"'+(ids.length>=4&&!ids.includes(r.id)?" disabled":"")+'>'+(ids.includes(r.id)?"已选 ✓":"＋对比")+'</button></td></tr>';
-  }).join("")+'</tbody></table></div>':emptyTxHtml;
+  }).join("")+'</tbody></table></div>'+txPagHtml:emptyTxHtml;
  }
  const detail=document.getElementById("transactionDetail");detail.hidden=!row;
  if(row){
@@ -12876,6 +12884,8 @@ function openTransaction(id,trigger=document.activeElement){
   return true;
  }
  if(!transactionCase(id))return false;
+ const hitIdx=transactionRows().findIndex(r=>r.id===id);
+ if(hitIdx>=0)state.transactionPage=Math.floor(hitIdx/25)+1;
  p0SaveLocation(trigger);const previous=location.pathname+location.search;const needSwitch=state.view!=="precedents";state.transactionId=id;state.transactionMode="list";state.view="precedents";syncUrl("push",previous);if(needSwitch)switchView("precedents",false);else renderTransactions();document.getElementById("transactionDetailTitle")?.focus({preventScroll:true});if(needSwitch||window.matchMedia?.("(max-width: 767px)").matches)window.scrollTo(0,0);return true;
 }
 function openTransactionComparison(trigger=document.activeElement){
@@ -12894,11 +12904,11 @@ function returnTransaction(forceList=false){
 function openReorganisationExamples(trigger=document.activeElement){
  p0SaveLocation(trigger);const previous=location.pathname+location.search;
  for(const [,key] of transactionFilterControls)state[key]=defaults[key];
- state.transactionCategory="reorganisation";state.transactionId="";state.transactionMode="list";state.view="precedents";
+ state.transactionCategory="reorganisation";state.transactionPage=1;state.transactionId="";state.transactionMode="list";state.view="precedents";
  renderTransactions();syncUrl("push",previous);document.getElementById("transactionSearch")?.focus({preventScroll:true});
 }
 function resetTransactionFilters(){
- for(const [,key] of transactionFilterControls)state[key]=defaults[key];renderTransactions();syncUrl();document.getElementById("transactionSearch")?.focus({preventScroll:true});
+ for(const [,key] of transactionFilterControls)state[key]=defaults[key];state.transactionPage=1;renderTransactions();syncUrl();document.getElementById("transactionSearch")?.focus({preventScroll:true});
 }
 function transactionCompareAction(button){
  const toggle=button.dataset.compareTransaction,remove=button.dataset.removeComparison,clear=button.hasAttribute("data-clear-comparison"),id=toggle||remove;
@@ -12914,7 +12924,7 @@ function bindTransactionControls(){
  let txSearchRaf=0;
  for(const [id,key] of transactionFilterControls){
   document.getElementById(id).addEventListener(id==="transactionSearch"?"input":"change",e=>{
-   state[key]=e.target.value;
+   state[key]=e.target.value;state.transactionPage=1;
    if(id==="transactionSearch"){
     if(txSearchRaf)cancelAnimationFrame(txSearchRaf);
     txSearchRaf=requestAnimationFrame(()=>{txSearchRaf=0;renderTransactions();syncUrl();});
@@ -12931,11 +12941,22 @@ function bindTransactionControls(){
   const b=e.target.closest("button");
   if(b){
    if(b.hasAttribute("data-ddk-filter-btn"))return;
+   if(b.dataset.txPage){
+    const nextP=Number(b.dataset.txPage);
+    if(Number.isFinite(nextP)&&nextP>=1){
+     state.transactionPage=nextP;
+     renderTransactions();
+     syncUrl();
+     document.getElementById("transactionWorkspace")?.scrollIntoView?.({behavior:"smooth",block:"start"});
+    }
+    return;
+   }
    if(b.dataset.ddkRuleSearch){
     const ruleCode=b.dataset.ddkRuleSearch;
     const hasOpt=Boolean((state.transactionData?.cases||[]).some(c=>(c.rules||[]).some(r=>r.code===ruleCode)));
     state.transactionId="";
     state.transactionMode="list";
+    state.transactionPage=1;
     if(hasOpt){
      state.transactionRule=ruleCode;
      state.transactionQuery="";
@@ -12995,7 +13016,7 @@ function bindTransactionControls(){
      const pObj=kit?.PILLAR_GROUPS?.find(p=>p.archetypes.includes(syncedArch));
      if(pObj)activeTxAtlasPillar=pObj.id;
     }
-    state.transactionId="";renderTransactions();syncUrl();return;
+    state.transactionId="";state.transactionPage=1;renderTransactions();syncUrl();return;
    }
    if(b.hasAttribute("data-tx-lanes-toggle")){
     txLanesCollapsed=!txLanesCollapsed;
@@ -13020,7 +13041,7 @@ function bindTransactionControls(){
     return;
    }
    if(b.hasAttribute("data-tx-advisor-clear")){
-    state.transactionAdvisor="all";state.transactionRole="all";state.transactionService="all";state.transactionId="";
+    state.transactionAdvisor="all";state.transactionRole="all";state.transactionService="all";state.transactionId="";state.transactionPage=1;
     renderTransactions();syncUrl();return;
    }
    if(b.dataset.txAdvisorPick){
@@ -13035,7 +13056,7 @@ function bindTransactionControls(){
      if(pickRole!=="all")state.transactionRole=pickRole;
      state.transactionService="all";
     }
-    state.transactionId="";renderTransactions();syncUrl();return;
+    state.transactionId="";state.transactionPage=1;renderTransactions();syncUrl();return;
    }
    if(b.hasAttribute("data-tx-reorganisation")){openReorganisationExamples(b);return;}
    if(transactionCompareAction(b))return;
@@ -13221,6 +13242,7 @@ function computeViewSig(view) {
         state.transactionA,
         state.transactionB,
         state.transactionDifferences,
+        state.transactionPage,
         txFaLaneScope,
         txValuerLaneScope,
       ].join("|");
@@ -13348,7 +13370,7 @@ function emptyPayload(message) {
 function applyStateFromUrl() {
   const p=new URLSearchParams(window.location.search);
   for(const k of trackedStateKeys) state[k]=defaults[k];
-  for(const k of trackedStateKeys) if(p.has(k)) state[k]=["page","feePage","dirPage","csPage"].includes(k)?Math.max(1,Math.floor(Number(p.get(k))||1)):k==="cohortCollapsed"?p.get(k)==="true":p.get(k);
+  for(const k of trackedStateKeys) if(p.has(k)) state[k]=["page","feePage","dirPage","csPage","transactionPage"].includes(k)?Math.max(1,Math.floor(Number(p.get(k))||1)):k==="cohortCollapsed"?p.get(k)==="true":p.get(k);
   const alias={ap:"directory",pace:"tracker",paused:"pausedOfferings",offerings:"pausedOfferings",sponsors:"sponsorLeaderboard",dossier:"dossiers",transactions:"precedents"};state.view=alias[state.view]||state.view;
   if(p.has("group"))state.feePhase={paused:"paused",priced:"listed",other:"other"}[p.get("group")]||state.feePhase;
   state.roundId=p.get("roundId")||p.get("dossierId")||"";state.dossierId=state.roundId;
