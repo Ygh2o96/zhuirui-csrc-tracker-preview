@@ -50015,10 +50015,36 @@
             "lockupEndDate": "2026-08-10",
             "lockupLastRestrictedDate": "2026-08-09",
             "quantity": 1935600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Hel Ved Master Fund",
+                "role": "开曼基金；基石协议签约主体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=507"
+              },
+              {
+                "name": "Hel Ved Capital Management Limited",
+                "role": "基金投资管理人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=333"
+              },
+              {
+                "name": "柴允敏",
+                "role": "基金管理人创办人、投资总监及最终实益拥有人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=333"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "displayName": "Hel Ved Master Fund",
+                "basis": "separate_international_placing",
+                "shares": 885000,
+                "amountHkd": "24957000.00",
+                "relationToCornerstone": "disclosed_name",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+              }
             ]
           },
           {
@@ -50032,10 +50058,36 @@
             "lockupEndDate": "2026-08-10",
             "lockupLastRestrictedDate": "2026-08-09",
             "quantity": 1935600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Valliance Long Short Master Fund",
+                "role": "开曼基金；基石协议签约主体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=507"
+              },
+              {
+                "name": "Valliance Asset Management Limited",
+                "role": "基金投资管理人；配发公告列示名称",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=333"
+              },
+              {
+                "name": "Lin Li",
+                "role": "基金管理人的最终实益拥有人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=333"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "displayName": "Valliance Asset Management Limited",
+                "basis": "separate_international_placing",
+                "shares": 885000,
+                "amountHkd": "24957000.00",
+                "relationToCornerstone": "disclosed_name",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+              }
             ]
           },
           {
