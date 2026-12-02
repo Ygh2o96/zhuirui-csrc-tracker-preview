@@ -37227,23 +37227,48 @@
             "relationships": [
               {
                 "name": "Greenwoods Asset Management Hong Kong Limited",
-                "role": "投资管理人（仅直接基金部分）",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "role": "投资管理人（香港基金部分）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=237"
               },
               {
                 "name": "Greenwoods Value Income Fund",
-                "role": "列名基金载体（仅直接基金部分）",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "role": "香港直接基金：34,260 股、627.6 万港元（按基石合计减掉期股数）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703526.pdf#page=6"
               },
               {
                 "name": "CICC Financial Trading Limited",
-                "role": "掉期法律认购方（仅掉期部分）",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "role": "掉期法律认购方及对冲持有人：179,505 股、3,288.5 万港元",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703526.pdf#page=7"
               },
               {
                 "name": "China International Capital Corporation Limited",
                 "role": "跨境掉期中介（仅掉期部分）",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=238"
+              },
+              {
+                "name": "上海景林资产管理有限公司",
+                "role": "投资管理人（仅掉期对应的境内私募基金）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=238"
+              },
+              {
+                "name": "景林景泰丰收私募证券投资基金",
+                "role": "招股书列名的掉期经济敞口基金（未分列实配）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=238"
+              },
+              {
+                "name": "景林丰收2号基金",
+                "role": "招股书列名的掉期经济敞口基金（未分列实配）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=238"
+              },
+              {
+                "name": "景林丰收3号私募基金",
+                "role": "招股书列名的掉期经济敞口基金（未分列实配）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=238"
+              },
+              {
+                "name": "景林丰收6号私募证券投资基金",
+                "role": "招股书列名的掉期经济敞口基金（未分列实配）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=238"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703526.pdf#page=6",
