@@ -303,7 +303,18 @@
             "lockupEndDate": "2027-05-12",
             "lockupLastRestrictedDate": "2027-05-11",
             "quantity": 679600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Gottfried (HK) Limited",
+                "role": "基石协议签约主体；主要从事集成电路及电子元件贸易和加工",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000025.pdf#page=272"
+              },
+              {
+                "name": "刘玲",
+                "role": "招股书披露的签约主体最终全资拥有人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000025.pdf#page=272"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1111/2026111101283.pdf#page=7",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1111/2026111101283.pdf#page=7"
