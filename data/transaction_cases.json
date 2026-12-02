@@ -107089,6 +107089,593 @@
           ]
         }
       }
+    },
+    {
+      "id": "HK-01503-20260828-cmc-reit-hung-hom-student-accommodation",
+      "code": "01503",
+      "name": "招商局商业房托：经合营平台收购红磡学生公寓",
+      "aliases": [
+        "China Merchants Commercial REIT",
+        "Success Active",
+        "Quantum Living",
+        "红磡学生公寓"
+      ],
+      "category": "disclosable_acquisition",
+      "headlineKey": "consideration",
+      "parties": {
+        "买方": "Quantum Living Accommodation Limited",
+        "卖方": "Yue Heng Real Estate Holdings Limited",
+        "卖方担保人": "Easyknit International Holdings Limited",
+        "标的": "Success Active Limited 全部股权；持有红磡漆咸道北学生公寓"
+      },
+      "mechanism": "招商局商业房托通过全资附属公司持有收购平台 Quantum Living 55%，Welkin Links Capital Real Asset L.P. 持其余45%。Quantum Living 向 Yue Heng 收购 Success Active 全部股权，11月9日完成。交割对价为5.28亿港元，仍可按最终交割账目调整。",
+      "terms": [
+        {
+          "key": "consideration",
+          "label": "交割股权对价",
+          "value": 527593327.54,
+          "unit": "money",
+          "currency": "HKD",
+          "basis": "物业约定价值加初步净资产调整；以最终交割账目为准。",
+          "evidence": {
+            "documentId": "YS-20261109-01503-2026110900925",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "approximate": false,
+          "precision": 2
+        },
+        {
+          "key": "agreed_property_value",
+          "label": "约定物业价值",
+          "value": 528500000,
+          "unit": "money",
+          "currency": "HKD",
+          "basis": "协议基础，未计净资产调整。",
+          "evidence": {
+            "documentId": "YS-20260828-01503-2026082804014",
+            "pages": [
+              3,
+              4
+            ]
+          },
+          "approximate": false,
+          "precision": 2
+        },
+        {
+          "key": "property_valuation",
+          "label": "独立物业估值",
+          "value": 569400000,
+          "unit": "money",
+          "currency": "HKD",
+          "basis": "仲量联行，估值日2026-05-31。",
+          "evidence": {
+            "documentId": "YS-20260828-01503-2026082804014",
+            "pages": [
+              5
+            ]
+          },
+          "approximate": false,
+          "precision": 2
+        }
+      ],
+      "mandates": [
+        {
+          "firm": "Jones Lang LaSalle Limited",
+          "role": "valuer",
+          "service": "property_valuation",
+          "side": "标的物业",
+          "evidence": {
+            "documentId": "YS-20260828-01503-2026082804014",
+            "pages": [
+              5
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-08-28",
+          "kind": "first_announcement",
+          "state": "actual",
+          "label": "公告收购协议",
+          "evidence": {
+            "documentId": "YS-20260828-01503-2026082804014",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-09",
+          "kind": "completion",
+          "state": "actual",
+          "label": "完成股权交割",
+          "evidence": {
+            "documentId": "YS-20261109-01503-2026110900925",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "processEvents": [],
+      "rules": [
+        {
+          "code": "REIT:10.3",
+          "label": "房托守则 10.3／10.4(ga)",
+          "classificationStatus": "applied",
+          "application": "须予披露交易；根据证监会同意，以净资产值作替代规模测试，无须基金单位持有人批准。",
+          "evidence": {
+            "documentId": "YS-20260828-01503-2026082804014",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "stage": {
+        "status": "closed",
+        "date": "2026-11-09",
+        "eventKind": "completion",
+        "label": "已交割 · 最终账目可调整"
+      },
+      "progressDate": "2026-11-09",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "intervals": {
+        "announcementToCompletion": 73
+      },
+      "diagramSpec": {
+        "archetype": "acquisition",
+        "modality": "cash",
+        "status": "closed",
+        "stageLabel": "11月9日交割 · 房托间接持有55%",
+        "stageDate": "2026-11-09",
+        "caseArchetypeLabel": "须予披露交易 · 房托收购",
+        "caseModalityShortLabel": "现金收购股权",
+        "before": {
+          "title": "收购协议双方",
+          "nodes": [
+            {
+              "id": "seller",
+              "role": "seller",
+              "name": "Yue Heng"
+            },
+            {
+              "id": "buyer",
+              "role": "buyer",
+              "name": "Quantum Living"
+            }
+          ],
+          "equityLinks": []
+        },
+        "after": {
+          "title": "交割后持股结构",
+          "nodes": [
+            {
+              "id": "reit",
+              "role": "listed",
+              "name": "招商局商业房托"
+            },
+            {
+              "id": "ts",
+              "role": "buyer",
+              "name": "Treasure"
+            },
+            {
+              "id": "wl",
+              "role": "public",
+              "name": "Welkin"
+            },
+            {
+              "id": "platform",
+              "role": "buyer",
+              "name": "Quantum Living"
+            },
+            {
+              "id": "target",
+              "role": "target",
+              "name": "Success Active"
+            }
+          ],
+          "equityLinks": [
+            {
+              "from": "reit",
+              "to": "ts",
+              "pctLabel": "100%"
+            },
+            {
+              "from": "ts",
+              "to": "platform",
+              "pctLabel": "55%"
+            },
+            {
+              "from": "wl",
+              "to": "platform",
+              "pctLabel": "45%"
+            },
+            {
+              "from": "platform",
+              "to": "target",
+              "pctLabel": "100%"
+            }
+          ],
+          "outcomeBadge": "11月9日交割 · 房托间接持有55%"
+        },
+        "flows": [
+          {
+            "id": "s",
+            "kind": "shares",
+            "direction": "ltr",
+            "fromLabel": "Yue Heng",
+            "toLabel": "Quantum Living",
+            "headline": "Success Active 全部已发行股权"
+          },
+          {
+            "id": "m",
+            "kind": "cash",
+            "direction": "rtl",
+            "fromLabel": "Quantum Living",
+            "toLabel": "Yue Heng",
+            "headline": "交割对价527,593,327.54港元，仍可按最终账目调整"
+          }
+        ],
+        "annotations": [
+          {
+            "tag": "①",
+            "title": "房托间接持有55%",
+            "body": "Quantum Living 持标的100%，房托透过 Treasure Supreme 持 Quantum Living 55%，Welkin Links 持45%。"
+          },
+          {
+            "tag": "②",
+            "title": "对价与估值",
+            "body": "约定物业价值5.285亿港元，初步净资产调整后交割对价约5.28亿港元；独立物业估值为5.694亿港元。"
+          }
+        ],
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20260828-01503-2026082804014",
+            "pages": [
+              5,
+              8,
+              12,
+              13
+            ],
+            "label": "股权架构、物业估值及协议"
+          },
+          {
+            "documentId": "YS-20261109-01503-2026110900925",
+            "pages": [
+              1,
+              2
+            ],
+            "label": "交割公告及对价"
+          }
+        ],
+        "compactSummary": "合营平台收购标的100% · 房托间接持有55%",
+        "topology": {
+          "width": 1100,
+          "height": 580,
+          "status": "closed",
+          "terminated": false,
+          "leftTitle": "股权及交割对价",
+          "rightTitle": "交割后持股结构",
+          "transitionLabel": "完成收购",
+          "outcomeBadge": "11月9日交割 · 房托间接持有55%",
+          "terminatedBanner": "",
+          "leftPanel": {
+            "x": 16,
+            "y": 14,
+            "w": 616,
+            "h": 552
+          },
+          "rightPanel": {
+            "x": 684,
+            "y": 14,
+            "w": 380,
+            "h": 552
+          },
+          "gateX": 658,
+          "boxes": [
+            {
+              "id": "seller",
+              "panel": "left",
+              "role": "seller",
+              "x": 42,
+              "y": 165,
+              "w": 153,
+              "h": 124,
+              "title": "Yue Heng",
+              "subtitle": "出售方",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"seller\" data-ddk-bbox=\"42,165,153,124\"><rect x=\"42\" y=\"165\" width=\"153\" height=\"124\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"43\" y=\"166\" width=\"3.5\" height=\"122\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"53\" y=\"173\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"71\" y=\"184.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"53\" y=\"209.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Yue Heng</text><text x=\"53\" y=\"278\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">出售方</text></g>"
+            },
+            {
+              "id": "buyer",
+              "panel": "left",
+              "role": "buyer",
+              "x": 438,
+              "y": 165,
+              "w": 169,
+              "h": 124,
+              "title": "Quantum Living",
+              "subtitle": "收购平台",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"buyer\" data-ddk-bbox=\"438,165,169,124\"><rect x=\"438\" y=\"165\" width=\"169\" height=\"124\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"439\" y=\"166\" width=\"3.5\" height=\"122\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"449\" y=\"173\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"467\" y=\"184.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"449\" y=\"209.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Quantum Living</text><text x=\"449\" y=\"278\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">收购平台</text></g>"
+            },
+            {
+              "id": "reit",
+              "panel": "right",
+              "role": "listed",
+              "x": 700,
+              "y": 64,
+              "w": 164,
+              "h": 62,
+              "title": "招商局商业房托",
+              "subtitle": "01503",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"reit\" data-ddk-bbox=\"700,64,164,62\"><rect x=\"700\" y=\"64\" width=\"164\" height=\"62\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"703.5\" y=\"67.5\" width=\"157\" height=\"55\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"711\" y=\"76\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"729\" y=\"87.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">房托</text><text x=\"755\" y=\"88.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">招商局商业房托</text><text x=\"711\" y=\"114\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">01503</text></g>"
+            },
+            {
+              "id": "ts",
+              "panel": "right",
+              "role": "buyer",
+              "x": 700,
+              "y": 176,
+              "w": 164,
+              "h": 62,
+              "title": "Treasure",
+              "subtitle": "Treasure Supreme",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"ts\" data-ddk-bbox=\"700,176,164,62\"><rect x=\"700\" y=\"176\" width=\"164\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"701\" y=\"177\" width=\"3.5\" height=\"60\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"711\" y=\"188\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"729\" y=\"199.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">持股</text><text x=\"755\" y=\"200.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">Treasure</text><text x=\"711\" y=\"226\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">Treasure Supreme</text></g>"
+            },
+            {
+              "id": "wl",
+              "panel": "right",
+              "role": "public",
+              "x": 885,
+              "y": 176,
+              "w": 168,
+              "h": 62,
+              "title": "Welkin",
+              "subtitle": "Welkin Links · 共同投资方",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"wl\" data-ddk-bbox=\"885,176,168,62\"><rect x=\"885\" y=\"176\" width=\"168\" height=\"62\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"886\" y=\"177\" width=\"3.5\" height=\"60\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"896\" y=\"188\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"914\" y=\"199.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">股东</text><text x=\"940\" y=\"200.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">Welkin</text><text x=\"896\" y=\"226\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">Welkin Links · 共同投资方</text></g>"
+            },
+            {
+              "id": "platform",
+              "panel": "right",
+              "role": "buyer",
+              "x": 729,
+              "y": 316,
+              "w": 294,
+              "h": 65,
+              "title": "Quantum Living",
+              "subtitle": "买方／收购平台",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"platform\" data-ddk-bbox=\"729,316,294,65\"><rect x=\"729\" y=\"316\" width=\"294\" height=\"65\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"317\" width=\"3.5\" height=\"63\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"740\" y=\"340.0\" width=\"36\" height=\"17\" rx=\"2.5\" fill=\"#eff4fa\" /><text x=\"758\" y=\"351.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"784\" y=\"352.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Quantum Living</text><rect x=\"922\" y=\"338.0\" width=\"90\" height=\"21\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#d8e0e8\" stroke-width=\"0.85\" /><text x=\"967\" y=\"352.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.6\" font-weight=\"650\" fill=\"#1e293b\">买方／收购平台</text></g>"
+            },
+            {
+              "id": "target",
+              "panel": "right",
+              "role": "target",
+              "x": 729,
+              "y": 442,
+              "w": 294,
+              "h": 68,
+              "title": "Success Active",
+              "subtitle": "持有红磡学生公寓",
+              "badge": "",
+              "code": "",
+              "jurisdiction": "",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"target\" data-ddk-bbox=\"729,442,294,68\"><rect x=\"729\" y=\"442\" width=\"294\" height=\"68\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"443\" width=\"3.5\" height=\"66\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"457\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"468.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的公司</text><text x=\"802\" y=\"469.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">Success Active</text><text x=\"740\" y=\"495\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">持有红磡学生公寓</text></g>"
+            }
+          ],
+          "ownershipEdges": [
+            {
+              "id": "e1",
+              "panel": "right",
+              "from": "reit",
+              "to": "ts",
+              "dashed": false,
+              "pctLabel": "100%",
+              "pathPoints": [
+                [
+                  782,
+                  126
+                ],
+                [
+                  782,
+                  176
+                ]
+              ],
+              "pillRect": {
+                "id": "e1_pill",
+                "kind": "ownership",
+                "x": 751,
+                "y": 140,
+                "w": 62,
+                "h": 22,
+                "text": "100%"
+              },
+              "svg": "<g class=\"ddk-svg-edge\" data-ddk-edge=\"e1\"><path d=\"M 782.0 126.0 L 782.0 170.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><polygon points=\"782.0,176.0 778.4,169.0 785.6,169.0\" fill=\"#1c3d6e\" /><rect x=\"751\" y=\"140\" width=\"62\" height=\"22\" rx=\"11\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1\" /><text x=\"782\" y=\"154.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"650\" fill=\"#1c3d6e\">100%</text></g>"
+            },
+            {
+              "id": "e2",
+              "panel": "right",
+              "from": "ts",
+              "to": "platform",
+              "dashed": false,
+              "pctLabel": "55%",
+              "pathPoints": [
+                [
+                  782,
+                  238
+                ],
+                [
+                  781.92,
+                  316
+                ]
+              ],
+              "pillRect": {
+                "id": "e2_pill",
+                "kind": "ownership",
+                "x": 751,
+                "y": 257,
+                "w": 62,
+                "h": 22,
+                "text": "55%"
+              },
+              "svg": "<g class=\"ddk-svg-edge\" data-ddk-edge=\"e2\"><path d=\"M 782.0 238.0 L 781.9 310.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><polygon points=\"781.9,316.0 778.3,309.0 785.6,309.0\" fill=\"#1c3d6e\" /><rect x=\"751\" y=\"257\" width=\"62\" height=\"22\" rx=\"11\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1\" /><text x=\"782\" y=\"271.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"650\" fill=\"#1c3d6e\">55%</text></g>"
+            },
+            {
+              "id": "e3",
+              "panel": "right",
+              "from": "wl",
+              "to": "platform",
+              "dashed": false,
+              "pctLabel": "45%",
+              "pathPoints": [
+                [
+                  969,
+                  238
+                ],
+                [
+                  970.0799999999999,
+                  316
+                ]
+              ],
+              "pillRect": {
+                "id": "e3_pill",
+                "kind": "ownership",
+                "x": 938,
+                "y": 257,
+                "w": 62,
+                "h": 22,
+                "text": "45%"
+              },
+              "svg": "<g class=\"ddk-svg-edge\" data-ddk-edge=\"e3\"><path d=\"M 969.0 238.0 L 970.0 310.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><polygon points=\"970.1,316.0 966.3,309.1 973.6,309.0\" fill=\"#1c3d6e\" /><rect x=\"938\" y=\"257\" width=\"62\" height=\"22\" rx=\"11\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1\" /><text x=\"969\" y=\"271.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"650\" fill=\"#1c3d6e\">45%</text></g>"
+            },
+            {
+              "id": "e4",
+              "panel": "right",
+              "from": "platform",
+              "to": "target",
+              "dashed": false,
+              "pctLabel": "100%",
+              "pathPoints": [
+                [
+                  876,
+                  381
+                ],
+                [
+                  876,
+                  442
+                ]
+              ],
+              "pillRect": {
+                "id": "e4_pill",
+                "kind": "ownership",
+                "x": 845,
+                "y": 404,
+                "w": 62,
+                "h": 22,
+                "text": "100%"
+              },
+              "svg": "<g class=\"ddk-svg-edge\" data-ddk-edge=\"e4\"><path d=\"M 876.0 381.0 L 876.0 436.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><polygon points=\"876.0,442.0 872.4,435.0 879.6,435.0\" fill=\"#1c3d6e\" /><rect x=\"845\" y=\"404\" width=\"62\" height=\"22\" rx=\"11\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1\" /><text x=\"876\" y=\"418.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"650\" fill=\"#1c3d6e\">100%</text></g>"
+            }
+          ],
+          "txArrows": [
+            {
+              "id": "s",
+              "panel": "left",
+              "kind": "shares",
+              "group": "shares",
+              "terminated": false,
+              "bidirectional": false,
+              "step": "①",
+              "label": "Success Active 100%股权",
+              "sublabel": "",
+              "pathPoints": [
+                [
+                  195,
+                  201
+                ],
+                [
+                  438,
+                  201
+                ]
+              ],
+              "pillRect": {
+                "id": "s_pill",
+                "kind": "tx",
+                "x": 218,
+                "y": 184,
+                "w": 196,
+                "h": 34,
+                "text": "Success Active 100%股权"
+              },
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"s\"><path d=\"M 195.0 201.0 L 431.0 201.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"195.0\" cy=\"201.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"438.0,201.0 429.5,205.4 429.5,196.6\" fill=\"#1c3d6e\" /><rect x=\"216\" y=\"182\" width=\"200\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"218\" y=\"184\" width=\"196\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><circle cx=\"231\" cy=\"201\" r=\"7.5\" fill=\"#1c3d6e\" /><text x=\"231\" y=\"204.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"243\" y=\"204.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1c3d6e\">Success Active 100%股权</text></g>"
+            },
+            {
+              "id": "m",
+              "panel": "left",
+              "kind": "cash",
+              "group": "cash",
+              "terminated": false,
+              "bidirectional": false,
+              "step": "②",
+              "label": "5.28亿港元 · 交割对价",
+              "sublabel": "",
+              "pathPoints": [
+                [
+                  438,
+                  255
+                ],
+                [
+                  195,
+                  255
+                ]
+              ],
+              "pillRect": {
+                "id": "m_pill",
+                "kind": "tx",
+                "x": 218,
+                "y": 238,
+                "w": 196,
+                "h": 34,
+                "text": "5.28亿港元 · 交割对价"
+              },
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"m\"><path d=\"M 438.0 255.0 L 202.0 255.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"438.0\" cy=\"255.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"195.0,255.0 203.5,250.6 203.5,259.4\" fill=\"#0d654d\" /><rect x=\"216\" y=\"236\" width=\"200\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"218\" y=\"238\" width=\"196\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><circle cx=\"231\" cy=\"255\" r=\"7.5\" fill=\"#0d654d\" /><text x=\"231\" y=\"258.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">2</text><text x=\"243\" y=\"258.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#0d654d\">5.28亿港元 · 交割对价</text></g>"
+            }
+          ]
+        }
+      },
+      "lifecycle": {
+        "start": "2026-08-28",
+        "end": "2026-11-09",
+        "naturalDays": 73
+      }
     }
   ],
   "coverage": {
@@ -117748,6 +118335,20 @@
       "date": "2026-07-03",
       "title": "翌日披露報表",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0703/2026070302491.pdf"
+    },
+    "YS-20260828-01503-2026082804014": {
+      "id": "YS-20260828-01503-2026082804014",
+      "caseId": "HK-01503-20260828-cmc-reit-hung-hom-student-accommodation",
+      "date": "2026-08-28",
+      "title": "订立收购红磡学生公寓的股权协议",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082804014.pdf"
+    },
+    "YS-20261109-01503-2026110900925": {
+      "id": "YS-20261109-01503-2026110900925",
+      "caseId": "HK-01503-20260828-cmc-reit-hung-hom-student-accommodation",
+      "date": "2026-11-09",
+      "title": "完成收购及披露交割对价",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110900925.pdf"
     }
   },
   "issuerLinks": [
