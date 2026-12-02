@@ -53084,12 +53084,26 @@
                 "name": "中國中化控股有限責任公司",
                 "role": "母公司",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=342"
+              },
+              {
+                "name": "中国中化控股有限责任公司",
+                "role": "招股书披露：中化香港为其全资境外投资控股平台",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900023.pdf#page=342"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "272945400.00",
+                "basis": "separate_international_placing",
+                "displayName": "Sinochem Hong Kong (Group) Company Limited",
+                "shares": 6998600,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
             ]
           },
           {
@@ -53166,6 +53180,15 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=343",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "311922000.00",
+                "basis": "separate_international_placing",
+                "displayName": "FIL Investment Management (Hong Kong) Limited",
+                "shares": 7998000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
             ]
           },
           {
@@ -53224,6 +53247,15 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=342",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=343",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "117000000.00",
+                "basis": "separate_international_placing",
+                "displayName": "RBC Global Asset Management (Asia) Limited",
+                "shares": 3000000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
             ]
           },
           {
@@ -53249,12 +53281,36 @@
                 "name": "Gaoyi Entities",
                 "role": "披露投资者组",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6"
+              },
+              {
+                "name": "Perseverance Asset Management International",
+                "role": "披露为新加坡签约管理人的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900023.pdf#page=343"
+              },
+              {
+                "name": "Perseverance Funds",
+                "role": "至多六只基金或独立管理账户；由新加坡管理人代表签约，未单列获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900023.pdf#page=343"
+              },
+              {
+                "name": "上海高毅资产管理合伙企业（有限合伙）",
+                "role": "关联管理机构；与通过华泰实施的高毅掉期认购分别获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900023.pdf#page=343"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "15966600.00",
+                "basis": "separate_international_placing",
+                "displayName": "Perseverance Asset Management International (Singapore) Pte. Ltd.",
+                "shares": 409400,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
             ]
           },
           {
@@ -53292,6 +53348,16 @@
                 "name": "华泰证券股份有限公司",
                 "role": "背对背总回报掉期中介",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=344"
+              },
+              {
+                "name": "高毅管理的基金",
+                "role": "掉期出资及承担全部经济盈亏；披露未列名及拆分",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900023.pdf#page=344"
+              },
+              {
+                "name": "上海高毅投资管理有限公司",
+                "role": "上海高毅的管理合伙人（招股书披露）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900023.pdf#page=345"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
@@ -53299,6 +53365,15 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=344",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "7421700.00",
+                "basis": "separate_international_placing",
+                "displayName": "Huatai Capital Investment Limited（高毅场外掉期）",
+                "shares": 190300,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
             ]
           },
           {
@@ -53336,6 +53411,15 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=7",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=345",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "140400000.00",
+                "basis": "separate_international_placing",
+                "displayName": "Ping An of China Asset Management (Hong Kong) Company Limited",
+                "shares": 3600000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
             ]
           },
           {
@@ -53373,6 +53457,15 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=7",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=345",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "155961000.00",
+                "basis": "separate_international_placing",
+                "displayName": "Dajia Life Insurance Co., Ltd.",
+                "shares": 3999000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
             ]
           },
           {
@@ -53450,6 +53543,15 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=7",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=9",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=346"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "117000000.00",
+                "basis": "separate_international_placing",
+                "displayName": "UBS Asset Management (Singapore) Ltd.",
+                "shares": 3000000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=9"
+              }
             ]
           },
           {
