@@ -45477,7 +45477,18 @@
             "lockupEndDate": "2026-09-23",
             "lockupLastRestrictedDate": "2026-09-22",
             "quantity": 4629600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "国华人寿保险股份有限公司",
+                "role": "全国性股份制寿险公司；基石协议签约主体",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=446"
+              },
+              {
+                "name": "天茂实业集团股份有限公司",
+                "role": "招股书披露持有国华人寿30%或以上股权，由刘益谦最终控制",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=271"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
@@ -45495,11 +45506,37 @@
             "lockupEndDate": "2026-09-23",
             "lockupLastRestrictedDate": "2026-09-22",
             "quantity": 3703600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Harvest International Capital (Secondary Market) Fund SPC",
+                "role": "开曼签约载体，代表其独立投资组合 Harvest Oriental II SP",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=446"
+              },
+              {
+                "name": "Harvest International Capital Management Limited",
+                "role": "签约 SPC 的全部管理股份持有人",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=271"
+              },
+              {
+                "name": "Harvest Global Capital Investments Limited（嘉实国际投资有限公司）",
+                "role": "该投资组合的全权投资管理人；配发另列为基石投资者的紧密联系人",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=271"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
               "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=271"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "displayName": "Harvest Global Capital Investments Limited（嘉实国际投资有限公司）",
+                "basis": "separate_international_placing",
+                "shares": 2000000,
+                "amountHkd": "21600000.00",
+                "relationToCornerstone": "close_associate",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=7"
+              }
             ]
           },
           {
