@@ -29683,7 +29683,18 @@
             "lockupEndDate": "2026-12-17",
             "lockupLastRestrictedDate": "2026-12-16",
             "quantity": 2156800,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "欣旺达财资（香港）有限公司",
+                "role": "基石签约及配发公告所列获配主体",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=376"
+              },
+              {
+                "name": "欣旺达电子股份有限公司（300207）",
+                "role": "签约主体全资母公司；发行人客户",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=207"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6"
@@ -29700,7 +29711,18 @@
             "lockupEndDate": "2026-12-17",
             "lockupLastRestrictedDate": "2026-12-16",
             "quantity": 1280400,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "上海保隆工贸有限公司",
+                "role": "香港隆威国际贸易的全资母公司",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=207"
+              },
+              {
+                "name": "上海保隆汽车科技股份有限公司（603197）",
+                "role": "香港隆威的最终控制方；发行人既有股东",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=207"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6"
@@ -29740,7 +29762,13 @@
             "lockupEndDate": "2026-12-17",
             "lockupLastRestrictedDate": "2026-12-16",
             "quantity": 853600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "David Su Tuong Sing",
+                "role": "Tembusu Limited 的全资股东及控制人",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=207"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6"
@@ -29757,7 +29785,13 @@
             "lockupEndDate": "2026-12-17",
             "lockupLastRestrictedDate": "2026-12-16",
             "quantity": 853600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "阎焱（Andrew Y Yan）",
+                "role": "以个人投资者身份列示；SAIF Partners 管理合伙人",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=208"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6"
@@ -29774,7 +29808,28 @@
             "lockupEndDate": "2026-12-17",
             "lockupLastRestrictedDate": "2026-12-16",
             "quantity": 853600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "RIME Capital Limited",
+                "role": "配发公告所列主体；招股书披露为分隔投资组合公司的全权委托投资管理人",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=208"
+              },
+              {
+                "name": "Sino Opulence Multi-Value Strategy Fund SPC – Stable Growth Fund SP",
+                "role": "招股书披露 RIME 同意促使该子组合认购",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=208"
+              },
+              {
+                "name": "利欧集团股份有限公司（002131）",
+                "role": "招股书披露为该子组合唯一最终实益拥有人",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=208"
+              },
+              {
+                "name": "卓颖",
+                "role": "持有 RIME 64% 股份；分隔投资组合公司的最终控制人",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=208"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6"
@@ -29814,7 +29869,13 @@
             "lockupEndDate": "2026-12-17",
             "lockupLastRestrictedDate": "2026-12-16",
             "quantity": 1633800,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "李锋（Li Feng）",
+                "role": "Chample International Limited 的全资股东及控制人",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900029.pdf#page=208"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0616/2026061601760.pdf#page=6"
