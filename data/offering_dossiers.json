@@ -8925,7 +8925,13 @@
             "lockupEndDate": "2027-06-09",
             "lockupLastRestrictedDate": "2027-06-08",
             "quantity": 1089600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "商汤集团（00020.HK）",
+                "role": "招股书列为 SensePower 的间接全资母公司；亦最终控制现有股东九江优地的普通合伙人及最大有限合伙人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083100010_c.pdf#page=231"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0908/2026090800985.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0908/2026090800985.pdf#page=5"
@@ -8942,7 +8948,28 @@
             "lockupEndDate": "2027-06-09",
             "lockupLastRestrictedDate": "2027-06-08",
             "quantity": 544800,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "58.com Inc.（58同城）",
+                "role": "招股书列为 CYGG 的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083100010_c.pdf#page=231"
+              },
+              {
+                "name": "Quantum Bloom Group Ltd.",
+                "role": "58同城的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083100010_c.pdf#page=231"
+              },
+              {
+                "name": "姚劲波",
+                "role": "间接控制 Quantum Bloom 超过50%的投票权",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083100010_c.pdf#page=231"
+              },
+              {
+                "name": "腾讯控股",
+                "role": "间接控制 Quantum Bloom 超过30%的投票权；持有其30%或以上股本权益",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083100010_c.pdf#page=231"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0908/2026090800985.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0908/2026090800985.pdf#page=5"
