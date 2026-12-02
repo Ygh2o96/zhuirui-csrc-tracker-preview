@@ -23538,6 +23538,26 @@
                 "name": "JSC International Investment Fund SPC-Jingxin SP",
                 "role": "独立投资组合",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800079.pdf#page=213"
+              },
+              {
+                "name": "璟泉京芯（北京）股权投资基金合伙企业（有限合伙）",
+                "role": "间接全资持有 Jingxin SP",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800079.pdf#page=213"
+              },
+              {
+                "name": "璟泉善诚管理咨询（北京）有限公司",
+                "role": "普通合伙人，持 0.25%；由北京金控控制",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800079.pdf#page=213"
+              },
+              {
+                "name": "北京京能绿色能源并购投资基金（有限合伙）",
+                "role": "有限合伙人，持 99.75%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800079.pdf#page=213"
+              },
+              {
+                "name": "北京能源集团有限责任公司",
+                "role": "北京京能绿色能源并购投资基金唯一有限合伙人，持 88%；由北京市国资委全资持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800079.pdf#page=213"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062602599.pdf#page=5",
@@ -36108,6 +36128,26 @@
                 "name": "JSC International Investment Fund SPC-Shenghai SP",
                 "role": "获配独立投资组合",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0504/2026050403728.pdf#page=5"
+              },
+              {
+                "name": "JSC International Investment Fund SPC",
+                "role": "代表 Shenghai SP 签约",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400054_c.pdf#page=228"
+              },
+              {
+                "name": "璟泉亦智二期（北京）股权投资基金合伙企业（有限合伙）",
+                "role": "招股书披露为 Shenghai SP 所属 SPC 的控制方",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400054_c.pdf#page=228"
+              },
+              {
+                "name": "北京屹唐盛海股权投资基金合伙企业（有限合伙）",
+                "role": "璟泉亦智二期唯一有限合伙人，持 99.90%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400054_c.pdf#page=229"
+              },
+              {
+                "name": "璟泉善诚管理咨询（北京）有限公司",
+                "role": "璟泉亦智二期普通合伙人，持 0.10%；最终由北京金控全资持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400054_c.pdf#page=229"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0504/2026050403728.pdf#page=5",
@@ -50452,6 +50492,26 @@
                 "name": "Yongxin II SP",
                 "role": "独立投资组合",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=506"
+              },
+              {
+                "name": "璟泉甬欣镇芯二期（北京）股权投资基金合伙企业（有限合伙）",
+                "role": "持 Yongxin II SP 全部实益权益",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=332"
+              },
+              {
+                "name": "宁波市甬欣基金合伙企业（有限合伙）",
+                "role": "有限合伙人，持约 49.77%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=332"
+              },
+              {
+                "name": "宁波市镇海产业投资发展有限公司",
+                "role": "有限合伙人，持约 49.77%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=332"
+              },
+              {
+                "name": "璟泉善诚管理咨询（北京）有限公司",
+                "role": "普通合伙人，持约 0.47%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=332"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
