@@ -49277,7 +49277,13 @@
             "lockupEndDate": "2027-01-13",
             "lockupLastRestrictedDate": "2027-01-12",
             "quantity": 1152400,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "智谱（02513）",
+                "role": "招股书披露为该认购主体的间接全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=423"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201324.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201324.pdf#page=5",
@@ -49296,7 +49302,23 @@
             "lockupEndDate": "2026-08-13",
             "lockupLastRestrictedDate": "2026-08-12",
             "quantity": 864400,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "無極資本管理有限公司",
+                "role": "招股书列明的基金管理人之一",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=423"
+              },
+              {
+                "name": "Infini Capital Management (ME) Limited",
+                "role": "招股书列明的另一基金管理人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=423"
+              },
+              {
+                "name": "Infini Capital Global",
+                "role": "两家管理人的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=423"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201324.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201324.pdf#page=5"
@@ -49313,7 +49335,23 @@
             "lockupEndDate": "2026-08-13",
             "lockupLastRestrictedDate": "2026-08-12",
             "quantity": 864400,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "GBA Homeland Limited",
+                "role": "Mega Prime 的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=424"
+              },
+              {
+                "name": "Greater Bay Area Homeland Investments Limited",
+                "role": "GBA Homeland Limited 的全资母公司；由十名各持股少于15%的股东共同持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=424"
+              },
+              {
+                "name": "大灣區發展基金管理有限公司",
+                "role": "Mega Prime 认购账户的管理人；由 Greater Bay Area Homeland Investments Limited 全资持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=424"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201324.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201324.pdf#page=5"
