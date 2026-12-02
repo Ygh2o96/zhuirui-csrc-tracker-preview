@@ -50441,7 +50441,23 @@
             "lockupEndDate": "2026-08-10",
             "lockupLastRestrictedDate": "2026-08-09",
             "quantity": 1382600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Jupiter Research Capital (Asia) Limited",
+                "role": "该基金的投资管理人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=334"
+              },
+              {
+                "name": "Jupiter Research Capital Ltd.",
+                "role": "该基金和其投资管理人的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=334"
+              },
+              {
+                "name": "Reverside Consulting Limited／Overture Limited",
+                "role": "各持 Jupiter Research Capital Ltd. 50%；分别由裘慧明、解环宇全资持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=334"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6"
@@ -50458,7 +50474,23 @@
             "lockupEndDate": "2026-08-10",
             "lockupLastRestrictedDate": "2026-08-09",
             "quantity": 1382600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "GX ACCESS",
+                "role": "GRANITE ASIA IX VCC 代表其旗下该子基金签约及获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=334"
+              },
+              {
+                "name": "GraniteX Access Fund I VCC",
+                "role": "GRANITE ASIA IX VCC 的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=334"
+              },
+              {
+                "name": "Granite Asia Capital Pte. Ltd.",
+                "role": "投资管理／顾问；持有 GraniteX Access Fund I VCC 唯一管理股",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=334"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6"
@@ -50503,7 +50535,23 @@
             "lockupEndDate": "2026-08-10",
             "lockupLastRestrictedDate": "2026-08-09",
             "quantity": 1382600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "NonaVerse (Hong Kong) Limited",
+                "role": "代表 NonaVerse Master Fund、Concentration Fund 及 Variable Fund 签约的投资管理人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=335"
+              },
+              {
+                "name": "郭奕锐（Guo Yirui）",
+                "role": "NonaVerse（香港）的全资股东",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=335"
+              },
+              {
+                "name": "叶国富（Ye Guofu）",
+                "role": "在 Concentration Fund 和 Variable Fund 各持超过30%权益；三基金获配未分拆披露",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf#page=335"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6"
