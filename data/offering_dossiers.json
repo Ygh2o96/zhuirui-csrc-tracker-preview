@@ -52881,7 +52881,13 @@
             "lockupEndDate": "2026-08-04",
             "lockupLastRestrictedDate": "2026-08-03",
             "quantity": 2222200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "沈臻宇（Shen Zhenyu）",
+                "role": "签约载体持股 90% 的控股股东；誉衡药业董事长（招股书披露）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0127/2026012700009.pdf#page=269"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020302602.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020302602.pdf#page=5"
@@ -52915,7 +52921,13 @@
             "lockupEndDate": "2026-08-04",
             "lockupLastRestrictedDate": "2026-08-03",
             "quantity": 216400,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "广发证券资产管理（广东）有限公司",
+                "role": "申万宏源证券为本笔基石认购委聘的境内 QDII 服务机构",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020302602.pdf#page=8"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020302602.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020302602.pdf#page=5"
