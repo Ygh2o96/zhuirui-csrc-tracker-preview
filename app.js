@@ -11624,6 +11624,8 @@ const transactionRoles = {
   Valuer_Property: "物业及土地估值师",
   Valuer_Equity: "企业及股权估值师",
   Valuer_Special: "船舶设备估值及专项顾问",
+  Valuer_Mining: "矿业资产估值",
+  Valuer_Biological: "生物资产估值",
   IndependentExpertAU: "澳洲独立专家",
   legal_adviser: "法律顾问",
   "法律顾问": "法律顾问",
@@ -11871,6 +11873,8 @@ function transactionRoleMatches(mandate, roleFilter) {
   if (roleFilter === "Valuer_Property") return ["valuer", "independentexpertau", "trafficconsultant"].includes(rl) && txValuerMatchesSubscope(mandate, "property");
   if (roleFilter === "Valuer_Equity") return ["valuer", "independentexpertau", "trafficconsultant"].includes(rl) && txValuerMatchesSubscope(mandate, "equity");
   if (roleFilter === "Valuer_Special") return ["valuer", "independentexpertau", "trafficconsultant"].includes(rl) && txValuerMatchesSubscope(mandate, "special");
+  if (roleFilter === "Valuer_Mining") return rl === "valuer" && txValuerMatchesSubscope(mandate, "mining");
+  if (roleFilter === "Valuer_Biological") return rl === "valuer" && txValuerMatchesSubscope(mandate, "biological");
   if (roleFilter === "Accountant") return ["accountant", "reporting_accountant", "auditor", "税务顾问"].includes(rl);
   if (roleFilter === "Legal") return ["legal", "legal_adviser", "legal_advisor", "法律顾问", "律师", "律所"].includes(rl);
   return raw === roleFilter;
@@ -12009,6 +12013,8 @@ function txValuerMatchesSubscope(mandate, scope) {
   if (!scope || scope === "all") return true;
   const svc = String(mandate?.service || "").toLowerCase();
   const rl = String(mandate?.role || "").toLowerCase();
+  if (scope === "mining") return rl === "valuer" && svc === "mineral_asset_valuation";
+  if (scope === "biological") return rl === "valuer" && svc === "biological_asset_valuation";
   if (scope === "property") return /property_valuation|物业|地产|土地|不动产/.test(svc);
   if (scope === "equity") return /equity_valuation|business_valuation|business_equity_valuation|full_equity_valuation|creditor_rights_valuation|sse_review_response|股权|企业|减资|债权/.test(svc);
   if (scope === "special") return /vessel_valuation|australian_scheme_expert|traffic_toll_forecast|船舶|设备|交通|独立专家/.test(svc) || ["independentexpertau", "trafficconsultant"].includes(rl);
@@ -12020,7 +12026,9 @@ function txValuerSpecialtyTag(mandates) {
   for (const m of mandates) {
     const s = String(m.service || "").toLowerCase();
     const r = String(m.role || "").toLowerCase();
-    if (/property_valuation|物业|土地/.test(s)) add("物业");
+    if (r === "valuer" && s === "mineral_asset_valuation") add("矿业");
+    else if (r === "valuer" && s === "biological_asset_valuation") add("生物资产");
+    else if (/property_valuation|物业|土地/.test(s)) add("物业");
     else if (/vessel_valuation|船舶/.test(s)) add("船舶");
     else if (/设备/.test(s)) add("设备");
     else if (r === "independentexpertau" || /australian/.test(s)) add("独立专家");
@@ -12678,7 +12686,10 @@ function renderTransactionSummaryStrip(all, compare, row){
      : null
  );
  const ifaList=collectLane("IFA",null);
- const valuerList=collectLane("Valuer_All",m=>txValuerMatchesSubscope(m,txValuerLaneScope));
+ const allValuerEntries=collectLane("Valuer_All",null);
+ const specialistValuerScopes=[["mining","矿业"],["biological","生物资产"]].filter(([k])=>allValuerEntries.some(entry=>entry.mandates.some(m=>txValuerMatchesSubscope(m,k))));
+ if (["mining","biological"].includes(txValuerLaneScope)&&!specialistValuerScopes.some(([k])=>k===txValuerLaneScope))txValuerLaneScope="all";
+ const valuerList=txValuerLaneScope==="all"?allValuerEntries:collectLane("Valuer_All",m=>txValuerMatchesSubscope(m,txValuerLaneScope));
  const acctList=collectLane("Accountant",null);
  const legalList=collectLane("Legal",null);
  const renderLaneChip=(entry,rolePick,tagText,rank)=>{
@@ -12693,6 +12704,8 @@ function renderTransactionSummaryStrip(all, compare, row){
   if(txValuerLaneScope==="property")return "Valuer_Property";
   if(txValuerLaneScope==="equity")return "Valuer_Equity";
   if(txValuerLaneScope==="special")return "Valuer_Special";
+  if(txValuerLaneScope==="mining")return "Valuer_Mining";
+  if(txValuerLaneScope==="biological")return "Valuer_Biological";
   const rls=[...entry.roles];
   if(rls.length===1&&rls[0]==="IndependentExpertAU")return "IndependentExpertAU";
   if(rls.length===1&&rls[0]==="TrafficConsultant")return "TrafficConsultant";
@@ -12769,6 +12782,7 @@ function renderTransactionSummaryStrip(all, compare, row){
       <button type="button" class="tx-lane-scope-btn${txValuerLaneScope==="property"?" is-active":""}" data-tx-valuer-scope="property" aria-pressed="${txValuerLaneScope==="property"}">物业</button>
       <button type="button" class="tx-lane-scope-btn${txValuerLaneScope==="equity"?" is-active":""}" data-tx-valuer-scope="equity" aria-pressed="${txValuerLaneScope==="equity"}">股权</button>
       <button type="button" class="tx-lane-scope-btn${txValuerLaneScope==="special"?" is-active":""}" data-tx-valuer-scope="special" aria-pressed="${txValuerLaneScope==="special"}">船舶专项</button>
+      ${specialistValuerScopes.map(([k,label])=>`<button type="button" class="tx-lane-scope-btn${txValuerLaneScope===k?" is-active":""}" data-tx-valuer-scope="${k}" aria-pressed="${txValuerLaneScope===k}">${label}</button>`).join("")}
      </div>
     </div>
     <div class="tx-advisor-pills">${showLane("valuer",valuerList,(e,rk)=>renderLaneChip(e,valuerRoleFor(e),txValuerLaneScope==="all"?txValuerSpecialtyTag(e.mandates):"",rk),"当前细分暂无")}</div>
