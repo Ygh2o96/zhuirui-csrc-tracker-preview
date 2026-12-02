@@ -18391,8 +18391,8 @@
               },
               {
                 "name": "Kingboard Holdings Limited（建滔集團）",
-                "role": "獲配載體全資母公司，港股00148",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000041.pdf#page=257"
+                "role": "獲配載體間接全資母公司，港股00148",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700295.pdf#page=6"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070801372.pdf#page=6",
@@ -38154,7 +38154,7 @@
             "relationships": [
               {
                 "name": "Kingboard Holdings Limited",
-                "role": "直接母公司",
+                "role": "集团母公司",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf#page=276"
               }
             ],
