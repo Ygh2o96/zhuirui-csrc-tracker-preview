@@ -6968,14 +6968,30 @@ function computeCornerstoneProfilesRaw(coverage = eligibleCornerstoneCoverage())
       const classes=members.map(cornerstoneAllocationIdentity);
       const entity=classes[0]&&classes.every(x=>x?.id===classes[0].id)?classes[0]:null;
       const [archetype,archetypeLabel]=entity?[entity.type,entity.label]:cornerstoneFallbackClass(members);
-      const searchNames=[group.name,...(entity?.names||[]),...(entity?.displayAliases||[])];
-      profiles.push({id,aliases:[group.id,...group.aliases.map(a=>a.id)],name:group.name,searchNames,entity,roleLabel:group.roleLabel,archetype,archetypeLabel,channel:'基石最终配售',profile:relations.slice(0,2).map(r=>`${r.role}：${r.name}`).join(' · '),ownership:'',ranking:null,
+      const isChinaSouthern=members.length===1
+        && members[0].id==="offering:06082:2025-12-22:cornerstone:19"
+        && members[0].legalNames?.includes("China Southern Asset Management Co., Ltd.");
+      const displayName=isChinaSouthern?"南方基金":group.name;
+      const searchNames=[...(isChinaSouthern?[displayName]:[]),group.name,...(entity?.names||[]),...(entity?.displayAliases||[])];
+      profiles.push({id,aliases:[group.id,...group.aliases.map(a=>a.id)],name:displayName,searchNames,entity,roleLabel:group.roleLabel,archetype,archetypeLabel,channel:'基石最终配售',profile:relations.slice(0,2).map(r=>`${r.role}：${r.name}`).join(' · '),ownership:'',ranking:null,
         signatories:names.map(name=>({id:name,name,shortName:name,type:'法律认购名',capacity:'',currency:'HKD',amount:null,manager:''})),
         allocations:members,allocationIds:group.allocationIds,relationships:relations,currency:'HKD',commitmentAmount:amount,commitmentText:`${offeringNumber(quantity)} ${cornerstoneUnit(offer.unit)} · ${formatChineseUnitAmount(amount,'HKD')}`,
         deals:[{roundId:offer.roundId,code:offer.code,issuer:offer.issuer,status:'listed',statusLabel:'已挂牌上市',date:offer.listingDate,cents:Math.round(amount*100),offeredQuantity:offer.offeredQuantity,commitmentText:formatChineseUnitAmount(amount,'HKD'),rawCommitment:`按最终发售价折算 · ${offeringNumber(quantity)} ${cornerstoneUnit(offer.unit)}`,shares:offer.unit==='HDR'?null:quantity,units:quantity,unit:offer.unit,ratioText:offer.offeredQuantity?`${offeringNumber(quantity/offer.offeredQuantity*100,2)}% 发售${offer.unit==='HDR'?' HDR':'股'}`:'',roleTag:'基石获配',sponsors:sponsorList}],coSponsors:sponsorList,sources:src.map(url=>({label:`${offer.issuer} ${url.includes('#page=')?'p.'+url.split('#page=')[1]:'披露原件'}`,url}))});
     }
   }
-  return cornerstoneSortProfiles(cornerstoneMergeProfiles(profiles));
+  const merged=cornerstoneMergeProfiles(profiles);
+  const gf=merged.find(p=>p.id==="cs:institution:gf-fund");
+  const planned=merged.find(p=>p.id==="cs:gf"&&p.deals.length===1
+    &&p.deals[0].roundId==="offering:00054:2026-10-30"&&p.deals[0].status==="paused"
+    &&p.signatories.some(s=>s.name==="GF Fund Management Co., Ltd.")
+    &&p.signatories.some(s=>s.name==="GF International Investment Management Limited"));
+  if(!gf||!planned||gf.deals.some(d=>d.roundId===planned.deals[0].roundId))return cornerstoneSortProfiles(merged);
+  const deal={...planned.deals[0],roleTag:"拟认购："+planned.signatories.map(s=>s.name).join(" / "),
+    source:planned.sources[0]?.url};
+  return cornerstoneSortProfiles(merged.filter(p=>p!==planned).map(p=>p===gf?{
+    ...gf,aliases:[...new Set([...gf.aliases,planned.id])],deals:[...gf.deals,deal],
+    sources:cornerstoneUniq([...gf.sources,...planned.sources],s=>s.url)
+  }:p));
 }
 
 
@@ -7042,6 +7058,12 @@ function csDealAmounts(p, d) {
     return { hkd: p.commitmentAmount, usd: p.commitmentAmount / CS_HKD_PER_USD };
   }
   return { hkd: null, usd: null };
+}
+
+function csProfileDealCount(p) {
+  const listed=p.deals.filter(d=>d.status==="listed").length;
+  const pending=p.deals.filter(d=>d.status==="paused").length;
+  return listed&&pending?`${listed} 宗已获配 · ${pending} 宗未交割`:"";
 }
 
 function csProfileTicketMetrics(p) {
@@ -8620,7 +8642,7 @@ function renderCornerstones() {
         const allocMatch = (activeProfile.allocations || []).filter((a) => a.id.startsWith(`${deal.roundId}:`));
         const labelTxt = allocMatch.length ? allocMatch.map((a) => a.label).join(" / ") : deal.roleTag;
         channelCellHtml = `<span class="cs-chan-detail">${escapeHtml(labelTxt || "基石获配")}</span>${deal.ratioText ? `<small>${escapeHtml(deal.ratioText)}</small>` : ""}`;
-        const firstSrc = allocMatch[0]?.source || activeProfile.sources?.[0]?.url || "";
+        const firstSrc = allocMatch[0]?.source || deal.source || activeProfile.sources?.[0]?.url || "";
         sourceCellHtml = firstSrc ? feeRosterSource(firstSrc, "原件 ↗") : "—";
       }
 
@@ -8677,7 +8699,8 @@ function renderCornerstones() {
     }).join("");
 
     const kpiTotalMain = tm.totalUsd ? formatCsUsd(tm.totalUsd) : activeProfile.commitmentText;
-    const kpiTotalSub = tm.totalHkd ? `${formatChineseUnitAmount(tm.totalHkd, "HKD")} · 共 ${activeProfile.deals.length} 宗项目` : `共 ${activeProfile.deals.length} 宗项目`;
+    const portfolioCount = csProfileDealCount(activeProfile) || `共 ${activeProfile.deals.length} 宗项目`;
+    const kpiTotalSub = tm.totalHkd ? `${formatChineseUnitAmount(tm.totalHkd, "HKD")} · ${portfolioCount}` : portfolioCount;
     const kpiTicketMain = tm.medianUsd ? (tm.n >= 2 ? `中位 ${formatCsUsd(tm.medianUsd)}` : formatCsUsd(tm.medianUsd)) : "—";
     const kpiTicketSub = tm.n >= 2
       ? `下限 ${formatCsUsd(tm.minUsd)} · 上限 ${formatCsUsd(tm.maxUsd)}`
@@ -8888,7 +8911,7 @@ function renderCornerstones() {
       : (p.ownership ? `<span class="cs-spv-nest">${escapeHtml(p.ownership)}</span>` : "");
 
     const dealCountBadge = p.deals.length >= 2
-      ? `<span class="cs-deal-count-pill is-multi">共 ${p.deals.length} 宗</span>`
+      ? `<span class="cs-deal-count-pill is-multi">${csProfileDealCount(p) || `共 ${p.deals.length} 宗`}</span>`
       : `<span class="cs-deal-count-pill">单项目</span>`;
     const extraDealsHint = p.deals.length >= 2
       ? `及 ${p.deals.slice(1, 3).map((d) => d.issuer).join("、")}${p.deals.length > 3 ? ` 等` : ""}`
