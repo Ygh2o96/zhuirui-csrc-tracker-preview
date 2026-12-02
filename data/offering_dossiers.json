@@ -792,7 +792,33 @@
             "lockupEndDate": "2027-05-10",
             "lockupLastRestrictedDate": "2027-05-09",
             "quantity": 151625,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "江苏省内政府机构",
+                "role": "招股书列为最终控制方；四家披露的国资股东合计持股66.77%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000023.pdf#page=235"
+              },
+              {
+                "name": "苏州工业园区国有资本投资运营控股有限公司",
+                "role": "披露股东，持股28.31%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000023.pdf#page=234"
+              },
+              {
+                "name": "苏州市基础设施投资管理有限公司",
+                "role": "披露股东，持股23.08%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000023.pdf#page=235"
+              },
+              {
+                "name": "苏州苏高新集团有限公司",
+                "role": "披露股东，持股7.69%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000023.pdf#page=235"
+              },
+              {
+                "name": "江苏省国信集团有限公司",
+                "role": "披露股东，持股7.69%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000023.pdf#page=235"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110901211.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110901211.pdf#page=6"
@@ -2732,7 +2758,7 @@
             "id": "offering:02636:2026-10-07:cornerstone:5",
             "label": "Millennium",
             "legalNames": [
-              "Millennium ICSA"
+              "Integrated Core Strategies (Asia) Pte. Ltd."
             ],
             "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1014/2026101401159.pdf#page=11",
             "lockupEndDate": "2027-04-15",
@@ -2747,7 +2773,8 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1014/2026101401159.pdf#page=6",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1014/2026101401159.pdf#page=6"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1014/2026101401159.pdf#page=6",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100700007.pdf#page=225"
             ]
           },
           {
@@ -32048,7 +32075,18 @@
             "lockupEndDate": "2026-11-29",
             "lockupLastRestrictedDate": "2026-11-28",
             "quantity": 1665450,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Jump Trading Group",
+                "role": "招股书列为该新加坡区域投资实体所属集团；本笔为自营投资",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=275"
+              },
+              {
+                "name": "两项可撤销信托",
+                "role": "招股书披露为认购主体的控制方，未列信托名称",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=275"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052802543.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052802543.pdf#page=6"
@@ -32111,7 +32149,18 @@
             "lockupEndDate": "2026-11-29",
             "lockupLastRestrictedDate": "2026-11-28",
             "quantity": 832650,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "CJ Wang Family Office",
+                "role": "Colloway 为其全球投资载体之一",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=276"
+              },
+              {
+                "name": "王旭宁",
+                "role": "Colloway 的全资持有人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=276"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052802543.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052802543.pdf#page=6"
