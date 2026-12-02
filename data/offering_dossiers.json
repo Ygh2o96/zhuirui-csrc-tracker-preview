@@ -53074,7 +53074,48 @@
             "lockupEndDate": "2026-08-06",
             "lockupLastRestrictedDate": "2026-08-05",
             "quantity": 727200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Health Vision Hong Kong Limited",
+                "role": "基石签约及获配主体；医疗健康领域投资控股",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/12004033/2026012900062_c.pdf#page=443"
+              },
+              {
+                "name": "Weimob Global Limited",
+                "role": "直接股东，持有 Health Vision 35.23%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/12004033/2026012900062_c.pdf#page=443"
+              },
+              {
+                "name": "StarSpark Tech H.K. Limited",
+                "role": "直接股东，持有 Health Vision 35.23%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/12004033/2026012900062_c.pdf#page=443"
+              },
+              {
+                "name": "Kuro Technology (Hong Kong) Co., Limited",
+                "role": "直接股东，持有 Health Vision 29.55%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/12004033/2026012900062_c.pdf#page=443"
+              },
+              {
+                "name": "微盟集团（02013）",
+                "role": "Weimob Global 的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/12004033/2026012900062_c.pdf#page=444"
+              },
+              {
+                "name": "手回集团（02621）",
+                "role": "StarSpark 的最终所有人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/12004033/2026012900062_c.pdf#page=444"
+              },
+              {
+                "name": "广州库洛科技有限公司",
+                "role": "Kuro Technology (Hong Kong) 的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/12004033/2026012900062_c.pdf#page=444"
+              },
+              {
+                "name": "腾讯控股（00700）",
+                "role": "招股书披露最终持有广州库洛约 51.4% 股权",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/12004033/2026012900062_c.pdf#page=444"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020501800.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020501800.pdf#page=6"
@@ -53114,7 +53155,18 @@
             "lockupEndDate": "2026-08-06",
             "lockupLastRestrictedDate": "2026-08-05",
             "quantity": 257750,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "明略科技（02718）",
+                "role": "招股书列示的基石投资者及签约方；发行人的 AI 应用供应商",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/12004033/2026012900062_c.pdf#page=444"
+              },
+              {
+                "name": "富途证券国际（香港）有限公司",
+                "role": "基石投资协议另一签约方；配发公告所列获配者为明略科技",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/12004033/2026012900062_c.pdf#page=668"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020501800.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020501800.pdf#page=6"
