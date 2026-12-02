@@ -10287,7 +10287,8 @@ function renderMetrics() {
  // Lock axisMax against full-sample baseline when filtered so watermark comparison shares identical scale
  const filteredRawMax=Math.max(30,allP75||0,...groups.flatMap(g=>[g.p75||0,...(g.pts||[])]));
  const rawMax=isFiltered?Math.max(baseline.rawMax,filteredRawMax,(totalN>0&&totalN<=5?Math.max(...wait,0):0)):filteredRawMax;
- const step=p0NiceStep(rawMax),axisMax=step*3,scalePct=84;
+ const isCompactViewport=typeof globalThis.innerWidth==='number'&&globalThis.innerWidth<=640;
+ const step=p0NiceStep(rawMax),axisMax=step*3,scalePct=isCompactViewport?68:78;
  const pos=v=>Math.min(scalePct,Math.max(0,v/axisMax*scalePct));
  const basisText=state.dayCountMode==='business'?'工作日':'自然日';
 
@@ -10449,27 +10450,26 @@ function renderMetrics() {
   const cmpHtml=buildCompareSuffix(n>0?mid:null,pts,ref,monthKey);
   if(n>=5){
    const leftVal=pos(p25),widthVal=Math.max(1.2,pos(p75)-pos(p25));
-   const maxRight=isFiltered&&ref?.p75!=null?Math.max(pos(p75),pos(ref.mid)):pos(p75);
-   const labelLeft=Math.min(82,maxRight+1.5);
-   return `${ghostHtml}<i class="cohort-iqr" style="left:${leftVal}%;width:${widthVal}%"></i><i class="cohort-median" style="left:${pos(mid)}%"></i><i class="cohort-val-pad" aria-hidden="true" style="flex:0 9999 ${labelLeft}%"></i><b class="cohort-inline-val">${formatDayValue(mid)}d${cmpHtml}</b>`;
+   const anchorPct=Math.max(leftVal+widthVal,pos(mid),...(isFiltered&&ref?.mid!=null?[pos(ref.mid)]:[]));
+   return `${ghostHtml}<i class="cohort-iqr" style="left:${leftVal}%;width:${widthVal}%"></i><i class="cohort-median" style="left:${pos(mid)}%"></i><i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 7px)"></i><b class="cohort-inline-val">${formatDayValue(mid)}d${cmpHtml}</b>`;
   }
   if(n>0){
    const maxDot=Math.max(...(pts||[mid||0]),...(isFiltered&&ref?.mid!=null?[ref.mid]:[]));
-   const labelLeft=Math.min(82,pos(maxDot)+2);
-   return `${ghostHtml}${(pts||[]).map(d=>`<i class="cohort-dot" style="left:${pos(d)}%" title="办结个案 ${formatDayValue(d)}d"></i>`).join('')}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 9999 ${labelLeft}%"></i><b class="cohort-inline-val is-small-n">${formatDayValue(mid)}d${cmpHtml}</b>`;
+   const anchorPct=pos(maxDot);
+   return `${ghostHtml}${(pts||[]).map(d=>`<i class="cohort-dot" style="left:${pos(d)}%" title="办结个案 ${formatDayValue(d)}d"></i>`).join('')}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 8px)"></i><b class="cohort-inline-val is-small-n">${formatDayValue(mid)}d${cmpHtml}</b>`;
   }
   const mWaits=monthKey?waitByMonth.get(monthKey):null;
   if(mWaits?.length){
    const wDays=mWaits.map(x=>x.entry.days);
    const wMax=Math.max(...wDays,...(ref?.mid!=null?[ref.mid]:[]));
-   const labelLeft=Math.min(82,pos(wMax)+2.2);
+   const anchorPct=pos(wMax);
    const wMid=p0Quantile(wDays,0.5);
    const vsTxt=ref?.mid!=null?` <em class="cohort-wm-inline">/ 同批办结中位 ${formatDayValue(ref.mid)}d</em>`:'';
-   return `${ghostHtml}${mWaits.map(w=>`<i class="cohort-wait-diamond" style="left:${pos(w.entry.days)}%" title="${escapeHtml(statRecordLabel(w.record))}：在途已等 ${formatDayValue(w.entry.days)}d"></i>`).join('')}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 9999 ${labelLeft}%"></i><b class="cohort-inline-val is-waiting-focus">在途 ${formatDayValue(wMid)}d${vsTxt}</b>`;
+   return `${ghostHtml}${mWaits.map(w=>`<i class="cohort-wait-diamond" style="left:${pos(w.entry.days)}%" title="${escapeHtml(statRecordLabel(w.record))}：在途已等 ${formatDayValue(w.entry.days)}d"></i>`).join('')}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 8px)"></i><b class="cohort-inline-val is-waiting-focus">在途 ${formatDayValue(wMid)}d${vsTxt}</b>`;
   }
   if(isFiltered&&ref?.mid!=null){
-   const labelLeft=Math.min(82,pos(ref.p75??ref.mid)+1.6);
-   return `${ghostHtml}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 9999 ${labelLeft}%"></i><b class="cohort-inline-val is-ghost-only">尚无办结 <em class="cohort-wm-inline">/ 全样本 ${formatDayValue(ref.mid)}d</em></b>`;
+   const anchorPct=pos(ref.p75??ref.mid);
+   return `${ghostHtml}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 7px)"></i><b class="cohort-inline-val is-ghost-only">尚无办结 <em class="cohort-wm-inline">/ 全样本 ${formatDayValue(ref.mid)}d</em></b>`;
   }
   return '<span class="cohort-none-label">尚无办结</span>';
  };
