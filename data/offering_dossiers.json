@@ -16579,7 +16579,13 @@
             "lockupEndDate": "2027-01-09",
             "lockupLastRestrictedDate": "2027-01-08",
             "quantity": 309300,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Wang Ruxian",
+                "role": "招股书披露为认购主体的最终全权控制人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=273"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070801234.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070801234.pdf#page=6"
@@ -28926,7 +28932,23 @@
             "lockupEndDate": "2026-12-24",
             "lockupLastRestrictedDate": "2026-12-23",
             "quantity": 430400,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "顺鸣资本有限公司",
+                "role": "配发公告简称对应的招股书签约主体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500009.pdf#page=241"
+              },
+              {
+                "name": "香港凤鸣投资管理有限公司",
+                "role": "直接持有顺鸣资本40%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500009.pdf#page=241"
+              },
+              {
+                "name": "蔡少伟",
+                "role": "持有香港凤鸣投资管理55%并最终控制该公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500009.pdf#page=241"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0623/2026062301227.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0623/2026062301227.pdf#page=5",
@@ -30743,7 +30765,13 @@
             "lockupEndDate": "2026-12-05",
             "lockupLastRestrictedDate": "2026-12-04",
             "quantity": 163000,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "张国锋",
+                "role": "招股书列为认购主体的最终实益拥有人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052800023.pdf#page=266"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0604/2026060402923.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0604/2026060402923.pdf#page=5",
@@ -53792,7 +53820,18 @@
             "lockupEndDate": "2026-08-04",
             "lockupLastRestrictedDate": "2026-08-03",
             "quantity": 498000,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "于新伟",
+                "role": "招股书披露持有认购主体51%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0127/2026012700009.pdf#page=269"
+              },
+              {
+                "name": "董华",
+                "role": "招股书披露持有认购主体49%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0127/2026012700009.pdf#page=269"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020302602.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020302602.pdf#page=5"
