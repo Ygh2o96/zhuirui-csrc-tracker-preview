@@ -11623,13 +11623,18 @@ ul.offering-cornerstone-members li p {
 .footer-legal-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 24px;
+  gap: 10px 28px;
 }
 
 .footer-legal-col {
   margin: 0;
   min-width: 0;
-  text-align: left;
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .footer-legal-col strong {
