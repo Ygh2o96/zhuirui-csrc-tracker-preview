@@ -45841,7 +45841,18 @@
             "lockupEndDate": "2026-09-23",
             "lockupLastRestrictedDate": "2026-09-22",
             "quantity": 2777600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "戴婉琴",
+                "role": "个人认购方",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=272"
+              },
+              {
+                "name": "宁波港德创新电子有限公司",
+                "role": "戴婉琴任首席执行官；该公司是发行人芯片经销商，未列为认购方",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=272"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
@@ -45859,7 +45870,13 @@
             "lockupEndDate": "2026-09-23",
             "lockupLastRestrictedDate": "2026-09-22",
             "quantity": 925800,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "安江波",
+                "role": "个人认购方",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=272"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
@@ -45877,7 +45894,13 @@
             "lockupEndDate": "2026-09-23",
             "lockupLastRestrictedDate": "2026-09-22",
             "quantity": 925800,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "欣旺达电子股份有限公司（300207.SZ）",
+                "role": "招股书列为欣旺达财资（香港）全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=272"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
@@ -47876,7 +47899,13 @@
             "lockupEndDate": "2026-09-09",
             "lockupLastRestrictedDate": "2026-09-08",
             "quantity": 328900,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "何茂灵",
+                "role": "个人认购方",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf#page=283"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0306/2026030601575.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0306/2026030601575.pdf#page=5",
@@ -47904,7 +47933,13 @@
             "lockupEndDate": "2026-09-09",
             "lockupLastRestrictedDate": "2026-09-08",
             "quantity": 328900,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "罗杰",
+                "role": "个人认购方",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf#page=283"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0306/2026030601575.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0306/2026030601575.pdf#page=5",
