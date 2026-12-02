@@ -335,7 +335,7 @@ button:disabled {
 .nav-item {
   display: inline-flex;
   align-items: center;
-  padding: 0 10px;
+  padding: 0 9px;
   font-size: 13px;
   font-weight: 500;
   color: var(--muted);
@@ -12690,3 +12690,1969 @@ ul.offering-cornerstone-members li p {
   color: var(--subtle);
   letter-spacing: 0.01em;
 }
+
+/* ==========================================================================
+   ECM Institutional Peer-Track Chips, Niche Subtitles & AI Drilldown Strip
+   ========================================================================== */
+.dir-cell-industry {
+  min-width: 156px;
+  max-width: 236px;
+}
+
+.industry-cell {
+  min-width: 144px;
+  max-width: 206px;
+}
+
+.ecm-track-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ecm-track-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.45;
+  max-width: 175px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease;
+}
+
+.ecm-track-chip.is-primary {
+  background: var(--st-info-bg);
+  border-color: var(--st-info-bd);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ecm-track-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ecm-track-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 620;
+}
+
+.ecm-track-chip.is-inline {
+  padding: 0 5px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  vertical-align: baseline;
+}
+
+.ecm-niche-sub {
+  margin-top: 3px;
+  font-size: 10.5px;
+  line-height: 1.38;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.detail-ecm-niche {
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.detail-atlas-jump {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 110ms ease, border-color 110ms ease;
+}
+
+.detail-atlas-jump:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.detail-csrc-meta {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--subtle);
+  line-height: 1.4;
+}
+
+.meta-strip-lead {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.active-track-banner {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+.active-track-clear {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.active-track-clear:hover {
+  opacity: 0.9;
+}
+
+.meta-atlas-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.meta-atlas-link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fee-active-track-row {
+  margin: 6px 0 2px;
+}
+
+.ai-drilldown-strip {
+  margin: 8px 0 10px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-drilldown-row,
+.ai-drilldown-cross {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.ai-drilldown-cross {
+  padding-top: 6px;
+  border-top: 1px dashed var(--soft-line);
+}
+
+.ai-drilldown-kicker {
+  font-size: 11px;
+  font-weight: 680;
+  color: var(--accent);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.ai-drilldown-kicker.is-muted {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ai-drilldown-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ai-facet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease;
+}
+
+.ai-facet-chip em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.ai-facet-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ai-facet-chip.is-root {
+  border-color: var(--st-info-bd);
+  background: var(--st-info-bg);
+  color: var(--accent);
+  font-weight: 620;
+}
+
+.ai-facet-chip.is-cross {
+  background: #fcfcfa;
+  border-style: dashed;
+}
+
+.ai-facet-chip.is-compact {
+  padding: 1px 6px;
+  font-size: 10.5px;
+  border-color: #d6d3cd;
+  background: #f7f5f0;
+  color: #5b4636;
+}
+
+.ai-facet-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  border-style: solid;
+  color: #ffffff;
+  font-weight: 620;
+}
+
+.ai-facet-chip.is-active em {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ai-facet-chip.is-zero {
+  opacity: 0.55;
+}
+
+.ai-drilldown-atlas-btn {
+  margin-left: auto;
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 620;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ai-drilldown-atlas-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+#globalSearchResults .gs-track-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  border-bottom: 1px solid var(--soft-line);
+}
+
+#globalSearchResults .gs-track-row .gs-track-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-bottom: 0;
+}
+
+#globalSearchResults .gs-track-row .gs-track-atlas {
+  flex: none;
+  width: auto;
+  align-self: center;
+  margin-right: 10px;
+  padding: 3px 8px;
+  border: 1px solid var(--accent-border);
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 620;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#globalSearchResults .gs-track-row .gs-track-atlas:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+#globalSearchResults .gs-kind.is-track {
+  background: var(--st-info-bg);
+  border-color: var(--st-info-bd);
+  color: var(--accent);
+}
+
+#globalSearchResults .gs-kind.is-ai-facet {
+  background: #f5efe6;
+  border-color: #dfd2be;
+  color: #6b4c1e;
+}
+
+@media (max-width: 760px) {
+  .dir-cell-industry,
+  .industry-cell {
+    min-width: 0;
+    max-width: none;
+  }
+
+  .ecm-track-chip {
+    max-width: 100%;
+  }
+
+  .ai-drilldown-strip {
+    padding: 8px 9px;
+  }
+
+  .ai-drilldown-atlas-btn {
+    margin-left: 0;
+  }
+}
+
+/* === BEGIN YINGSIGHT_SECTOR_ATLAS_CSS === */
+/* ==========================================================================
+   YingSight 追瑞 — Flagship Sector Atlas & Market Style Rotation Workbench
+   Strict scope: EVERY selector is rooted under .sector-atlas-view (zero leak).
+   Design language: mineral-matte editorial paper (#fcfcfa / #f5f5f1),
+   1px crisp hairlines, tabular numerals, zero neon, restrained navy accent.
+   ========================================================================== */
+
+.sector-atlas-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sector-atlas-view * {
+  box-sizing: border-box;
+}
+
+/* 9-Pillar Mineral-Matte Editorial Palette */
+.sector-atlas-view .sa-p-tmt_semi_hw { background: #1d3550; }
+.sector-atlas-view .sa-p-ai_native { background: #2e587a; }
+.sector-atlas-view .sa-p-robotics_auto_mfg { background: #366b6b; }
+.sector-atlas-view .sa-p-new_energy_materials { background: #527a66; }
+.sector-atlas-view .sa-p-healthcare_biotech { background: #78536a; }
+.sector-atlas-view .sa-p-consumer_retail_media { background: #b37e42; }
+.sector-atlas-view .sa-p-software_ent_cloud { background: #5c748a; }
+.sector-atlas-view .sa-p-fin_logistics_re { background: #8f6253; }
+.sector-atlas-view .sa-p-resources_util_infra { background: #787166; }
+
+/* Shell Cards */
+.sector-atlas-view .sa-panel {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: var(--radius-md, 6px);
+  padding: 13px 16px 15px;
+  contain: layout style;
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-loading {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--muted, #5b6673);
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   1. Top Flagship Visualization: IPO Sector Style & Regime Synoptic Front
+   ========================================================================== */
+.sector-atlas-view .sa-syn-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.sector-atlas-view .sa-syn-panel.is-collapsed .sa-syn-topbar {
+  margin-bottom: 0;
+}
+
+.sector-atlas-view .sa-syn-panel.is-collapsed .sa-syn-body {
+  display: none;
+}
+
+.sector-atlas-view .sa-syn-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-syn-title-group h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 720;
+  color: var(--ink, #0f172a);
+  letter-spacing: -0.01em;
+}
+
+.sector-atlas-view .sa-syn-kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--subtle, #86919e);
+}
+
+.sector-atlas-view .sa-syn-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sector-atlas-view .sa-seg-group {
+  display: inline-flex;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fafaf7;
+}
+
+.sector-atlas-view .sa-seg-btn {
+  border: 0;
+  border-right: 1px solid var(--soft-line, #edf0f3);
+  background: transparent;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 560;
+  color: var(--muted, #5b6673);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+.sector-atlas-view .sa-seg-btn:last-child {
+  border-right: 0;
+}
+
+.sector-atlas-view .sa-seg-btn:hover {
+  color: var(--ink, #0f172a);
+  background: var(--bg-hover, #f4f7fa);
+}
+
+.sector-atlas-view .sa-seg-btn.is-active {
+  background: var(--ink, #0f172a);
+  color: #ffffff;
+  font-weight: 660;
+}
+
+.sector-atlas-view .sa-ghost-btn {
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 4px;
+  background: #fafaf7;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 580;
+  color: var(--ink-2, #334155);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-ghost-btn:hover {
+  border-color: var(--accent-border, rgba(15, 61, 94, 0.28));
+  color: var(--accent, #0f3d5e);
+  background: var(--bg-hover, #f4f7fa);
+}
+
+/* SVG Paper Stage */
+.sector-atlas-view .sa-syn-stage {
+  position: relative;
+  border: 1px solid var(--soft-line, #edf0f3);
+  border-radius: 4px;
+  background: #fcfcfa;
+  padding: 8px 10px 6px;
+  margin-bottom: 8px;
+}
+
+.sector-atlas-view .sa-syn-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.sector-atlas-view .sa-syn-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.sector-atlas-view .sa-syn-band {
+  cursor: pointer;
+  transition: opacity 150ms ease, filter 150ms ease;
+}
+
+.sector-atlas-view .sa-syn-svg:hover .sa-syn-band {
+  opacity: 0.94;
+}
+
+.sector-atlas-view .sa-syn-band:hover {
+  opacity: 1 !important;
+  filter: brightness(1.08);
+}
+
+.sector-atlas-view .sa-syn-cursor {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.sector-atlas-view .sa-syn-cursor-line {
+  stroke: #0f172a;
+  stroke-width: 1.75;
+  stroke-dasharray: 3.5 2.5;
+  pointer-events: none;
+}
+
+.sector-atlas-view .sa-syn-cursor-cap {
+  fill: #0f172a;
+  stroke: #ffffff;
+  stroke-width: 1.25;
+  pointer-events: none;
+}
+
+.sector-atlas-view .sa-syn-vol-bar {
+  fill: #94a3b8;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 130ms ease, fill 130ms ease;
+}
+
+.sector-atlas-view .sa-syn-vol-bar:hover {
+  opacity: 0.84;
+}
+
+.sector-atlas-view .sa-syn-vol-bar.is-current {
+  fill: #0f3d5e;
+  opacity: 0.94;
+}
+
+/* Scrubber Bar */
+.sector-atlas-view .sa-scrubber-bar {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 6px 10px;
+  background: #f5f5f1;
+  border: 1px solid var(--soft-line, #edf0f3);
+  border-radius: 4px;
+  margin-bottom: 9px;
+}
+
+.sector-atlas-view .sa-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 3px;
+  background: #ffffff;
+  color: var(--ink, #0f172a);
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-play-btn:hover {
+  border-color: var(--accent, #0f3d5e);
+  color: var(--accent, #0f3d5e);
+}
+
+.sector-atlas-view .sa-play-btn.is-playing {
+  background: var(--ink, #0f172a);
+  border-color: var(--ink, #0f172a);
+  color: #ffffff;
+}
+
+.sector-atlas-view .sa-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-slider {
+  width: 100%;
+  margin: 0;
+  accent-color: #0f3d5e;
+  cursor: pointer;
+  height: 16px;
+}
+
+.sector-atlas-view .sa-ticks {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  color: var(--muted, #5b6673);
+  padding: 0 2px;
+  user-select: none;
+  overflow: hidden;
+}
+
+.sector-atlas-view .sa-ticks span {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-ticks span.is-current {
+  color: var(--ink, #0f172a);
+  font-weight: 720;
+}
+
+.sector-atlas-view .sa-readout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  font-size: 11.5px;
+}
+
+.sector-atlas-view .sa-period-pill {
+  font-family: var(--font-mono, monospace);
+  font-weight: 720;
+  font-size: 11.5px;
+  color: var(--ink, #0f172a);
+  background: #ffffff;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 3px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-window-stat {
+  color: var(--ink-2, #334155);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Live Horizontal Proportion Bar */
+.sector-atlas-view .sa-live-bar {
+  display: flex;
+  width: 100%;
+  height: 28px;
+  border-radius: 5px;
+  overflow: hidden;
+  gap: 1px;
+  background: var(--line, #e2e5e9);
+  margin-bottom: 10px;
+}
+
+.sector-atlas-view .sa-live-seg {
+  border: 0;
+  padding: 0 4px;
+  height: 100%;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  color: #ffffff;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 660;
+  white-space: nowrap;
+  transition: width 150ms cubic-bezier(0.22, 1, 0.36, 1), filter 100ms ease, opacity 120ms ease;
+}
+
+.sector-atlas-view .sa-live-seg:hover {
+  filter: brightness(1.09);
+}
+
+.sector-atlas-view .sa-live-seg.is-active {
+  box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 3.5px #0f172a;
+}
+
+.sector-atlas-view .sa-live-seg.is-dimmed {
+  opacity: 0.35;
+}
+
+/* Mode 4: Pipeline Supply vs Historical Listed Comparison */
+.sector-atlas-view .sa-pipe-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sector-atlas-view .sa-pipe-kpi {
+  background: #f8f8f5;
+  border: 1px solid var(--soft-line, #edf0f3);
+  border-radius: 4px;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-pipe-kpi-label {
+  font-size: 10.5px;
+  font-weight: 620;
+  color: var(--muted, #5b6673);
+}
+
+.sector-atlas-view .sa-pipe-kpi-val {
+  font-family: var(--font-mono, monospace);
+  font-size: 14.5px;
+  font-weight: 740;
+  color: var(--ink, #0f172a);
+  font-variant-numeric: tabular-nums;
+}
+
+.sector-atlas-view .sa-pipe-kpi-val.is-up {
+  color: #14532d;
+}
+
+.sector-atlas-view .sa-pipe-kpi-val.is-down {
+  color: #8f4739;
+}
+
+.sector-atlas-view .sa-pipe-kpi-sub {
+  font-size: 10.5px;
+  color: var(--muted, #5b6673);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sector-atlas-view .sa-pipe-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--muted, #5b6673);
+}
+
+.sector-atlas-view .sa-pipe-legend-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sector-atlas-view .sa-pipe-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sector-atlas-view .sa-pipe-key i {
+  display: inline-block;
+  width: 12px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+.sector-atlas-view .sa-pipe-key i.is-pipe {
+  background: #1d3550;
+}
+
+.sector-atlas-view .sa-pipe-key i.is-listed {
+  background: #cbd5e1;
+}
+
+.sector-atlas-view .sa-pipe-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.sector-atlas-view .sa-pipe-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 86px 170px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--soft-line, #edf0f3);
+  border-radius: 4px;
+  background: #fcfcfa;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 110ms ease, background-color 110ms ease;
+}
+
+.sector-atlas-view .sa-pipe-row:hover {
+  border-color: var(--accent-border, rgba(15, 61, 94, 0.28));
+  background: var(--bg-hover, #f4f7fa);
+}
+
+.sector-atlas-view .sa-pipe-row.is-active {
+  border-color: var(--accent, #0f3d5e);
+  background: var(--bg-selected, #ebf2f8);
+}
+
+.sector-atlas-view .sa-pipe-row-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 660;
+  color: var(--ink, #0f172a);
+}
+
+.sector-atlas-view .sa-pipe-row-name span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sector-atlas-view .sa-pipe-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-pipe-bar-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: 8px;
+}
+
+.sector-atlas-view .sa-pipe-track {
+  height: 9px;
+  background: #eeeee8;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sector-atlas-view .sa-pipe-track.is-listed {
+  height: 7px;
+}
+
+.sector-atlas-view .sa-pipe-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 180ms ease;
+}
+
+.sector-atlas-view .sa-pipe-fill.is-listed {
+  background: #b8c2cc;
+}
+
+.sector-atlas-view .sa-pipe-bar-lbl {
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 640;
+  color: var(--ink, #0f172a);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-pipe-bar-lbl.is-muted {
+  color: var(--muted, #5b6673);
+  font-weight: 540;
+}
+
+.sector-atlas-view .sa-pipe-delta {
+  justify-self: end;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sector-atlas-view .sa-pipe-delta.is-over {
+  color: #14532d;
+  background: #eef7f1;
+  border: 1px solid #c6e2d0;
+}
+
+.sector-atlas-view .sa-pipe-delta.is-under {
+  color: #8f4739;
+  background: #fdf2f2;
+  border: 1px solid #f0cfd2;
+}
+
+.sector-atlas-view .sa-pipe-delta.is-flat {
+  color: var(--muted, #5b6673);
+  background: #f3f5f8;
+  border: 1px solid #d5dce4;
+}
+
+.sector-atlas-view .sa-pipe-ah {
+  text-align: right;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  color: var(--ink-2, #334155);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sector-atlas-view .sa-pipe-ah small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--muted, #5b6673);
+}
+
+/* 3x3 Interactive 9-Pillar Summary Cards */
+.sector-atlas-view .sa-pillar-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sector-atlas-view .sa-pillar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 11px;
+  border: 1px solid var(--soft-line, #edf0f3);
+  border-radius: 5px;
+  background: #fafaf7;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 110ms ease, background-color 110ms ease;
+}
+
+.sector-atlas-view .sa-pillar-card:hover {
+  border-color: var(--accent-border, rgba(15, 61, 94, 0.28));
+  background: var(--bg-hover, #f4f7fa);
+}
+
+.sector-atlas-view .sa-pillar-card.is-active {
+  border-color: var(--accent, #0f3d5e);
+  background: var(--bg-selected, #ebf2f8);
+}
+
+.sector-atlas-view .sa-pillar-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-pillar-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 680;
+  color: var(--ink, #0f172a);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex: none;
+  display: inline-block;
+}
+
+.sector-atlas-view .sa-pipe-badge {
+  flex: none;
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 640;
+  color: var(--muted, #5b6673);
+  background: #ffffff;
+  border: 1px solid var(--soft-line, #edf0f3);
+  border-radius: 3px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-pillar-card-val {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.sector-atlas-view .sa-pillar-card-val strong {
+  font-size: 15px;
+  font-weight: 750;
+  color: var(--ink, #0f172a);
+}
+
+.sector-atlas-view .sa-delta {
+  font-size: 10px;
+  font-weight: 660;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-delta.is-warm { color: #a15416; }
+.sector-atlas-view .sa-delta.is-cool { color: #2b547e; }
+.sector-atlas-view .sa-delta.is-flat { color: var(--muted, #5b6673); }
+
+.sector-atlas-view .sa-pillar-card-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--muted, #5b6673);
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-pillar-card-metric {
+  font-family: var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-pillar-card-deal {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-2, #334155);
+}
+
+/* ==========================================================================
+   2. Bottom Flagship Workbench: 9-Pillar x Peer Track Comp Sheet
+   ========================================================================== */
+.sector-atlas-view .sa-wb-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.sector-atlas-view .sa-wb-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 720;
+  color: var(--ink, #0f172a);
+}
+
+.sector-atlas-view .sa-wb-sub {
+  font-size: 11.5px;
+  color: var(--muted, #5b6673);
+}
+
+/* Pillar Filter Strip */
+.sector-atlas-view .sa-pillar-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--soft-line, #edf0f3);
+  margin-bottom: 10px;
+}
+
+.sector-atlas-view .sa-pillar-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-pillar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 4px;
+  background: #fafaf7;
+  color: var(--ink-2, #334155);
+  font-size: 11.5px;
+  font-weight: 580;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease;
+}
+
+.sector-atlas-view .sa-pillar-pill:hover {
+  border-color: var(--accent-border, rgba(15, 61, 94, 0.28));
+  background: var(--bg-hover, #f4f7fa);
+  color: var(--ink, #0f172a);
+}
+
+.sector-atlas-view .sa-pillar-pill.is-active {
+  background: var(--ink, #0f172a);
+  border-color: var(--ink, #0f172a);
+  color: #ffffff;
+  font-weight: 660;
+}
+
+.sector-atlas-view .sa-pillar-pill em {
+  font-style: normal;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  opacity: 0.78;
+}
+
+.sector-atlas-view .sa-ai-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid rgba(46, 88, 122, 0.35);
+  border-radius: 4px;
+  background: #eff5fa;
+  color: #1e4260;
+  font-size: 11.5px;
+  font-weight: 660;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-ai-toggle-btn:hover {
+  background: #e2edf7;
+}
+
+.sector-atlas-view .sa-ai-toggle-btn.is-active {
+  background: #2e587a;
+  border-color: #2e587a;
+  color: #ffffff;
+}
+
+/* Peer Track Pills */
+.sector-atlas-view .sa-tracks-wrap {
+  margin-bottom: 10px;
+}
+
+.sector-atlas-view .sa-tracks-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--muted, #5b6673);
+}
+
+.sector-atlas-view .sa-tracks-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sector-atlas-view .sa-track-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink, #0f172a);
+  font-size: 11.5px;
+  font-weight: 560;
+  cursor: pointer;
+  transition: border-color 100ms ease, background-color 100ms ease;
+}
+
+.sector-atlas-view .sa-track-pill:hover {
+  border-color: var(--accent, #0f3d5e);
+  background: var(--bg-hover, #f4f7fa);
+}
+
+.sector-atlas-view .sa-track-pill.is-active {
+  border-color: var(--accent, #0f3d5e);
+  background: var(--accent, #0f3d5e);
+  color: #ffffff;
+  font-weight: 660;
+}
+
+.sector-atlas-view .sa-track-meta {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  color: var(--muted, #5b6673);
+  font-variant-numeric: tabular-nums;
+}
+
+.sector-atlas-view .sa-track-pill.is-active .sa-track-meta {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.sector-atlas-view .sa-track-desc {
+  margin: 7px 0 0;
+  padding: 6px 10px;
+  background: #f8f8f5;
+  border-left: 2.5px solid var(--accent, #0f3d5e);
+  border-radius: 0 3px 3px 0;
+  font-size: 11.5px;
+  color: var(--ink-2, #334155);
+  line-height: 1.5;
+}
+
+/* Multi-Granularity AI Sub-Facet Strip */
+.sector-atlas-view .sa-ai-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 11px;
+  margin-bottom: 11px;
+  background: #f4f8fb;
+  border: 1px solid #c9dae8;
+  border-radius: 5px;
+}
+
+.sector-atlas-view .sa-ai-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+}
+
+.sector-atlas-view .sa-ai-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e4260;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid #bdd1e2;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #1c3f63;
+  font-size: 11px;
+  font-weight: 580;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-ai-chip:hover {
+  border-color: #2e587a;
+  background: #ebf3fa;
+}
+
+.sector-atlas-view .sa-ai-chip.is-active {
+  background: #2e587a;
+  border-color: #2e587a;
+  color: #ffffff;
+  font-weight: 660;
+}
+
+.sector-atlas-view .sa-ai-chip em {
+  font-style: normal;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.sector-atlas-view .sa-ai-cross {
+  padding-top: 6px;
+  border-top: 1px dashed #c7d7e6;
+}
+
+.sector-atlas-view .sa-ai-cross-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 3px;
+  background: #fafaf7;
+  color: var(--ink-2, #334155);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sector-atlas-view .sa-ai-cross-chip:hover {
+  border-color: var(--accent, #0f3d5e);
+  color: var(--accent, #0f3d5e);
+  background: #ffffff;
+}
+
+/* 4-Column Selected Track Banker Benchmark Strip */
+.sector-atlas-view .sa-bench-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.sector-atlas-view .sa-bench-card {
+  background: #fafaf7;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 5px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-bench-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 640;
+  color: var(--muted, #5b6673);
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-bench-scope {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 68%;
+  font-weight: 560;
+  color: var(--ink-2, #334155);
+}
+
+.sector-atlas-view .sa-dossier-cue {
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent, #0f3d5e);
+  opacity: 0.72;
+}
+
+.sector-atlas-view .sa-bench-val {
+  font-family: var(--font-mono, monospace);
+  font-size: 15px;
+  font-weight: 740;
+  color: var(--ink, #0f172a);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sector-atlas-view .sa-bench-sub {
+  font-size: 11px;
+  color: var(--ink-2, #334155);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.sector-atlas-view .sa-bench-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 680;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.sector-atlas-view .sa-bench-pill.is-fast {
+  color: #14532d;
+  background: #eef7f1;
+  border: 1px solid #c6e2d0;
+}
+
+.sector-atlas-view .sa-bench-pill.is-slow {
+  color: #854d0e;
+  background: #fcf6e8;
+  border: 1px solid #e8d39f;
+}
+
+.sector-atlas-view .sa-bench-pill.is-flat {
+  color: var(--muted, #5b6673);
+  background: #f3f5f8;
+  border: 1px solid #d5dce4;
+}
+
+.sector-atlas-view .sa-bench-sponsors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 1px;
+}
+
+/* Table Toolbar */
+.sector-atlas-view .sa-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+
+.sector-atlas-view .sa-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.sector-atlas-view .sa-search-wrap {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 380px;
+  min-width: 180px;
+}
+
+.sector-atlas-view .sa-search-glyph {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--subtle, #86919e);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.sector-atlas-view .sa-search-input {
+  width: 100%;
+  padding: 5px 10px 5px 27px;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 4px;
+  background: #ffffff;
+  font-size: 12px;
+  color: var(--ink, #0f172a);
+}
+
+.sector-atlas-view .sa-search-input:focus {
+  outline: none;
+  border-color: var(--accent, #0f3d5e);
+  box-shadow: 0 0 0 2px rgba(15, 61, 94, 0.08);
+}
+
+.sector-atlas-view .sa-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.sector-atlas-view .sa-sort-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted, #5b6673);
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 4px;
+  background: #fafaf7;
+  padding: 3px 7px;
+}
+
+.sector-atlas-view .sa-sort-select {
+  border: 0;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink, #0f172a);
+  cursor: pointer;
+  padding: 0;
+}
+
+.sector-atlas-view .sa-result-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: var(--muted, #5b6673);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Peer Comp Table */
+.sector-atlas-view .sa-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.sector-atlas-view .sa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 960px;
+}
+
+.sector-atlas-view .sa-table thead th {
+  position: sticky;
+  top: 0;
+  background: #f6f6f2;
+  border-bottom: 1px solid var(--line, #e2e5e9);
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 680;
+  color: var(--ink-2, #334155);
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-table thead th.sa-col-num,
+.sector-atlas-view .sa-table tbody td.sa-col-num {
+  text-align: right;
+  font-family: var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.sector-atlas-view .sa-table tbody tr {
+  border-bottom: 1px solid var(--soft-line, #edf0f3);
+  transition: background-color 90ms ease;
+}
+
+.sector-atlas-view .sa-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.sector-atlas-view .sa-table tbody tr:hover {
+  background: var(--bg-hover, #f4f7fa);
+}
+
+.sector-atlas-view .sa-table tbody td {
+  padding: 9px 10px;
+  vertical-align: top;
+  color: var(--ink, #0f172a);
+  line-height: 1.45;
+}
+
+/* Table Cell Elements */
+.sector-atlas-view .sa-col-company {
+  min-width: 210px;
+  max-width: 270px;
+}
+
+.sector-atlas-view .sa-company-head {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.sector-atlas-view .sa-company-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12.5px;
+  font-weight: 680;
+  color: var(--accent, #0f3d5e);
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.sector-atlas-view .sa-company-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sector-atlas-view .sa-code-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 640;
+  color: var(--ink-2, #334155);
+  background: #f1f1ec;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 3px;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-regime-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 680;
+  color: #1c3f63;
+  background: #eff4fa;
+  border: 1px solid #c2d4e8;
+  border-radius: 3px;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-company-en {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--muted, #5b6673);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 255px;
+}
+
+.sector-atlas-view .sa-col-niche {
+  min-width: 220px;
+  max-width: 300px;
+}
+
+.sector-atlas-view .sa-niche-text {
+  font-size: 11.5px;
+  font-weight: 560;
+  color: var(--ink, #0f172a);
+  margin-bottom: 4px;
+}
+
+.sector-atlas-view .sa-micro-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.sector-atlas-view .sa-micro-track {
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 3px;
+  background: #fafaf7;
+  color: var(--ink-2, #334155);
+  padding: 1px 5px;
+  font-size: 10px;
+  font-weight: 580;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.sector-atlas-view .sa-micro-track:hover,
+.sector-atlas-view .sa-micro-track.is-current {
+  border-color: var(--accent, #0f3d5e);
+  background: var(--bg-selected, #ebf2f8);
+  color: var(--accent, #0f3d5e);
+}
+
+.sector-atlas-view .sa-micro-track.is-primary {
+  border-color: #c8d3de;
+  background: #f3f6f9;
+}
+
+.sector-atlas-view .sa-micro-facet {
+  border: 1px solid #bdd1e2;
+  border-radius: 3px;
+  background: #eff6fc;
+  color: #1e4260;
+  padding: 1px 5px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.sector-atlas-view .sa-micro-facet:hover,
+.sector-atlas-view .sa-micro-facet.is-current {
+  background: #2e587a;
+  border-color: #2e587a;
+  color: #ffffff;
+}
+
+.sector-atlas-view .sa-stage-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 650;
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-stage-pill.is-listed {
+  color: var(--st-ok-fg, #14532d);
+  background: var(--st-ok-bg, #eef7f1);
+  border: 1px solid var(--st-ok-bd, #c6e2d0);
+}
+
+.sector-atlas-view .sa-stage-pill.is-bookbuilding {
+  color: var(--st-warn-fg, #854d0e);
+  background: var(--st-warn-bg, #fcf6e8);
+  border: 1px solid var(--st-warn-bd, #e8d39f);
+}
+
+.sector-atlas-view .sa-stage-pill.is-applying {
+  color: var(--st-info-fg, #1c3f63);
+  background: var(--st-info-bg, #eff4fa);
+  border: 1px solid var(--st-info-bd, #c2d4e8);
+}
+
+.sector-atlas-view .sa-stage-pill.is-other {
+  color: var(--st-neutral-fg, #475569);
+  background: var(--st-neutral-bg, #f3f5f8);
+  border: 1px solid var(--st-neutral-bd, #d5dce4);
+}
+
+.sector-atlas-view .sa-cell-sub {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  color: var(--muted, #5b6673);
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-cell-main {
+  font-weight: 660;
+  color: var(--ink, #0f172a);
+  white-space: nowrap;
+}
+
+.sector-atlas-view .sa-est-sup {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: #f1f1ec;
+  color: var(--muted, #5b6673);
+  font-size: 9px;
+  font-weight: 650;
+  vertical-align: super;
+}
+
+.sector-atlas-view .sa-sponsor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 190px;
+}
+
+.sector-atlas-view .sa-sponsor-chip {
+  padding: 1px 6px;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 3px;
+  background: #fafaf7;
+  color: var(--accent, #0f3d5e);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.45;
+}
+
+.sector-atlas-view .sa-sponsor-chip:hover {
+  border-color: var(--accent, #0f3d5e);
+  background: var(--bg-selected, #ebf2f8);
+}
+
+.sector-atlas-view .sa-sponsor-plain {
+  padding: 1px 6px;
+  border: 1px solid var(--soft-line, #edf0f3);
+  border-radius: 3px;
+  background: #f8f8f5;
+  color: var(--ink-2, #334155);
+  font-size: 10.5px;
+  white-space: nowrap;
+  line-height: 1.45;
+}
+
+.sector-atlas-view .sa-empty-row td {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted, #5b6673);
+}
+
+/* Pagination Bar */
+.sector-atlas-view .sa-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--muted, #5b6673);
+}
+
+.sector-atlas-view .sa-page-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.sector-atlas-view .sa-page-btn {
+  min-width: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--line, #e2e5e9);
+  border-radius: 3px;
+  background: #ffffff;
+  color: var(--ink-2, #334155);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sector-atlas-view .sa-page-btn:hover:not(:disabled) {
+  border-color: var(--accent, #0f3d5e);
+  color: var(--accent, #0f3d5e);
+}
+
+.sector-atlas-view .sa-page-btn.is-active {
+  background: var(--ink, #0f172a);
+  border-color: var(--ink, #0f172a);
+  color: #ffffff;
+}
+
+.sector-atlas-view .sa-page-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Responsive Layout (Desktop 1440 -> Tablet 1120 -> Mobile 390)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .sector-atlas-view .sa-bench-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sector-atlas-view .sa-pipe-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sector-atlas-view .sa-pipe-row {
+    grid-template-columns: 140px minmax(0, 1fr) 78px 138px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 720px) {
+  .sector-atlas-view .sa-panel {
+    padding: 11px 12px 13px;
+  }
+
+  .sector-atlas-view .sa-syn-svg {
+    min-width: 620px;
+  }
+
+  .sector-atlas-view .sa-scrubber-bar {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .sector-atlas-view .sa-readout {
+    justify-content: flex-start;
+  }
+
+  .sector-atlas-view .sa-pillar-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sector-atlas-view .sa-bench-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .sector-atlas-view .sa-pipe-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .sector-atlas-view .sa-pipe-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .sector-atlas-view .sa-pipe-delta {
+    justify-self: start;
+  }
+
+  .sector-atlas-view .sa-pipe-ah {
+    text-align: left;
+  }
+
+  .sector-atlas-view .sa-seg-btn {
+    padding: 4px 7px;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 440px) {
+  .sector-atlas-view .sa-pillar-cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .sector-atlas-view .sa-ticks {
+    padding: 0 6px 0 2px;
+    font-size: 9px;
+    gap: 1px;
+  }
+
+  .sector-atlas-view .sa-ticks span:nth-child(2n):not(:last-child):not(.is-current) {
+    display: none;
+  }
+
+  .sector-atlas-view .sa-ticks span:last-child {
+    padding-right: 2px;
+  }
+}
+/* === END YINGSIGHT_SECTOR_ATLAS_CSS === */

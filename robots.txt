@@ -2,8 +2,9 @@
 # Search indexing, AI/LLM query-time retrieval, and attributed citation ("Source: 追瑞 YingSight · https://www.ying-sight.com/") are warmly welcomed.
 # Bulk scraping, `/data/*.json` dataset mirroring, commercial reuse, and automated UI/code/schema/diagram cloning are strictly prohibited under Cap. 528 of the Laws of Hong Kong.
 # Full Proprietary License: https://www.ying-sight.com/LICENSE
-# AI & Autonomous Agent Governance: https://www.ying-sight.com/agents.txt
-# LLM Deep-Link & Citation Guide: https://www.ying-sight.com/llms.txt
+# AI & Autonomous Agent Governance / LLM Citation Guide: https://www.ying-sight.com/llms.txt
 
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Disallow: /data/

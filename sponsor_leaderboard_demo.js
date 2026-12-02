@@ -533,10 +533,59 @@ function weightedCount(facts, predicate) {
   return facts.reduce((sum, fact) => sum + (predicate(fact) ? factCredit(fact) : 0), 0);
 }
 
+let slEcmTaxRef = null;
+let slEcmTaxCache = null;
+
+function getSlEcmTaxIndex() {
+  const raw = typeof globalThis !== "undefined" ? globalThis.YINGSIGHT_ECM_TAXONOMY : null;
+  if (!raw || !Array.isArray(raw.pillars) || !Array.isArray(raw.tracks) || !raw.byIssuerId) return null;
+  if (slEcmTaxRef === raw && slEcmTaxCache) return slEcmTaxCache;
+  const pillars = [...raw.pillars].sort((a, b) => (a.order || 99) - (b.order || 99));
+  const pillarById = new Map(pillars.map((p) => [p.id, p]));
+  const aiFacets = Array.isArray(raw.aiFacets) ? raw.aiFacets : [];
+  const aiFacetById = new Map(aiFacets.map((f) => [f.id, f]));
+  const tracks = raw.tracks.map((t) => {
+    const p = pillarById.get(t.pillarId);
+    return {
+      ...t,
+      shortLabel: t.shortLabel || t.label,
+      pillarLabel: p?.label || "",
+      pillarShortLabel: p?.shortLabel || p?.label || "",
+      themeTerms: Array.isArray(t.themeTerms) ? t.themeTerms : [],
+    };
+  });
+  const trackById = new Map(tracks.map((t) => [t.id, t]));
+  slEcmTaxRef = raw;
+  slEcmTaxCache = { pillars, pillarById, aiFacets, aiFacetById, tracks, trackById, byIssuerId: raw.byIssuerId };
+  return slEcmTaxCache;
+}
+
+function factEcmMeta(fact) {
+  const idx = getSlEcmTaxIndex();
+  if (!idx || !fact) return null;
+  const key = fact.issuerId || fact.recordId || "";
+  const entry = (key && idx.byIssuerId[key])
+    || (fact.issuerName && idx.byIssuerId[String(fact.issuerName).toLowerCase()])
+    || null;
+  if (!entry) return null;
+  const ecmTracks = (entry.tracks || []).map((tid) => idx.trackById.get(tid)).filter(Boolean);
+  const aiFacets = (entry.aiFacets || []).map((fid) => idx.aiFacetById.get(fid)).filter(Boolean);
+  return {
+    ecmTracks,
+    primaryTrack: ecmTracks[0] || null,
+    niche: String(entry.niche || "").trim(),
+    aliases: Array.isArray(entry.aliases) ? entry.aliases.filter(Boolean) : [],
+    aiFacets,
+  };
+}
+
 function topIndustries(facts) {
   const counts = new Map();
   for (const fact of facts) {
-    const tags = [...(fact.industryTags || []), ...(fact.csrcIndustryTags || [])];
+    const ecm = factEcmMeta(fact);
+    const tags = ecm?.ecmTracks?.length
+      ? ecm.ecmTracks.map((t) => t.shortLabel || t.label)
+      : [...(fact.industryTags || []), ...(fact.csrcIndustryTags || [])];
     for (const tag of tags) {
       if (!tag) continue;
       counts.set(tag, (counts.get(tag) || 0) + factCredit(fact));
@@ -941,7 +990,7 @@ function rosterDealMatchesScope(row, stage = state.stage) {
     if (tLabel !== state.type) return false;
   }
   if (state.sector !== "all") {
-    if (factSector({ industryTags: row.industryTags || [] }) !== state.sector) return false;
+    if (!matchesSector(row)) return false;
   }
   return true;
 }
@@ -1482,6 +1531,7 @@ function firmSearchRank(firm, query) {
 
 function matchesSearch(fact, firm, query) {
   if (!query) return true;
+  const ecm = factEcmMeta(fact);
   const haystack = [
     firmSearchText(firm),
     fact.issuerName,
@@ -1492,6 +1542,12 @@ function matchesSearch(fact, firm, query) {
     fact.sponsorLegalName,
     fact.issuerType,
     fact.statusLabelZh,
+    ...(ecm ? [
+      ...ecm.ecmTracks.flatMap((t) => [t.label, t.shortLabel, t.pillarLabel, t.pillarShortLabel, ...t.themeTerms]),
+      ecm.niche,
+      ...ecm.aliases,
+      ...ecm.aiFacets.flatMap((f) => [f.label, f.shortLabel]),
+    ] : []),
     ...(fact.industryTags || []),
     ...(fact.csrcIndustryTags || []),
   ]
@@ -1528,11 +1584,50 @@ function factSector(fact) {
 }
 
 function sectorLabel(value = state.sector) {
+  if (!value || value === "all") return "全部赛道";
+  const idx = getSlEcmTaxIndex();
+  if (idx) {
+    if (value.startsWith("pillar:")) {
+      const p = idx.pillarById.get(value.slice(7));
+      if (p) return `全部 · ${p.shortLabel || p.label}`;
+    } else if (value.startsWith("ecm:")) {
+      const t = idx.trackById.get(value.slice(4));
+      if (t) return t.label;
+    } else if (value.startsWith("ai_facet:")) {
+      const f = idx.aiFacetById.get(value.slice(9));
+      if (f) return `AI细分 · ${f.shortLabel || f.label}`;
+    } else if (idx.trackById.has(value)) {
+      return idx.trackById.get(value).label;
+    }
+  }
   return SECTOR_BY_VALUE.get(value)?.label || "全部赛道";
 }
 
 function matchesSector(fact) {
-  return state.sector === "all" || factSector(fact) === state.sector;
+  if (state.sector === "all") return true;
+  const idx = getSlEcmTaxIndex();
+  if (idx) {
+    if (state.sector.startsWith("pillar:")) {
+      const pid = state.sector.slice(7);
+      const ecm = factEcmMeta(fact);
+      return Boolean(ecm?.ecmTracks?.some((t) => t.pillarId === pid));
+    }
+    if (state.sector.startsWith("ecm:")) {
+      const tid = state.sector.slice(4);
+      const ecm = factEcmMeta(fact);
+      return Boolean(ecm?.ecmTracks?.some((t) => t.id === tid));
+    }
+    if (state.sector.startsWith("ai_facet:")) {
+      const fid = state.sector.slice(9);
+      const ecm = factEcmMeta(fact);
+      return Boolean(ecm?.aiFacets?.some((f) => f.id === fid));
+    }
+    if (idx.trackById.has(state.sector)) {
+      const ecm = factEcmMeta(fact);
+      return Boolean(ecm?.ecmTracks?.some((t) => t.id === state.sector));
+    }
+  }
+  return factSector(fact) === state.sector;
 }
 
 function matchesIssuerType(fact) {
@@ -1610,7 +1705,41 @@ function populateOptions() {
   els.natureSelect.innerHTML =
     '<option value="all">全部性质</option>' +
     natures.map((nature) => `<option value="${escapeHtml(nature)}">${escapeHtml(nature)}</option>`).join("");
-  const sectorOptionsHtml = SECTOR_OPTIONS.map((option) => `<option value="${escapeHtml(option.value)}">${escapeHtml(option.label)}</option>`).join("");
+  const ecmIdx = getSlEcmTaxIndex();
+  let sectorOptionsHtml = "";
+  if (ecmIdx) {
+    const trackIssuers = new Map();
+    const pillarIssuers = new Map();
+    for (const fact of facts) {
+      const ecm = factEcmMeta(fact);
+      if (!ecm) continue;
+      const uid = fact.issuerId || fact.issuerName;
+      for (const t of ecm.ecmTracks) {
+        if (!trackIssuers.has(t.id)) trackIssuers.set(t.id, new Set());
+        trackIssuers.get(t.id).add(uid);
+        if (!pillarIssuers.has(t.pillarId)) pillarIssuers.set(t.pillarId, new Set());
+        pillarIssuers.get(t.pillarId).add(uid);
+      }
+    }
+    const parts = [
+      '<option value="all">全部赛道</option>',
+      `<optgroup label="广义行业板块">${SECTOR_OPTIONS.slice(1).map((o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join("")}</optgroup>`,
+    ];
+    for (const p of ecmIdx.pillars) {
+      const pCnt = pillarIssuers.get(p.id)?.size || 0;
+      const pTracks = ecmIdx.tracks.filter((t) => t.pillarId === p.id);
+      parts.push(`<optgroup label="${escapeHtml(p.label)}">`);
+      parts.push(`<option value="pillar:${escapeHtml(p.id)}">全部 · ${escapeHtml(p.shortLabel || p.label)} (${pCnt})</option>`);
+      for (const t of pTracks) {
+        const tCnt = trackIssuers.get(t.id)?.size || 0;
+        parts.push(`<option value="ecm:${escapeHtml(t.id)}">${escapeHtml(t.label)} (${tCnt})</option>`);
+      }
+      parts.push("</optgroup>");
+    }
+    sectorOptionsHtml = parts.join("");
+  } else {
+    sectorOptionsHtml = SECTOR_OPTIONS.map((option) => `<option value="${escapeHtml(option.value)}">${escapeHtml(option.label)}</option>`).join("");
+  }
   els.sectorSelect.innerHTML = sectorOptionsHtml;
   if (pkEls.sectorSelect) pkEls.sectorSelect.innerHTML = sectorOptionsHtml;
 }
@@ -2366,7 +2495,7 @@ function ensureCsrcRecordsLoaded() {
     return csrcLoadPromise;
   }
   if (typeof window === "undefined" || typeof fetch !== "function" || window.location?.protocol === "file:") return null;
-  csrcLoadPromise = fetch(CSRC_TRACKER_URL, { cache: "no-cache" })
+  csrcLoadPromise = fetch(CSRC_TRACKER_URL, { cache: "default" })
     .then((res) => (res.ok ? res.json() : null))
     .then((payload) => {
       if (Array.isArray(payload?.records)) {
@@ -3391,7 +3520,13 @@ function projectLine(fact) {
   const completionLine = isCompletedRto
     ? `<small>反向收购完成 / RTO completion ${escapeHtml(formatDate(completionDate))}${completionDate
       ? ` · ${sponsorSourceLink(completionSource)}` : ""}</small>` : "";
-  const industryTags = fact.industryTags?.length ? fact.industryTags : fact.csrcIndustryTags || [];
+  const ecmFact = factEcmMeta(fact);
+  const industryTags = ecmFact?.ecmTracks?.length
+    ? ecmFact.ecmTracks.map((t) => t.shortLabel || t.label)
+    : (fact.industryTags?.length ? fact.industryTags : fact.csrcIndustryTags || []);
+  const industrySummaryLine = ecmFact?.ecmTracks?.length
+    ? `${industryTags.join(" / ")}${ecmFact.niche ? ` · ${ecmFact.niche}` : ""}`
+    : (industryTags.slice(0, 4).join(" / ") || fact.industryDisplayLabel || "行业待披露");
   const sourceLinks = (fact.sourceLinks || [])
     .slice(0, 3)
     .map(sponsorSourceLink)
@@ -3445,7 +3580,7 @@ function projectLine(fact) {
     ${fact.hkexStage === "listed" || marketCapObservation(fact, "listing").estimateValue !== null ? projectMarketCapDetail(fact, "listing") : ""}
     ${fact.isAH || marketCapObservation(fact, "aShare").estimateValue !== null ? projectMarketCapDetail(fact, "aShare") : ""}
     <small>
-      ${escapeHtml(industryTags.slice(0, 4).join(" / ") || fact.industryDisplayLabel || "行业待披露")}
+      ${escapeHtml(industrySummaryLine)}
       ${sourceLinks ? ` · ${sourceLinks}` : ""}
     </small>
   </article>`;
@@ -3563,7 +3698,12 @@ function openDrawer(sponsorId, updateLocation = true, filterOpts = null) {
   });
   const faItems = Array.isArray(row.faTransactions) ? row.faTransactions : [];
   const filteredFacts = allFacts.filter((f) => {
-    if (activeInd && !(f.industryTags || []).includes(activeInd) && !(f.csrcIndustryTags || []).includes(activeInd)) return false;
+    if (activeInd) {
+      const fEcm = factEcmMeta(f);
+      const matchedEcm = Boolean(fEcm?.ecmTracks?.some((t) => t.shortLabel === activeInd || t.label === activeInd || t.id === activeInd));
+      const matchedRaw = (f.industryTags || []).includes(activeInd) || (f.csrcIndustryTags || []).includes(activeInd);
+      if (!matchedEcm && !matchedRaw) return false;
+    }
     if (activeCat === "all") return true;
     if (activeCat === "FA") return false;
     if (activeCat === "applying") return f.hkexStage === "applying";
@@ -4051,7 +4191,7 @@ async function fetchRawSponsorPayload() {
   let payload = null;
   if (!payload) {
     try {
-      const response = await fetch(DATA_URL, { cache: "no-cache" });
+      const response = await fetch(DATA_URL, { cache: "default" });
       if (!response.ok) throw new Error(`Failed to load ${DATA_URL}: ${response.status}`);
       payload = await response.json();
     } catch (error) {
@@ -4150,7 +4290,7 @@ const p0SponsorDefaults=Object.fromEntries(['search','preset','metric','sortKey'
 let p0SponsorRestoring=false,p0SponsorTrigger=null;
 function p0SponsorUrl(){if(!viewRoot||typeof window==='undefined'||typeof history==='undefined'||p0SponsorRestoring||!(viewRoot.classList.contains('is-visible')||pkRoot?.classList?.contains('is-visible')))return;const p=new URLSearchParams(location.search);for(const [k,base] of Object.entries(p0SponsorDefaults)){if(state[k]!==base&&state[k]!=null&&state[k]!=='')p.set('s_'+k,state[k]);else p.delete('s_'+k);}for(const k of ['sponsorA','sponsorB','credit']){if(pkState[k])p.set('pk_'+k,pkState[k]);else p.delete('pk_'+k);}if(p0CompareIds.length)p.set('s_compare',p0CompareIds.join(','));else p.delete('s_compare');history.replaceState({...history.state,scrollY:window.scrollY},'',location.pathname+'?'+p);}
 function p0SponsorRead(){const p=new URLSearchParams(location.search);p0CompareIds=[...new Set((p.get('s_compare')||'').split(',').filter(Boolean))].slice(0,4);for(const [k,base] of Object.entries(p0SponsorDefaults))state[k]=p.has('s_'+k)?p.get('s_'+k):base;if(state.nature==='GHW参股34%')state.nature='港资';else if(state.nature!=='all'&&!CANONICAL_SPONSOR_NATURES.has(state.nature))state.nature='all';for(const k of ['sponsorA','sponsorB','credit'])if(p.has('pk_'+k))pkState[k]=p.get('pk_'+k);}
-function p0SponsorEmpty(){const labels={search:'搜索',type:'类型',sector:'行业',nature:'性质',stage:'阶段',dateFrom:'起始',dateTo:'截止'};return `<div class="empty-state-row"><p>未找到匹配当前筛选条件的项目</p><div>${Object.entries(labels).filter(([k])=>state[k]!==p0SponsorDefaults[k]).map(([k,l])=>`<button type="button" data-sponsor-clear="${k}">${l}：${escapeHtml(state[k])} ×</button>`).join('')}</div><button type="button" data-sponsor-reset>清除全部筛选，恢复全量</button></div>`;}
+function p0SponsorEmpty(){const labels={search:'搜索',type:'类型',sector:'赛道',nature:'性质',stage:'阶段',dateFrom:'起始',dateTo:'截止'};return `<div class="empty-state-row"><p>未找到匹配当前筛选条件的项目</p><div>${Object.entries(labels).filter(([k])=>state[k]!==p0SponsorDefaults[k]).map(([k,l])=>`<button type="button" data-sponsor-clear="${k}">${l}：${escapeHtml(k==='sector'?sectorLabel(state.sector):state[k])} ×</button>`).join('')}</div><button type="button" data-sponsor-reset>清除全部筛选，恢复全量</button></div>`;}
 function p0SponsorReset(){Object.assign(state,p0SponsorDefaults);syncControls();render();renderPk();els.searchInput.focus();}
 async function p0SponsorRoute(){const p=new URLSearchParams(location.search),v=p.get('view');if(!['sponsors','sponsorLeaderboard','sponsorPk'].includes(v))return;await ensureInit();if(!state.data)return;p0SponsorRestoring=true;closeDrawer(false);p0SponsorRead();syncControls();if(v==='sponsorPk')renderPk();else render();const firm=p.get('firm');if(firm)openDrawer(firm,false);p0SponsorRestoring=false;}
 if(viewRoot&&typeof window!=='undefined')window.addEventListener('yingsight:view',e=>{if(['sponsorLeaderboard','sponsorPk'].includes(e.detail.view))p0SponsorRoute();});
