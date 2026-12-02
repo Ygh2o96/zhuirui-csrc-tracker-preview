@@ -15409,23 +15409,30 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     applicability_pending: "无公开备案记录",
   };
 
-  const PRE_TRACKER_CN_NAMES = {
-    "02469": "粉笔",
-    "02402": "亿华通",
-    "02147": "正味集团",
-    "02458": "望尘科技",
-    "02411": "百果园集团",
-    "02373": "美丽田园医疗健康",
-    "02459": "昇能集团",
-    "02455": "润华服务",
-    "02306": "乐华娱乐",
-    "02450": "淮北绿金股份",
-    "02482": "维天运通",
-    "09636": "九方财富",
-    "01405": "达势股份",
-    "02409": "洲际船务",
-    "02433": "中天湖南集团",
-  };
+  // Read-only historical projection for 2023-01-01..2023-03-30 HKEX Main Board listings
+  // (prior to the 2023-03-31 CSRC Trial Measures start date of the 859-issuer directory).
+  // Verified from HKEX NLR2023_Eng.xlsx + HKEX FF301 Monthly Return upon listing + unadjusted
+  // listing-day close (A+H 02402 converted via 2023-01-12 ECB EUR cross-rate 8.4121/7.27).
+  const PRE_TRACKER_2023Q1_LISTINGS = [
+    { code: "02469", name: "粉笔", listingDate: "2023-01-09", listingQuarter: "2023Q1", listingMonth: "2023-01", primaryPillarId: "software_ent_cloud", primaryTrackId: "enterprise_saas_ind_sw", mcapHkdYi: 232.801188, proceedsHkdYi: 1.98 },
+    { code: "02402", name: "亿华通", listingDate: "2023-01-12", listingQuarter: "2023Q1", listingMonth: "2023-01", primaryPillarId: "new_energy_materials", primaryTrackId: "solar_wind_hydrogen", mcapHkdYi: 102.1194, proceedsHkdYi: 10.97907 },
+    { code: "02147", name: "正味集团", listingDate: "2023-01-13", listingQuarter: "2023Q1", listingMonth: "2023-01", primaryPillarId: "consumer_retail_media", primaryTrackId: "food_bev_agri", mcapHkdYi: 4.48, proceedsHkdYi: 1.36 },
+    { code: "02458", name: "望尘科技", listingDate: "2023-01-16", listingQuarter: "2023Q1", listingMonth: "2023-01", primaryPillarId: "consumer_retail_media", primaryTrackId: "ip_toys_media_gaming", mcapHkdYi: 7.935, proceedsHkdYi: 0.8073 },
+    { code: "02411", name: "百果园集团", listingDate: "2023-01-16", listingQuarter: "2023Q1", listingMonth: "2023-01", primaryPillarId: "consumer_retail_media", primaryTrackId: "ecommerce_retail", mcapHkdYi: 94.73685, proceedsHkdYi: 4.958464 },
+    { code: "02373", name: "美丽田园医疗健康", listingDate: "2023-01-16", listingQuarter: "2023Q1", listingMonth: "2023-01", primaryPillarId: "consumer_retail_media", primaryTrackId: "beauty_personal_home", mcapHkdYi: 68.367287, proceedsHkdYi: 9.006308 },
+    { code: "02459", name: "昇能集团", listingDate: "2023-01-17", listingQuarter: "2023Q1", listingMonth: "2023-01", primaryPillarId: "new_energy_materials", primaryTrackId: "chem_new_materials", mcapHkdYi: 17.8, proceedsHkdYi: 2.7584 },
+    { code: "02455", name: "润华服务", listingDate: "2023-01-17", listingQuarter: "2023Q1", listingMonth: "2023-01", primaryPillarId: "fin_logistics_re", primaryTrackId: "property_construction", mcapHkdYi: 3.78, proceedsHkdYi: 1.275 },
+    { code: "02306", name: "乐华娱乐", listingDate: "2023-01-19", listingQuarter: "2023Q1", listingMonth: "2023-01", primaryPillarId: "consumer_retail_media", primaryTrackId: "ip_toys_media_gaming", mcapHkdYi: 52.464618, proceedsHkdYi: 4.972745 },
+    { code: "02450", name: "淮北绿金股份", listingDate: "2023-01-20", listingQuarter: "2023Q1", listingMonth: "2023-01", primaryPillarId: "fin_logistics_re", primaryTrackId: "property_construction", mcapHkdYi: 2.7984, proceedsHkdYi: 1.2606 },
+    { code: "02482", name: "维天运通", listingDate: "2023-03-09", listingQuarter: "2023Q1", listingMonth: "2023-03", primaryPillarId: "fin_logistics_re", primaryTrackId: "logistics_supply_chain", mcapHkdYi: 39.586081, proceedsHkdYi: 1.253119 },
+    { code: "09636", name: "九方财富", listingDate: "2023-03-10", listingQuarter: "2023Q1", listingMonth: "2023-03", primaryPillarId: "fin_logistics_re", primaryTrackId: "fin_fintech", mcapHkdYi: 79.832721, proceedsHkdYi: 10.18929 },
+    { code: "02421", name: "嘉创房地产", listingDate: "2023-03-23", listingQuarter: "2023Q1", listingMonth: "2023-03", primaryPillarId: "fin_logistics_re", primaryTrackId: "property_construction", mcapHkdYi: 8.085837, proceedsHkdYi: null },
+    { code: "01405", name: "达势股份", listingDate: "2023-03-28", listingQuarter: "2023Q1", listingMonth: "2023-03", primaryPillarId: "consumer_retail_media", primaryTrackId: "tea_catering", mcapHkdYi: 59.127904, proceedsHkdYi: 6.267132 },
+    { code: "02409", name: "洲际船务", listingDate: "2023-03-29", listingQuarter: "2023Q1", listingMonth: "2023-03", primaryPillarId: "fin_logistics_re", primaryTrackId: "logistics_supply_chain", mcapHkdYi: 12.9, proceedsHkdYi: 4.0875 },
+    { code: "02433", name: "中天湖南集团", listingDate: "2023-03-30", listingQuarter: "2023Q1", listingMonth: "2023-03", primaryPillarId: "fin_logistics_re", primaryTrackId: "property_construction", mcapHkdYi: 12.816, proceedsHkdYi: 1.416 },
+  ];
+
+  const PRE_TRACKER_CN_NAMES = Object.fromEntries(PRE_TRACKER_2023Q1_LISTINGS.map((x) => [x.code, x.name]));
 
   const ui = {
     metric: "mcap",
@@ -16225,8 +16232,13 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 
   function buildAllSynopticSeries(enriched, pillars, atlasProceeds, enrichedById, cutoffIso) {
     const listedAll = enriched.filter((x) => x.stage === "listed" && x.listingDate && x.primaryPillarId);
-    const listedMcap = listedAll.filter((x) => x.mcapHkdYi != null && x.mcapHkdYi > 0);
-    const listedProc = listedAll.filter((x) => x.proceedsHkdYi != null && x.proceedsHkdYi > 0);
+    const existingCodes = new Set(listedAll.map((x) => x.code).filter(Boolean));
+    const histListings = [
+      ...PRE_TRACKER_2023Q1_LISTINGS.filter((x) => !existingCodes.has(x.code)),
+      ...listedAll,
+    ];
+    const histMcap = histListings.filter((x) => x.mcapHkdYi != null && x.mcapHkdYi > 0);
+    const listedProc = histListings.filter((x) => x.proceedsHkdYi != null && x.proceedsHkdYi > 0);
 
     const buildQuarterly = (items, valueFn, minQ, maxQ) => {
       const qsPresent = [...new Set(items.map((x) => x.listingQuarter).filter(Boolean))].sort();
@@ -16285,21 +16297,21 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       });
     };
 
-    const maxListedQ = listedAll.reduce((acc, x) => (x.listingQuarter > acc ? x.listingQuarter : acc), "2026Q4");
+    const maxListedQ = histListings.reduce((acc, x) => (x.listingQuarter > acc ? x.listingQuarter : acc), "2026Q4");
     const atlasSeries = buildAtlasProceedsSeries(atlasProceeds, pillars, enrichedById);
 
     return {
       mcap: {
-        quarterly: buildQuarterly(listedMcap, (x) => x.mcapHkdYi, "2023Q2", maxListedQ),
-        rolling3m: buildRolling3m(listedMcap, (x) => x.mcapHkdYi, "2023-06"),
+        quarterly: buildQuarterly(histMcap, (x) => x.mcapHkdYi, "2023Q1", maxListedQ),
+        rolling3m: buildRolling3m(histMcap, (x) => x.mcapHkdYi, "2023-03"),
       },
       proceeds: atlasSeries || {
-        quarterly: buildQuarterly(listedProc, (x) => x.proceedsHkdYi, null, null),
-        rolling3m: buildRolling3m(listedProc, (x) => x.proceedsHkdYi, null),
+        quarterly: buildQuarterly(listedProc, (x) => x.proceedsHkdYi, "2023Q1", maxListedQ),
+        rolling3m: buildRolling3m(listedProc, (x) => x.proceedsHkdYi, "2023-03"),
       },
       count: {
-        quarterly: buildQuarterly(listedAll, () => 1, "2023Q2", maxListedQ),
-        rolling3m: buildRolling3m(listedAll, () => 1, "2023-06"),
+        quarterly: buildQuarterly(histListings, () => 1, "2023Q1", maxListedQ),
+        rolling3m: buildRolling3m(histListings, () => 1, "2023-03"),
       },
     };
   }
@@ -16352,7 +16364,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       totalVal += v;
       totalCnt += 1;
 
-      const score = item.proceedsHkdYi || item.mcapHkdYi || 1;
+      const score = v !== 1 ? v : (item.mcapHkdYi || item.proceedsHkdYi || 1);
       const curTop = topDealByPillar[pid];
       if (!curTop || score > curTop.score) {
         topDealByPillar[pid] = {
@@ -16818,9 +16830,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 
     const activePillar = ui.pillar;
     const metricTabs = [
-      { id: "mcap", label: "上市总市值 (HKD)", title: "按挂牌上市总市值权重观察 2023Q2–2026Q4 赛道风格变迁" },
+      { id: "mcap", label: "上市总市值 (HKD)", title: "按挂牌上市总市值权重观察 2023Q1–2026Q4 赛道风格变迁" },
       { id: "proceeds", label: "募资总额 (HKD)", title: "按港交所主板 New Listing Report 2023Q1 起逐宗现金 IPO 总额（含已行使绿鞋归属原挂牌期）观察资金流向" },
-      { id: "count", label: "挂牌宗数", title: "按港交所挂牌宗数观察 2023Q2–2026Q4 板块发行节奏" },
+      { id: "count", label: "挂牌宗数", title: "按港交所挂牌宗数观察 2023Q1–2026Q4 板块发行节奏" },
       { id: "pipeline", label: "在审储备 vs 已挂牌", title: "对比当前在审储备池占比与历史已挂牌结构，定位未来 6–12 个月供给与费池" },
     ];
 
@@ -16985,8 +16997,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     const footnoteTxt = ui.metric === "proceeds"
       ? `统计口径：港交所主板 New Listing Report 2023Q1 起逐宗公开及国际发售总额（含实际行使绿鞋按原挂牌日归属；剔除介绍上市、GEM转主板及 De-SPAC；最新统计截至 ${metaThrough}；新股与费用页保持原计费口径）。`
       : ui.metric === "mcap"
-        ? `统计口径：港交所主板 2023-03-31（2023Q2）起已挂牌发行人上市首日总市值（不含库存股；A+H 分别按两地收盘价折算港币合计；按主赛道唯一归口防重计）。`
-        : `统计口径：港交所主板 2023-03-31（2023Q2）起已挂牌发行人宗数（含现金 IPO、介绍上市、De-SPAC 及 GEM转主板；按主赛道唯一归口防重计）。`;
+        ? `统计口径：港交所主板 2023Q1 起已挂牌发行人上市首日总市值（不含库存股；A+H 分别按两地收盘价折算港币合计；按主赛道唯一归口防重计；859 家备案与对标名录保持原口径）。`
+        : `统计口径：港交所主板 2023Q1 起已挂牌发行人宗数（含现金 IPO、介绍上市、De-SPAC 及 GEM转主板；按主赛道唯一归口防重计；859 家备案与对标名录保持原口径）。`;
     const winTracksHtml = `<div class="sa-win-tracks" data-sa-win-tracks role="region" aria-label="当期行业明细"></div>
        <p class="sa-syn-footnote" title="${esc(footnoteTxt)}">${esc(footnoteTxt)}</p>`;
 
