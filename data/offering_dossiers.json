@@ -55297,7 +55297,28 @@
             "lockupEndDate": "2026-07-22",
             "lockupLastRestrictedDate": "2026-07-21",
             "quantity": 1256600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Endless Growth NH Limited",
+                "role": "基石签约及获配主体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0114/2026011400011.pdf#page=624"
+              },
+              {
+                "name": "Nanhai Asset Management Company Limited",
+                "role": "控制并管理 Endless Growth",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0114/2026011400011.pdf#page=387"
+              },
+              {
+                "name": "ZHANG Feilian",
+                "role": "Nanhai Asset Management 的全资拥有人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0114/2026011400011.pdf#page=387"
+              },
+              {
+                "name": "江小雨（JIANG Xiaoyu）",
+                "role": "Endless Growth 的另一股东；也是发行人持股低于5%的既有股东",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0114/2026011400011.pdf#page=387"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0121/2026012101145.pdf#page=7",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0121/2026012101145.pdf#page=7"
@@ -59165,7 +59186,23 @@
             "lockupEndDate": "2026-07-09",
             "lockupLastRestrictedDate": "2026-07-08",
             "quantity": 899600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "China Alpha Multi-Joy Value Fund",
+                "role": "基石协议所列基金；China Alpha 任投资顾问，Liao Hsueh-Hsuan 最终持有全部无投票权参与股份",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000029.pdf#page=504"
+              },
+              {
+                "name": "Global Integrity Fund Ltd",
+                "role": "基石协议所列另一基金；China Alpha 任副管理人，Junyan Wang 持有30%或以上无投票权参与股份",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000029.pdf#page=504"
+              },
+              {
+                "name": "Junyan Wang",
+                "role": "China Alpha 的最终全资拥有人，最终控制两只基金的管理股份；获配未按基金拆分披露",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000029.pdf#page=504"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701900.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701900.pdf#page=6",
