@@ -16496,7 +16496,18 @@
             "lockupEndDate": "2027-01-09",
             "lockupLastRestrictedDate": "2027-01-08",
             "quantity": 1237200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "华泰资本投资有限公司",
+                "role": "该宗基石签约及获配主体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=272"
+              },
+              {
+                "name": "华泰证券股份有限公司",
+                "role": "签约主体的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=272"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070801234.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070801234.pdf#page=6"
