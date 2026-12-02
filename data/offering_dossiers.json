@@ -42941,32 +42941,6 @@
         "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041602158.pdf#page=19",
         "lockupEndDate": "2026-10-17",
         "lockupLastRestrictedDate": "2026-10-16",
-        "managerAdditionalInternationalAllocations": [
-          {
-            "accountSplit": "not_disclosed",
-            "amountHkd": "1954120.00",
-            "basis": "separate_international_placing_brand_affiliate",
-            "displayName": "中信证券国际资本管理（代客户持有，含广发证券资管管理的基金）",
-            "id": "placing:03277:2026-04-09:csi-client",
-            "legalName": "CITIC Securities International Capital Management Limited",
-            "profileId": "cs:institution:gf-fund",
-            "relationshipSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041602158.pdf#page=16",
-            "shares": 49000,
-            "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041602158.pdf#page=13"
-          },
-          {
-            "accountSplit": "not_disclosed",
-            "amountHkd": "199400.00",
-            "basis": "separate_international_placing_brand_affiliate",
-            "displayName": "广发证券资产管理（广东）（代理配售，公告列申万宏源证券）",
-            "id": "placing:03277:2026-04-09:gf-agency",
-            "legalName": "GF Securities Asset Management (Guangdong) Co., Ltd.",
-            "profileId": "cs:institution:gf-fund",
-            "relationshipSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041602158.pdf#page=16",
-            "shares": 5000,
-            "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041602158.pdf#page=13"
-          }
-        ],
         "offeredQuantity": 65294200,
         "priceHkd": "39.88",
         "prospectusDate": "2026-04-09",
