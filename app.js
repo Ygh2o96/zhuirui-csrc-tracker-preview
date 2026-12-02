@@ -1125,6 +1125,19 @@ function withSponsorRosterDisplay(roster) {
   return { ...roster, rows: roster.rows.map(round), paused: roster.paused.map(round) };
 }
 
+const SPONSOR_LEADERBOARD_SEED = [{"id":"cicc","zh":"中金","en":"CICC","names":["China International Capital Corporation Hong Kong Securities Limited"],"ce":"AEN894"},{"id":"citic","zh":"中信证券","en":"CITIC","names":["CITIC Securities (Hong Kong) Limited","里昂","中信里昂","CLSA","CITIC CLSA","CITIC Securities"],"ce":"AAK249"},{"id":"huatai","zh":"华泰国际","en":"HUATAI","names":["Huatai Financial Holdings (Hong Kong) Limited"],"ce":"AOK809"},{"id":"csi","zh":"中信建投国际","en":"CSI","names":["China Securities (International) Corporate Finance Company Limited"],"ce":"BAU112"},{"id":"gtja","zh":"国泰君安","en":"GTJA","names":["Guotai Junan Capital Limited","国泰君安国际","GTJA","Guotai Junan","Guotai Junan Capital","Guotai Junan Securities"],"ce":"AGS488"},{"id":"cmbi","zh":"招银国际","en":"CMBI","names":["CMB International Capital Limited"],"ce":"AVM940"},{"id":"haitong","zh":"海通国际","en":"HAITONG","names":["Haitong International Capital Limited"],"ce":"ADQ859"},{"id":"ms","zh":"摩根士丹利","en":"MS","names":["Morgan Stanley Asia Limited","Morgan Stanley & Co. International plc"],"ce":"AAD291"},{"id":"ccbi","zh":"建银国际","en":"CCBI","names":["CCB International Capital Limited"],"ce":"AJO225"},{"id":"cms","zh":"招商证券","en":"CMS","names":["China Merchants Securities (HK) Co., Limited"],"ce":"AAI650"},{"id":"gs","zh":"高盛","en":"GS","names":["Goldman Sachs (Asia) L.L.C.","Goldman Sachs (Asia) L.L.C"],"ce":"ACC536"},{"id":"gf","zh":"广发","en":"GF","names":["GF Capital (Hong Kong) Limited"],"ce":"AOB163"},{"id":"jpm","zh":"摩根大通","en":"JPM","names":["J.P. Morgan Securities (Far East) Limited"],"ce":"AAB026"},{"id":"abci","zh":"农银国际","en":"ABCI","names":["ABCI Capital Limited"],"ce":"AWL249"},{"id":"ubs","zh":"瑞银","en":"UBS","names":["UBS Securities Hong Kong Limited","UBS AG, Hong Kong Branch"],"ce":"BIN466"},{"id":"citi","zh":"花旗","en":"CITI","names":["Citigroup Global Markets Asia Limited"],"ce":"AAA137"},{"id":"ml","zh":"美银","en":"ML","names":["Merrill Lynch (Asia Pacific) Limited"],"ce":"AAC198"},{"id":"sws","zh":"申万宏源","en":"SWS","names":["Shenwan Hongyuan Capital (H.K.) Limited"],"ce":"ABC209"},{"id":"boci","zh":"中银国际","en":"BOCI","names":["BOCI Asia Limited"],"ce":"AET863"},{"id":"cmbci","zh":"民银国际","en":"CMBCI","names":["CMBC International Capital Limited"],"ce":"BIY679"},{"id":"db","zh":"德银","en":"DB","names":["Deutsche Securities Asia Limited","Deutsche Bank AG, Hong Kong Branch"],"ce":"AAJ984"},{"id":"hsbc","zh":"汇丰","en":"HSBC","names":["HSBC Corporate Finance (Hong Kong) Limited"],"ce":"ACX287"},{"id":"pingan","zh":"平安","en":"PINGAN","names":["Ping An of China Capital (Hong Kong) Company Limited"],"ce":"AWB701"},{"id":"galaxy","zh":"银河国际","en":"GALAXY","names":["China Galaxy International Securities (Hong Kong) Co., Limited"],"ce":"AXM459"},{"id":"icbci","zh":"工银国际","en":"ICBCI","names":["ICBC International Capital Limited"],"ce":"AQW615"},{"id":"jefferies","zh":"杰富瑞","en":"JEFFERIES","names":["Jefferies Hong Kong Limited"],"ce":"ATS546"},{"id":"spdb","zh":"浦银国际","en":"SPDB","names":["SPDB International Capital Limited"],"ce":"BFZ375"},{"id":"sinolink","zh":"国金","en":"SINOLINK","names":["Sinolink Securities (Hong Kong) Company Limited"],"ce":"AAI195"},{"id":"bocom","zh":"交银国际","en":"BOCOM","names":["BOCOM International (Asia) Limited"],"ce":"API271"},{"id":"orient","zh":"东方融资","en":"ORIENT","names":["Orient Capital (Hong Kong) Limited"],"ce":"BDN128"},{"id":"bnpp","zh":"法巴","en":"BNPP","names":["BNP Paribas Securities (Asia) Limited","BNP Paribas Capital (Asia Pacific) Limited"],"ce":"AAF669"},{"id":"dbs","zh":"星展","en":"DBS","names":["DBS Asia Capital Limited"],"ce":"AAE430"},{"id":"zhongtai","zh":"中泰国际","en":"ZHONGTAI","names":["Zhongtai International Capital Limited"],"ce":"BBY334"},{"id":"everbright","zh":"光大融资","en":"EVERBRIGHT","names":["China Everbright Capital Limited"],"ce":"ACE409"},{"id":"xyzq","zh":"兴证国际","en":"XYZQ","names":["China Industrial Securities International Capital Limited"],"ce":"BAK956"},{"id":"ceb","zh":"光银国际","en":"CEB","names":["CEB International Capital Corporation Limited"],"ce":"BGH296"},{"id":"dongxing","zh":"东兴","en":"DONGXING","names":["Dongxing Securities (Hong Kong) Company Limited"],"ce":"BBY779"},{"id":"guoyuan","zh":"国元","en":"GUOYUAN","names":["Guoyuan Capital (Hong Kong) Limited"],"ce":"BDV271"},{"id":"quam","zh":"华富建业","en":"QUAM","names":["Quam Capital Limited"],"ce":"ACR487"},{"id":"zero2ipo","zh":"清科","en":"ZERO2IPO","names":["Zero2IPO Capital Limited"],"ce":"BRH906"},{"id":"guolian","zh":"国联证券国际资本市场","en":"GUOLIAN","names":["Guolian Securities International Capital Market Co., Limited"],"ce":"BQU633"},{"id":"sunnyfort","zh":"Sunny","en":"SUNNYFORT","names":["Sunny Fortune Capital Limited"],"ce":"BOS085"},{"id":"alliance","zh":"Alliance","en":"ALLIANCE","names":["Alliance Capital Partners Limited"],"ce":"BBN260"},{"id":"grande","zh":"Grande","en":"GRANDE","names":["Grande Capital Limited"],"ce":"BJK556"},{"id":"guosen","zh":"国信","en":"GUOSEN","names":["Guosen Securities (HK) Capital Company Limited"],"ce":"AUX600"},{"id":"halcyon","zh":"Halcyon","en":"HALCYON","names":["Halcyon Capital Limited"],"ce":"BAD783"},{"id":"huaxing","zh":"华兴","en":"HUAXING","names":["China Renaissance Securities (Hong Kong) Limited"],"ce":"AZX839"},{"id":"lego","zh":"力高企业融资","en":"LEGO","names":["Lego Corporate Finance Limited"],"ce":"BGE921"},{"id":"rainbow","zh":"浤博资本","en":"RAINBOW","names":["Rainbow Capital (HK) Limited"],"ce":"BPB716"},{"id":"sdic","zh":"国投证券","en":"SDIC","names":["SDIC Securities Corporate Finance (Hong Kong) Limited"],"ce":"AVL376"},{"id":"caitong","zh":"财通国际","en":"CAITONG","names":["Caitong International Capital Co., Limited"],"ce":"BNO823"},{"id":"cinda","zh":"信达国际","en":"CINDA","names":["Cinda International Capital Limited"],"ce":"AEE541"},{"id":"eddid","zh":"艾德资本","en":"EDDID","names":["Eddid Capital Limited"],"ce":"BOZ865"},{"id":"firstshg","zh":"第一上海","en":"FIRSTSHG","names":["First Shanghai Capital Limited"],"ce":"AES612"},{"id":"goldlink","zh":"金联","en":"GOLDLINK","names":["Goldlink Capital (Corporate Finance) Limited"],"ce":""},{"id":"nomura","zh":"Nomura","en":"NOMURA","names":["Nomura International (Hong Kong) Limited"],"ce":"AAF742"},{"id":"scap","zh":"南华","en":"SCAP","names":["South China Capital Limited"],"ce":"AAI635"},{"id":"tfi","zh":"天风国际资本市场","en":"TFI","names":["TFI Capital Limited"],"ce":"BPW736"},{"id":"vbg","zh":"建泉","en":"VBG","names":["VBG Capital Limited"],"ce":"AME341"},{"id":"yuexiu","zh":"越秀","en":"YUEXIU","names":["Yue Xiu Capital Limited"],"ce":"BOA034"},{"id":"emperor","zh":"英皇企业融资","en":"EMPEROR","names":["Emperor Corporate Finance Limited"],"ce":"ADG809"},{"id":"grandmoore","zh":"中毅资本","en":"GRANDMOORE","names":["Grand Moore Capital Limited"],"ce":"BGB919"},{"id":"honestum","zh":"Honestum","en":"HONESTUM","names":["Honestum International Limited"],"ce":""},{"id":"innovax","zh":"创升","en":"INNOVAX","names":["Innovax Capital Limited"],"ce":""},{"id":"kingsway","zh":"滙富融資","en":"KINGSWAY","names":["Kingsway Capital Limited"],"ce":"ACB578"},{"id":"macquarie","zh":"麦格理","en":"MACQUARIE","names":["Macquarie Capital Limited","Macquarie Capital Securities Limited"],"ce":"AAC534"},{"id":"maxa","zh":"Maxa","en":"MAXA","names":["Maxa Capital Limited"],"ce":"BNO600"},{"id":"redsolar","zh":"Red Solar","en":"REDSOLAR","names":["Red Solar Capital Limited"],"ce":""},{"id":"shanxi","zh":"山西证券","en":"SHANXI","names":["Shanxi Securities International Capital Limited"],"ce":"BIJ642"},{"id":"soochow","zh":"东吴证券","en":"SOOCHOW","names":["Soochow Securities International Capital Limited"],"ce":"BBG379"},{"id":"sunrise","zh":"华升","en":"SUNRISE","names":["China Sunrise Capital Limited"],"ce":"BHR763"},{"id":"raw-silver-nile-global-investments-limited","zh":"Silver Nile Global","en":"Silver Nile Global","names":["Silver Nile Global Investments Limited"],"ce":"BJB477"}];
+let liveSponsorLeaderboardFirms = null;
+const sponsorSeedByLegalLower = (() => {
+  const m = new Map();
+  for (const item of SPONSOR_LEADERBOARD_SEED) {
+    for (const nm of item.names || []) {
+      const k = String(nm || "").trim().toLowerCase();
+      if (k && !m.has(k)) m.set(k, item);
+    }
+  }
+  return m;
+})();
+
 const sponsorShortNameCache = new Map();
 
 function sponsorShortName(name) {
@@ -1133,8 +1146,11 @@ function sponsorShortName(name) {
   const cached = sponsorShortNameCache.get(raw);
   if (cached !== undefined) return cached;
   const registered = state.data?.meta?.sponsorEntities?.[raw];
+  const seedHit = sponsorSeedByLegalLower.get(raw.toLowerCase());
   const matched = sponsorDisplayRules.find((rule) => rule.pattern.test(raw));
-  const result = yingsightGuolianDisplay(raw) || registered?.shortNameZh || matched?.shortName || raw;
+  const seedZh = seedHit?.zh && /[\u4e00-\u9fff]/.test(seedHit.zh) ? seedHit.zh : "";
+  const matchedZh = matched?.shortName && /[\u4e00-\u9fff]/.test(matched.shortName) ? matched.shortName : "";
+  const result = yingsightGuolianDisplay(raw) || registered?.shortNameZh || matchedZh || seedZh || matched?.shortName || seedHit?.zh || raw;
   sponsorShortNameCache.set(raw, result);
   return result;
 }
@@ -1143,9 +1159,11 @@ function sponsorSearchAliases(name) {
   const raw = String(name || "").trim();
   const matched = sponsorDisplayRules.find((rule) => rule.pattern.test(raw) || rule.shortName === raw);
   const registered = state.data?.meta?.sponsorEntities?.[raw];
+  const seedHit = sponsorSeedByLegalLower.get(raw.toLowerCase());
   if (yingsightGuolianDisplay(raw)) return [guolianCapitalMarketDisplay, "國聯國際", guolianCapitalMarketEarlierLabel, registered?.legalNameZh, registered?.ce].filter(Boolean);
-  if (registered) return [registered.shortNameZh, registered.legalNameZh, registered.ce];
-  return matched ? [matched.shortName, ...(matched.aliases || [])] : [];
+  const extra = seedHit ? [seedHit.zh, seedHit.en, seedHit.ce, ...(seedHit.names || [])] : [];
+  if (registered) return [registered.shortNameZh, registered.legalNameZh, registered.ce, ...extra].filter(Boolean);
+  return [...(matched ? [matched.shortName, ...(matched.aliases || [])] : []), ...extra].filter(Boolean);
 }
 
 function sponsorDisplayEntries(record) {
@@ -1257,8 +1275,9 @@ function renderListingRole(record, detailed = false) {
   } else {
     return "";
   }
-  if (!detailed) return `<span>${escapeHtml(label)}</span>`;
-  return `<div class="sponsor-detail"><strong>${escapeHtml(label)}</strong>${issuerDocumentSource(role.source)}</div>`;
+  const roleSpId = role.legalName ? sponsorIdForName(role.legalName) : "";
+  if (!detailed) return roleSpId ? renderSponsorJumpChip(label, roleSpId, role.legalName) : `<span>${escapeHtml(label)}</span>`;
+  return `<div class="sponsor-detail"><div class="sponsor-detail-head">${roleSpId ? `<button type="button" class="sponsor-jump-link sponsor-detail-title" data-global-firm="${escapeHtml(roleSpId)}">${escapeHtml(label)}</button><button type="button" class="sponsor-jump-link" data-global-firm="${escapeHtml(roleSpId)}">保荐人龙虎榜 →</button>` : `<strong>${escapeHtml(label)}</strong>`}</div>${issuerDocumentSource(role.source)}</div>`;
 }
 
 function renderIssuerDisclosure(record) {
@@ -3145,21 +3164,43 @@ function offeringCornerstoneRatio(facts) {
 let sponsorLookupMemo = null;
 function sponsorLookupMaps() {
   const roster = eligibleFeeRoster();
-  if (sponsorLookupMemo && sponsorLookupMemo.roster === roster) return sponsorLookupMemo.maps;
+  const liveFirms = liveSponsorLeaderboardFirms;
+  if (sponsorLookupMemo && sponsorLookupMemo.roster === roster && sponsorLookupMemo.liveFirms === liveFirms) return sponsorLookupMemo.maps;
   const byName = new Map();
   const byId = new Map();
+  const ceById = new Map();
+  const firmCatalog = new Map();
+  const registerEntry = (id, displayZh, displayEn, names, ce) => {
+    if (!id || id.startsWith("group-")) return;
+    if (displayZh && !byId.has(id)) byId.set(id, displayZh);
+    if (ce && !ceById.has(id)) ceById.set(id, ce);
+    for (const cand of [displayZh, displayEn, ...(names || []), ...((names || []).map(n => sponsorShortName(n)))]) {
+      const key = String(cand || "").trim().toLowerCase();
+      if (key && !byName.has(key)) byName.set(key, id);
+    }
+    const prev = firmCatalog.get(id);
+    const legal = (names && names[0]) || prev?.legalName || "";
+    const disp = byId.get(id) || displayZh || displayEn || id;
+    const blob = normalizeSearchText([disp, displayEn || "", legal, ce || "", ...(names || []), prev?.searchBlob || ""].join(" "));
+    firmCatalog.set(id, { sponsorId: id, displayName: disp, legalName: legal, searchBlob: blob });
+  };
   for (const row of roster) {
     for (const inst of row.institutions || []) {
       if (!inst.sponsorId) continue;
-      if (!byId.has(inst.sponsorId)) byId.set(inst.sponsorId, inst.displayName || sponsorShortName(inst.legalName));
-      for (const candidate of [inst.legalName, inst.displayName, sponsorShortName(inst.legalName)]) {
-        const key = String(candidate || "").trim().toLowerCase();
-        if (key && !byName.has(key)) byName.set(key, inst.sponsorId);
-      }
+      registerEntry(inst.sponsorId, inst.displayName || sponsorShortName(inst.legalName), "", [inst.legalName], "");
     }
   }
-  const maps = { byName, byId };
-  sponsorLookupMemo = { roster, maps };
+  for (const s of SPONSOR_LEADERBOARD_SEED) {
+    registerEntry(s.id, s.zh, s.en, s.names, s.ce);
+  }
+  if (Array.isArray(liveFirms)) {
+    for (const f of liveFirms) {
+      const ceArr = f.type6LegalEntityCerefs || [];
+      registerEntry(f.sponsorId, f.displayNameZh || f.displayNameEn, f.displayNameEn || f.sponsorTag, [f.canonicalName, ...(f.legalNames || []), ...(f.aliases || [])].filter(Boolean), ceArr.length === 1 ? ceArr[0] : "");
+    }
+  }
+  const maps = { byName, byId, ceById, allFirms: [...firmCatalog.values()] };
+  sponsorLookupMemo = { roster, liveFirms, maps };
   return maps;
 }
 
@@ -4148,6 +4189,12 @@ if (typeof window !== "undefined") {
       sharedSponsorPayloadPromise = null;
       throw err;
     });
+    sharedSponsorPayloadPromise.then(p => {
+      if (Array.isArray(p?.firms) && liveSponsorLeaderboardFirms !== p.firms) {
+        liveSponsorLeaderboardFirms = p.firms;
+        sponsorLookupMemo = null;
+      }
+    }).catch(() => {});
     return sharedSponsorPayloadPromise;
   };
 }
@@ -7484,7 +7531,7 @@ const CS_SYNOPTIC_CAMPS = [
   { key: "public_fund", label: "内地公募 / 险资理财", short: "公募险资", zone: "warm" },
   { key: "strategic", label: "产业战投 / 商业集团", short: "产业商业", zone: "warm" },
   { key: "state_capital", label: "国资平台 / 政策基金", short: "国资政策", zone: "warm" },
-  { key: "conduit_spc", label: "券商通道 / 精品专户", short: "通道/专户", zone: "warm" },
+  { key: "conduit_spc", label: "券商自营 / 场外与专户", short: "券商/专户", zone: "warm" },
   { key: "opaque_spv", label: "单一公司 / 个人", short: "单一/个人", zone: "warm" },
 ];
 
@@ -7598,9 +7645,9 @@ function csClassifyTextBlob(headTxt, blob, rels = [], type = "disclosed") {
       || /大湾区共同家园|大灣區共同家園|大湾区发展基金|中国东方资产|中國東方資產|东方国际资产|中信银行|信银（香港）投资|中信实业|越秀|闵行金投|芯鑫租赁|中国中化|滨州国投|元禾|中新创投|中方财团|国资委|國資委|国有资产|國有資產|国有资本|國有資本|人民政府|财政|高新区|开发区|管委会|城投|产投|產投|科创|国控|國控|国投|國投|国惠|國惠|山东发展|山東發展|河南农投|陕西启源|陝西啟源|浦东新区|上海陆家嘴|合肥建投|合肥建匯|合肥市創新科技|无锡国联|惠州惠联|亦庄|环泉|璟泉|苏州高铁新城|雄安|郑州航空港|金融街资本|四川璞信|深创投/.test(blob)) {
     return "state_capital";
   }
-  // Tier 8: Unpenetrated broker principal/TRS conduits, boutique Type-9 / SPC / OFC / LPF sub-funds & small private mandates
-  if (/\b(Morgan Stanley & Co\. International|CICC Financial Trading|\bCICCFT\b|CSC OTC Swap|China Securities \(International\)|Huatai Capital Investment|Guotai Junan Investments|China Galaxy International|CITIC Securities International Capital|CITIC Securities Asset Management|China Merchants Securities Investment|Shenwan Hongyuan|Caitong Funds|CFTC Asset|CMBC International|First Seafront|RIME Capital|Yong Rong|Dream’ee|Dream'ee|Oakwise|Cithara|IFUND|Golden K2|Jinyi Capital|JinYi|Thalassa|Seascape Synergy|Sinofortune|Libra Stable|First Quarter Moon|AHGO SPC|Qianhai Starlight|Victory Securities|Winner Global Fund|SR Wealth|Hong Tai Securities|New Harvest Wealth|Roofer Asset|S Harmony Asset|Stoneylake Asset|Grit Asset|China Alpha Fund|Yishao Capital|New Asia Ferrell|Golden Continent|Wuxi Jinchou|Qingdao Guanlan|Splendid Zhonghe|Jinxiu 608|Jiujiu Hengxin|Haojun Investment|Tenbagger Capital|Hengbang|Virtues Capital|Vision Capital|Shanghai Intewise|All View Focus|Foresight Capital Steady Growth|Spring River Greater China Fund|Himension Fund|Master Fund|Fund L\.P\.|Fund LP|Investment L\.P\.|\bSPC\b|\bOFC\b|\bLPF\b|Open-ended Fund Company|Segregated Portfolio|OTC [Ss]wap|Back-to-back TRS|Private Securities Investment Fund)\b/i.test(blob)
-      || /前海国际基金|前海國際基金|中信證券資產管理|招商证券资产|申万宏源|财通|外贸信托|民生商银|涌容|觀瀾投資|观澜投资|无锡金筹|锦绣中和|北京益安|海口澜鑫志同|有限合伙基金|有限合夥基金|独立投资组合|獨立投資組合|酌情管理人|酌情投资管理人|酌情投資管理人|签约投资管理人|基金投资管理人/.test(blob)) {
+  // Tier 8: Broker-dealer principal/S&T/OTC desks (e.g. MSIP, CICCFT, HTCI), broker AM, Type-9 / SPC / OFC / LPF sub-funds & private mandates
+  if (/\b(Morgan Stanley & Co\. International|J\.P\. Morgan Securities|Goldman Sachs International|Merrill Lynch International|CICC Financial Trading|\bCICCFT\b|CSC OTC Swap|China Securities \(International\)|Huatai Capital Investment|Guotai Junan Investments|China Galaxy International|CITIC Securities International Capital|CITIC Securities Asset Management|China Merchants Securities Investment|Shenwan Hongyuan|Caitong Funds|CFTC Asset|CMBC International|First Seafront|RIME Capital|Yong Rong|Dream’ee|Dream'ee|Oakwise|Cithara|IFUND|Golden K2|Jinyi Capital|JinYi|Thalassa|Seascape Synergy|Sinofortune|Libra Stable|First Quarter Moon|AHGO SPC|Qianhai Starlight|Victory Securities|Winner Global Fund|SR Wealth|Hong Tai Securities|New Harvest Wealth|Roofer Asset|S Harmony Asset|Stoneylake Asset|Grit Asset|China Alpha Fund|Yishao Capital|New Asia Ferrell|Golden Continent|Wuxi Jinchou|Qingdao Guanlan|Splendid Zhonghe|Jinxiu 608|Jiujiu Hengxin|Haojun Investment|Tenbagger Capital|Hengbang|Virtues Capital|Vision Capital|Shanghai Intewise|All View Focus|Foresight Capital Steady Growth|Spring River Greater China Fund|Himension Fund|Master Fund|Fund L\.P\.|Fund LP|Investment L\.P\.|\bSPC\b|\bOFC\b|\bLPF\b|Open-ended Fund Company|Segregated Portfolio|OTC [Ss]wap|Back-to-back TRS|Private Securities Investment Fund)\b/i.test(blob)
+      || /前海国际基金|前海國際基金|中信證券資產管理|招商证券资产|申万宏源|财通|外贸信托|民生商银|涌容|觀瀾投資|观澜投资|无锡金筹|锦绣中和|北京益安|海口澜鑫志同|以自营身份交易|以主事人身份|有限合伙基金|有限合夥基金|独立投资组合|獨立投資組合|酌情管理人|酌情投资管理人|酌情投資管理人|签约投资管理人|基金投资管理人/.test(blob)) {
     return "conduit_spc";
   }
   // Tier 9: Unclassified single-deal corporate entities, private family trusts & natural-person subscribers
@@ -8046,7 +8093,7 @@ function updateCsSynopticFrame(nextIdx, synData = csSynopticMemo.data) {
     const coolShare = CS_SYNOPTIC_CAMPS.filter(c => c.zone === "cool").reduce((s, c) => s + (pctMap[c.key] || 0), 0).toFixed(1);
     const warmShare = CS_SYNOPTIC_CAMPS.filter(c => c.zone === "warm").reduce((s, c) => s + (pctMap[c.key] || 0), 0).toFixed(1);
     const ancHint = csThermoState.includeAnchors && frame.anchorUsd > 0 ? `（含锚定国配 ${formatCsUsd(frame.anchorUsd)}）` : "";
-    refs.statEl.textContent = `${frame.csOffers} 宗项目 · ${formatCsUsd(frame.totalUsd)}${ancHint} · 国际与独立买方 ${coolShare}% vs 境内/产业/国资/通道及个人 ${warmShare}%`;
+    refs.statEl.textContent = `${frame.csOffers} 宗项目 · ${formatCsUsd(frame.totalUsd)}${ancHint} · 国际与独立买方 ${coolShare}% vs 境内/产业/国资/券商及单一主体 ${warmShare}%`;
   }
 
   const winSuffix = csThermoState.mode === "rolling3m" ? "3M" : "1M";
@@ -9744,6 +9791,57 @@ function p0NiceStep(rawMax) {
  return steps.find(s=>s*3>=Math.max(30,rawMax))||Math.ceil(rawMax/300)*100;
 }
 
+function p0LowerBound(arr, val) {
+  let lo = 0, hi = arr.length;
+  while (lo < hi) {
+    const m = (lo + hi) >>> 1;
+    if (arr[m] < val) lo = m + 1;
+    else hi = m;
+  }
+  return lo;
+}
+function p0UpperBound(arr, val) {
+  let lo = 0, hi = arr.length;
+  while (lo < hi) {
+    const m = (lo + hi) >>> 1;
+    if (arr[m] <= val) lo = m + 1;
+    else hi = m;
+  }
+  return lo;
+}
+function computePaceRankTag(val, ref, scopePrefix) {
+  if (val == null || !ref) return "";
+  const pts = ref.pts;
+  if (!Array.isArray(pts) || pts.length === 0) return "";
+  const rn = pts.length;
+  if (rn >= 2) {
+    const less = p0LowerBound(pts, val);
+    const greater = rn - p0UpperBound(pts, val);
+    const eq = rn - less - greater;
+    const midPos = (less + eq * 0.5) / rn;
+    const deltaDays = Math.ceil(val) - Math.ceil(ref.mid);
+    const isSlowHalf = deltaDays > 0 || (deltaDays === 0 && midPos > 0.5);
+    if (isSlowHalf) {
+      const tailCnt = eq > 0 ? (eq > 1 ? greater + eq * 0.5 : greater + eq) : greater;
+      const pct = Math.min(50, Math.max(1, Math.round((tailCnt / rn) * 100)));
+      return `${scopePrefix}后${pct}%`;
+    }
+    const headCnt = eq > 0 ? (eq > 1 ? less + eq * 0.5 : less + eq) : less;
+    const pct = Math.min(50, Math.max(1, Math.round((headCnt / rn) * 100)));
+    return `${scopePrefix}前${pct}%`;
+  }
+  const waitArr = ref.waitPts || [];
+  const totalN = 1 + waitArr.length;
+  if (totalN >= 2) {
+    const pct = Math.min(50, Math.max(1, Math.round((1 / totalN) * 100)));
+    if (waitArr.length > 0 && waitArr[0] >= val) {
+      return `${scopePrefix}前${pct}%`;
+    }
+    return `含在途前${pct}%`;
+  }
+  return "";
+}
+
 let paceFullBaselineMemo = { key: "", total: null, byMonth: null, rawMax: 30 };
 function getPaceFullSampleBaseline() {
   const recs = state.data?.records || [];
@@ -9765,6 +9863,7 @@ function getPaceFullSampleBaseline() {
     doneN: done.length,
     waitN: wait.length,
     pts: done,
+    waitPts: wait,
     mid: p0Quantile(done, 0.5),
     p25: p0Quantile(done, 0.25),
     p75: p0Quantile(done, 0.75),
@@ -9849,7 +9948,9 @@ function renderMetrics() {
   ? (() => {
       const diff=doneN&&allMid!=null?(Math.ceil(allMid)-Math.ceil(baseTotal.mid)):null;
       const diffTxt=diff===null?'':` · ${diff<0?`-${integerFormatter.format(Math.abs(diff))}d`:`+${integerFormatter.format(diff)}d`}`;
-      return ` <em class="stat-wm-ref" title="未筛选同阶段全样本中位 ${formatDayValue(baseTotal.mid)}d（n=${baseTotal.doneN}）">全样本 ${formatDayValue(baseTotal.mid)}d${diffTxt}</em>`;
+      const rankTag=doneN&&allMid!=null?computePaceRankTag(allMid,baseTotal,'全样本'):'';
+      const rankTxt=rankTag?` · ${rankTag}`:'';
+      return ` <em class="stat-wm-ref" title="未筛选同阶段全样本中位 ${formatDayValue(baseTotal.mid)}d（n=${baseTotal.doneN}）">全样本 ${formatDayValue(baseTotal.mid)}d${diffTxt}${rankTxt}</em>`;
     })()
   : '';
 
@@ -9947,30 +10048,14 @@ function renderMetrics() {
   if(mid!=null){
    const dispMid=Math.ceil(mid),dispRef=Math.ceil(ref.mid);
    const deltaDays=dispMid-dispRef;
-   let rankTxt='';
-   if(pts?.length===1&&Array.isArray(ref.pts)&&ref.pts.length>=3){
-    const val=pts[0],total=ref.pts.length;
-    let less=0,greater=0;
-    for(let k=0;k<total;k++){
-     if(ref.pts[k]<val)less++;
-     else if(ref.pts[k]>val)greater++;
-    }
-    const eq=Math.max(1,total-less-greater);
-    const midPos=(less+eq*0.5)/total;
-    const isSlowHalf=deltaDays>0||(deltaDays===0&&midPos>0.5);
-    if(isSlowHalf){
-     const tailCnt=eq>1?(greater+eq*0.5):(greater+eq);
-     const tailPct=Math.min(50,Math.max(1,Math.round(tailCnt/total*100)));
-     rankTxt=` · 批内最后${tailPct}%`;
-    }else{
-     const headCnt=eq>1?(less+eq*0.5):(less+eq);
-     const headPct=Math.min(50,Math.max(1,Math.round(headCnt/total*100)));
-     rankTxt=` · 批内前${headPct}%`;
-    }
-   }
+   const scopePrefix=monthKey?'批内':'全样本';
+   const rankTag=computePaceRankTag(mid,ref,scopePrefix);
+   const rankTxt=rankTag?` · ${rankTag}`:'';
    const deltaStr=deltaDays<0?`-${integerFormatter.format(Math.abs(deltaDays))}d`:`+${integerFormatter.format(deltaDays)}d`;
    const toneCls=deltaDays<0?'is-faster':deltaDays>0?'is-slower':'';
-   return ` <em class="cohort-wm-inline ${toneCls}" title="同批全样本中位 ${formatDayValue(ref.mid)}d（办结 ${rn} 宗）">/ 全样本 ${formatDayValue(ref.mid)}d (${deltaStr}${rankTxt})</em>`;
+   const totalRefN=ref.N??ref.totalN??rn;
+   const tipScope=monthKey?'同批全样本':'同阶段全样本';
+   return ` <em class="cohort-wm-inline ${toneCls}" title="${tipScope}中位 ${formatDayValue(ref.mid)}d（办结 ${rn}/${totalRefN} 宗）">/ 全样本 ${formatDayValue(ref.mid)}d (${deltaStr}${rankTxt})</em>`;
   }
   return ` <em class="cohort-wm-inline">全样本中位 ${formatDayValue(ref.mid)}d</em>`;
  };
@@ -9981,26 +10066,26 @@ function renderMetrics() {
   if(n>=5){
    const leftVal=pos(p25),widthVal=Math.max(1.2,pos(p75)-pos(p25));
    const maxRight=isFiltered&&ref?.p75!=null?Math.max(pos(p75),pos(ref.mid)):pos(p75);
-   const labelLeft=Math.min(72,maxRight+1.5);
-   return `${ghostHtml}<i class="cohort-iqr" style="left:${leftVal}%;width:${widthVal}%"></i><i class="cohort-median" style="left:${pos(mid)}%"></i><b class="cohort-inline-val" style="left:${labelLeft}%">${formatDayValue(mid)}d${cmpHtml}</b>`;
+   const labelLeft=Math.min(82,maxRight+1.5);
+   return `${ghostHtml}<i class="cohort-iqr" style="left:${leftVal}%;width:${widthVal}%"></i><i class="cohort-median" style="left:${pos(mid)}%"></i><i class="cohort-val-pad" aria-hidden="true" style="flex:0 9999 ${labelLeft}%"></i><b class="cohort-inline-val">${formatDayValue(mid)}d${cmpHtml}</b>`;
   }
   if(n>0){
    const maxDot=Math.max(...(pts||[mid||0]),...(isFiltered&&ref?.mid!=null?[ref.mid]:[]));
-   const labelLeft=Math.min(70,pos(maxDot)+2);
-   return `${ghostHtml}${(pts||[]).map(d=>`<i class="cohort-dot" style="left:${pos(d)}%" title="办结个案 ${formatDayValue(d)}d"></i>`).join('')}<b class="cohort-inline-val is-small-n" style="left:${labelLeft}%">${formatDayValue(mid)}d${cmpHtml}</b>`;
+   const labelLeft=Math.min(82,pos(maxDot)+2);
+   return `${ghostHtml}${(pts||[]).map(d=>`<i class="cohort-dot" style="left:${pos(d)}%" title="办结个案 ${formatDayValue(d)}d"></i>`).join('')}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 9999 ${labelLeft}%"></i><b class="cohort-inline-val is-small-n">${formatDayValue(mid)}d${cmpHtml}</b>`;
   }
   const mWaits=monthKey?waitByMonth.get(monthKey):null;
   if(mWaits?.length){
    const wDays=mWaits.map(x=>x.entry.days);
    const wMax=Math.max(...wDays,...(ref?.mid!=null?[ref.mid]:[]));
-   const labelLeft=Math.min(68,pos(wMax)+2.2);
+   const labelLeft=Math.min(82,pos(wMax)+2.2);
    const wMid=p0Quantile(wDays,0.5);
    const vsTxt=ref?.mid!=null?` <em class="cohort-wm-inline">/ 同批办结中位 ${formatDayValue(ref.mid)}d</em>`:'';
-   return `${ghostHtml}${mWaits.map(w=>`<i class="cohort-wait-diamond" style="left:${pos(w.entry.days)}%" title="${escapeHtml(statRecordLabel(w.record))}：在途已等 ${formatDayValue(w.entry.days)}d"></i>`).join('')}<b class="cohort-inline-val is-waiting-focus" style="left:${labelLeft}%">在途 ${formatDayValue(wMid)}d${vsTxt}</b>`;
+   return `${ghostHtml}${mWaits.map(w=>`<i class="cohort-wait-diamond" style="left:${pos(w.entry.days)}%" title="${escapeHtml(statRecordLabel(w.record))}：在途已等 ${formatDayValue(w.entry.days)}d"></i>`).join('')}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 9999 ${labelLeft}%"></i><b class="cohort-inline-val is-waiting-focus">在途 ${formatDayValue(wMid)}d${vsTxt}</b>`;
   }
   if(isFiltered&&ref?.mid!=null){
-   const labelLeft=Math.min(74,pos(ref.p75??ref.mid)+1.6);
-   return `${ghostHtml}<b class="cohort-inline-val is-ghost-only" style="left:${labelLeft}%">尚无办结 <em class="cohort-wm-inline">/ 全样本 ${formatDayValue(ref.mid)}d</em></b>`;
+   const labelLeft=Math.min(82,pos(ref.p75??ref.mid)+1.6);
+   return `${ghostHtml}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 9999 ${labelLeft}%"></i><b class="cohort-inline-val is-ghost-only">尚无办结 <em class="cohort-wm-inline">/ 全样本 ${formatDayValue(ref.mid)}d</em></b>`;
   }
   return '<span class="cohort-none-label">尚无办结</span>';
  };
@@ -10598,14 +10683,20 @@ function renderDetail(record) {
     .map(
       (entry) => {
         const spId = sponsorIdForName(entry.fullName) || sponsorIdForName(entry.shortName);
+        const fallbackCe = !entry.registered && spId ? sponsorLookupMaps().ceById.get(spId) : "";
+        const sfcHtml = entry.registered
+          ? `<a class="sponsor-sfc-link" href="https://apps.sfc.hk/publicregWeb/corp/${encodeURIComponent(entry.registered.ce)}/details" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.registered.legalNameZh)} · SFC ${escapeHtml(entry.registered.ce)} ↗</a>`
+          : fallbackCe
+            ? `<a class="sponsor-sfc-link" href="https://apps.sfc.hk/publicregWeb/corp/${encodeURIComponent(fallbackCe)}/details" target="_blank" rel="noopener noreferrer">SFC 持牌记录 (${escapeHtml(fallbackCe)}) ↗</a>`
+            : "";
         return `
         <div class="sponsor-detail">
           <div class="sponsor-detail-head">
-            <strong title="${escapeHtml(entry.fullName)}">${escapeHtml(entry.shortName)}</strong>
+            ${spId ? `<button type="button" class="sponsor-jump-link sponsor-detail-title" data-global-firm="${escapeHtml(spId)}" title="${escapeHtml(entry.fullName)} · 查看保荐人龙虎榜">${escapeHtml(entry.shortName)}</button>` : `<strong title="${escapeHtml(entry.fullName)}">${escapeHtml(entry.shortName)}</strong>`}
             ${spId ? `<button type="button" class="sponsor-jump-link" data-global-firm="${escapeHtml(spId)}">保荐人龙虎榜 →</button>` : ""}
           </div>
           <span>${escapeHtml(entry.fullName)}</span>
-          ${entry.registered ? `<a href="https://apps.sfc.hk/publicregWeb/corp/${encodeURIComponent(entry.registered.ce)}/details" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.registered.legalNameZh)} · SFC ${escapeHtml(entry.registered.ce)}</a>` : ""}
+          ${sfcHtml}
         </div>
       `;
       }
@@ -14377,7 +14468,7 @@ function p0GlobalSearch(){
  const seen=new Set(rounds.map(r=>r.id));for(const d of docs)if(!seen.has(d.roundId)){const r=eligibleFeeRoster().find(r=>r.id===d.roundId);if(r)rounds.push(r);}
  const csMatches=buildCornerstoneProfiles().filter(p=>normalizeSearchText([p.name,p.roleLabel,p.profile,...(p.searchNames||[]),...p.signatories.map(s=>s.name),...(p.allocations||[]).map(a=>a.label),...(p.relationships||[]).map(r=>`${r.role} ${r.name}`)].join(' ')).includes(q)).slice(0,4);
  const issuers=(state.data?.records||[]).filter(r=>recordMatchesSearchQuery(r,rawQ)&&!rounds.some(o=>o.issuerId===r.id)).slice(0,6);
- const firms=[...new Map(eligibleFeeRoster().flatMap(r=>r.institutions).filter(i=>i.sponsorId&&normalizeSearchText(i.displayName+' '+i.legalName).includes(q)).map(i=>[i.sponsorId,i])).values()].slice(0,4);
+ const firms=(sponsorLookupMaps().allFirms||[]).filter(i=>i.searchBlob.includes(q)).slice(0,4);
  const txStatusMap={active:'进行中',approved:'股东批准',closed:'已完成',implemented:'已实施',terminated:'已终止'};
  const gsRow=(kindHtml,titleText,codeText,metaText,subText='')=>`<span class="gs-row-top"><span class="gs-title-wrap">${kindHtml}<span class="gs-title">${escapeHtml(titleText)}</span>${codeText?`<span class="gs-code">${escapeHtml(codeText)}</span>`:''}</span>${metaText?`<span class="gs-meta">${escapeHtml(metaText)}</span>`:''}</span>${subText?`<small>${escapeHtml(subText)}</small>`:''}`;
  root.innerHTML=execHits.map(({d,x})=>`<a href="${escapeHtml(p0DossierUrl(d.roundId))}#execution" data-global-round="${escapeHtml(d.roundId)}">${gsRow('<span class="exec-ref-tag">执行参考</span>',`${x.title} · ${d.issuer}`,d.code,'新股执行档案',x.fact)}</a>`).join('')
@@ -14416,7 +14507,7 @@ function p0CohortEntry(r,metric=state.cohortMetric){
  const days=P0_WAITING.asOf===state.data.meta.generatedAt?.slice(0,10)&&P0_WAITING.dates[start]?P0_WAITING.dates[start][state.dayCountMode]:p0Elapsed(start,state.dayCountMode);if(!start||start<(state.data.meta.csrcRegimeEffectiveDate||'2023-03-31')||typeof days!=='number')return null;
  return{month:start.slice(0,7),days,pending:true};
 }
-function p0Cohorts(records){const groups=new Map();for(const r of records){const e=p0CohortEntry(r);if(!e)continue;if(!groups.has(e.month))groups.set(e.month,{month:e.month,complete:[],waiting:[]});groups.get(e.month)[e.pending?'waiting':'complete'].push(e.days);}return [...groups.values()].sort((a,b)=>b.month.localeCompare(a.month)).map(g=>({month:g.month,n:g.complete.length,N:g.complete.length+g.waiting.length,pending:g.waiting.length,pts:[...g.complete].sort((a,b)=>a-b),mid:p0Quantile(g.complete,.5),p25:p0Quantile(g.complete,.25),p75:p0Quantile(g.complete,.75),wait:p0Quantile(g.waiting,.5),waitMin:g.waiting.length?Math.min(...g.waiting):null}));}
+function p0Cohorts(records){const groups=new Map();for(const r of records){const e=p0CohortEntry(r);if(!e)continue;if(!groups.has(e.month))groups.set(e.month,{month:e.month,complete:[],waiting:[]});groups.get(e.month)[e.pending?'waiting':'complete'].push(e.days);}return [...groups.values()].sort((a,b)=>b.month.localeCompare(a.month)).map(g=>{const sortedDone=[...g.complete].sort((a,b)=>a-b),sortedWait=[...g.waiting].sort((a,b)=>a-b);return{month:g.month,n:sortedDone.length,N:sortedDone.length+sortedWait.length,pending:sortedWait.length,pts:sortedDone,waitPts:sortedWait,mid:p0Quantile(sortedDone,.5),p25:p0Quantile(sortedDone,.25),p75:p0Quantile(sortedDone,.75),wait:p0Quantile(sortedWait,.5),waitMin:sortedWait.length?sortedWait[0]:null};});}
 function p0RecentCohortSummary(records,asOf) {
  const d=new Date(asOf+'T00:00:00Z');
  if(Number.isNaN(d.getTime()))return null;

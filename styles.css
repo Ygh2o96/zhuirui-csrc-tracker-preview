@@ -1753,6 +1753,14 @@ button.cohort-month:hover {
   align-items: center;
   height: 20px;
   min-width: 0;
+  overflow: hidden;
+}
+
+.cohort-val-pad {
+  display: block;
+  min-width: 0;
+  height: 1px;
+  pointer-events: none;
 }
 
 .cohort-month .cohort-track::before {
@@ -1842,9 +1850,12 @@ button.cohort-month:hover {
 }
 
 .cohort-inline-val {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 0 4px;
   background: rgba(255, 255, 255, 0.92);
   border-radius: 2px;
@@ -2745,6 +2756,35 @@ button.cohort-month:hover {
 .sponsor-detail-head .sponsor-jump-link {
   font-size: 11.5px;
   color: var(--accent);
+}
+
+.sponsor-detail-head .sponsor-detail-title {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(15, 61, 94, 0.32);
+  text-underline-offset: 2.5px;
+}
+
+.sponsor-detail-head .sponsor-detail-title:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.sponsor-detail .sponsor-sfc-link {
+  align-self: flex-start;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(100, 116, 139, 0.35);
+  text-underline-offset: 2px;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+.sponsor-detail .sponsor-sfc-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .sponsor-detail span {
@@ -10677,33 +10717,70 @@ ul.offering-cornerstone-members li p {
 .cs-head-meta-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
-.cs-clarify-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2.5px 8.5px;
-  border-radius: 4px;
-  border: 1px solid var(--line);
-  background: #ffffff;
-  color: var(--ink-2);
-  font-family: var(--font-mono);
+.cs-head-meta-sep {
+  color: #cbd5e1;
   font-size: 11px;
-  font-weight: 560;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+  user-select: none;
 }
 
-.cs-clarify-inline:hover {
-  color: var(--accent);
-  border-color: var(--accent-border);
-  border-style: solid;
-  background: var(--accent-soft);
+@keyframes clarifyBreath {
+  0%, 100% { opacity: 0.38; }
+  50% { opacity: 1; }
+}
+
+.clarify-beacon {
+  display: inline-block;
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: #c84b3c;
+  box-shadow: 0 0 0 2.5px rgba(200, 75, 60, 0.14);
+  flex: none;
+  animation: clarifyBreath 3.4s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clarify-beacon {
+    animation: none;
+    opacity: 0.88;
+  }
+}
+
+.clarify-whisper {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 450;
   text-decoration: none;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+
+.clarify-whisper-mail {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  border-bottom: 1px dotted rgba(100, 116, 139, 0.42);
+  padding-bottom: 0.5px;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.clarify-whisper:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.clarify-whisper:hover .clarify-whisper-mail {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  border-bottom-style: solid;
 }
 
 /* 3. Cornerstone List Table: Ticket Whisker, Lockup-Capped Return & Co-Banks */
@@ -11459,59 +11536,35 @@ ul.offering-cornerstone-members li p {
 /* ==========================================================================
    Institutional English Legal, Regulatory (SFO Cap. 571) & IP Notice Footer
    ========================================================================== */
-.footer-clarify-bar {
-  margin-top: 12px;
-  padding: 9px 13px;
-  border: 1px solid var(--line);
-  border-left: 2.5px solid #284664;
-  border-radius: 4px;
-  background: #fafaf7;
+.footer-clarify-whisper {
+  margin: 10px 0 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  flex-wrap: wrap;
-}
-
-.footer-clarify-copy {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 11.5px;
-  line-height: 1.5;
+  gap: 6.5px;
+  font-size: 11px;
+  line-height: 1.55;
   color: var(--muted);
-  min-width: 0;
 }
 
-.footer-clarify-copy strong {
-  color: var(--ink);
-  font-weight: 680;
-  font-size: 11.5px;
-  white-space: nowrap;
+.footer-clarify-whisper .clarify-beacon {
+  position: relative;
+  top: -0.5px;
 }
 
-.footer-clarify-mail {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  border: 1px solid var(--line);
-  background: #ffffff;
-  color: var(--ink);
+.clarify-whisper-link {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 620;
+  font-size: 11px;
+  color: var(--ink-2);
   text-decoration: none;
-  white-space: nowrap;
-  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+  border-bottom: 1px dotted rgba(100, 116, 139, 0.44);
+  padding-bottom: 0.5px;
+  transition: color 140ms ease, border-color 140ms ease;
 }
 
-.footer-clarify-mail:hover {
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
+.clarify-whisper-link:hover {
   color: var(--accent);
+  border-bottom-color: var(--accent);
+  border-bottom-style: solid;
   text-decoration: none;
 }
 
