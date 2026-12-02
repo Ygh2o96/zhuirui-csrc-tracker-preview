@@ -14124,12 +14124,28 @@
             "lockupEndDate": "2027-01-10",
             "lockupLastRestrictedDate": "2027-01-09",
             "quantity": 16887000,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "China Hongqiao Group Limited（01378.HK）",
+                "role": "签约及获配主体；铝产品生产和销售",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=477"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "displayName": "China Hongqiao",
+                "basis": "separate_international_placing",
+                "shares": 16887000,
+                "amountHkd": "58766760.00",
+                "relationToCornerstone": "disclosed_name",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
+              }
             ]
           },
           {
@@ -14148,6 +14164,11 @@
                 "name": "Feng Guanhua",
                 "role": "持股 35% 的股东",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221"
+              },
+              {
+                "name": "Hyperion Venture Capital Partners Limited",
+                "role": "签约及获配主体；家族资本股权投资与全球资产配置",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
@@ -14155,6 +14176,16 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=477"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "displayName": "Hyperion Venture",
+                "basis": "separate_international_placing",
+                "shares": 5161000,
+                "amountHkd": "17960280.00",
+                "relationToCornerstone": "disclosed_name",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
+              }
             ]
           },
           {
@@ -14173,6 +14204,11 @@
                 "name": "徐克成",
                 "role": "唯一股东",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=222"
+              },
+              {
+                "name": "Tianto Technology Limited（天圖科技有限公司）",
+                "role": "签约及获配主体；云服务及硬件供应",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=222"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
@@ -14180,6 +14216,16 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=222",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=477"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "displayName": "Tianto",
+                "basis": "separate_international_placing",
+                "shares": 22516000,
+                "amountHkd": "78355680.00",
+                "relationToCornerstone": "disclosed_name",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
+              }
             ]
           },
           {
@@ -14208,6 +14254,11 @@
                 "name": "張紅亞",
                 "role": "最终权益持有人（45%）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=222"
+              },
+              {
+                "name": "Safewell Equipment Limited（盛威安全設備有限公司）",
+                "role": "签约及获配主体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=222"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
@@ -14215,6 +14266,16 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=222",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=477"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "displayName": "Safewell",
+                "basis": "separate_international_placing",
+                "shares": 8908000,
+                "amountHkd": "30999840.00",
+                "relationToCornerstone": "disclosed_name",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
+              }
             ]
           }
         ],
@@ -16441,7 +16502,18 @@
             "lockupEndDate": "2027-01-09",
             "lockupLastRestrictedDate": "2027-01-08",
             "quantity": 3026600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "北京市西城区人民政府国有资产监督管理委员会",
+                "role": "金融街资本的直接全资股东",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=272"
+              },
+              {
+                "name": "华宝信托有限责任公司",
+                "role": "该笔基石认购披露的 QDII 资产管理机构",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=272"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070801234.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070801234.pdf#page=6"
@@ -16475,7 +16547,23 @@
             "lockupEndDate": "2027-01-09",
             "lockupLastRestrictedDate": "2027-01-08",
             "quantity": 1629000,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "All View Management Limited",
+                "role": "基金投资管理人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=273"
+              },
+              {
+                "name": "AllRight View Technologies Limited",
+                "role": "基金普通合伙人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=273"
+              },
+              {
+                "name": "Aurora Marine Industry Investment Management Limited",
+                "role": "披露持有该基金至少 30% 合伙权益的有限合伙人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=273"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070801234.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070801234.pdf#page=6"
@@ -21449,10 +21537,36 @@
             "lockupEndDate": "2026-12-30",
             "lockupLastRestrictedDate": "2026-12-29",
             "quantity": 1037700,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Baring Asset Management (Asia) Limited",
+                "role": "签约酌情投资管理人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=258"
+              },
+              {
+                "name": "Barings International Umbrella Fund — Barings Hong Kong China Fund",
+                "role": "获配对应的两类投资组合之一；香港证监会认可基金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=258"
+              },
+              {
+                "name": "一项养老金专户",
+                "role": "另一独立投资组合；一只养老金基金持有专户全部权益",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=258"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "6576050.00",
+                "basis": "separate_international_placing",
+                "displayName": "Barings",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 87100,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=7"
+              }
             ]
           },
           {
@@ -21466,10 +21580,31 @@
             "lockupEndDate": "2026-12-30",
             "lockupLastRestrictedDate": "2026-12-29",
             "quantity": 1037700,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "泰康人寿保险有限责任公司",
+                "role": "签约及获配主体；以内部资源为自身认购",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=259"
+              },
+              {
+                "name": "泰康保险集团股份有限公司",
+                "role": "直接全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=259"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "3223850.00",
+                "basis": "separate_international_placing",
+                "displayName": "Taikang Life",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 42700,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=7"
+              }
             ]
           },
           {
@@ -21507,7 +21642,28 @@
             "lockupEndDate": "2026-12-30",
             "lockupLastRestrictedDate": "2026-12-29",
             "quantity": 726400,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "大成国际资产管理有限公司",
+                "role": "单独签约；为其管理的三只香港证监会认可基金及两个全权委托账户认购",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=260"
+              },
+              {
+                "name": "大成基金管理有限公司",
+                "role": "单独签约；为两只内地公募 QDII 基金认购；亦为大成国际全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=261"
+              },
+              {
+                "name": "大成港股精选混合型证券投资基金（QDII）",
+                "role": "大成基金认购所代表的公募基金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=261"
+              },
+              {
+                "name": "大成港股恒信混合型证券投资基金（QDII）",
+                "role": "大成基金认购所代表的公募基金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf#page=261"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5"
@@ -23390,11 +23546,32 @@
             "lockupEndDate": "2026-12-29",
             "lockupLastRestrictedDate": "2026-12-28",
             "quantity": 687200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Perseverance Asset Management International (Singapore) Pte. Ltd.",
+                "role": "签约投资顾问或管理人；代表所管理基金及独立专户认购",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800079.pdf#page=214"
+              },
+              {
+                "name": "Perseverance Asset Management International",
+                "role": "新加坡管理实体的直接全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800079.pdf#page=214"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062602599.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062602599.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800079.pdf#page=214"
+            ],
+            "additionalInternationalAllocations": [
+              {
+                "displayName": "Perseverance Asset Management",
+                "basis": "separate_international_placing",
+                "shares": 156150,
+                "amountHkd": "17801100.00",
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062602599.pdf#page=6",
+                "relationToCornerstone": "disclosed_name"
+              }
             ]
           },
           {
@@ -35162,7 +35339,28 @@
             "lockupEndDate": "2026-11-06",
             "lockupLastRestrictedDate": "2026-11-05",
             "quantity": 1390700,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "长沙雨花经开创业投资基金合伙企业（有限合伙）",
+                "role": "认购主体股东，持股60%；两名有限合伙人的份额分别由长沙市雨花区人民政府、雨花经开区管委会各间接持有49%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042700013.pdf#page=191"
+              },
+              {
+                "name": "长沙市雨花产业投资有限公司",
+                "role": "认购主体股东，持股20%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042700013.pdf#page=191"
+              },
+              {
+                "name": "长沙市雨花创业创新投资有限公司",
+                "role": "认购主体股东，持股20%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042700013.pdf#page=191"
+              },
+              {
+                "name": "湖南雨花金创引导私募基金管理有限公司",
+                "role": "上述60%股东的执行事务合伙人；由雨花经开区管委会间接全资持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042700013.pdf#page=191"
+              }
+            ],
             "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050501942.pdf#page=6",
             "sources": [
               "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050501942.pdf#page=6"
@@ -44389,7 +44587,23 @@
             "lockupEndDate": "2026-09-24",
             "lockupLastRestrictedDate": "2026-09-23",
             "quantity": 1244300,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "北京盈科产业股权投资基金（有限合伙）",
+                "role": "签约载体的全资母基金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600011.pdf#page=369"
+              },
+              {
+                "name": "北京顺义科技创新集团有限公司",
+                "role": "母基金有限合伙人，持有88.8867%；由北京市顺义区国资委全资持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600011.pdf#page=369"
+              },
+              {
+                "name": "北京顺创产业创业投资管理有限公司",
+                "role": "母基金普通合伙人，持有0.9901%；由北京顺义科技创新集团全资持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600011.pdf#page=369"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032301630.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032301630.pdf#page=5",
@@ -44407,7 +44621,23 @@
             "lockupEndDate": "2026-09-24",
             "lockupLastRestrictedDate": "2026-09-23",
             "quantity": 1243200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "北京高精尖产业发展投资基金（有限合伙）",
+                "role": "签约载体的全资母基金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600011.pdf#page=369"
+              },
+              {
+                "name": "北京市政府投资引导基金（有限合伙）",
+                "role": "母基金有限合伙人，持有50%；招股书披露由北京市国资委最终控制",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600011.pdf#page=369"
+              },
+              {
+                "name": "北京国融工发投资管理有限公司",
+                "role": "母基金普通合伙人，持有1%；招股书披露由北京市政府全资持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600011.pdf#page=369"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032301630.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032301630.pdf#page=5",
@@ -59008,7 +59238,18 @@
             "lockupEndDate": "2026-07-08",
             "lockupLastRestrictedDate": "2026-07-07",
             "quantity": 669600,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "Optimas Capital Limited",
+                "role": "签约次级管理人；代表 Optimas GCM Fund SPC 认购",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=306"
+              },
+              {
+                "name": "Optimas GCM Fund SPC",
+                "role": "本笔认购对应的开曼独立投资组合公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=306"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701798.pdf#page=7",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0107/2026010701798.pdf#page=7",

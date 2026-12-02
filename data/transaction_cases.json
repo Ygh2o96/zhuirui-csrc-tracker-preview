@@ -106758,6 +106758,337 @@
       "intervals": {},
       "comparables": {},
       "comparisonEvidence": {}
+    },
+    {
+      "id": "HK-02503-20260326-zhongshen-jianye-rights",
+      "code": "02503",
+      "category": "rights_issue",
+      "name": "中深建業：非包銷一供二",
+      "aliases": [
+        "中深建业",
+        "Zhongshen Jianye"
+      ],
+      "headlineKey": "consideration",
+      "parties": {
+        "發行人": "中深建業控股有限公司",
+        "認購人": "合資格股東及七名獨立承配人",
+        "補償配售代理": "Beta International Securities Limited"
+      },
+      "mechanism": "每一股可認購兩股，供股不設包銷。股東有效認購1,763,035,526股，餘下525,531,870股由Beta盡力配售予七名獨立承配人。配售價與供股價同為每股0.15港元，沒有溢價可分派，供股股份已全數發行。",
+      "events": [
+        {
+          "date": "2026-03-26",
+          "kind": "first_announcement",
+          "label": "公布建議供股",
+          "detail": "一供二，不設包銷。",
+          "evidence": {
+            "documentId": "YS-20260326-02503-2026032602828",
+            "pages": [
+              1
+            ]
+          },
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-04-30",
+          "kind": "dispatch",
+          "label": "刊發股東通函",
+          "detail": "提請批准供股及相關事項。",
+          "evidence": {
+            "documentId": "YS-20260430-02503-2026043000329",
+            "pages": [
+              1
+            ]
+          },
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-05-18",
+          "kind": "vote",
+          "label": "股東特別大會通過",
+          "detail": "供股及相關議案獲獨立股東通過。",
+          "evidence": {
+            "documentId": "YS-20260518-02503-2026051801581_c",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-06-02",
+          "kind": "circular",
+          "label": "刊發供股章程",
+          "detail": "Beta擔任補償配售代理。",
+          "evidence": {
+            "documentId": "YS-20260602-02503-2026060200031",
+            "pages": [
+              1,
+              24
+            ]
+          },
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-07-02",
+          "kind": "supplement",
+          "label": "公布供股及補償配售結果",
+          "detail": "供股股份全數獲認購或配售。",
+          "evidence": {
+            "documentId": "YS-20260702-02503-2026070204031",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-07-03",
+          "kind": "completion",
+          "label": "完成發行及配發",
+          "detail": "新發行2,288,567,396股。",
+          "evidence": {
+            "documentId": "YS-20260703-02503-2026070302491",
+            "pages": [
+              1
+            ]
+          },
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "processEvents": [],
+      "stage": {
+        "status": "closed",
+        "date": "2026-07-03",
+        "eventKind": "completion",
+        "label": "供股完成 · 餘股全數配售"
+      },
+      "progressDate": "2026-07-03",
+      "terms": [
+        {
+          "key": "consideration",
+          "label": "實際募集總額",
+          "value": 343285109.4,
+          "unit": "money",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20260702-02503-2026070204031",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "approximate": false,
+          "precision": 2,
+          "basis": "實際發行股數乘以每股0.15港元；結果公告披露約3.433億港元。"
+        },
+        {
+          "key": "net_proceeds",
+          "label": "募集淨額（約）",
+          "value": 341500000,
+          "unit": "money",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20260702-02503-2026070204031",
+            "pages": [
+              2
+            ]
+          },
+          "approximate": true,
+          "precision": 2,
+          "basis": "扣除相關費用。"
+        },
+        {
+          "key": "subscription_price",
+          "label": "每股認購價",
+          "value": 0.15,
+          "unit": "per_share",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20260602-02503-2026060200031",
+            "pages": [
+              24
+            ]
+          },
+          "approximate": false,
+          "precision": 2,
+          "basis": ""
+        },
+        {
+          "key": "new_shares",
+          "label": "實際發行新股",
+          "value": 2288567396,
+          "unit": "shares",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20260703-02503-2026070302491",
+            "pages": [
+              1
+            ]
+          },
+          "approximate": false,
+          "precision": 2,
+          "basis": ""
+        },
+        {
+          "key": "rights_accepted_shares",
+          "label": "股東有效認購",
+          "value": 1763035526,
+          "unit": "shares",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20260702-02503-2026070204031",
+            "pages": [
+              1
+            ]
+          },
+          "approximate": false,
+          "precision": 2,
+          "basis": ""
+        },
+        {
+          "key": "compensatory_placed_shares",
+          "label": "補償配售股份",
+          "value": 525531870,
+          "unit": "shares",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20260702-02503-2026070204031",
+            "pages": [
+              1
+            ]
+          },
+          "approximate": false,
+          "precision": 2,
+          "basis": ""
+        },
+        {
+          "key": "placing_commission_pct",
+          "label": "補償配售佣金率",
+          "value": 0.5,
+          "unit": "percent",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20260602-02503-2026060200031",
+            "pages": [
+              24
+            ]
+          },
+          "approximate": false,
+          "precision": 2,
+          "basis": "只按成功配售部分計，不是持股百分比或整單費率。"
+        }
+      ],
+      "mandates": [
+        {
+          "firm": "Beta International Securities Limited",
+          "role": "PlacingAgent",
+          "service": "compensatory_placing",
+          "side": "發行人",
+          "evidence": {
+            "documentId": "YS-20260602-02503-2026060200031",
+            "pages": [
+              24,
+              55
+            ]
+          }
+        },
+        {
+          "firm": "Crowe (HK) CPA Limited",
+          "role": "Accountant",
+          "service": "pro_forma_assurance",
+          "side": "發行人供股備考財務資料",
+          "evidence": {
+            "documentId": "YS-20260602-02503-2026060200031",
+            "pages": [
+              44,
+              46
+            ]
+          },
+          "signatureEvidence": {
+            "documentId": "YS-20260602-02503-2026060200031",
+            "pages": [
+              46
+            ]
+          },
+          "signatories": [
+            "Chiu Lung Sang"
+          ]
+        },
+        {
+          "firm": "Rainbow Capital (HK) Limited",
+          "role": "IFA",
+          "service": "independent_financial_advice",
+          "side": "獨立董事委員會及獨立股東",
+          "evidence": {
+            "documentId": "YS-20260430-02503-2026043000329",
+            "pages": [
+              41,
+              68
+            ]
+          },
+          "signatureEvidence": {
+            "documentId": "YS-20260430-02503-2026043000329",
+            "pages": [
+              68
+            ]
+          },
+          "signatories": [
+            "Danny Leung"
+          ]
+        },
+        {
+          "firm": "Loeb & Loeb LLP",
+          "role": "Legal",
+          "service": "issuer_legal_advice",
+          "side": "發行人",
+          "evidence": {
+            "documentId": "YS-20260602-02503-2026060200031",
+            "pages": [
+              55
+            ]
+          }
+        }
+      ],
+      "rules": [
+        {
+          "code": "HKEX:7.21(1)(b)",
+          "label": "上市規則 7.21(1)(b)",
+          "classificationStatus": "applied",
+          "application": "剩餘供股股份以盡力基準補償配售。",
+          "evidence": {
+            "documentId": "YS-20260602-02503-2026060200031",
+            "pages": [
+              4,
+              24
+            ]
+          }
+        }
+      ],
+      "comparables": {},
+      "comparisonEvidence": {},
+      "intervals": {
+        "announcementToCompletion": 99
+      },
+      "rightsExecution": {
+        "issuerLabel": "中深建業",
+        "method": "placement",
+        "evidence": {
+          "documentId": "YS-20260602-02503-2026060200031",
+          "pages": [
+            1,
+            24
+          ]
+        }
+      }
     }
   ],
   "coverage": {
@@ -117375,6 +117706,48 @@
       "date": "2026-11-30",
       "title": "中國聖牧：公眾持股量月度更新",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000884.pdf"
+    },
+    "YS-20260326-02503-2026032602828": {
+      "id": "YS-20260326-02503-2026032602828",
+      "caseId": "HK-02503-20260326-zhongshen-jianye-rights",
+      "date": "2026-03-26",
+      "title": "建議非包銷供股",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032602828.pdf"
+    },
+    "YS-20260430-02503-2026043000329": {
+      "id": "YS-20260430-02503-2026043000329",
+      "caseId": "HK-02503-20260326-zhongshen-jianye-rights",
+      "date": "2026-04-30",
+      "title": "供股通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000329.pdf"
+    },
+    "YS-20260518-02503-2026051801581_c": {
+      "id": "YS-20260518-02503-2026051801581_c",
+      "caseId": "HK-02503-20260326-zhongshen-jianye-rights",
+      "date": "2026-05-18",
+      "title": "股東特別大會表決結果",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051801581_c.pdf"
+    },
+    "YS-20260602-02503-2026060200031": {
+      "id": "YS-20260602-02503-2026060200031",
+      "caseId": "HK-02503-20260326-zhongshen-jianye-rights",
+      "date": "2026-06-02",
+      "title": "供股章程",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0602/2026060200031.pdf"
+    },
+    "YS-20260702-02503-2026070204031": {
+      "id": "YS-20260702-02503-2026070204031",
+      "caseId": "HK-02503-20260326-zhongshen-jianye-rights",
+      "date": "2026-07-02",
+      "title": "供股及補償配售結果",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0702/2026070204031.pdf"
+    },
+    "YS-20260703-02503-2026070302491": {
+      "id": "YS-20260703-02503-2026070302491",
+      "caseId": "HK-02503-20260326-zhongshen-jianye-rights",
+      "date": "2026-07-03",
+      "title": "翌日披露報表",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0703/2026070302491.pdf"
     }
   },
   "issuerLinks": [
