@@ -20,6 +20,7 @@ const OFFERING_FEES_URL = "data/offering_fees.json";
 const FEE_ROSTER_URL = "data/fee_roster.json";
 const OFFERING_DOSSIERS_URL = "data/offering_dossiers.json";
 const TRANSACTION_CASES_URL = "data/transaction_cases.json";
+const ATLAS_PROCEEDS_URL = "data/atlas_proceeds.json";
 const PAGE_SIZE = 50;
 
 const defaults = {
@@ -120,6 +121,7 @@ const state = {
   feeRosterData: null,
   dossierData: null,
   transactionData: null,
+  atlasProceedsData: null,
   ...defaults
 };
 
@@ -14040,6 +14042,7 @@ const bundleFetchPromises = {
   feesRoster: null,
   dossiers: null,
   transactions: null,
+  atlasProceeds: null,
 };
 
 let forceNetworkCache = false;
@@ -14107,6 +14110,7 @@ if (typeof window !== "undefined") {
     feeRows: typeof eligibleFeeRoster === "function" ? eligibleFeeRoster() : [],
     bookbuilding: typeof liveBookbuildingOffers === "function" ? liveBookbuildingOffers() : [],
     liveBookRows: typeof liveBookbuildingOffers === "function" ? liveBookbuildingOffers() : [],
+    atlasProceeds: state.atlasProceedsData || null,
     taxonomy: typeof globalThis !== "undefined" ? (globalThis.YINGSIGHT_ECM_TAXONOMY || null) : null,
     state,
     syncUrl,
@@ -14183,6 +14187,25 @@ function ensureTransactionsLoaded() {
   return bundleFetchPromises.transactions;
 }
 
+function ensureAtlasProceedsLoaded() {
+  if (state.atlasProceedsData) return Promise.resolve(state.atlasProceedsData);
+  if (bundleFetchPromises.atlasProceeds) return bundleFetchPromises.atlasProceeds;
+  const read = readJsonUrl;
+  bundleFetchPromises.atlasProceeds = read(ATLAS_PROCEEDS_URL)
+    .then(val => {
+      state.atlasProceedsData = val;
+      if (state.view === "sectors" && typeof globalThis.YingSightSectorAtlas?.render === "function") {
+        globalThis.YingSightSectorAtlas.render();
+      }
+      return val;
+    })
+    .catch(() => {
+      state.atlasProceedsData = null;
+      return null;
+    });
+  return bundleFetchPromises.atlasProceeds;
+}
+
 function ensureAllCoreDataLoaded() {
   return Promise.all([
     ensureTrackerLoaded(),
@@ -14203,7 +14226,11 @@ async function ensureDataForView(view) {
     }
     return;
   }
-  if (view === "directory" || view === "tracker" || view === "sectors") {
+  if (view === "sectors") {
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureAtlasProceedsLoaded()]);
+    return;
+  }
+  if (view === "directory" || view === "tracker") {
     await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded()]);
     return;
   }
@@ -14232,6 +14259,7 @@ function scheduleIdleDataWarmup(initialView) {
     if (!state.feeData || !state.feeRosterData) ensureFeesAndRosterLoaded();
     if (!state.data) ensureTrackerLoaded();
     if (!state.dossierData) ensureDossiersLoaded();
+    if (!state.atlasProceedsData) ensureAtlasProceedsLoaded();
     if (initialView !== "precedents") {
       runIdle(() => {
         ensureDealDiagramKit();
@@ -14249,10 +14277,12 @@ async function loadData(forceReload = false) {
     state.feeRosterData = null;
     state.dossierData = null;
     state.transactionData = null;
+    state.atlasProceedsData = null;
     bundleFetchPromises.tracker = null;
     bundleFetchPromises.feesRoster = null;
     bundleFetchPromises.dossiers = null;
     bundleFetchPromises.transactions = null;
+    bundleFetchPromises.atlasProceeds = null;
     sharedSponsorPayloadPromise = null;
     resetAllRenderedViewSigs();
   }
@@ -15379,13 +15409,28 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     applicability_pending: "无公开备案记录",
   };
 
+  const PRE_TRACKER_CN_NAMES = {
+    "02469": "粉笔",
+    "02402": "亿华通",
+    "02147": "正味集团",
+    "02458": "望尘科技",
+    "02411": "百果园集团",
+    "02373": "美丽田园医疗健康",
+    "02459": "昇能集团",
+    "02455": "润华服务",
+    "02306": "乐华娱乐",
+    "02450": "淮北绿金股份",
+    "02482": "维天运通",
+    "09636": "九方财富",
+    "01405": "达势股份",
+    "02409": "洲际船务",
+    "02433": "中天湖南集团",
+  };
+
   const ui = {
     metric: "mcap",
-    granularityByMetric: {
-      mcap: "quarterly",
-      proceeds: "rolling3m",
-      count: "quarterly",
-    },
+    granularity: "quarterly",
+    periodKey: "",
     frameIdx: -1,
     synCollapsed: false,
     playing: false,
@@ -15405,7 +15450,37 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   };
 
   function currentGranularity() {
-    return ui.granularityByMetric[ui.metric] || "quarterly";
+    return ui.granularity === "rolling3m" ? "rolling3m" : "quarterly";
+  }
+
+  function convertPeriodKeyOnGranularityChange(key, fromGran, toGran) {
+    if (!key || fromGran === toGran) return key || "";
+    if (fromGran === "quarterly" && toGran === "rolling3m") {
+      const m = /^(\d{4})Q([1-4])$/.exec(key);
+      if (!m) return "";
+      return `${m[1]}-${String(Number(m[2]) * 3).padStart(2, "0")}`;
+    }
+    if (fromGran === "rolling3m" && toGran === "quarterly") {
+      const m = /^(\d{4})-(\d{2})$/.exec(key);
+      if (!m) return "";
+      const q = Math.floor((Number(m[2]) - 1) / 3) + 1;
+      return `${m[1]}Q${q}`;
+    }
+    return "";
+  }
+
+  function resolveAlignedFrameIndex(series, targetKey) {
+    const n = Array.isArray(series) ? series.length : 0;
+    if (!n) return 0;
+    if (!targetKey) return n - 1;
+    const exact = series.findIndex((f) => f.key === targetKey);
+    if (exact >= 0) return exact;
+    if (targetKey < series[0].key) return 0;
+    if (targetKey > series[n - 1].key) return n - 1;
+    for (let i = n - 1; i >= 0; i--) {
+      if (series[i].key <= targetKey) return i;
+    }
+    return n - 1;
   }
 
   let fallbackCache = {
@@ -15414,12 +15489,14 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     records: [],
     feeRows: [],
     bookbuilding: [],
+    atlasProceeds: null,
   };
 
   let indexMemo = {
     records: null,
     feeRows: null,
     bookbuilding: null,
+    atlasProceeds: null,
     taxonomy: null,
     data: null,
   };
@@ -15474,6 +15551,24 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     if (yi >= 100) return `HK$${Math.round(yi).toLocaleString("en-US")}亿`;
     if (yi >= 10) return `HK$${yi.toFixed(1)}亿`;
     return `HK$${yi.toFixed(2)}亿`;
+  }
+
+  function formatProceedsFromCents(cents, hkdWord = false) {
+    const c = Number(cents) || 0;
+    if (!(c > 0)) return "—";
+    const fixed = (c / 1e10).toFixed(2);
+    const [intPart, decPart] = fixed.split(".");
+    const numStr = `${Number(intPart).toLocaleString("en-US")}.${decPart}`;
+    return hkdWord ? `${numStr} 亿港元` : `HK$${numStr}亿`;
+  }
+
+  function formatExactHkdFromCents(cents) {
+    const c = Number(cents) || 0;
+    if (!(c > 0)) return "HK$0";
+    if (c % 100 === 0) {
+      return `HK$${Math.round(c / 100).toLocaleString("en-US")}`;
+    }
+    return `HK$${(c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   }
 
   function formatCnyYi(yi) {
@@ -15583,31 +15678,38 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       : Array.isArray(ctx?.state?.feeRosterData?.bookbuilding)
         ? ctx.state.feeRosterData.bookbuilding
         : fallbackCache.bookbuilding;
+    const atlasProceeds = ctx?.atlasProceeds || ctx?.state?.atlasProceedsData || fallbackCache.atlasProceeds || null;
     const taxonomy = ctx?.taxonomy || globalThis.YINGSIGHT_ECM_TAXONOMY || null;
     return {
       records,
       feeRows,
       bookbuilding,
+      atlasProceeds,
       taxonomy,
       extState: ctx?.state || null,
     };
   }
 
   function ensureFallbackLoaded() {
-    if (fallbackCache.loaded || fallbackCache.loading) return;
+    if (fallbackCache.loading) return;
     if (typeof fetch !== "function") return;
+    const needTracker = !fallbackCache.loaded;
+    const needAtlas = !fallbackCache.atlasProceeds;
+    if (!needTracker && !needAtlas) return;
     fallbackCache.loading = true;
     Promise.all([
-      fetch("data/csrc_tracker_public.json", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch("data/fee_roster.json", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    ]).then(([trackerJson, feeJson]) => {
+      needTracker ? fetch("data/csrc_tracker_public.json", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
+      needTracker ? fetch("data/fee_roster.json", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
+      needAtlas ? fetch("data/atlas_proceeds.json", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
+    ]).then(([trackerJson, feeJson, atlasJson]) => {
       fallbackCache.loading = false;
-      fallbackCache.loaded = true;
+      if (needTracker) fallbackCache.loaded = true;
       if (Array.isArray(trackerJson?.records)) fallbackCache.records = trackerJson.records;
       if (Array.isArray(feeJson?.rows)) {
         fallbackCache.feeRows = [...feeJson.rows, ...(Array.isArray(feeJson.paused) ? feeJson.paused : [])];
       }
       if (Array.isArray(feeJson?.bookbuilding)) fallbackCache.bookbuilding = feeJson.bookbuilding;
+      if (atlasJson && Array.isArray(atlasJson.quarterly)) fallbackCache.atlasProceeds = atlasJson;
       render();
     });
   }
@@ -15660,11 +15762,12 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   }
 
   function buildIndex(ctx) {
-    const { records, feeRows, bookbuilding, taxonomy } = ctx;
+    const { records, feeRows, bookbuilding, atlasProceeds, taxonomy } = ctx;
     if (
       indexMemo.records === records &&
       indexMemo.feeRows === feeRows &&
       indexMemo.bookbuilding === bookbuilding &&
+      indexMemo.atlasProceeds === atlasProceeds &&
       indexMemo.taxonomy === taxonomy &&
       indexMemo.data
     ) {
@@ -15937,9 +16040,16 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     }
 
     const marketMedianA1ToNotice = median(marketA1NoticeList);
+    const enrichedById = new Map(enriched.map((x) => [x.id, x]));
+    let latestListedDate = "";
+    for (const x of enriched) {
+      if (x.stage === "listed" && /^\d{4}-\d{2}-\d{2}$/.test(x.listingDate) && x.listingDate > latestListedDate) {
+        latestListedDate = x.listingDate;
+      }
+    }
 
-    // Precompute Synoptic series for mcap, proceeds, count
-    const synoptic = buildAllSynopticSeries(enriched, pillars);
+    // Precompute Synoptic series for mcap, proceeds (backfilled to 2023Q1 via atlasProceeds), count
+    const synoptic = buildAllSynopticSeries(enriched, pillars, atlasProceeds, enrichedById, latestListedDate || snapshotDate);
     const pipeline = buildPipelineSummary(enriched, pillars, pillarPrimaryCounts);
 
     const data = {
@@ -15959,13 +16069,163 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       synoptic,
       pipeline,
       snapshotDate,
+      atlasProceedsMeta: atlasProceeds ? {
+        throughDate: atlasProceeds.officialWorkbookThrough || "2026-11-25",
+        cashOfferings: atlasProceeds.cashOfferings || 372,
+        listingRecords: atlasProceeds.listingRecords || 387,
+      } : null,
     };
 
-    indexMemo = { records, feeRows, bookbuilding, taxonomy, data };
+    indexMemo = { records, feeRows, bookbuilding, atlasProceeds, taxonomy, data };
     return data;
   }
 
-  function buildAllSynopticSeries(enriched, pillars) {
+  function quarterEndDate(qKey) {
+    const m = /^(\d{4})Q([1-4])$/.exec(String(qKey || ""));
+    if (!m) return "";
+    const q = Number(m[2]);
+    const mm = String(q * 3).padStart(2, "0");
+    const dd = q === 1 || q === 4 ? "31" : "30";
+    return `${m[1]}-${mm}-${dd}`;
+  }
+
+  function monthEndDate(ym) {
+    const m = /^(\d{4})-(\d{2})$/.exec(String(ym || ""));
+    if (!m) return "";
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const lastDay = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    return `${m[1]}-${m[2]}-${String(lastDay).padStart(2, "0")}`;
+  }
+
+  function buildAtlasProceedsSeries(atlasProceeds, pillars, enrichedById) {
+    if (!atlasProceeds || !Array.isArray(atlasProceeds.quarterly) || !Array.isArray(atlasProceeds.rolling3m)) {
+      return null;
+    }
+    const deals = Array.isArray(atlasProceeds.byIssuer) ? atlasProceeds.byIssuer : [];
+
+    const convertFrame = (raw, idx, isRolling) => {
+      const key = String(raw.key || "");
+      const totalCents = Number(raw.grossHkdCents) || 0;
+      const totalCnt = Number(raw.offerings) || 0;
+      const totalProcYi = totalCents / 1e10;
+      const partial = Boolean(raw.partial);
+      const throughDate = String(raw.throughDate || atlasProceeds.officialWorkbookThrough || "");
+      const periodStart = String(raw.periodStart || "");
+      const periodEnd = String(raw.periodEnd || "");
+
+      const valByPillar = {};
+      const cntByPillar = {};
+      const mcapByPillar = {};
+      const procByPillar = {};
+      const centsByPillar = {};
+      const topDealByPillar = {};
+      for (const p of pillars) {
+        const pair = raw.byPrimaryPillar?.[p.id] || [0, 0];
+        const c = Number(pair[0]) || 0;
+        const cnt = Number(pair[1]) || 0;
+        centsByPillar[p.id] = c;
+        valByPillar[p.id] = c;
+        cntByPillar[p.id] = cnt;
+        procByPillar[p.id] = c / 1e10;
+        mcapByPillar[p.id] = 0;
+        topDealByPillar[p.id] = null;
+      }
+
+      const centsByTrack = {};
+      const cntByTrack = {};
+      if (raw.byPrimaryTrack && typeof raw.byPrimaryTrack === "object") {
+        for (const [tid, pair] of Object.entries(raw.byPrimaryTrack)) {
+          if (!Array.isArray(pair)) continue;
+          centsByTrack[tid] = Number(pair[0]) || 0;
+          cntByTrack[tid] = Number(pair[1]) || 0;
+        }
+      }
+
+      for (const d of deals) {
+        if (!d || !d.listingDate) continue;
+        if (periodStart && d.listingDate < periodStart) continue;
+        if (periodEnd && d.listingDate > periodEnd) continue;
+        const pid = d.primaryPillar;
+        if (!(pid in topDealByPillar)) continue;
+        const c = Number(d.grossHkdCents) || 0;
+        const cur = topDealByPillar[pid];
+        if (!cur || c > cur.score) {
+          const hit = d.issuerId ? enrichedById.get(d.issuerId) : null;
+          const displayName = hit?.name || PRE_TRACKER_CN_NAMES[d.code] || d.issuer || d.code;
+          topDealByPillar[pid] = {
+            name: displayName,
+            code: d.code || "",
+            score: c,
+            grossHkdCents: c,
+            proceedsHkdYi: c / 1e10,
+            mcapHkdYi: hit?.mcapHkdYi || null,
+          };
+        }
+      }
+
+      const pctByPillar = {};
+      let leaderId = "";
+      let leaderPct = -1;
+      for (const p of pillars) {
+        const pct = totalCents > 0 ? (centsByPillar[p.id] / totalCents) * 100 : 0;
+        pctByPillar[p.id] = pct;
+        if (pct > leaderPct) {
+          leaderPct = pct;
+          leaderId = p.id;
+        }
+      }
+
+      let shortLabel = key;
+      let label = key;
+      if (isRolling) {
+        const mNum = Number(key.slice(5));
+        shortLabel = idx === 0 || mNum === 1 || mNum === 7 ? `${key.slice(2, 4)}·${key.slice(5)}` : `${mNum}月`;
+        const m0 = shiftMonth(key, -2);
+        const spanTxt = m0 ? `${m0.slice(5)}–${key.slice(5)}月滚动` : "近3月滚动";
+        label = partial && throughDate
+          ? `截至 ${key}（${spanTxt} · 至 ${throughDate}）`
+          : `截至 ${key}（${spanTxt}）`;
+      } else {
+        shortLabel = `${key.slice(2, 4)}Q${key.slice(5)}`;
+        label = partial && throughDate ? `${key}（截至 ${throughDate}）` : key;
+      }
+
+      return {
+        idx,
+        key,
+        shortLabel,
+        label,
+        partial,
+        throughDate,
+        periodStart,
+        periodEnd,
+        totalVal: totalCents,
+        totalCents,
+        totalCnt,
+        totalMcapYi: 0,
+        totalProcYi,
+        valByPillar,
+        cntByPillar,
+        mcapByPillar,
+        procByPillar,
+        centsByPillar,
+        centsByTrack,
+        cntByTrack,
+        pctByPillar,
+        topDealByPillar,
+        leaderId,
+        leaderPct,
+      };
+    };
+
+    return {
+      quarterly: atlasProceeds.quarterly.map((f, i) => convertFrame(f, i, false)),
+      rolling3m: atlasProceeds.rolling3m.map((f, i) => convertFrame(f, i, true)),
+    };
+  }
+
+  function buildAllSynopticSeries(enriched, pillars, atlasProceeds, enrichedById, cutoffIso) {
     const listedAll = enriched.filter((x) => x.stage === "listed" && x.listingDate && x.primaryPillarId);
     const listedMcap = listedAll.filter((x) => x.mcapHkdYi != null && x.mcapHkdYi > 0);
     const listedProc = listedAll.filter((x) => x.proceedsHkdYi != null && x.proceedsHkdYi > 0);
@@ -15980,7 +16240,16 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       for (const item of items) {
         if (byQ.has(item.listingQuarter)) byQ.get(item.listingQuarter).push(item);
       }
-      return quarters.map((q, idx) => summarizeFrame(q, `${q.slice(2, 4)}Q${q.slice(5)}`, q, byQ.get(q) || [], pillars, valueFn, idx));
+      return quarters.map((q, idx) => {
+        const qEnd = quarterEndDate(q);
+        const partial = Boolean(cutoffIso && qEnd && qEnd > cutoffIso);
+        const throughDate = partial ? cutoffIso : qEnd;
+        const label = partial && throughDate ? `${q}（截至 ${throughDate}）` : q;
+        const frame = summarizeFrame(q, `${q.slice(2, 4)}Q${q.slice(5)}`, label, byQ.get(q) || [], pillars, valueFn, idx);
+        frame.partial = partial;
+        frame.throughDate = throughDate;
+        return frame;
+      });
     };
 
     const buildRolling3m = (items, valueFn, minStartYm) => {
@@ -16005,21 +16274,31 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
           if (arr) bucket.push(...arr);
         }
         const mNum = Number(m.slice(5));
-        const shortLabel = idx === 0 || mNum === 1 || mNum === 7 ? `${m.slice(2, 4)}·${mNum}月` : `${mNum}月`;
+        const shortLabel = idx === 0 || mNum === 1 || mNum === 7 ? `${m.slice(2, 4)}·${m.slice(5)}` : `${mNum}月`;
         const winStart = win[0] || m;
-        const label = winStart !== m ? `${winStart.slice(0, 4)}/${winStart.slice(5)}–${m.slice(5)}月滚动` : `${m}`;
-        return summarizeFrame(m, shortLabel, label, bucket, pillars, valueFn, idx);
+        const mEnd = monthEndDate(m);
+        const partial = Boolean(cutoffIso && mEnd && mEnd > cutoffIso);
+        const throughDate = partial ? cutoffIso : mEnd;
+        const spanTxt = winStart !== m ? `${winStart.slice(5)}–${m.slice(5)}月滚动` : "近3月滚动";
+        const label = partial && throughDate
+          ? `截至 ${m}（${spanTxt} · 至 ${throughDate}）`
+          : `截至 ${m}（${spanTxt}）`;
+        const frame = summarizeFrame(m, shortLabel, label, bucket, pillars, valueFn, idx);
+        frame.partial = partial;
+        frame.throughDate = throughDate;
+        return frame;
       });
     };
 
     const maxListedQ = listedAll.reduce((acc, x) => (x.listingQuarter > acc ? x.listingQuarter : acc), "2026Q4");
+    const atlasSeries = buildAtlasProceedsSeries(atlasProceeds, pillars, enrichedById);
 
     return {
       mcap: {
         quarterly: buildQuarterly(listedMcap, (x) => x.mcapHkdYi, "2023Q2", maxListedQ),
         rolling3m: buildRolling3m(listedMcap, (x) => x.mcapHkdYi, "2023-06"),
       },
-      proceeds: {
+      proceeds: atlasSeries || {
         quarterly: buildQuarterly(listedProc, (x) => x.proceedsHkdYi, null, null),
         rolling3m: buildRolling3m(listedProc, (x) => x.proceedsHkdYi, null),
       },
@@ -16254,6 +16533,11 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 
   function formatFrameVal(metric, frame, pid) {
     if (metric === "proceeds") {
+      if (frame.centsByPillar && pid in frame.centsByPillar) {
+        const c = frame.centsByPillar[pid] || 0;
+        const cnt = frame.cntByPillar[pid] || 0;
+        return c > 0 ? `${formatProceedsFromCents(c, false)} · ${cnt}宗` : "0宗";
+      }
       const yi = frame.procByPillar[pid] || 0;
       return yi > 0 ? `${formatHkdYi(yi)} · ${frame.cntByPillar[pid]}宗` : "0宗";
     }
@@ -16266,7 +16550,51 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     return cnt > 0 ? `${cnt}宗${yi > 0 ? ` · ${formatHkdYi(yi)}` : ""}` : "0宗";
   }
 
-  function updateSynopticFrame(nextIdx, data) {
+  function renderWindowTracksContent(frame, data) {
+    if (ui.metric !== "proceeds" || !frame?.centsByTrack) return "";
+    const filterPid = ui.pillar || "";
+    const entries = [];
+    let sumCents = 0;
+    let sumCnt = 0;
+    for (const [tid, c] of Object.entries(frame.centsByTrack)) {
+      const cnt = frame.cntByTrack?.[tid] || 0;
+      if (!(c > 0) || !(cnt > 0)) continue;
+      const t = data.trackById.get(tid);
+      const pid = t?.pillarId || "";
+      if (filterPid && pid !== filterPid) continue;
+      entries.push({ tid, pid, label: t?.shortLabel || t?.label || tid, fullLabel: t?.label || tid, cents: c, cnt });
+      sumCents += c;
+      sumCnt += cnt;
+    }
+    entries.sort((a, b) => b.cents - a.cents || b.cnt - a.cnt || a.tid.localeCompare(b.tid));
+    const scopeName = filterPid ? (data.pillarById.get(filterPid)?.shortLabel || filterPid) : "全部九大板块";
+    if (!entries.length) {
+      return `
+        <div class="sa-win-tracks-head">
+          <span class="sa-win-tracks-title">当期主赛道募资构成（${esc(scopeName)}）</span>
+          <span class="sa-win-tracks-sum" data-gross-cents="0" data-deal-count="0">当期无现金发售挂牌</span>
+        </div>
+      `;
+    }
+    const chips = entries.map((e) => {
+      const isAct = ui.track === e.tid && !ui.aiFacet;
+      return `<button type="button" class="sa-win-track-chip${isAct ? " is-active" : ""}" data-sa-track="${esc(e.tid)}" data-gross-cents="${e.cents}" data-deal-count="${e.cnt}" title="${esc(e.fullLabel)}：${esc(formatExactHkdFromCents(e.cents))}（${e.cnt} 宗）">
+        <i class="sa-swatch sa-p-${esc(e.pid)}"></i>
+        <span>${esc(e.label)}</span>
+        <strong>${esc(formatProceedsFromCents(e.cents, false))}</strong>
+        <em>${e.cnt}宗</em>
+      </button>`;
+    }).join("");
+    return `
+      <div class="sa-win-tracks-head">
+        <span class="sa-win-tracks-title">当期行业明细 · ${esc(scopeName)}（共 ${entries.length} 条挂牌主赛道）</span>
+        <span class="sa-win-tracks-sum" data-sa-win-tracks-sum data-gross-cents="${sumCents}" data-deal-count="${sumCnt}">合计 ${sumCnt} 宗 · ${esc(formatProceedsFromCents(sumCents, true))}（${esc(formatExactHkdFromCents(sumCents))}）</span>
+      </div>
+      <div class="sa-win-tracks-list">${chips}</div>
+    `;
+  }
+
+  function updateSynopticFrame(nextIdx, data, userSelected = false) {
     const series = getActiveSeries(data);
     const n = series.length;
     if (!n || !synDomRefs || !synDomRefs.root || !synDomRefs.root.isConnected) return;
@@ -16274,6 +16602,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     const idx = Math.max(0, Math.min(n - 1, Number.isFinite(nextIdx) ? nextIdx : n - 1));
     ui.frameIdx = idx;
     const frame = series[idx];
+    if (userSelected && frame?.key) {
+      ui.periodKey = frame.key;
+    }
     const prevFrame = idx > 0 ? series[idx - 1] : null;
 
     if (synDomRefs.slider && Number(synDomRefs.slider.value) !== idx) {
@@ -16304,18 +16635,29 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       synDomRefs.barEls[i]?.classList.toggle("is-current", i === idx);
     }
 
-    if (synDomRefs.pillEl) synDomRefs.pillEl.textContent = frame.label;
+    if (synDomRefs.pillEl) {
+      synDomRefs.pillEl.textContent = frame.label;
+      synDomRefs.pillEl.dataset.periodKey = frame.key || "";
+    }
     if (synDomRefs.statEl) {
       const leader = data.pillarById.get(frame.leaderId);
       const leaderTxt = leader && frame.leaderPct > 0
         ? ` · 领跑：${leader.shortLabel} ${frame.leaderPct.toFixed(1)}%`
         : "";
+      const cutoffNote = frame.partial && frame.throughDate ? ` · 统计截至 ${frame.throughDate}` : "";
       if (ui.metric === "proceeds") {
-        synDomRefs.statEl.textContent = `2026已核公开发售 · ${frame.totalCnt} 宗 · 募资 ${formatHkdYi(frame.totalProcYi)}${leaderTxt}`;
+        if (frame.totalCents != null) {
+          synDomRefs.statEl.textContent = `${frame.totalCnt} 宗 · ${formatProceedsFromCents(frame.totalCents, true)}${cutoffNote}${leaderTxt}`;
+          synDomRefs.statEl.dataset.grossCents = String(frame.totalCents);
+          synDomRefs.statEl.dataset.dealCount = String(frame.totalCnt);
+          synDomRefs.statEl.title = `${frame.periodStart || ""} 至 ${frame.throughDate || frame.periodEnd || ""}：共 ${frame.totalCnt} 宗主板现金 IPO，募资精确总额 ${formatExactHkdFromCents(frame.totalCents)}`;
+        } else {
+          synDomRefs.statEl.textContent = `${frame.totalCnt} 宗 · 募资 ${formatHkdYi(frame.totalProcYi)}${cutoffNote}${leaderTxt}`;
+        }
       } else if (ui.metric === "mcap") {
-        synDomRefs.statEl.textContent = `${frame.totalCnt} 宗挂牌 · 上市总市值 ${formatHkdYi(frame.totalMcapYi)}${leaderTxt}`;
+        synDomRefs.statEl.textContent = `${frame.totalCnt} 宗挂牌 · 上市总市值 ${formatHkdYi(frame.totalMcapYi)}${cutoffNote}${leaderTxt}`;
       } else {
-        synDomRefs.statEl.textContent = `${frame.totalCnt} 宗挂牌 · 对应总市值 ${formatHkdYi(frame.totalMcapYi)}${leaderTxt}`;
+        synDomRefs.statEl.textContent = `${frame.totalCnt} 宗挂牌 · 对应总市值 ${formatHkdYi(frame.totalMcapYi)}${cutoffNote}${leaderTxt}`;
       }
     }
 
@@ -16352,14 +16694,31 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       }
 
       const metricEl = synDomRefs.metricEls[p.id];
-      if (metricEl) metricEl.textContent = formatFrameVal(ui.metric, frame, p.id);
+      if (metricEl) {
+        metricEl.textContent = formatFrameVal(ui.metric, frame, p.id);
+        if (ui.metric === "proceeds" && frame.centsByPillar) {
+          const c = frame.centsByPillar[p.id] || 0;
+          const cnt = frame.cntByPillar[p.id] || 0;
+          metricEl.dataset.grossCents = String(c);
+          metricEl.dataset.dealCount = String(cnt);
+          metricEl.title = cnt > 0 ? `${p.label}：${formatExactHkdFromCents(c)}（${cnt} 宗）` : `${p.label}：0 宗`;
+        } else {
+          delete metricEl.dataset.grossCents;
+          delete metricEl.dataset.dealCount;
+          metricEl.title = "";
+        }
+      }
 
       const dealEl = synDomRefs.dealEls[p.id];
       if (dealEl) {
         const td = frame.topDealByPillar[p.id];
         dealEl.textContent = td ? `代表：${td.name}` : "当期无挂牌";
-        dealEl.title = td ? `当期代表项目：${td.name}${td.code ? ` (${td.code})` : ""}` : "";
+        dealEl.title = td ? `当期代表项目：${td.name}${td.code ? ` (${td.code})` : ""}${td.grossHkdCents ? ` · ${formatProceedsFromCents(td.grossHkdCents, false)}` : ""}` : "";
       }
+    }
+
+    if (synDomRefs.winTracksEl) {
+      synDomRefs.winTracksEl.innerHTML = renderWindowTracksContent(frame, data);
     }
   }
 
@@ -16368,18 +16727,24 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     const isPipeline = ui.metric === "pipeline";
     const series = isPipeline ? [] : getActiveSeries(data);
     const n = series.length;
-    if (!isPipeline && (ui.frameIdx < 0 || ui.frameIdx >= n)) {
-      ui.frameIdx = Math.max(0, n - 1);
+    if (!isPipeline && n > 0) {
+      if (ui.periodKey) {
+        ui.frameIdx = resolveAlignedFrameIndex(series, ui.periodKey);
+      } else if (ui.frameIdx < 0 || ui.frameIdx >= n) {
+        ui.frameIdx = Math.max(0, n - 1);
+      }
     }
 
     const gran = currentGranularity();
     const sig = [
       data.enriched.length,
       data.pillars.length,
+      data.atlasProceedsMeta ? data.atlasProceedsMeta.cashOfferings : 0,
       ui.metric,
       gran,
       ui.synCollapsed ? 1 : 0,
       ui.pillar,
+      ui.track,
       n,
     ].join("|");
 
@@ -16393,7 +16758,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     const activePillar = ui.pillar;
     const metricTabs = [
       { id: "mcap", label: "上市总市值 (HKD)", title: "按挂牌上市总市值权重观察 2023Q2–2026Q4 赛道风格变迁" },
-      { id: "proceeds", label: "募资总额 (HKD)", title: "按 2026 年已核实公开发售募资总额观察机构资金定价流向" },
+      { id: "proceeds", label: "募资总额 (HKD)", title: "按港交所主板 New Listing Report 2023Q1 起逐宗现金 IPO 总额（含已行使绿鞋归属原挂牌期）观察资金流向" },
       { id: "count", label: "挂牌宗数", title: "按港交所挂牌宗数观察 2023Q2–2026Q4 板块发行节奏" },
       { id: "pipeline", label: "在审储备 vs 已挂牌", title: "对比当前在审储备池占比与历史已挂牌结构，定位未来 6–12 个月供给与费池" },
     ];
@@ -16436,7 +16801,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     if (!isPipeline && n > 0) {
       const scrollWrap = host.querySelector("[data-sa-syn-scroll]");
       if (scrollWrap && scrollWrap.scrollWidth > scrollWrap.clientWidth) {
-        scrollWrap.scrollLeft = scrollWrap.scrollWidth;
+        const initRatio = n > 1 ? ui.frameIdx / (n - 1) : 1;
+        scrollWrap.scrollLeft = Math.max(0, initRatio * (scrollWrap.scrollWidth - scrollWrap.clientWidth));
       }
       synDomRefs = {
         root: host,
@@ -16445,6 +16811,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         cursor: host.querySelector("#saSynCursor"),
         pillEl: host.querySelector("[data-sa-period]"),
         statEl: host.querySelector("[data-sa-stat]"),
+        winTracksEl: host.querySelector("[data-sa-win-tracks]"),
         tickEls: Array.from(host.querySelectorAll("[data-sa-tick]")),
         barEls: Array.from(host.querySelectorAll("[data-sa-vol-bar]")),
         segEls: Object.fromEntries(data.pillars.map((p) => [p.id, host.querySelector(`[data-sa-live-seg="${p.id}"]`)])),
@@ -16511,7 +16878,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       const x = xAt(i, n, geom) - barW / 2;
       const y = volTop + (volH - bh);
       const tipVal = ui.metric === "proceeds"
-        ? formatHkdYi(f.totalProcYi)
+        ? (f.totalCents != null ? formatProceedsFromCents(f.totalCents, true) : formatHkdYi(f.totalProcYi))
         : ui.metric === "mcap"
           ? formatHkdYi(f.totalMcapYi)
           : `${f.totalCnt} 宗`;
@@ -16531,7 +16898,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     const tickStep = n > 24 ? 3 : n > 16 ? 2 : 1;
     const ticksHtml = series.map((f, i) => {
       const showLbl = i === 0 || i === n - 1 || i % tickStep === 0;
-      return `<span data-sa-tick="${i}" class="${i === ui.frameIdx ? "is-current" : ""}" title="${esc(f.label)}">${showLbl ? esc(f.shortLabel) : "·"}</span>`;
+      return `<span data-sa-tick="${i}" data-period-key="${esc(f.key)}" class="${i === ui.frameIdx ? "is-current" : ""}" title="${esc(f.label)}">${showLbl ? esc(f.shortLabel) : "·"}</span>`;
     }).join("");
 
     const cardsHtml = data.pillars.map((p) => {
@@ -16552,6 +16919,13 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         </div>
       </button>`;
     }).join("");
+
+    const isProceeds = ui.metric === "proceeds";
+    const metaThrough = data.atlasProceedsMeta?.throughDate || "2026-11-25";
+    const winTracksHtml = isProceeds
+      ? `<div class="sa-win-tracks" data-sa-win-tracks role="region" aria-label="当期主赛道募资构成"></div>
+         <p class="sa-syn-footnote">统计口径：港交所主板 New Listing Report 2023Q1 起逐宗公开及国际发售总额（含实际行使绿鞋按原挂牌日归属；剔除介绍上市、GEM转主板及 De-SPAC；最新窗口统计截至 ${esc(metaThrough)}；上市总市值、挂牌宗数、备案节奏及新股与费用页均保持原覆盖口径）。</p>`
+      : "";
 
     return `
       <div class="sa-syn-body">
@@ -16586,6 +16960,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
           ${data.pillars.map((p) => `<button type="button" class="sa-live-seg sa-p-${esc(p.id)}${activePillar === p.id ? " is-active" : activePillar ? " is-dimmed" : ""}" data-sa-live-seg="${esc(p.id)}" data-sa-pillar="${esc(p.id)}" data-sa-toggle-pillar="1"></button>`).join("")}
         </div>
         <div class="sa-pillar-cards">${cardsHtml}</div>
+        ${winTracksHtml}
       </div>
     `;
   }
@@ -16835,7 +17210,81 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       const p = data.pillarById.get(ui.pillar);
       return p ? p.label : ui.pillar;
     }
-    return "全市场 858 家样本";
+    return `全市场 ${data.enriched.length} 家样本`;
+  }
+
+  function buildWorkbenchTableParts(cohort, data) {
+    const stageCounts = { all: cohort.length, listed: 0, applying: 0, ah: 0, other: 0 };
+    for (const x of cohort) {
+      if (x.stage === "listed") stageCounts.listed += 1;
+      else if (x.stage === "applying") stageCounts.applying += 1;
+      else stageCounts.other += 1;
+      if (x.isAH) stageCounts.ah += 1;
+    }
+
+    const qNorm = normSearch(ui.query);
+    const filtered = cohort.filter((x) => {
+      if (ui.stage === "listed" && x.stage !== "listed") return false;
+      if (ui.stage === "applying" && x.stage !== "applying") return false;
+      if (ui.stage === "ah" && !x.isAH) return false;
+      if (ui.stage === "other" && x.stage !== "other") return false;
+      if (qNorm && !x.searchBlob.includes(qNorm)) return false;
+      return true;
+    });
+
+    const sorted = sortItems(filtered, ui.sort);
+    const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+    if (ui.page > totalPages) ui.page = totalPages;
+    if (ui.page < 1) ui.page = 1;
+    const startIdx = (ui.page - 1) * PAGE_SIZE;
+    const pageRows = sorted.slice(startIdx, startIdx + PAGE_SIZE);
+
+    const stageTabsHtml = `
+      <button type="button" class="sa-seg-btn${ui.stage === "all" ? " is-active" : ""}" data-sa-stage="all">全部 (${stageCounts.all})</button>
+      <button type="button" class="sa-seg-btn${ui.stage === "listed" ? " is-active" : ""}" data-sa-stage="listed">已上市 (${stageCounts.listed})</button>
+      <button type="button" class="sa-seg-btn${ui.stage === "applying" ? " is-active" : ""}" data-sa-stage="applying">在审储备 (${stageCounts.applying})</button>
+      <button type="button" class="sa-seg-btn${ui.stage === "ah" ? " is-active" : ""}" data-sa-stage="ah">A+H (${stageCounts.ah})</button>
+    `;
+
+    const tbodyHtml = pageRows.length
+      ? pageRows.map((item) => renderTableRow(item, data)).join("")
+      : `<tr class="sa-empty-row"><td colspan="7">当前筛选条件下暂无匹配公司，可切换板块或清除搜索词。</td></tr>`;
+
+    const showFrom = sorted.length ? startIdx + 1 : 0;
+    const showTo = Math.min(sorted.length, startIdx + PAGE_SIZE);
+    const pageNums = buildPageNumbers(ui.page, totalPages);
+    const paginationHtml = `
+      <span>显示第 ${showFrom}–${showTo} 家 / 共 ${sorted.length} 家可比标的（每页 ${PAGE_SIZE} 家）</span>
+      ${totalPages > 1 ? `
+        <div class="sa-page-btns">
+          <button type="button" class="sa-page-btn" data-sa-page="${ui.page - 1}"${ui.page <= 1 ? " disabled" : ""}>上一页</button>
+          ${pageNums.map((p) => (
+            p === "..."
+              ? `<span class="sa-result-count">…</span>`
+              : `<button type="button" class="sa-page-btn${p === ui.page ? " is-active" : ""}" data-sa-page="${p}">${p}</button>`
+          )).join("")}
+          <button type="button" class="sa-page-btn" data-sa-page="${ui.page + 1}"${ui.page >= totalPages ? " disabled" : ""}>下一页</button>
+        </div>
+      ` : ""}
+    `;
+
+    return { stageTabsHtml, tbodyHtml, paginationHtml };
+  }
+
+  function renderWorkbenchTableRegion(host, data) {
+    if (!host) return;
+    const stageTabsEl = host.querySelector("[data-sa-stage-tabs]");
+    const tbodyEl = host.querySelector("[data-sa-tbody]");
+    const pagerEl = host.querySelector("[data-sa-pagination]");
+    if (!stageTabsEl || !tbodyEl || !pagerEl) {
+      renderWorkbenchSection(host, data);
+      return;
+    }
+    const cohort = getCohortItems(data);
+    const { stageTabsHtml, tbodyHtml, paginationHtml } = buildWorkbenchTableParts(cohort, data);
+    stageTabsEl.innerHTML = stageTabsHtml;
+    tbodyEl.innerHTML = tbodyHtml;
+    pagerEl.innerHTML = paginationHtml;
   }
 
   function renderWorkbenchSection(host, data) {
@@ -16865,33 +17314,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     const cohort = getCohortItems(data);
     const bench = computeCohortBenchmarks(cohort, data);
     const cohortTitle = getCohortTitle(data);
-
-    // Stage counts within cohort
-    const stageCounts = { all: cohort.length, listed: 0, applying: 0, ah: 0, other: 0 };
-    for (const x of cohort) {
-      if (x.stage === "listed") stageCounts.listed += 1;
-      else if (x.stage === "applying") stageCounts.applying += 1;
-      else stageCounts.other += 1;
-      if (x.isAH) stageCounts.ah += 1;
-    }
-
-    // Apply table stage & search filter
-    const qNorm = normSearch(ui.query);
-    const filtered = cohort.filter((x) => {
-      if (ui.stage === "listed" && x.stage !== "listed") return false;
-      if (ui.stage === "applying" && x.stage !== "applying") return false;
-      if (ui.stage === "ah" && !x.isAH) return false;
-      if (ui.stage === "other" && x.stage !== "other") return false;
-      if (qNorm && !x.searchBlob.includes(qNorm)) return false;
-      return true;
-    });
-
-    const sorted = sortItems(filtered, ui.sort);
-    const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
-    if (ui.page > totalPages) ui.page = totalPages;
-    if (ui.page < 1) ui.page = 1;
-    const startIdx = (ui.page - 1) * PAGE_SIZE;
-    const pageRows = sorted.slice(startIdx, startIdx + PAGE_SIZE);
+    const { stageTabsHtml, tbodyHtml, paginationHtml } = buildWorkbenchTableParts(cohort, data);
 
     const pillarPillsHtml = `
       <button type="button" class="sa-pillar-pill${!ui.pillar && !ui.aiFacet ? " is-active" : ""}" data-sa-pillar="">
@@ -17005,33 +17428,6 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       </div>
     `;
 
-    // Table Rows
-    const tbodyHtml = pageRows.length
-      ? pageRows.map((item) => renderTableRow(item, data)).join("")
-      : `<tr class="sa-empty-row"><td colspan="7">当前筛选条件下暂无匹配公司，可切换板块或清除搜索词。</td></tr>`;
-
-    // Pagination HTML
-    const showFrom = sorted.length ? startIdx + 1 : 0;
-    const showTo = Math.min(sorted.length, startIdx + PAGE_SIZE);
-    const pageNums = buildPageNumbers(ui.page, totalPages);
-    const paginationHtml = `
-      <div class="sa-pagination">
-        <span>显示第 ${showFrom}–${showTo} 家 / 共 ${sorted.length} 家可比标的（每页 ${PAGE_SIZE} 家）</span>
-        ${totalPages > 1 ? `
-          <div class="sa-page-btns">
-            <button type="button" class="sa-page-btn" data-sa-page="${ui.page - 1}"${ui.page <= 1 ? " disabled" : ""}>上一页</button>
-            ${pageNums.map((p) => (
-              p === "..."
-                ? `<span class="sa-result-count">…</span>`
-                : `<button type="button" class="sa-page-btn${p === ui.page ? " is-active" : ""}" data-sa-page="${p}">${p}</button>`
-            )).join("")}
-            <button type="button" class="sa-page-btn" data-sa-page="${ui.page + 1}"${ui.page >= totalPages ? " disabled" : ""}>下一页</button>
-          </div>
-        ` : ""}
-      </div>
-    `;
-
-    // Preserve search input focus if user is actively typing
     const activeEl = document.activeElement;
     const keepSearchFocus = activeEl && activeEl.id === "saTableSearch";
     const selStart = keepSearchFocus ? activeEl.selectionStart : null;
@@ -17067,14 +17463,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         <div class="sa-toolbar-left">
           <div class="sa-search-wrap">
             <span class="sa-search-glyph" aria-hidden="true">⌕</span>
-            <input type="search" id="saTableSearch" class="sa-search-input" value="${esc(ui.query)}" autocomplete="off" placeholder="搜索公司、代码、赛道别名（如 光芯片/CPO/视频生成/GLP-1）、保荐人…" />
+            <input type="search" id="saTableSearch" class="sa-search-input" value="${esc(ui.query)}" autocomplete="off" spellcheck="false" placeholder="搜索公司、代码、赛道别名（如 光芯片/CPO/视频生成/GLP-1）、保荐人…" />
           </div>
-          <div class="sa-seg-group" role="group" aria-label="上市阶段筛选">
-            <button type="button" class="sa-seg-btn${ui.stage === "all" ? " is-active" : ""}" data-sa-stage="all">全部 (${stageCounts.all})</button>
-            <button type="button" class="sa-seg-btn${ui.stage === "listed" ? " is-active" : ""}" data-sa-stage="listed">已上市 (${stageCounts.listed})</button>
-            <button type="button" class="sa-seg-btn${ui.stage === "applying" ? " is-active" : ""}" data-sa-stage="applying">在审储备 (${stageCounts.applying})</button>
-            <button type="button" class="sa-seg-btn${ui.stage === "ah" ? " is-active" : ""}" data-sa-stage="ah">A+H (${stageCounts.ah})</button>
-          </div>
+          <div class="sa-seg-group" data-sa-stage-tabs role="group" aria-label="上市阶段筛选">${stageTabsHtml}</div>
         </div>
         <div class="sa-toolbar-right">
           <label class="sa-sort-label">
@@ -17105,11 +17496,11 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
               <th scope="col">保荐机构</th>
             </tr>
           </thead>
-          <tbody>${tbodyHtml}</tbody>
+          <tbody data-sa-tbody>${tbodyHtml}</tbody>
         </table>
       </div>
 
-      ${paginationHtml}
+      <div class="sa-pagination" data-sa-pagination>${paginationHtml}</div>
     `;
 
     if (keepSearchFocus) {
@@ -17339,6 +17730,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     let draggingSvg = false;
     let dragStartX = 0;
     let dragMoved = false;
+    let isSearchComposing = false;
 
     const scrubSvgAt = (svgEl, clientX) => {
       const ctx = getContext();
@@ -17354,7 +17746,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       const endX = xAt(n - 1, n, geom);
       const ratio = Math.max(0, Math.min(1, (svgX - startX) / Math.max(1, endX - startX)));
       const idx = Math.round(ratio * (n - 1));
-      updateSynopticFrame(idx, data);
+      updateSynopticFrame(idx, data, true);
     };
 
     root.addEventListener("pointerdown", (e) => {
@@ -17379,21 +17771,52 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       draggingSvg = false;
     });
 
+    root.addEventListener("compositionstart", (e) => {
+      if (e.target && e.target.id === "saTableSearch") {
+        isSearchComposing = true;
+        clearTimeout(searchTimer);
+      }
+    });
+
+    root.addEventListener("compositionend", (e) => {
+      if (e.target && e.target.id === "saTableSearch") {
+        isSearchComposing = false;
+        ui.query = e.target.value;
+        ui.page = 1;
+        clearTimeout(searchTimer);
+        const data = buildIndex(getContext());
+        renderWorkbenchTableRegion(root.querySelector("#saWorkbenchHost"), data);
+      }
+    });
+
     root.addEventListener("input", (e) => {
       if (e.target.id === "saSynSlider") {
         stopPlay();
         const data = buildIndex(getContext());
-        updateSynopticFrame(Number(e.target.value), data);
+        updateSynopticFrame(Number(e.target.value), data, true);
         return;
       }
       if (e.target.id === "saTableSearch") {
+        if (e.isComposing || isSearchComposing) return;
         ui.query = e.target.value;
         ui.page = 1;
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => {
+          if (isSearchComposing) return;
           const data = buildIndex(getContext());
-          renderWorkbenchSection(root.querySelector("#saWorkbenchHost"), data);
-        }, 90);
+          renderWorkbenchTableRegion(root.querySelector("#saWorkbenchHost"), data);
+        }, 50);
+      }
+    });
+
+    root.addEventListener("search", (e) => {
+      if (e.target && e.target.id === "saTableSearch") {
+        if (isSearchComposing) return;
+        ui.query = e.target.value;
+        ui.page = 1;
+        clearTimeout(searchTimer);
+        const data = buildIndex(getContext());
+        renderWorkbenchTableRegion(root.querySelector("#saWorkbenchHost"), data);
       }
     });
 
@@ -17402,7 +17825,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         ui.sort = e.target.value || "default";
         ui.page = 1;
         const data = buildIndex(getContext());
-        renderWorkbenchSection(root.querySelector("#saWorkbenchHost"), data);
+        renderWorkbenchTableRegion(root.querySelector("#saWorkbenchHost"), data);
       }
     });
 
@@ -17420,10 +17843,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 
       const granBtn = e.target.closest("[data-sa-granularity]");
       if (granBtn) {
-        stopPlay();
-        ui.granularityByMetric[ui.metric] = granBtn.dataset.saGranularity === "rolling3m" ? "rolling3m" : "quarterly";
-        ui.frameIdx = -1;
-        render();
+        setGranularity(granBtn.dataset.saGranularity);
         return;
       }
 
@@ -17445,7 +17865,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       if (volBar) {
         stopPlay();
         const data = buildIndex(getContext());
-        updateSynopticFrame(Number(volBar.dataset.saVolBar), data);
+        updateSynopticFrame(Number(volBar.dataset.saVolBar), data, true);
         return;
       }
 
@@ -17453,7 +17873,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       if (tickEl) {
         stopPlay();
         const data = buildIndex(getContext());
-        updateSynopticFrame(Number(tickEl.dataset.saTick), data);
+        updateSynopticFrame(Number(tickEl.dataset.saTick), data, true);
         return;
       }
 
@@ -17519,7 +17939,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         ui.stage = stageBtn.dataset.saStage || "all";
         ui.page = 1;
         const data = buildIndex(getContext());
-        renderWorkbenchSection(root.querySelector("#saWorkbenchHost"), data);
+        renderWorkbenchTableRegion(root.querySelector("#saWorkbenchHost"), data);
         return;
       }
 
@@ -17527,7 +17947,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       if (pageBtn && !pageBtn.disabled) {
         ui.page = Number(pageBtn.dataset.saPage) || 1;
         const data = buildIndex(getContext());
-        renderWorkbenchSection(root.querySelector("#saWorkbenchHost"), data);
+        renderWorkbenchTableRegion(root.querySelector("#saWorkbenchHost"), data);
         root.querySelector(".sa-table-toolbar")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
         return;
       }
@@ -17548,6 +17968,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       ensureFallbackLoaded();
       root.innerHTML = `<div class="sa-panel sa-loading">正在载入行业图谱与市场风格数据…</div>`;
       return;
+    }
+    if (!ctx.atlasProceeds) {
+      ensureFallbackLoaded();
     }
     if (!ctx.taxonomy || !Array.isArray(ctx.taxonomy.pillars) || !ctx.taxonomy.pillars.length) {
       root.innerHTML = `<div class="sa-panel sa-loading">正在等待行业分类词典初始化…</div>`;
@@ -17574,8 +17997,36 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     const next = valid.includes(metric) ? metric : "mcap";
     stopPlay();
     ui.metric = next;
-    ui.frameIdx = -1;
+    if (!ui.periodKey) ui.frameIdx = -1;
     pushToExternalState();
+    render();
+  }
+
+  function setGranularity(granularity) {
+    const prevGran = currentGranularity();
+    const nextGran = granularity === "rolling3m" ? "rolling3m" : "quarterly";
+    stopPlay();
+    if (ui.periodKey && prevGran !== nextGran) {
+      ui.periodKey = convertPeriodKeyOnGranularityChange(ui.periodKey, prevGran, nextGran);
+    }
+    ui.granularity = nextGran;
+    if (!ui.periodKey) ui.frameIdx = -1;
+    render();
+  }
+
+  function selectPeriod(periodKey) {
+    const k = String(periodKey || "").trim();
+    stopPlay();
+    if (/^\d{4}Q[1-4]$/.test(k)) {
+      ui.granularity = "quarterly";
+      ui.periodKey = k;
+    } else if (/^\d{4}-\d{2}$/.test(k)) {
+      ui.granularity = "rolling3m";
+      ui.periodKey = k;
+    } else {
+      ui.periodKey = "";
+      ui.frameIdx = -1;
+    }
     render();
   }
 
@@ -17639,6 +18090,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     selectPillar,
     selectAiFacet,
     setMetric,
+    setGranularity,
+    selectPeriod,
     reset,
   };
 })();
