@@ -7485,7 +7485,7 @@ const CS_SYNOPTIC_CAMPS = [
   { key: "strategic", label: "产业战投 / 商业集团", short: "产业商业", zone: "warm" },
   { key: "state_capital", label: "国资平台 / 政策基金", short: "国资政策", zone: "warm" },
   { key: "conduit_spc", label: "券商通道 / 精品专户", short: "通道/专户", zone: "warm" },
-  { key: "opaque_spv", label: "单一壳公司 / 个人", short: "壳公司/个人", zone: "warm" },
+  { key: "opaque_spv", label: "单一公司 / 个人", short: "单一/个人", zone: "warm" },
 ];
 
 const CS_CAMP_LABEL_BY_KEY = Object.fromEntries(CS_SYNOPTIC_CAMPS.map(c => [c.key, c.label]));
@@ -7603,7 +7603,7 @@ function csClassifyTextBlob(headTxt, blob, rels = [], type = "disclosed") {
       || /前海国际基金|前海國際基金|中信證券資產管理|招商证券资产|申万宏源|财通|外贸信托|民生商银|涌容|觀瀾投資|观澜投资|无锡金筹|锦绣中和|北京益安|海口澜鑫志同|有限合伙基金|有限合夥基金|独立投资组合|獨立投資組合|酌情管理人|酌情投资管理人|酌情投資管理人|签约投资管理人|基金投资管理人/.test(blob)) {
     return "conduit_spc";
   }
-  // Tier 9: Unlicensed single-deal BVI/Cayman/HK corporate shells, private family trusts & natural-person subscribers
+  // Tier 9: Unclassified single-deal corporate entities, private family trusts & natural-person subscribers
   return "opaque_spv";
 }
 
