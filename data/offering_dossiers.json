@@ -36839,6 +36839,26 @@
                 "name": "Pacific Horizon Investment Trust plc",
                 "role": "列名基金载体",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+              },
+              {
+                "name": "Baillie Gifford Overseas Limited",
+                "role": "协议签约方（代表自身及有关投资者）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=474"
+              },
+              {
+                "name": "Baillie Gifford & Co",
+                "role": "协议签约方（代表自身及有关投资者）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=474"
+              },
+              {
+                "name": "Baillie Gifford Worldwide Funds plc",
+                "role": "Asia Ex Japan Fund 的上层基金载体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=234"
+              },
+              {
+                "name": "Baillie Gifford Overseas Growth Funds ICVC",
+                "role": "Pacific Fund 的上层基金载体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=234"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703526.pdf#page=6",
@@ -36866,6 +36886,36 @@
                 "name": "BlackRock, Inc.",
                 "role": "旗下附属公司管理（非认购人）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+              },
+              {
+                "name": "Public Sector Pension Investment Board",
+                "role": "协议列名签约方（贝莱德组内；最终配发按组披露）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=474"
+              },
+              {
+                "name": "National Pension Service, Republic of Korea",
+                "role": "协议列名签约方（贝莱德组内；最终配发按组披露）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=474"
+              },
+              {
+                "name": "Government Employees Pension Fund",
+                "role": "协议列名签约方（贝莱德组内；最终配发按组披露）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=474"
+              },
+              {
+                "name": "EMN BNH Fund, LP",
+                "role": "协议列名签约方（贝莱德组内；最终配发按组披露）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=474"
+              },
+              {
+                "name": "Baldr Bayes Fund Inc.",
+                "role": "协议列名签约方（贝莱德组内；最终配发按组披露）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=474"
+              },
+              {
+                "name": "IBERCAJA EMERGENTES, FI",
+                "role": "协议列名签约方（贝莱德组内；最终配发按组披露）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=474"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703526.pdf#page=6",
@@ -36888,6 +36938,36 @@
                 "name": "FIL Investment Management (Hong Kong) Limited",
                 "role": "签约受托代理",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+              },
+              {
+                "name": "Fidelity Emerging Markets Limited",
+                "role": "受托代理代表的列名投资载体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=235"
+              },
+              {
+                "name": "Fidelity Active Strategy – Emerging Markets Fund",
+                "role": "受托代理代表的列名投资载体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=235"
+              },
+              {
+                "name": "Fidelity Funds – Asian Special Situations",
+                "role": "受托代理代表的列名投资载体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=235"
+              },
+              {
+                "name": "Fidelity Funds – China Consumer",
+                "role": "受托代理代表的列名投资载体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=235"
+              },
+              {
+                "name": "Fidelity Funds – China Innovation",
+                "role": "受托代理代表的列名投资载体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=235"
+              },
+              {
+                "name": "Fidelity Investment Funds – Fidelity Asia Fund",
+                "role": "受托代理代表的列名投资载体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=235"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703526.pdf#page=6",
