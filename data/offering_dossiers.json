@@ -3273,8 +3273,23 @@
             "quantity": 224382000,
             "relationships": [
               {
-                "name": "Beijing E-Town International Investment and Development Co., Ltd.",
-                "role": "有限合伙人",
+                "name": "北京屹唐盛海股权投资基金合伙企业（有限合伙）",
+                "role": "以基金自身名义签约并获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=245"
+              },
+              {
+                "name": "北京亦庄国际产业投资管理有限公司",
+                "role": "普通合伙人兼管理合伙人，持 0.05%",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=245"
+              },
+              {
+                "name": "北京亦庄国际投资发展有限公司",
+                "role": "有限合伙人，持 99.95%；最终全资持有普通合伙人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=245"
+              },
+              {
+                "name": "北京经济技术开发区财政国资局",
+                "role": "发行人披露的最终实际控制方",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf#page=245"
               }
             ],
