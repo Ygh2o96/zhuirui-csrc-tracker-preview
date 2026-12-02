@@ -10783,6 +10783,13 @@
     if(["HK-08370-20260327-replacement-call","HK-00076-20261015-cityhill"].includes(txCase?.id))return buildZsCityhill(txCase,documents);
     if(["HK-01070-20260715-tcl-aircon","HK-01765-20261119-dingli-solar"].includes(txCase?.id))return buildTclDingli(txCase,documents);
     if(["HK-01122-20260922-xinxiang-anda-repurchase","HK-01122-20261016-qingling-moulds"].includes(txCase?.id))return buildQinglingPair(txCase,documents);
+    if (txCase?.id === "HK-02473-20260804-pagac-nts" && txCase.stage?.status === "closed" &&
+      txCase.stage?.date === "2026-12-01" && txCase.stage?.eventKind === "completion" && txCase.diagramSpec?.topology) {
+      const e=txCase.events.find(e=>e.kind==="completion" && e.state==="actual" && e.date===txCase.stage.date);
+      const d=documents?.[e?.evidence?.documentId];
+      if(d?.caseId!==txCase.id || !d.url.endsWith("/2026120102858.pdf")) return null;
+      return validateDiagramSpec({id:txCase.id,caseId:txCase.id,code:txCase.code,name:txCase.name,mechanism:txCase.mechanism,...cloneDeep(txCase.diagramSpec)});
+    }
     if(["HK-02473-20260804-pagac-nts","HK-00137-20260921-two-nanyang-newbuilds"].includes(txCase?.id))return buildNtsNanyang(txCase,documents);
     if(["HK-03877-20261118-hilli-sale-leaseback","HK-03877-20260901-ten-grain-carriers"].includes(txCase?.id))return buildCsscPair(txCase,documents);
     if(["HK-00147-20261030-quantumcompute","HK-09982-20261116-distressed-lp-frameworks"].includes(txCase?.id))return buildQuantumOrLP(txCase,documents);
