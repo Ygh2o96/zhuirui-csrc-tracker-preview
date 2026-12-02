@@ -12048,6 +12048,16 @@
                 "name": "HACF, L.P.",
                 "role": "招股书拟用投资载体（非最终分配）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=289"
+              },
+              {
+                "name": "CPP Investments",
+                "role": "招股书披露的拟用酌情专户客户；未单列最终获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=289"
+              },
+              {
+                "name": "阿布扎比投资局（ADIA）",
+                "role": "招股书披露的拟用酌情专户客户；未单列最终获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=289"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0729/2026072901629.pdf#page=4",
@@ -12143,6 +12153,26 @@
                 "name": "BlackRock, Inc. 旗下投资管理子公司",
                 "role": "招股书披露管理体系",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=290"
+              },
+              {
+                "name": "韩国国民年金公团（NPS）",
+                "role": "同一基石协议列名；未单列最终获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=452"
+              },
+              {
+                "name": "南非政府雇员退休基金（GEPF）",
+                "role": "同一基石协议列名；未单列最终获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=452"
+              },
+              {
+                "name": "全国社会保障基金理事会",
+                "role": "同一基石协议列名；未单列最终获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=452"
+              },
+              {
+                "name": "Best Investment Corporation",
+                "role": "同一基石协议列名；未单列最终获配",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=452"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0729/2026072901629.pdf#page=4",
@@ -12231,6 +12261,11 @@
                 "name": "Aspex Management (HK) Limited",
                 "role": "投资管理人",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=291"
+              },
+              {
+                "name": "Li Ho Kei",
+                "role": "招股书披露：经控股实体控制基金表决权，并为投资管理人最终实益拥有人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=291"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0729/2026072901629.pdf#page=4",
@@ -12265,6 +12300,11 @@
               {
                 "name": "Abu Dhabi Investment Authority",
                 "role": "招股书同组列名实体",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=291"
+              },
+              {
+                "name": "阿布扎比政府",
+                "role": "投资局代表其投资；此笔为投资局直接基石认购，区别于高瓴拟用专户",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=291"
               }
             ],
