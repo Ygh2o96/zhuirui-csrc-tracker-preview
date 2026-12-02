@@ -27141,7 +27141,23 @@
             "lockupEndDate": "2026-12-26",
             "lockupLastRestrictedDate": "2026-12-25",
             "quantity": 645200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "国惠（香港）控股有限公司",
+                "role": "配发公告所列获配主体；本次认购使用自有资金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700025.pdf#page=262"
+              },
+              {
+                "name": "山东发展投资控股集团有限公司",
+                "role": "国惠（香港）全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700025.pdf#page=264"
+              },
+              {
+                "name": "山东省国资委",
+                "role": "持有山东发展投资控股集团约97.88%权益",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700025.pdf#page=264"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062501938.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062501938.pdf#page=5"
@@ -27158,7 +27174,18 @@
             "lockupEndDate": "2026-12-26",
             "lockupLastRestrictedDate": "2026-12-25",
             "quantity": 645200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "华泰资本投资有限公司",
+                "role": "配发公告所列获配主体；本次认购使用自有资金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700025.pdf#page=262"
+              },
+              {
+                "name": "华泰证券股份有限公司（601688／06886）",
+                "role": "华泰资本投资的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700025.pdf#page=265"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062501938.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062501938.pdf#page=5"
@@ -27175,7 +27202,23 @@
             "lockupEndDate": "2026-12-26",
             "lockupLastRestrictedDate": "2026-12-25",
             "quantity": 516200,
-            "relationships": [],
+            "relationships": [
+              {
+                "name": "民银国际投资（香港）有限公司",
+                "role": "配发公告所列获配主体；本次认购使用自有资金",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700025.pdf#page=262"
+              },
+              {
+                "name": "CMBC International Holdings Limited",
+                "role": "民银国际投资（香港）的直接全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700025.pdf#page=265"
+              },
+              {
+                "name": "中国民生银行股份有限公司（600016／01988）",
+                "role": "CMBC International Holdings Limited 的全资母公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700025.pdf#page=265"
+              }
+            ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062501938.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062501938.pdf#page=5"
