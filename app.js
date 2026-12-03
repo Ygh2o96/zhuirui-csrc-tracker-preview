@@ -10886,21 +10886,11 @@ function renderPaceConsultStrip(ctx) {
 
 function renderPaceQuarterlySvgCharts(qStats, paceYear) {
   const qs = Array.isArray(qStats) ? qStats : [];
-  const count = Math.max(1, qs.length);
+  const lastRecIdx = qs.reduce((acc, s, idx) => (s.rec90 != null ? idx : acc), -1);
+  const maxListMed = Math.max(400, ...qs.map((s) => Number(s.listMed) || 0));
+  const lastListedIdx = qs.reduce((acc, s, idx) => (s.listMed != null && s.listN > 0 ? idx : acc), -1);
 
-  // Left micro-chart: A1 -> 接收 (90-day reception rate vertical bars + median day label)
-  const lw = 230;
-  const lh = 76;
-  const padX = 4;
-  const slotW = (lw - padX * 2) / count;
-  const barW = Math.min(28, Math.max(18, slotW * 0.48));
-  const trackTop = 20;
-  const trackH = 38;
-  const baseY = trackTop + trackH;
-
-  const leftCols = qs.map((s, i) => {
-    const cx = padX + (i + 0.5) * slotW;
-    const bx = cx - barW / 2;
+  const leftRowsHtml = qs.map((s, i) => {
     const hasRate = s.rec90 != null;
     const tip = hasRate
       ? `${paceYear} ${s.q}：90日接收率 ${s.rec90}%（满90日 ${s.eligible}/${s.cohortN} 宗），已接收中位 ${s.recMed != null ? formatDayValue(s.recMed) + "d" : "—"}`
@@ -10909,79 +10899,50 @@ function renderPaceQuarterlySvgCharts(qStats, paceYear) {
         : `${paceYear} ${s.q}：暂无样本`;
 
     if (hasRate) {
-      const h = Math.max(3, (Math.min(100, Math.max(0, s.rec90)) / 100) * trackH);
-      const by = baseY - h;
-      const topTxt = `${s.rec90}%${s.recMed != null ? `·${formatDayValue(s.recMed)}d` : ""}`;
-      const fill = i === qs.length - 1 || (qs[i + 1] && qs[i + 1].rec90 == null) ? "#2e587a" : "#1d3550";
-      return `<g class="pace-q-col">
-        <title>${escapeHtml(tip)}</title>
-        <rect x="${bx.toFixed(1)}" y="${trackTop}" width="${barW.toFixed(1)}" height="${trackH}" rx="2" fill="#f1f1ec" />
-        <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}" />
-        <text x="${cx.toFixed(1)}" y="13.5" text-anchor="middle" font-size="8.6" font-weight="700" font-family="var(--font-mono)" fill="#1d3550">${escapeHtml(topTxt)}</text>
-        <text x="${cx.toFixed(1)}" y="71" text-anchor="middle" font-size="9.5" font-weight="650" font-family="var(--font-mono)" fill="#475569">${escapeHtml(s.q)}</text>
-      </g>`;
+      const rawPct = Math.min(100, Math.max(0, Number(s.rec90) || 0));
+      const fillW = rawPct > 0 ? Math.max(2.5, rawPct) : 0;
+      const fillCls = i === lastRecIdx ? "is-rec-latest" : "is-rec";
+      return `<div class="pace-q-row" role="listitem" title="${escapeHtml(tip)}">
+        <span class="pace-q-lbl">${escapeHtml(s.q)}</span>
+        <span class="pace-q-track" aria-hidden="true">${fillW > 0 ? `<i class="pace-q-fill ${fillCls}" style="width:${fillW.toFixed(1)}%"></i>` : ""}</span>
+        <span class="pace-q-val col-num"><strong>${s.rec90}%</strong>${s.recMed != null ? `<em> · ${formatDayValue(s.recMed)}d</em>` : ""}</span>
+      </div>`;
     }
 
-    return `<g class="pace-q-col is-immature">
-      <title>${escapeHtml(tip)}</title>
-      <rect x="${bx.toFixed(1)}" y="${trackTop}" width="${barW.toFixed(1)}" height="${trackH}" rx="2" fill="#fafaf7" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="2 2" />
-      <text x="${cx.toFixed(1)}" y="13.5" text-anchor="middle" font-size="8.2" font-weight="550" fill="#8a94a0">${s.cohortN ? "未满90日" : "—"}</text>
-      <text x="${cx.toFixed(1)}" y="71" text-anchor="middle" font-size="9.5" font-weight="650" font-family="var(--font-mono)" fill="#64748b">${escapeHtml(s.q)}</text>
-    </g>`;
+    return `<div class="pace-q-row is-immature" role="listitem" title="${escapeHtml(tip)}">
+      <span class="pace-q-lbl">${escapeHtml(s.q)}</span>
+      <span class="pace-q-track is-immature" aria-hidden="true"></span>
+      <span class="pace-q-val col-num is-muted">${s.cohortN ? `未满90日 · ${s.cohortN}宗` : "—"}</span>
+    </div>`;
   }).join("");
 
-  const leftSvg = `<svg class="pace-q-svg" viewBox="0 0 ${lw} ${lh}" role="img" aria-label="${escapeHtml(paceYear)} 季度 A1 至接收 90 日接收率与中位耗时">
-    <line x1="${padX}" y1="${(trackTop + trackH / 2).toFixed(1)}" x2="${lw - padX}" y2="${(trackTop + trackH / 2).toFixed(1)}" stroke="#e6e5df" stroke-width="0.7" stroke-dasharray="2 2" />
-    <line x1="${padX}" y1="${baseY}" x2="${lw - padX}" y2="${baseY}" stroke="#dde1e6" stroke-width="0.9" />
-    ${leftCols}
-  </svg>`;
-
-  // Right micro-chart: A1 -> 挂牌 (quarterly horizontal bars on a shared scale)
-  const rw = 244;
-  const rh = 76;
-  const rowStep = Math.min(18, Math.floor((rh - 4) / count));
-  const trackX = 24;
-  const trackW = 116;
-  const maxListMed = Math.max(400, ...qs.map((s) => Number(s.listMed) || 0));
-  const lastListedIdx = qs.reduce((acc, s, idx) => (s.listMed != null ? idx : acc), -1);
-
-  const rightRows = qs.map((s, i) => {
-    const y0 = 4 + i * rowStep;
+  const rightRowsHtml = qs.map((s, i) => {
     const hasVal = s.listMed != null && s.listN > 0;
-    const bw = hasVal ? Math.max(4, (s.listMed / maxListMed) * trackW) : 0;
-    const fill = i === lastListedIdx ? "#1d3550" : "#366b6b";
+    const fillW = hasVal ? Math.max(3, Math.min(100, (s.listMed / maxListMed) * 100)) : 0;
+    const fillCls = i === lastListedIdx ? "is-list-latest" : "is-list";
     const tip = hasVal
       ? `${paceYear} ${s.q} 挂牌：共 ${s.listN} 宗，自 A1 至挂牌中位耗时 ${formatDayValue(s.listMed)} 天`
       : `${paceYear} ${s.q}：暂无挂牌样本`;
-    return `<g class="pace-q-hbar">
-      <title>${escapeHtml(tip)}</title>
-      <text x="0" y="${y0 + 9}" font-size="9.5" font-weight="650" font-family="var(--font-mono)" fill="#334155">${escapeHtml(s.q)}</text>
-      <rect x="${trackX}" y="${y0}" width="${trackW}" height="11" rx="2" fill="#f1f1ec" />
-      ${hasVal ? `<rect x="${trackX}" y="${y0}" width="${bw.toFixed(1)}" height="11" rx="2" fill="${fill}" />` : ""}
-      <text x="${trackX + trackW + 6}" y="${y0 + 9}" font-size="9.5" font-family="var(--font-mono)">
-        ${hasVal
-          ? `<tspan font-weight="700" fill="#0f172a">${formatDayValue(s.listMed)}d</tspan><tspan fill="#64748b" font-size="8.6"> · ${s.listN}宗</tspan>`
-          : `<tspan fill="#8a94a0">—</tspan>`}
-      </text>
-    </g>`;
-  }).join("");
 
-  const rightSvg = `<svg class="pace-q-svg" viewBox="0 0 ${rw} ${rh}" role="img" aria-label="${escapeHtml(paceYear)} 季度 A1 至挂牌中位耗时">
-    ${rightRows}
-  </svg>`;
+    return `<div class="pace-q-row${hasVal ? "" : " is-empty"}" role="listitem" title="${escapeHtml(tip)}">
+      <span class="pace-q-lbl">${escapeHtml(s.q)}</span>
+      <span class="pace-q-track" aria-hidden="true">${hasVal ? `<i class="pace-q-fill ${fillCls}" style="width:${fillW.toFixed(1)}%"></i>` : ""}</span>
+      <span class="pace-q-val col-num">${hasVal ? `<strong>${formatDayValue(s.listMed)}d</strong><em> · ${s.listN}宗</em>` : `<span class="is-muted">—</span>`}</span>
+    </div>`;
+  }).join("");
 
   return `<div class="pace-pane pace-pane-quarter">
     <div class="pace-pane-head">
       <span class="pace-pane-title">${escapeHtml(paceYear)} 季度节奏</span>
     </div>
     <div class="pace-q-charts">
-      <div class="pace-q-box">
-        <div class="pace-q-box-head"><span>A1 → 接收</span><small>90日接收率 · 中位</small></div>
-        ${leftSvg}
+      <div class="pace-q-box is-rec-box">
+        <div class="pace-q-box-head"><span>A1 → 接收</span><small>90日接收率 · 已接收中位</small></div>
+        <div class="pace-q-rows" role="list" aria-label="${escapeHtml(paceYear)} 季度 A1 至接收 90 日接收率与已接收中位耗时">${leftRowsHtml}</div>
       </div>
-      <div class="pace-q-box">
-        <div class="pace-q-box-head"><span>A1 → 挂牌</span><small>中位耗时 · 宗数</small></div>
-        ${rightSvg}
+      <div class="pace-q-box is-list-box">
+        <div class="pace-q-box-head"><span>A1 → 挂牌</span><small>中位耗时 · 挂牌宗数</small></div>
+        <div class="pace-q-rows" role="list" aria-label="${escapeHtml(paceYear)} 季度 A1 至挂牌中位耗时与挂牌宗数">${rightRowsHtml}</div>
       </div>
     </div>
   </div>`;
@@ -15866,99 +15827,79 @@ function p0RegulatoryTimeline(issuerOrId, options = {}) {
   const tEnd = parseUtc(merged.at(-1).date);
   const totalDays = Math.max(1, Math.round((tEnd - t0) / 864e5));
 
-  const W = 1080, H = 86, padL = 70, padR = 70, trackY = 43, trackW = W - padL - padR;
   const nodes = merged.map((m, i) => {
     const ms = parseUtc(m.date);
     const daysFromStart = Math.round((ms - t0) / 864e5);
     const deltaDays = i === 0 ? 0 : Math.round((ms - parseUtc(merged[i - 1].date)) / 864e5);
-    const dotX = padL + (daysFromStart / totalDays) * trackW;
-    const lane = i % 2 === 0 ? "top" : "bottom";
-    return { ...m, i, daysFromStart, deltaDays, dotX, labelX: dotX, lane };
+    return { ...m, i, daysFromStart, deltaDays };
   });
 
-  const minGap = 136, minX = 62, maxX = W - 62;
-  for (const laneName of ["top", "bottom"]) {
-    const ln = nodes.filter(n => n.lane === laneName);
-    if (!ln.length) continue;
-    for (const n of ln) n.labelX = Math.min(maxX, Math.max(minX, n.dotX));
-    for (let j = 1; j < ln.length; j++) {
-      if (ln[j].labelX - ln[j - 1].labelX < minGap) ln[j].labelX = ln[j - 1].labelX + minGap;
-    }
-    if (ln.at(-1).labelX > maxX) ln.at(-1).labelX = maxX;
-    for (let j = ln.length - 2; j >= 0; j--) {
-      if (ln[j + 1].labelX - ln[j].labelX < minGap) ln[j].labelX = ln[j + 1].labelX - minGap;
-    }
-    for (const n of ln) n.labelX = Math.min(maxX, Math.max(minX, n.labelX));
-  }
-
-  const segsSvg = [];
-  const inlineBadgesSvg = [];
-  for (let i = 1; i < nodes.length; i++) {
-    const prev = nodes[i - 1], curr = nodes[i];
-    const segW = curr.dotX - prev.dotX;
-    const segCls = curr.proposed
+  const segClassFor = (n) => (
+    n.proposed
       ? "is-wait"
-      : curr.kind === "paused"
+      : n.kind === "paused"
         ? "is-paused"
-        : curr.kind === "listed"
+        : n.kind === "listed"
           ? "is-listed"
-          : curr.kind === "a1_renew"
+          : n.kind === "a1_renew"
             ? "is-renew"
-            : "is-core";
-    segsSvg.push(`<line class="ptl-seg ${segCls}" x1="${prev.dotX.toFixed(1)}" y1="${trackY}" x2="${curr.dotX.toFixed(1)}" y2="${trackY}" />`);
-    if (segW >= 58) {
-      curr.hasInlineDelta = true;
-      const midX = (prev.dotX + curr.dotX) / 2;
-      const txt = `+${curr.deltaDays}d`;
-      const pillW = Math.max(32, txt.length * 6.0 + 10);
-      inlineBadgesSvg.push(`<g class="ptl-delta-pill ${segCls}"><rect x="${(midX - pillW / 2).toFixed(1)}" y="${(trackY - 7).toFixed(1)}" width="${pillW.toFixed(1)}" height="14" rx="7" /><text x="${midX.toFixed(1)}" y="${(trackY + 3).toFixed(1)}" text-anchor="middle">${txt}</text></g>`);
-    } else {
-      curr.hasInlineDelta = false;
-    }
-  }
-
-  const nodesSvg = nodes.map(n => {
-    const isTop = n.lane === "top";
-    const stemY1 = isTop ? trackY - 5.2 : trackY + 5.2;
-    const kneeY = isTop ? trackY - 10.5 : trackY + 10.5;
-    const stemY2 = isTop ? trackY - 15.5 : trackY + 15.5;
-    const titleY = isTop ? 13.5 : 69;
-    const dateY = isTop ? 24.5 : 80.5;
-    const shortDelta = n.i > 0 && !n.hasInlineDelta ? ` (+${n.deltaDays}d)` : "";
-    const tip = `${n.name}：${n.date}${n.i > 0 ? `（距上一节点 ${n.deltaDays} 天，距起点 ${n.daysFromStart} 天）` : "（起点）"}`;
-    return `<g class="ptl-node is-${n.kind}">
-      <title>${escapeHtml(tip)}</title>
-      <polyline class="ptl-stem" points="${n.dotX.toFixed(1)},${stemY1} ${n.dotX.toFixed(1)},${kneeY} ${n.labelX.toFixed(1)},${stemY2}" fill="none" />
-      ${n.kind === "listed" || n.kind === "paused" ? `<circle class="ptl-halo is-${n.kind}" cx="${n.dotX.toFixed(1)}" cy="${trackY}" r="6.5" />` : ""}
-      <circle class="ptl-dot is-${n.kind}" cx="${n.dotX.toFixed(1)}" cy="${trackY}" r="3.8" />
-      <text class="ptl-title" x="${n.labelX.toFixed(1)}" y="${titleY}" text-anchor="middle">${escapeHtml(n.name)}${shortDelta ? `<tspan class="ptl-inline-delta">${escapeHtml(shortDelta)}</tspan>` : ""}</text>
-      <text class="ptl-date" x="${n.labelX.toFixed(1)}" y="${dateY}" text-anchor="middle">${n.date}</text>
-    </g>`;
-  }).join("");
+            : "is-core"
+  );
 
   const maxDelta = Math.max(1, ...nodes.slice(1).map(n => n.deltaDays));
+
+  const railParts = [];
+  for (let i = 0; i < nodes.length; i++) {
+    const n = nodes[i];
+    if (i > 0) {
+      const segCls = segClassFor(n);
+      const weight = (0.75 + 0.5 * Math.sqrt(Math.max(0, n.deltaDays) / maxDelta)).toFixed(3);
+      railParts.push(`<div class="ptl-conn ${segCls}" style="flex-grow:${weight}" aria-hidden="true">
+        <span class="ptl-h-line ${segCls}"></span>
+        <span class="ptl-h-pill ${segCls}">+${n.deltaDays}d</span>
+      </div>`);
+    }
+    const prevCls = i > 0 ? segClassFor(n) : "";
+    const nextCls = i < nodes.length - 1 ? segClassFor(nodes[i + 1]) : "";
+    const tip = `${n.name}：${n.date}${i > 0 ? `（距上一节点 ${n.deltaDays} 天，距起点 ${n.daysFromStart} 天）` : "（起点）"}`;
+    railParts.push(`<div class="ptl-step is-${n.kind}${i === 0 ? " is-first" : ""}${i === nodes.length - 1 ? " is-last" : ""}" title="${escapeHtml(tip)}">
+      <div class="ptl-h-axis" aria-hidden="true">
+        ${prevCls ? `<span class="ptl-h-half is-left ${prevCls}"></span>` : ""}
+        <i class="ptl-h-dot is-${n.kind}"></i>
+        ${nextCls ? `<span class="ptl-h-half is-right ${nextCls}"></span>` : ""}
+      </div>
+      <strong class="ptl-h-title">${escapeHtml(n.name)}</strong>
+      <time class="ptl-h-date">${n.date}</time>
+    </div>`);
+  }
+
+  const railSizeCls = nodes.length === 2
+    ? " is-n2"
+    : nodes.length === 3
+      ? " is-n3"
+      : nodes.length === 4
+        ? " is-n4"
+        : "";
+  const preferVertical = nodes.length >= 5
+    || (Boolean(options.compactHeader) && nodes.length >= 4 && nodes.some(n => n.name.length >= 9));
+
   const mobileItemsHtml = nodes.map((n, i) => {
-    const segH = i === 0 ? 0 : Math.round(16 + (n.deltaDays / maxDelta) * 44);
-    const segCls = n.proposed ? "is-wait" : n.kind === "paused" ? "is-paused" : n.kind === "listed" ? "is-listed" : n.kind === "a1_renew" ? "is-renew" : "is-core";
+    const segH = i === 0 ? 0 : Math.round(24 + Math.sqrt(Math.max(0, n.deltaDays) / maxDelta) * 16);
+    const segCls = segClassFor(n);
     return `<li class="ptl-m-step is-${n.kind}">
-      ${i > 0 ? `<div class="ptl-m-connector ${segCls}" style="height:${segH}px"><span>+${n.deltaDays}d</span></div>` : ""}
+      ${i > 0 ? `<div class="ptl-m-connector ${segCls}" style="height:${segH}px"><span class="ptl-m-pill ${segCls}">+${n.deltaDays}d</span></div>` : ""}
       <div class="ptl-m-row"><i class="ptl-m-dot is-${n.kind}" aria-hidden="true"></i><b>${escapeHtml(n.name)}</b><time>${n.date}</time>${i > 0 ? `<em class="col-num">累计 ${n.daysFromStart}d</em>` : `<em class="col-num">起点</em>`}</div>
     </li>`;
   }).join("");
 
   const endLabel = merged.at(-1).proposed ? "在审累计" : `${merged[0].name} → ${merged.at(-1).name}`;
-  return `<div class="prop-timeline${options.compactHeader ? " is-modal-banner" : ""}" role="group" aria-label="监管申报与挂牌时间线">
+  return `<div class="prop-timeline${options.compactHeader ? " is-modal-banner" : ""}${preferVertical ? " is-vertical-preferred" : ""}" role="group" aria-label="监管申报与挂牌时间线">
     <div class="prop-timeline-head">
       <span class="prop-timeline-title">${options.compactHeader ? "申报与挂牌里程碑" : `${nodes.length} 个披露节点`}</span>
       <span class="prop-timeline-span col-num">${escapeHtml(endLabel)} · <strong>${totalDays} 天</strong> <small>（${merged[0].date} → ${merged.at(-1).date}）</small></span>
     </div>
-    <svg class="prop-timeline-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(nodes.map(n => `${n.name} ${n.date}`).join(" → "))}">
-      <line class="ptl-rail-bg" x1="${padL}" y1="${trackY}" x2="${W - padR}" y2="${trackY}" />
-      ${segsSvg.join("")}
-      ${inlineBadgesSvg.join("")}
-      ${nodesSvg}
-    </svg>
-    <ol class="deal-timeline prop-timeline-mobile">${mobileItemsHtml}</ol>
+    <div class="ptl-rail${railSizeCls}" role="list" aria-label="${escapeHtml(nodes.map(n => `${n.name} ${n.date}`).join(" → "))}">${railParts.join("")}</div>
+    <ol class="prop-timeline-mobile">${mobileItemsHtml}</ol>
   </div>`;
 }
 
@@ -17302,22 +17243,122 @@ function p0RoundFeeTerms(r){
 
     let concVizHtml = "";
     const top25Cum = num(tiers?.[3]?.cumPctIntl) ?? num(conc.top25?.pctIntl);
+    const placeesCount = num(intl.placeesCount);
+
+    const fmtCumPct = (v) => {
+      const n = num(v);
+      if (n === null) return "—";
+      if (n >= 99.9 && n < 100) return `${n.toFixed(2)}%`;
+      return fmtPctSmart(n);
+    };
 
     if (tiers) {
-      const totalPct = tiers.reduce((acc, t) => acc + Math.max(0, num(t.pctIntl) || 0), 0) || 100;
-      const barHtml = tiers.map(t => {
-        const st = CONC_TIER_STYLE[t.key] || { label: t.label, short: t.label, color: "#64748b" };
-        const rawPct = Math.max(0, num(t.pctIntl) || 0);
-        const sh = Math.max(0, num(t.shares) || 0);
-        if (sh <= 0 && rawPct <= 0) return "";
-        const widthPct = (rawPct / totalPct) * 100;
-        const innerTxt = widthPct >= 14
-          ? `<span>${esc(st.short)} ${fmtPctSmart(rawPct)}</span>`
-          : widthPct >= 7
-            ? `<span>${rawPct.toFixed(0)}%</span>`
-            : "";
-        return `<span class="ipo-conc-band" data-conc-tier="${esc(t.key)}" style="width:${widthPct.toFixed(3)}%;background:${st.color}" title="${esc(t.label)}：占国配 ${fmtPctSmart(rawPct)} · ${fmtSharesSmart(sh)} · ${fmtHkdSmart(t.hkd)} · ${fmtInt(t.placees)}户">${innerTxt}</span>`;
-      }).filter(Boolean).join("");
+      const clampPct = (v, lo = 0, hi = 100) => Math.min(hi, Math.max(lo, Number.isFinite(v) ? v : lo));
+      let running = 0;
+      const cumVals = tiers.map((t, idx) => {
+        running += Math.max(0, num(t.pctIntl) || 0);
+        const explicitCum = num(t.cumPctIntl);
+        if (idx === 4) return 100;
+        return clampPct(explicitCum !== null ? explicitCum : running, 0, 100);
+      });
+      // Enforce non-decreasing monotone cumulative values across checkpoints
+      for (let i = 1; i < cumVals.length; i++) {
+        if (cumVals[i] < cumVals[i - 1]) cumVals[i] = cumVals[i - 1];
+      }
+
+      const endTickLabel = placeesCount !== null ? `全部 ${fmtInt(placeesCount)} 户` : "全部承配人";
+      const endTickHtml = placeesCount !== null
+        ? `全部<span class="ipo-conc-xtick-sep"> </span><br class="ipo-conc-xtick-br" />${fmtInt(placeesCount)}户`
+        : "全部承配人";
+      const pts = [
+        { xPct: 0, pct: 0, label: "0 户", key: "", tier: null },
+        { xPct: 20, pct: cumVals[0], label: "前 1 名", key: tiers[0].key, tier: tiers[0] },
+        { xPct: 40, pct: cumVals[1], label: "前 5 名", key: tiers[1].key, tier: tiers[1] },
+        { xPct: 60, pct: cumVals[2], label: "前 10 名", key: tiers[2].key, tier: tiers[2] },
+        { xPct: 80, pct: cumVals[3], label: "前 25 名", key: tiers[3].key, tier: tiers[3] },
+        { xPct: 100, pct: 100, label: endTickLabel, html: endTickHtml, key: tiers[4].key, tier: tiers[4] },
+      ];
+
+      // Fritsch-Carlson monotone cubic Bezier path (never overshoots [0%, 100%])
+      const W = 1000, H = 120;
+      const xs = pts.map(p => (p.xPct / 100) * W);
+      const ys = pts.map(p => H - (p.pct / 100) * H);
+      const nPts = pts.length;
+      const hStep = W / (nPts - 1);
+      const dSlopes = [];
+      for (let i = 0; i < nPts - 1; i++) dSlopes.push((ys[i + 1] - ys[i]) / hStep);
+      const tangents = new Array(nPts).fill(0);
+      tangents[0] = dSlopes[0];
+      tangents[nPts - 1] = dSlopes[nPts - 2];
+      for (let i = 1; i < nPts - 1; i++) {
+        if (dSlopes[i - 1] * dSlopes[i] <= 0) {
+          tangents[i] = 0;
+        } else {
+          tangents[i] = (2 * dSlopes[i - 1] * dSlopes[i]) / (dSlopes[i - 1] + dSlopes[i]);
+        }
+      }
+      for (let i = 0; i < nPts - 1; i++) {
+        if (Math.abs(dSlopes[i]) < 1e-6) {
+          tangents[i] = 0;
+          tangents[i + 1] = 0;
+        } else {
+          const a = tangents[i] / dSlopes[i];
+          const b = tangents[i + 1] / dSlopes[i];
+          const mag = Math.hypot(a, b);
+          if (mag > 3) {
+            const s = 3 / mag;
+            tangents[i] = s * a * dSlopes[i];
+            tangents[i + 1] = s * b * dSlopes[i];
+          }
+        }
+      }
+
+      let lineD = `M ${xs[0].toFixed(1)} ${ys[0].toFixed(1)}`;
+      for (let i = 0; i < nPts - 1; i++) {
+        const cx1 = xs[i] + hStep / 3;
+        const cy1 = Math.min(H, Math.max(0, ys[i] + (tangents[i] * hStep) / 3));
+        const cx2 = xs[i + 1] - hStep / 3;
+        const cy2 = Math.min(H, Math.max(0, ys[i + 1] - (tangents[i + 1] * hStep) / 3));
+        lineD += ` C ${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${xs[i + 1].toFixed(1)} ${ys[i + 1].toFixed(1)}`;
+      }
+      const areaD = `${lineD} L ${W} ${H} L 0 ${H} Z`;
+      const gradId = `ipoConcGrad_${String(deal.roundId || deal.code || "d").replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+
+      let prevPos = "above";
+      let prevPct = 0;
+      const pointOverlaysHtml = pts.slice(1).map((pt, idx) => {
+        const isEnd = idx === 4;
+        let pos = "above";
+        if (pt.pct < 24) {
+          pos = "above";
+        } else if (idx === 0) {
+          pos = pt.pct >= 88 ? "below" : "above";
+        } else if (Math.abs(pt.pct - prevPct) < 14) {
+          pos = prevPos === "above" ? "below" : "above";
+        } else {
+          pos = pt.pct >= 92 ? "below" : "above";
+        }
+        prevPos = pos;
+        prevPct = pt.pct;
+
+        const badgeTxt = isEnd
+          ? "100%"
+          : (pt.pct >= 99.9 && pt.pct < 100 ? `${pt.pct.toFixed(2)}%` : fmtPctSmart(pt.pct));
+        const t = pt.tier || {};
+        const tip = isEnd
+          ? `${pt.label}：累计 100%（第 26 名起新增 ${fmtPctSmart(t.pctIntl)} · ${fmtSharesSmart(t.shares)}）`
+          : `${pt.label}累计占国配 ${badgeTxt}（分段新增 ${fmtPctSmart(t.pctIntl)} · ${fmtSharesSmart(t.shares)} · ${fmtHkdSmart(t.hkd)}）`;
+        return `<div class="ipo-conc-pt is-${pos}${isEnd ? " is-end" : ""}" data-conc-tier="${esc(pt.key)}" style="left:${pt.xPct}%;bottom:${pt.pct.toFixed(2)}%" title="${esc(tip)}">
+          <span class="ipo-conc-pt-badge col-num">${esc(badgeTxt)}</span>
+          <i class="ipo-conc-pt-dot" aria-hidden="true"></i>
+        </div>`;
+      }).join("");
+
+      const xAxisTicksHtml = pts.map((pt, i) => {
+        const alignCls = i === 0 ? " is-start" : i === pts.length - 1 ? " is-end" : "";
+        const tierAttr = pt.key ? ` data-conc-tier="${esc(pt.key)}"` : "";
+        return `<span class="ipo-conc-xtick${alignCls}"${tierAttr} style="left:${pt.xPct}%">${pt.html || esc(pt.label)}</span>`;
+      }).join("");
 
       const stripHtml = tiers.map(t => {
         const st = CONC_TIER_STYLE[t.key] || { label: t.label, short: t.label, color: "#64748b" };
@@ -17339,7 +17380,43 @@ function p0RoundFeeTerms(r){
       }).join("");
 
       concVizHtml = `<div class="ipo-conc-ruler-wrap">
-        <div class="ipo-conc-bar" role="img" aria-label="国际配售承配人 100% 集中度堆叠图">${barHtml}</div>
+        <div class="ipo-conc-curve-card" role="group" aria-label="国际配售承配人 0% 至 100% 累计集中度曲线">
+          <div class="ipo-conc-curve-main">
+            <div class="ipo-conc-yaxis col-num" aria-hidden="true">
+              <span>100%</span>
+              <span>50%</span>
+              <span>0%</span>
+            </div>
+            <div class="ipo-conc-plot-col">
+              <div class="ipo-conc-plot-pad">
+                <div class="ipo-conc-plot-inner">
+                  <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="ipo-conc-curve-svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="${esc(gradId)}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.14" />
+                        <stop offset="100%" stop-color="#1e3a5f" stop-opacity="0.015" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="0" x2="${W}" y2="0" class="ipo-conc-grid-top" vector-effect="non-scaling-stroke" />
+                    <line x1="0" y1="30" x2="${W}" y2="30" class="ipo-conc-grid-h" vector-effect="non-scaling-stroke" />
+                    <line x1="0" y1="60" x2="${W}" y2="60" class="ipo-conc-grid-h" vector-effect="non-scaling-stroke" />
+                    <line x1="0" y1="90" x2="${W}" y2="90" class="ipo-conc-grid-h" vector-effect="non-scaling-stroke" />
+                    <line x1="0" y1="${H}" x2="${W}" y2="${H}" class="ipo-conc-grid-base" vector-effect="non-scaling-stroke" />
+                    <line x1="200" y1="0" x2="200" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
+                    <line x1="400" y1="0" x2="400" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
+                    <line x1="600" y1="0" x2="600" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
+                    <line x1="800" y1="0" x2="800" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
+                    <line x1="0" y1="${H}" x2="${W}" y2="0" class="ipo-conc-diag" vector-effect="non-scaling-stroke" />
+                    <path d="${areaD}" fill="url(#${esc(gradId)})" />
+                    <path d="${lineD}" fill="none" class="ipo-conc-line" vector-effect="non-scaling-stroke" />
+                  </svg>
+                  ${pointOverlaysHtml}
+                </div>
+              </div>
+              <div class="ipo-conc-xaxis">${xAxisTicksHtml}</div>
+            </div>
+          </div>
+        </div>
         <div class="ipo-conc-tiers-grid">${stripHtml}</div>
       </div>`;
     } else {
@@ -17347,7 +17424,6 @@ function p0RoundFeeTerms(r){
     }
 
     // 4 Bookbuilding & Debut KPI Cells
-    const placeesCount = num(intl.placeesCount);
     const tailTier = tiers?.find(t => t.key === "rank26_plus");
     const placeesSub = placeesCount !== null
       ? (placeesCount > 25
@@ -17377,7 +17453,7 @@ function p0RoundFeeTerms(r){
     return `<div class="ipo-blast-track2">
       <div class="ipo-blast-track-head">
         <h4>国际配售承配人集中度</h4>
-        <span class="ipo-blast-caption col-num">${placeesCount !== null ? `共 ${fmtInt(placeesCount)} 户` : ""}${top25Cum !== null ? `${placeesCount !== null ? " · " : ""}前 25 名合计 ${fmtPctSmart(top25Cum)}` : ""}</span>
+        <span class="ipo-blast-caption col-num">${placeesCount !== null ? `共 ${fmtInt(placeesCount)} 户` : ""}${top25Cum !== null ? `${placeesCount !== null ? " · " : ""}前 25 名合计 ${fmtCumPct(top25Cum)}` : ""}</span>
       </div>
       ${concVizHtml}
       <div class="ipo-debut-strip">
@@ -18993,16 +19069,38 @@ function p0RoundFeeTerms(r){
               const tGl = safeNum(tNode.byGroupPct?.global_industrial);
               const tPc = safeNum(tNode.byGroupPct?.policy_conduit_spv);
               const tAct = activeTrack === track.id;
+              const trackDeals = Array.isArray(tNode.deals) ? tNode.deals : [];
+              const dealsHtml = trackDeals.length
+                ? `<div class="sa-md-drill-deals" aria-label="${esc(track.shortLabel || track.label)} 窗口内公司">
+                    ${trackDeals.map((d) => {
+                      const issuerName = shortDealName(d, data) || d.issuer || "—";
+                      const csAmt = safeNum(d.disclosedHkd);
+                      const hasCs = d.hasCs != null ? Boolean(d.hasCs) && csAmt > 0 : csAmt > 0;
+                      const offerAmt = safeNum(d.offerHkd);
+                      const amtHtml = hasCs
+                        ? `<em class="col-num">基石 ${esc(fmtHkdYi(csAmt))}</em>`
+                        : `<em class="col-num is-zero">无基石${offerAmt > 0 ? `（募资 ${esc(fmtHkdYi(offerAmt))}）` : ""}</em>`;
+                      const tip = `点击打开 ${d.issuer || issuerName}${d.code ? ` (${d.code}.HK)` : ""} 发行档案${d.listingDate ? ` · ${d.listingDate}挂牌` : ""}`;
+                      if (d.roundId) {
+                        return `<button type="button" class="sa-md-deal-chip sa-md-drill-deal-chip${hasCs ? "" : " is-no-cs"}" data-global-round="${esc(d.roundId)}" title="${esc(tip)}">${d.code ? `<strong>${esc(d.code)}</strong>` : ""}<span class="sa-md-drill-deal-name">${esc(issuerName)}</span>${amtHtml}<span class="sa-md-deal-arrow" aria-hidden="true">↗</span></button>`;
+                      }
+                      return `<span class="sa-md-deal-chip sa-md-drill-deal-chip is-static${hasCs ? "" : " is-no-cs"}" title="${esc(tip)}">${d.code ? `<strong>${esc(d.code)}</strong>` : ""}<span class="sa-md-drill-deal-name">${esc(issuerName)}</span>${amtHtml}</span>`;
+                    }).join("")}
+                  </div>`
+                : "";
               return `
-                <button type="button" class="sa-md-drill-row${tAct ? " is-active" : ""}" data-sa-track="${esc(track.id)}" title="${esc(track.label)} · 点击筛选下方可比公司">
-                  <span class="sa-md-drill-name">${esc(track.shortLabel || track.label)}</span>
-                  <span class="sa-md-drill-vol col-num">${tHas ? esc(fmtHkdYi(tNode.totalDisclosedHkd)) : "—"} <em>${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</em></span>
-                  <div class="sa-md-drill-bar">${renderSpectrumBarHtml(tNode, true)}</div>
-                  <div class="sa-md-row-readout col-num">
-                    <span class="sa-md-stat-gl">长线+产业 <strong>${tHas ? fmtPct(tGl) : "—"}</strong></span>
-                    <span class="sa-md-stat-pc">国资+专户 <strong>${tHas ? fmtPct(tPc) : "—"}</strong></span>
-                  </div>
-                </button>
+                <div class="sa-md-drill-track${tAct ? " is-active" : ""}">
+                  <button type="button" class="sa-md-drill-row${tAct ? " is-active" : ""}" data-sa-track="${esc(track.id)}" title="${esc(track.label)} · 点击筛选下方可比公司">
+                    <span class="sa-md-drill-name">${esc(track.shortLabel || track.label)}</span>
+                    <span class="sa-md-drill-vol col-num">${tHas ? esc(fmtHkdYi(tNode.totalDisclosedHkd)) : "—"} <em>${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</em></span>
+                    <div class="sa-md-drill-bar">${renderSpectrumBarHtml(tNode, true)}</div>
+                    <div class="sa-md-row-readout col-num">
+                      <span class="sa-md-stat-gl">长线+产业 <strong>${tHas ? fmtPct(tGl) : "—"}</strong></span>
+                      <span class="sa-md-stat-pc">国资+专户 <strong>${tHas ? fmtPct(tPc) : "—"}</strong></span>
+                    </div>
+                  </button>
+                  ${dealsHtml}
+                </div>
               `;
             }).join("")
           : `<div class="sa-md-drill-empty">该板块在当前窗口暂无已定价细分赛道样本</div>`;
@@ -19102,6 +19200,7 @@ function p0RoundFeeTerms(r){
       const stratPct = safeNum(tNode.strategicPct);
       const invs = (Array.isArray(tNode.topGlobalInvestors) ? tNode.topGlobalInvestors : []).slice(0, 4);
       const deals = (Array.isArray(tNode.deals) ? tNode.deals : [])
+        .filter((d) => safeNum(d.disclosedHkd) > 0)
         .slice()
         .sort((a, b) => safeNum(b.disclosedHkd) - safeNum(a.disclosedHkd))
         .slice(0, 4);
@@ -19146,6 +19245,7 @@ function p0RoundFeeTerms(r){
       const trsPct = safeNum(tNode.trsOrNonDiscPct);
       const invs = (Array.isArray(tNode.topPolicyConduitInvestors) ? tNode.topPolicyConduitInvestors : []).slice(0, 3);
       const deals = (Array.isArray(tNode.deals) ? tNode.deals : [])
+        .filter((d) => safeNum(d.policyConduitPct) > 0)
         .slice()
         .sort((a, b) => safeNum(b.policyConduitPct) - safeNum(a.policyConduitPct) || safeNum(b.disclosedHkd) - safeNum(a.disclosedHkd))
         .slice(0, 4);

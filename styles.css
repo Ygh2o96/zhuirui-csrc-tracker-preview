@@ -9383,11 +9383,19 @@ ul.offering-cornerstone-members li p {
   color: var(--muted);
 }
 
-/* 3. Proportionate Regulatory Timeline (.prop-timeline) */
+/* 3. Architectural HTML/CSS Regulatory Milestone Stepper (.prop-timeline) */
 .prop-timeline {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+}
+
+.prop-timeline.is-modal-banner {
+  padding: 10px 12px 12px;
+  background: #fafaf7;
+  border: 1px solid var(--soft-line);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
 }
 
 .prop-timeline-head {
@@ -9395,194 +9403,392 @@ ul.offering-cornerstone-members li p {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 11.5px;
+  flex-wrap: wrap;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .prop-timeline-title {
+  font-size: 12.5px;
   font-weight: 650;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
 .prop-timeline-span {
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: var(--bg-subtle);
+  background: #ffffff;
   border: 1px solid var(--line);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 550;
   color: var(--ink-2);
 }
 
-.prop-timeline-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
+.prop-timeline-span strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 
-.ptl-rail-bg {
-  stroke: #e2e8f0;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.ptl-seg {
-  stroke: var(--accent);
-  stroke-width: 3.2;
-  stroke-linecap: round;
-}
-
-.ptl-seg.is-live {
-  stroke: #9a5b13;
-  stroke-dasharray: 4 3;
-}
-
-.ptl-seg.is-prior {
-  stroke: #94a3b8;
-  stroke-dasharray: 3 3;
-}
-
-.ptl-delta-pill rect {
-  fill: #ffffff;
-  stroke: #cbd5e1;
-  stroke-width: 1;
-}
-
-.ptl-delta-pill.is-live rect {
-  fill: #fcf6e8;
-  stroke: #e8d39f;
-}
-
-.ptl-delta-pill text {
-  fill: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: 9.8px;
-  font-weight: 650;
-}
-
-.ptl-delta-pill.is-live text {
-  fill: #854d0e;
-}
-
-.ptl-stem {
-  stroke: #cbd5e1;
-  stroke-width: 1;
-  stroke-dasharray: 2 2;
-}
-
-.ptl-halo {
-  fill: var(--accent);
-  opacity: 0.14;
-}
-
-.ptl-halo.is-live {
-  fill: #9a5b13;
-  opacity: 0.2;
-}
-
-.ptl-dot {
-  fill: var(--accent);
-  stroke: #ffffff;
-  stroke-width: 1.6;
-}
-
-.ptl-dot.is-prior {
-  fill: #64748b;
-}
-
-.ptl-dot.is-live {
-  fill: #9a5b13;
-}
-
-.ptl-dot.is-listed {
-  fill: #14532d;
-}
-
-.ptl-title {
-  fill: var(--ink);
-  font-family: var(--font-sans);
+.prop-timeline-span small {
+  color: var(--muted);
   font-size: 11px;
-  font-weight: 650;
 }
 
-.ptl-date {
-  fill: var(--muted);
+/* Horizontal HTML Milestone Rail */
+.ptl-rail {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 4px 0 2px;
+  overflow-x: auto;
+}
+
+.ptl-rail.is-n2 {
+  max-width: 420px;
+}
+
+.ptl-rail.is-n3 {
+  max-width: 680px;
+}
+
+.ptl-rail.is-n4 {
+  max-width: 880px;
+}
+
+.ptl-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.ptl-h-axis {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ptl-h-half {
+  position: absolute;
+  top: 50%;
+  height: 0;
+  margin-top: -1px;
+  border-top: 2px solid #1e3a5f;
+  z-index: 1;
+}
+
+.ptl-h-half.is-left {
+  left: 0;
+  width: 50%;
+}
+
+.ptl-h-half.is-right {
+  left: 50%;
+  width: 50%;
+}
+
+.ptl-conn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  flex: 1 1 54px;
+  min-width: 50px;
+  z-index: 1;
+}
+
+.ptl-h-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0;
+  margin-top: -1px;
+  border-top: 2px solid #1e3a5f;
+}
+
+.ptl-h-half.is-renew,
+.ptl-h-line.is-renew {
+  border-top-color: #476582;
+}
+
+.ptl-h-half.is-listed,
+.ptl-h-line.is-listed {
+  border-top-color: #2f6f64;
+}
+
+.ptl-h-half.is-paused,
+.ptl-h-line.is-paused {
+  border-top-style: dashed;
+  border-top-color: #9a5b13;
+}
+
+.ptl-h-half.is-wait,
+.ptl-h-line.is-wait {
+  border-top-style: dashed;
+  border-top-color: #64748b;
+}
+
+.ptl-h-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1e293b;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
+.ptl-h-pill.is-listed {
+  color: #1f5349;
+  border-color: #b7d7cf;
+  background: #f3faf7;
+}
+
+.ptl-h-pill.is-paused {
+  color: #854d0e;
+  border-color: #e2cfa4;
+  background: #fcf8ee;
+}
+
+.ptl-h-pill.is-wait {
+  color: #475569;
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.ptl-h-dot {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1e3a5f;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px rgba(30, 58, 95, 0.25);
+  box-sizing: border-box;
+}
+
+.ptl-h-dot.is-a1_renew {
+  background: #476582;
+  box-shadow: 0 0 0 1.5px rgba(71, 101, 130, 0.28);
+}
+
+.ptl-h-dot.is-listed {
+  background: #2f6f64;
+  box-shadow: 0 0 0 3px rgba(47, 111, 100, 0.18);
+}
+
+.ptl-h-dot.is-paused {
+  background: #9a5b13;
+  box-shadow: 0 0 0 3px rgba(154, 91, 19, 0.18);
+}
+
+.ptl-h-dot.is-live_wait {
+  background: #ffffff;
+  border: 2px solid #64748b;
+  box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.16);
+}
+
+.ptl-h-title {
+  display: block;
+  margin-top: 5px;
+  padding: 0 5px;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: #0f172a;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.ptl-h-date {
+  display: block;
+  margin-top: 1px;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: #475569;
+  white-space: nowrap;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vertical HTML Milestone Stepper (Compact Drawer >=5 nodes & Mobile <=720px) */
 .prop-timeline-mobile {
+  display: none;
+  list-style: none;
+  padding: 0;
+  margin: 2px 0 0;
+  flex-direction: column;
+  gap: 0;
+}
+
+.prop-timeline.is-modal-banner.is-vertical-preferred .ptl-rail {
   display: none;
 }
 
-@media (max-width: 640px) {
-  .prop-timeline-svg {
+.prop-timeline.is-modal-banner.is-vertical-preferred .prop-timeline-mobile {
+  display: flex;
+}
+
+.ptl-m-step {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+}
+
+.ptl-m-connector {
+  margin-left: 7px;
+  padding-left: 14px;
+  border-left: 2px solid #1e3a5f;
+  display: flex;
+  align-items: center;
+}
+
+.ptl-m-connector.is-renew {
+  border-left-color: #476582;
+}
+
+.ptl-m-connector.is-listed {
+  border-left-color: #2f6f64;
+}
+
+.ptl-m-connector.is-paused {
+  border-left-style: dashed;
+  border-left-color: #9a5b13;
+}
+
+.ptl-m-connector.is-wait {
+  border-left-style: dashed;
+  border-left-color: #64748b;
+}
+
+.ptl-m-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1e293b;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptl-m-pill.is-listed {
+  color: #1f5349;
+  border-color: #b7d7cf;
+  background: #f3faf7;
+}
+
+.ptl-m-pill.is-paused {
+  color: #854d0e;
+  border-color: #e2cfa4;
+  background: #fcf8ee;
+}
+
+.ptl-m-pill.is-wait {
+  color: #475569;
+  background: #f8fafc;
+}
+
+.ptl-m-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 3px 0;
+}
+
+.ptl-m-row b {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #0f172a;
+}
+
+.ptl-m-row time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #475569;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptl-m-row em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #64748b;
+  white-space: nowrap;
+  min-width: 62px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptl-m-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1e3a5f;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px rgba(30, 58, 95, 0.25);
+  justify-self: center;
+  align-self: center;
+  box-sizing: border-box;
+}
+
+.ptl-m-dot.is-a1_renew {
+  background: #476582;
+}
+
+.ptl-m-dot.is-listed {
+  background: #2f6f64;
+  box-shadow: 0 0 0 3px rgba(47, 111, 100, 0.18);
+}
+
+.ptl-m-dot.is-paused {
+  background: #9a5b13;
+  box-shadow: 0 0 0 3px rgba(154, 91, 19, 0.18);
+}
+
+.ptl-m-dot.is-live_wait {
+  background: #ffffff;
+  border: 2px solid #64748b;
+  box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.16);
+}
+
+@media (max-width: 720px) {
+  .ptl-rail {
     display: none;
   }
 
   .prop-timeline-mobile {
     display: flex;
-    flex-direction: column;
-    gap: 0;
-    margin-top: 4px;
   }
-
-  .ptl-m-step {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .ptl-m-connector {
-    margin-left: 7px;
-    padding-left: 14px;
-    border-left: 2px solid var(--accent);
-    display: flex;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: var(--muted);
-  }
-
-  .ptl-m-connector.is-live {
-    border-left-style: dashed;
-    border-left-color: #9a5b13;
-    color: #854d0e;
-  }
-
-  .ptl-m-connector.is-prior {
-    border-left-style: dashed;
-    border-left-color: #94a3b8;
-  }
-
-  .ptl-m-row {
-    display: grid;
-    grid-template-columns: 16px minmax(0, 1fr) auto auto;
-    align-items: baseline;
-    gap: 6px 8px;
-    padding: 3px 0;
-    font-size: 12px;
-  }
-
-  .ptl-m-row time,
-  .ptl-m-row em {
-    white-space: nowrap;
-  }
-
-  .ptl-m-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 1.5px solid #ffffff;
-    box-shadow: 0 0 0 1px var(--line);
-    justify-self: center;
-    align-self: center;
-  }
-
-  .ptl-m-dot.is-live { background: #9a5b13; }
-  .ptl-m-dot.is-listed { background: #14532d; }
-  .ptl-m-dot.is-prior { background: #64748b; }
 }
 
 /* 4. Clean #detailModal Economics & Quiet Source Footer */
@@ -17231,7 +17437,19 @@ button.ipo-inv-chip:hover {
 .sector-atlas-view .sa-md-drill-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+}
+
+.sector-atlas-view .sa-md-drill-track {
+  border: 1px solid var(--soft-line, #edf0f3);
+  border-radius: 4px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 110ms ease;
+}
+
+.sector-atlas-view .sa-md-drill-track.is-active {
+  border-color: var(--accent, #0f3d5e);
 }
 
 .sector-atlas-view .sa-md-drill-row {
@@ -17240,23 +17458,75 @@ button.ipo-inv-chip:hover {
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 5px 8px;
-  border: 1px solid var(--soft-line, #edf0f3);
-  border-radius: 4px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 0;
   background: #ffffff;
   text-align: left;
   cursor: pointer;
-  transition: border-color 110ms ease, background-color 110ms ease;
+  transition: background-color 110ms ease;
 }
 
 .sector-atlas-view .sa-md-drill-row:hover {
-  border-color: var(--accent-border, rgba(15, 61, 94, 0.32));
   background: var(--bg-hover, #f4f7fa);
 }
 
 .sector-atlas-view .sa-md-drill-row.is-active {
-  border-color: var(--accent, #0f3d5e);
   background: var(--bg-selected, #ebf2f8);
+}
+
+.sector-atlas-view .sa-md-drill-deals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px 7px;
+  border-top: 1px dashed var(--soft-line, #e6e8ec);
+  background: #fcfcfa;
+}
+
+.sector-atlas-view .sa-md-drill-deal-chip {
+  padding: 3px 8px;
+  font-size: 11.5px;
+  gap: 5px;
+  background: #ffffff;
+  border: 1px solid var(--line, #dde2e8);
+  color: var(--ink, #0f172a);
+}
+
+.sector-atlas-view .sa-md-drill-deal-chip strong {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent, #0f3d5e);
+}
+
+.sector-atlas-view .sa-md-drill-deal-name {
+  font-weight: 560;
+  color: var(--ink, #0f172a);
+}
+
+.sector-atlas-view .sa-md-drill-deal-chip em {
+  font-size: 11px;
+  color: var(--ink-2, #334155);
+}
+
+.sector-atlas-view .sa-md-drill-deal-chip em.is-zero {
+  color: var(--muted, #64748b);
+}
+
+.sector-atlas-view .sa-md-drill-deal-chip.is-no-cs {
+  background: #f8f9fb;
+  border-style: dashed;
+}
+
+.sector-atlas-view .sa-md-deal-arrow {
+  font-size: 10.5px;
+  color: var(--muted, #64748b);
+}
+
+.sector-atlas-view .sa-md-drill-deal-chip:not(.is-static):hover .sa-md-deal-arrow {
+  color: var(--accent, #0f3d5e);
 }
 
 .sector-atlas-view .sa-md-drill-name {
@@ -18478,15 +18748,254 @@ button.ipo-inv-chip:hover {
   font-weight: 650;
 }
 
-/* ── 5-Segment 100% International Placing Concentration Stacked Chart & Strip ── */
-.ipo-conc-bar {
-  height: 22px;
-  margin-bottom: 8px;
+/* ── 0%–100% Cumulative International Placing Concentration Curve + 5 Marginal Bracket Strip ── */
+.ipo-conc-curve-card {
+  margin-bottom: 10px;
+  padding: 6px 10px 8px 6px;
+  background: #fafaf7;
+  border: 1px solid var(--soft-line);
+  border-radius: 6px;
 }
 
-.ipo-conc-band {
-  min-width: 2px;
+.ipo-conc-curve-main {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 4px;
+}
+
+.ipo-conc-yaxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 24px 4px 28px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted);
+  user-select: none;
+}
+
+.ipo-conc-plot-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ipo-conc-plot-pad {
+  padding: 24px 16px 4px 8px;
+}
+
+.ipo-conc-plot-inner {
+  position: relative;
+  width: 100%;
+  height: 126px;
+}
+
+.ipo-conc-curve-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ipo-conc-grid-top,
+.ipo-conc-grid-h {
+  stroke: #e2e5e9;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.ipo-conc-grid-base {
+  stroke: #cbd5e1;
+  stroke-width: 1.1;
+}
+
+.ipo-conc-grid-v {
+  stroke: #eceee9;
+  stroke-width: 1;
+}
+
+.ipo-conc-diag {
+  stroke: #cbd5e1;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+
+.ipo-conc-line {
+  stroke: #1e3a5f;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ipo-conc-pt {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
   cursor: default;
+}
+
+.ipo-conc-pt-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #1e3a5f;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(30, 58, 95, 0.28);
+  transition: transform 110ms ease, box-shadow 110ms ease;
+}
+
+.ipo-conc-pt.is-end .ipo-conc-pt-dot {
+  background: #0f766e;
+  box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.32);
+}
+
+.ipo-conc-pt-badge {
+  position: absolute;
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #d7dde5;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f172a;
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: border-color 110ms ease, background-color 110ms ease;
+}
+
+.ipo-conc-pt.is-above .ipo-conc-pt-badge {
+  bottom: 9px;
+  left: 0;
+  transform: translateX(-50%);
+}
+
+.ipo-conc-pt.is-below .ipo-conc-pt-badge {
+  top: 9px;
+  left: 0;
+  transform: translateX(-50%);
+}
+
+.ipo-conc-pt.is-end .ipo-conc-pt-badge {
+  left: auto;
+  right: -6px;
+  transform: none;
+  color: #0f766e;
+  border-color: #b7ded7;
+  background: #f2fbf9;
+}
+
+.ipo-conc-pt.is-hovered {
+  z-index: 6;
+}
+
+.ipo-conc-pt.is-hovered .ipo-conc-pt-dot {
+  transform: translate(-50%, -50%) scale(1.32);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.2);
+}
+
+.ipo-conc-pt.is-hovered .ipo-conc-pt-badge {
+  border-color: #1e3a5f;
+  background: #eef4fa;
+  color: #0f172a;
+}
+
+.ipo-conc-xaxis {
+  position: relative;
+  height: 20px;
+  margin: 4px 16px 0 8px;
+}
+
+.ipo-conc-xtick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 11.5px;
+  font-weight: 560;
+  color: var(--ink-2);
+  white-space: nowrap;
+  line-height: 1.3;
+  transition: color 100ms ease;
+}
+
+.ipo-conc-xtick.is-start {
+  transform: none;
+  color: var(--muted);
+}
+
+.ipo-conc-xtick.is-end {
+  transform: translateX(-100%);
+  font-weight: 620;
+  color: #0f766e;
+  text-align: right;
+}
+
+.ipo-conc-xtick-br {
+  display: none;
+}
+
+.ipo-conc-xtick.is-hovered {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .ipo-conc-curve-card {
+    padding: 4px 6px 6px 4px;
+  }
+
+  .ipo-conc-curve-main {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .ipo-conc-yaxis {
+    font-size: 10px;
+    padding: 22px 2px 32px 0;
+  }
+
+  .ipo-conc-plot-pad {
+    padding: 22px 8px 4px 6px;
+  }
+
+  .ipo-conc-plot-inner {
+    height: 116px;
+  }
+
+  .ipo-conc-pt-badge {
+    font-size: 10.5px;
+    padding: 1px 4px;
+  }
+
+  .ipo-conc-xaxis {
+    height: 28px;
+    margin: 4px 8px 0 6px;
+  }
+
+  .ipo-conc-xtick {
+    font-size: 10.5px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .ipo-conc-xtick-sep {
+    display: none;
+  }
+
+  .ipo-conc-xtick-br {
+    display: block;
+  }
 }
 
 .ipo-conc-tiers-grid {
@@ -19029,38 +19538,9 @@ button.ipo-inv-chip:hover {
   line-height: 1.4;
 }
 
-/* ── Sleek Architectural Regulatory Timeline (1080×86) ── */
-.prop-timeline-svg {
-  max-height: 88px;
-}
-
-.ptl-rail-bg {
-  stroke-width: 2;
-}
-
-.ptl-seg {
-  stroke-width: 2.2;
-}
-
-.ptl-stem {
-  stroke-width: 1;
-}
-
-.ptl-dot {
-  stroke-width: 1.3;
-}
-
-.ptl-title {
-  font-size: 10.5px;
-  font-weight: 600;
-}
-
-.ptl-date {
-  font-size: 9.5px;
-}
-
-.ptl-delta-pill text {
-  font-size: 8.8px;
+/* ── Architectural HTML Regulatory Timeline Overrides (Zero SVG text scaling) ── */
+.prop-timeline.is-single {
+  padding: 6px 0;
 }
 
 /* ── Responsive Breakpoints (Zero Horizontal Overflow on 390px Mobile) ── */
@@ -19206,21 +19686,21 @@ button.ipo-inv-chip:hover {
   line-height: 1.35;
 }
 
-/* ── 3. Fold 1: Compact High-Density Dual Pane (~92–102px body height) ── */
+/* ── 3. Fold 1: Readable Institutional Dual Pane (HTML/CSS Bars, Zero Scaled SVG) ── */
 .pace-fold-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
   gap: 1px;
   background: var(--line);
 }
 
 .pace-pane {
   background: var(--surface);
-  padding: 8px 12px;
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -19230,12 +19710,12 @@ button.ipo-inv-chip:hover {
   justify-content: space-between;
   gap: 6px 8px;
   flex-wrap: wrap;
-  min-height: 20px;
+  min-height: 22px;
 }
 
 .pace-pane-title {
-  font-size: 11.5px;
-  font-weight: 650;
+  font-size: 12.5px;
+  font-weight: 660;
   color: var(--ink);
   white-space: nowrap;
 }
@@ -19245,20 +19725,20 @@ button.ipo-inv-chip:hover {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 5px;
 }
 
 .pace-st-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 19px;
-  padding: 0 6px;
+  height: 22px;
+  padding: 0 7px;
   border: 1px solid var(--soft-line);
   border-radius: 3px;
   background: #fafaf7;
   color: var(--ink-2);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 520;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -19268,7 +19748,7 @@ button.ipo-inv-chip:hover {
 
 .pace-st-chip strong {
   font-family: var(--font-mono);
-  font-weight: 680;
+  font-weight: 700;
   color: var(--ink);
 }
 
@@ -19289,8 +19769,8 @@ button.ipo-inv-chip:hover {
 
 .pace-st-dot {
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -19315,15 +19795,15 @@ button.ipo-inv-chip:hover {
   background: #94a3b8;
 }
 
-/* 14px Clickable 100% Horizontal Stacked Status Bar */
+/* 18px Clickable 100% Horizontal Stacked Status Bar */
 .pace-status-bar {
   display: flex;
   align-items: stretch;
   width: 100%;
-  height: 14px;
+  height: 18px;
   border-radius: 3px;
   overflow: hidden;
-  background: #f1f1ec;
+  background: #eeede7;
   gap: 1px;
 }
 
@@ -19336,7 +19816,7 @@ button.ipo-inv-chip:hover {
   padding: 0;
   border: 0;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.96);
   cursor: pointer;
@@ -19358,25 +19838,25 @@ button.ipo-inv-chip:hover {
   align-items: center;
   justify-content: center;
   width: 100%;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 
-/* Two Slim Horizontal Comparison Bars on Shared Day Scale */
+/* Two Horizontal Comparison Bars on Shared Day Scale */
 .pace-wait-bars {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .pace-wait-row {
   display: grid;
-  grid-template-columns: 98px minmax(0, 1fr) auto;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   width: calc(100% + 10px);
   margin: 0 -5px;
-  padding: 2.5px 5px;
+  padding: 3.5px 5px;
   border: 1px solid transparent;
   border-radius: 3px;
   background: transparent;
@@ -19396,7 +19876,7 @@ button.ipo-inv-chip:hover {
 }
 
 .pace-wait-lbl {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-2);
   white-space: nowrap;
@@ -19405,7 +19885,7 @@ button.ipo-inv-chip:hover {
 .pace-wait-lbl em {
   font-style: normal;
   font-weight: 500;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 
@@ -19413,9 +19893,9 @@ button.ipo-inv-chip:hover {
   position: relative;
   display: block;
   width: 100%;
-  height: 9px;
-  border-radius: 2px;
-  background: #f1f1ec;
+  height: 10px;
+  border-radius: 3px;
+  background: #eeede7;
   overflow: hidden;
 }
 
@@ -19426,7 +19906,7 @@ button.ipo-inv-chip:hover {
   top: 0;
   bottom: 0;
   display: block;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .pace-wait-row.is-consult .pace-wait-bar-a1 {
@@ -19446,12 +19926,13 @@ button.ipo-inv-chip:hover {
 }
 
 .pace-wait-val {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--ink-2);
   white-space: nowrap;
 }
 
 .pace-wait-val strong {
+  font-size: 12.5px;
   font-weight: 720;
   color: var(--ink);
 }
@@ -19461,19 +19942,19 @@ button.ipo-inv-chip:hover {
   color: var(--muted);
 }
 
-/* Fold 1 Right Half: Compact Dual Micro-Charts (<= 82px) */
+/* Fold 1 Right Half: 100%-Width Native HTML/CSS 4-Row Quarterly Bar Cards */
 .pace-q-charts {
   display: grid;
-  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
   align-items: stretch;
 }
 
 .pace-q-box {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: 4px 7px 3px;
+  gap: 6px;
+  padding: 8px 10px 7px;
   background: #fafaf7;
   border: 1px solid var(--soft-line);
   border-radius: var(--radius-sm);
@@ -19484,39 +19965,121 @@ button.ipo-inv-chip:hover {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px;
-  line-height: 1.2;
+  gap: 6px;
+  line-height: 1.25;
 }
 
 .pace-q-box-head > span {
-  font-size: 10px;
-  font-weight: 660;
-  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
   white-space: nowrap;
 }
 
 .pace-q-box-head > small {
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--muted);
   white-space: nowrap;
 }
 
-.pace-q-svg {
+.pace-q-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pace-q-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 88px;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.pace-q-box.is-rec-box .pace-q-row {
+  grid-template-columns: 28px minmax(0, 1fr) 92px;
+}
+
+.pace-q-box.is-list-box .pace-q-row {
+  grid-template-columns: 28px minmax(0, 1fr) 82px;
+}
+
+.pace-q-lbl {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.pace-q-track {
+  position: relative;
   display: block;
   width: 100%;
-  height: 62px;
-  max-height: 64px;
-  overflow: visible;
+  height: 10px;
+  border-radius: 3px;
+  background: #eeede7;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
-.pace-q-col,
-.pace-q-hbar {
-  cursor: default;
+.pace-q-track.is-immature {
+  border: 1px dashed #cbd5e1;
+  background: #fafaf7;
 }
 
-.pace-q-col:hover rect:nth-of-type(2),
-.pace-q-hbar:hover rect:nth-of-type(2) {
-  filter: brightness(1.12);
+.pace-q-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  transition: filter 100ms ease;
+}
+
+.pace-q-fill.is-rec {
+  background: #1d3550;
+}
+
+.pace-q-fill.is-rec-latest {
+  background: #2e587a;
+}
+
+.pace-q-fill.is-list {
+  background: #366b6b;
+}
+
+.pace-q-fill.is-list-latest {
+  background: #1d3550;
+}
+
+.pace-q-row:hover .pace-q-fill {
+  filter: brightness(1.1);
+}
+
+.pace-q-val {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #475569;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pace-q-val strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pace-q-val em {
+  font-style: normal;
+  color: #475569;
+}
+
+.pace-q-val.is-muted,
+.pace-q-val .is-muted {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: #64748b;
 }
 
 /* ── 4. Fold 2 & Fold 3 Flush Bodies + Quiet Policy Dot on Confidential Chart ── */
@@ -19638,20 +20201,15 @@ button.ipo-inv-chip:hover {
 }
 
 /* ── 6. Responsive Breakpoints (Tablet & 390px Mobile) ── */
-@media (max-width: 1040px) {
+@media (max-width: 1180px) {
   .pace-fold-split {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .pace-q-charts {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pace-q-svg {
-    height: 70px;
-    max-height: 72px;
   }
 
   .pace-wait-row {
