@@ -14604,6 +14604,23 @@
         ],
         "issuer": "濱化集團股份有限公司",
         "issuerId": "befar group co., ltd.",
+        "issuerInternationalPlacements": [
+          {
+            "amountHkd": "109954080.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing_different_economic_client",
+            "displayName": "济南君化长鸿（Aurora SF 掉期）",
+            "id": "placing:06745:2026-06-30:junhua-aurora",
+            "legalName": "Aurora SF (in connection with the Arrangement with Jinan Junhua Changhong Investment Partnership (Limited Partnership))",
+            "relationshipNotes": "济南君化长鸿承担该普通配发的全部经济损益；法定承配载体 Aurora SF；另为滨州国投持有的 13,219,000 股基石不计入本行。",
+            "shares": 31596000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7",
+            "sources": [
+              "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7",
+              "https://di.hkex.com.hk/di/NSForm2.aspx?ed=05%2F11%2F2026&fn=CS20261104E00506&lang=EN&sa1=cl&sa2=ns&sc=06745&sced=05%2F11%2F2026&scsd=05%2F11%2F2025&sd=05%2F11%2F2025&sid=551548&src=Main&tk=ds"
+            ]
+          }
+        ],
         "listingDate": "2026-07-10",
         "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=10",
         "lockupEndDate": "2027-01-10",
