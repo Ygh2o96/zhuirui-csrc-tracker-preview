@@ -137247,6 +137247,507 @@
           "value": 1.25
         }
       ]
+    },
+    {
+      "aliases": [
+        "全球數字控股",
+        "中国科创产业投资",
+        "WebX",
+        "00339",
+        "滿好證券",
+        "新股配售"
+      ],
+      "category": "placing",
+      "code": "00339",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "全球數字控股",
+              "role": "listed"
+            },
+            {
+              "id": "b",
+              "name": "擬承配人",
+              "role": "public"
+            }
+          ],
+          "outcomeBadge": "配售最後期限延至12月4日 · 待上市批准",
+          "title": "悉數配售情景"
+        },
+        "annotations": [
+          {
+            "body": "滿好證券按盡力基準安排，佣金為成功配售總值的2.5%。",
+            "tag": "①",
+            "title": "配售代理"
+          },
+          {
+            "body": "仍待上市批准。第三份補充協議把最後期限延至12月4日。",
+            "tag": "②",
+            "title": "完成條件"
+          }
+        ],
+        "archetype": "topup_placing",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "全球數字控股",
+              "role": "listed"
+            },
+            {
+              "id": "b",
+              "name": "擬承配人",
+              "role": "public"
+            }
+          ],
+          "title": "一般授權新股配售"
+        },
+        "caseArchetypeLabel": "新股配售",
+        "caseModalityShortLabel": "現金認購",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20260911-00339-2026091101709",
+            "label": "原公告：配售條款",
+            "pages": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "documentId": "YS-20261113-00339-2026111300801",
+            "label": "補充公告：第三次延長",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "全球數字控股",
+            "headline": "配發最多8,640萬股新股",
+            "id": "sale",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "擬承配人"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "擬承配人",
+            "headline": "每股0.560港元，總額上限約4,838萬港元",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "全球數字控股"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "最多發行8,640萬股新股",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"s\" data-ddk-bbox=\"36,126,163,127\"><rect x=\"36\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"39.5\" y=\"129.5\" width=\"156\" height=\"120\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"47\" y=\"134\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"74\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"47\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">全球數字控股（00339）</text><text x=\"47\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">最多發行8,640萬股新股</text></g>",
+              "title": "全球數字控股（00339）",
+              "w": 163,
+              "x": 36,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "public",
+              "subtitle": "預計不少於六名獨立第三方",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"b\" data-ddk-bbox=\"444,126,163,127\"><rect x=\"444\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"445\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"455\" y=\"134\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"482\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"455\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">擬承配人</text><text x=\"455\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">預計不少於六名獨立第三方</text></g>",
+              "title": "擬承配人",
+              "w": 163,
+              "x": 444,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "post",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "假設悉數配售及無其他變動",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"post\" data-ddk-bbox=\"729,78,288,75\"><rect x=\"729\" y=\"78\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"79\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"86\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"97.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"122.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">新股佔擴大股本約16.67%</text><text x=\"740\" y=\"142\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">假設悉數配售及無其他變動</text></g>",
+              "title": "新股佔擴大股本約16.67%",
+              "w": 288,
+              "x": 729,
+              "y": 78
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "net",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "證券投資及一般營運資金",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"net\" data-ddk-bbox=\"729,217,288,75\"><rect x=\"729\" y=\"217\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"218\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"225\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"236.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"261.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">估計淨募資約4,676萬港元</text><text x=\"740\" y=\"281\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">證券投資及一般營運資金</text></g>",
+              "title": "估計淨募資約4,676萬港元",
+              "w": 288,
+              "x": 729,
+              "y": 217
+            }
+          ],
+          "gateX": 658,
+          "height": 430,
+          "leftPanel": {
+            "h": 402,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "一般授權新股配售",
+          "outcomeBadge": "配售最後期限延至12月4日 · 待上市批准",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 402,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "悉數配售情景",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "有條件配售",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "sale",
+              "kind": "shares",
+              "label": "最多8,640萬股新股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  199,
+                  155
+                ],
+                [
+                  444,
+                  155
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "sale_pill",
+                "kind": "tx",
+                "text": "最多8,640萬股新股",
+                "w": 195,
+                "x": 225,
+                "y": 140
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"sale\"><path d=\"M 199.0 155.0 L 437.0 155.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"199.0\" cy=\"155.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"444.0,155.0 435.5,159.4 435.5,150.6\" fill=\"#1c3d6e\" /><rect x=\"223\" y=\"138\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"140\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"158.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">最多8,640萬股新股</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "每股0.560港元 · 上限約4,838萬",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  444,
+                  220
+                ],
+                [
+                  199,
+                  220
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "每股0.560港元 · 上限約4,838萬",
+                "w": 195,
+                "x": 225,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 444.0 220.0 L 206.0 220.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"444.0\" cy=\"220.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"199.0,220.0 207.5,215.6 207.5,224.4\" fill=\"#0d654d\" /><rect x=\"223\" y=\"203\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"205\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"223.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">每股0.560港元 · 上限約4,838萬</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-09-11",
+          "detail": "一般授權配售，現金認購。",
+          "evidence": {
+            "documentId": "YS-20260911-00339-2026091101709",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露簽署新股配售協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-09-30",
+          "detail": "延至10月23日。",
+          "evidence": {
+            "documentId": "YS-20260930-00339-2026093001869",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "supplement",
+          "label": "首次延長配售最後期限",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-10-23",
+          "detail": "延至11月13日。",
+          "evidence": {
+            "documentId": "YS-20261023-00339-2026102300690",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "supplement",
+          "label": "第二次延長配售最後期限",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-13",
+          "detail": "延至12月4日，或雙方約定較後日期。",
+          "evidence": {
+            "documentId": "YS-20261113-00339-2026111300801",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "supplement",
+          "label": "第三次延長配售最後期限",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "gross",
+      "id": "HK-00339-20260911-general-mandate-placing",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20260911-00339-2026091101709",
+            "pages": [
+              2,
+              7
+            ]
+          },
+          "firm": "Cheer Union Securities Limited",
+          "role": "PlacingAgent",
+          "service": "placing_bookrunning",
+          "side": "發行人；配售代理"
+        }
+      ],
+      "mechanism": "公司與滿好證券簽約，以每股0.560港元按盡力基準配售最多8,640萬股，預計不少於六名獨立承配人。悉數配售的總額上限約4,838萬港元，估計淨額約4,676萬港元。11月13日第三次延長條件最後期限至12月4日；11月月報列示期內股本未變。尚未披露配發或實收。",
+      "name": "全球數字控股：按一般授權配售最多8,640萬股",
+      "parties": {
+        "承配人": "預計不少於六名獨立第三方，公告未具名",
+        "發行人": "全球數字控股集團有限公司",
+        "配售代理": "Cheer Union Securities Limited"
+      },
+      "processEvents": [
+        {
+          "date": "2026-11-30",
+          "detail": "12月3日刊發上市公司月報；11月期初期末均為4.32億股，不證明12月交易狀態。",
+          "evidence": {
+            "documentId": "YS-20261203-00339-2026120300123",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "supplement",
+          "label": "11月月末已發行股份未變",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-04",
+          "detail": "可由雙方約定較後日期；非實際配售完成日。",
+          "evidence": {
+            "documentId": "YS-20261113-00339-2026111300801",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "long_stop",
+          "label": "修訂配售條件最後期限",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-11-13",
+      "rules": [
+        {
+          "application": "使用股東週年大會授出的一般授權；配售股份須獲聯交所批准上市及買賣。",
+          "classificationStatus": "applied",
+          "code": "HKEX:13.36(2)(b)",
+          "evidence": {
+            "documentId": "YS-20260911-00339-2026091101709",
+            "pages": [
+              3,
+              5
+            ]
+          },
+          "label": "一般授權配售"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-13",
+        "eventKind": "supplement",
+        "label": "配售最後期限延至12月4日 · 待上市批准",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "8,640萬股 × 每股0.560港元，非實際募資。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20260911-00339-2026091101709",
+            "pages": [
+              1,
+              2,
+              5
+            ]
+          },
+          "key": "gross",
+          "label": "悉數配售募資總額上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 48384000
+        },
+        {
+          "approximate": true,
+          "basis": "擬用於證券投資4,000萬港元及一般營運資金約676萬港元。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20260911-00339-2026091101709",
+            "pages": [
+              2,
+              5
+            ]
+          },
+          "key": "net_estimate",
+          "label": "悉數配售估計淨額",
+          "precision": 2,
+          "unit": "money",
+          "value": 46760000
+        },
+        {
+          "approximate": false,
+          "basis": "一般授權發行的新股。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20260911-00339-2026091101709",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "key": "new_shares",
+          "label": "配售新股數量上限",
+          "precision": 0,
+          "unit": "shares",
+          "value": 86400000
+        },
+        {
+          "approximate": false,
+          "basis": "較最後交易日收市價0.685港元折讓約18.25%。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20260911-00339-2026091101709",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "key": "placing_price",
+          "label": "每股配售價",
+          "precision": 3,
+          "unit": "price",
+          "value": 0.56
+        },
+        {
+          "approximate": true,
+          "basis": "悉數配售且無其他變更下，已發行股本由4.32億股增至5.184億股。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20260911-00339-2026091101709",
+            "pages": [
+              1,
+              3,
+              6
+            ]
+          },
+          "key": "dilution",
+          "label": "佔擴大股本",
+          "precision": 2,
+          "unit": "percent",
+          "value": 16.67
+        },
+        {
+          "approximate": false,
+          "basis": "按成功配售股份實際總值計取。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20260911-00339-2026091101709",
+            "pages": [
+              2
+            ]
+          },
+          "key": "placing_commission",
+          "label": "配售佣金率",
+          "precision": 2,
+          "unit": "percent",
+          "value": 2.5
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -142352,6 +142853,13 @@
       "title": "賣方披露完成時預計現金收款",
       "url": "https://stbarbara.com.au/wp-content/uploads/2026/09/2026.09.10-st-barbara-to-sell-simberi-interest-to-lingbao.pdf"
     },
+    "YS-20260911-00339-2026091101709": {
+      "caseId": "HK-00339-20260911-general-mandate-placing",
+      "date": "2026-09-11",
+      "id": "YS-20260911-00339-2026091101709",
+      "title": "全球數字控股：一般授權配售新股",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091101709.pdf"
+    },
     "YS-20260911-01501-2026091101839": {
       "caseId": "HK-01501-20260428-valgen",
       "date": "2026-09-11",
@@ -143075,6 +143583,13 @@
       "id": "YS-20260929-b16b094dcdb2",
       "title": "要约文件实际寄发",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092900019.pdf"
+    },
+    "YS-20260930-00339-2026093001869": {
+      "caseId": "HK-00339-20260911-general-mandate-placing",
+      "date": "2026-09-30",
+      "id": "YS-20260930-00339-2026093001869",
+      "title": "全球數字控股：延長配售最後期限",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093001869.pdf"
     },
     "YS-20260930-00686-2026093001973": {
       "caseId": "HK-00686-20260930-yuqiao-zhaowang-wind-epc",
@@ -143945,6 +144460,13 @@
       "publishedAt": "2026-10-22T22:06:00+08:00",
       "title": "中國誠通發展：華電山西五項設備售後回租",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102201490.pdf"
+    },
+    "YS-20261023-00339-2026102300690": {
+      "caseId": "HK-00339-20260911-general-mandate-placing",
+      "date": "2026-10-23",
+      "id": "YS-20261023-00339-2026102300690",
+      "title": "全球數字控股：再次延長配售最後期限",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102300690.pdf"
     },
     "YS-20261023-01269-2026102301343": {
       "caseId": "HK-01269-20260105-debt-scheme",
@@ -145643,6 +146165,13 @@
       "publishedAt": "2026-11-12T21:16:00+08:00",
       "title": "配售最後截止日期延至11月20日",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201474.pdf"
+    },
+    "YS-20261113-00339-2026111300801": {
+      "caseId": "HK-00339-20260911-general-mandate-placing",
+      "date": "2026-11-13",
+      "id": "YS-20261113-00339-2026111300801",
+      "title": "全球數字控股：第三次延長配售最後期限",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1113/2026111300801.pdf"
     },
     "YS-20261113-01528-2026111301299": {
       "caseId": "HK-01528-20250610-rsm-holder-reorg",
@@ -148707,6 +149236,13 @@
       "id": "YS-20261203-00201-2026120301474",
       "title": "華大酒店、順豪物業及順豪控股：出售 Postal Power 部分股權及股東貸款",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301474.pdf"
+    },
+    "YS-20261203-00339-2026120300123": {
+      "caseId": "HK-00339-20260911-general-mandate-placing",
+      "date": "2026-12-03",
+      "id": "YS-20261203-00339-2026120300123",
+      "title": "全球數字控股：11月股本月報",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120300123.pdf"
     },
     "YS-20261203-00840-2026120302349": {
       "caseId": "HK-00840-20261203-receivables-disposal",
