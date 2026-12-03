@@ -132278,6 +132278,706 @@
           "value": 2
         }
       ]
+    },
+    {
+      "aliases": [
+        "零跑汽车",
+        "Leapmotor",
+        "華昱欣",
+        "華銳捷",
+        "傅益欽",
+        "杭州珀爾",
+        "泰國採購"
+      ],
+      "category": "continuing_connected",
+      "code": "09863",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "th_sup",
+              "name": "零跑國際商務",
+              "role": "seller"
+            },
+            {
+              "id": "th_buy",
+              "name": "零跑汽車（泰國）",
+              "role": "buyer"
+            },
+            {
+              "id": "th_period",
+              "name": "2026.11.20 至 2027.06.30",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "已簽五項框架 · 補充兩項定價",
+          "title": "泰國採購框架"
+        },
+        "annotations": [
+          {
+            "body": "至少三宗獨立可比交易，優先參考當地或附近，缺乏可比價格時再參考中國其他地區。",
+            "tag": "①",
+            "title": "經銷定價"
+          },
+          {
+            "body": "優先比較同時期、同交貨條件的三宗泰國獨立客戶交易；不足時使用獨立報價或可核交易。其他市場經銷加價只作補充。",
+            "tag": "②",
+            "title": "泰國採購定價"
+          }
+        ],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "hyxi_salesl",
+              "name": "零跑集團",
+              "role": "seller"
+            },
+            {
+              "id": "hyxi_salesr",
+              "name": "浙江華昱欣",
+              "role": "buyer"
+            },
+            {
+              "id": "poer_buyl",
+              "name": "零跑集團",
+              "role": "buyer"
+            },
+            {
+              "id": "poer_buyr",
+              "name": "杭州珀爾",
+              "role": "seller"
+            },
+            {
+              "id": "hirige_buyl",
+              "name": "零跑集團",
+              "role": "buyer"
+            },
+            {
+              "id": "hirige_buyr",
+              "name": "浙江華銳捷",
+              "role": "seller"
+            },
+            {
+              "id": "dealer_salesl",
+              "name": "浙銷服集團",
+              "role": "seller"
+            },
+            {
+              "id": "dealer_salesr",
+              "name": "傅益欽及其經銷商",
+              "role": "buyer"
+            }
+          ],
+          "title": "境內四項年度上限"
+        },
+        "caseArchetypeLabel": "持續關連交易 · 第14A章",
+        "caseModalityShortLabel": "合約上限",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-2026112001207",
+            "label": "五項框架上限及簽約方",
+            "pages": [
+              3,
+              4,
+              6,
+              7,
+              9,
+              10,
+              12,
+              14,
+              15,
+              17,
+              22,
+              23,
+              25
+            ]
+          },
+          {
+            "documentId": "YS-2026120302339",
+            "label": "經銷及泰國採購定價補充",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "零跑集團",
+            "headline": "向華昱欣銷售電池包及零件上限",
+            "id": "hyxi_sales",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "浙江華昱欣"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "杭州珀爾",
+            "headline": "向杭州珀爾採購充電配套上限",
+            "id": "poer_buy",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "零跑集團"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "浙江華銳捷",
+            "headline": "向華銳捷採購攝像頭及雷達上限",
+            "id": "hirige_buy",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "零跑集團"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "浙銷服集團",
+            "headline": "向傅益欽及其經銷商銷售上限",
+            "id": "dealer_sales",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "傅益欽及其經銷商"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "零跑國際商務",
+            "headline": "泰國市場整車及售後零件採購上限",
+            "id": "thailand_buy",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "零跑汽車（泰國）"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 59,
+              "id": "hyxi_salesl",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "銷售方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"hyxi_salesl\" data-ddk-bbox=\"34,68,158,59\"><rect x=\"34\" y=\"68\" width=\"158\" height=\"59\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"35\" y=\"69\" width=\"3.5\" height=\"57\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"45\" y=\"79\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"63\" y=\"90.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"89\" y=\"91.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">零跑集團</text><text x=\"45\" y=\"116\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">銷售方</text></g>",
+              "title": "零跑集團",
+              "w": 158,
+              "x": 34,
+              "y": 68
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 59,
+              "id": "hyxi_salesr",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "買方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"hyxi_salesr\" data-ddk-bbox=\"432,68,174,59\"><rect x=\"432\" y=\"68\" width=\"174\" height=\"59\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"433\" y=\"69\" width=\"3.5\" height=\"57\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"443\" y=\"79\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"461\" y=\"90.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"487\" y=\"91.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">浙江華昱欣</text><text x=\"443\" y=\"116\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">買方</text></g>",
+              "title": "浙江華昱欣",
+              "w": 174,
+              "x": 432,
+              "y": 68
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 59,
+              "id": "poer_buyl",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "採購方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"poer_buyl\" data-ddk-bbox=\"34,153,158,59\"><rect x=\"34\" y=\"153\" width=\"158\" height=\"59\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"35\" y=\"154\" width=\"3.5\" height=\"57\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"45\" y=\"164\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"63\" y=\"175.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"89\" y=\"176.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">零跑集團</text><text x=\"45\" y=\"201\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">採購方</text></g>",
+              "title": "零跑集團",
+              "w": 158,
+              "x": 34,
+              "y": 153
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 59,
+              "id": "poer_buyr",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "供應方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"poer_buyr\" data-ddk-bbox=\"432,153,174,59\"><rect x=\"432\" y=\"153\" width=\"174\" height=\"59\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"433\" y=\"154\" width=\"3.5\" height=\"57\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"443\" y=\"164\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"461\" y=\"175.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"487\" y=\"176.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">杭州珀爾</text><text x=\"443\" y=\"201\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">供應方</text></g>",
+              "title": "杭州珀爾",
+              "w": 174,
+              "x": 432,
+              "y": 153
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 59,
+              "id": "hirige_buyl",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "採購方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"hirige_buyl\" data-ddk-bbox=\"34,238,158,59\"><rect x=\"34\" y=\"238\" width=\"158\" height=\"59\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"35\" y=\"239\" width=\"3.5\" height=\"57\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"45\" y=\"249\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"63\" y=\"260.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"89\" y=\"261.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">零跑集團</text><text x=\"45\" y=\"286\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">採購方</text></g>",
+              "title": "零跑集團",
+              "w": 158,
+              "x": 34,
+              "y": 238
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 59,
+              "id": "hirige_buyr",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "供應方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"hirige_buyr\" data-ddk-bbox=\"432,238,174,59\"><rect x=\"432\" y=\"238\" width=\"174\" height=\"59\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"433\" y=\"239\" width=\"3.5\" height=\"57\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"443\" y=\"249\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"461\" y=\"260.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"487\" y=\"261.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">浙江華銳捷</text><text x=\"443\" y=\"286\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">供應方</text></g>",
+              "title": "浙江華銳捷",
+              "w": 174,
+              "x": 432,
+              "y": 238
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 59,
+              "id": "dealer_salesl",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "銷售方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"dealer_salesl\" data-ddk-bbox=\"34,323,158,59\"><rect x=\"34\" y=\"323\" width=\"158\" height=\"59\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"35\" y=\"324\" width=\"3.5\" height=\"57\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"45\" y=\"334\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"63\" y=\"345.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"89\" y=\"346.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">浙銷服集團</text><text x=\"45\" y=\"371\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">銷售方</text></g>",
+              "title": "浙銷服集團",
+              "w": 158,
+              "x": 34,
+              "y": 323
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 59,
+              "id": "dealer_salesr",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "買方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"dealer_salesr\" data-ddk-bbox=\"432,323,174,59\"><rect x=\"432\" y=\"323\" width=\"174\" height=\"59\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"433\" y=\"324\" width=\"3.5\" height=\"57\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"443\" y=\"334\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"461\" y=\"345.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"487\" y=\"346.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">傅益欽及其經銷商</text><text x=\"443\" y=\"371\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">買方</text></g>",
+              "title": "傅益欽及其經銷商",
+              "w": 174,
+              "x": 432,
+              "y": 323
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 60,
+              "id": "th_sup",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "seller",
+              "subtitle": "供應方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"th_sup\" data-ddk-bbox=\"736,78,264,60\"><rect x=\"736\" y=\"78\" width=\"264\" height=\"60\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"737\" y=\"79\" width=\"3.5\" height=\"58\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"747\" y=\"99.5\" width=\"36\" height=\"17\" rx=\"2.5\" fill=\"#fcf6e8\" /><text x=\"765\" y=\"111.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"791\" y=\"112.3\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">零跑國際商務</text><rect x=\"931\" y=\"97.5\" width=\"58\" height=\"21\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#d8e0e8\" stroke-width=\"0.85\" /><text x=\"960\" y=\"111.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.6\" font-weight=\"650\" fill=\"#1e293b\">供應方</text></g>",
+              "title": "零跑國際商務",
+              "w": 264,
+              "x": 736,
+              "y": 78
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 64,
+              "id": "th_buy",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "buyer",
+              "subtitle": "採購方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"th_buy\" data-ddk-bbox=\"736,268,264,64\"><rect x=\"736\" y=\"268\" width=\"264\" height=\"64\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"737\" y=\"269\" width=\"3.5\" height=\"62\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"747\" y=\"291.5\" width=\"36\" height=\"17\" rx=\"2.5\" fill=\"#eff4fa\" /><text x=\"765\" y=\"303.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"791\" y=\"304.3\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">零跑汽車（泰國）</text><rect x=\"931\" y=\"289.5\" width=\"58\" height=\"21\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#d8e0e8\" stroke-width=\"0.85\" /><text x=\"960\" y=\"303.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.6\" font-weight=\"650\" fill=\"#1e293b\">採購方</text></g>",
+              "title": "零跑汽車（泰國）",
+              "w": 264,
+              "x": 736,
+              "y": 268
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 59,
+              "id": "th_period",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "人民幣 · 不含稅",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"th_period\" data-ddk-bbox=\"736,361,264,59\"><rect x=\"736\" y=\"361\" width=\"264\" height=\"59\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"737\" y=\"362\" width=\"3.5\" height=\"57\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"747\" y=\"372\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"774\" y=\"383.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"809\" y=\"384.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">2026.11.20 至 2027.06.30</text><text x=\"747\" y=\"409\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">人民幣 · 不含稅</text></g>",
+              "title": "2026.11.20 至 2027.06.30",
+              "w": 264,
+              "x": 736,
+              "y": 361
+            }
+          ],
+          "gateX": 658,
+          "height": 490,
+          "leftPanel": {
+            "h": 462,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "境內 · 2027年度上限（人民幣）",
+          "outcomeBadge": "已簽五項框架 · 補充兩項定價",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 462,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "泰國 · 採購期上限",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "五項已簽框架",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "hyxi_sales",
+              "kind": "asset",
+              "label": "電池包及零件 · 4億",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  192,
+                  98
+                ],
+                [
+                  432,
+                  98
+                ]
+              ],
+              "pillRect": {
+                "h": 29,
+                "id": "hyxi_sales_pill",
+                "kind": "tx",
+                "text": "電池包及零件 · 4億",
+                "w": 194,
+                "x": 215,
+                "y": 84
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"hyxi_sales\"><path d=\"M 192.0 98.0 L 425.0 98.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"192.0\" cy=\"98.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"432.0,98.0 423.5,102.4 423.5,93.6\" fill=\"#8a541a\" /><rect x=\"213\" y=\"82\" width=\"198\" height=\"33\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"215\" y=\"84\" width=\"194\" height=\"29\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"312\" y=\"102.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">電池包及零件 · 4億</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "poer_buy",
+              "kind": "asset",
+              "label": "充電配套 · 7億",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  432,
+                  183
+                ],
+                [
+                  192,
+                  183
+                ]
+              ],
+              "pillRect": {
+                "h": 29,
+                "id": "poer_buy_pill",
+                "kind": "tx",
+                "text": "充電配套 · 7億",
+                "w": 194,
+                "x": 215,
+                "y": 169
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"poer_buy\"><path d=\"M 432.0 183.0 L 199.0 183.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"432.0\" cy=\"183.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"192.0,183.0 200.5,178.6 200.5,187.4\" fill=\"#8a541a\" /><rect x=\"213\" y=\"167\" width=\"198\" height=\"33\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"215\" y=\"169\" width=\"194\" height=\"29\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"312\" y=\"187.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">充電配套 · 7億</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "hirige_buy",
+              "kind": "asset",
+              "label": "攝像頭及雷達 · 13億",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  432,
+                  268
+                ],
+                [
+                  192,
+                  268
+                ]
+              ],
+              "pillRect": {
+                "h": 29,
+                "id": "hirige_buy_pill",
+                "kind": "tx",
+                "text": "攝像頭及雷達 · 13億",
+                "w": 194,
+                "x": 215,
+                "y": 254
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"hirige_buy\"><path d=\"M 432.0 268.0 L 199.0 268.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"432.0\" cy=\"268.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"192.0,268.0 200.5,263.6 200.5,272.4\" fill=\"#8a541a\" /><rect x=\"213\" y=\"252\" width=\"198\" height=\"33\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"215\" y=\"254\" width=\"194\" height=\"29\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"312\" y=\"272.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">攝像頭及雷達 · 13億</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "dealer_sales",
+              "kind": "asset",
+              "label": "整車及服務 · 9億",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  192,
+                  353
+                ],
+                [
+                  432,
+                  353
+                ]
+              ],
+              "pillRect": {
+                "h": 29,
+                "id": "dealer_sales_pill",
+                "kind": "tx",
+                "text": "整車及服務 · 9億",
+                "w": 194,
+                "x": 215,
+                "y": 339
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"dealer_sales\"><path d=\"M 192.0 353.0 L 425.0 353.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"192.0\" cy=\"353.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"432.0,353.0 423.5,357.4 423.5,348.6\" fill=\"#8a541a\" /><rect x=\"213\" y=\"337\" width=\"198\" height=\"33\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"215\" y=\"339\" width=\"194\" height=\"29\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"312\" y=\"357.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">整車及服務 · 9億</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "thailand_buy",
+              "kind": "asset",
+              "label": "整車及售後零件 · 9.5億",
+              "panel": "right",
+              "pathPoints": [
+                [
+                  868,
+                  138
+                ],
+                [
+                  868,
+                  268
+                ]
+              ],
+              "pillRect": {
+                "h": 31,
+                "id": "thailand_buy_pill",
+                "kind": "tx",
+                "text": "整車及售後零件 · 9.5億",
+                "w": 207,
+                "x": 765,
+                "y": 188
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"thailand_buy\"><path d=\"M 868.0 138.0 L 868.0 261.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"868.0\" cy=\"138.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"868.0,268.0 863.6,259.5 872.4,259.5\" fill=\"#8a541a\" /><rect x=\"763\" y=\"186\" width=\"211\" height=\"35\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"765\" y=\"188\" width=\"207\" height=\"31\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"868.5\" y=\"207.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">整車及售後零件 · 9.5億</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-11-20",
+          "evidence": {
+            "documentId": "YS-2026112001207",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公告簽訂五項持續關連交易框架協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-2026120302339",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "terms_update",
+          "label": "補充經銷及泰國採購的定價比較方法，上限不變",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "thailand_buy",
+      "id": "HK-09863-20261120-connected-supply-dealers-thailand",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "零跑汽車簽訂五項持續關連交易框架：境內兩項銷售、兩項主要採購，以及泰國整車及售後零件採購。境內列示的是2027年度上限；泰國上限9.5億元不含稅，適用至2027年6月底。12月3日補充經銷及泰國採購的比價方法，上限不變。",
+      "name": "零跑汽車：境內供銷與泰國採購框架",
+      "parties": {
+        "上市公司": "浙江零跑科技股份有限公司",
+        "充電配套供應方": "杭州珀爾科技有限公司及其附屬公司",
+        "攝像頭及雷達供應方": "浙江華銳捷技術有限公司及其附屬公司",
+        "泰國供應方": "零跑國際商務股份有限公司（Leapmotor International Business S.p.A.）",
+        "泰國採購方": "零跑汽車（泰國）有限公司",
+        "經銷買方": "傅益欽及其控制的經銷商",
+        "經銷銷售方": "浙江零跑汽車銷售服務有限公司（浙銷服）及其附屬公司",
+        "電池包及零件買方": "浙江華昱欣科技有限公司及其附屬公司"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "列示的五項上限適用最高百分比率均超過0.1%但低於5%，須申報、公告及年度審核，豁免通函、獨立財務意見及獨立股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-2026112001207",
+            "pages": [
+              2,
+              6,
+              9,
+              12,
+              15,
+              18
+            ]
+          },
+          "label": "上市規則第14A章"
+        },
+        {
+          "application": "另向華昱欣採購儲能系統的最高適用比率低於0.1%，適用全數豁免。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A.76(1)(a)",
+          "evidence": {
+            "documentId": "YS-2026112001207",
+            "pages": [
+              6
+            ]
+          },
+          "label": "上市規則 14A.76(1)(a)"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "terms_update",
+        "label": "已簽五項框架 · 補充兩項定價",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "2027年度賣出上限；向華昱欣另行採購儲能系統適用獨立豁免。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-2026112001207",
+            "pages": [
+              3,
+              4
+            ]
+          },
+          "key": "hyxi_sales",
+          "label": "向華昱欣銷售電池包及零件上限",
+          "precision": 1,
+          "unit": "money",
+          "value": 400000000
+        },
+        {
+          "approximate": false,
+          "basis": "2027年度採購上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-2026112001207",
+            "pages": [
+              6,
+              7
+            ]
+          },
+          "key": "poer_buy",
+          "label": "向杭州珀爾採購充電配套上限",
+          "precision": 1,
+          "unit": "money",
+          "value": 700000000
+        },
+        {
+          "approximate": false,
+          "basis": "2027年度採購上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-2026112001207",
+            "pages": [
+              9,
+              10
+            ]
+          },
+          "key": "hirige_buy",
+          "label": "向華銳捷採購攝像頭及雷達上限",
+          "precision": 1,
+          "unit": "money",
+          "value": 1300000000
+        },
+        {
+          "approximate": false,
+          "basis": "2027年度整車、售後零件及相關服務銷售上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-2026112001207",
+            "pages": [
+              12,
+              14
+            ]
+          },
+          "key": "dealer_sales",
+          "label": "向傅益欽及其經銷商銷售上限",
+          "precision": 1,
+          "unit": "money",
+          "value": 900000000
+        },
+        {
+          "approximate": false,
+          "basis": "2026年11月20日至2027年6月30日（含首尾兩日）；不含稅。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-2026112001207",
+            "pages": [
+              15,
+              16,
+              17
+            ]
+          },
+          "key": "thailand_buy",
+          "label": "泰國市場整車及售後零件採購上限",
+          "precision": 1,
+          "unit": "money",
+          "value": 950000000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -141520,6 +142220,13 @@
       "title": "月度更新：执行人员已批准寄发延期",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1120/2026112001717.pdf"
     },
+    "YS-2026112001207": {
+      "caseId": "HK-09863-20261120-connected-supply-dealers-thailand",
+      "date": "2026-11-20",
+      "id": "YS-2026112001207",
+      "title": "零跑汽車：五項持續關連交易框架協議",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1120/2026112001207.pdf"
+    },
     "YS-20261122-13f153eab2e7": {
       "caseId": "HK-00374-20261122-tko-innopark-lease",
       "date": "2026-11-22",
@@ -143761,6 +144468,13 @@
       "id": "YS-20261203-06658-2026120302299",
       "title": "溜溜梅：爱开食增资",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302299.pdf"
+    },
+    "YS-2026120302339": {
+      "caseId": "HK-09863-20261120-connected-supply-dealers-thailand",
+      "date": "2026-12-03",
+      "id": "YS-2026120302339",
+      "title": "零跑汽車：補充披露經銷及泰國採購定價",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302339.pdf"
     }
   },
   "issuerLinks": [
