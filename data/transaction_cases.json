@@ -127506,6 +127506,1164 @@
           "value": 70000000
         }
       ]
+    },
+    {
+      "aliases": [
+        "龙蟠科技",
+        "Lopal Tech",
+        "Kinetiq Capital",
+        "PT LBM",
+        "603906",
+        "印尼磷酸鐵鋰"
+      ],
+      "category": "disposal",
+      "code": "02465",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "seller",
+              "name": "LBM AP",
+              "role": "seller"
+            },
+            {
+              "id": "buyer",
+              "name": "Kinetiq",
+              "role": "buyer"
+            },
+            {
+              "id": "target",
+              "name": "PT LBM Energi Baru",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "股權出售及登記已完成",
+          "title": "買方持有76%"
+        },
+        "annotations": [
+          {
+            "body": "標的償還3,415.26萬美元銀行貸款，LBM AP的相關銀行貸款擔保解除。",
+            "tag": "①",
+            "title": "銀行貸款與擔保"
+          },
+          {
+            "body": "回售價按標的淨資產的76%計、至少3,600萬美元。標的承諾年底前償還5,500萬美元股東貸款；交割公告未確認已償。",
+            "tag": "②",
+            "title": "回售權與股東貸款"
+          },
+          {
+            "body": "11月25日股东分项批准涉股权、回售及财务资助；11月27日确认的是股权对价及银行借款偿还。",
+            "tag": "③",
+            "title": "股东表决与付款范围"
+          }
+        ],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "seller",
+              "name": "LBM AP",
+              "role": "seller"
+            },
+            {
+              "id": "buyer",
+              "name": "Kinetiq",
+              "role": "buyer"
+            },
+            {
+              "id": "target",
+              "name": "PT LBM Energi Baru",
+              "role": "target"
+            }
+          ],
+          "title": "買方尚未入股"
+        },
+        "caseArchetypeLabel": "控制權出售 · 附買方回售權",
+        "caseModalityShortLabel": "現金出售",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261022-02465-indonesia-origin",
+            "label": "上市規則及回售條款",
+            "pages": [
+              2,
+              12,
+              25
+            ]
+          },
+          {
+            "documentId": "YS-20261127-02465-indonesia-close",
+            "label": "付款、登記、銀行貸款及擔保",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          {
+            "documentId": "YS-20261125-02465-indonesia-vote",
+            "label": "股东大会分项表决",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "LBM AP",
+            "headline": "出售 PT LBM 76% 股權",
+            "id": "shares",
+            "kind": "shares",
+            "toLabel": "Kinetiq"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "Kinetiq",
+            "headline": "已付3,192萬美元",
+            "id": "cash",
+            "kind": "cash",
+            "toLabel": "LBM AP"
+          }
+        ],
+        "modality": "cash",
+        "status": "closed",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 125,
+              "id": "seller",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "龍蟠科技下屬公司",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"seller\" data-ddk-bbox=\"43,119,150,125\"><rect x=\"43\" y=\"119\" width=\"150\" height=\"125\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"44\" y=\"120\" width=\"3.5\" height=\"123\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"54\" y=\"127\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"72\" y=\"138.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"54\" y=\"163.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">LBM AP</text><text x=\"54\" y=\"233\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">龍蟠科技下屬公司</text></g>",
+              "title": "LBM AP",
+              "w": 150,
+              "x": 43,
+              "y": 119
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 125,
+              "id": "buyer",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "新加坡買方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"buyer\" data-ddk-bbox=\"448,119,154,125\"><rect x=\"448\" y=\"119\" width=\"154\" height=\"125\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"449\" y=\"120\" width=\"3.5\" height=\"123\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"459\" y=\"127\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"477\" y=\"138.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"459\" y=\"163.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Kinetiq</text><text x=\"459\" y=\"233\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">新加坡買方</text></g>",
+              "title": "Kinetiq",
+              "w": 154,
+              "x": 448,
+              "y": 119
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 73,
+              "id": "cap",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "LBM AP 23.99% · LBM SG 0.01%",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"cap\" data-ddk-bbox=\"727,73,299,73\"><rect x=\"727\" y=\"73\" width=\"299\" height=\"73\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"728\" y=\"74\" width=\"3.5\" height=\"71\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"738\" y=\"81\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"765\" y=\"92.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"738\" y=\"117.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">買方 76% · 賣方系 24%</text><text x=\"738\" y=\"135\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">LBM AP 23.99% · LBM SG 0.01%</text></g>",
+              "title": "買方 76% · 賣方系 24%",
+              "w": 299,
+              "x": 727,
+              "y": 73
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 73,
+              "id": "put",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "creditor",
+              "subtitle": "11月27日公告未披露行使",
+              "svg": "<g class=\"ddk-svg-box is-role-creditor\" data-ddk-box=\"put\" data-ddk-bbox=\"727,171,299,73\"><rect x=\"727\" y=\"171\" width=\"299\" height=\"73\" rx=\"4\" fill=\"#fffafa\" stroke=\"#e2bfc3\" stroke-width=\"1.1\" /><rect x=\"728\" y=\"172\" width=\"3.5\" height=\"71\" rx=\"1.5\" fill=\"#881b25\" /><rect x=\"738\" y=\"179\" width=\"44\" height=\"16\" rx=\"2\" fill=\"#fdf2f2\" /><text x=\"760\" y=\"190.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#881b25\">债权人</text><text x=\"738\" y=\"215.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">回售權：行使價至少3,600萬美元</text><text x=\"738\" y=\"233\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">11月27日公告未披露行使</text></g>",
+              "title": "回售權：行使價至少3,600萬美元",
+              "w": 299,
+              "x": 727,
+              "y": 171
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 73,
+              "id": "loan",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "creditor",
+              "subtitle": "與已償銀行貸款分列",
+              "svg": "<g class=\"ddk-svg-box is-role-creditor\" data-ddk-box=\"loan\" data-ddk-bbox=\"727,269,299,73\"><rect x=\"727\" y=\"269\" width=\"299\" height=\"73\" rx=\"4\" fill=\"#fffafa\" stroke=\"#e2bfc3\" stroke-width=\"1.1\" /><rect x=\"728\" y=\"270\" width=\"3.5\" height=\"71\" rx=\"1.5\" fill=\"#881b25\" /><rect x=\"738\" y=\"277\" width=\"44\" height=\"16\" rx=\"2\" fill=\"#fdf2f2\" /><text x=\"760\" y=\"288.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#881b25\">债权人</text><text x=\"738\" y=\"313.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">股東貸款：5,500萬美元</text><text x=\"738\" y=\"331\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">與已償銀行貸款分列</text></g>",
+              "title": "股東貸款：5,500萬美元",
+              "w": 299,
+              "x": 727,
+              "y": 269
+            }
+          ],
+          "gateX": 658,
+          "height": 442,
+          "leftPanel": {
+            "h": 414,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "印尼項目 76% 股權出售",
+          "outcomeBadge": "股權出售及登記已完成",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 414,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "交割後股權及未結事項",
+          "status": "closed",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "股權已登記",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "shares",
+              "kind": "shares",
+              "label": "PT LBM 76% 股權",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  193,
+                  150
+                ],
+                [
+                  448,
+                  150
+                ]
+              ],
+              "pillRect": {
+                "h": 34,
+                "id": "shares_pill",
+                "kind": "tx",
+                "text": "PT LBM 76% 股權",
+                "w": 208,
+                "x": 217,
+                "y": 133
+              },
+              "step": "①",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"shares\"><path d=\"M 193.0 150.0 L 441.0 150.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"193.0\" cy=\"150.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"448.0,150.0 439.5,154.4 439.5,145.6\" fill=\"#1c3d6e\" /><rect x=\"215\" y=\"131\" width=\"212\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"217\" y=\"133\" width=\"208\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><circle cx=\"230\" cy=\"150\" r=\"7.5\" fill=\"#1c3d6e\" /><text x=\"230\" y=\"153.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"242\" y=\"153.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1c3d6e\">PT LBM 76% 股權</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "3,192 萬美元現金",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  448,
+                  210
+                ],
+                [
+                  193,
+                  210
+                ]
+              ],
+              "pillRect": {
+                "h": 34,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "3,192 萬美元現金",
+                "w": 208,
+                "x": 217,
+                "y": 193
+              },
+              "step": "②",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 448.0 210.0 L 200.0 210.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"448.0\" cy=\"210.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"193.0,210.0 201.5,205.6 201.5,214.4\" fill=\"#0d654d\" /><rect x=\"215\" y=\"191\" width=\"212\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"217\" y=\"193\" width=\"208\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><circle cx=\"230\" cy=\"210\" r=\"7.5\" fill=\"#0d654d\" /><text x=\"230\" y=\"213.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">2</text><text x=\"242\" y=\"213.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#0d654d\">3,192 萬美元現金</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-10-22",
+          "detail": "簽署股份買賣及股東協議",
+          "evidence": {
+            "documentId": "YS-20261022-02465-indonesia-origin",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公布出售及回售安排",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-03",
+          "detail": "股東貸款及被動財務資助單列",
+          "evidence": {
+            "documentId": "YS-20261103-02465-indonesia-circular",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "publication",
+          "label": "刊發交易通函",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-25",
+          "detail": "交易文件及项下交易赞成99.7480%；出售后的被动财务资助另案表决，赞成99.7131%（均按发行人披露，以A股与H股合计计）。",
+          "evidence": {
+            "documentId": "YS-20261125-02465-indonesia-vote",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "vote",
+          "label": "股東批准相關交易和財務資助",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-27",
+          "detail": "截至公告日完成付款及股權變更登記；標的銀行借款獲償、對應擔保解除。",
+          "evidence": {
+            "documentId": "YS-20261127-02465-indonesia-close",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "completion",
+          "label": "股權出售及登記已完成",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "sale_cash",
+      "id": "HK-02465-20261022-pt-lbm-kinetiq",
+      "intervals": {
+        "announcementToPublication": 12
+      },
+      "mandates": [],
+      "mechanism": "Kinetiq已付3,192萬美元，取得並登記76%股權；LBM AP及LBM SG分別保留23.99%及0.01%。股權交割、回售權和股東貸款分列。",
+      "name": "龍蟠科技：向 Kinetiq 出售印尼 PT LBM 76% 股權",
+      "parties": {
+        "上市公司": "江蘇龍蟠科技集團股份有限公司",
+        "標的": "PT LBM Energi Baru（印尼磷酸鐵鋰正極材料項目）",
+        "買方": "Kinetiq Capital (SG) Pte. Ltd.",
+        "賣方": "LBM New Energy (AP) Pte. Ltd."
+      },
+      "processEvents": [
+        {
+          "date": "2026-12-31",
+          "detail": "11月27日公告未確認償還。",
+          "evidence": {
+            "documentId": "YS-20261103-02465-indonesia-circular",
+            "pages": [
+              84
+            ]
+          },
+          "kind": "repayment_due",
+          "label": "標的承諾年底前償還股東貸款",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-11-27",
+      "rules": [
+        {
+          "application": "回售權行使不由上市公司集團決定，規則按授出時視作行使計算；這宗主要交易分類來自回售權，股權出售單獨的最高適用比率不超過5%。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14.76(1)",
+          "evidence": {
+            "documentId": "YS-20261022-02465-indonesia-origin",
+            "pages": [
+              2
+            ]
+          },
+          "label": "上市規則 14.76(1)"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-27",
+        "eventKind": "completion",
+        "label": "股權出售及登記已完成",
+        "status": "closed"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "已付對價",
+          "currency": "USD",
+          "evidence": {
+            "documentId": "YS-20261127-02465-indonesia-close",
+            "pages": [
+              1
+            ]
+          },
+          "key": "sale_cash",
+          "label": "76%股權出售對價",
+          "precision": 2,
+          "unit": "money",
+          "value": 31920000
+        },
+        {
+          "approximate": false,
+          "basis": "交割後股權",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261127-02465-indonesia-close",
+            "pages": [
+              2
+            ]
+          },
+          "key": "post_issue_pct",
+          "label": "買方登記持股",
+          "precision": 2,
+          "unit": "percent",
+          "value": 76
+        },
+        {
+          "approximate": false,
+          "basis": "交割後股權",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261127-02465-indonesia-close",
+            "pages": [
+              2
+            ]
+          },
+          "key": "seller_retained",
+          "label": "LBM AP保留股權",
+          "precision": 2,
+          "unit": "percent",
+          "value": 23.99
+        },
+        {
+          "approximate": false,
+          "basis": "交割後股權",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261127-02465-indonesia-close",
+            "pages": [
+              2
+            ]
+          },
+          "key": "lbmsg_retained",
+          "label": "LBM SG保留股權",
+          "precision": 2,
+          "unit": "percent",
+          "value": 0.01
+        },
+        {
+          "approximate": false,
+          "basis": "按標的淨資產76%計，受該下限約束",
+          "currency": "USD",
+          "evidence": {
+            "documentId": "YS-20261022-02465-indonesia-origin",
+            "pages": [
+              12,
+              25
+            ]
+          },
+          "key": "put_floor",
+          "label": "回售價下限",
+          "precision": 2,
+          "unit": "money",
+          "value": 36000000
+        },
+        {
+          "approximate": false,
+          "basis": "相關銀行貸款擔保已解除",
+          "currency": "USD",
+          "evidence": {
+            "documentId": "YS-20261127-02465-indonesia-close",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "bank_debt_repaid",
+          "label": "標的已償銀行貸款",
+          "precision": 2,
+          "unit": "money",
+          "value": 34152600
+        },
+        {
+          "approximate": false,
+          "basis": "通函披露；交割公告未確認還款",
+          "currency": "USD",
+          "evidence": {
+            "documentId": "YS-20261103-02465-indonesia-circular",
+            "pages": [
+              31,
+              84
+            ]
+          },
+          "key": "shareholder_loan",
+          "label": "單列股東貸款本金",
+          "precision": 2,
+          "unit": "money",
+          "value": 55000000
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "龙蟠科技",
+        "寧德時代",
+        "宁德时代",
+        "CATL",
+        "Lopal Tech"
+      ],
+      "category": "continuing_connected",
+      "code": "02465",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "龍蟠科技集團",
+              "role": "listed"
+            },
+            {
+              "id": "p",
+              "name": "寧德時代集團",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "已修訂2026年度上限",
+          "title": "框架年度上限"
+        },
+        "annotations": [
+          {
+            "body": "須申報、公告及年度審核；豁免通函、獨立財務意見及股東批准。",
+            "tag": "①",
+            "title": "第14A.101條"
+          },
+          {
+            "body": "包括宁德时代、其附属公司及30%受控公司；公告明确不包括龙蟠时代。",
+            "tag": "②",
+            "title": "关连方范围"
+          }
+        ],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "龍蟠科技集團",
+              "role": "listed"
+            },
+            {
+              "id": "p",
+              "name": "寧德時代集團",
+              "role": "buyer"
+            }
+          ],
+          "title": "供應及採購雙方"
+        },
+        "caseArchetypeLabel": "持續關連交易",
+        "caseModalityShortLabel": "年度上限",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261116-02465-catl-purchases",
+            "label": "交易方向、上限及上市規則",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          {
+            "documentId": "YS-20261116-02465-catl-purchases",
+            "label": "关连交易对手方定义",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "龍蟠科技集團",
+            "headline": "龍蟠產品銷售",
+            "id": "product",
+            "kind": "asset",
+            "toLabel": "寧德時代集團"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 124,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "供應方",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"s\" data-ddk-bbox=\"43,112,151,124\"><rect x=\"43\" y=\"112\" width=\"151\" height=\"124\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"46.5\" y=\"115.5\" width=\"144\" height=\"117\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"54\" y=\"120\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"81\" y=\"131.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"54\" y=\"156.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">龍蟠科技集團</text><text x=\"54\" y=\"225\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">供應方</text></g>",
+              "title": "龍蟠科技集團",
+              "w": 151,
+              "x": 43,
+              "y": 112
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 124,
+              "id": "p",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "採購方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"p\" data-ddk-bbox=\"448,112,154,124\"><rect x=\"448\" y=\"112\" width=\"154\" height=\"124\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"449\" y=\"113\" width=\"3.5\" height=\"122\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"459\" y=\"120\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"477\" y=\"131.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"459\" y=\"156.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">寧德時代集團</text><text x=\"459\" y=\"225\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">採購方</text></g>",
+              "title": "寧德時代集團",
+              "w": 154,
+              "x": 448,
+              "y": 112
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "cap",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "原上限70億元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"cap\" data-ddk-bbox=\"730,82,292,75\"><rect x=\"730\" y=\"82\" width=\"292\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"731\" y=\"83\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"741\" y=\"90\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"768\" y=\"101.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"741\" y=\"126.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2026年上限90億元</text><text x=\"741\" y=\"146\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">原上限70億元</text></g>",
+              "title": "2026年上限90億元",
+              "w": 292,
+              "x": 730,
+              "y": 82
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "tail",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "creditor",
+              "subtitle": "公告日交易金額",
+              "svg": "<g class=\"ddk-svg-box is-role-creditor\" data-ddk-box=\"tail\" data-ddk-bbox=\"730,209,292,75\"><rect x=\"730\" y=\"209\" width=\"292\" height=\"75\" rx=\"4\" fill=\"#fffafa\" stroke=\"#e2bfc3\" stroke-width=\"1.1\" /><rect x=\"731\" y=\"210\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#881b25\" /><rect x=\"741\" y=\"217\" width=\"44\" height=\"16\" rx=\"2\" fill=\"#fdf2f2\" /><text x=\"763\" y=\"228.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#881b25\">债权人</text><text x=\"741\" y=\"253.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">截至11月16日61.04億元</text><text x=\"741\" y=\"273\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">公告日交易金額</text></g>",
+              "title": "截至11月16日61.04億元",
+              "w": 292,
+              "x": 730,
+              "y": 209
+            }
+          ],
+          "gateX": 658,
+          "height": 385,
+          "leftPanel": {
+            "h": 357,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "商品流向",
+          "outcomeBadge": "已修訂2026年度上限",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 357,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "人民幣年度上限",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "持續關連交易",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "product",
+              "kind": "asset",
+              "label": "龍蟠產品銷售",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  194,
+                  172
+                ],
+                [
+                  448,
+                  172
+                ]
+              ],
+              "pillRect": {
+                "h": 35,
+                "id": "product_pill",
+                "kind": "tx",
+                "text": "龍蟠產品銷售",
+                "w": 209,
+                "x": 217,
+                "y": 155
+              },
+              "step": "①",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"product\"><path d=\"M 194.0 172.0 L 441.0 172.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"194.0\" cy=\"172.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"448.0,172.0 439.5,176.4 439.5,167.6\" fill=\"#8a541a\" /><rect x=\"215\" y=\"153\" width=\"213\" height=\"39\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"217\" y=\"155\" width=\"209\" height=\"35\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><circle cx=\"230\" cy=\"172.5\" r=\"7.5\" fill=\"#8a541a\" /><text x=\"230\" y=\"175.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"242\" y=\"176.3\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#8a541a\">龍蟠產品銷售</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-01-15",
+          "evidence": {
+            "documentId": "YS-20260115-02465-catl-purchases-origin",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公布向寧德時代供貨框架",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-16",
+          "evidence": {
+            "documentId": "YS-20261116-02465-catl-purchases",
+            "pages": [
+              3
+            ]
+          },
+          "kind": "supplement",
+          "label": "已修訂2026年度上限",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "cap_2026",
+      "id": "HK-02465-20260115-catl-purchases-from-lopal",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "寧德時代集團採購龍蟠產品，於11月16日把2026年度上限由70億元提高至90億元；公告日已交易61.0422億元。",
+      "name": "龍蟠科技向寧德時代供貨：修訂2026年度上限",
+      "parties": {
+        "上市公司": "江蘇龍蟠科技集團股份有限公司",
+        "供應方": "龍蟠科技集團",
+        "採購方": "寧德時代集團"
+      },
+      "processEvents": [],
+      "progressDate": "2026-11-16",
+      "rules": [
+        {
+          "application": "附屬公司層面關連交易；須申報、公告及年度審核，豁免通函、獨立財務意見及股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A.101",
+          "evidence": {
+            "documentId": "YS-20261116-02465-catl-purchases",
+            "pages": [
+              2
+            ]
+          },
+          "label": "上市規則 14A.101"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-16",
+        "eventKind": "supplement",
+        "label": "已修訂2026年度上限",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "年度交易上限",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261116-02465-catl-purchases",
+            "pages": [
+              3
+            ]
+          },
+          "key": "cap_2026",
+          "label": "2026年修訂上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 9000000000
+        },
+        {
+          "approximate": false,
+          "basis": "修訂前年度交易上限",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261116-02465-catl-purchases",
+            "pages": [
+              3
+            ]
+          },
+          "key": "prior_cap_2026",
+          "label": "2026年原上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 7000000000
+        },
+        {
+          "approximate": true,
+          "basis": "2026年1月1日至11月16日，境内相关交易金额；并非全年金额。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261116-02465-catl-purchases",
+            "pages": [
+              3
+            ]
+          },
+          "key": "actual_ytd_2026",
+          "label": "截至11月16日交易金額",
+          "precision": 2,
+          "unit": "money",
+          "value": 6104220000
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "龙蟠科技",
+        "寧德時代",
+        "宁德时代",
+        "CATL",
+        "Lopal Tech"
+      ],
+      "category": "continuing_connected",
+      "code": "02465",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "寧德時代集團",
+              "role": "seller"
+            },
+            {
+              "id": "p",
+              "name": "龍蟠科技集團",
+              "role": "listed"
+            }
+          ],
+          "outcomeBadge": "新銷售框架已簽",
+          "title": "框架年度上限"
+        },
+        "annotations": [
+          {
+            "body": "須申報、公告及年度審核；豁免通函、獨立財務意見及股東批准。",
+            "tag": "①",
+            "title": "第14A.101條"
+          },
+          {
+            "body": "包括宁德时代、其附属公司及30%受控公司；公告明确不包括龙蟠时代。",
+            "tag": "②",
+            "title": "关连方范围"
+          }
+        ],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "寧德時代集團",
+              "role": "seller"
+            },
+            {
+              "id": "p",
+              "name": "龍蟠科技集團",
+              "role": "listed"
+            }
+          ],
+          "title": "供應及採購雙方"
+        },
+        "caseArchetypeLabel": "持續關連交易",
+        "caseModalityShortLabel": "年度上限",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261119-02465-catl-sales",
+            "label": "交易方向、上限及上市規則",
+            "pages": [
+              2,
+              3,
+              5,
+              7
+            ]
+          },
+          {
+            "documentId": "YS-20261119-02465-catl-sales",
+            "label": "关连交易对手方定义",
+            "pages": [
+              8
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "寧德時代集團",
+            "headline": "寧德時代產品供應",
+            "id": "product",
+            "kind": "asset",
+            "toLabel": "龍蟠科技集團"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 124,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "供應方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"43,112,151,124\"><rect x=\"43\" y=\"112\" width=\"151\" height=\"124\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"44\" y=\"113\" width=\"3.5\" height=\"122\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"54\" y=\"120\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"72\" y=\"131.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"54\" y=\"156.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">寧德時代集團</text><text x=\"54\" y=\"225\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">供應方</text></g>",
+              "title": "寧德時代集團",
+              "w": 151,
+              "x": 43,
+              "y": 112
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 124,
+              "id": "p",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "採購方",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"p\" data-ddk-bbox=\"448,112,154,124\"><rect x=\"448\" y=\"112\" width=\"154\" height=\"124\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"451.5\" y=\"115.5\" width=\"147\" height=\"117\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"459\" y=\"120\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"486\" y=\"131.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"459\" y=\"156.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">龍蟠科技集團</text><text x=\"459\" y=\"225\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">採購方</text></g>",
+              "title": "龍蟠科技集團",
+              "w": 154,
+              "x": 448,
+              "y": 112
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "cap",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "按年獨立計量",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"cap\" data-ddk-bbox=\"730,82,292,75\"><rect x=\"730\" y=\"82\" width=\"292\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"731\" y=\"83\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"741\" y=\"90\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"768\" y=\"101.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"741\" y=\"126.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2026年上限9億元</text><text x=\"741\" y=\"146\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">按年獨立計量</text></g>",
+              "title": "2026年上限9億元",
+              "w": 292,
+              "x": 730,
+              "y": 82
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "tail",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "creditor",
+              "subtitle": "框架年度上限",
+              "svg": "<g class=\"ddk-svg-box is-role-creditor\" data-ddk-box=\"tail\" data-ddk-bbox=\"730,209,292,75\"><rect x=\"730\" y=\"209\" width=\"292\" height=\"75\" rx=\"4\" fill=\"#fffafa\" stroke=\"#e2bfc3\" stroke-width=\"1.1\" /><rect x=\"731\" y=\"210\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#881b25\" /><rect x=\"741\" y=\"217\" width=\"44\" height=\"16\" rx=\"2\" fill=\"#fdf2f2\" /><text x=\"763\" y=\"228.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#881b25\">债权人</text><text x=\"741\" y=\"253.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2027及2028年各25億元</text><text x=\"741\" y=\"273\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">框架年度上限</text></g>",
+              "title": "2027及2028年各25億元",
+              "w": 292,
+              "x": 730,
+              "y": 209
+            }
+          ],
+          "gateX": 658,
+          "height": 385,
+          "leftPanel": {
+            "h": 357,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "商品流向",
+          "outcomeBadge": "新銷售框架已簽",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 357,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "人民幣年度上限",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "持續關連交易",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "product",
+              "kind": "asset",
+              "label": "寧德時代產品供應",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  194,
+                  172
+                ],
+                [
+                  448,
+                  172
+                ]
+              ],
+              "pillRect": {
+                "h": 35,
+                "id": "product_pill",
+                "kind": "tx",
+                "text": "寧德時代產品供應",
+                "w": 209,
+                "x": 217,
+                "y": 155
+              },
+              "step": "①",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"product\"><path d=\"M 194.0 172.0 L 441.0 172.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"194.0\" cy=\"172.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"448.0,172.0 439.5,176.4 439.5,167.6\" fill=\"#8a541a\" /><rect x=\"215\" y=\"153\" width=\"213\" height=\"39\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"217\" y=\"155\" width=\"209\" height=\"35\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><circle cx=\"230\" cy=\"172.5\" r=\"7.5\" fill=\"#8a541a\" /><text x=\"230\" y=\"175.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"242\" y=\"176.3\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#8a541a\">寧德時代產品供應</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-11-19",
+          "evidence": {
+            "documentId": "YS-20261119-02465-catl-sales",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "新銷售框架已簽",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "cap_2026",
+      "id": "HK-02465-20261119-catl-sales-to-lopal",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "龍蟠科技集團向寧德時代集團採購生產用產品，2026年度上限為9億元，2027和2028年度各25億元。",
+      "name": "龍蟠科技向寧德時代採購：新框架",
+      "parties": {
+        "上市公司": "江蘇龍蟠科技集團股份有限公司",
+        "供應方": "寧德時代集團",
+        "採購方": "龍蟠科技集團"
+      },
+      "processEvents": [],
+      "progressDate": "2026-11-19",
+      "rules": [
+        {
+          "application": "附屬公司層面關連交易；須申報、公告及年度審核，豁免通函、獨立財務意見及股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A.101",
+          "evidence": {
+            "documentId": "YS-20261119-02465-catl-sales",
+            "pages": [
+              7
+            ]
+          },
+          "label": "上市規則 14A.101"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-19",
+        "eventKind": "first_announcement",
+        "label": "新銷售框架已簽",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "年度交易上限",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261119-02465-catl-sales",
+            "pages": [
+              5
+            ]
+          },
+          "key": "cap_2026",
+          "label": "2026年採購上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 900000000
+        },
+        {
+          "approximate": false,
+          "basis": "年度交易上限",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261119-02465-catl-sales",
+            "pages": [
+              5
+            ]
+          },
+          "key": "cap_2027",
+          "label": "2027年採購上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 2500000000
+        },
+        {
+          "approximate": false,
+          "basis": "年度交易上限",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261119-02465-catl-sales",
+            "pages": [
+              5
+            ]
+          },
+          "key": "cap_2028",
+          "label": "2028年採購上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 2500000000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -128516,6 +129674,13 @@
       "id": "YS-20260114-a096bcba2522",
       "title": "联合公告：首次截止接纳及条件未成失效",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0114/2026011401121.pdf"
+    },
+    "YS-20260115-02465-catl-purchases-origin": {
+      "caseId": "HK-02465-20260115-catl-purchases-from-lopal",
+      "date": "2026-01-15",
+      "id": "YS-20260115-02465-catl-purchases-origin",
+      "title": "新寧德時代採購框架公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0115/2026011500725.pdf"
     },
     "YS-20260116-2026011601061": {
       "caseId": "HK-09666-20250428-broad-gongga-auction-and-cash-offer",
@@ -134014,6 +135179,13 @@
       "title": "阿尔法企业：供股章程（23日文件，22日刊发）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102200379.pdf"
     },
+    "YS-20261022-02465-indonesia-origin": {
+      "caseId": "HK-02465-20261022-pt-lbm-kinetiq",
+      "date": "2026-10-22",
+      "id": "YS-20261022-02465-indonesia-origin",
+      "title": "股權出售及買方回售權首公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102201502.pdf"
+    },
     "YS-20261022-02b345e12b37": {
       "caseId": "HK-03366-20260907-changshu-investment",
       "date": "2026-10-22",
@@ -134929,6 +136101,13 @@
       "publishedAt": "2026-11-03T16:43:00+08:00",
       "title": "綠色電能集團供股章程（日期：11月4日）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110301014.pdf"
+    },
+    "YS-20261103-02465-indonesia-circular": {
+      "caseId": "HK-02465-20261022-pt-lbm-kinetiq",
+      "date": "2026-11-03",
+      "id": "YS-20261103-02465-indonesia-circular",
+      "title": "股權出售、回售權及股東貸款通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110302489.pdf"
     },
     "YS-20261103-02565-h-placing": {
       "caseId": "HK-02565-20261103-pegbio-h-share-placing",
@@ -135955,6 +137134,13 @@
       "title": "东原仁知：延迟寄发通函",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111601389.pdf"
     },
+    "YS-20261116-02465-catl-purchases": {
+      "caseId": "HK-02465-20260115-catl-purchases-from-lopal",
+      "date": "2026-11-16",
+      "id": "YS-20261116-02465-catl-purchases",
+      "title": "龍蟠產品2026年度銷售上限修訂",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600061.pdf"
+    },
     "YS-20261116-10b014e1d637": {
       "caseId": "HK-01606-20261116-henan-kunlun-it-equipment",
       "date": "2026-11-16",
@@ -136325,6 +137511,13 @@
       "id": "YS-20261119-01723-2026111901017",
       "title": "修订预计供股时间表",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1119/2026111901017.pdf"
+    },
+    "YS-20261119-02465-catl-sales": {
+      "caseId": "HK-02465-20261119-catl-sales-to-lopal",
+      "date": "2026-11-19",
+      "id": "YS-20261119-02465-catl-sales",
+      "title": "新寧德時代銷售框架公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1119/2026111901287.pdf"
     },
     "YS-20261119-0479af281857": {
       "caseId": "HK-01606-20261119-guangdong-shuhuan-it-equipment",
@@ -137047,6 +138240,13 @@
       "publishedAt": "2026-11-25T18:37:00+08:00",
       "title": "康桥悦生活：延迟寄发通函",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112500968.pdf"
+    },
+    "YS-20261125-02465-indonesia-vote": {
+      "caseId": "HK-02465-20261022-pt-lbm-kinetiq",
+      "date": "2026-11-25",
+      "id": "YS-20261125-02465-indonesia-vote",
+      "title": "股東會投票結果",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112501397.pdf"
     },
     "YS-20261125-09882-egm-notice": {
       "caseId": "HK-09882-20261023-south-wing-purchases",
@@ -137937,6 +139137,14 @@
       "id": "YS-20261127-02128-lesso-machinery",
       "title": "持續關連交易公告：機械設備採購續期",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112701541.pdf"
+    },
+    "YS-20261127-02465-indonesia-close": {
+      "caseId": "HK-02465-20261022-pt-lbm-kinetiq",
+      "date": "2026-11-27",
+      "id": "YS-20261127-02465-indonesia-close",
+      "publishedAt": "2026-11-27T20:56:00+08:00",
+      "title": "出售付款和股權登記完成公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112701719.pdf"
     },
     "YS-20261127-03750-lochpine-lush": {
       "caseId": "HK-03750-20261127-lochpine-lush",
