@@ -126104,6 +126104,659 @@
           "value": 5586000
         }
       ]
+    },
+    {
+      "aliases": [
+        "永联丰",
+        "Best Linking",
+        "南榮機械",
+        "South Wing"
+      ],
+      "category": "continuing_connected",
+      "code": "09882",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "南榮機械",
+              "role": "seller"
+            },
+            {
+              "id": "p",
+              "name": "永聯豐",
+              "role": "listed"
+            }
+          ],
+          "outcomeBadge": "已刊通函 · 待獨立股東表決",
+          "title": "框架年度上限"
+        },
+        "annotations": [
+          {
+            "body": "須公告、申報、年度審核、刊發通函及取得獨立股東批准。",
+            "tag": "①",
+            "title": "第14A章"
+          }
+        ],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "南榮機械",
+              "role": "seller"
+            },
+            {
+              "id": "p",
+              "name": "永聯豐",
+              "role": "listed"
+            }
+          ],
+          "title": "供應及採購雙方"
+        },
+        "caseArchetypeLabel": "持續關連交易",
+        "caseModalityShortLabel": "年度上限",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261125-09882-purchase-circular",
+            "label": "交易方向、上限及上市規則",
+            "pages": [
+              1,
+              18,
+              19,
+              35
+            ]
+          },
+          {
+            "documentId": "YS-20261125-09882-egm-notice",
+            "label": "正式股東會通告",
+            "pages": [
+              1
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "南榮機械",
+            "headline": "機械及零部件供應",
+            "id": "product",
+            "kind": "asset",
+            "toLabel": "永聯豐"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 124,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "供應方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"43,112,151,124\"><rect x=\"43\" y=\"112\" width=\"151\" height=\"124\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"44\" y=\"113\" width=\"3.5\" height=\"122\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"54\" y=\"120\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"72\" y=\"131.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"54\" y=\"156.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">南榮機械</text><text x=\"54\" y=\"225\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">供應方</text></g>",
+              "title": "南榮機械",
+              "w": 151,
+              "x": 43,
+              "y": 112
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 124,
+              "id": "p",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "採購方",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"p\" data-ddk-bbox=\"448,112,154,124\"><rect x=\"448\" y=\"112\" width=\"154\" height=\"124\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"451.5\" y=\"115.5\" width=\"147\" height=\"117\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"459\" y=\"120\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"486\" y=\"131.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"459\" y=\"156.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">永聯豐</text><text x=\"459\" y=\"225\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">採購方</text></g>",
+              "title": "永聯豐",
+              "w": 154,
+              "x": 448,
+              "y": 112
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "cap",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "2027至2029年 · 各自適用",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"cap\" data-ddk-bbox=\"730,82,292,75\"><rect x=\"730\" y=\"82\" width=\"292\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"731\" y=\"83\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"741\" y=\"90\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"768\" y=\"101.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"741\" y=\"126.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">每年上限2,000萬港元</text><text x=\"741\" y=\"146\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">2027至2029年 · 各自適用</text></g>",
+              "title": "每年上限2,000萬港元",
+              "w": 292,
+              "x": 730,
+              "y": 82
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "tail",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "creditor",
+              "subtitle": "香港時間 11:00",
+              "svg": "<g class=\"ddk-svg-box is-role-creditor\" data-ddk-box=\"tail\" data-ddk-bbox=\"730,209,292,75\"><rect x=\"730\" y=\"209\" width=\"292\" height=\"75\" rx=\"4\" fill=\"#fffafa\" stroke=\"#e2bfc3\" stroke-width=\"1.1\" /><rect x=\"731\" y=\"210\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#881b25\" /><rect x=\"741\" y=\"217\" width=\"44\" height=\"16\" rx=\"2\" fill=\"#fdf2f2\" /><text x=\"763\" y=\"228.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#881b25\">债权人</text><text x=\"741\" y=\"253.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">12月11日擬獨立股東表決</text><text x=\"741\" y=\"273\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">香港時間 11:00</text></g>",
+              "title": "12月11日擬獨立股東表決",
+              "w": 292,
+              "x": 730,
+              "y": 209
+            }
+          ],
+          "gateX": 658,
+          "height": 385,
+          "leftPanel": {
+            "h": 357,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "商品流向",
+          "outcomeBadge": "已刊通函 · 待獨立股東表決",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 357,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "港元年度上限",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "持續關連交易",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "product",
+              "kind": "asset",
+              "label": "機械及零部件供應",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  194,
+                  172
+                ],
+                [
+                  448,
+                  172
+                ]
+              ],
+              "pillRect": {
+                "h": 35,
+                "id": "product_pill",
+                "kind": "tx",
+                "text": "機械及零部件供應",
+                "w": 209,
+                "x": 217,
+                "y": 155
+              },
+              "step": "①",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"product\"><path d=\"M 194.0 172.0 L 441.0 172.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"194.0\" cy=\"172.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"448.0,172.0 439.5,176.4 439.5,167.6\" fill=\"#8a541a\" /><rect x=\"215\" y=\"153\" width=\"213\" height=\"39\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"217\" y=\"155\" width=\"209\" height=\"35\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><circle cx=\"230\" cy=\"172.5\" r=\"7.5\" fill=\"#8a541a\" /><text x=\"230\" y=\"175.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"242\" y=\"176.3\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#8a541a\">機械及零部件供應</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-10-23",
+          "detail": "",
+          "evidence": {
+            "documentId": "YS-20261023-09882-purchase",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "簽續訂框架",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-25",
+          "detail": "",
+          "evidence": {
+            "documentId": "YS-20261125-09882-purchase-circular",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "publication",
+          "label": "採購框架通函于聯交所刊發",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "cap_2027",
+      "id": "HK-09882-20261023-south-wing-purchases",
+      "intervals": {
+        "announcementToPublication": 33
+      },
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261125-09882-purchase-circular",
+            "pages": [
+              19,
+              30
+            ]
+          },
+          "firm": "Lego Corporate Finance Limited",
+          "role": "IFA",
+          "service": "independent_financial_advice",
+          "side": "獨立董事委員會及獨立股東 · 採購框架"
+        }
+      ],
+      "mechanism": "南榮機械向永聯豐供應機械及零部件，2027至2029年每年上限2,000萬港元；12月11日擬交獨立股東表決。",
+      "name": "永聯豐向南榮機械採購：續訂框架",
+      "parties": {
+        "上市公司": "永聯豐控股有限公司",
+        "供應方": "南榮機械",
+        "採購方": "永聯豐"
+      },
+      "processEvents": [
+        {
+          "date": "2026-12-11",
+          "detail": "香港時間11:00。",
+          "evidence": {
+            "documentId": "YS-20261125-09882-egm-notice",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "vote",
+          "label": "獨立股東審議採購框架",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-11-25",
+      "rules": [
+        {
+          "application": "須公告、申報、年度審核、刊發通函及取得獨立股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261023-09882-purchase",
+            "pages": [
+              2
+            ]
+          },
+          "label": "上市規則 14A"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-25",
+        "eventKind": "publication",
+        "label": "已刊通函 · 待獨立股東表決",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "每年獨立計量",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261023-09882-purchase",
+            "pages": [
+              5
+            ]
+          },
+          "key": "cap_2027",
+          "label": "2027年度上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 20000000
+        },
+        {
+          "approximate": false,
+          "basis": "每年獨立計量",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261023-09882-purchase",
+            "pages": [
+              5
+            ]
+          },
+          "key": "cap_2028",
+          "label": "2028年度上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 20000000
+        },
+        {
+          "approximate": false,
+          "basis": "每年獨立計量",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261023-09882-purchase",
+            "pages": [
+              5
+            ]
+          },
+          "key": "cap_2029",
+          "label": "2029年度上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 20000000
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "永联丰",
+        "Best Linking",
+        "南榮機械",
+        "South Wing"
+      ],
+      "category": "continuing_connected",
+      "code": "09882",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "永聯豐",
+              "role": "listed"
+            },
+            {
+              "id": "p",
+              "name": "南榮機械",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "銷售框架已簽 · 豁免股東批准",
+          "title": "框架年度上限"
+        },
+        "annotations": [
+          {
+            "body": "須公告、申報及年度審核；適用比率低於5%且上限低於1,000萬港元，豁免通函、獨立財務意見及獨立股東批准。",
+            "tag": "①",
+            "title": "第14A章"
+          }
+        ],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "永聯豐",
+              "role": "listed"
+            },
+            {
+              "id": "p",
+              "name": "南榮機械",
+              "role": "buyer"
+            }
+          ],
+          "title": "供應及採購雙方"
+        },
+        "caseArchetypeLabel": "持續關連交易",
+        "caseModalityShortLabel": "年度上限",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261023-09882-sales",
+            "label": "交易方向、上限及上市規則",
+            "pages": [
+              2,
+              5,
+              7
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "永聯豐",
+            "headline": "機械零部件供應",
+            "id": "product",
+            "kind": "asset",
+            "toLabel": "南榮機械"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 124,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "供應方",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"s\" data-ddk-bbox=\"43,112,151,124\"><rect x=\"43\" y=\"112\" width=\"151\" height=\"124\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"46.5\" y=\"115.5\" width=\"144\" height=\"117\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"54\" y=\"120\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"81\" y=\"131.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"54\" y=\"156.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">永聯豐</text><text x=\"54\" y=\"225\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">供應方</text></g>",
+              "title": "永聯豐",
+              "w": 151,
+              "x": 43,
+              "y": 112
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 124,
+              "id": "p",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "採購方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"p\" data-ddk-bbox=\"448,112,154,124\"><rect x=\"448\" y=\"112\" width=\"154\" height=\"124\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"449\" y=\"113\" width=\"3.5\" height=\"122\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"459\" y=\"120\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"477\" y=\"131.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"459\" y=\"156.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">南榮機械</text><text x=\"459\" y=\"225\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">採購方</text></g>",
+              "title": "南榮機械",
+              "w": 154,
+              "x": 448,
+              "y": 112
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "cap",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "2027至2029年 · 各自適用",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"cap\" data-ddk-bbox=\"730,82,292,75\"><rect x=\"730\" y=\"82\" width=\"292\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"731\" y=\"83\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"741\" y=\"90\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"768\" y=\"101.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"741\" y=\"126.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">每年上限500萬港元</text><text x=\"741\" y=\"146\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">2027至2029年 · 各自適用</text></g>",
+              "title": "每年上限500萬港元",
+              "w": 292,
+              "x": 730,
+              "y": 82
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "tail",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "creditor",
+              "subtitle": "適用第14A章",
+              "svg": "<g class=\"ddk-svg-box is-role-creditor\" data-ddk-box=\"tail\" data-ddk-bbox=\"730,209,292,75\"><rect x=\"730\" y=\"209\" width=\"292\" height=\"75\" rx=\"4\" fill=\"#fffafa\" stroke=\"#e2bfc3\" stroke-width=\"1.1\" /><rect x=\"731\" y=\"210\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#881b25\" /><rect x=\"741\" y=\"217\" width=\"44\" height=\"16\" rx=\"2\" fill=\"#fdf2f2\" /><text x=\"763\" y=\"228.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#881b25\">债权人</text><text x=\"741\" y=\"253.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">豁免獨立股東批准</text><text x=\"741\" y=\"273\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">適用第14A章</text></g>",
+              "title": "豁免獨立股東批准",
+              "w": 292,
+              "x": 730,
+              "y": 209
+            }
+          ],
+          "gateX": 658,
+          "height": 385,
+          "leftPanel": {
+            "h": 357,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "商品流向",
+          "outcomeBadge": "銷售框架已簽 · 豁免股東批准",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 357,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "港元年度上限",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "持續關連交易",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "product",
+              "kind": "asset",
+              "label": "機械零部件供應",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  194,
+                  172
+                ],
+                [
+                  448,
+                  172
+                ]
+              ],
+              "pillRect": {
+                "h": 35,
+                "id": "product_pill",
+                "kind": "tx",
+                "text": "機械零部件供應",
+                "w": 209,
+                "x": 217,
+                "y": 155
+              },
+              "step": "①",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"product\"><path d=\"M 194.0 172.0 L 441.0 172.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"194.0\" cy=\"172.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"448.0,172.0 439.5,176.4 439.5,167.6\" fill=\"#8a541a\" /><rect x=\"215\" y=\"153\" width=\"213\" height=\"39\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"217\" y=\"155\" width=\"209\" height=\"35\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><circle cx=\"230\" cy=\"172.5\" r=\"7.5\" fill=\"#8a541a\" /><text x=\"230\" y=\"175.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"242\" y=\"176.3\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#8a541a\">機械零部件供應</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-10-23",
+          "detail": "",
+          "evidence": {
+            "documentId": "YS-20261023-09882-sales",
+            "pages": [
+              2,
+              5
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "簽續訂框架",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "cap_2027",
+      "id": "HK-09882-20261023-south-wing-sales",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "永聯豐向南榮機械供應機械零部件，2027至2029年每年上限500萬港元；豁免獨立股東批准。",
+      "name": "永聯豐向南榮機械供貨：續訂框架",
+      "parties": {
+        "上市公司": "永聯豐控股有限公司",
+        "供應方": "永聯豐",
+        "採購方": "南榮機械"
+      },
+      "processEvents": [],
+      "progressDate": "2026-10-23",
+      "rules": [
+        {
+          "application": "須公告、申報及年度審核；適用比率低於5%且上限低於1,000萬港元，豁免通函、獨立財務意見及獨立股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261023-09882-sales",
+            "pages": [
+              2
+            ]
+          },
+          "label": "上市規則 14A"
+        }
+      ],
+      "stage": {
+        "date": "2026-10-23",
+        "eventKind": "first_announcement",
+        "label": "銷售框架已簽 · 豁免股東批准",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "每年獨立計量",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261023-09882-sales",
+            "pages": [
+              7
+            ]
+          },
+          "key": "cap_2027",
+          "label": "2027年度上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 5000000
+        },
+        {
+          "approximate": false,
+          "basis": "每年獨立計量",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261023-09882-sales",
+            "pages": [
+              7
+            ]
+          },
+          "key": "cap_2028",
+          "label": "2028年度上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 5000000
+        },
+        {
+          "approximate": false,
+          "basis": "每年獨立計量",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261023-09882-sales",
+            "pages": [
+              7
+            ]
+          },
+          "key": "cap_2029",
+          "label": "2029年度上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 5000000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -132742,6 +133395,20 @@
       "title": "东原仁知：续签持续关连交易",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102300344.pdf"
     },
+    "YS-20261023-09882-purchase": {
+      "caseId": "HK-09882-20261023-south-wing-purchases",
+      "date": "2026-10-23",
+      "id": "YS-20261023-09882-purchase",
+      "title": "續訂南榮機械採購及銷售框架公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102300954.pdf"
+    },
+    "YS-20261023-09882-sales": {
+      "caseId": "HK-09882-20261023-south-wing-sales",
+      "date": "2026-10-23",
+      "id": "YS-20261023-09882-sales",
+      "title": "續訂南榮機械採購及銷售框架公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102300954.pdf"
+    },
     "YS-20261023-17670417628b": {
       "caseId": "HK-00272-20261023-foshan-land-resumption-supplementals",
       "date": "2026-10-23",
@@ -135604,6 +136271,21 @@
       "publishedAt": "2026-11-25T22:32:00+08:00",
       "title": "國銀金租：廣東普睿雲創計算機設備採購",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112501647.pdf"
+    },
+    "YS-20261125-09882-egm-notice": {
+      "caseId": "HK-09882-20261023-south-wing-purchases",
+      "date": "2026-11-25",
+      "id": "YS-20261125-09882-egm-notice",
+      "title": "永聯豐：股東特別大會通告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112500011.pdf"
+    },
+    "YS-20261125-09882-purchase-circular": {
+      "caseId": "HK-09882-20261023-south-wing-purchases",
+      "date": "2026-11-25",
+      "id": "YS-20261125-09882-purchase-circular",
+      "publishedAt": "2026-11-25T06:09:00+08:00",
+      "title": "南榮機械採購框架通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112500009.pdf"
     },
     "YS-20261125-17efa92d6684": {
       "caseId": "HK-00980-20261120-lianhua-asset-management-renewal",
