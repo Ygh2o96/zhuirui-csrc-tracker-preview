@@ -136088,6 +136088,429 @@
           "value": 5500000
         }
       ]
+    },
+    {
+      "aliases": [
+        "中国首控",
+        "首控集團",
+        "China First Capital Group",
+        "债务重组",
+        "債權人會議"
+      ],
+      "category": "debt_restructuring",
+      "code": "01269",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "中國首控集團",
+              "role": "listed"
+            },
+            {
+              "id": "b",
+              "name": "合資格債權人",
+              "role": "creditor"
+            }
+          ],
+          "outcomeBadge": "法院准許召開會議 · 待債權人表決",
+          "title": "會議及聆訊安排"
+        },
+        "annotations": [
+          {
+            "body": "12月3日法院准予召開會議；表決及批准聆訊均未發生。",
+            "tag": "①",
+            "title": "繼續推進的程序"
+          },
+          {
+            "body": "原協議按個別獲承認債權計算，最終對價及轉股條件以會議文件為準。",
+            "tag": "②",
+            "title": "原擬支付形式"
+          }
+        ],
+        "archetype": "debt_restructuring",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "中國首控集團",
+              "role": "listed"
+            },
+            {
+              "id": "b",
+              "name": "合資格債權人",
+              "role": "creditor"
+            }
+          ],
+          "title": "支持協議原擬清償結構"
+        },
+        "caseArchetypeLabel": "法院安排計劃",
+        "caseModalityShortLabel": "原擬現金及債轉股",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-01269-2026120301843",
+            "label": "法院准許召集",
+            "pages": [
+              1
+            ]
+          },
+          {
+            "documentId": "YS-20261120-01269-2026112000802",
+            "label": "批准聆訊排期",
+            "pages": [
+              1
+            ]
+          },
+          {
+            "documentId": "YS-20261023-01269-2026102301343",
+            "label": "清盤呈請另行排期",
+            "pages": [
+              1
+            ]
+          },
+          {
+            "documentId": "YS-20260105-01269-2026010500005",
+            "label": "重組支持協議原擬條款",
+            "pages": [
+              1,
+              2,
+              3,
+              15
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "中國首控集團",
+            "headline": "原擬：現金一次支付1%或五年分期1.5%",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "合資格債權人"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "中國首控集團",
+            "headline": "原擬：扣除現金支付後餘額按待定價格轉股",
+            "id": "shares",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "合資格債權人"
+          }
+        ],
+        "modality": "mixed",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "擬採用香港安排計劃",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"s\" data-ddk-bbox=\"36,126,163,127\"><rect x=\"36\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"39.5\" y=\"129.5\" width=\"156\" height=\"120\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"47\" y=\"134\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"74\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"47\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">中國首控集團</text><text x=\"47\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">擬採用香港安排計劃</text></g>",
+              "title": "中國首控集團",
+              "w": 163,
+              "x": 36,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "creditor",
+              "subtitle": "會議表決尚未進行",
+              "svg": "<g class=\"ddk-svg-box is-role-creditor\" data-ddk-box=\"b\" data-ddk-bbox=\"444,126,163,127\"><rect x=\"444\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#fffafa\" stroke=\"#e2bfc3\" stroke-width=\"1.1\" /><rect x=\"445\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#881b25\" /><rect x=\"455\" y=\"134\" width=\"44\" height=\"16\" rx=\"2\" fill=\"#fdf2f2\" /><text x=\"477\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#881b25\">债权人</text><text x=\"455\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">合資格債權人</text><text x=\"455\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">會議表決尚未進行</text></g>",
+              "title": "合資格債權人",
+              "w": 163,
+              "x": 444,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "m",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "擬召開債權人會議",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"m\" data-ddk-bbox=\"729,68,288,76\"><rect x=\"729\" y=\"68\" width=\"288\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"69\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"76\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"87.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"112.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2027年1月11日</text><text x=\"740\" y=\"133\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">擬召開債權人會議</text></g>",
+              "title": "2027年1月11日",
+              "w": 288,
+              "x": 729,
+              "y": 68
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "h",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "計劃批准聆訊",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"h\" data-ddk-bbox=\"729,172,288,76\"><rect x=\"729\" y=\"172\" width=\"288\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"173\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"180\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"191.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"216.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2027年1月29日 10:00</text><text x=\"740\" y=\"237\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">計劃批准聆訊</text></g>",
+              "title": "2027年1月29日 10:00",
+              "w": 288,
+              "x": 729,
+              "y": 172
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "p",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "另行處理清盤呈請",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"p\" data-ddk-bbox=\"729,276,288,76\"><rect x=\"729\" y=\"276\" width=\"288\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"277\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"284\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"295.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"320.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2027年2月1日 09:30</text><text x=\"740\" y=\"341\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">另行處理清盤呈請</text></g>",
+              "title": "2027年2月1日 09:30",
+              "w": 288,
+              "x": 729,
+              "y": 276
+            }
+          ],
+          "gateX": 658,
+          "height": 430,
+          "leftPanel": {
+            "h": 402,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "支持協議原擬清償結構",
+          "outcomeBadge": "法院准許召開會議 · 待債權人表決",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 402,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "法院程序（香港時間）",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "准許召開會議",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "原擬：1%一次／1.5%分期",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  199,
+                  155
+                ],
+                [
+                  444,
+                  155
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "原擬：1%一次／1.5%分期",
+                "w": 195,
+                "x": 225,
+                "y": 140
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 199.0 155.0 L 437.0 155.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"199.0\" cy=\"155.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"444.0,155.0 435.5,159.4 435.5,150.6\" fill=\"#0d654d\" /><rect x=\"223\" y=\"138\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"140\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"158.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">原擬：1%一次／1.5%分期</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "shares",
+              "kind": "shares",
+              "label": "原擬：扣現金後餘額轉股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  199,
+                  220
+                ],
+                [
+                  444,
+                  220
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "shares_pill",
+                "kind": "tx",
+                "text": "原擬：扣現金後餘額轉股",
+                "w": 195,
+                "x": 225,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"shares\"><path d=\"M 199.0 220.0 L 437.0 220.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"199.0\" cy=\"220.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"444.0,220.0 435.5,224.4 435.5,215.6\" fill=\"#1c3d6e\" /><rect x=\"223\" y=\"203\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"205\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"223.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">原擬：扣現金後餘額轉股</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-01-05",
+          "detail": "協議於1月2日收市後簽署；港交所於1月5日刊發。",
+          "evidence": {
+            "documentId": "YS-20260105-01269-2026010500005",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "首次刊發重組支持協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "initial_cash_lump",
+      "id": "HK-01269-20260105-debt-scheme",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "香港高等法院於12月3日准許中國首控於2027年1月11日召開債權人會議。1月29日上午10時另排期聆訊是否批准計劃，清盤呈請則另排2月1日上午9時30分。1月披露的支持協議原擬以小比例現金及餘額轉股處理合資格債權，最終條件待會議文件。",
+      "name": "中國首控集團：擬議債務重組安排計劃",
+      "parties": {
+        "債務人": "中國首控集團有限公司",
+        "擬議計劃": "合資格債權人按計劃協議及法院指示表決",
+        "支持協議對手": "初始參與債權人"
+      },
+      "processEvents": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-01269-2026120301843",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "court_order",
+          "label": "高等法院准許召開債權人會議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2027-01-11",
+          "detail": "時間及會議細節待另行公布。",
+          "evidence": {
+            "documentId": "YS-20261203-01269-2026120301843",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "creditor_meeting",
+          "label": "擬召開債權人會議",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2027-01-29",
+          "evidence": {
+            "documentId": "YS-20261120-01269-2026112000802",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "court_hearing",
+          "label": "計劃批准聆訊（10:00）",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2027-02-01",
+          "detail": "獨立於計劃批准聆訊。",
+          "evidence": {
+            "documentId": "YS-20261023-01269-2026102301343",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "court_hearing",
+          "label": "清盤呈請聆訊（09:30）",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "以安排計劃實施債務重組；法院准予召集會議，仍待債權人表決及法院批准。",
+          "classificationStatus": "applied",
+          "code": "CO:673/674",
+          "evidence": {
+            "documentId": "YS-20260105-01269-2026010500005",
+            "pages": [
+              15
+            ]
+          },
+          "label": "香港《公司條例》第673、674條"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "court_order",
+        "label": "法院准許召開會議 · 待債權人表決",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "按個別合資格債權的未償本金及應計利息計；待最終計劃文件。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20260105-01269-2026010500005",
+            "pages": [
+              3
+            ]
+          },
+          "key": "initial_cash_lump",
+          "label": "原方案現金選項：一次支付",
+          "precision": 2,
+          "unit": "percent",
+          "value": 1
+        },
+        {
+          "approximate": false,
+          "basis": "按個別合資格債權的未償本金及應計利息計，分五期等額按年支付；屬1月披露方案。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20260105-01269-2026010500005",
+            "pages": [
+              3
+            ]
+          },
+          "key": "initial_cash_installments",
+          "label": "原方案現金選項：五年分期",
+          "precision": 2,
+          "unit": "percent",
+          "value": 1.5
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -136983,6 +137406,13 @@
       "title": "顾问意见、回函或估值",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0102/2026010200061.pdf"
     },
+    "YS-20260105-01269-2026010500005": {
+      "caseId": "HK-01269-20260105-debt-scheme",
+      "date": "2026-01-05",
+      "id": "YS-20260105-01269-2026010500005",
+      "title": "中國首控：訂立重組支持協議",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0105/2026010500005.pdf"
+    },
     "YS-20260105-d621090f4260": {
       "caseId": "HK-00223-20250514-china-innovation-partial-lapsed",
       "date": "2026-01-05",
@@ -137406,6 +137836,13 @@
       "publishedAt": "2026-01-30T18:14:00+08:00",
       "title": "公告确认已交割",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013001142.pdf"
+    },
+    "YS-20260202-01269-2026020202788": {
+      "caseId": "HK-01269-20260105-debt-scheme",
+      "date": "2026-02-02",
+      "id": "YS-20260202-01269-2026020202788",
+      "title": "中國首控：補充披露重組支持協議",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0202/2026020202788.pdf"
     },
     "YS-20260202-5e157ce7514b": {
       "caseId": "HK-01280-20260202-yinrui-disposal",
@@ -142773,6 +143210,13 @@
       "title": "中國誠通發展：華電山西五項設備售後回租",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102201490.pdf"
     },
+    "YS-20261023-01269-2026102301343": {
+      "caseId": "HK-01269-20260105-debt-scheme",
+      "date": "2026-10-23",
+      "id": "YS-20261023-01269-2026102301343",
+      "title": "中國首控：清盤呈請及安排計劃進展",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102301343.pdf"
+    },
     "YS-20261023-01440-circle-time": {
       "caseId": "HK-01440-20261023-circle-time-disposal",
       "date": "2026-10-23",
@@ -145213,6 +145657,13 @@
       "title": "延期寄发通函",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1120/2026112001747.pdf"
     },
+    "YS-20261120-01269-2026112000802": {
+      "caseId": "HK-01269-20260105-debt-scheme",
+      "date": "2026-11-20",
+      "id": "YS-20261120-01269-2026112000802",
+      "title": "中國首控：高等法院排期",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1120/2026112000802.pdf"
+    },
     "YS-20261120-09863-2026112000956": {
       "caseId": "HK-09863-20261120-opel-c-suv-development",
       "date": "2026-11-20",
@@ -147552,6 +148003,13 @@
       "id": "YS-20261203-01122-2026120302209",
       "title": "庆铃模具减资通函及股东大会通知（封面日期 12 月 4 日）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302209.pdf"
+    },
+    "YS-20261203-01269-2026120301843": {
+      "caseId": "HK-01269-20260105-debt-scheme",
+      "date": "2026-12-03",
+      "id": "YS-20261203-01269-2026120301843",
+      "title": "中國首控：高等法院准許召開債權人會議",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301843.pdf"
     },
     "YS-20261203-01705-2026120202265": {
       "caseId": "HK-01705-20261029-time-innovation",
