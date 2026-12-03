@@ -133923,6 +133923,597 @@
           "value": 19.99
         }
       ]
+    },
+    {
+      "aliases": [
+        "沧港铁路",
+        "Canggang Railway",
+        "河北沧州交控",
+        "建银国际",
+        "新百利",
+        "清洗豁免"
+      ],
+      "category": "connected",
+      "code": "02169",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "河北滄州交控",
+              "role": "buyer"
+            },
+            {
+              "id": "i",
+              "name": "滄港鐵路",
+              "role": "listed"
+            }
+          ],
+          "outcomeBadge": "通函已寄發 · 待獨立股東表決",
+          "title": "持股及表決"
+        },
+        "annotations": [
+          {
+            "body": "認購須獲超過50%獨立票，豁免須至少75%；豁免另須執行人員授予。",
+            "tag": "①",
+            "title": "兩個表決門檻"
+          },
+          {
+            "body": "包括新股上市批准和境外投資手續。通函披露貸款人及出租人同意或豁免已取得。",
+            "tag": "②",
+            "title": "其餘交割條件"
+          }
+        ],
+        "archetype": "connected_whitewash",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "河北滄州交控",
+              "role": "buyer"
+            },
+            {
+              "id": "i",
+              "name": "滄港鐵路",
+              "role": "listed"
+            }
+          ],
+          "title": "現有股東認購"
+        },
+        "caseArchetypeLabel": "特別授權新股認購及清洗豁免",
+        "caseModalityShortLabel": "現金認購",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "label": "對價、持股、清洗豁免及交割條件",
+            "pages": [
+              8,
+              12,
+              13,
+              21,
+              22
+            ]
+          },
+          {
+            "documentId": "YS-20261203-02169-2026120301630",
+            "label": "寄發及獨立表決",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "河北滄州交控",
+            "headline": "擬付現金總額3.0039億港元",
+            "id": "subscription",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "滄港鐵路"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "滄港鐵路",
+            "headline": "擬發行6億股 · 每股0.50065港元",
+            "id": "issue",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "河北滄州交控"
+          }
+        ],
+        "modality": "cash",
+        "stageDate": "2026-12-03",
+        "stageLabel": "通函已寄發 · 待獨立股東表決",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 130,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "現有股東 · 擬認購",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"s\" data-ddk-bbox=\"38,125,157,130\"><rect x=\"38\" y=\"125\" width=\"157\" height=\"130\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"39\" y=\"126\" width=\"3.5\" height=\"128\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"49\" y=\"133\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"67\" y=\"144.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"49\" y=\"169.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">河北滄州交控</text><text x=\"49\" y=\"244\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">現有股東 · 擬認購</text></g>",
+              "title": "河北滄州交控",
+              "w": 157,
+              "x": 38,
+              "y": 125
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 130,
+              "id": "i",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "擬發行新股",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"i\" data-ddk-bbox=\"445,125,160,130\"><rect x=\"445\" y=\"125\" width=\"160\" height=\"130\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"448.5\" y=\"128.5\" width=\"153\" height=\"123\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"456\" y=\"133\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"483\" y=\"144.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"456\" y=\"169.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">滄港鐵路</text><text x=\"456\" y=\"244\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">擬發行新股</text></g>",
+              "title": "滄港鐵路",
+              "w": 160,
+              "x": 445,
+              "y": 125
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 68,
+              "id": "stake",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "buyer",
+              "subtitle": "僅認購方，未計京海集團",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"stake\" data-ddk-bbox=\"726,64,304,68\"><rect x=\"726\" y=\"64\" width=\"304\" height=\"68\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"727\" y=\"65\" width=\"3.5\" height=\"66\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"737\" y=\"79\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"755\" y=\"90.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"781\" y=\"91.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">認購方 28.98% → 38.25%</text><text x=\"737\" y=\"117\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">僅認購方，未計京海集團</text></g>",
+              "title": "認購方 28.98% → 38.25%",
+              "w": 304,
+              "x": 726,
+              "y": 64
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 68,
+              "id": "concert",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "public",
+              "subtitle": "包括京海集團",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"concert\" data-ddk-bbox=\"726,159,304,68\"><rect x=\"726\" y=\"159\" width=\"304\" height=\"68\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"727\" y=\"160\" width=\"3.5\" height=\"66\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"737\" y=\"174\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"764\" y=\"185.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"799\" y=\"186.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">推定一致行動 69.32% → 73.32%</text><text x=\"737\" y=\"212\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">包括京海集團</text></g>",
+              "title": "推定一致行動 69.32% → 73.32%",
+              "w": 304,
+              "x": 726,
+              "y": 159
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "vote",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "獨立表決 · 尚待授予清洗豁免",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"vote\" data-ddk-bbox=\"726,256,304,76\"><rect x=\"726\" y=\"256\" width=\"304\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"727\" y=\"257\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"737\" y=\"264\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"764\" y=\"275.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"737\" y=\"300.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">12 月 23 日 10:00</text><text x=\"737\" y=\"321\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">獨立表決 · 尚待授予清洗豁免</text></g>",
+              "title": "12 月 23 日 10:00",
+              "w": 304,
+              "x": 726,
+              "y": 256
+            }
+          ],
+          "gateX": 658,
+          "height": 458,
+          "leftPanel": {
+            "h": 430,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "擬認購與新股發行",
+          "outcomeBadge": "通函已寄發 · 待獨立股東表決",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 430,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "完成情景與表決",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "待獨立表決",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "subscription",
+              "kind": "cash",
+              "label": "現金認購3.0039億港元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  195,
+                  159
+                ],
+                [
+                  445,
+                  159
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "subscription_pill",
+                "kind": "tx",
+                "text": "現金認購3.0039億港元",
+                "w": 192,
+                "x": 224,
+                "y": 144
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"subscription\"><path d=\"M 195.0 159.0 L 438.0 159.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"195.0\" cy=\"159.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"445.0,159.0 436.5,163.4 436.5,154.6\" fill=\"#0d654d\" /><rect x=\"222\" y=\"142\" width=\"196\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"224\" y=\"144\" width=\"192\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"320\" y=\"162.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">現金認購3.0039億港元</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "issue",
+              "kind": "shares",
+              "label": "擬發行6億股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  445,
+                  221
+                ],
+                [
+                  195,
+                  221
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "issue_pill",
+                "kind": "tx",
+                "text": "擬發行6億股",
+                "w": 192,
+                "x": 224,
+                "y": 206
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"issue\"><path d=\"M 445.0 221.0 L 202.0 221.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"445.0\" cy=\"221.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"195.0,221.0 203.5,216.6 203.5,225.4\" fill=\"#1c3d6e\" /><rect x=\"222\" y=\"204\" width=\"196\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"224\" y=\"206\" width=\"192\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"320\" y=\"224.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">擬發行6億股</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-09-29",
+          "detail": "擬按特別授權發行6億股；申請清洗豁免。",
+          "evidence": {
+            "documentId": "YS-20260929-02169-2026092901905",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公告有條件認購協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "detail": "接續安排獨立股東表決，尚未完成。",
+          "evidence": {
+            "documentId": "YS-20261203-02169-2026120301630",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "dispatch",
+          "label": "寄發認購及清洗豁免通函",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-23",
+          "detail": "北京／香港時間；認購須超過50%獨立票，清洗豁免須至少75%獨立票。",
+          "evidence": {
+            "documentId": "YS-20261203-02169-2026120301630",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "vote",
+          "label": "股東特別大會 · 12月23日10:00",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "subscription_gross",
+      "id": "HK-02169-20260929-canggang-subscription-whitewash",
+      "intervals": {
+        "announcementToDispatch": 65
+      },
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              1,
+              96
+            ]
+          },
+          "firm": "CCB International Capital Limited",
+          "role": "FA",
+          "service": "subscription_advice",
+          "side": "認購方河北滄州交控"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              29,
+              56
+            ]
+          },
+          "firm": "Somerley Capital Limited",
+          "role": "IFA",
+          "service": "whitewash_ifa_opinion",
+          "side": "兩個獨立董事委員會及獨立股東",
+          "signatories": [
+            "Calvin Leung"
+          ],
+          "signatureEvidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              56
+            ]
+          }
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              61,
+              65,
+              66,
+              95
+            ]
+          },
+          "firm": "Peak Vision Appraisals Limited",
+          "role": "Valuer",
+          "service": "property_valuation",
+          "side": "發行人旗下位於中國的五組物業",
+          "signatories": [
+            "Nick C. L. Kung"
+          ],
+          "signatureEvidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              65
+            ]
+          }
+        }
+      ],
+      "mechanism": "河北滄州交控擬以每股0.50065港元認購6億股，總額3.0039億港元。若完成，認購方持股由28.98%升至38.25%；連同被推定一致行動的京海集團，合計由69.32%升至73.32%。通函12月3日寄發，12月23日獨立股東表決；交易須獲授清洗豁免。",
+      "name": "滄港鐵路：河北滄州交控認購與清洗豁免",
+      "parties": {
+        "推定一致行動人士": "京海集團",
+        "發行人": "滄港鐵路有限公司",
+        "認購人": "河北滄州交控集團有限責任公司（或指定全資附屬公司）",
+        "認購人財務顧問": "CCB International Capital Limited（建銀國際）"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "與現有主要股東的關連認購；須獨立股東批准並授予特別授權。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              8,
+              12,
+              24
+            ]
+          },
+          "label": "上市規則第14A章"
+        },
+        {
+          "application": "若增持而未獲清洗豁免，會觸發要約義務；本項認購在未獲授豁免時不會進行。",
+          "classificationStatus": "conditional",
+          "code": "TC:26.1",
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              22
+            ]
+          },
+          "label": "收購守則第26.1條"
+        },
+        {
+          "application": "執行人員表示有意授予豁免，尚未授予；豁免須獨立股東票至少75%，認購須超過50%。",
+          "classificationStatus": "proposed",
+          "code": "TC:26",
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              22
+            ]
+          },
+          "label": "收購守則第26條豁免註釋1"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "dispatch",
+        "label": "通函已寄發 · 待獨立股東表決",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "按6億股乘每股0.50065港元計算。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              8
+            ]
+          },
+          "key": "subscription_gross",
+          "label": "擬認購總額",
+          "precision": 2,
+          "unit": "money",
+          "value": 300390000
+        },
+        {
+          "approximate": true,
+          "basis": "扣除專業費用及相關開支，未實收。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              19
+            ]
+          },
+          "key": "subscription_net",
+          "label": "扣費後估計所得款",
+          "precision": 1,
+          "unit": "money",
+          "value": 299200000
+        },
+        {
+          "approximate": false,
+          "basis": "有條件認購協議；現金。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              8
+            ]
+          },
+          "key": "subscription_price",
+          "label": "每股認購價",
+          "precision": 5,
+          "unit": "per_share",
+          "value": 0.50065
+        },
+        {
+          "approximate": false,
+          "basis": "特別授權下發行，待批准。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              8
+            ]
+          },
+          "key": "subscription_shares",
+          "label": "擬發行新股",
+          "precision": 0,
+          "unit": "shares",
+          "value": 600000000
+        },
+        {
+          "approximate": true,
+          "basis": "僅認購方，不含京海。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              21
+            ]
+          },
+          "key": "subscriber_before",
+          "label": "認購方現持股",
+          "precision": 2,
+          "unit": "percent",
+          "value": 28.98
+        },
+        {
+          "approximate": true,
+          "basis": "完成情景，含指定全資附屬公司（如有）。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              21
+            ]
+          },
+          "key": "subscriber_after",
+          "label": "認購方完成後擬持股",
+          "precision": 2,
+          "unit": "percent",
+          "value": 38.25
+        },
+        {
+          "approximate": true,
+          "basis": "京海集團及認購方兩者合計。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              21
+            ]
+          },
+          "key": "concert_before",
+          "label": "推定一致行動合計現持股",
+          "precision": 2,
+          "unit": "percent",
+          "value": 69.32
+        },
+        {
+          "approximate": true,
+          "basis": "擴大後股本為分母。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              21
+            ]
+          },
+          "key": "concert_after",
+          "label": "推定一致行動合計擬持股",
+          "precision": 2,
+          "unit": "percent",
+          "value": 73.32
+        },
+        {
+          "approximate": false,
+          "basis": "估值基準日為2026年10月15日；附錄估值，非認購對價。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02169-sfc-whitewash-circular",
+            "pages": [
+              61,
+              66
+            ]
+          },
+          "key": "property_appraisal",
+          "label": "五組物業估值",
+          "precision": 1,
+          "unit": "money",
+          "value": 620500000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -139657,6 +140248,13 @@
       "title": "建議一供四、變更每手股數及暫停過戶",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092901917.pdf"
     },
+    "YS-20260929-02169-2026092901905": {
+      "caseId": "HK-02169-20260929-canggang-subscription-whitewash",
+      "date": "2026-09-29",
+      "id": "YS-20260929-02169-2026092901905",
+      "title": "滄港鐵路：認購協議及清洗豁免申請",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092901905.pdf"
+    },
     "YS-20260929-04f513d95fa6": {
       "caseId": "HK-00126-20260929-facility-financial-assistance",
       "date": "2026-09-29",
@@ -145366,6 +145964,20 @@
       "id": "YS-20261203-01705-quam-signed",
       "title": "賓仕國際：Quam Capital 獨立財務意見",
       "url": "https://www.sfc.hk/sfc/services/dod/DIDoc?DocRef=0d67c56f9db647b2984ce03b2a6bf8ba"
+    },
+    "YS-20261203-02169-2026120301630": {
+      "caseId": "HK-02169-20260929-canggang-subscription-whitewash",
+      "date": "2026-12-03",
+      "id": "YS-20261203-02169-2026120301630",
+      "title": "滄港鐵路：寄發認購及清洗豁免通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301630.pdf"
+    },
+    "YS-20261203-02169-sfc-whitewash-circular": {
+      "caseId": "HK-02169-20260929-canggang-subscription-whitewash",
+      "date": "2026-12-03",
+      "id": "YS-20261203-02169-sfc-whitewash-circular",
+      "title": "滄港鐵路：認購及清洗豁免通函及股東會通告",
+      "url": "https://www.sfc.hk/sfc/services/dod/DIDoc?DocRef=44d5ce728d6e4be2afc9f6d08f320f4f"
     },
     "YS-20261203-02205-value-added-services": {
       "caseId": "HK-02205-20261102-value-added-services",
