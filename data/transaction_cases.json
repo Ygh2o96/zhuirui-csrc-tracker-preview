@@ -123715,6 +123715,825 @@
           "value": 700000000
         }
       ]
+    },
+    {
+      "aliases": [
+        "舒兰嘉盈供热",
+        "Shulan Jiaying Heating",
+        "Greengold Leasing",
+        "售后回租"
+      ],
+      "category": "disclosable",
+      "code": "00132",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "r",
+              "name": "回租期与偿还频率",
+              "role": "target"
+            },
+            {
+              "id": "rep",
+              "name": "租期结清后回购",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "协议已签 · 租期从付款日起",
+          "title": "付款后原承租人继续使用"
+        },
+        "annotations": [
+          {
+            "body": "两名保证人分别质押其所持承租人95%和5%股权；承租人另质押供热应收款及特许经营等相关权利。",
+            "tag": "①",
+            "title": "担保与质押"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "舒兰嘉盈供热",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "广东绿金租赁",
+              "role": "buyer"
+            }
+          ],
+          "title": "合同项下设备转让"
+        },
+        "caseArchetypeLabel": "设备售后回租",
+        "caseModalityShortLabel": "融资本金与租息分列",
+        "compactSummary": "回租7年 · 本金人民币4,000万元 · 租期从付款日起",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-00132-2026120301793",
+            "label": "交易公告",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "舒兰嘉盈供热",
+            "headline": "拟转让吉林市供热设备及设施",
+            "id": "asset",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "广东绿金租赁"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "广东绿金租赁",
+            "headline": "拟付人民币4,000万元",
+            "id": "price",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "舒兰嘉盈供热"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "设备转让方／承租人",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"36,142,181,109\"><rect x=\"36\" y=\"142\" width=\"181\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"47\" y=\"150\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"65\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"47\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">舒兰嘉盈供热</text><text x=\"47\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">设备转让方／承租人</text></g>",
+              "title": "舒兰嘉盈供热",
+              "w": 181,
+              "x": 36,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "受让方／出租人",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"429,142,188,109\"><rect x=\"429\" y=\"142\" width=\"188\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"430\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"440\" y=\"150\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"458\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"440\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">广东绿金租赁</text><text x=\"440\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">受让方／出租人</text></g>",
+              "title": "广东绿金租赁",
+              "w": 188,
+              "x": 429,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "按季偿还本息 · 合计约人民币5,290万元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"r\" data-ddk-bbox=\"745,72,250,75\"><rect x=\"745\" y=\"72\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"73\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"80\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"91.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">回租7年</text><text x=\"756\" y=\"136\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">按季偿还本息 · 合计约人民币5,290万元</text></g>",
+              "title": "回租7年",
+              "w": 250,
+              "x": 745,
+              "y": 72
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "rep",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "名义回购价人民币100元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"rep\" data-ddk-bbox=\"745,241,250,75\"><rect x=\"745\" y=\"241\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"242\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"249\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"260.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"285.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">租期结清后回购</text><text x=\"756\" y=\"305\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">名义回购价人民币100元</text></g>",
+              "title": "租期结清后回购",
+              "w": 250,
+              "x": 745,
+              "y": 241
+            }
+          ],
+          "gateX": 658,
+          "height": 392,
+          "leftPanel": {
+            "h": 364,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "合同项下设备转让",
+          "outcomeBadge": "协议已签 · 租期从付款日起",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 364,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "付款后原承租人继续使用",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "设备款支付后",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "asset",
+              "kind": "asset",
+              "label": "拟转移设备所有权",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  217,
+                  167
+                ],
+                [
+                  429,
+                  167
+                ]
+              ],
+              "pillRect": {
+                "h": 39,
+                "id": "asset_pill",
+                "kind": "tx",
+                "text": "拟转移设备所有权",
+                "w": 160,
+                "x": 243,
+                "y": 147
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"asset\"><path d=\"M 217.0 167.0 L 422.0 167.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"217.0\" cy=\"167.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"429.0,167.0 420.5,171.4 420.5,162.6\" fill=\"#8a541a\" /><rect x=\"241\" y=\"145\" width=\"164\" height=\"43\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"243\" y=\"147\" width=\"160\" height=\"39\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"323\" y=\"170.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">拟转移设备所有权</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "price",
+              "kind": "cash",
+              "label": "拟付人民币4,000万元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  429,
+                  221
+                ],
+                [
+                  217,
+                  221
+                ]
+              ],
+              "pillRect": {
+                "h": 33,
+                "id": "price_pill",
+                "kind": "tx",
+                "text": "拟付人民币4,000万元",
+                "w": 185,
+                "x": 231,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"price\"><path d=\"M 429.0 221.0 L 224.0 221.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"429.0\" cy=\"221.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"217.0,221.0 225.5,216.6 225.5,225.4\" fill=\"#0d654d\" /><rect x=\"229\" y=\"203\" width=\"189\" height=\"37\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"231\" y=\"205\" width=\"185\" height=\"33\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"225.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">拟付人民币4,000万元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301793",
+            "pages": [
+              1,
+              2,
+              4,
+              5
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露签订售后回租协议",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "lease_principal",
+      "id": "HK-00132-20261203-shulan-heat-leaseback",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "广东绿金拟以人民币4,000万元受让吉林市供热设备及设施，付款后向原承租方回租7年，按季偿还本息。本息及相关费用合计约人民币5,290万元。协议已签，待完成适用上市规则程序及支付转让款。",
+      "name": "兴业控股：舒兰供热设备售后回租",
+      "parties": {
+        "上市公司": "兴业控股有限公司",
+        "出租及受让方": "广东绿金融资租赁有限公司",
+        "承租及转让方": "舒兰市嘉盈供热有限责任公司",
+        "担保方": "赵德彪、王莹",
+        "标的": "吉林市供热设备及设施"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "一项适用百分比率超过5%，全部低于25%。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301793",
+            "pages": [
+              1,
+              4
+            ]
+          },
+          "label": "上市规则第14章 · 须予披露交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "协议已签 · 租期自付款起算",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "受让方以现金支付，约定在签署日起12个月内支付；不是公告确认已付金额。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301793",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "lease_principal",
+          "label": "设备转让对价／融资本金",
+          "precision": 0,
+          "unit": "money",
+          "value": 40000000
+        },
+        {
+          "approximate": true,
+          "basis": "含融资本金、租息及相关协议的其他费用。按季偿还本息。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301793",
+            "pages": [
+              2
+            ]
+          },
+          "key": "lease_total",
+          "label": "租期预计应收合计",
+          "precision": 0,
+          "unit": "money",
+          "value": 52900000
+        },
+        {
+          "approximate": true,
+          "basis": "租息与附带文件下相关费用和开支合计，非纯利息。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301793",
+            "pages": [
+              2
+            ]
+          },
+          "key": "interest_and_fees",
+          "label": "租息及其他费用",
+          "precision": 0,
+          "unit": "money",
+          "value": 12900000
+        },
+        {
+          "basis": "自出租方支付设备转让对价之日起计算。",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301793",
+            "pages": [
+              2
+            ]
+          },
+          "key": "lease_term",
+          "label": "租期",
+          "unit": "years",
+          "value": 7
+        },
+        {
+          "approximate": false,
+          "basis": "承租方应在出租方支付设备款当日支付。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301793",
+            "pages": [
+              3
+            ]
+          },
+          "key": "deposit",
+          "label": "免息保证金",
+          "precision": 0,
+          "unit": "money",
+          "value": 400000
+        },
+        {
+          "approximate": false,
+          "basis": "租期届满或提前终止时清偿欠款后回购。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301793",
+            "pages": [
+              3
+            ]
+          },
+          "key": "repurchase",
+          "label": "名义回购价",
+          "precision": 0,
+          "unit": "money",
+          "value": 100
+        },
+        {
+          "approximate": false,
+          "basis": "提前结束须清偿未付金额并另付5万元补偿。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301793",
+            "pages": [
+              3
+            ]
+          },
+          "key": "early_termination_compensation",
+          "label": "提前终止补偿",
+          "precision": 0,
+          "unit": "money",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "安徽鑫光",
+        "安徽虹光",
+        "Anhui Suzhou",
+        "Greengold Leasing",
+        "售后回租"
+      ],
+      "category": "disclosable",
+      "code": "00132",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "r",
+              "name": "回租期与偿还频率",
+              "role": "target"
+            },
+            {
+              "id": "rep",
+              "name": "租期结清后回购",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "协议已签 · 租期从付款日起",
+          "title": "付款后原承租人继续使用"
+        },
+        "annotations": [
+          {
+            "body": "安徽虹光另质押蒸汽供应应收款，孙杰质押其所持安徽虹光100%股权。",
+            "tag": "①",
+            "title": "担保与质押"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "安徽鑫光及安徽虹光",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "广东绿金租赁",
+              "role": "buyer"
+            }
+          ],
+          "title": "合同项下设备转让"
+        },
+        "caseArchetypeLabel": "设备售后回租",
+        "caseModalityShortLabel": "融资本金与租息分列",
+        "compactSummary": "回租4年 · 本金人民币3,000万元 · 租期从付款日起",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-00132-2026120301777",
+            "label": "交易公告",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "安徽鑫光及安徽虹光",
+            "headline": "拟转让安徽宿州热电联产设备及设施",
+            "id": "asset",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "广东绿金租赁"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "广东绿金租赁",
+            "headline": "拟付人民币3,000万元",
+            "id": "price",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "安徽鑫光及安徽虹光"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "设备转让方／承租人",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"36,142,181,109\"><rect x=\"36\" y=\"142\" width=\"181\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"47\" y=\"150\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"65\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"47\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">安徽鑫光及安徽虹光</text><text x=\"47\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">设备转让方／承租人</text></g>",
+              "title": "安徽鑫光及安徽虹光",
+              "w": 181,
+              "x": 36,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "受让方／出租人",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"429,142,188,109\"><rect x=\"429\" y=\"142\" width=\"188\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"430\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"440\" y=\"150\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"458\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"440\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">广东绿金租赁</text><text x=\"440\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">受让方／出租人</text></g>",
+              "title": "广东绿金租赁",
+              "w": 188,
+              "x": 429,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "按月偿还本息 · 合计约人民币3,576.5万元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"r\" data-ddk-bbox=\"745,72,250,75\"><rect x=\"745\" y=\"72\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"73\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"80\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"91.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">回租4年</text><text x=\"756\" y=\"136\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">按月偿还本息 · 合计约人民币3,576.5万元</text></g>",
+              "title": "回租4年",
+              "w": 250,
+              "x": 745,
+              "y": 72
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "rep",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "名义回购价人民币100元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"rep\" data-ddk-bbox=\"745,241,250,75\"><rect x=\"745\" y=\"241\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"242\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"249\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"260.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"285.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">租期结清后回购</text><text x=\"756\" y=\"305\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">名义回购价人民币100元</text></g>",
+              "title": "租期结清后回购",
+              "w": 250,
+              "x": 745,
+              "y": 241
+            }
+          ],
+          "gateX": 658,
+          "height": 392,
+          "leftPanel": {
+            "h": 364,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "合同项下设备转让",
+          "outcomeBadge": "协议已签 · 租期从付款日起",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 364,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "付款后原承租人继续使用",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "设备款支付后",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "asset",
+              "kind": "asset",
+              "label": "拟转移设备所有权",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  217,
+                  167
+                ],
+                [
+                  429,
+                  167
+                ]
+              ],
+              "pillRect": {
+                "h": 39,
+                "id": "asset_pill",
+                "kind": "tx",
+                "text": "拟转移设备所有权",
+                "w": 160,
+                "x": 243,
+                "y": 147
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"asset\"><path d=\"M 217.0 167.0 L 422.0 167.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"217.0\" cy=\"167.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"429.0,167.0 420.5,171.4 420.5,162.6\" fill=\"#8a541a\" /><rect x=\"241\" y=\"145\" width=\"164\" height=\"43\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"243\" y=\"147\" width=\"160\" height=\"39\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"323\" y=\"170.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">拟转移设备所有权</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "price",
+              "kind": "cash",
+              "label": "拟付人民币3,000万元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  429,
+                  221
+                ],
+                [
+                  217,
+                  221
+                ]
+              ],
+              "pillRect": {
+                "h": 33,
+                "id": "price_pill",
+                "kind": "tx",
+                "text": "拟付人民币3,000万元",
+                "w": 185,
+                "x": 231,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"price\"><path d=\"M 429.0 221.0 L 224.0 221.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"429.0\" cy=\"221.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"217.0,221.0 225.5,216.6 225.5,225.4\" fill=\"#0d654d\" /><rect x=\"229\" y=\"203\" width=\"189\" height=\"37\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"231\" y=\"205\" width=\"185\" height=\"33\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"225.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">拟付人民币3,000万元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301777",
+            "pages": [
+              1,
+              2,
+              4,
+              5
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露签订售后回租协议",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "lease_principal",
+      "id": "HK-00132-20261203-anhui-suzhou-cogen-leaseback",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "广东绿金拟以人民币3,000万元受让安徽宿州热电联产设备及设施，付款后向原承租方回租4年，按月偿还本息。本息及相关费用合计约人民币3,576.5万元。协议已签，待完成适用上市规则程序及支付转让款。",
+      "name": "兴业控股：安徽宿州热电联产设备售后回租",
+      "parties": {
+        "上市公司": "兴业控股有限公司",
+        "出租及受让方": "广东绿金融资租赁有限公司",
+        "承租及转让方": "安徽鑫光新材料科技股份有限公司及安徽虹光企业投资集团有限公司",
+        "担保方": "安徽金玉米农业科技开发有限公司；孙杰、孙国峰、孙国彬",
+        "标的": "安徽宿州热电联产设备及设施"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "一项适用百分比率超过5%，全部低于25%。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301777",
+            "pages": [
+              1,
+              4
+            ]
+          },
+          "label": "上市规则第14章 · 须予披露交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "协议已签 · 租期自付款起算",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "受让方以现金支付，约定在签署日起12个月内支付；不是公告确认已付金额。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301777",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "lease_principal",
+          "label": "设备转让对价／融资本金",
+          "precision": 0,
+          "unit": "money",
+          "value": 30000000
+        },
+        {
+          "approximate": true,
+          "basis": "含融资本金、租息及相关协议的其他费用。按月偿还本息。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301777",
+            "pages": [
+              2
+            ]
+          },
+          "key": "lease_total",
+          "label": "租期预计应收合计",
+          "precision": 0,
+          "unit": "money",
+          "value": 35765000
+        },
+        {
+          "approximate": true,
+          "basis": "租息与附带文件下相关费用和开支合计，非纯利息。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301777",
+            "pages": [
+              2
+            ]
+          },
+          "key": "interest_and_fees",
+          "label": "租息及其他费用",
+          "precision": 0,
+          "unit": "money",
+          "value": 5765000
+        },
+        {
+          "basis": "自出租方支付设备转让对价之日起计算。",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301777",
+            "pages": [
+              2
+            ]
+          },
+          "key": "lease_term",
+          "label": "租期",
+          "unit": "years",
+          "value": 4
+        },
+        {
+          "approximate": false,
+          "basis": "承租方应在出租方支付设备款当日支付。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301777",
+            "pages": [
+              3
+            ]
+          },
+          "key": "deposit",
+          "label": "免息保证金",
+          "precision": 0,
+          "unit": "money",
+          "value": 1500000
+        },
+        {
+          "approximate": false,
+          "basis": "租期届满或提前终止时清偿欠款后回购。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301777",
+            "pages": [
+              3
+            ]
+          },
+          "key": "repurchase",
+          "label": "名义回购价",
+          "precision": 0,
+          "unit": "money",
+          "value": 100
+        },
+        {
+          "basis": "提前结束须清偿未付金额，并按未付租息的20%支付补偿。",
+          "evidence": {
+            "documentId": "YS-20261203-00132-2026120301777",
+            "pages": [
+              3
+            ]
+          },
+          "key": "early_termination_compensation",
+          "label": "提前终止补偿比例",
+          "unit": "percent",
+          "value": 20
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -134804,6 +135623,24 @@
       "id": "YS-20261202-03858-2026120202449",
       "title": "佳鑫国际资源：有关巴库塔工程合同的股东大会通告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202449.pdf"
+    },
+    "YS-20261203-00132-2026120301777": {
+      "caseId": "HK-00132-20261203-anhui-suzhou-cogen-leaseback",
+      "date": "2026-12-03",
+      "documentDate": "2026-12-03",
+      "id": "YS-20261203-00132-2026120301777",
+      "publishedAt": "2026-12-03T18:03:00+08:00",
+      "title": "兴业控股：须予披露交易－融资租赁（出租人）",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301777.pdf"
+    },
+    "YS-20261203-00132-2026120301793": {
+      "caseId": "HK-00132-20261203-shulan-heat-leaseback",
+      "date": "2026-12-03",
+      "documentDate": "2026-12-03",
+      "id": "YS-20261203-00132-2026120301793",
+      "publishedAt": "2026-12-03T18:05:00+08:00",
+      "title": "兴业控股：须予披露交易－融资租赁（出租人）",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301793.pdf"
     },
     "YS-20261203-00840-2026120302349": {
       "caseId": "HK-00840-20261203-receivables-disposal",
