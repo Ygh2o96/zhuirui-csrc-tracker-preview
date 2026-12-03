@@ -134987,6 +134987,459 @@
           "value": 46000000
         }
       ]
+    },
+    {
+      "aliases": [
+        "Inkeverse",
+        "广州快创",
+        "廣州快創",
+        "短劇",
+        "广州一八四六",
+        "莊澤鴻"
+      ],
+      "category": "connected",
+      "code": "03700",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "映宇宙（海南）",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "廣州一八四六",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "已交割 · 首期已收、餘款分兩期",
+          "title": "已交割與餘款"
+        },
+        "annotations": [
+          {
+            "body": "買方以所購股權設質押；莊澤鴻提供連帶責任保證。",
+            "tag": "①",
+            "title": "遞延付款保障"
+          },
+          {
+            "body": "亞太資產評估以市場法估值40%股權約人民幣7,500萬元。",
+            "tag": "②",
+            "title": "股權估值"
+          }
+        ],
+        "archetype": "disposal",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "映宇宙（海南）",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "廣州一八四六",
+              "role": "buyer"
+            }
+          ],
+          "title": "廣州快創40%股權出售"
+        },
+        "caseArchetypeLabel": "附屬公司層面關連交易",
+        "caseModalityShortLabel": "現金分期",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261009-03700-2026100901435",
+            "label": "簽約公告 · 對價、分期、估值及規則",
+            "pages": [
+              1,
+              2,
+              3,
+              6,
+              8,
+              11,
+              14
+            ]
+          },
+          {
+            "documentId": "YS-20261117-03700-2026111701253",
+            "label": "完成公告 · 股權質押登記及首期收款",
+            "pages": [
+              1
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "映宇宙（海南）",
+            "headline": "廣州快創40%股權",
+            "id": "sale",
+            "kind": "shares",
+            "toLabel": "廣州一八四六"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "廣州一八四六",
+            "headline": "人民幣8,000萬元；首期已收、餘款分兩期",
+            "id": "cash",
+            "kind": "cash",
+            "toLabel": "映宇宙（海南）"
+          }
+        ],
+        "modality": "cash",
+        "status": "closed",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "出售原持有的全部股權",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"36,126,163,127\"><rect x=\"36\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"47\" y=\"134\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"65\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"47\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">映宇宙（海南）</text><text x=\"47\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">出售原持有的全部股權</text></g>",
+              "title": "映宇宙（海南）",
+              "w": 163,
+              "x": 36,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "莊澤鴻全資持有",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"444,126,163,127\"><rect x=\"444\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"445\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"455\" y=\"134\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"473\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"455\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">廣州一八四六</text><text x=\"455\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">莊澤鴻全資持有</text></g>",
+              "title": "廣州一八四六",
+              "w": 163,
+              "x": 444,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "post",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "廣州快創不再併表",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"post\" data-ddk-bbox=\"729,68,288,76\"><rect x=\"729\" y=\"68\" width=\"288\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"69\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"76\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"87.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"112.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">映宇宙持股 40% → 0%</text><text x=\"740\" y=\"133\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">廣州快創不再併表</text></g>",
+              "title": "映宇宙持股 40% → 0%",
+              "w": 288,
+              "x": 729,
+              "y": 68
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "pay",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "400萬元按金已計入首期",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"pay\" data-ddk-bbox=\"729,172,288,76\"><rect x=\"729\" y=\"172\" width=\"288\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"173\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"180\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"191.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"216.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">首期人民幣4,000萬已收</text><text x=\"740\" y=\"237\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">400萬元按金已計入首期</text></g>",
+              "title": "首期人民幣4,000萬已收",
+              "w": 288,
+              "x": 729,
+              "y": 172
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "balance",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "2027年9月、2028年8月各2,000萬",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"balance\" data-ddk-bbox=\"729,276,288,76\"><rect x=\"729\" y=\"276\" width=\"288\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"277\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"284\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"295.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"320.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">餘款人民幣4,000萬</text><text x=\"740\" y=\"341\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">2027年9月、2028年8月各2,000萬</text></g>",
+              "title": "餘款人民幣4,000萬",
+              "w": 288,
+              "x": 729,
+              "y": 276
+            }
+          ],
+          "gateX": 658,
+          "height": 430,
+          "leftPanel": {
+            "h": 402,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "廣州快創40%股權出售",
+          "outcomeBadge": "已交割 · 首期已收、餘款分兩期",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 402,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "交割及付款",
+          "status": "closed",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "11月13日交割",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "sale",
+              "kind": "shares",
+              "label": "廣州快創40%股權",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  199,
+                  155
+                ],
+                [
+                  444,
+                  155
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "sale_pill",
+                "kind": "tx",
+                "text": "廣州快創40%股權",
+                "w": 195,
+                "x": 225,
+                "y": 140
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"sale\"><path d=\"M 199.0 155.0 L 437.0 155.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"199.0\" cy=\"155.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"444.0,155.0 435.5,159.4 435.5,150.6\" fill=\"#1c3d6e\" /><rect x=\"223\" y=\"138\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"140\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"158.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">廣州快創40%股權</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "總對價人民幣8,000萬",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  444,
+                  220
+                ],
+                [
+                  199,
+                  220
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "總對價人民幣8,000萬",
+                "w": 195,
+                "x": 225,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 444.0 220.0 L 206.0 220.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"444.0\" cy=\"220.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"199.0,220.0 207.5,215.6 207.5,224.4\" fill=\"#0d654d\" /><rect x=\"223\" y=\"203\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"205\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"223.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">總對價人民幣8,000萬</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-10-09",
+          "evidence": {
+            "documentId": "YS-20261009-03700-2026100901435",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公布簽署股權轉讓協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-13",
+          "evidence": {
+            "documentId": "YS-20261117-03700-2026111701253",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "completion",
+          "label": "股權質押登記，交易完成",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "consideration",
+      "id": "HK-03700-20261009-guangzhou-kuaichuang",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261009-03700-2026100901435",
+            "pages": [
+              3,
+              6,
+              14
+            ]
+          },
+          "firm": "Asia-Pacific Consulting and Appraisal Limited",
+          "role": "Valuer",
+          "service": "equity_valuation",
+          "side": "由映宇宙委聘，估值廣州快創40%股權"
+        }
+      ],
+      "mechanism": "映宇宙以人民幣8,000萬元出售原持有的廣州快創40%股權。股權質押於11月13日登記，交易當日完成，標的不再併表。首期4,000萬元已收；餘款由買方分兩期支付，莊澤鴻提供連帶責任保證。",
+      "name": "映宇宙：出售廣州快創40%股權",
+      "parties": {
+        "保證人": "莊澤鴻（標的股東兼董事）",
+        "標的": "廣州快創網絡科技有限公司",
+        "買方": "廣州一八四六科技有限公司（莊澤鴻全資持有）",
+        "賣方": "映宇宙（海南）科技有限公司（映宇宙間接全資附屬公司）"
+      },
+      "processEvents": [],
+      "progressDate": "2026-11-17",
+      "rules": [
+        {
+          "application": "至少一項比率超過5%、各項低於25%；須予披露交易，豁免股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-20261009-03700-2026100901435",
+            "pages": [
+              1,
+              11
+            ]
+          },
+          "label": "上市規則第14章"
+        },
+        {
+          "application": "買方及其股東僅屬附屬公司層面關連人士；經董事會批准及獨董確認後，豁免通函及獨立股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A.101",
+          "evidence": {
+            "documentId": "YS-20261009-03700-2026100901435",
+            "pages": [
+              1,
+              11
+            ]
+          },
+          "label": "上市規則 14A.101"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-13",
+        "eventKind": "completion",
+        "label": "已交割 · 首期已收、餘款分兩期",
+        "status": "closed"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "人民幣現金總價；交割不等於全價收妥。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261009-03700-2026100901435",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          "key": "consideration",
+          "label": "合約總對價",
+          "precision": 2,
+          "unit": "money",
+          "value": 80000000
+        },
+        {
+          "approximate": false,
+          "basis": "賣方全部持股；交割後不再持有股權或表決權。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261009-03700-2026100901435",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "stake_sold",
+          "label": "已售股權",
+          "precision": 2,
+          "unit": "percent",
+          "value": 40
+        },
+        {
+          "approximate": false,
+          "basis": "400萬元按金抵扣在首期內，不另計。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261117-03700-2026111701253",
+            "pages": [
+              1
+            ]
+          },
+          "key": "received",
+          "label": "已收首期",
+          "precision": 2,
+          "unit": "money",
+          "value": 40000000
+        },
+        {
+          "approximate": false,
+          "basis": "2027年9月30日及2028年8月31日或以前各付2,000萬元；買方以受讓股權設質押。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261009-03700-2026100901435",
+            "pages": [
+              2,
+              3,
+              8
+            ]
+          },
+          "key": "deferred",
+          "label": "合約遞延餘款",
+          "precision": 2,
+          "unit": "money",
+          "value": 40000000
+        },
+        {
+          "approximate": true,
+          "basis": "2026年6月30日，亞太資產評估以市場法估值40%股權。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261009-03700-2026100901435",
+            "pages": [
+              3,
+              6,
+              14
+            ]
+          },
+          "key": "appraised_value",
+          "label": "出售股權估值",
+          "precision": 2,
+          "unit": "money",
+          "value": 75000000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -141087,6 +141540,13 @@
       "title": "认购完成公告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1009/2026100900304.pdf"
     },
+    "YS-20261009-03700-2026100901435": {
+      "caseId": "HK-03700-20261009-guangzhou-kuaichuang",
+      "date": "2026-10-09",
+      "id": "YS-20261009-03700-2026100901435",
+      "title": "映宇宙：出售廣州快創40%股權",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1009/2026100901435.pdf"
+    },
     "YS-20261009-06610-rights-circular": {
       "caseId": "HK-06610-20260715-flowing-cloud-rights",
       "date": "2026-10-09",
@@ -143687,6 +144147,13 @@
       "id": "YS-20261116-ed004b3c42fd",
       "title": "控股權交割及無條件強制現金要約",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111601369.pdf"
+    },
+    "YS-20261117-03700-2026111701253": {
+      "caseId": "HK-03700-20261009-guangzhou-kuaichuang",
+      "date": "2026-11-17",
+      "id": "YS-20261117-03700-2026111701253",
+      "title": "映宇宙：出售附屬公司完成",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111701253.pdf"
     },
     "YS-20261117-1f2b358f9d40": {
       "caseId": "HK-09908-20261117-jiaran-gas-generation-equipment-pair",
