@@ -31693,6 +31693,16 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "305393520.00",
+                "basis": "separate_international_placing",
+                "displayName": "CPE Juniper Investment Limited",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 4599300,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0604/2026060402919.pdf#page=9"
+              }
+            ],
             "amountHkd": "313142400.00",
             "id": "offering:01081:2026-05-28:cornerstone:4",
             "label": "CPE Juniper Investment Limited",
@@ -31713,12 +31723,23 @@
                 "name": "CPE GOF GP Limited",
                 "role": "普通合伙人",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052800019.pdf#page=206"
+              },
+              {
+                "name": "CPE Global Opportunities Fund II, L.P.",
+                "role": "上市日权益披露：持有认购载体 75.95%",
+                "source": "https://di.hkex.com.hk/di/NSForm2.aspx?ed=17%2F06%2F2026&fn=CS20260616E00405&lang=EN&sa1=cl&sa2=ns&sc=01081&sced=17%2F06%2F2026&scsd=17%2F06%2F2025&sd=17%2F06%2F2025&sid=547043&src=Main&tk=ds"
+              },
+              {
+                "name": "CPE Juniper Investment Limited",
+                "role": "上市日权益披露：9,315,300 股含基石 4,716,000 股及额外国配 4,599,300 股",
+                "source": "https://di.hkex.com.hk/di/NSForm2.aspx?ed=17%2F06%2F2026&fn=CS20260616E00405&lang=EN&sa1=cl&sa2=ns&sc=01081&sced=17%2F06%2F2026&scsd=17%2F06%2F2025&sd=17%2F06%2F2025&sid=547043&src=Main&tk=ds"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0604/2026060402919.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0604/2026060402919.pdf#page=6",
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052800019.pdf#page=206"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052800019.pdf#page=206",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0604/2026060402919.pdf#page=9"
             ]
           },
           {
