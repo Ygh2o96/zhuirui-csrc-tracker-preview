@@ -125720,6 +125720,390 @@
           "value": 17000000
         }
       ]
+    },
+    {
+      "aliases": [
+        "Dowell Service",
+        "东原仁知",
+        "Dima Group",
+        "迪马集团",
+        "Pelican Financial"
+      ],
+      "category": "continuing_connected",
+      "code": "02352",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "city",
+              "name": "城市运营服务",
+              "role": "target"
+            },
+            {
+              "id": "lifestyle",
+              "name": "生活服务",
+              "role": "target"
+            },
+            {
+              "id": "tech",
+              "name": "智能科技及其他综合服务",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "待通函及独立股东批准",
+          "title": "2027–2029年年度上限（人民币）"
+        },
+        "annotations": [
+          {
+            "body": "待独立股东批准及其他先决条件；上限按三项服务分开。",
+            "tag": "①",
+            "title": "生效条件"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "东原仁知",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "迪马集团",
+              "role": "target"
+            }
+          ],
+          "title": "服务框架签约双方"
+        },
+        "caseArchetypeLabel": "服务框架续签",
+        "caseModalityShortLabel": "三项年度上限",
+        "compactSummary": "三项服务框架 · 2027–2029年各年上限相同",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261023-02352-2026102300344",
+            "label": "续签条款、年度上限及顾问",
+            "pages": [
+              1,
+              3,
+              6,
+              8,
+              11
+            ]
+          },
+          {
+            "documentId": "YS-20261203-02352-2026120302063",
+            "label": "最新通函预计时间",
+            "pages": [
+              1
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "rtl",
+            "fromLabel": "迪马集团及关联企业",
+            "headline": "框架项下服务费",
+            "id": "services",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "东原仁知集团"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 105,
+              "id": "l",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "上市公司 · 服务提供方",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"l\" data-ddk-bbox=\"36,139,181,105\"><rect x=\"36\" y=\"139\" width=\"181\" height=\"105\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"39.5\" y=\"142.5\" width=\"174\" height=\"98\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"47\" y=\"147\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"74\" y=\"158.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"47\" y=\"183.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">东原仁知</text><text x=\"47\" y=\"233\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">上市公司 · 服务提供方</text></g>",
+              "title": "东原仁知",
+              "w": 181,
+              "x": 36,
+              "y": 139
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 105,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "主要股东一方 · 服务接收方",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"r\" data-ddk-bbox=\"427,139,181,105\"><rect x=\"427\" y=\"139\" width=\"181\" height=\"105\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"428\" y=\"140\" width=\"3.5\" height=\"103\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"438\" y=\"147\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"465\" y=\"158.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"438\" y=\"183.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">迪马集团</text><text x=\"438\" y=\"233\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">主要股东一方 · 服务接收方</text></g>",
+              "title": "迪马集团",
+              "w": 181,
+              "x": 427,
+              "y": 139
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 65,
+              "id": "city",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "4,524.9万元／年",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"city\" data-ddk-bbox=\"740,62,283,65\"><rect x=\"740\" y=\"62\" width=\"283\" height=\"65\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"741\" y=\"63\" width=\"3.5\" height=\"63\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"751\" y=\"86.0\" width=\"54\" height=\"17\" rx=\"2.5\" fill=\"#eef5f7\" /><text x=\"778\" y=\"97.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"813\" y=\"98.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">城市运营服务</text><rect x=\"914\" y=\"84.0\" width=\"98\" height=\"21\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#d8e0e8\" stroke-width=\"0.85\" /><text x=\"963\" y=\"98.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.6\" font-weight=\"650\" fill=\"#1e293b\">4,524.9万元／年</text></g>",
+              "title": "城市运营服务",
+              "w": 283,
+              "x": 740,
+              "y": 62
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 65,
+              "id": "lifestyle",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "502.8万元／年",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"lifestyle\" data-ddk-bbox=\"740,157,283,65\"><rect x=\"740\" y=\"157\" width=\"283\" height=\"65\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"741\" y=\"158\" width=\"3.5\" height=\"63\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"751\" y=\"181.0\" width=\"54\" height=\"17\" rx=\"2.5\" fill=\"#eef5f7\" /><text x=\"778\" y=\"192.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"813\" y=\"193.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">生活服务</text><rect x=\"926\" y=\"179.0\" width=\"86\" height=\"21\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#d8e0e8\" stroke-width=\"0.85\" /><text x=\"969\" y=\"193.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.6\" font-weight=\"650\" fill=\"#1e293b\">502.8万元／年</text></g>",
+              "title": "生活服务",
+              "w": 283,
+              "x": 740,
+              "y": 157
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 65,
+              "id": "tech",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "558.6万元／年",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"tech\" data-ddk-bbox=\"740,252,283,65\"><rect x=\"740\" y=\"252\" width=\"283\" height=\"65\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"741\" y=\"253\" width=\"3.5\" height=\"63\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"751\" y=\"266\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"778\" y=\"277.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"813\" y=\"278.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">智能科技及其他综合服务</text><text x=\"751\" y=\"303\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">558.6万元／年</text></g>",
+              "title": "智能科技及其他综合服务",
+              "w": 283,
+              "x": 740,
+              "y": 252
+            }
+          ],
+          "gateX": 658,
+          "height": 392,
+          "leftPanel": {
+            "h": 364,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "服务框架签约双方",
+          "outcomeBadge": "待通函及独立股东批准",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 364,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "2027–2029年年度上限（人民币）",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "续签框架",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "services",
+              "kind": "cash",
+              "label": "框架项下服务费",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  427,
+                  192
+                ],
+                [
+                  217,
+                  192
+                ]
+              ],
+              "pillRect": {
+                "h": 35,
+                "id": "services_pill",
+                "kind": "tx",
+                "text": "框架项下服务费",
+                "w": 176,
+                "x": 234,
+                "y": 175
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"services\"><path d=\"M 427.0 192.0 L 224.0 192.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"427.0\" cy=\"192.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"217.0,192.0 225.5,187.6 225.5,196.4\" fill=\"#0d654d\" /><rect x=\"232\" y=\"173\" width=\"180\" height=\"39\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"234\" y=\"175\" width=\"176\" height=\"35\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322\" y=\"196.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">框架项下服务费</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-10-23",
+          "evidence": {
+            "documentId": "YS-20261023-02352-2026102300344",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露续签三项服务框架",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "annual_cap_city",
+      "id": "HK-02352-20261023-dima-services-renewal",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261023-02352-2026102300344",
+            "pages": [
+              11
+            ]
+          },
+          "firm": "Pelican Financial Limited",
+          "role": "IFA",
+          "service": "independent_financial_advice",
+          "side": "独立董事委员会及独立股东（已获委任）"
+        }
+      ],
+      "mechanism": "东原仁知续签三项服务框架。城市运营、生活服务、智能科技及其他综合服务在2027至2029年每年上限分别为人民币4,524.9万、502.8万及558.6万元。生效日为2027年1月1日与先决条件完成日两者中较晚者；独立股东尚待表决。",
+      "name": "东原仁知：续签迪马集团三项服务框架",
+      "parties": {
+        "上市服务提供方": "东原仁知城市运营服务集团股份有限公司",
+        "关连关系": "迪马为上市公司主要股东之一",
+        "框架签约对手方": "迪马集团"
+      },
+      "processEvents": [
+        {
+          "date": "2026-11-16",
+          "evidence": {
+            "documentId": "YS-20261116-02352-2026111601389",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "dispatch_extension",
+          "label": "通函预计延至11月30日或之前寄发",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-02352-2026120302063",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "dispatch_extension",
+          "label": "通函进一步延至12月11日或之前寄发",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-11",
+          "evidence": {
+            "documentId": "YS-20261203-02352-2026120302063",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "dispatch",
+          "label": "预期最迟寄发通函",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "按三个框架的年度上限合并计算，适用百分比率有一项或多项超过5%，须公告、寄发通函、年度审阅及独立股东批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261023-02352-2026102300344",
+            "pages": [
+              1
+            ]
+          },
+          "label": "上市规则第14A章 · 持续关连交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "dispatch_extension",
+        "label": "通函待寄 · 预计12月11日或之前",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "2027、2028、2029年各年上限，三年同额。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261023-02352-2026102300344",
+            "pages": [
+              3
+            ]
+          },
+          "key": "annual_cap_city",
+          "label": "城市运营服务年度上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 45249000
+        },
+        {
+          "approximate": false,
+          "basis": "2027、2028、2029年各年上限，三年同额。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261023-02352-2026102300344",
+            "pages": [
+              6
+            ]
+          },
+          "key": "annual_cap_lifestyle",
+          "label": "生活服务年度上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 5028000
+        },
+        {
+          "approximate": false,
+          "basis": "2027、2028、2029年各年上限，三年同额。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261023-02352-2026102300344",
+            "pages": [
+              8
+            ]
+          },
+          "key": "annual_cap_tech",
+          "label": "智能科技及其他综合服务年度上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 5586000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -132349,6 +132733,15 @@
       "title": "有條件出售 Circle Time 全部股權及轉讓貸款",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102301195.pdf"
     },
+    "YS-20261023-02352-2026102300344": {
+      "caseId": "HK-02352-20261023-dima-services-renewal",
+      "date": "2026-10-23",
+      "documentDate": "2026-10-23",
+      "id": "YS-20261023-02352-2026102300344",
+      "publishedAt": "2026-10-23T16:35:00+08:00",
+      "title": "东原仁知：续签持续关连交易",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102300344.pdf"
+    },
     "YS-20261023-17670417628b": {
       "caseId": "HK-00272-20261023-foshan-land-resumption-supplementals",
       "date": "2026-10-23",
@@ -134118,6 +134511,15 @@
       "id": "YS-20261116-01052-2026111601625",
       "title": "大广南高速 ABS 专项计划首公告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111601625.pdf"
+    },
+    "YS-20261116-02352-2026111601389": {
+      "caseId": "HK-02352-20261023-dima-services-renewal",
+      "date": "2026-11-16",
+      "documentDate": "2026-11-16",
+      "id": "YS-20261116-02352-2026111601389",
+      "publishedAt": "2026-11-16T20:16:00+08:00",
+      "title": "东原仁知：延迟寄发通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111601389.pdf"
     },
     "YS-20261116-10b014e1d637": {
       "caseId": "HK-01606-20261116-henan-kunlun-it-equipment",
@@ -136875,6 +137277,15 @@
       "id": "YS-20261203-02350-2026120302223",
       "title": "标的股权交割公告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302223.pdf"
+    },
+    "YS-20261203-02352-2026120302063": {
+      "caseId": "HK-02352-20261023-dima-services-renewal",
+      "date": "2026-12-03",
+      "documentDate": "2026-12-03",
+      "id": "YS-20261203-02352-2026120302063",
+      "publishedAt": "2026-12-03T19:07:00+08:00",
+      "title": "东原仁知：进一步延迟寄发通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302063.pdf"
     },
     "YS-20261203-02371-2026120302249": {
       "caseId": "HK-02371-20261203-ruilian-jushiting-jv",
