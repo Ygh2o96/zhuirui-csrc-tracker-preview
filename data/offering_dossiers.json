@@ -14873,6 +14873,51 @@
               "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7",
               "https://di.hkex.com.hk/di/NSForm2.aspx?ed=05%2F11%2F2026&fn=CS20261104E00506&lang=EN&sa1=cl&sa2=ns&sc=06745&sced=05%2F11%2F2026&scsd=05%2F11%2F2025&sd=05%2F11%2F2025&sid=551548&src=Main&tk=ds"
             ]
+          },
+          {
+            "amountHkd": "35997120.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "于新伟",
+            "id": "placing:06745:2026-06-30:yu-xinwei-personal",
+            "legalName": "Yu Xinwei",
+            "relationshipNotes": "于新伟个人普通国配。其另持北京亿安约68.42%权益；北京亿安掉期基石另列。",
+            "shares": 10344000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7",
+            "sources": [
+              "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7",
+              "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=9"
+            ]
+          },
+          {
+            "amountHkd": "45998640.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "SinoPro Securities 客户账户",
+            "id": "placing:06745:2026-06-30:sinopro-client-account",
+            "legalName": "SinoPro Securities Limited — Client’s Account",
+            "relationshipNotes": "SinoPro Securities 代表独立第三方客户管理；于新伟间接持管理人约32.35%，不据此归入其个人。",
+            "shares": 13218000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=8",
+            "sources": [
+              "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=8",
+              "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=9"
+            ]
+          },
+          {
+            "amountHkd": "7596840.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "SinoPro Global Opportunities Fund III",
+            "id": "placing:06745:2026-06-30:sinopro-fund-iii",
+            "legalName": "SinoPro Global Opportunities Open-Ended Fund Company — SinoPro Global Opportunities Fund III",
+            "relationshipNotes": "SinoPro Securities 管理，投资者为独立第三方；不归入管理人自有或于新伟个人资金。",
+            "shares": 2183000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=8",
+            "sources": [
+              "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=8",
+              "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=9"
+            ]
           }
         ],
         "listingDate": "2026-07-10",
