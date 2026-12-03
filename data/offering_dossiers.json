@@ -29471,9 +29471,9 @@
             "legalNames": [
               "Everest Medicines Limited"
             ],
-            "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0623/2026062301227.pdf#page=7",
-            "lockupEndDate": "2026-12-24",
-            "lockupLastRestrictedDate": "2026-12-23",
+            "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120300311.pdf#page=2",
+            "lockupEndDate": "2027-03-24",
+            "lockupLastRestrictedDate": "2027-03-23",
             "quantity": 5494400,
             "relationships": [
               {
@@ -29486,7 +29486,9 @@
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0623/2026062301227.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500009.pdf#page=376",
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500009.pdf#page=241"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500009.pdf#page=241",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0623/2026062301227.pdf#page=7",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120300311.pdf#page=2"
             ]
           },
           {
