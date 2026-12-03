@@ -124534,6 +124534,785 @@
           "value": 20
         }
       ]
+    },
+    {
+      "aliases": [
+        "Seacon Drybulk",
+        "上海瑞宁航运",
+        "期租",
+        "8.2万载重吨"
+      ],
+      "category": "disclosable",
+      "code": "02409",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "x",
+              "name": "日租 16,375 美元",
+              "role": "target"
+            },
+            {
+              "id": "y",
+              "name": "2028年4至5月",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "船舶在建",
+          "title": "交船与合同条款"
+        },
+        "annotations": [
+          {
+            "body": "上市公司担保承租方履约。预计使用权资产约2,560万美元。",
+            "tag": "①",
+            "title": "履约和会计口径"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "Seacon Drybulk",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "上海瑞宁航运",
+              "role": "target"
+            }
+          ],
+          "title": "期租双方法律角色"
+        },
+        "caseArchetypeLabel": "在建散货船期租",
+        "caseModalityShortLabel": "船舶在建",
+        "compactSummary": "日租16,375美元 · 58至62个月 · 预计2028年交船",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-02409-2026120302333",
+            "label": "期租公告",
+            "pages": [
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "rtl",
+            "fromLabel": "上海瑞宁航运",
+            "headline": "约定提供期租使用权",
+            "id": "service",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "Seacon Drybulk"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "Seacon Drybulk",
+            "headline": "按约支付船舶期租",
+            "id": "pay",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "上海瑞宁航运"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "l",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "承租人 · 洲际船务附属",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"l\" data-ddk-bbox=\"36,142,181,109\"><rect x=\"36\" y=\"142\" width=\"181\" height=\"109\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"39.5\" y=\"145.5\" width=\"174\" height=\"102\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"47\" y=\"150\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"74\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"47\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Seacon Drybulk</text><text x=\"47\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">承租人 · 洲际船务附属</text></g>",
+              "title": "Seacon Drybulk",
+              "w": 181,
+              "x": 36,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "船东与出租人",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"r\" data-ddk-bbox=\"429,142,188,109\"><rect x=\"429\" y=\"142\" width=\"188\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"430\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"440\" y=\"150\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"467\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"440\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">上海瑞宁航运</text><text x=\"440\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">船东与出租人</text></g>",
+              "title": "上海瑞宁航运",
+              "w": 188,
+              "x": 429,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "x",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "租期58至62个月",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"x\" data-ddk-bbox=\"745,72,250,75\"><rect x=\"745\" y=\"72\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"73\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"80\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"91.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">日租 16,375 美元</text><text x=\"756\" y=\"136\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">租期58至62个月</text></g>",
+              "title": "日租 16,375 美元",
+              "w": 250,
+              "x": 745,
+              "y": 72
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "y",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "预计交船 · 船舶在建",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"y\" data-ddk-bbox=\"745,241,250,75\"><rect x=\"745\" y=\"241\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"242\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"249\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"260.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"285.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2028年4至5月</text><text x=\"756\" y=\"305\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">预计交船 · 船舶在建</text></g>",
+              "title": "2028年4至5月",
+              "w": 250,
+              "x": 745,
+              "y": 241
+            }
+          ],
+          "gateX": 658,
+          "height": 392,
+          "leftPanel": {
+            "h": 364,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "期租双方法律角色",
+          "outcomeBadge": "船舶在建",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 364,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "交船与合同条款",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "船舶交付后",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "service",
+              "kind": "asset",
+              "label": "约定提供期租使用权",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  429,
+                  167
+                ],
+                [
+                  217,
+                  167
+                ]
+              ],
+              "pillRect": {
+                "h": 39,
+                "id": "service_pill",
+                "kind": "tx",
+                "text": "约定提供期租使用权",
+                "w": 165,
+                "x": 241,
+                "y": 147
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"service\"><path d=\"M 429.0 167.0 L 224.0 167.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"429.0\" cy=\"167.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"217.0,167.0 225.5,162.6 225.5,171.4\" fill=\"#8a541a\" /><rect x=\"239\" y=\"145\" width=\"169\" height=\"43\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"241\" y=\"147\" width=\"165\" height=\"39\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"170.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">约定提供期租使用权</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "pay",
+              "kind": "cash",
+              "label": "按约支付船舶期租",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  217,
+                  221
+                ],
+                [
+                  429,
+                  221
+                ]
+              ],
+              "pillRect": {
+                "h": 33,
+                "id": "pay_pill",
+                "kind": "tx",
+                "text": "按约支付船舶期租",
+                "w": 184,
+                "x": 231,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"pay\"><path d=\"M 217.0 221.0 L 422.0 221.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"217.0\" cy=\"221.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"429.0,221.0 420.5,225.4 420.5,216.6\" fill=\"#0d654d\" /><rect x=\"229\" y=\"203\" width=\"188\" height=\"37\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"231\" y=\"205\" width=\"184\" height=\"33\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323\" y=\"225.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">按约支付船舶期租</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-02409-2026120302333",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露已签订船舶期租合同",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "rou_asset_estimate",
+      "id": "HK-02409-20261203-seacon-drybulk-time-charter",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "洲际船务旗下 Seacon Drybulk 向上海瑞宁航运期租一艘在建散货船，预计2028年4至5月交付，租期58至62个月，日租16,375美元。预计使用权资产约2,560万美元。上市公司担保承租方履约。",
+      "name": "洲际船务：8.2万载重吨散货船期租",
+      "parties": {
+        "上市公司及担保方": "洲际船务集团控股有限公司",
+        "承租人": "Seacon Drybulk (Singapore) Pte. Ltd.",
+        "标的": "在建8.2万载重吨散货船的期租使用权",
+        "船东": "上海瑞宁航运有限公司"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "适用最高百分比率超过5%而低于25%。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-20261203-02409-2026120302333",
+            "pages": [
+              1
+            ]
+          },
+          "label": "上市规则第14章 · 须予披露交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "期租已签 · 船舶在建",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": true,
+          "basis": "公告估算的会计使用权资产；船舶产权不转让。",
+          "currency": "USD",
+          "evidence": {
+            "documentId": "YS-20261203-02409-2026120302333",
+            "pages": [
+              2
+            ]
+          },
+          "key": "rou_asset_estimate",
+          "label": "预计使用权资产",
+          "precision": 0,
+          "unit": "money",
+          "value": 25600000
+        },
+        {
+          "approximate": false,
+          "basis": "每自然日，部分期间按比例。交船后三个银行工作日内付首15天租金及船上燃油价值，其后每15天预付。",
+          "currency": "USD",
+          "evidence": {
+            "documentId": "YS-20261203-02409-2026120302333",
+            "pages": [
+              2
+            ]
+          },
+          "key": "daily_charter_hire",
+          "label": "每日租金",
+          "precision": 0,
+          "unit": "money",
+          "value": 16375
+        },
+        {
+          "basis": "约82,000载重吨。",
+          "evidence": {
+            "documentId": "YS-20261203-02409-2026120302333",
+            "pages": [
+              2
+            ]
+          },
+          "key": "vessel_dwt",
+          "label": "船舶载重吨",
+          "unit": "units",
+          "value": 82000
+        },
+        {
+          "basis": "公告预期，未交付。",
+          "evidence": {
+            "documentId": "YS-20261203-02409-2026120302333",
+            "pages": [
+              2
+            ]
+          },
+          "key": "delivery_window",
+          "label": "预计交船窗口",
+          "unit": "date",
+          "value": "2028年4至5月"
+        },
+        {
+          "basis": "58至62个月，起于交船。",
+          "evidence": {
+            "documentId": "YS-20261203-02409-2026120302333",
+            "pages": [
+              2
+            ]
+          },
+          "key": "charter_months",
+          "label": "协议租期",
+          "unit": "date",
+          "value": "58至62个月"
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "Muyuan Foods",
+        "牧原集团",
+        "产品及物资采购",
+        "服务采购"
+      ],
+      "category": "continuing_connected",
+      "code": "02714",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "x",
+              "name": "产品及物资",
+              "role": "target"
+            },
+            {
+              "id": "y",
+              "name": "采购服务",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "待深市规则下表决",
+          "title": "2027年拟定上限"
+        },
+        "annotations": [
+          {
+            "body": "港股规则分别核算，豁免独立股东批准；深市关联交易议案另行表决。",
+            "tag": "①",
+            "title": "港股与深市规则"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "牧原食品集团",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "牧原集团关连方",
+              "role": "target"
+            }
+          ],
+          "title": "两份采购框架"
+        },
+        "caseArchetypeLabel": "持续关连采购",
+        "caseModalityShortLabel": "待深市规则下表决",
+        "compactSummary": "产品及服务上限分列 · 待12月23日表决",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-02714-2026120302367",
+            "label": "两份采购框架",
+            "pages": [
+              2,
+              4,
+              7
+            ]
+          },
+          {
+            "documentId": "YS-20261203-02714-2026120302383",
+            "label": "股东会通函",
+            "pages": [
+              1,
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "rtl",
+            "fromLabel": "牧原集团关连方",
+            "headline": "按两份框架提供货物与服务",
+            "id": "service",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "牧原食品集团"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "牧原食品集团",
+            "headline": "依各份合同支付",
+            "id": "pay",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "牧原集团关连方"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "l",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "采购方",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"l\" data-ddk-bbox=\"36,142,181,109\"><rect x=\"36\" y=\"142\" width=\"181\" height=\"109\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"39.5\" y=\"145.5\" width=\"174\" height=\"102\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"47\" y=\"150\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"74\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"47\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">牧原食品集团</text><text x=\"47\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">采购方</text></g>",
+              "title": "牧原食品集团",
+              "w": 181,
+              "x": 36,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "产品及服务供应方",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"r\" data-ddk-bbox=\"429,142,188,109\"><rect x=\"429\" y=\"142\" width=\"188\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"430\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"440\" y=\"150\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"467\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"440\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">牧原集团关连方</text><text x=\"440\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">产品及服务供应方</text></g>",
+              "title": "牧原集团关连方",
+              "w": 188,
+              "x": 429,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "x",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "人民币11.60亿元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"x\" data-ddk-bbox=\"745,72,250,75\"><rect x=\"745\" y=\"72\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"73\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"80\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"91.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">产品及物资</text><text x=\"756\" y=\"136\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">人民币11.60亿元</text></g>",
+              "title": "产品及物资",
+              "w": 250,
+              "x": 745,
+              "y": 72
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "y",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "人民币37.503亿元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"y\" data-ddk-bbox=\"745,241,250,75\"><rect x=\"745\" y=\"241\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"242\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"249\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"260.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"285.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">采购服务</text><text x=\"756\" y=\"305\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">人民币37.503亿元</text></g>",
+              "title": "采购服务",
+              "w": 250,
+              "x": 745,
+              "y": 241
+            }
+          ],
+          "gateX": 658,
+          "height": 392,
+          "leftPanel": {
+            "h": 364,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "两份采购框架",
+          "outcomeBadge": "待深市规则下表决",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 364,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "2027年拟定上限",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "按适用规则生效",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "service",
+              "kind": "asset",
+              "label": "按两份框架提供货物与服务",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  429,
+                  167
+                ],
+                [
+                  217,
+                  167
+                ]
+              ],
+              "pillRect": {
+                "h": 39,
+                "id": "service_pill",
+                "kind": "tx",
+                "text": "按两份框架提供货物与服务",
+                "w": 165,
+                "x": 241,
+                "y": 147
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"service\"><path d=\"M 429.0 167.0 L 224.0 167.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"429.0\" cy=\"167.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"217.0,167.0 225.5,162.6 225.5,171.4\" fill=\"#8a541a\" /><rect x=\"239\" y=\"145\" width=\"169\" height=\"43\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"241\" y=\"147\" width=\"165\" height=\"39\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"170.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">按两份框架提供货物与服务</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "pay",
+              "kind": "cash",
+              "label": "依各份合同支付",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  217,
+                  221
+                ],
+                [
+                  429,
+                  221
+                ]
+              ],
+              "pillRect": {
+                "h": 33,
+                "id": "pay_pill",
+                "kind": "tx",
+                "text": "依各份合同支付",
+                "w": 184,
+                "x": 231,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"pay\"><path d=\"M 217.0 221.0 L 422.0 221.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"217.0\" cy=\"221.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"429.0,221.0 420.5,225.4 420.5,216.6\" fill=\"#0d654d\" /><rect x=\"229\" y=\"203\" width=\"188\" height=\"37\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"231\" y=\"205\" width=\"184\" height=\"33\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323\" y=\"225.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">依各份合同支付</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-02714-2026120302367",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露已签署两份采购框架",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-02714-2026120302383",
+            "pages": [
+              1,
+              9,
+              10,
+              11
+            ]
+          },
+          "kind": "dispatch",
+          "label": "刊发日常关联交易通函",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-23",
+          "evidence": {
+            "documentId": "YS-20261203-02714-2026120302395",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "shareholder_meeting",
+          "label": "临时股东会15:00表决 · 议案4",
+          "state": "scheduled",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "products_cap",
+      "id": "HK-02714-20261203-muyuan-procurement-frameworks",
+      "intervals": {
+        "announcementToDispatch": 0
+      },
+      "mandates": [],
+      "mechanism": "牧原食品与控股股东牧原集团续签两份2027年采购框架：产品与物资上限11.60亿元，服务上限37.503亿元。港股规则分别核算且豁免独立股东批准；深市规则把两份框架纳入较广的日常关联交易议案，待12月23日表决。",
+      "name": "牧原食品：2027年产品及服务采购框架",
+      "parties": {
+        "上市方及采购方": "牧原食品集团股份有限公司",
+        "关连对手方": "牧原实业集团有限公司及其关连方"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "两份框架业务性质不同，港股规则不合并计算；各自超过0.1%、低于5%，须报告、公告及年度审阅，豁免独立股东批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A.82",
+          "evidence": {
+            "documentId": "YS-20261203-02714-2026120302367",
+            "pages": [
+              2
+            ]
+          },
+          "label": "上市规则第14A.82条 · 分别核算"
+        },
+        {
+          "application": "两份框架纳入合并估算的日常关联交易议案，待股东会审议。",
+          "classificationStatus": "applied",
+          "code": "SZSE:related-party",
+          "evidence": {
+            "documentId": "YS-20261203-02714-2026120302383",
+            "pages": [
+              9,
+              10,
+              11
+            ]
+          },
+          "label": "深交所规则 · 日常关联交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "dispatch",
+        "label": "框架已签 · 待股东会表决",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "仅牧原集团关连方产品及物资。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02714-2026120302367",
+            "pages": [
+              4
+            ]
+          },
+          "key": "products_cap",
+          "label": "2027年产品及物资采购上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 1160000000
+        },
+        {
+          "approximate": false,
+          "basis": "仅牧原集团关连方服务。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02714-2026120302367",
+            "pages": [
+              7
+            ]
+          },
+          "key": "services_cap",
+          "label": "2027年服务采购上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 3750300000
+        },
+        {
+          "approximate": false,
+          "basis": "上一期上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02714-2026120302367",
+            "pages": [
+              4
+            ]
+          },
+          "key": "products_cap_prior",
+          "label": "2026年产品及物资采购上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 1745000000
+        },
+        {
+          "approximate": false,
+          "basis": "上一期上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02714-2026120302367",
+            "pages": [
+              6
+            ]
+          },
+          "key": "services_cap_prior",
+          "label": "2026年服务采购上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 3620000000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -135687,6 +136466,42 @@
       "id": "YS-20261203-02371-2026120302249",
       "title": "创联控股：成立人工智能合资公司",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302249.pdf"
+    },
+    "YS-20261203-02409-2026120302333": {
+      "caseId": "HK-02409-20261203-seacon-drybulk-time-charter",
+      "date": "2026-12-03",
+      "documentDate": "2026-12-03",
+      "id": "YS-20261203-02409-2026120302333",
+      "publishedAt": "2026-12-03T21:03:00+08:00",
+      "title": "洲际船务：须予披露交易－船舶期租",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302333.pdf"
+    },
+    "YS-20261203-02714-2026120302367": {
+      "caseId": "HK-02714-20261203-muyuan-procurement-frameworks",
+      "date": "2026-12-03",
+      "documentDate": "2026-12-03",
+      "id": "YS-20261203-02714-2026120302367",
+      "publishedAt": "2026-12-03T21:38:00+08:00",
+      "title": "牧原食品：2027年两份持续关连采购框架",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302367.pdf"
+    },
+    "YS-20261203-02714-2026120302383": {
+      "caseId": "HK-02714-20261203-muyuan-procurement-frameworks",
+      "date": "2026-12-03",
+      "documentDate": "2026-12-03",
+      "id": "YS-20261203-02714-2026120302383",
+      "publishedAt": "2026-12-03T21:48:00+08:00",
+      "title": "牧原食品：股东会通函暨2027年日常关联交易议案",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302383.pdf"
+    },
+    "YS-20261203-02714-2026120302395": {
+      "caseId": "HK-02714-20261203-muyuan-procurement-frameworks",
+      "date": "2026-12-03",
+      "documentDate": "2026-12-03",
+      "id": "YS-20261203-02714-2026120302395",
+      "publishedAt": "2026-12-03T21:54:00+08:00",
+      "title": "牧原食品：2026年第三次临时股东会通知",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302395.pdf"
     },
     "YS-20261203-06658-2026120302299": {
       "caseId": "HK-06658-20261203-aikaishi-capital-increase",
