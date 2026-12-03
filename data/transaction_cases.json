@@ -125313,6 +125313,413 @@
           "value": 3620000000
         }
       ]
+    },
+    {
+      "aliases": [
+        "Henderson Investment",
+        "H COINS",
+        "恒基地产",
+        "CU APP"
+      ],
+      "category": "continuing_connected",
+      "code": "00097",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "x",
+              "name": "发展集团应付",
+              "role": "target"
+            },
+            {
+              "id": "y",
+              "name": "发展集团应收",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "已签约 · 2027年1月起",
+          "title": "2027–2029年收付上限"
+        },
+        "annotations": [
+          {
+            "body": "2027至2029年顺序列示，收付上限分别记录。",
+            "tag": "①",
+            "title": "方向与年度"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "恒基兆业发展",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "H COINS Intelligence",
+              "role": "target"
+            }
+          ],
+          "title": "签约双方"
+        },
+        "caseArchetypeLabel": "会员积分联合推广",
+        "caseModalityShortLabel": "双向收付",
+        "compactSummary": "三年续签 · 年度应收、应付上限分列",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-00097-2026120301787",
+            "label": "协议、上限与关连关系",
+            "pages": [
+              1,
+              2,
+              4,
+              6,
+              7
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "恒基兆业发展集团",
+            "headline": "框架项下应付",
+            "id": "out",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "恒基地产集团"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "恒基地产集团",
+            "headline": "框架项下应收",
+            "id": "in",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "恒基兆业发展集团"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "l",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "上市签约方",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"l\" data-ddk-bbox=\"36,142,181,109\"><rect x=\"36\" y=\"142\" width=\"181\" height=\"109\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"39.5\" y=\"145.5\" width=\"174\" height=\"102\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"47\" y=\"150\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"74\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"47\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">恒基兆业发展</text><text x=\"47\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">上市签约方</text></g>",
+              "title": "恒基兆业发展",
+              "w": 181,
+              "x": 36,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "恒基地产全资附属",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"r\" data-ddk-bbox=\"429,142,188,109\"><rect x=\"429\" y=\"142\" width=\"188\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"430\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"440\" y=\"150\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"467\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"440\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">H COINS Intelligence</text><text x=\"440\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">恒基地产全资附属</text></g>",
+              "title": "H COINS Intelligence",
+              "w": 188,
+              "x": 429,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "x",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "900万／1,000万／1,100万",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"x\" data-ddk-bbox=\"745,72,250,75\"><rect x=\"745\" y=\"72\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"73\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"80\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"91.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">应付上限（港元）</text><text x=\"756\" y=\"136\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">900万／1,000万／1,100万</text></g>",
+              "title": "应付上限（港元）",
+              "w": 250,
+              "x": 745,
+              "y": 72
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "y",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "1,600万／1,700万／1,700万",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"y\" data-ddk-bbox=\"745,241,250,75\"><rect x=\"745\" y=\"241\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"242\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"249\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"260.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"285.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">应收上限（港元）</text><text x=\"756\" y=\"305\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">1,600万／1,700万／1,700万</text></g>",
+              "title": "应收上限（港元）",
+              "w": 250,
+              "x": 745,
+              "y": 241
+            }
+          ],
+          "gateX": 658,
+          "height": 392,
+          "leftPanel": {
+            "h": 364,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "签约双方",
+          "outcomeBadge": "已签约 · 2027年1月起",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 364,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "2027–2029年收付上限",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "新协议期",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "out",
+              "kind": "cash",
+              "label": "框架项下应付",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  217,
+                  167
+                ],
+                [
+                  429,
+                  167
+                ]
+              ],
+              "pillRect": {
+                "h": 39,
+                "id": "out_pill",
+                "kind": "tx",
+                "text": "框架项下应付",
+                "w": 158,
+                "x": 244,
+                "y": 147
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"out\"><path d=\"M 217.0 167.0 L 422.0 167.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"217.0\" cy=\"167.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"429.0,167.0 420.5,171.4 420.5,162.6\" fill=\"#0d654d\" /><rect x=\"242\" y=\"145\" width=\"162\" height=\"43\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"244\" y=\"147\" width=\"158\" height=\"39\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323\" y=\"170.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">框架项下应付</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "in",
+              "kind": "cash",
+              "label": "框架项下应收",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  429,
+                  221
+                ],
+                [
+                  217,
+                  221
+                ]
+              ],
+              "pillRect": {
+                "h": 33,
+                "id": "in_pill",
+                "kind": "tx",
+                "text": "框架项下应收",
+                "w": 184,
+                "x": 231,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"in\"><path d=\"M 429.0 221.0 L 224.0 221.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"429.0\" cy=\"221.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"217.0,221.0 225.5,216.6 225.5,225.4\" fill=\"#0d654d\" /><rect x=\"229\" y=\"203\" width=\"188\" height=\"37\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"231\" y=\"205\" width=\"184\" height=\"33\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323\" y=\"225.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">框架项下应收</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-00097-2026120301787",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露签订2026年联合推广协议",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2027-01-01",
+          "evidence": {
+            "documentId": "YS-20261203-00097-2026120301787",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "commencement",
+          "label": "续签框架约定开始日",
+          "state": "scheduled",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "receivable_2027",
+      "id": "HK-00097-20261203-hcoins-joint-promotion-renewal",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "恒基兆业发展与恒基地产全资附属公司H COINS Intelligence续签三年联合推广框架，自2027年1月1日起。2027至2029年应付上限分别为900万、1,000万、1,100万港元，应收上限分别为1,600万、1,700万、1,700万港元，按方向分列。",
+      "name": "恒基兆业发展：续签会员积分联合推广",
+      "parties": {
+        "上市签约方": "恒基兆业发展有限公司",
+        "另一签约方": "H COINS Intelligence Limited",
+        "控股股东及对手方母公司": "恒基兆业地产有限公司"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "恒基地产持上市公司约69.27%。收付两组最高年度上限各逾0.1%但低于5%，须公告及年度审阅，豁免通函与独立股东批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261203-00097-2026120301787",
+            "pages": [
+              1,
+              6,
+              7
+            ]
+          },
+          "label": "上市规则第14A章 · 持续关连交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "框架已签 · 2027年1月起",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "恒基兆业发展集团应付恒基地产集团；全年上限，非实际付款。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00097-2026120301787",
+            "pages": [
+              4
+            ]
+          },
+          "key": "payable_2027",
+          "label": "2027年应付上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 9000000
+        },
+        {
+          "approximate": false,
+          "basis": "恒基兆业发展集团应收恒基地产集团；全年上限，非实际收款。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00097-2026120301787",
+            "pages": [
+              4
+            ]
+          },
+          "key": "receivable_2027",
+          "label": "2027年应收上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 16000000
+        },
+        {
+          "approximate": false,
+          "basis": "恒基兆业发展集团应付恒基地产集团；全年上限，非实际付款。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00097-2026120301787",
+            "pages": [
+              4
+            ]
+          },
+          "key": "payable_2028",
+          "label": "2028年应付上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 10000000
+        },
+        {
+          "approximate": false,
+          "basis": "恒基兆业发展集团应收恒基地产集团；全年上限，非实际收款。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00097-2026120301787",
+            "pages": [
+              4
+            ]
+          },
+          "key": "receivable_2028",
+          "label": "2028年应收上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 17000000
+        },
+        {
+          "approximate": false,
+          "basis": "恒基兆业发展集团应付恒基地产集团；全年上限，非实际付款。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00097-2026120301787",
+            "pages": [
+              4
+            ]
+          },
+          "key": "payable_2029",
+          "label": "2029年应付上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 11000000
+        },
+        {
+          "approximate": false,
+          "basis": "恒基兆业发展集团应收恒基地产集团；全年上限，非实际收款。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00097-2026120301787",
+            "pages": [
+              4
+            ]
+          },
+          "key": "receivable_2029",
+          "label": "2029年应收上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 17000000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -136402,6 +136809,15 @@
       "id": "YS-20261202-03858-2026120202449",
       "title": "佳鑫国际资源：有关巴库塔工程合同的股东大会通告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202449.pdf"
+    },
+    "YS-20261203-00097-2026120301787": {
+      "caseId": "HK-00097-20261203-hcoins-joint-promotion-renewal",
+      "date": "2026-12-03",
+      "documentDate": "2026-12-03",
+      "id": "YS-20261203-00097-2026120301787",
+      "publishedAt": "2026-12-03T18:04:00+08:00",
+      "title": "恒基兆业发展：2026年联合推广协议",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301787.pdf"
     },
     "YS-20261203-00132-2026120301777": {
       "caseId": "HK-00132-20261203-anhui-suzhou-cogen-leaseback",
