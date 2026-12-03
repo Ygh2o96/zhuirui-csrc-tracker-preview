@@ -126757,6 +126757,755 @@
           "value": 5000000
         }
       ]
+    },
+    {
+      "aliases": [
+        "Kangqiao Service",
+        "北京康桥同道圣合",
+        "增值服务"
+      ],
+      "category": "continuing_connected",
+      "code": "02205",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "康桥悦生活",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "北京同道集团",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "已披露补充条款",
+          "title": "款项范围"
+        },
+        "annotations": [
+          {
+            "body": "补充公告同时说明了逐项目定价和成本加成方法。",
+            "tag": "①",
+            "title": "补充条款"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "康桥悦生活",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "北京同道集团",
+              "role": "target"
+            }
+          ],
+          "title": "框架签订"
+        },
+        "caseArchetypeLabel": "增值服务框架",
+        "caseModalityShortLabel": "年度上限",
+        "compactSummary": "增值服务费 · 按年列示",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261102-02205-value-added-services",
+            "label": "框架条款、年度上限",
+            "pages": [
+              2,
+              4,
+              6
+            ]
+          },
+          {
+            "documentId": "YS-20261203-02205-value-added-services",
+            "label": "协议期限及补充定价",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "rtl",
+            "fromLabel": "北京同道集团",
+            "headline": "增值服务费",
+            "id": "fees",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "康桥悦生活"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "l",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "增值服务提供方",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"l\" data-ddk-bbox=\"36,142,181,109\"><rect x=\"36\" y=\"142\" width=\"181\" height=\"109\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"39.5\" y=\"145.5\" width=\"174\" height=\"102\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"47\" y=\"150\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"74\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"47\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">康桥悦生活</text><text x=\"47\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">增值服务提供方</text></g>",
+              "title": "康桥悦生活",
+              "w": 181,
+              "x": 36,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "关连服务对手方",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"r\" data-ddk-bbox=\"429,142,188,109\"><rect x=\"429\" y=\"142\" width=\"188\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"430\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"440\" y=\"150\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"467\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"440\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">北京同道集团</text><text x=\"440\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">关连服务对手方</text></g>",
+              "title": "北京同道集团",
+              "w": 188,
+              "x": 429,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "x",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "440.5万／528.6万／634.3万",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"x\" data-ddk-bbox=\"745,72,260,75\"><rect x=\"745\" y=\"72\" width=\"260\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"73\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"80\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"91.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">服务费年度上限（人民币）</text><text x=\"756\" y=\"136\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">440.5万／528.6万／634.3万</text></g>",
+              "title": "服务费年度上限（人民币）",
+              "w": 260,
+              "x": 745,
+              "y": 72
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "y",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "2027年1月—2029年12月",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"y\" data-ddk-bbox=\"745,241,260,75\"><rect x=\"745\" y=\"241\" width=\"260\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"242\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"249\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"260.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"285.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">协议期间</text><text x=\"756\" y=\"305\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">2027年1月—2029年12月</text></g>",
+              "title": "协议期间",
+              "w": 260,
+              "x": 745,
+              "y": 241
+            }
+          ],
+          "gateX": 658,
+          "height": 392,
+          "leftPanel": {
+            "h": 364,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "框架签约双方",
+          "outcomeBadge": "已披露补充条款",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 364,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "条款与上限",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "增值服务框架",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "fees",
+              "kind": "cash",
+              "label": "增值服务费",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  429,
+                  191
+                ],
+                [
+                  217,
+                  191
+                ]
+              ],
+              "pillRect": {
+                "h": 29,
+                "id": "fees_pill",
+                "kind": "tx",
+                "text": "增值服务费",
+                "w": 155,
+                "x": 246,
+                "y": 177
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"fees\"><path d=\"M 429.0 191.0 L 224.0 191.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"429.0\" cy=\"191.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"217.0,191.0 225.5,186.6 225.5,195.4\" fill=\"#0d654d\" /><rect x=\"244\" y=\"175\" width=\"159\" height=\"33\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"246\" y=\"177\" width=\"155\" height=\"29\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"195.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">增值服务费</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-11-02",
+          "evidence": {
+            "documentId": "YS-20261102-02205-value-added-services",
+            "pages": [
+              1,
+              4
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公告披露10月30日签订协议",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "service_2027",
+      "id": "HK-02205-20261102-value-added-services",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "康桥悦生活向北京同道集团提供增值服务。2027至2029年服务费上限分别为人民币440.5万、528.6万和634.3万元。补充公告明确协议期为2027年1月1日至2029年12月31日。",
+      "name": "康桥悦生活：续签增值服务框架",
+      "parties": {
+        "上市签约方": "康桥悦生活集团有限公司",
+        "关连关系": "控股股东宋先生全资持有北京同道",
+        "另一签约方": "北京康桥同道圣合咨询集团有限责任公司"
+      },
+      "processEvents": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-02205-value-added-services",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          "kind": "supplement",
+          "label": "披露补充条款：确认协议起止日及定价方法",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2027-01-01",
+          "evidence": {
+            "documentId": "YS-20261203-02205-value-added-services",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "commencement",
+          "label": "增值服务框架约定开始日",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "适用比率有一项或多项超过0.1%，全部低于5%，公告所述对价低于1,000万港元；须公告及年度审阅，豁免通函及独立股东批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261102-02205-value-added-services",
+            "pages": [
+              2
+            ]
+          },
+          "label": "上市规则第14A章 · 持续关连交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "supplement",
+        "label": "已披露补充条款",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "上市公司集团相关服务收入的年度上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261102-02205-value-added-services",
+            "pages": [
+              6
+            ]
+          },
+          "key": "service_2027",
+          "label": "2027年服务费上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 4405000
+        },
+        {
+          "approximate": false,
+          "basis": "上市公司集团相关服务收入的年度上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261102-02205-value-added-services",
+            "pages": [
+              6
+            ]
+          },
+          "key": "service_2028",
+          "label": "2028年服务费上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 5286000
+        },
+        {
+          "approximate": false,
+          "basis": "上市公司集团相关服务收入的年度上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261102-02205-value-added-services",
+            "pages": [
+              6
+            ]
+          },
+          "key": "service_2029",
+          "label": "2029年服务费上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 6343000
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "Kangqiao Service",
+        "北京康桥同道圣合",
+        "车位",
+        "Diligent Capital"
+      ],
+      "category": "continuing_connected",
+      "code": "02205",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "康桥悦生活",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "北京同道集团",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "待通函与独立股东表决",
+          "title": "款项范围"
+        },
+        "annotations": [
+          {
+            "body": "可退按金为每日余额上限，代理费为年度收入上限。",
+            "tag": "①",
+            "title": "两个数字分列"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "康桥悦生活",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "北京同道集团",
+              "role": "target"
+            }
+          ],
+          "title": "框架签订"
+        },
+        "caseArchetypeLabel": "车位销售代理框架",
+        "caseModalityShortLabel": "年度上限",
+        "compactSummary": "代理费与可退按金分列",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261102-02205-parking-sales-agency",
+            "label": "框架条款、年度上限",
+            "pages": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              14
+            ]
+          },
+          {
+            "documentId": "YS-20261125-02205-parking-sales-agency",
+            "label": "通函寄发进度",
+            "pages": [
+              1
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "康桥悦生活",
+            "headline": "可退按金",
+            "id": "deposit",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "北京同道集团"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "北京同道集团",
+            "headline": "代理费用",
+            "id": "fees",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "康桥悦生活"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "l",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "车位销售代理",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"l\" data-ddk-bbox=\"36,142,181,109\"><rect x=\"36\" y=\"142\" width=\"181\" height=\"109\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"39.5\" y=\"145.5\" width=\"174\" height=\"102\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"47\" y=\"150\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"74\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"47\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">康桥悦生活</text><text x=\"47\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">车位销售代理</text></g>",
+              "title": "康桥悦生活",
+              "w": 181,
+              "x": 36,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "关连服务对手方",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"r\" data-ddk-bbox=\"429,142,188,109\"><rect x=\"429\" y=\"142\" width=\"188\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"430\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"440\" y=\"150\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"467\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"440\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">北京同道集团</text><text x=\"440\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">关连服务对手方</text></g>",
+              "title": "北京同道集团",
+              "w": 188,
+              "x": 429,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "x",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "223.1万／267.7万／321.2万",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"x\" data-ddk-bbox=\"745,72,260,75\"><rect x=\"745\" y=\"72\" width=\"260\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"73\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"80\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"91.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">代理费年度上限（人民币）</text><text x=\"756\" y=\"136\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">223.1万／267.7万／321.2万</text></g>",
+              "title": "代理费年度上限（人民币）",
+              "w": 260,
+              "x": 745,
+              "y": 72
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "y",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "人民币 7,000 万元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"y\" data-ddk-bbox=\"745,241,260,75\"><rect x=\"745\" y=\"241\" width=\"260\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"242\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"249\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"260.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"285.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">可退按金每日余额上限</text><text x=\"756\" y=\"305\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">人民币 7,000 万元</text></g>",
+              "title": "可退按金每日余额上限",
+              "w": 260,
+              "x": 745,
+              "y": 241
+            }
+          ],
+          "gateX": 658,
+          "height": 392,
+          "leftPanel": {
+            "h": 364,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "框架签约双方",
+          "outcomeBadge": "待通函与独立股东表决",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 364,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "条款与上限",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "车位销售代理框架",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "deposit",
+              "kind": "cash",
+              "label": "支付可退按金",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  217,
+                  169
+                ],
+                [
+                  429,
+                  169
+                ]
+              ],
+              "pillRect": {
+                "h": 29,
+                "id": "deposit_pill",
+                "kind": "tx",
+                "text": "支付可退按金",
+                "w": 155,
+                "x": 246,
+                "y": 155
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"deposit\"><path d=\"M 217.0 169.0 L 422.0 169.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"217.0\" cy=\"169.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"429.0,169.0 420.5,173.4 420.5,164.6\" fill=\"#0d654d\" /><rect x=\"244\" y=\"153\" width=\"159\" height=\"33\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"246\" y=\"155\" width=\"155\" height=\"29\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"173.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">支付可退按金</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "fees",
+              "kind": "cash",
+              "label": "代理费用",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  429,
+                  221
+                ],
+                [
+                  217,
+                  221
+                ]
+              ],
+              "pillRect": {
+                "h": 29,
+                "id": "fees_pill",
+                "kind": "tx",
+                "text": "代理费用",
+                "w": 155,
+                "x": 246,
+                "y": 207
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"fees\"><path d=\"M 429.0 221.0 L 224.0 221.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"429.0\" cy=\"221.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"217.0,221.0 225.5,216.6 225.5,225.4\" fill=\"#0d654d\" /><rect x=\"244\" y=\"205\" width=\"159\" height=\"33\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"246\" y=\"207\" width=\"155\" height=\"29\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"225.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">代理费用</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-11-02",
+          "evidence": {
+            "documentId": "YS-20261102-02205-parking-sales-agency",
+            "pages": [
+              1,
+              6
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公告披露10月30日签订协议",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "daily_deposit",
+      "id": "HK-02205-20261102-parking-sales-agency",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261102-02205-parking-sales-agency",
+            "pages": [
+              3,
+              14,
+              18
+            ]
+          },
+          "firm": "Diligent Capital",
+          "role": "IFA",
+          "service": "independent_financial_advice",
+          "side": "销售代理框架 · 独立董事委员会及独立股东（获委任）"
+        }
+      ],
+      "mechanism": "康桥悦生活为北京同道的未售车位提供销售代理。2027至2029年代理费上限分别为人民币223.1万、267.7万和321.2万元；康桥悦生活支付的可退按金，每日余额上限为人民币7,000万元，单列。框架须获独立股东批准。",
+      "name": "康桥悦生活：续签车位销售代理框架",
+      "parties": {
+        "上市签约方": "康桥悦生活集团有限公司",
+        "关连关系": "控股股东宋先生全资持有北京同道",
+        "另一签约方": "北京康桥同道圣合咨询集团有限责任公司"
+      },
+      "processEvents": [
+        {
+          "date": "2026-11-25",
+          "evidence": {
+            "documentId": "YS-20261125-02205-parking-sales-agency",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "dispatch_extension",
+          "label": "通函预计延至12月10日左右寄发",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-10",
+          "evidence": {
+            "documentId": "YS-20261125-02205-parking-sales-agency",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "dispatch",
+          "label": "预计12月10日左右寄发通函",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-11-25",
+      "rules": [
+        {
+          "application": "适用百分比率有一项或多项超过5%，须公告、年度审阅、寄发通函及独立股东批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261102-02205-parking-sales-agency",
+            "pages": [
+              2
+            ]
+          },
+          "label": "上市规则第14A章 · 持续关连交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-25",
+        "eventKind": "dispatch_extension",
+        "label": "通函待寄 · 预计12月10日左右",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "上市公司集团相关服务收入的年度上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261102-02205-parking-sales-agency",
+            "pages": [
+              10
+            ]
+          },
+          "key": "service_2027",
+          "label": "2027年代理费上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 2231000
+        },
+        {
+          "approximate": false,
+          "basis": "上市公司集团相关服务收入的年度上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261102-02205-parking-sales-agency",
+            "pages": [
+              10
+            ]
+          },
+          "key": "service_2028",
+          "label": "2028年代理费上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 2677000
+        },
+        {
+          "approximate": false,
+          "basis": "上市公司集团相关服务收入的年度上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261102-02205-parking-sales-agency",
+            "pages": [
+              10
+            ]
+          },
+          "key": "service_2029",
+          "label": "2029年代理费上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 3212000
+        },
+        {
+          "approximate": false,
+          "basis": "2027至2029年每年适用；康桥悦生活集团向北京同道集团支付的可退按金。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261102-02205-parking-sales-agency",
+            "pages": [
+              7,
+              9,
+              10
+            ]
+          },
+          "key": "daily_deposit",
+          "label": "可退按金每日余额上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 70000000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -134070,6 +134819,24 @@
       "title": "首程控股：附属公司订立补偿配售认购函",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110202500.pdf"
     },
+    "YS-20261102-02205-parking-sales-agency": {
+      "caseId": "HK-02205-20261102-parking-sales-agency",
+      "date": "2026-11-02",
+      "documentDate": "2026-11-01",
+      "id": "YS-20261102-02205-parking-sales-agency",
+      "publishedAt": "2026-11-02T07:32:00+08:00",
+      "title": "康桥悦生活：2027年增值服务及销售代理持续关连交易",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110200027.pdf"
+    },
+    "YS-20261102-02205-value-added-services": {
+      "caseId": "HK-02205-20261102-value-added-services",
+      "date": "2026-11-02",
+      "documentDate": "2026-11-01",
+      "id": "YS-20261102-02205-value-added-services",
+      "publishedAt": "2026-11-02T07:32:00+08:00",
+      "title": "康桥悦生活：2027年增值服务及销售代理持续关连交易",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110200027.pdf"
+    },
     "YS-20261102-02889-2026110203493": {
       "caseId": "HK-02889-20260821-seagull-residential-control",
       "date": "2026-11-02",
@@ -136272,6 +137039,15 @@
       "title": "國銀金租：廣東普睿雲創計算機設備採購",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112501647.pdf"
     },
+    "YS-20261125-02205-parking-sales-agency": {
+      "caseId": "HK-02205-20261102-parking-sales-agency",
+      "date": "2026-11-25",
+      "documentDate": "2026-11-25",
+      "id": "YS-20261125-02205-parking-sales-agency",
+      "publishedAt": "2026-11-25T18:37:00+08:00",
+      "title": "康桥悦生活：延迟寄发通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112500968.pdf"
+    },
     "YS-20261125-09882-egm-notice": {
       "caseId": "HK-09882-20261023-south-wing-purchases",
       "date": "2026-11-25",
@@ -137952,6 +138728,15 @@
       "id": "YS-20261203-01122-2026120302209",
       "title": "庆铃模具减资通函及股东大会通知（封面日期 12 月 4 日）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302209.pdf"
+    },
+    "YS-20261203-02205-value-added-services": {
+      "caseId": "HK-02205-20261102-value-added-services",
+      "date": "2026-12-03",
+      "documentDate": "2026-12-03",
+      "id": "YS-20261203-02205-value-added-services",
+      "publishedAt": "2026-12-03T18:28:00+08:00",
+      "title": "康桥悦生活：增值服务框架补充公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301927.pdf"
     },
     "YS-20261203-02350-2026120302223": {
       "caseId": "HK-02350-20260828-tsingzhan-ai-acquisition",
