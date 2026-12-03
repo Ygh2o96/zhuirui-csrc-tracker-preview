@@ -4115,6 +4115,10 @@ function eligibleFeeRoster() {
     const r = records.get(row.issuerId);
     if (!r) return false;
     if (row.route === "paused_offer") return exact.has(row.id);
+    if (!r.hkexListingDate && row.route === "listed_offering" && row.listingDate && row.code && row.prospectusDate
+        && row.id === `offering:${row.code}:${row.prospectusDate}` && row.offered?.price?.value) {
+      return true;
+    }
     if (r.hkexListingDate !== row.listingDate || r.hkexListingStockCode !== row.code) return false;
     return row.route !== "listed_offering" || row.id === `offering:${row.code}:${r.hkexProspectusDate}`;
   });
@@ -5302,6 +5306,7 @@ const IPO_SLICE_PALETTE = {
   hkPublic: "#34d399",
 };
 
+/* === BEGIN IPO_PILOT_PROFILES === */
 const IPO_PILOT_PROFILES = {
   "offering:00054:2026-10-30": {
     "roundId": "offering:00054:2026-10-30",
@@ -5427,42 +5432,42 @@ const IPO_PILOT_PROFILES = {
       "points": [
         {
           "label": "A轮",
-          "val": 2.0,
+          "val": 2,
           "date": "2014-09",
           "costHkd": 1.05,
           "note": "境外 2014-09 入股 · 2022-04 下翻"
         },
         {
           "label": "B轮",
-          "val": 12.0,
+          "val": 12,
           "date": "2019-07",
           "costHkd": 5.1,
           "note": "境外 2019-07 入股 · 2022-03 下翻"
         },
         {
           "label": "C轮",
-          "val": 25.0,
+          "val": 25,
           "date": "2022-01",
           "costHkd": 8.64,
           "note": "2022-01"
         },
         {
           "label": "D轮",
-          "val": 33.0,
+          "val": 33,
           "date": "2023-01",
           "costHkd": 10.71,
           "note": "2023-01"
         },
         {
           "label": "D+轮",
-          "val": 35.0,
+          "val": 35,
           "date": "2023-03",
           "costHkd": 10.71,
           "note": "2023-03"
         },
         {
           "label": "E轮",
-          "val": 39.0,
+          "val": 39,
           "date": "2024-12",
           "costHkd": 11.53,
           "note": "2024-12"
@@ -5515,24 +5520,31 @@ const IPO_PILOT_PROFILES = {
     "roundId": "offering:03275:2026-11-23",
     "code": "03275",
     "issuer": "常州微亿智造",
-    "phase": "bookbuilding",
-    "regimeTag": "主板 8.05(3) 市值/收益测试 · 100% H股全流通",
+    "phase": "listed",
+    "regimeTag": "主板 8.05(3) 市值/收益测试 · 100% H股全流通 · 已配发（12-04 挂牌）",
     "postShares": 372757356,
     "offerShares": 37275800,
-    "refPriceHkd": 13.88,
-    "refPriceLabel": "指示区间中位 HK$13.88（HK$12.07–15.69 · 下调底价 HK$10.87）",
+    "refPriceHkd": 12.07,
+    "refPriceLabel": "最终发售价 HK$12.07（区间 HK$12.07–15.69 下限 · 12-04 挂牌）",
     "fxHkdPerRmb": 1.1682,
     "prospectusUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf",
+    "allotmentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf",
     "capTablePages": [
       137,
       141,
       142,
       292
     ],
+    "allotmentPages": [
+      4,
+      5,
+      9,
+      14
+    ],
     "shareholdingSlices": [
       {
         "key": "controlling",
-        "label": "单一最大股东一致行动组",
+        "label": "控股及核心一致行动组",
         "sub": "张志琦 / 潘正颐 / 常州阿思菲思 / 上海微涌 / 上海志策（3年一致行动协议）",
         "shares": 106612833,
         "isPublic": false,
@@ -5555,12 +5567,12 @@ const IPO_PILOT_PROFILES = {
         "shares": 216022534,
         "isPublic": true,
         "isFreeFloat": false,
-        "lockup": "法定12个月禁售"
+        "lockup": "法定12个月禁售（至 2027-12-03）"
       },
       {
         "key": "cornerstone",
-        "label": "基石投资者（重启轮未设）",
-        "sub": "11-23 重启版未设基石投资者（首轮曾披露易北莱茵 US$200万）",
+        "label": "基石投资者（配发结果确认 0 股）",
+        "sub": "11-23 重启版未设基石投资者，配发结果零基石获配",
         "shares": 0,
         "isPublic": true,
         "isFreeFloat": false,
@@ -5569,7 +5581,7 @@ const IPO_PILOT_PROFILES = {
       {
         "key": "intlExCornerstone",
         "label": "国际配售无禁售机构盘",
-        "sub": "初始 90% 市场化配售（机制 B）",
+        "sub": "最终 33,548,200 股（占初始发售 90.0% · 98 名承配人 · 认购 1.32倍 · 另超额分配 401.91万股）",
         "shares": 33548200,
         "isPublic": true,
         "isFreeFloat": true,
@@ -5578,7 +5590,7 @@ const IPO_PILOT_PROFILES = {
       {
         "key": "hkPublic",
         "label": "香港公开发售",
-        "sub": "初始 10.00%（机制 B 无强制回拨）",
+        "sub": "最终 3,727,600 股（占初始发售 10.0% · 104,599 有效申请 / 28,486 获配 · 认购 2,543.07倍 · 机制 B 无回拨）",
         "shares": 3727600,
         "isPublic": true,
         "isFreeFloat": true,
@@ -5588,44 +5600,45 @@ const IPO_PILOT_PROFILES = {
     "floatSummary": {
       "publicShares": 253298334,
       "publicPct": 67.95,
-      "publicRuleNote": "LR 19A.13A 门槛 ≥25%（市值 ≤60亿港元档 · 高出 +42.95pct）",
+      "publicRuleNote": "配发结果官披公众持股 67.95%（253,298,334 股 · 高于 LR 19A.13A(1) 25% 门槛 +42.95pct）",
       "freeShares": 37275800,
-      "freePct": 10,
-      "freeHkdM": 517.4,
-      "freeRuleNote": "LR 19A.13C(i) 门槛 ≥10% 且 ≥HK$5,000万（HK$4.05亿@底价10.87）",
-      "lockupNote": "全部存量股东全流通H股受12个月法定禁售 · 零基石锁仓"
+      "freePct": 10.0,
+      "freeHkdM": 449.92,
+      "freeRuleNote": "LR 19A.13C(1) 绿鞋前官披无禁售自由流通 3,727.58 万股（10.00% · HK$4.50亿）；计入超额分配 401.91 万股后首日可达 4,129.49 万股（11.08% · HK$4.98亿）",
+      "lockupNote": "全部存量股东全流通H股受 12 个月法定禁售（至 2027-12-03） · 零基石锁仓 · 零关连/现有股东承配"
     },
     "greenShoe": {
-      "status": "option_granted",
-      "label": "授予 15% 超额配股权",
+      "status": "stabilising",
+      "label": "超额分配 4,019,100 股（10.78%）",
       "maxShares": 5591300,
       "pctOfOffer": 15,
+      "overAllocatedShares": 4019100,
       "stabilizingManager": "东方证券（香港）有限公司",
-      "note": "可要求按发售价额外发行最多 5,591,300 股（占初始发售 15.00% / 扩大后约 1.48%），稳定期预计至 2026-12-31。",
-      "sourcePage": 292
+      "note": "国际配售实际超额分配 4,019,100 股 H 股（占初始发售 10.78% · 超额配股权上限 5,591,300 股即 15.00%），稳定价格期至 2026-12-31。",
+      "sourcePage": 4
     },
     "preIpo": {
-      "roundsCount": "A轮至 2025-11 捷勃特换股等共 8 批次核心股权融资",
-      "earliestLabel": "A轮 2019-10 百度在线（RMB 1.66/股 · 折让 86.03%）",
+      "roundsCount": "A轮至 2025-11 捷勃特换股共 9 批次核心股权融资/转让",
+      "earliestLabel": "A轮 2019-10 百度在线（RMB 1.66/股 · 折合 HK$1.94 · 较 HK$12.07 折让 83.93%）",
       "earliestDate": "2019-10",
       "earliestCostHkd": 1.94,
-      "lastLabel": "2024–2025末轮 工业母机/深创投/捷勃特（RMB 8.09/股 · 折让 31.91%）",
+      "lastLabel": "2025-11 捷勃特换股（RMB 8.09/股 · 折合 HK$9.45 · 较 HK$12.07 折让 21.70%）",
       "lastDate": "2025-11",
       "lastCostHkd": 9.45,
-      "lockup": "上市起 12 个月法定禁售",
+      "lockup": "上市起 12 个月法定禁售（至 2027-12-03）",
       "sourcePages": [
         128,
         129,
         130
       ],
-      "note": "11-23 调价重启招股区间 HK$12.07–15.69（可下调 10% 至 HK$10.87）；全部存量股东全流通 H 股受 12 个月法定禁售。"
+      "note": "最终发售价下限定价 HK$12.07（区间 HK$12.07–15.69）；招股章程原按中位价 HK$13.88 测算 A 轮折让 86.03%、末轮折让 31.91%，现按最终价 HK$12.07 更新为 83.93% 与 21.70%。"
     },
     "cornerstoneSummary": {
-      "countLabel": "0 家（重启轮未设基石）",
+      "countLabel": "0 家（重启轮无基石）",
       "lockupMonths": 0,
       "amountHkdM": 0,
-      "note": "首轮（10-20）曾披露易北莱茵 US$200万（占发售约 2.2%）；11-23 重启版未设基石投资者。",
-      "sourcePage": 142
+      "note": "配发结果确认未设基石投资者，亦无现存股东及关连客户承配扣减；37,275,800 股初始发售（含超额分配共 41,294,900 股）全数计入首日自由流通盘。",
+      "sourcePage": 5
     },
     "valuationLadder": {
       "unit": "RMB",
@@ -5634,71 +5647,78 @@ const IPO_PILOT_PROFILES = {
         129,
         130
       ],
-      "summaryText": "A轮 RMB 2.30 亿 → 24年增资 18.20 亿 → 捷勃特换股 27.14 亿 → 拟发行 44.29 亿（+63.2%）",
-      "proposedLabel": "拟发行（中位价 HK$13.88 · 招股书 p.128–130）",
+      "summaryText": "A轮 RMB 2.30 亿 → 20年5月转让 5.50 亿 → 24年增资 18.20 亿 → 捷勃特换股 27.14 亿 → 发行市值 38.51 亿（+41.9%）",
+      "proposedLabel": "发行市值（最终价 HK$12.07 · 招股书 p.128–130）",
       "points": [
         {
           "label": "A轮",
           "val": 2.3,
           "date": "2019-10",
           "costHkd": 1.94,
-          "note": "2019-10 百度在线"
+          "note": "2019-10-31 缴足 · 百度在线 RMB 2,530万（折让 83.93%）"
         },
         {
           "label": "B轮",
           "val": 5.0,
           "date": "2019-12",
           "costHkd": 3.97,
-          "note": "2019-12 江苏拓邦"
+          "note": "2019-12-24 缴足 · 江苏拓邦 RMB 3,000万（折让 67.09%）"
+        },
+        {
+          "label": "20年5月转让",
+          "val": 5.5,
+          "date": "2020-05",
+          "costHkd": 4.33,
+          "note": "2020-05-14 交割 · 青枫云港等老股受让 RMB 3,410万（折让 64.09%）"
         },
         {
           "label": "21年转让",
           "val": 10.0,
           "date": "2021-12",
           "costHkd": 7.89,
-          "note": "2021-12"
+          "note": "2021-12-03 交割 · 江苏诺诚/中鼎天盛等（折让 34.67%）"
         },
         {
           "label": "22年转让",
           "val": 12.0,
           "date": "2022-07",
           "costHkd": 9.46,
-          "note": "2022-07"
+          "note": "2022-07-27 交割 · 青枫云港/钟楼投资（折让 21.61%）"
         },
         {
           "label": "24年增资",
           "val": 18.2,
           "date": "2025-05",
           "costHkd": 9.45,
-          "note": "2025-05 缴足"
+          "note": "2025-05-23 缴足 · 江苏见道/常州松禾（折让 21.70%）"
         },
         {
           "label": "工业母机轮",
           "val": 21.7,
           "date": "2025-07",
           "costHkd": 9.45,
-          "note": "2025-07 缴足"
+          "note": "2025-07-21 缴足 · 工业母机基金 RMB 2.5亿+深创投（折让 21.70%）"
         },
         {
           "label": "25年4月融资",
           "val": 24.27,
           "date": "2025-08",
           "costHkd": 9.45,
-          "note": "2025-08 缴足"
+          "note": "2025-08-12 缴足 · 无锡洪泰/普华/徐州投资等（折让 21.70%）"
         },
         {
           "label": "捷勃特换股",
           "val": 27.14,
           "date": "2025-11",
           "costHkd": 9.45,
-          "note": "2025-11"
+          "note": "2025-11-18 交割 · 实时侠/上海捷勃特换股增资（折让 21.70%）"
         },
         {
-          "label": "拟发行",
-          "val": 44.29,
-          "date": "2026-11",
-          "costHkd": 13.88,
-          "note": "较末轮 +63.2%",
+          "label": "发行市值",
+          "val": 38.51,
+          "date": "2026-12",
+          "costHkd": 12.07,
+          "note": "较末轮 +41.9%",
           "proposed": true
         }
       ]
@@ -5708,7 +5728,7 @@ const IPO_PILOT_PROFILES = {
         "id": "03275-si-hpf",
         "title": "社保及住房公积金未足额缴纳与第三方代缴",
         "fact": "2023 年、2024 年、2025 年及截至 2026 年 5 月止五个月，社保及住房公积金供款差额分别为 RMB 330 万元、RMB 370 万元、RMB 410 万元及 RMB 90 万元，期内曾聘用第三方代理为部分雇员代缴供款。",
-        "action": "自 2026 年 7 月起已按规足额缴纳；常州钟楼区社保及市公积金分中心访谈表示无投诉不主动追缴，单一最大股东出具全额弥偿承诺。",
+        "action": "自 2026 年 7 月起已按规足额缴纳；常州钟楼区社保及市公积金分中心访谈表示无投诉不主动追缴，控股及核心股东组出具全额弥偿承诺。",
         "pages": [
           208,
           214,
@@ -5729,7 +5749,7 @@ const IPO_PILOT_PROFILES = {
       {
         "id": "03275-iso-special-rights",
         "title": "数据安全认证、内控体系及上市前特别权利清理",
-        "fact": "已取得 ISO/IEC 27001 信息安全管理体系认证；历史融资曾由公司及单一最大股东成员授予赎回权、反摊薄及清算优先权。",
+        "fact": "已取得 ISO/IEC 27001 信息安全管理体系认证；历史融资曾由公司及控股及核心股东成员授予赎回权、反摊薄及清算优先权。",
         "action": "公司承担的特别权利已于 2025-06-30 不可撤销终止；股东个人承担的赎回权于首次递表前终止（附未上市恢复条件），公司无担保且不计负债。",
         "pages": [
           130,
@@ -5738,7 +5758,8 @@ const IPO_PILOT_PROFILES = {
         ]
       }
     ],
-    "fxSource": "招股章程 p.74（HK$1.00 = RMB 0.85604）"
+    "fxSource": "招股章程 p.74（HK$1.00 = RMB 0.85604）",
+    "listingDate": "2026-12-04"
   },
   "offering:03364:2026-11-27": {
     "roundId": "offering:03364:2026-11-27",
@@ -5834,17 +5855,21 @@ const IPO_PILOT_PROFILES = {
       "sourcePage": 271
     },
     "preIpo": {
-      "roundsCount": "A轮 / B轮 / B+轮 共 3 轮（募资 RMB 4.60亿）",
-      "earliestLabel": "A轮 2023-06（RMB 19.70/股 · 折让 9.71%）",
+      "roundsCount": "A轮 / B轮 / B+轮共 3 轮（募资 RMB 4.60 亿）",
+      "earliestLabel": "A轮 2023-06 缴足（RMB 19.70/股 · 折合 HK$23.02 · 折让 9.71%）",
       "earliestDate": "2023-06",
       "earliestCostHkd": 23.02,
-      "lastLabel": "B+轮 2025-12（RMB 29.81/股 · 较中位价溢价 36.63%）",
+      "lastLabel": "B+轮 2025-12 缴足（RMB 29.81/股 · 折合 HK$34.84 · 较中位价溢价 36.63%）",
       "lastDate": "2025-12",
       "lastCostHkd": 34.84,
-      "lockup": "上市起 12 个月法定禁售",
+      "lockup": "上市起 12 个月法定禁售（PRC 公司法）",
       "sourcePages": [
-        113
-      ]
+        113,
+        114,
+        115,
+        116
+      ],
+      "note": "区间 HK$23.00–28.00（中位价 HK$25.50）；公司层面赎回权已于 2025-02-28 溯及既往自始无效终止，创始人层面赎回权于首次递表前终止（公司无担保）。"
     },
     "cornerstoneSummary": {
       "countLabel": "2 家基石 · HK$6,681万",
@@ -5859,35 +5884,35 @@ const IPO_PILOT_PROFILES = {
         113
       ],
       "summaryText": "A轮 RMB 20.00 亿 → B轮 25.00 亿 → B+轮 35.00 亿 → 拟发行 29.17 亿（−16.7%）",
-      "proposedLabel": "拟发行（中位价 HK$25.50 · 招股书 p.113）",
+      "proposedLabel": "拟发行（中位价 HK$25.50 · 招股章程 p.113）",
       "points": [
         {
           "label": "A轮",
           "val": 20.0,
           "date": "2023-06",
           "costHkd": 23.02,
-          "note": "2023-06"
+          "note": "2023-06-27 缴足 · 黑蚁三号 RMB 3,000万（较中位价折让 9.71%）"
         },
         {
           "label": "B轮",
           "val": 25.0,
           "date": "2025-09",
           "costHkd": 27.06,
-          "note": "2025-09"
+          "note": "2025-09-17 缴足 · 星翰创飨/PSHK/翼甬/领粤等 RMB 1.5亿（溢价 6.10%）"
         },
         {
           "label": "B+轮",
           "val": 35.0,
           "date": "2025-12",
           "costHkd": 34.84,
-          "note": "2025-12 末轮"
+          "note": "2025-12-15 缴足 · 末轮 RMB 2.8亿 · 建发/益海嘉里等（溢价 36.63%）"
         },
         {
           "label": "拟发行",
           "val": 29.17,
-          "date": "2026-11",
+          "date": "2026-12",
           "costHkd": 25.5,
-          "note": "较末轮 −16.7%",
+          "note": "中位价 HK$25.50 · 较末轮 −16.7%",
           "proposed": true
         }
       ]
@@ -5925,7 +5950,7 @@ const IPO_PILOT_PROFILES = {
         ]
       }
     ],
-    "fxSource": "招股书 p.76（HK$1.00 = RMB 0.85562）"
+    "fxSource": "招股章程 p.76（HK$1.00 = RMB 0.85562 · US$1.00 = HK$7.84601）"
   },
   "offering:03707:2026-11-27": {
     "roundId": "offering:03707:2026-11-27",
@@ -6022,18 +6047,19 @@ const IPO_PILOT_PROFILES = {
     },
     "preIpo": {
       "roundsCount": "2020–2025 增资及老股转让共 5 批次",
-      "earliestLabel": "2020-09/2021-01 增资 疌芯/牧屿等（RMB 3.04/股 · 折让 45.34%）",
+      "earliestLabel": "20年增资 2021-01-29 末笔缴足（RMB 3.04/股 · 折合 HK$3.55 · 折让 45.34%）",
       "earliestDate": "2021-01",
       "earliestCostHkd": 3.55,
-      "lastLabel": "2025-12 老股转让（RMB 4.27/股 · 折让 23.22%）",
+      "lastLabel": "2025-12-29 末笔交割老股转让（RMB 4.27/股 · 折合 HK$4.99 · 折让 23.22%）",
       "lastDate": "2025-12",
       "lastCostHkd": 4.99,
-      "lockup": "上市起 12 个月法定禁售",
+      "lockup": "上市起 12 个月法定禁售（上海德茂 180 万股视同库存股）",
       "sourcePages": [
         123,
         124,
         125
-      ]
+      ],
+      "note": "区间 HK$6.00–7.00（中位价 HK$6.50）；2025-11 签约之老股转让（荷创明珠、丹合昱程、丹合唐古拉等）经逐笔核验均于 2025-11-20 至 2025-12-29 缴足交割（对应 2025-12），另有 2025-12-24 董事长及员工平台 RMB 2.50/股增资。"
     },
     "cornerstoneSummary": {
       "countLabel": "0 家（无基石配售）",
@@ -6050,49 +6076,49 @@ const IPO_PILOT_PROFILES = {
         125
       ],
       "summaryText": "20年增资 RMB 10.30 亿 → 21年5月转让 18.00 亿 → 25年老股转让 14.77 亿 → 拟发行 22.25 亿（+50.6%）",
-      "proposedLabel": "拟发行（中位价 HK$6.50 · 招股书 p.123–125）",
+      "proposedLabel": "拟发行（中位价 HK$6.50 · 招股章程 p.123–125）",
       "points": [
         {
           "label": "20年增资",
           "val": 10.3,
           "date": "2021-01",
           "costHkd": 3.55,
-          "note": "2021-01 缴足"
+          "note": "2021-01-29 末笔缴足 · 疌芯/牧屿/绍兴越芯等（折让 45.34%）"
         },
         {
           "label": "21年初转让",
           "val": 15.0,
-          "date": "2021-02",
+          "date": "2021-03",
           "costHkd": 5.18,
-          "note": "2021-02 小米长江等"
+          "note": "2020-09 至 2021-03-22 交割 · 小米长江(02-08)/义乌韦豪/镇江产发（折让 20.34%）"
         },
         {
           "label": "21年5月转让",
           "val": 18.0,
           "date": "2021-05",
           "costHkd": 6.21,
-          "note": "2021-05"
+          "note": "2021-05-31 交割 · 苏州汾湖 RMB 2,700万（折让 4.52%）"
         },
         {
           "label": "21年11月增资",
           "val": 18.36,
           "date": "2021-11",
           "costHkd": 6.21,
-          "note": "2021-11 九州舜创"
+          "note": "2021-11-30 缴足 · 九州舜创 RMB 3,600万（折让 4.52%）"
         },
         {
           "label": "25年老股转让",
           "val": 14.77,
           "date": "2025-12",
           "costHkd": 4.99,
-          "note": "2025-12 缴足"
+          "note": "2025-12-29 末笔交割 · 荷创明珠/丹合昱程/绍兴瑾泽等（折让 23.22%）"
         },
         {
           "label": "拟发行",
           "val": 22.25,
-          "date": "2026-11",
+          "date": "2026-12",
           "costHkd": 6.5,
-          "note": "较末轮 +50.6%",
+          "note": "中位价 HK$6.50 · 较末轮 +50.6%",
           "proposed": true
         }
       ]
@@ -6129,7 +6155,7 @@ const IPO_PILOT_PROFILES = {
         ]
       }
     ],
-    "fxSource": "招股书 p.76（HK$1.00 = RMB 0.8556）"
+    "fxSource": "招股章程 p.76（HK$1.00 = RMB 0.8556 · 按 2025-12 1拆10 拆细后每股成本）"
   },
   "offering:00977:2026-11-30": {
     "roundId": "offering:00977:2026-11-30",
@@ -6226,17 +6252,18 @@ const IPO_PILOT_PROFILES = {
     },
     "preIpo": {
       "roundsCount": "A轮至 C轮及 2026 老股受让共 8 批次",
-      "earliestLabel": "A轮 2020-03（RMB 55.56/股 · 折让 49.93%）",
+      "earliestLabel": "A轮 2020-03 缴足（RMB 55.56/股 · 折合 HK$64.15 · 折让 49.93%）",
       "earliestDate": "2020-03",
       "earliestCostHkd": 64.15,
-      "lastLabel": "C轮 2026-04（RMB 87.90/股 · 折让 20.78%）/ 2026-07受让（RMB 69.90）",
+      "lastLabel": "C轮 2026-04（RMB 87.90/股 · 折让 20.78%）/ 2026-07 受让（RMB 69.90/股 · 折合 HK$80.70 · 折让 37.00%）",
       "lastDate": "2026-07",
       "lastCostHkd": 80.7,
-      "lockup": "上市起 12 个月法定禁售",
+      "lockup": "上市起 12 个月法定禁售（兆易创新保留 74.7 万未上市股）",
       "sourcePages": [
         116,
         117
-      ]
+      ],
+      "note": "区间 HK$116.50–139.70（中位价 HK$128.10 · 下调底价 HK$104.90）；全书所有 Pre-IPO 末笔付款日经核验均为历史已缴足月份（2020-03 至 2026-07）。"
     },
     "cornerstoneSummary": {
       "countLabel": "0 家（无基石配售）",
@@ -6252,70 +6279,70 @@ const IPO_PILOT_PROFILES = {
         117
       ],
       "summaryText": "A轮 RMB 10.60 亿 → B++轮 29.40 亿 → 26年转让 21.60 亿 → 拟发行 38.08 亿（+76.3%）",
-      "proposedLabel": "拟发行（中位价 HK$128.10 · 招股书 p.116–117）",
+      "proposedLabel": "拟发行（中位价 HK$128.10 · 招股章程 p.116–117）",
       "points": [
         {
           "label": "A轮",
           "val": 10.6,
           "date": "2020-03",
           "costHkd": 64.15,
-          "note": "2020-03"
+          "note": "2020-03 缴足 · RMB 6,000万（折让 49.93%）"
         },
         {
           "label": "B轮",
           "val": 18.4,
           "date": "2020-12",
           "costHkd": 84.72,
-          "note": "2020-12"
+          "note": "2020-12 缴足 · RMB 4.40亿（折让 33.87%）"
         },
         {
           "label": "21年转让",
           "val": 19.0,
           "date": "2021-11",
           "costHkd": 87.48,
-          "note": "2021-11 老股转让"
+          "note": "2021-11 缴足 · 老股受让 RMB 9,784万（折让 31.71%）"
         },
         {
           "label": "B+轮",
           "val": 22.8,
           "date": "2021-11",
           "costHkd": 101.29,
-          "note": "2021-11"
+          "note": "2021-11 缴足 · RMB 7,500万（折让 20.93%）"
         },
         {
           "label": "B++轮",
           "val": 29.4,
           "date": "2022-11",
           "costHkd": 124.67,
-          "note": "2022-11"
+          "note": "2022-11 末笔付款 · RMB 1.35亿（折让 2.68%）"
         },
         {
           "label": "23年转让",
           "val": 24.5,
           "date": "2023-12",
           "costHkd": 104.07,
-          "note": "2023-12"
+          "note": "2023-12 缴足 · RMB 3,000万（折让 18.76%）"
         },
         {
           "label": "C轮",
           "val": 27.1,
           "date": "2026-04",
           "costHkd": 101.48,
-          "note": "2026-04"
+          "note": "2026-04 末笔付款 · RMB 4.96亿含受让（折让 20.78%）"
         },
         {
           "label": "26年转让",
           "val": 21.6,
           "date": "2026-07",
           "costHkd": 80.7,
-          "note": "2026-07 受让"
+          "note": "2026-07 缴足 · 老股受让 RMB 5,223万（折让 37.00%）"
         },
         {
           "label": "拟发行",
           "val": 38.08,
-          "date": "2026-11",
+          "date": "2026-12",
           "costHkd": 128.1,
-          "note": "较末轮 +76.3%",
+          "note": "中位价 HK$128.10 · 较末轮 +76.3%",
           "proposed": true
         }
       ]
@@ -6350,7 +6377,7 @@ const IPO_PILOT_PROFILES = {
         ]
       }
     ],
-    "fxSource": "招股书 p.108 注(2)（HK$1.00 = RMB 0.86616；全书汇率为 0.85618）"
+    "fxSource": "招股章程 p.117 注(2)（折让表按 HK$1.00 = RMB 0.86616；p.73 PBOC 全书汇率为 0.85618）"
   },
   "offering:09941:2026-11-16": {
     "roundId": "offering:09941:2026-11-16",
@@ -6491,7 +6518,7 @@ const IPO_PILOT_PROFILES = {
         },
         {
           "label": "20年6月",
-          "val": 13.0,
+          "val": 13,
           "date": "2020-06",
           "costHkd": 57.45,
           "note": "2020-06"
@@ -6542,7 +6569,7 @@ const IPO_PILOT_PROFILES = {
           "label": "发行市值",
           "val": 31.44,
           "date": "2026-11",
-          "costHkd": 52.0,
+          "costHkd": 52,
           "note": "较末轮 −39.4%",
           "proposed": true
         }
@@ -6750,7 +6777,7 @@ const IPO_PILOT_PROFILES = {
         },
         {
           "label": "Pre-IPO",
-          "val": 19.0,
+          "val": 19,
           "date": "2021-05",
           "costHkd": 7.84,
           "note": "2021-05"
@@ -6971,7 +6998,7 @@ const IPO_PILOT_PROFILES = {
         },
         {
           "label": "D1轮",
-          "val": 66.0,
+          "val": 66,
           "date": "2023-06",
           "costHkd": 158.94,
           "note": "2023-06"
@@ -6994,7 +7021,7 @@ const IPO_PILOT_PROFILES = {
           "label": "发行市值",
           "val": 120.33,
           "date": "2026-11",
-          "costHkd": 231.0,
+          "costHkd": 231,
           "note": "较末轮 +67.4%",
           "proposed": true
         }
@@ -7134,7 +7161,7 @@ const IPO_PILOT_PROFILES = {
       "points": [
         {
           "label": "20年11月",
-          "val": 3.0,
+          "val": 3,
           "date": "2020-11",
           "costHkd": 1.17,
           "note": "2020-11 RMB 1.00"
@@ -7148,7 +7175,7 @@ const IPO_PILOT_PROFILES = {
         },
         {
           "label": "21年8月",
-          "val": 35.0,
+          "val": 35,
           "date": "2021-08",
           "costHkd": 5.84,
           "note": "2021-08 RMB 5.00"
@@ -7209,8 +7236,11 @@ const IPO_PILOT_PROFILES = {
     "fxSource": "招股书 p.79（RMB 0.8562 = HK$1.00）"
   }
 };
+/* === END IPO_PILOT_PROFILES === */
 
-const IPO_PREIPO_ENRICHMENT = {"offering:06082:2025-12-22":{"roundId":"offering:06082:2025-12-22","code":"06082","issuer":"壁仞科技","listingDate":"2026-01-02","offerPriceHkd":19.6,"postShares":2396131700,"fxHkdPerRmb":1.1016,"fxSource":"招股书 p.103（HKD 1.00 = RMB 0.9078 · USD 1.00 = HK$7.7836；按 2025-06 1拆50 调整后每股成本）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1222/2025122200019.pdf","sourcePages":[181,182,183,184],"preIpo":{"roundsCount":"Pre-A 至 2025-08 轮共 10 轮主要股权融资","earliestLabel":"Pre-A轮 2020-04 缴足（拆股后 US$0.219/股 · 折合 HK$1.70 · 折让 90.69%）","earliestDate":"2020-04","earliestCostHkd":1.7,"lastLabel":"2025年8月轮（拆股后 RMB 9.91/股 · 折合 HK$10.91 · 折让 40.37%）","lastDate":"2025-08","lastCostHkd":10.91,"lockup":"控股/18C核心及领航投资者依规锁股 · 其余 Pre-IPO 股东法定 12 个月禁售","sourcePages":[181,182,183,184]},"valuationLadder":{"unit":"RMB","prospectusPages":[181,182,183,184],"summaryText":"Pre-A轮 RMB 9.19 亿 → Pre-B+轮 71.48 亿 → 25年8月轮 209.15 亿 → 发行市值 426.34 亿（+103.8%）","proposedLabel":"发行市值（最终价 HK$19.60 · 招股书 p.181–184）","points":[{"label":"Pre-A轮","val":9.19,"date":"2020-04","costHkd":1.7,"note":"2020-04 缴足 · US$1.3亿"},{"label":"Pre-A++轮","val":17.19,"date":"2020-05","costHkd":2.57,"note":"2020-05（Pre-A+ 1.6亿USD于2020-03）"},{"label":"A轮","val":28.91,"date":"2021-01","costHkd":3.36,"note":"2021-01 缴足"},{"label":"Pre-B轮","val":48.13,"date":"2021-04","costHkd":4.53,"note":"2021-04 缴足"},{"label":"Pre-B+轮","val":71.48,"date":"2021-10","costHkd":5.71,"note":"2021-10 缴足"},{"label":"B轮","val":110.46,"date":"2021-10","costHkd":7.58,"note":"2021-10 缴足"},{"label":"B+轮","val":131.3,"date":"2023-04","costHkd":8.79,"note":"2023-04 缴足"},{"label":"战略轮","val":168.98,"date":"2025-06","costHkd":9.71,"note":"2025-06 缴足"},{"label":"25年8月轮","val":209.15,"date":"2025-08","costHkd":10.91,"note":"2025-08 末轮"},{"label":"发行市值","val":426.34,"date":"2026-01","costHkd":19.6,"note":"较末轮 +103.8%","proposed":true}]}},"offering:09903:2025-12-30":{"roundId":"offering:09903:2025-12-30","code":"09903","issuer":"天数智芯","listingDate":"2026-01-08","offerPriceHkd":144.6,"postShares":254317736,"fxHkdPerRmb":1.1028,"fxSource":"招股书 p.89（HK$1.00 = RMB 0.90675 · US$1.00 = RMB 7.0550）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000019.pdf","sourcePages":[160,161],"preIpo":{"roundsCount":"A1轮至 D+轮共 10 轮融资","earliestLabel":"A1轮 2016-11（RMB 1.88/股 · 折合 HK$2.07 · 折让 98.6%）","earliestDate":"2016-11","earliestCostHkd":2.07,"lastLabel":"D+轮 2025-06（RMB 61.40/股 · 折合 HK$67.71 · 折让 53.2%）","lastDate":"2025-06","lastCostHkd":67.71,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[160,161]},"valuationLadder":{"unit":"RMB","prospectusPages":[160,161],"summaryText":"A1轮 RMB 0.80 亿 → C轮 43.20 亿 → D+轮 140.50 亿 → 发行市值 333.45 亿（+137.3%）","proposedLabel":"发行市值（最终价 HK$144.60 · 招股书 p.160–161）","points":[{"label":"A1轮","val":0.8,"date":"2016-11","costHkd":2.07,"note":"2016-11"},{"label":"A2轮","val":2.35,"date":"2017-04","costHkd":5.18,"note":"2017-04"},{"label":"A3轮","val":6.13,"date":"2018-07","costHkd":10.43,"note":"2018-07"},{"label":"A4轮","val":8.69,"date":"2018-10","costHkd":10.98,"note":"2018-10"},{"label":"B轮","val":23.83,"date":"2019-09","costHkd":25.41,"note":"2019-09"},{"label":"C轮","val":43.2,"date":"2021-05","costHkd":32.26,"note":"2021-05（早批 HK$26.73）"},{"label":"C+轮","val":52.5,"date":"2022-02","costHkd":37.03,"note":"2022-02"},{"label":"C++轮","val":76.7,"date":"2022-08","costHkd":49.38,"note":"2022-08"},{"label":"D轮","val":114.1,"date":"2025-01","costHkd":64.38,"note":"2025-01"},{"label":"D+轮","val":140.5,"date":"2025-06","costHkd":67.71,"note":"2025-06"},{"label":"发行市值","val":333.45,"date":"2026-01","costHkd":144.6,"note":"较末轮 +137.3%","proposed":true}]}},"offering:01879:2026-04-20":{"roundId":"offering:01879:2026-04-20","code":"01879","issuer":"曦智科技","listingDate":"2026-04-28","offerPriceHkd":183.2,"postShares":91968097,"fxHkdPerRmb":1.1409,"fxSource":"招股书 p.81（RMB 0.8765 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","sourcePages":[126],"preIpo":{"roundsCount":"A轮至 C4轮共 6 大轮次（含 9+ 批次）","earliestLabel":"A轮 2018-05（RMB 8.50–9.44/股 · 折合 HK$9.70–10.77）","earliestDate":"2018-05","earliestCostHkd":10.23,"lastLabel":"C4轮 2025-04（RMB 99.78/股 · 折合 HK$113.84）","lastDate":"2025-04","lastCostHkd":113.84,"lockup":"控股股东及 18C 领航投资者依规锁股 · 其余股东 12 个月禁售","sourcePages":[126]},"valuationLadder":{"unit":"RMB","prospectusPages":[126],"summaryText":"A轮 RMB 2.56 亿 → B+轮 32.35 亿 → C4轮 78.00 亿 → 发行市值 147.68 亿（+89.3%）","proposedLabel":"发行市值（最终价 HK$183.20 · 招股书 p.126）","points":[{"label":"A轮","val":2.56,"date":"2018-05","costHkd":10.23,"note":"2018-05（RMB 8.50–9.44）"},{"label":"A+/A2轮","val":8.84,"date":"2020-10","costHkd":21.8,"note":"2020-10（RMB 17.29/20.92）"},{"label":"B轮","val":26.23,"date":"2021-02","costHkd":54.75,"note":"2021-02 签约/21-07缴足（RMB 47.49–48.48）"},{"label":"B+轮","val":32.35,"date":"2021-04","costHkd":66.08,"note":"2021-04 签署及缴足"},{"label":"C1–C3轮","val":62.79,"date":"2024-09","costHkd":99.9,"note":"2024-09（RMB 66.77–87.56）"},{"label":"C4轮","val":78.0,"date":"2025-04","costHkd":113.84,"note":"2025-04 末轮"},{"label":"发行市值","val":147.68,"date":"2026-04","costHkd":183.2,"note":"较末轮 +89.3%","proposed":true}]}},"offering:00600:2026-01-30":{"roundId":"offering:00600:2026-01-30","code":"00600","issuer":"爱芯元智","listingDate":"2026-02-10","offerPriceHkd":28.2,"postShares":587760481,"fxHkdPerRmb":1.1151,"fxSource":"招股书 p.89（RMB 0.8968 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf","sourcePages":[150,151],"preIpo":{"roundsCount":"Pre-A 至 C轮共 6 轮增资 + 2 次股权转让","earliestLabel":"Pre-A轮 2020-04（RMB 3.30/股 · 折让 86.95%）","earliestDate":"2020-04","earliestCostHkd":3.68,"lastLabel":"C轮 2025-05（RMB 22.02/股 · 折让 12.93%）","lastDate":"2025-05","lastCostHkd":24.55,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[150,151]},"valuationLadder":{"unit":"RMB","prospectusPages":[150,151],"summaryText":"Pre-A轮 RMB 4.00 亿 → A++轮 61.05 亿 → C轮 106.32 亿 → 发行市值 148.64 亿（+39.8%）","proposedLabel":"发行市值（最终价 HK$28.20 · 招股书 p.150–151）","points":[{"label":"Pre-A轮","val":4.0,"date":"2020-04","costHkd":3.68,"note":"2020-04"},{"label":"A轮","val":12.7,"date":"2020-12","costHkd":8.28,"note":"2020-12"},{"label":"A+轮","val":35.39,"date":"2021-09","costHkd":15.92,"note":"2021-09"},{"label":"A++轮","val":61.05,"date":"2022-02","costHkd":22.49,"note":"2022-02"},{"label":"B轮","val":75.87,"date":"2023-06","costHkd":23.58,"note":"2023-06"},{"label":"C轮","val":106.32,"date":"2025-05","costHkd":24.55,"note":"2025-05"},{"label":"发行市值","val":148.64,"date":"2026-02","costHkd":28.2,"note":"较末轮 +39.8%","proposed":true}]}},"offering:02513:2025-12-30":{"roundId":"offering:02513:2025-12-30","code":"02513","issuer":"智谱华章","listingDate":"2026-01-08","offerPriceHkd":116.2,"postShares":440230190,"fxHkdPerRmb":1.1025,"fxSource":"招股书 p.83（RMB 0.9070 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf","sourcePages":[134,135,136],"preIpo":{"roundsCount":"天使轮至 B6 轮共 8 轮融资（累计募资 RMB 83.64亿）","earliestLabel":"天使轮 2021-04（RMB 3.87/股 · 折让 96.33%）","earliestDate":"2021-04","earliestCostHkd":4.27,"lastLabel":"B6轮 2025-05（RMB 60.52/股 · 折让 42.58%）","lastDate":"2025-05","lastCostHkd":66.73,"lockup":"18C 领航 SII 锁6个月（50%+） · 全部现有股东法定 12 个月禁售","sourcePages":[134,135,136]},"valuationLadder":{"unit":"RMB","prospectusPages":[134,135,136],"summaryText":"天使轮 RMB 4.07 亿 → B3轮 45.72 亿 → B6轮 243.77 亿 → 发行市值 463.97 亿（+90.3%）","proposedLabel":"发行市值（最终价 HK$116.20 · 招股书 p.134–136）","points":[{"label":"天使轮","val":4.07,"date":"2021-04","costHkd":4.27,"note":"2021-04"},{"label":"A轮","val":8.52,"date":"2021-07","costHkd":7.33,"note":"2021-07"},{"label":"B1轮","val":21.08,"date":"2022-02","costHkd":15.7,"note":"2022-02"},{"label":"B2轮","val":32.1,"date":"2023-06","costHkd":20.68,"note":"2023-06 Stage 2"},{"label":"B3轮","val":45.72,"date":"2024-01","costHkd":25.46,"note":"2024-01 Stage 2"},{"label":"B4轮","val":72.29,"date":"2024-01","costHkd":31.73,"note":"2024-01"},{"label":"B5轮","val":133.59,"date":"2024-06","costHkd":47.41,"note":"2024-06"},{"label":"B6轮","val":243.77,"date":"2025-05","costHkd":66.73,"note":"2025-05"},{"label":"发行市值","val":463.97,"date":"2026-01","costHkd":116.2,"note":"较末轮 +90.3%","proposed":true}]}},"offering:00100:2025-12-31":{"roundId":"offering:00100:2025-12-31","code":"00100","issuer":"MiniMax","listingDate":"2026-01-09","offerPriceHkd":165.0,"postShares":309255668,"fxHkdPerRmb":1.1028,"fxSource":"招股书 p.139（HK$1.00 = RMB 0.9068 · US$1.00 = RMB 7.0550 = HK$7.7805）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf","sourcePages":[219,220],"preIpo":{"roundsCount":"天使轮至 Pre-B++ 轮共 7 轮美元优先股融资（募资 US$15.56亿）","earliestLabel":"天使轮 2021-12（US$1.69/股 · 折合 HK$13.15 · 折让 91.7%）","earliestDate":"2021-12","earliestCostHkd":13.15,"lastLabel":"Pre-B++轮 2025-08（US$15.14/股 · 折合 HK$117.80 · 折让 25.4%）","lastDate":"2025-08","lastCostHkd":117.8,"lockup":"关键人物及 18C 领航 SII 依规锁股","sourcePages":[219,220]},"valuationLadder":{"unit":"RMB","prospectusPages":[219,220],"summaryText":"天使轮 RMB 14.11 亿 → A+轮 112.88 亿 → Pre-B++轮 299.16 亿 → 发行市值 462.71 亿（+54.7%）","proposedLabel":"发行市值（最终价 HK$165.00 · 招股书 p.219–220）","points":[{"label":"天使轮","val":14.11,"date":"2021-12","costHkd":13.15,"note":"2021-12 US$2.0亿"},{"label":"Pre-A轮","val":38.8,"date":"2022-04","costHkd":32.91,"note":"2022-04 US$5.5亿"},{"label":"A轮","val":81.63,"date":"2023-05","costHkd":53.76,"note":"2023-05 签约（12月全额缴足）"},{"label":"A+轮","val":112.88,"date":"2023-07","costHkd":68.55,"note":"2023-07 US$16.0亿"},{"label":"Pre-B轮","val":180.18,"date":"2025-02","costHkd":81.38,"note":"2025-02 US$25.54亿"},{"label":"Pre-B+轮","val":220.36,"date":"2025-06","costHkd":95.54,"note":"2025-06 US$31.24亿"},{"label":"Pre-B++轮","val":299.16,"date":"2025-08","costHkd":117.8,"note":"2025-08 US$42.40亿"},{"label":"发行市值","val":462.71,"date":"2026-01","costHkd":165.0,"note":"较末轮 +54.7%","proposed":true}]}},"offering:02706:2026-02-05":{"roundId":"offering:02706:2026-02-05","code":"02706","issuer":"海致科技","listingDate":"2026-02-13","offerPriceHkd":27.06,"postShares":400430680,"fxHkdPerRmb":1.1162,"fxSource":"招股书 p.116（HK$1.1162 = RMB 1.00 · RMB 6.9858 = US$1.00 · HK$7.7973 = US$1.00；成本已按 1拆10 拆股调整）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf","sourcePages":[197,198],"preIpo":{"roundsCount":"A-1轮至 E-2轮共 13 个子轮次","earliestLabel":"A-1轮 2013-12（拆股后 US$0.126/股 · 折合 HK$0.98 · 折让 96.3%）","earliestDate":"2013-12","earliestCostHkd":0.98,"lastLabel":"E-2轮 2025-06（拆股后 RMB 8.86/股 · 折合 HK$9.89 · 折让 63.2%）","lastDate":"2025-06","lastCostHkd":9.89,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[197,198]},"valuationLadder":{"unit":"RMB","prospectusPages":[197,198],"summaryText":"A-1轮 RMB 1.01 亿 → C-2轮 19.51 亿 → E-2轮 33.00 亿 → 发行市值 97.08 亿（+194.2%）","proposedLabel":"发行市值（最终价 HK$27.06 · 招股书 p.197–198）","points":[{"label":"A-1轮","val":1.01,"date":"2013-12","costHkd":0.98,"note":"2013-12 US$0.145亿"},{"label":"A-2轮","val":2.03,"date":"2013-12","costHkd":1.33,"note":"2013-12 US$0.29亿"},{"label":"B轮","val":6.99,"date":"2014-10","costHkd":4.11,"note":"2014-10 US$1.00亿"},{"label":"C轮","val":17.46,"date":"2016-05","costHkd":9.04,"note":"2016-05 US$2.50亿"},{"label":"C-1轮","val":18.16,"date":"2019-03","costHkd":9.04,"note":"2019-03 US$2.60亿"},{"label":"C-2轮","val":19.51,"date":"2020-11","costHkd":9.07,"note":"2020-11"},{"label":"C-3轮","val":23.35,"date":"2021-04","costHkd":9.89,"note":"2021-04"},{"label":"D/D-1轮","val":27.23,"date":"2022-06","costHkd":9.89,"note":"2022-01 D轮 / 06 D-1轮"},{"label":"E/E-1轮","val":29.08,"date":"2023-12","costHkd":9.89,"note":"2023-04 E轮 / 12 E-1轮"},{"label":"E-2轮","val":33.0,"date":"2025-06","costHkd":9.89,"note":"2025-06"},{"label":"发行市值","val":97.08,"date":"2026-02","costHkd":27.06,"note":"较末轮 +194.2%","proposed":true}]}},"offering:01236:2026-04-30":{"roundId":"offering:01236:2026-04-30","code":"01236","issuer":"乐动机器人","listingDate":"2026-05-11","offerPriceHkd":26.36,"postShares":333333400,"fxHkdPerRmb":1.1417,"fxSource":"招股书 p.74（RMB 0.8759 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf","sourcePages":[117,118],"preIpo":{"roundsCount":"2018 早期轮及 A轮 / A+轮 / B轮 / C轮共 6 轮增资","earliestLabel":"2018-05 天使增资（拆股后 RMB 0.71/股 · 折合 HK$0.81）","earliestDate":"2018-05","earliestCostHkd":0.81,"lastLabel":"C轮 2022-01（RMB 9.34/股 · 折合 HK$10.66 · 折让 62.34%）","lastDate":"2022-01","lastCostHkd":10.66,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[117,118]},"valuationLadder":{"unit":"RMB","prospectusPages":[117,118],"summaryText":"18年5月增资 RMB 1.25 亿 → A+轮 5.18 亿 → C轮 28.00 亿 → 发行市值 76.96 亿（+174.9%）","proposedLabel":"发行市值（最终价 HK$26.36 · 招股书 p.117–118）","points":[{"label":"18年5月增资","val":1.25,"date":"2018-05","costHkd":0.81,"note":"2018-05 启诚投资"},{"label":"18年7月增资","val":1.9,"date":"2018-07","costHkd":1.15,"note":"2018-07"},{"label":"A轮","val":4.0,"date":"2021-06","costHkd":2.24,"note":"2021-06"},{"label":"A+轮","val":5.18,"date":"2021-07","costHkd":2.52,"note":"2021-07"},{"label":"B轮","val":15.75,"date":"2021-11","costHkd":6.71,"note":"2021-11"},{"label":"C轮","val":28.0,"date":"2022-01","costHkd":10.66,"note":"2022-01"},{"label":"发行市值","val":76.96,"date":"2026-05","costHkd":26.36,"note":"较末轮 +174.9%","proposed":true}]}},"offering:02065:2026-10-31":{"roundId":"offering:02065:2026-10-31","code":"02065","issuer":"珠海一微","listingDate":"2026-11-12","offerPriceHkd":9.9,"postShares":431820644,"fxHkdPerRmb":1.168,"fxSource":"招股书 p.82 / p.116（HK$1.00 = RMB 0.85619）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103002447.pdf","sourcePages":[124,125],"preIpo":{"roundsCount":"A轮至 D-1轮共 6 轮次","earliestLabel":"A轮 2019-03（RMB 0.75/股 · 折让 91.60%）","earliestDate":"2019-03","earliestCostHkd":0.88,"lastLabel":"D-1轮 2025-03 估值调整（RMB 7.72/股 · 折让 13.55%）","lastDate":"2025-03","lastCostHkd":9.02,"lockup":"控股股东/18C 领航 SII 依规锁股 · 其余股东 12 个月禁售","sourcePages":[124,125]},"valuationLadder":{"unit":"RMB","prospectusPages":[124,125],"summaryText":"A轮 RMB 2.70 亿 → C轮 12.00 亿 → D-1轮 27.79 亿 → 发行市值 36.60 亿（+31.7%）","proposedLabel":"发行市值（最终价 HK$9.90 · 招股书 p.124–125）","points":[{"label":"A轮","val":2.7,"date":"2019-03","costHkd":0.88,"note":"2019-03"},{"label":"Pre-B轮","val":5.41,"date":"2019-11","costHkd":1.75,"note":"2019-11"},{"label":"B轮","val":7.75,"date":"2020-05","costHkd":2.51,"note":"2020-05"},{"label":"C轮","val":12.0,"date":"2020-11","costHkd":3.89,"note":"2020-11"},{"label":"D轮","val":35.0,"date":"2021-12","costHkd":10.57,"note":"2021-12"},{"label":"D-1轮","val":27.79,"date":"2025-03","costHkd":9.02,"note":"2025-03 估值调整"},{"label":"发行市值","val":36.6,"date":"2026-11","costHkd":9.9,"note":"较末轮 +31.7%","proposed":true}]}},"offering:06106:2026-06-15":{"roundId":"offering:06106:2026-06-15","code":"06106","issuer":"仙工智能","listingDate":"2026-06-24","offerPriceHkd":101.6,"postShares":110497300,"fxHkdPerRmb":1.1488,"fxSource":"招股书 p.71（RMB 0.8705 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500013.pdf","sourcePages":[82],"preIpo":{"roundsCount":"A轮至 C轮共 4 轮机构融资","earliestLabel":"A轮 2020-11（调整后 RMB 3.72/股 · 折让 95.79%）","earliestDate":"2020-11","earliestCostHkd":4.27,"lastLabel":"C轮 2025-04（调整后 RMB 32.70/股 · 折让 63.03%）","lastDate":"2025-04","lastCostHkd":37.56,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[82]},"valuationLadder":{"unit":"RMB","prospectusPages":[82],"summaryText":"A轮 RMB 3.00 亿 → B轮 24.00 亿 → C轮 32.70 亿 → 发行市值 97.73 亿（+198.9%）","proposedLabel":"发行市值（最终价 HK$101.60 · 招股书 p.82）","points":[{"label":"A轮","val":3.0,"date":"2020-11","costHkd":4.27,"note":"2020-11"},{"label":"A+轮","val":6.0,"date":"2021-04","costHkd":8.25,"note":"2021-04"},{"label":"B轮","val":24.0,"date":"2022-01","costHkd":29.45,"note":"2022-01"},{"label":"C轮","val":32.7,"date":"2025-04","costHkd":37.56,"note":"2025-04"},{"label":"发行市值","val":97.73,"date":"2026-06","costHkd":101.6,"note":"较末轮 +198.9%","proposed":true}]}},"offering:03752:2026-06-30":{"roundId":"offering:03752:2026-06-30","code":"03752","issuer":"珞石机器人","listingDate":"2026-07-09","offerPriceHkd":38.0,"postShares":261726190,"fxHkdPerRmb":1.1501,"fxSource":"招股书 p.65（RMB 0.86948 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf","sourcePages":[103,104,105,106],"preIpo":{"roundsCount":"天使轮至 Pre-IPO 轮共 10 轮主要股权增资（及多轮老股转让）","earliestLabel":"天使轮 2015-05（RMB 0.19/股 · 折让 99.46%）","earliestDate":"2015-05","earliestCostHkd":0.22,"lastLabel":"Pre-IPO轮 2025-06（RMB 22.18/股 · 折让 32.86%）","lastDate":"2025-06","lastCostHkd":25.51,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[103,104,105,106]},"valuationLadder":{"unit":"RMB","prospectusPages":[103,104,105,106],"summaryText":"天使轮 RMB 0.17 亿 → C轮 10.71 亿 → Pre-IPO轮 52.95 亿 → 发行市值 86.47 亿（+63.3%）","proposedLabel":"发行市值（最终价 HK$38.00 · 招股书 p.103–106）","points":[{"label":"天使轮","val":0.17,"date":"2015-05","costHkd":0.22,"note":"2015-05 梅花等"},{"label":"A1轮","val":0.45,"date":"2016-05","costHkd":0.55,"note":"2016-05"},{"label":"A2轮","val":1.25,"date":"2016-07","costHkd":1.4,"note":"2016-07"},{"label":"A+轮","val":2.9,"date":"2017-10","costHkd":2.81,"note":"2017-10 清控银杏"},{"label":"B轮","val":8.61,"date":"2019-01","costHkd":6.76,"note":"2019-01 缴足（金沙江/梅花）"},{"label":"C轮","val":10.71,"date":"2020-11","costHkd":7.63,"note":"2020-11 襄禾资本"},{"label":"C+轮","val":15.91,"date":"2021-06","costHkd":10.7,"note":"2021-06 深创投等"},{"label":"战略轮","val":32.77,"date":"2022-03","costHkd":19.22,"note":"2022-03 南方希望"},{"label":"战略+轮","val":39.84,"date":"2024-12","costHkd":19.93,"note":"2023-12 国家制造业基金 / 2024-12"},{"label":"Pre-IPO轮","val":52.95,"date":"2025-06","costHkd":25.51,"note":"2025-06 平湖金珞"},{"label":"发行市值","val":86.47,"date":"2026-07","costHkd":38.0,"note":"较末轮 +63.3%","proposed":true}]}},"offering:02675:2025-12-30":{"roundId":"offering:02675:2025-12-30","code":"02675","issuer":"精锋医疗-B","listingDate":"2026-01-08","offerPriceHkd":43.24,"postShares":387722200,"fxHkdPerRmb":1.1028,"fxSource":"招股书 p.142（RMB 0.90675 = HK$1.00 · US$1.00 = RMB 7.0550）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000029.pdf","sourcePages":[277,278,279],"preIpo":{"roundsCount":"天使一轮至 Cross-over 轮共 7 轮融资","earliestLabel":"天使一轮 2017-09（RMB 0.29/股 · 折让 99.26%）","earliestDate":"2017-09","earliestCostHkd":0.32,"lastLabel":"Cross-over 轮 2021-12（RMB 26.65/股 · 折让 32.03%）","lastDate":"2021-12","lastCostHkd":29.39,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[277,278,279]},"valuationLadder":{"unit":"RMB","prospectusPages":[277,278,279],"summaryText":"天使一轮 RMB 0.43 亿 → A+轮 6.05 亿 → Cross-over轮 106.31 亿 → 发行市值 152.02 亿（+43.0%）","proposedLabel":"发行市值（最终价 HK$43.24 · 招股书 p.277–279）","points":[{"label":"天使一轮","val":0.43,"date":"2017-09","costHkd":0.32,"note":"2017-09"},{"label":"天使二轮","val":0.9,"date":"2017-12","costHkd":0.63,"note":"2017-12"},{"label":"A轮","val":3.0,"date":"2019-02","costHkd":1.65,"note":"2019-02"},{"label":"A+轮","val":6.05,"date":"2020-04","costHkd":2.98,"note":"2020-04"},{"label":"Pre-B轮","val":12.7,"date":"2020-11","costHkd":5.92,"note":"2020-11"},{"label":"B轮","val":39.39,"date":"2021-02","costHkd":15.05,"note":"2021-02"},{"label":"Cross-over轮","val":106.31,"date":"2021-12","costHkd":29.39,"note":"2021-12 US$15.07亿"},{"label":"发行市值","val":152.02,"date":"2026-01","costHkd":43.24,"note":"较末轮 +43.0%","proposed":true}]}},"offering:01609:2026-04-24":{"roundId":"offering:01609:2026-04-24","code":"01609","issuer":"天星医疗","listingDate":"2026-05-05","offerPriceHkd":98.5,"postShares":54831344,"fxHkdPerRmb":1.1423,"fxSource":"招股书 p.65（RMB 0.8754 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","sourcePages":[108,109,110],"preIpo":{"roundsCount":"A轮至 C轮及老股转让共 5+ 批次","earliestLabel":"A轮首期 2020-06（RMB 19.74/股 · 折让 77.11%）","earliestDate":"2020-06","earliestCostHkd":22.55,"lastLabel":"C轮 2023-01（RMB 75.42/股 · 折让 12.53%）","lastDate":"2023-01","lastCostHkd":86.15,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[108,109,110]},"valuationLadder":{"unit":"RMB","prospectusPages":[108,109,110],"summaryText":"A轮首期 RMB 8.00 亿 → A轮老股 10.00 亿 → C轮 35.00 亿 → 发行市值 47.28 亿（+35.1%）","proposedLabel":"发行市值（最终价 HK$98.50 · 招股书 p.108–110）","points":[{"label":"A轮首期","val":8.0,"date":"2020-06","costHkd":22.55,"note":"2020-06 君联资本/沛昕"},{"label":"A轮二期","val":8.5,"date":"2021-02","costHkd":22.55,"note":"2021-02"},{"label":"A轮老股","val":10.0,"date":"2021-03","costHkd":26.53,"note":"2021-03 德福/乾怡"},{"label":"B轮","val":21.28,"date":"2021-12","costHkd":53.05,"note":"2021-12 奥博资本 OAP IV"},{"label":"C轮","val":35.0,"date":"2023-01","costHkd":86.15,"note":"2023-01 雅惠/建兴/银河"},{"label":"发行市值","val":47.28,"date":"2026-05","costHkd":98.5,"note":"较末轮 +35.1%","proposed":true}]}},"offering:02726:2026-03-20":{"roundId":"offering:02726:2026-03-20","code":"02726","issuer":"瀚天天成","listingDate":"2026-03-30","offerPriceHkd":76.26,"postShares":425584810,"fxHkdPerRmb":1.1338,"fxSource":"招股书 p.93（RMB 1.00 = HK$1.1338）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf","sourcePages":[130,131],"preIpo":{"roundsCount":"2014–2025 产业融资及股权转让共 9+ 个主要定价阶段","earliestLabel":"2014早期轮 2014-12（RMB 2.10/股 · 折让 96.88%）","earliestDate":"2014-12","earliestCostHkd":2.38,"lastLabel":"2024-12 工融/厦门产投（RMB 64.78/股 · 折让 3.69%）/ 2025-08转让（RMB 49.49）","lastDate":"2025-08","lastCostHkd":56.11,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[130,131]},"valuationLadder":{"unit":"RMB","prospectusPages":[130,131],"summaryText":"14年早期 RMB 5.08 亿 → 22年11月 150.41 亿 → 25年8月转让 200.00 亿 → 发行市值 286.25 亿（+43.1%）","proposedLabel":"发行市值（最终价 HK$76.26 · 招股书 p.130–131）","points":[{"label":"14年早期","val":5.08,"date":"2014-12","costHkd":2.38,"note":"2014-12 当风/厦门高新"},{"label":"20年产业轮","val":12.93,"date":"2020-11","costHkd":4.17,"note":"2019–2020 赛富/华润微/哈勃"},{"label":"21年12月","val":112.69,"date":"2021-12","costHkd":36.04,"note":"2021-12 辽宁海通/浙中"},{"label":"22年1月","val":138.71,"date":"2022-01","costHkd":44.21,"note":"2022-01 清大润宇"},{"label":"22年11月","val":150.41,"date":"2022-11","costHkd":47.61,"note":"2022-11"},{"label":"22年12月","val":200.0,"date":"2022-12","costHkd":62.99,"note":"2022-12 合肥天成"},{"label":"23年6月","val":251.47,"date":"2023-06","costHkd":73.45,"note":"2023-06（东证另批71.38）"},{"label":"24年12月","val":261.77,"date":"2024-12","costHkd":73.45,"note":"2024-12 工银投资等 RMB10.3亿"},{"label":"25年8月转让","val":200.0,"date":"2025-08","costHkd":56.11,"note":"2025-08 老股转让"},{"label":"发行市值","val":286.25,"date":"2026-03","costHkd":76.26,"note":"较末轮 +43.1%","proposed":true}]}},"offering:06715:2026-06-22":{"roundId":"offering:06715:2026-06-22","code":"06715","issuer":"鲟龙科技","listingDate":"2026-06-30","offerPriceHkd":75.5,"postShares":108885600,"fxHkdPerRmb":1.1504,"fxSource":"招股书 p.22（RMB 0.8693 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf","sourcePages":[103,109,110],"preIpo":{"roundsCount":"2010–2025 多轮增资及股权转让（含 2020-12 中信机构轮及 2025-09 Pre-IPO转让）","earliestLabel":"2010-12 增资 资兴良美（RMB 3.90/股 · 折合 HK$4.49）","earliestDate":"2010-12","earliestCostHkd":4.49,"lastLabel":"2025-09 Pre-IPO 转让 元生嘉豪/沣石合创（RMB 36.70/股 · 折让 44.08%）","lastDate":"2025-09","lastCostHkd":42.22,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[103,109,110]},"valuationLadder":{"unit":"RMB","prospectusPages":[103,109,110],"summaryText":"10年12月 RMB 2.38 亿 → 20年12月 8.90 亿 → 25年9月 33.97 亿 → 发行市值 71.46 亿（+110.4%）","proposedLabel":"发行市值（最终价 HK$75.50 · 招股书 p.103–110）","points":[{"label":"10年12月","val":2.38,"date":"2010-12","costHkd":4.49,"note":"2010-12 资兴良美"},{"label":"18年9月","val":5.92,"date":"2018-09","costHkd":9.08,"note":"2018-09 宁波兴鲟"},{"label":"19年1月","val":6.21,"date":"2019-01","costHkd":9.08,"note":"2019-01 周扬创投"},{"label":"20年12月","val":8.9,"date":"2020-12","costHkd":11.91,"note":"2020-12 中信证券投资/金石"},{"label":"24年1月","val":25.27,"date":"2024-01","costHkd":32.21,"note":"2024-01 新三板前转让"},{"label":"25年9月","val":33.97,"date":"2025-09","costHkd":42.22,"note":"2025-09 Pre-IPO 转让"},{"label":"发行市值","val":71.46,"date":"2026-06","costHkd":75.5,"note":"较末轮 +110.4%","proposed":true}]}}};
+/* === BEGIN IPO_PREIPO_ENRICHMENT === */
+const IPO_PREIPO_ENRICHMENT = {"offering:06082:2025-12-22":{"roundId":"offering:06082:2025-12-22","code":"06082","issuer":"壁仞科技","listingDate":"2026-01-02","offerPriceHkd":19.6,"postShares":2396131700,"fxHkdPerRmb":1.1016,"fxSource":"招股书 p.103（HKD 1.00 = RMB 0.9078 · USD 1.00 = HK$7.7836；按 2025-06 1拆50 调整后每股成本）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1222/2025122200019.pdf","sourcePages":[181,182,183,184],"preIpo":{"roundsCount":"Pre-A 至 2025-08 轮共 10 轮主要股权融资","earliestLabel":"Pre-A轮 2020-04 缴足（拆股后 US$0.219/股 · 折合 HK$1.70 · 折让 90.69%）","earliestDate":"2020-04","earliestCostHkd":1.7,"lastLabel":"2025年8月轮（拆股后 RMB 9.91/股 · 折合 HK$10.91 · 折让 40.37%）","lastDate":"2025-08","lastCostHkd":10.91,"lockup":"控股/18C核心及领航投资者依规锁股 · 其余 Pre-IPO 股东法定 12 个月禁售","sourcePages":[181,182,183,184]},"valuationLadder":{"unit":"RMB","prospectusPages":[181,182,183,184],"summaryText":"Pre-A轮 RMB 9.19 亿 → Pre-B+轮 71.48 亿 → 25年8月轮 209.15 亿 → 发行市值 426.34 亿（+103.8%）","proposedLabel":"发行市值（最终价 HK$19.60 · 招股书 p.181–184）","points":[{"label":"Pre-A轮","val":9.19,"date":"2020-04","costHkd":1.7,"note":"2020-04 缴足 · US$1.3亿"},{"label":"Pre-A++轮","val":17.19,"date":"2020-05","costHkd":2.57,"note":"2020-05（Pre-A+ 1.6亿USD于2020-03）"},{"label":"A轮","val":28.91,"date":"2021-01","costHkd":3.36,"note":"2021-01 缴足"},{"label":"Pre-B轮","val":48.13,"date":"2021-04","costHkd":4.53,"note":"2021-04 缴足"},{"label":"Pre-B+轮","val":71.48,"date":"2021-10","costHkd":5.71,"note":"2021-10 缴足"},{"label":"B轮","val":110.46,"date":"2021-10","costHkd":7.58,"note":"2021-10 缴足"},{"label":"B+轮","val":131.3,"date":"2023-04","costHkd":8.79,"note":"2023-04 缴足"},{"label":"战略轮","val":168.98,"date":"2025-06","costHkd":9.71,"note":"2025-06 缴足"},{"label":"25年8月轮","val":209.15,"date":"2025-08","costHkd":10.91,"note":"2025-08 末轮"},{"label":"发行市值","val":426.34,"date":"2026-01","costHkd":19.6,"note":"较末轮 +103.8%","proposed":true}]}},"offering:09903:2025-12-30":{"roundId":"offering:09903:2025-12-30","code":"09903","issuer":"天数智芯","listingDate":"2026-01-08","offerPriceHkd":144.6,"postShares":254317736,"fxHkdPerRmb":1.1028,"fxSource":"招股书 p.89（HK$1.00 = RMB 0.90675 · US$1.00 = RMB 7.0550）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000019.pdf","sourcePages":[160,161],"preIpo":{"roundsCount":"A1轮至 D+轮共 10 轮融资","earliestLabel":"A1轮 2016-11（RMB 1.88/股 · 折合 HK$2.07 · 折让 98.6%）","earliestDate":"2016-11","earliestCostHkd":2.07,"lastLabel":"D+轮 2025-06（RMB 61.40/股 · 折合 HK$67.71 · 折让 53.2%）","lastDate":"2025-06","lastCostHkd":67.71,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[160,161]},"valuationLadder":{"unit":"RMB","prospectusPages":[160,161],"summaryText":"A1轮 RMB 0.80 亿 → C轮 43.20 亿 → D+轮 140.50 亿 → 发行市值 333.45 亿（+137.3%）","proposedLabel":"发行市值（最终价 HK$144.60 · 招股书 p.160–161）","points":[{"label":"A1轮","val":0.8,"date":"2016-11","costHkd":2.07,"note":"2016-11"},{"label":"A2轮","val":2.35,"date":"2017-04","costHkd":5.18,"note":"2017-04"},{"label":"A3轮","val":6.13,"date":"2018-07","costHkd":10.43,"note":"2018-07"},{"label":"A4轮","val":8.69,"date":"2018-10","costHkd":10.98,"note":"2018-10"},{"label":"B轮","val":23.83,"date":"2019-09","costHkd":25.41,"note":"2019-09"},{"label":"C轮","val":43.2,"date":"2021-05","costHkd":32.26,"note":"2021-05（早批 HK$26.73）"},{"label":"C+轮","val":52.5,"date":"2022-02","costHkd":37.03,"note":"2022-02"},{"label":"C++轮","val":76.7,"date":"2022-08","costHkd":49.38,"note":"2022-08"},{"label":"D轮","val":114.1,"date":"2025-01","costHkd":64.38,"note":"2025-01"},{"label":"D+轮","val":140.5,"date":"2025-06","costHkd":67.71,"note":"2025-06"},{"label":"发行市值","val":333.45,"date":"2026-01","costHkd":144.6,"note":"较末轮 +137.3%","proposed":true}]}},"offering:01879:2026-04-20":{"roundId":"offering:01879:2026-04-20","code":"01879","issuer":"曦智科技","listingDate":"2026-04-28","offerPriceHkd":183.2,"postShares":91968097,"fxHkdPerRmb":1.1409,"fxSource":"招股书 p.81（RMB 0.8765 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","sourcePages":[126],"preIpo":{"roundsCount":"A轮至 C4轮共 6 大轮次（含 9+ 批次）","earliestLabel":"A轮 2018-05（RMB 8.50–9.44/股 · 折合 HK$9.70–10.77）","earliestDate":"2018-05","earliestCostHkd":10.23,"lastLabel":"C4轮 2025-04（RMB 99.78/股 · 折合 HK$113.84）","lastDate":"2025-04","lastCostHkd":113.84,"lockup":"控股股东及 18C 领航投资者依规锁股 · 其余股东 12 个月禁售","sourcePages":[126]},"valuationLadder":{"unit":"RMB","prospectusPages":[126],"summaryText":"A轮 RMB 2.56 亿 → B+轮 32.35 亿 → C4轮 78.00 亿 → 发行市值 147.68 亿（+89.3%）","proposedLabel":"发行市值（最终价 HK$183.20 · 招股书 p.126）","points":[{"label":"A轮","val":2.56,"date":"2018-05","costHkd":10.23,"note":"2018-05（RMB 8.50–9.44）"},{"label":"A+/A2轮","val":8.84,"date":"2020-10","costHkd":21.8,"note":"2020-10（RMB 17.29/20.92）"},{"label":"B轮","val":26.23,"date":"2021-02","costHkd":54.75,"note":"2021-02 签约/21-07缴足（RMB 47.49–48.48）"},{"label":"B+轮","val":32.35,"date":"2021-04","costHkd":66.08,"note":"2021-04 签署及缴足"},{"label":"C1–C3轮","val":62.79,"date":"2024-09","costHkd":99.9,"note":"2024-09（RMB 66.77–87.56）"},{"label":"C4轮","val":78,"date":"2025-04","costHkd":113.84,"note":"2025-04 末轮"},{"label":"发行市值","val":147.68,"date":"2026-04","costHkd":183.2,"note":"较末轮 +89.3%","proposed":true}]}},"offering:00600:2026-01-30":{"roundId":"offering:00600:2026-01-30","code":"00600","issuer":"爱芯元智","listingDate":"2026-02-10","offerPriceHkd":28.2,"postShares":587760481,"fxHkdPerRmb":1.1151,"fxSource":"招股书 p.89（RMB 0.8968 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf","sourcePages":[150,151],"preIpo":{"roundsCount":"Pre-A 至 C轮共 6 轮增资 + 2 次股权转让","earliestLabel":"Pre-A轮 2020-04（RMB 3.30/股 · 折让 86.95%）","earliestDate":"2020-04","earliestCostHkd":3.68,"lastLabel":"C轮 2025-05（RMB 22.02/股 · 折让 12.93%）","lastDate":"2025-05","lastCostHkd":24.55,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[150,151]},"valuationLadder":{"unit":"RMB","prospectusPages":[150,151],"summaryText":"Pre-A轮 RMB 4.00 亿 → A++轮 61.05 亿 → C轮 106.32 亿 → 发行市值 148.64 亿（+39.8%）","proposedLabel":"发行市值（最终价 HK$28.20 · 招股书 p.150–151）","points":[{"label":"Pre-A轮","val":4,"date":"2020-04","costHkd":3.68,"note":"2020-04"},{"label":"A轮","val":12.7,"date":"2020-12","costHkd":8.28,"note":"2020-12"},{"label":"A+轮","val":35.39,"date":"2021-09","costHkd":15.92,"note":"2021-09"},{"label":"A++轮","val":61.05,"date":"2022-02","costHkd":22.49,"note":"2022-02"},{"label":"B轮","val":75.87,"date":"2023-06","costHkd":23.58,"note":"2023-06"},{"label":"C轮","val":106.32,"date":"2025-05","costHkd":24.55,"note":"2025-05"},{"label":"发行市值","val":148.64,"date":"2026-02","costHkd":28.2,"note":"较末轮 +39.8%","proposed":true}]}},"offering:02513:2025-12-30":{"roundId":"offering:02513:2025-12-30","code":"02513","issuer":"智谱华章","listingDate":"2026-01-08","offerPriceHkd":116.2,"postShares":440230190,"fxHkdPerRmb":1.1025,"fxSource":"招股书 p.83（RMB 0.9070 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf","sourcePages":[134,135,136],"preIpo":{"roundsCount":"天使轮至 B6 轮共 8 轮融资（累计募资 RMB 83.64亿）","earliestLabel":"天使轮 2021-04（RMB 3.87/股 · 折让 96.33%）","earliestDate":"2021-04","earliestCostHkd":4.27,"lastLabel":"B6轮 2025-05（RMB 60.52/股 · 折让 42.58%）","lastDate":"2025-05","lastCostHkd":66.73,"lockup":"18C 领航 SII 锁6个月（50%+） · 全部现有股东法定 12 个月禁售","sourcePages":[134,135,136]},"valuationLadder":{"unit":"RMB","prospectusPages":[134,135,136],"summaryText":"天使轮 RMB 4.07 亿 → B3轮 45.72 亿 → B6轮 243.77 亿 → 发行市值 463.97 亿（+90.3%）","proposedLabel":"发行市值（最终价 HK$116.20 · 招股书 p.134–136）","points":[{"label":"天使轮","val":4.07,"date":"2021-04","costHkd":4.27,"note":"2021-04"},{"label":"A轮","val":8.52,"date":"2021-07","costHkd":7.33,"note":"2021-07"},{"label":"B1轮","val":21.08,"date":"2022-02","costHkd":15.7,"note":"2022-02"},{"label":"B2轮","val":32.1,"date":"2023-06","costHkd":20.68,"note":"2023-06 Stage 2"},{"label":"B3轮","val":45.72,"date":"2024-01","costHkd":25.46,"note":"2024-01 Stage 2"},{"label":"B4轮","val":72.29,"date":"2024-01","costHkd":31.73,"note":"2024-01"},{"label":"B5轮","val":133.59,"date":"2024-06","costHkd":47.41,"note":"2024-06"},{"label":"B6轮","val":243.77,"date":"2025-05","costHkd":66.73,"note":"2025-05"},{"label":"发行市值","val":463.97,"date":"2026-01","costHkd":116.2,"note":"较末轮 +90.3%","proposed":true}]}},"offering:00100:2025-12-31":{"roundId":"offering:00100:2025-12-31","code":"00100","issuer":"MiniMax","listingDate":"2026-01-09","offerPriceHkd":165,"postShares":309255668,"fxHkdPerRmb":1.1028,"fxSource":"招股书 p.139（HK$1.00 = RMB 0.9068 · US$1.00 = RMB 7.0550 = HK$7.7805）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf","sourcePages":[219,220],"preIpo":{"roundsCount":"天使轮至 Pre-B++ 轮共 7 轮美元优先股融资（募资 US$15.56亿）","earliestLabel":"天使轮 2021-12（US$1.69/股 · 折合 HK$13.15 · 折让 91.7%）","earliestDate":"2021-12","earliestCostHkd":13.15,"lastLabel":"Pre-B++轮 2025-08（US$15.14/股 · 折合 HK$117.80 · 折让 25.4%）","lastDate":"2025-08","lastCostHkd":117.8,"lockup":"关键人物及 18C 领航 SII 依规锁股","sourcePages":[219,220]},"valuationLadder":{"unit":"RMB","prospectusPages":[219,220],"summaryText":"天使轮 RMB 14.11 亿 → A+轮 112.88 亿 → Pre-B++轮 299.16 亿 → 发行市值 462.71 亿（+54.7%）","proposedLabel":"发行市值（最终价 HK$165.00 · 招股书 p.219–220）","points":[{"label":"天使轮","val":14.11,"date":"2021-12","costHkd":13.15,"note":"2021-12 US$2.0亿"},{"label":"Pre-A轮","val":38.8,"date":"2022-04","costHkd":32.91,"note":"2022-04 US$5.5亿"},{"label":"A轮","val":81.63,"date":"2023-05","costHkd":53.76,"note":"2023-05 签约（12月全额缴足）"},{"label":"A+轮","val":112.88,"date":"2023-07","costHkd":68.55,"note":"2023-07 US$16.0亿"},{"label":"Pre-B轮","val":180.18,"date":"2025-02","costHkd":81.38,"note":"2025-02 US$25.54亿"},{"label":"Pre-B+轮","val":220.36,"date":"2025-06","costHkd":95.54,"note":"2025-06 US$31.24亿"},{"label":"Pre-B++轮","val":299.16,"date":"2025-08","costHkd":117.8,"note":"2025-08 US$42.40亿"},{"label":"发行市值","val":462.71,"date":"2026-01","costHkd":165,"note":"较末轮 +54.7%","proposed":true}]}},"offering:02706:2026-02-05":{"roundId":"offering:02706:2026-02-05","code":"02706","issuer":"海致科技","listingDate":"2026-02-13","offerPriceHkd":27.06,"postShares":400430680,"fxHkdPerRmb":1.1162,"fxSource":"招股书 p.116（HK$1.1162 = RMB 1.00 · RMB 6.9858 = US$1.00 · HK$7.7973 = US$1.00；成本已按 1拆10 拆股调整）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf","sourcePages":[197,198],"preIpo":{"roundsCount":"A-1轮至 E-2轮共 13 个子轮次","earliestLabel":"A-1轮 2013-12（拆股后 US$0.126/股 · 折合 HK$0.98 · 折让 96.3%）","earliestDate":"2013-12","earliestCostHkd":0.98,"lastLabel":"E-2轮 2025-06（拆股后 RMB 8.86/股 · 折合 HK$9.89 · 折让 63.2%）","lastDate":"2025-06","lastCostHkd":9.89,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[197,198]},"valuationLadder":{"unit":"RMB","prospectusPages":[197,198],"summaryText":"A-1轮 RMB 1.01 亿 → C-2轮 19.51 亿 → E-2轮 33.00 亿 → 发行市值 97.08 亿（+194.2%）","proposedLabel":"发行市值（最终价 HK$27.06 · 招股书 p.197–198）","points":[{"label":"A-1轮","val":1.01,"date":"2013-12","costHkd":0.98,"note":"2013-12 US$0.145亿"},{"label":"A-2轮","val":2.03,"date":"2013-12","costHkd":1.33,"note":"2013-12 US$0.29亿"},{"label":"B轮","val":6.99,"date":"2014-10","costHkd":4.11,"note":"2014-10 US$1.00亿"},{"label":"C轮","val":17.46,"date":"2016-05","costHkd":9.04,"note":"2016-05 US$2.50亿"},{"label":"C-1轮","val":18.16,"date":"2019-03","costHkd":9.04,"note":"2019-03 US$2.60亿"},{"label":"C-2轮","val":19.51,"date":"2020-11","costHkd":9.07,"note":"2020-11"},{"label":"C-3轮","val":23.35,"date":"2021-04","costHkd":9.89,"note":"2021-04"},{"label":"D/D-1轮","val":27.23,"date":"2022-06","costHkd":9.89,"note":"2022-01 D轮 / 06 D-1轮"},{"label":"E/E-1轮","val":29.08,"date":"2023-12","costHkd":9.89,"note":"2023-04 E轮 / 12 E-1轮"},{"label":"E-2轮","val":33,"date":"2025-06","costHkd":9.89,"note":"2025-06"},{"label":"发行市值","val":97.08,"date":"2026-02","costHkd":27.06,"note":"较末轮 +194.2%","proposed":true}]}},"offering:01236:2026-04-30":{"roundId":"offering:01236:2026-04-30","code":"01236","issuer":"乐动机器人","listingDate":"2026-05-11","offerPriceHkd":26.36,"postShares":333333400,"fxHkdPerRmb":1.1417,"fxSource":"招股书 p.74（RMB 0.8759 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf","sourcePages":[117,118],"preIpo":{"roundsCount":"2018 早期轮及 A轮 / A+轮 / B轮 / C轮共 6 轮增资","earliestLabel":"2018-05 天使增资（拆股后 RMB 0.71/股 · 折合 HK$0.81）","earliestDate":"2018-05","earliestCostHkd":0.81,"lastLabel":"C轮 2022-01（RMB 9.34/股 · 折合 HK$10.66 · 折让 62.34%）","lastDate":"2022-01","lastCostHkd":10.66,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[117,118]},"valuationLadder":{"unit":"RMB","prospectusPages":[117,118],"summaryText":"18年5月增资 RMB 1.25 亿 → A+轮 5.18 亿 → C轮 28.00 亿 → 发行市值 76.96 亿（+174.9%）","proposedLabel":"发行市值（最终价 HK$26.36 · 招股书 p.117–118）","points":[{"label":"18年5月增资","val":1.25,"date":"2018-05","costHkd":0.81,"note":"2018-05 启诚投资"},{"label":"18年7月增资","val":1.9,"date":"2018-07","costHkd":1.15,"note":"2018-07"},{"label":"A轮","val":4,"date":"2021-06","costHkd":2.24,"note":"2021-06"},{"label":"A+轮","val":5.18,"date":"2021-07","costHkd":2.52,"note":"2021-07"},{"label":"B轮","val":15.75,"date":"2021-11","costHkd":6.71,"note":"2021-11"},{"label":"C轮","val":28,"date":"2022-01","costHkd":10.66,"note":"2022-01"},{"label":"发行市值","val":76.96,"date":"2026-05","costHkd":26.36,"note":"较末轮 +174.9%","proposed":true}]}},"offering:02065:2026-10-31":{"roundId":"offering:02065:2026-10-31","code":"02065","issuer":"珠海一微","listingDate":"2026-11-12","offerPriceHkd":9.9,"postShares":431820644,"fxHkdPerRmb":1.168,"fxSource":"招股书 p.82 / p.116（HK$1.00 = RMB 0.85619）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103002447.pdf","sourcePages":[124,125],"preIpo":{"roundsCount":"A轮至 D-1轮共 6 轮次","earliestLabel":"A轮 2019-03（RMB 0.75/股 · 折让 91.60%）","earliestDate":"2019-03","earliestCostHkd":0.88,"lastLabel":"D-1轮 2025-03 估值调整（RMB 7.72/股 · 折让 13.55%）","lastDate":"2025-03","lastCostHkd":9.02,"lockup":"控股股东/18C 领航 SII 依规锁股 · 其余股东 12 个月禁售","sourcePages":[124,125]},"valuationLadder":{"unit":"RMB","prospectusPages":[124,125],"summaryText":"A轮 RMB 2.70 亿 → C轮 12.00 亿 → D-1轮 27.79 亿 → 发行市值 36.60 亿（+31.7%）","proposedLabel":"发行市值（最终价 HK$9.90 · 招股书 p.124–125）","points":[{"label":"A轮","val":2.7,"date":"2019-03","costHkd":0.88,"note":"2019-03"},{"label":"Pre-B轮","val":5.41,"date":"2019-11","costHkd":1.75,"note":"2019-11"},{"label":"B轮","val":7.75,"date":"2020-05","costHkd":2.51,"note":"2020-05"},{"label":"C轮","val":12,"date":"2020-11","costHkd":3.89,"note":"2020-11"},{"label":"D轮","val":35,"date":"2021-12","costHkd":10.57,"note":"2021-12"},{"label":"D-1轮","val":27.79,"date":"2025-03","costHkd":9.02,"note":"2025-03 估值调整"},{"label":"发行市值","val":36.6,"date":"2026-11","costHkd":9.9,"note":"较末轮 +31.7%","proposed":true}]}},"offering:06106:2026-06-15":{"roundId":"offering:06106:2026-06-15","code":"06106","issuer":"仙工智能","listingDate":"2026-06-24","offerPriceHkd":101.6,"postShares":110497300,"fxHkdPerRmb":1.1488,"fxSource":"招股书 p.71（RMB 0.8705 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500013.pdf","sourcePages":[82],"preIpo":{"roundsCount":"A轮至 C轮共 4 轮机构融资","earliestLabel":"A轮 2020-11（调整后 RMB 3.72/股 · 折让 95.79%）","earliestDate":"2020-11","earliestCostHkd":4.27,"lastLabel":"C轮 2025-04（调整后 RMB 32.70/股 · 折让 63.03%）","lastDate":"2025-04","lastCostHkd":37.56,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[82]},"valuationLadder":{"unit":"RMB","prospectusPages":[82],"summaryText":"A轮 RMB 3.00 亿 → B轮 24.00 亿 → C轮 32.70 亿 → 发行市值 97.73 亿（+198.9%）","proposedLabel":"发行市值（最终价 HK$101.60 · 招股书 p.82）","points":[{"label":"A轮","val":3,"date":"2020-11","costHkd":4.27,"note":"2020-11"},{"label":"A+轮","val":6,"date":"2021-04","costHkd":8.25,"note":"2021-04"},{"label":"B轮","val":24,"date":"2022-01","costHkd":29.45,"note":"2022-01"},{"label":"C轮","val":32.7,"date":"2025-04","costHkd":37.56,"note":"2025-04"},{"label":"发行市值","val":97.73,"date":"2026-06","costHkd":101.6,"note":"较末轮 +198.9%","proposed":true}]}},"offering:03752:2026-06-30":{"roundId":"offering:03752:2026-06-30","code":"03752","issuer":"珞石机器人","listingDate":"2026-07-09","offerPriceHkd":38,"postShares":261726190,"fxHkdPerRmb":1.1501,"fxSource":"招股书 p.65（RMB 0.86948 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf","sourcePages":[103,104,105,106],"preIpo":{"roundsCount":"天使轮至 Pre-IPO 轮共 10 轮主要股权增资（及多轮老股转让）","earliestLabel":"天使轮 2015-05（RMB 0.19/股 · 折让 99.46%）","earliestDate":"2015-05","earliestCostHkd":0.22,"lastLabel":"Pre-IPO轮 2025-06（RMB 22.18/股 · 折让 32.86%）","lastDate":"2025-06","lastCostHkd":25.51,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[103,104,105,106]},"valuationLadder":{"unit":"RMB","prospectusPages":[103,104,105,106],"summaryText":"天使轮 RMB 0.17 亿 → C轮 10.71 亿 → Pre-IPO轮 52.95 亿 → 发行市值 86.47 亿（+63.3%）","proposedLabel":"发行市值（最终价 HK$38.00 · 招股书 p.103–106）","points":[{"label":"天使轮","val":0.17,"date":"2015-05","costHkd":0.22,"note":"2015-05 梅花等"},{"label":"A1轮","val":0.45,"date":"2016-05","costHkd":0.55,"note":"2016-05"},{"label":"A2轮","val":1.25,"date":"2016-07","costHkd":1.4,"note":"2016-07"},{"label":"A+轮","val":2.9,"date":"2017-10","costHkd":2.81,"note":"2017-10 清控银杏"},{"label":"B轮","val":8.61,"date":"2019-01","costHkd":6.76,"note":"2019-01 缴足（金沙江/梅花）"},{"label":"C轮","val":10.71,"date":"2020-11","costHkd":7.63,"note":"2020-11 襄禾资本"},{"label":"C+轮","val":15.91,"date":"2021-06","costHkd":10.7,"note":"2021-06 深创投等"},{"label":"战略轮","val":32.77,"date":"2022-03","costHkd":19.22,"note":"2022-03 南方希望"},{"label":"战略+轮","val":39.84,"date":"2024-12","costHkd":19.93,"note":"2023-12 国家制造业基金 / 2024-12"},{"label":"Pre-IPO轮","val":52.95,"date":"2025-06","costHkd":25.51,"note":"2025-06 平湖金珞"},{"label":"发行市值","val":86.47,"date":"2026-07","costHkd":38,"note":"较末轮 +63.3%","proposed":true}]}},"offering:02675:2025-12-30":{"roundId":"offering:02675:2025-12-30","code":"02675","issuer":"精锋医疗-B","listingDate":"2026-01-08","offerPriceHkd":43.24,"postShares":387722200,"fxHkdPerRmb":1.1028,"fxSource":"招股书 p.142（RMB 0.90675 = HK$1.00 · US$1.00 = RMB 7.0550）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000029.pdf","sourcePages":[277,278,279],"preIpo":{"roundsCount":"天使一轮至 Cross-over 轮共 7 轮融资","earliestLabel":"天使一轮 2017-09（RMB 0.29/股 · 折让 99.26%）","earliestDate":"2017-09","earliestCostHkd":0.32,"lastLabel":"Cross-over 轮 2021-12（RMB 26.65/股 · 折让 32.03%）","lastDate":"2021-12","lastCostHkd":29.39,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[277,278,279]},"valuationLadder":{"unit":"RMB","prospectusPages":[277,278,279],"summaryText":"天使一轮 RMB 0.43 亿 → A+轮 6.05 亿 → Cross-over轮 106.31 亿 → 发行市值 152.02 亿（+43.0%）","proposedLabel":"发行市值（最终价 HK$43.24 · 招股书 p.277–279）","points":[{"label":"天使一轮","val":0.43,"date":"2017-09","costHkd":0.32,"note":"2017-09"},{"label":"天使二轮","val":0.9,"date":"2017-12","costHkd":0.63,"note":"2017-12"},{"label":"A轮","val":3,"date":"2019-02","costHkd":1.65,"note":"2019-02"},{"label":"A+轮","val":6.05,"date":"2020-04","costHkd":2.98,"note":"2020-04"},{"label":"Pre-B轮","val":12.7,"date":"2020-11","costHkd":5.92,"note":"2020-11"},{"label":"B轮","val":39.39,"date":"2021-02","costHkd":15.05,"note":"2021-02"},{"label":"Cross-over轮","val":106.31,"date":"2021-12","costHkd":29.39,"note":"2021-12 US$15.07亿"},{"label":"发行市值","val":152.02,"date":"2026-01","costHkd":43.24,"note":"较末轮 +43.0%","proposed":true}]}},"offering:01609:2026-04-24":{"roundId":"offering:01609:2026-04-24","code":"01609","issuer":"天星医疗","listingDate":"2026-05-05","offerPriceHkd":98.5,"postShares":54831344,"fxHkdPerRmb":1.1423,"fxSource":"招股书 p.65（RMB 0.8754 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","sourcePages":[108,109,110],"preIpo":{"roundsCount":"A轮至 C轮及老股转让共 5+ 批次","earliestLabel":"A轮首期 2020-06（RMB 19.74/股 · 折让 77.11%）","earliestDate":"2020-06","earliestCostHkd":22.55,"lastLabel":"C轮 2023-01（RMB 75.42/股 · 折让 12.53%）","lastDate":"2023-01","lastCostHkd":86.15,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[108,109,110]},"valuationLadder":{"unit":"RMB","prospectusPages":[108,109,110],"summaryText":"A轮首期 RMB 8.00 亿 → A轮老股 10.00 亿 → C轮 35.00 亿 → 发行市值 47.28 亿（+35.1%）","proposedLabel":"发行市值（最终价 HK$98.50 · 招股书 p.108–110）","points":[{"label":"A轮首期","val":8,"date":"2020-06","costHkd":22.55,"note":"2020-06 君联资本/沛昕"},{"label":"A轮二期","val":8.5,"date":"2021-02","costHkd":22.55,"note":"2021-02"},{"label":"A轮老股","val":10,"date":"2021-03","costHkd":26.53,"note":"2021-03 德福/乾怡"},{"label":"B轮","val":21.28,"date":"2021-12","costHkd":53.05,"note":"2021-12 奥博资本 OAP IV"},{"label":"C轮","val":35,"date":"2023-01","costHkd":86.15,"note":"2023-01 雅惠/建兴/银河"},{"label":"发行市值","val":47.28,"date":"2026-05","costHkd":98.5,"note":"较末轮 +35.1%","proposed":true}]}},"offering:02726:2026-03-20":{"roundId":"offering:02726:2026-03-20","code":"02726","issuer":"瀚天天成","listingDate":"2026-03-30","offerPriceHkd":76.26,"postShares":425584810,"fxHkdPerRmb":1.1338,"fxSource":"招股书 p.93（RMB 1.00 = HK$1.1338）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf","sourcePages":[130,131],"preIpo":{"roundsCount":"2014–2025 产业融资及股权转让共 9+ 个主要定价阶段","earliestLabel":"2014早期轮 2014-12（RMB 2.10/股 · 折让 96.88%）","earliestDate":"2014-12","earliestCostHkd":2.38,"lastLabel":"2024-12 工融/厦门产投（RMB 64.78/股 · 折让 3.69%）/ 2025-08转让（RMB 49.49）","lastDate":"2025-08","lastCostHkd":56.11,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[130,131]},"valuationLadder":{"unit":"RMB","prospectusPages":[130,131],"summaryText":"14年早期 RMB 5.08 亿 → 22年11月 150.41 亿 → 25年8月转让 200.00 亿 → 发行市值 286.25 亿（+43.1%）","proposedLabel":"发行市值（最终价 HK$76.26 · 招股书 p.130–131）","points":[{"label":"14年早期","val":5.08,"date":"2014-12","costHkd":2.38,"note":"2014-12 当风/厦门高新"},{"label":"20年产业轮","val":12.93,"date":"2020-11","costHkd":4.17,"note":"2019–2020 赛富/华润微/哈勃"},{"label":"21年12月","val":112.69,"date":"2021-12","costHkd":36.04,"note":"2021-12 辽宁海通/浙中"},{"label":"22年1月","val":138.71,"date":"2022-01","costHkd":44.21,"note":"2022-01 清大润宇"},{"label":"22年11月","val":150.41,"date":"2022-11","costHkd":47.61,"note":"2022-11"},{"label":"22年12月","val":200,"date":"2022-12","costHkd":62.99,"note":"2022-12 合肥天成"},{"label":"23年6月","val":251.47,"date":"2023-06","costHkd":73.45,"note":"2023-06（东证另批71.38）"},{"label":"24年12月","val":261.77,"date":"2024-12","costHkd":73.45,"note":"2024-12 工银投资等 RMB10.3亿"},{"label":"25年8月转让","val":200,"date":"2025-08","costHkd":56.11,"note":"2025-08 老股转让"},{"label":"发行市值","val":286.25,"date":"2026-03","costHkd":76.26,"note":"较末轮 +43.1%","proposed":true}]}},"offering:06715:2026-06-22":{"roundId":"offering:06715:2026-06-22","code":"06715","issuer":"鲟龙科技","listingDate":"2026-06-30","offerPriceHkd":75.5,"postShares":108885600,"fxHkdPerRmb":1.1504,"fxSource":"招股书 p.22（RMB 0.8693 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf","sourcePages":[103,109,110],"preIpo":{"roundsCount":"2010–2025 多轮增资及股权转让（含 2020-12 中信机构轮及 2025-09 Pre-IPO转让）","earliestLabel":"2010-12 增资 资兴良美（RMB 3.90/股 · 折合 HK$4.49）","earliestDate":"2010-12","earliestCostHkd":4.49,"lastLabel":"2025-09 Pre-IPO 转让 元生嘉豪/沣石合创（RMB 36.70/股 · 折让 44.08%）","lastDate":"2025-09","lastCostHkd":42.22,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[103,109,110]},"valuationLadder":{"unit":"RMB","prospectusPages":[103,109,110],"summaryText":"10年12月 RMB 2.38 亿 → 20年12月 8.90 亿 → 25年9月 33.97 亿 → 发行市值 71.46 亿（+110.4%）","proposedLabel":"发行市值（最终价 HK$75.50 · 招股书 p.103–110）","points":[{"label":"10年12月","val":2.38,"date":"2010-12","costHkd":4.49,"note":"2010-12 资兴良美"},{"label":"18年9月","val":5.92,"date":"2018-09","costHkd":9.08,"note":"2018-09 宁波兴鲟"},{"label":"19年1月","val":6.21,"date":"2019-01","costHkd":9.08,"note":"2019-01 周扬创投"},{"label":"20年12月","val":8.9,"date":"2020-12","costHkd":11.91,"note":"2020-12 中信证券投资/金石"},{"label":"24年1月","val":25.27,"date":"2024-01","costHkd":32.21,"note":"2024-01 新三板前转让"},{"label":"25年9月","val":33.97,"date":"2025-09","costHkd":42.22,"note":"2025-09 Pre-IPO 转让"},{"label":"发行市值","val":71.46,"date":"2026-06","costHkd":75.5,"note":"较末轮 +110.4%","proposed":true}]}},"offering:03275:2026-11-23":{"roundId":"offering:03275:2026-11-23","code":"03275","issuer":"常州微亿智造","listingDate":"2026-12-04","offerPriceHkd":12.07,"postShares":372757356,"fxHkdPerRmb":1.1682,"fxSource":"招股章程 p.74（HK$1.00 = RMB 0.85604 · 按 2025-09 股改后每股成本）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf","allotmentUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf","sourcePages":[128,129,130],"preIpo":{"roundsCount":"A轮至 2025-11 捷勃特换股共 9 批次核心股权融资/转让","earliestLabel":"A轮 2019-10 百度在线（RMB 1.66/股 · 折合 HK$1.94 · 较 HK$12.07 折让 83.93%）","earliestDate":"2019-10","earliestCostHkd":1.94,"lastLabel":"2025-11 捷勃特换股（RMB 8.09/股 · 折合 HK$9.45 · 较 HK$12.07 折让 21.70%）","lastDate":"2025-11","lastCostHkd":9.45,"lockup":"上市起 12 个月法定禁售（至 2027-12-03）","sourcePages":[128,129,130],"note":"最终发售价下限定价 HK$12.07（区间 HK$12.07–15.69）；招股章程原按中位价 HK$13.88 测算 A 轮折让 86.03%、末轮折让 31.91%，现按最终价 HK$12.07 更新为 83.93% 与 21.70%。"},"valuationLadder":{"unit":"RMB","prospectusPages":[128,129,130],"summaryText":"A轮 RMB 2.30 亿 → 20年5月转让 5.50 亿 → 24年增资 18.20 亿 → 捷勃特换股 27.14 亿 → 发行市值 38.51 亿（+41.9%）","proposedLabel":"发行市值（最终价 HK$12.07 · 招股书 p.128–130）","points":[{"label":"A轮","val":2.3,"date":"2019-10","costHkd":1.94,"note":"2019-10-31 缴足 · 百度在线 RMB 2,530万（折让 83.93%）"},{"label":"B轮","val":5.0,"date":"2019-12","costHkd":3.97,"note":"2019-12-24 缴足 · 江苏拓邦 RMB 3,000万（折让 67.09%）"},{"label":"20年5月转让","val":5.5,"date":"2020-05","costHkd":4.33,"note":"2020-05-14 交割 · 青枫云港等老股受让 RMB 3,410万（折让 64.09%）"},{"label":"21年转让","val":10.0,"date":"2021-12","costHkd":7.89,"note":"2021-12-03 交割 · 江苏诺诚/中鼎天盛等（折让 34.67%）"},{"label":"22年转让","val":12.0,"date":"2022-07","costHkd":9.46,"note":"2022-07-27 交割 · 青枫云港/钟楼投资（折让 21.61%）"},{"label":"24年增资","val":18.2,"date":"2025-05","costHkd":9.45,"note":"2025-05-23 缴足 · 江苏见道/常州松禾（折让 21.70%）"},{"label":"工业母机轮","val":21.7,"date":"2025-07","costHkd":9.45,"note":"2025-07-21 缴足 · 工业母机基金 RMB 2.5亿+深创投（折让 21.70%）"},{"label":"25年4月融资","val":24.27,"date":"2025-08","costHkd":9.45,"note":"2025-08-12 缴足 · 无锡洪泰/普华/徐州投资等（折让 21.70%）"},{"label":"捷勃特换股","val":27.14,"date":"2025-11","costHkd":9.45,"note":"2025-11-18 交割 · 实时侠/上海捷勃特换股增资（折让 21.70%）"},{"label":"发行市值","val":38.51,"date":"2026-12","costHkd":12.07,"note":"较末轮 +41.9%","proposed":true}]}},"offering:03364:2026-11-27":{"roundId":"offering:03364:2026-11-27","code":"03364","issuer":"袁记食品","listingDate":"2026-12-07","offerPriceHkd":25.5,"postShares":133706890,"fxHkdPerRmb":1.1687,"fxSource":"招股章程 p.76（HK$1.00 = RMB 0.85562 · US$1.00 = HK$7.84601）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf","sourcePages":[113,114,115,116],"preIpo":{"roundsCount":"A轮 / B轮 / B+轮共 3 轮（募资 RMB 4.60 亿）","earliestLabel":"A轮 2023-06 缴足（RMB 19.70/股 · 折合 HK$23.02 · 折让 9.71%）","earliestDate":"2023-06","earliestCostHkd":23.02,"lastLabel":"B+轮 2025-12 缴足（RMB 29.81/股 · 折合 HK$34.84 · 较中位价溢价 36.63%）","lastDate":"2025-12","lastCostHkd":34.84,"lockup":"上市起 12 个月法定禁售（PRC 公司法）","sourcePages":[113,114,115,116],"note":"区间 HK$23.00–28.00（中位价 HK$25.50）；公司层面赎回权已于 2025-02-28 溯及既往自始无效终止，创始人层面赎回权于首次递表前终止（公司无担保）。"},"valuationLadder":{"unit":"RMB","prospectusPages":[113],"summaryText":"A轮 RMB 20.00 亿 → B轮 25.00 亿 → B+轮 35.00 亿 → 拟发行 29.17 亿（−16.7%）","proposedLabel":"拟发行（中位价 HK$25.50 · 招股章程 p.113）","points":[{"label":"A轮","val":20.0,"date":"2023-06","costHkd":23.02,"note":"2023-06-27 缴足 · 黑蚁三号 RMB 3,000万（较中位价折让 9.71%）"},{"label":"B轮","val":25.0,"date":"2025-09","costHkd":27.06,"note":"2025-09-17 缴足 · 星翰创飨/PSHK/翼甬/领粤等 RMB 1.5亿（溢价 6.10%）"},{"label":"B+轮","val":35.0,"date":"2025-12","costHkd":34.84,"note":"2025-12-15 缴足 · 末轮 RMB 2.8亿 · 建发/益海嘉里等（溢价 36.63%）"},{"label":"拟发行","val":29.17,"date":"2026-12","costHkd":25.5,"note":"中位价 HK$25.50 · 较末轮 −16.7%","proposed":true}]}},"offering:03707:2026-11-27":{"roundId":"offering:03707:2026-11-27","code":"03707","issuer":"镇江贝斯特","listingDate":"2026-12-07","offerPriceHkd":6.5,"postShares":399990780,"fxHkdPerRmb":1.1688,"fxSource":"招股章程 p.76（HK$1.00 = RMB 0.8556 · 按 2025-12 1拆10 拆细后每股成本）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700021.pdf","sourcePages":[123,124,125],"preIpo":{"roundsCount":"2020–2025 增资及老股转让共 5 批次","earliestLabel":"20年增资 2021-01-29 末笔缴足（RMB 3.04/股 · 折合 HK$3.55 · 折让 45.34%）","earliestDate":"2021-01","earliestCostHkd":3.55,"lastLabel":"2025-12-29 末笔交割老股转让（RMB 4.27/股 · 折合 HK$4.99 · 折让 23.22%）","lastDate":"2025-12","lastCostHkd":4.99,"lockup":"上市起 12 个月法定禁售（上海德茂 180 万股视同库存股）","sourcePages":[123,124,125],"note":"区间 HK$6.00–7.00（中位价 HK$6.50）；2025-11 签约之老股转让（荷创明珠、丹合昱程、丹合唐古拉等）经逐笔核验均于 2025-11-20 至 2025-12-29 缴足交割（对应 2025-12），另有 2025-12-24 董事长及员工平台 RMB 2.50/股增资。"},"valuationLadder":{"unit":"RMB","prospectusPages":[123,124,125],"summaryText":"20年增资 RMB 10.30 亿 → 21年5月转让 18.00 亿 → 25年老股转让 14.77 亿 → 拟发行 22.25 亿（+50.6%）","proposedLabel":"拟发行（中位价 HK$6.50 · 招股章程 p.123–125）","points":[{"label":"20年增资","val":10.3,"date":"2021-01","costHkd":3.55,"note":"2021-01-29 末笔缴足 · 疌芯/牧屿/绍兴越芯等（折让 45.34%）"},{"label":"21年初转让","val":15.0,"date":"2021-03","costHkd":5.18,"note":"2020-09 至 2021-03-22 交割 · 小米长江(02-08)/义乌韦豪/镇江产发（折让 20.34%）"},{"label":"21年5月转让","val":18.0,"date":"2021-05","costHkd":6.21,"note":"2021-05-31 交割 · 苏州汾湖 RMB 2,700万（折让 4.52%）"},{"label":"21年11月增资","val":18.36,"date":"2021-11","costHkd":6.21,"note":"2021-11-30 缴足 · 九州舜创 RMB 3,600万（折让 4.52%）"},{"label":"25年老股转让","val":14.77,"date":"2025-12","costHkd":4.99,"note":"2025-12-29 末笔交割 · 荷创明珠/丹合昱程/绍兴瑾泽等（折让 23.22%）"},{"label":"拟发行","val":22.25,"date":"2026-12","costHkd":6.5,"note":"中位价 HK$6.50 · 较末轮 +50.6%","proposed":true}]}},"offering:00977:2026-11-30":{"roundId":"offering:00977:2026-11-30","code":"00977","issuer":"酷芯","listingDate":"2026-12-08","offerPriceHkd":128.1,"postShares":34318068,"fxHkdPerRmb":1.1545,"fxSource":"招股章程 p.117 注(2)（折让表按 HK$1.00 = RMB 0.86616；p.73 PBOC 全书汇率为 0.85618）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000009.pdf","sourcePages":[116,117],"preIpo":{"roundsCount":"A轮至 C轮及 2026 老股受让共 8 批次","earliestLabel":"A轮 2020-03 缴足（RMB 55.56/股 · 折合 HK$64.15 · 折让 49.93%）","earliestDate":"2020-03","earliestCostHkd":64.15,"lastLabel":"C轮 2026-04（RMB 87.90/股 · 折让 20.78%）/ 2026-07 受让（RMB 69.90/股 · 折合 HK$80.70 · 折让 37.00%）","lastDate":"2026-07","lastCostHkd":80.7,"lockup":"上市起 12 个月法定禁售（兆易创新保留 74.7 万未上市股）","sourcePages":[116,117],"note":"区间 HK$116.50–139.70（中位价 HK$128.10 · 下调底价 HK$104.90）；全书所有 Pre-IPO 末笔付款日经核验均为历史已缴足月份（2020-03 至 2026-07）。"},"valuationLadder":{"unit":"RMB","prospectusPages":[116,117],"summaryText":"A轮 RMB 10.60 亿 → B++轮 29.40 亿 → 26年转让 21.60 亿 → 拟发行 38.08 亿（+76.3%）","proposedLabel":"拟发行（中位价 HK$128.10 · 招股章程 p.116–117）","points":[{"label":"A轮","val":10.6,"date":"2020-03","costHkd":64.15,"note":"2020-03 缴足 · RMB 6,000万（折让 49.93%）"},{"label":"B轮","val":18.4,"date":"2020-12","costHkd":84.72,"note":"2020-12 缴足 · RMB 4.40亿（折让 33.87%）"},{"label":"21年转让","val":19.0,"date":"2021-11","costHkd":87.48,"note":"2021-11 缴足 · 老股受让 RMB 9,784万（折让 31.71%）"},{"label":"B+轮","val":22.8,"date":"2021-11","costHkd":101.29,"note":"2021-11 缴足 · RMB 7,500万（折让 20.93%）"},{"label":"B++轮","val":29.4,"date":"2022-11","costHkd":124.67,"note":"2022-11 末笔付款 · RMB 1.35亿（折让 2.68%）"},{"label":"23年转让","val":24.5,"date":"2023-12","costHkd":104.07,"note":"2023-12 缴足 · RMB 3,000万（折让 18.76%）"},{"label":"C轮","val":27.1,"date":"2026-04","costHkd":101.48,"note":"2026-04 末笔付款 · RMB 4.96亿含受让（折让 20.78%）"},{"label":"26年转让","val":21.6,"date":"2026-07","costHkd":80.7,"note":"2026-07 缴足 · 老股受让 RMB 5,223万（折让 37.00%）"},{"label":"拟发行","val":38.08,"date":"2026-12","costHkd":128.1,"note":"中位价 HK$128.10 · 较末轮 +76.3%","proposed":true}]}}};
+/* === END IPO_PREIPO_ENRICHMENT === */
 
 function findPreIpoEnrichment(roundId, ctx = {}) {
   if (roundId && IPO_PREIPO_ENRICHMENT[roundId]) return IPO_PREIPO_ENRICHMENT[roundId];

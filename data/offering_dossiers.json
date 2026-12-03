@@ -1,7 +1,261 @@
 {
   "cornerstoneCoverage": {
-    "listingCutoff": "2026-11-24",
+    "listingCutoff": "2026-12-04",
     "offers": [
+      {
+        "allocations": [],
+        "amountHkd": "0.00",
+        "board": "Main",
+        "code": "00977",
+        "disclosureScope": "none-disclosed",
+        "groups": [],
+        "industryTags": [
+          "半导体",
+          "视觉处理 AI SoC"
+        ],
+        "issuer": "合肥酷芯微電子股份有限公司",
+        "issuerId": "hefei kuxin microelectronics co., ltd.",
+        "listingDate": "2026-12-08",
+        "offeredQuantity": 3431850,
+        "priceHkd": "128.10",
+        "pricingBasis": "indicative_midpoint",
+        "prospectusDate": "2026-11-30",
+        "quantity": 0,
+        "roundId": "offering:00977:2026-11-30",
+        "sources": [
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000009.pdf#page=2",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000009.pdf#page=124",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000009.pdf#page=288"
+        ],
+        "status": "confirmed_zero",
+        "unit": "share"
+      },
+      {
+        "allocations": [],
+        "amountHkd": "0.00",
+        "board": "Main",
+        "code": "03707",
+        "disclosureScope": "none-disclosed",
+        "groups": [],
+        "industryTags": [
+          "工业制造/材料加工",
+          "制造业"
+        ],
+        "issuer": "鎮江貝斯特新材料股份有限公司",
+        "issuerId": "ssi new material (zhenjiang) co., ltd.",
+        "listingDate": "2026-12-07",
+        "offeredQuantity": 39999000,
+        "priceHkd": "6.50",
+        "pricingBasis": "indicative_midpoint",
+        "prospectusDate": "2026-11-27",
+        "quantity": 0,
+        "roundId": "offering:03707:2026-11-27",
+        "sources": [
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700021.pdf#page=2",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700021.pdf#page=131",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700021.pdf#page=285"
+        ],
+        "status": "confirmed_zero",
+        "unit": "share"
+      },
+      {
+        "allocations": [
+          {
+            "amountHkd": "27580800.00",
+            "camp": "state_capital",
+            "fundingFact": "可能通过与金融机构订立贷款融资为认购提供资金；拟认购 H 股不会抵押或质押予相关金融机构或第三方（p.216, p.218）。",
+            "id": "offering:03364:2026-11-27:cornerstone:1",
+            "label": "Richfirm (Hong Kong) Development Limited",
+            "legalNames": [
+              "RICHFIRM (HONG KONG) DEVELOPMENT LIMITED",
+              "Richfirm (Hong Kong) Development Limited",
+              "全順(香港)發展有限公司",
+              "全顺(香港)发展有限公司"
+            ],
+            "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=219",
+            "lockupEndDate": "2027-06-07",
+            "lockupLastRestrictedDate": "2027-06-06",
+            "ownership": "100% 穿透为佛山顺德及广东国资（95.54% 佛山市顺德区国有资产监督管理局 + 4.46% 广东省财政厅）：全顺香港（Richfirm）由粤德贸易（Yuet Tak Trading）全资持有；粤德贸易由佛山市顺德区顺汇信息咨询（50%）与佛山市顺德区长德置业（50%）合持。顺汇信息由佛山市顺德区口岸集团全资持股→佛山市顺德区顺融投资全资持股→佛山市顺德区国资局 100% 持股；长德置业由广东顺控资产管理全资持股→广东顺德控股集团全资持股→顺德区国资局 91.08% + 广东省财政厅 8.92%（招股章程 p.218）。",
+            "pricingBasis": "indicative_midpoint",
+            "quantity": 1081600,
+            "relationships": [
+              {
+                "name": "Yuet Tak Trading Company Limited (粵德貿易有限公司)",
+                "role": "直接控股股东 (100%)",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218"
+              },
+              {
+                "name": "佛山市順德區順匯信息諮詢有限公司 / 佛山市順德區口岸集團有限公司 / 佛山市順德區順融投資有限公司",
+                "role": "中层国资持股链 (50% 上层)",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218"
+              },
+              {
+                "name": "佛山市順德區長德置業發展有限公司 / 廣東順控資產管理有限公司 / 廣東順德控股集團有限公司",
+                "role": "中层国资持股链 (50% 上层)",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218"
+              },
+              {
+                "name": "State-owned Assets Supervision and Administration Bureau of Shunde District, Foshan City (佛山市順德區國有資產監督管理局)",
+                "role": "最终控股实控国资主体 (穿透合计 95.54%)",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218"
+              },
+              {
+                "name": "Department of Finance of Guangdong Province (廣東省財政廳)",
+                "role": "省级国有出资股东 (穿透合计 4.46%)",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218"
+              }
+            ],
+            "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=217",
+            "sources": [
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=217",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=219"
+            ],
+            "subscriptionAmountOriginal": "23600000.00",
+            "subscriptionCurrency": "RMB"
+          },
+          {
+            "amountHkd": "39229200.00",
+            "camp": "fundamental_pe",
+            "fundingFact": "以自有内部财务资源或所管理投资者的资产全额出资认购（p.216）。",
+            "groupedAllocationFact": "与现有 Pre-IPO 股东张家港星翰创飨（持股 4.20%→3.69%，GP 苏州承启维新同由常斌控制）属紧密联系人，已获港交所《上市规则》附录 F1 第 1C(2) 段豁免及同意（p.71–72, p.216）。",
+            "id": "offering:03364:2026-11-27:cornerstone:2",
+            "label": "Brightness Ocean Investment Ltd.",
+            "legalNames": [
+              "Brightness Ocean Investment Ltd."
+            ],
+            "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=219",
+            "lockupEndDate": "2027-06-07",
+            "lockupLastRestrictedDate": "2027-06-06",
+            "ownership": "启承资本（GenBridge Capital）旗下消费主题 PE 基金实体，最终实控人为常斌（Mr. Chang Bin）：BVI 投资控股公司 Brightness Ocean 由私募股权基金 GenBridge Capital Fund II, L.P.（GenBridge Fund II）持有 97.3%（招股章程未具名披露其余 2.7% 权益持有人）；GenBridge Fund II 没有任何有限合伙人（LP）持有 30% 或以上权益，其普通合伙人（GP）由常斌间接持有多数权益；管理人启承资本（2016 年创立，专注中国消费品牌、零售及服务）的最终实益拥有人为常斌。此外 GenBridge Fund II 亦间接持有现有股东星翰创飨权益，常斌同时通过苏州承启维新控制星翰创飨 GP（p.71–72, p.117, p.216, p.218）。",
+            "pricingBasis": "indicative_midpoint",
+            "quantity": 1538400,
+            "relationships": [
+              {
+                "name": "GenBridge Capital Fund II, L.P.",
+                "role": "控股基金 (97.3% 持有；无单一 LP >=30%)",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218"
+              },
+              {
+                "name": "GenBridge Capital (啟承資本)",
+                "role": "基金管理人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218"
+              },
+              {
+                "name": "Mr. Chang Bin (常斌)",
+                "role": "GP 间接多数持有人及管理人最终实益拥有人 (UBO)",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218"
+              },
+              {
+                "name": "Zhangjiagang Xinghan Chuangxiang Investment Partnership (Limited Partnership) (張家港星翰創饗投資合夥企業(有限合夥))",
+                "role": "紧密联系存量 Pre-IPO 股东 (同由常斌控制 GP 蘇州承啟維新；获 App F1 1C(2) 同意)",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=71"
+              }
+            ],
+            "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=217",
+            "sources": [
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=71",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=72",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=216",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=217",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=219"
+            ],
+            "subscriptionAmountOriginal": "5000000.00",
+            "subscriptionCurrency": "USD"
+          }
+        ],
+        "amountHkd": "66810000.00",
+        "board": "Main",
+        "code": "03364",
+        "disclosureScope": "allocation-rows",
+        "groups": [
+          {
+            "aliases": [
+              "粵德貿易有限公司",
+              "粤德贸易有限公司",
+              "RICHFIRM (HONG KONG) DEVELOPMENT LIMITED",
+              "全順(香港)發展有限公司",
+              "全顺(香港)发展有限公司"
+            ],
+            "allocationIds": [
+              "offering:03364:2026-11-27:cornerstone:1"
+            ],
+            "id": "cs:allocation:e233fa525143783939b4",
+            "name": "Yuet Tak Trading Company Limited",
+            "roleLabel": "母公司／持有人"
+          },
+          {
+            "aliases": [
+              "啟承資本",
+              "启承资本",
+              "GenBridge Capital Fund II, L.P.",
+              "Brightness Ocean Investment Ltd."
+            ],
+            "allocationIds": [
+              "offering:03364:2026-11-27:cornerstone:2"
+            ],
+            "id": "cs:allocation:8bdfb211a3dd1c864d7f",
+            "name": "GenBridge Capital",
+            "roleLabel": "管理人"
+          }
+        ],
+        "industryTags": [
+          "消费/食品饮料",
+          "食品制造"
+        ],
+        "issuer": "袁記食品集團股份有限公司",
+        "issuerId": "yuen kee food group co., ltd.",
+        "listingDate": "2026-12-07",
+        "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=219",
+        "lockupEndDate": "2027-06-07",
+        "lockupLastRestrictedDate": "2027-06-06",
+        "offeredQuantity": 16312300,
+        "priceHkd": "25.50",
+        "pricingBasis": "indicative_midpoint",
+        "prospectusDate": "2026-11-27",
+        "quantity": 2620000,
+        "roundId": "offering:03364:2026-11-27",
+        "sources": [
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=71",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=72",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=215",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=216",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=217",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=218",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf#page=219"
+        ],
+        "status": "known",
+        "unit": "share"
+      },
+      {
+        "allocations": [],
+        "allotmentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf",
+        "amountHkd": "0.00",
+        "board": "Main",
+        "code": "03275",
+        "disclosureScope": "none-disclosed",
+        "groups": [],
+        "industryTags": [
+          "高端装备/机器人/智能制造",
+          "制造业"
+        ],
+        "issuer": "常州微亿智造科技股份有限公司",
+        "issuerId": "changzhou microintelligence co., ltd",
+        "listingDate": "2026-12-04",
+        "offeredQuantity": 37275800,
+        "priceHkd": "12.07",
+        "prospectusDate": "2026-11-23",
+        "quantity": 0,
+        "roundId": "offering:03275:2026-11-23",
+        "sources": [
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=4",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=9",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=142"
+        ],
+        "status": "confirmed_zero",
+        "unit": "share"
+      },
       {
         "allocations": [],
         "amountHkd": "0.00",
