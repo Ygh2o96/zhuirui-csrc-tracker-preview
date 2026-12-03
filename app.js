@@ -3,8 +3,12 @@
  * YingSight (https://www.ying-sight.com/) — HK ECM Institutional Industry Taxonomy.
  * Copyright (c) 2026 YingSight. All rights reserved. Protected under Cap. 528 of the Laws of Hong Kong.
  */
-globalThis.YINGSIGHT_ECM_TAXONOMY={"version":"2026-12-02-ecm-v2","pillars":[{"id":"tmt_semi_hw","label":"TMT · 半导体与算力硬件","shortLabel":"半导体/算力硬件","enLabel":"TMT, Semiconductors & Compute Hardware","order":1},{"id":"ai_native","label":"人工智能 · 大模型与垂直AI应用","shortLabel":"AI大模型/垂直应用","enLabel":"AI Foundation Models, Multimodal AIGC & Vertical AI","order":2,"crossLinkTracks":["ai_compute_chips","optical_comm","humanoid_service_robot","adas_lidar_driving"],"crossLinkLabel":"联看：AI芯片/光通信/具身/智驾"},{"id":"robotics_auto_mfg","label":"机器人 · 智能汽车与高端装备","shortLabel":"机器人/智驾/装备","enLabel":"Robotics, Smart Auto & Advanced Manufacturing","order":3},{"id":"new_energy_materials","label":"新能源 · 电力设备与工业新材料","shortLabel":"新能源/电新材料","enLabel":"New Energy, Power Grid & Industrial Materials","order":4},{"id":"healthcare_biotech","label":"医药 · 生物科技与大健康","shortLabel":"医药/18A/医疗","enLabel":"Healthcare, 18A Biotech & MedTech","order":5},{"id":"consumer_retail_media","label":"大消费 · 品牌零售与餐饮文娱","shortLabel":"大消费/餐饮文娱","enLabel":"Consumer, Branded Retail, F&B & Media","order":6},{"id":"software_ent_cloud","label":"软件 · 企业SaaS/云计算与商服","shortLabel":"企业SaaS/云计算","enLabel":"Enterprise SaaS, Cloud Infrastructure & Business Services","order":7},{"id":"fin_logistics_re","label":"金融 · 物流供应链与地产基建","shortLabel":"金融/物流/不动产","enLabel":"Financials, Logistics & Property / Construction","order":8},{"id":"resources_util_infra","label":"资源 · 有色矿业与能源公用","shortLabel":"有色矿业/能源公用","enLabel":"Metals & Mining, Energy & Utilities","order":9}],"aiFacets":[{"id":"llm_infra","label":"基础大模型与MaaS底座","shortLabel":"基础大模型"},{"id":"video_3d_aigc","label":"视频/3D与视觉多模态生成","shortLabel":"视频/3D多模态生成"},{"id":"voice_avatar","label":"语音交互与数字人AIGC","shortLabel":"语音与数字人"},{"id":"ai_drug","label":"AI制药与分子发现 (AIDD)","shortLabel":"AI制药(AIDD)"},{"id":"ai_med","label":"AI医疗诊断与数字健康","shortLabel":"AI医疗诊断与健管"},{"id":"ent_agent","label":"企业级Agent与文档决策","shortLabel":"企业Agent与决策"},{"id":"ai_mkt_ecom","label":"AI营销投放与跨境电商","shortLabel":"AI营销与电商"},{"id":"ai_social_edu","label":"AI社交陪伴与智能教育","shortLabel":"AI陪伴与教育"},{"id":"ai_industrial","label":"工业AI与特种行业智能","shortLabel":"工业/特种AI"}],"tracks":[{"id":"optical_comm","label":"光通信与光芯片","shortLabel":"光通信/光芯片","pillarId":"tmt_semi_hw","description":"800G/1.6T光模块、EML/CW/DFB光芯片、光引擎与无源器件、CPO硅光封装及设备、数据中心高速铜缆及光网络直连（含通过并购切入光通信赛道之龙头，如东山精密收购索尔思光电）。","defaultSearchTerms":["光模块","光芯片","光通信","CPO","硅光","易中天","索尔思","索尔思光电","800G","1.6T","EML","CW光源","高速铜缆","DAC","MPO","光引擎","光互连"],"themeTerms":["光模块","光芯片","光通信","CPO","硅光","易中天","800G","1.6T","EML","CW光源","高速铜缆","DAC","MPO","光引擎","光互连"]},{"id":"ai_compute_chips","label":"AI算力与GPU/ASIC芯片","shortLabel":"AI算力/GPU芯片","pillarId":"tmt_semi_hw","description":"云端及边缘AI训练推理GPU/GPGPU、ASIC、内存接口与PCIe Retimer芯片、AI视觉SoC、SerDes与高速互连芯片及芯片IP设计（含智能驾驶AI芯片之第二属性标签）。","defaultSearchTerms":["GPU","GPGPU","ASIC","AI芯片","算力芯片","NPU","内存接口","Retimer","CXL","Chiplet","国产算力","AI视觉芯片","RISC-V","芯片IP"],"themeTerms":["GPU","GPGPU","ASIC","AI芯片","算力芯片","NPU","内存接口","Retimer","CXL","Chiplet","国产算力","AI视觉芯片","RISC-V","芯片IP"]},{"id":"analog_power_sensor","label":"模拟/功率与传感器芯片","shortLabel":"模拟/功率/传感","pillarId":"tmt_semi_hw","description":"模拟与数模混合芯片（信号链/电源管理PMIC/BMS）、碳化硅SiC与氮化镓GaN第三代功率半导体、IGBT/MOSFET、电机驱动IC及MEMS/磁/声学传感器。","defaultSearchTerms":["模拟芯片","电源管理","PMIC","信号链","功率半导体","碳化硅","SiC","氮化镓","GaN","IGBT","MOSFET","电机驱动","MEMS","传感器芯片"],"themeTerms":["模拟芯片","电源管理","PMIC","信号链","功率半导体","碳化硅","SiC","氮化镓","GaN","IGBT","MOSFET","电机驱动","MEMS","传感器芯片"]},{"id":"storage_mcu_soc","label":"存储/MCU与基带SoC","shortLabel":"存储/MCU/SoC","pillarId":"tmt_semi_hw","description":"NOR/NAND Flash及DRAM存储芯片与模组主控、车规/工业MCU与安全芯片、CMOS图像传感器(CIS)、OLED显示驱动DDIC及蜂窝基带/卫星/多媒体SoC。","defaultSearchTerms":["存储芯片","NAND","NOR Flash","DRAM","SSD","HBM","MCU","CIS","图像传感器","基带芯片","DDIC","安全芯片","EEPROM","卫星通信芯片"],"themeTerms":["存储芯片","NAND","NOR Flash","DRAM","SSD","HBM","MCU","CIS","图像传感器","基带芯片","DDIC","安全芯片","EEPROM","卫星通信芯片"]},{"id":"semi_fab_equip_mat","label":"晶圆封测与半导体设备材料","shortLabel":"晶圆/设备材料","pillarId":"tmt_semi_hw","description":"晶圆代工(Foundry)、先进封装与测试(OSAT/IC载板)、直写光刻/晶圆搬运/测试探针等半导体专用设备，以及靶材、光刻胶、CMP抛光垫/液、电子粉体等半导体材料。","defaultSearchTerms":["晶圆代工","先进封装","CoWoS","OSAT","IC载板","ABF载板","光刻胶","溅射靶材","CMP","半导体设备","半导体材料","直写光刻","测试探针"],"themeTerms":["晶圆代工","先进封装","CoWoS","OSAT","IC载板","ABF载板","光刻胶","溅射靶材","CMP","半导体设备","半导体材料","直写光刻","测试探针"]},{"id":"pcb_server_hw","label":"PCB与服务器/算力硬件","shortLabel":"PCB/算力硬件","pillarId":"tmt_semi_hw","description":"AI服务器/交换机高多层板与HDI PCB、覆铜板CCL、铜箔与低介电玻纤布等上游材料、PCB钻针及数控设备、AI服务器整机/存储硬件及AI芯片电感等算力基础设施硬件。","defaultSearchTerms":["PCB","HDI","FPC","覆铜板","CCL","AI服务器","交换机","铜箔","电子布","钻针","算力硬件","芯片电感","东山精密","GB200"],"themeTerms":["PCB","HDI","FPC","覆铜板","CCL","AI服务器","交换机","铜箔","电子布","钻针","算力硬件","芯片电感","GB200"]},{"id":"consumer_elec_supply","label":"消费电子供应链与声光电","shortLabel":"消费电子供应链","pillarId":"tmt_semi_hw","description":"苹果/安卓及AI硬件供应链精密结构件、盖板玻璃、声学/马达/光学器件、OLED/电子纸显示模组、MLCC及被动元器件、消费电子精密制造与组装龙头。","defaultSearchTerms":["果链","苹果产业链","精密结构件","声学","光学","盖板玻璃","MLCC","FPC","OLED","电子纸","马达","立讯","蓝思","领益"],"themeTerms":["果链","苹果产业链","精密结构件","声学","光学","盖板玻璃","MLCC","FPC","OLED","电子纸","马达"]},{"id":"smart_terminal_iot","label":"智能硬件ODM与物联网模组","shortLabel":"智能终端/模组","pillarId":"tmt_semi_hw","description":"消费电子及AI硬件ODM、出海智能终端与充电外设品牌、XR空间计算、电子墨水/商用POS终端、蜂窝/Wi-Fi无线通信模组、车载物联网终端及全屋智能家居。","defaultSearchTerms":["ODM","智能终端","AI手机","AIPC","物联网模组","无线模组","智能家居","AR/VR","XR","出海品牌","跨境消费电子","商用POS","安防监控"],"themeTerms":["ODM","智能终端","AI手机","AIPC","物联网模组","无线模组","智能家居","AR/VR","XR","出海品牌","跨境消费电子","商用POS","安防监控"]},{"id":"humanoid_service_robot","label":"人形与具身智能/服务机器人","shortLabel":"人形/服务机器人","pillarId":"robotics_auto_mfg","description":"人形与双足机器人整机、具身智能大小脑、灵巧手/行星滚柱丝杠/谐波减速器/空心杯电机等核心执行器供应链、3D视觉感知以及商用配送/清洁/家用服务机器人。","defaultSearchTerms":["人形机器人","具身智能","灵巧手","谐波减速器","丝杠","执行器","服务机器人","商用机器人","家用机器人","3D视觉","割草机器人","泳池机器人"],"themeTerms":["人形机器人","具身智能","灵巧手","谐波减速器","丝杠","执行器","服务机器人","商用机器人","家用机器人","3D视觉","割草机器人","泳池机器人"]},{"id":"ind_robot_automation","label":"工业机器人与仓储自动化","shortLabel":"工业/仓储机器人","pillarId":"robotics_auto_mfg","description":"多关节工业机器人、协作机器人、工控伺服与变频器、智能仓储物流AGV/AMR箱式与潜伏式移动机器人、智能产线整线集成及工业机器视觉检测系统。","defaultSearchTerms":["工业机器人","协作机器人","仓储机器人","AGV","AMR","工控","伺服系统","机器视觉","智能物流","产线自动化","料箱机器人"],"themeTerms":["工业机器人","协作机器人","仓储机器人","AGV","AMR","工控","伺服系统","机器视觉","智能物流","产线自动化","料箱机器人"]},{"id":"adas_lidar_driving","label":"智能驾驶芯片/激光雷达与智驾","shortLabel":"智驾/激光雷达","pillarId":"robotics_auto_mfg","description":"车规级智能驾驶计算芯片与域控、车载激光雷达与高精惯导/毫米波雷达、乘用车NOA智驾方案、Robotaxi自动驾驶出行及矿山/港口封闭场景无人驾驶。","defaultSearchTerms":["智驾芯片","自动驾驶","高阶智驾","NOA","激光雷达","LiDAR","Robotaxi","矿区无人驾驶","域控制器","毫米波雷达","组合惯导","仿真测试"],"themeTerms":["智驾芯片","自动驾驶","高阶智驾","NOA","激光雷达","LiDAR","Robotaxi","矿区无人驾驶","域控制器","毫米波雷达","组合惯导","仿真测试"]},{"id":"auto_cockpit_parts","label":"智能座舱/电驱与汽车零部件","shortLabel":"汽车电子/零部件","pillarId":"robotics_auto_mfg","description":"智能座舱域控与操作系统、车载HUD与智能车灯、线控底盘/制动与热管理系统、三电电驱电控系统、汽车安全气囊及轻量化内外饰精密零部件。","defaultSearchTerms":["智能座舱","汽车电子","线控底盘","线控制动","热管理","HUD","车灯","电驱","电控","汽车零部件","空气悬架","车联网"],"themeTerms":["智能座舱","汽车电子","线控底盘","线控制动","热管理","HUD","车灯","电驱","电控","汽车零部件","空气悬架","车联网"]},{"id":"ev_oem_vehicles","label":"整车制造与两轮/商用新能源车","shortLabel":"整车/新能源车","pillarId":"robotics_auto_mfg","description":"乘用车及新能源整车OEM、新能源智能重卡及商用车、电动两轮车/电助力自行车(E-bike)、全地形车与房车制造等终端整车企业。","defaultSearchTerms":["整车","新能源汽车","乘用车","新能源重卡","电动两轮车","E-bike","智能电动","增程","混动","房车","全地形车"],"themeTerms":["整车","新能源汽车","乘用车","新能源重卡","电动两轮车","E-bike","智能电动","增程","混动","房车","全地形车"]},{"id":"heavy_equip_aerospace","label":"工程机械/商业航天与船海装备","shortLabel":"重工/航天海工","pillarId":"robotics_auto_mfg","description":"传统及电动工程机械、智慧农机与植保无人机、商业航天卫星研发与通航飞机、低空经济装备、船舶动力及海工环保配套装备。","defaultSearchTerms":["工程机械","商业航天","卫星","低空经济","通航飞机","无人机","智慧农机","船舶动力","海工装备","矿山机械","重工"],"themeTerms":["工程机械","商业航天","卫星","低空经济","通航飞机","无人机","智慧农机","船舶动力","海工装备","矿山机械","重工"]},{"id":"precision_cnc_laser","label":"工业母机/激光与精密智造装备","shortLabel":"母机/激光装备","pillarId":"robotics_auto_mfg","description":"五轴联动高端数控机床、激光加工与光通信/光伏激光装备、消费及工业级3D打印增材制造、通用电子测试仪器、智能点胶检测及热流道精密装备。","defaultSearchTerms":["工业母机","数控机床","激光装备","3D打印","增材制造","测试仪器","示波器","精密装备","热流道","锂电设备","专机设备"],"themeTerms":["工业母机","数控机床","激光装备","3D打印","增材制造","测试仪器","示波器","精密装备","热流道","锂电设备","专机设备"]},{"id":"battery_ess","label":"锂电池与储能系统","shortLabel":"锂电池/储能","pillarId":"new_energy_materials","description":"动力电池及固态电池电芯、大型储能与工商业/户用储能系统、光伏及储能逆变器、便携式移动储能电源及新能源充换电网络与充电桩设备。","defaultSearchTerms":["动力电池","储能","大储","户储","固态电池","逆变器","微逆","充电桩","换电","便携储能","AIDC储能","钠电池"],"themeTerms":["动力电池","储能","大储","户储","固态电池","逆变器","微逆","充电桩","换电","便携储能","AIDC储能","钠电池"]},{"id":"battery_materials","label":"锂电材料与电池回收","shortLabel":"锂电材料/回收","pillarId":"new_energy_materials","description":"磷酸铁锂与三元正极材料、前驱体、人造/硅基负极、锂电湿/干法隔膜、电解液与六氟磷酸锂添加剂、复合集流体及废旧锂电池循环回收利用。","defaultSearchTerms":["正极材料","磷酸铁锂","三元前驱体","负极材料","隔膜","电解液","六氟磷酸锂","锂电回收","复合集流体","硅碳负极"],"themeTerms":["正极材料","磷酸铁锂","三元前驱体","负极材料","隔膜","电解液","六氟磷酸锂","锂电回收","复合集流体","硅碳负极"]},{"id":"solar_wind_hydrogen","label":"光伏/风电与氢能装备","shortLabel":"光伏/风电/氢能","pillarId":"new_energy_materials","description":"N型TOPCon/BC光伏电池与银浆设备、光热发电、海上风电塔筒管桩与永磁电机，以及绿氢制取、储运加氢装备与氢燃料电池系统。","defaultSearchTerms":["光伏","TOPCon","光伏银浆","光热发电","风电","海风塔筒","氢能","燃料电池","电解槽","储氢","绿氢"],"themeTerms":["光伏","TOPCon","光伏银浆","光热发电","风电","海风塔筒","氢能","燃料电池","电解槽","储氢","绿氢"]},{"id":"grid_aidc_power","label":"电网设备/AIDC电源与温控","shortLabel":"电网/AIDC电源","pillarId":"new_energy_materials","description":"特高压与输配电开关变压器、智能电网二次保护自动化、数据中心AIDC高压直流电源与服务器电源模块、特箱微电网与储能温控热管理设备。","defaultSearchTerms":["电网设备","特高压","变压器","AIDC电源","HVDC","服务器电源","液冷","温控","配电","电力自动化","电表","出海电网"],"themeTerms":["电网设备","特高压","变压器","AIDC电源","HVDC","服务器电源","液冷","温控","配电","电力自动化","电表","出海电网"]},{"id":"chem_new_materials","label":"化工新材料与特种材料","shortLabel":"化工/特种材料","pillarId":"new_energy_materials","description":"含氟化学品、氯碱及精细化工、可降解及改性高分子塑料、电容器薄膜、云母绝缘与热缩线缆材料、金属新材料加工及合成生物低碳化工。","defaultSearchTerms":["精细化工","氟化工","改性塑料","电容器薄膜","生物可降解","特种材料","铜加工","磁材","CCUS","钾肥","农化"],"themeTerms":["精细化工","氟化工","改性塑料","电容器薄膜","生物可降解","特种材料","铜加工","磁材","CCUS","钾肥","农化"]},{"id":"biotech_oncology","label":"肿瘤与ADC/双抗创新药 (18A)","shortLabel":"肿瘤/ADC创新药","pillarId":"healthcare_biotech","description":"专注恶性肿瘤领域的18A未盈利生物科技及创新药研发公司，覆盖ADC抗体偶联药物、双/多特异性抗体、IO肿瘤免疫、靶向小分子、细胞治疗(CAR-T/TIL)及核药RDC。","defaultSearchTerms":["18A","ADC","双抗","肿瘤","IO","PD-1","PD-L1","VEGF","CAR-T","TIL","溶瘤病毒","核药","RDC","小分子靶向","BTK","KRAS"],"themeTerms":["ADC","双抗","肿瘤","IO","PD-1","PD-L1","VEGF","CAR-T","TIL","溶瘤病毒","核药","RDC","小分子靶向","BTK","KRAS"]},{"id":"biotech_metabolic_cgt","label":"代谢/自免/眼科与RNA疫苗 (18A)","shortLabel":"代谢/自免/疫苗","pillarId":"healthcare_biotech","description":"非肿瘤赛道18A及生物前沿创新药企，覆盖GLP-1/减重代谢与NASH、自身免疫与皮肤病、眼科生物药、小核酸siRNA/mRNA及基因治疗(CGT)、新型疫苗与抗感染。","defaultSearchTerms":["GLP-1","减重","代谢","MASH","NASH","自免","眼科","siRNA","小核酸","基因治疗","AAV","疫苗","mRNA","呼吸抗感染"],"themeTerms":["GLP-1","减重","代谢","MASH","NASH","自免","眼科","siRNA","小核酸","基因治疗","AAV","疫苗","mRNA","呼吸抗感染"]},{"id":"pharma_specialty_tcm","label":"综合性药企/特色制剂与中药","shortLabel":"综合药企/中药","pillarId":"healthcare_biotech","description":"已商业化大型综合性制药集团（创新+仿制药）、复杂吸入/多肽/脂质体特色制剂、生物类似药、动物疫苗动保、现代中药饮片及OTC专科品牌药企。","defaultSearchTerms":["Big Pharma","综合药企","仿创结合","中药","中药饮片","吸入制剂","生物类似药","原料药","动保","OTC","皮肤药","脱发"],"themeTerms":["Big Pharma","综合药企","仿创结合","中药","中药饮片","吸入制剂","生物类似药","原料药","动保","OTC","皮肤药","脱发"]},{"id":"medtech_ivd","label":"医疗器械/高值耗材与IVD诊断","shortLabel":"医疗器械/IVD","pillarId":"healthcare_biotech","description":"医学影像与生命信息监护大器械、微创手术机器人、心血管/运动医学/齿科高值耗材、早筛与NGS/POCT分子诊断(IVD)、第三方医学检验及药用玻璃包装。","defaultSearchTerms":["医疗器械","手术机器人","高值耗材","IVD","体外诊断","早筛","NGS","分子诊断","运动医学","齿科","口腔耗材","第三方检验","家用器械"],"themeTerms":["医疗器械","手术机器人","高值耗材","IVD","体外诊断","早筛","NGS","分子诊断","运动医学","齿科","口腔耗材","第三方检验","家用器械"]},{"id":"cxo_lifesci_ai","label":"CXO/AI制药与生命科学上游","shortLabel":"CXO/AI制药","pillarId":"healthcare_biotech","description":"ADC/多肽/小分子及细胞基因治疗CRO/CDMO医药研发外包、AI驱动药物发现(AIDD，双挂 ai_pharma_health)、重组蛋白/生物反应器等生命科学上游及合成生物学。","defaultSearchTerms":["CXO","CRO","CDMO","CRDMO","AI制药","AIDD","生命科学上游","生物试剂","培养基","合成生物学","临床SaaS","实验自动化"],"themeTerms":["CXO","CRO","CDMO","CRDMO","AI制药","AIDD","生命科学上游","生物试剂","培养基","合成生物学","临床SaaS","实验自动化"]},{"id":"med_service_digital","label":"医疗服务/连锁专科与数字医疗","shortLabel":"医疗服务/数字医疗","pillarId":"healthcare_biotech","description":"眼科/肿瘤/口腔/综合民营医院与连锁诊所、中医医养与月子中心、医美及宠物医院专科连锁、医药B2B电商流通，以及互联网医疗、医疗大模型与商保直付平台。","defaultSearchTerms":["民营医院","眼科","口腔连锁","肿瘤医院","医美","月子中心","宠物医院","互联网医疗","医药电商","医学影像","医疗AI","脑机/数字疗法","PBM商保"],"themeTerms":["民营医院","眼科","口腔连锁","肿瘤医院","医美","月子中心","宠物医院","互联网医疗","医药电商","医学影像","医疗AI","脑机/数字疗法","PBM商保"]},{"id":"tea_catering","label":"现制茶饮/咖啡与连锁餐饮","shortLabel":"现制茶饮/餐饮","pillarId":"consumer_retail_media","description":"现制茶饮与新式咖啡连锁、原叶茶与连锁茶馆、大众中餐/面馆/火锅/快餐/比萨连锁品牌及家庭火锅食材连锁、商用半自动咖啡机等餐饮生态链。","defaultSearchTerms":["现制茶饮","新茶饮","咖啡","连锁餐饮","火锅","中式快餐","面馆","八马茶业","老乡鸡","巴奴","锅圈","加盟连锁"],"themeTerms":["现制茶饮","新茶饮","咖啡","连锁餐饮","火锅","中式快餐","面馆","加盟连锁"]},{"id":"food_bev_agri","label":"食品饮料/乳品与农牧生鲜","shortLabel":"食品饮料/农牧","pillarId":"consumer_retail_media","description":"功能饮料/包装水/椰子水/酒类等饮品、基础及复合调味料、速冻及休闲零食食品、低温及常温乳制品与婴配特医营养品、保健品/宠物食品及生猪家禽养殖水产。","defaultSearchTerms":["食品饮料","功能饮料","白酒","调味品","复合调味料","乳制品","速冻食品","生猪养殖","营养保健","燕窝","宠物食品","益生菌","食品添加剂"],"themeTerms":["食品饮料","功能饮料","白酒","调味品","复合调味料","乳制品","速冻食品","生猪养殖","营养保健","燕窝","宠物食品","益生菌","食品添加剂"]},{"id":"ip_toys_media_gaming","label":"潮玩IP/谷子经济与文娱游戏","shortLabel":"潮玩IP/文娱","pillarId":"consumer_retail_media","description":"拼搭积木与盲盒潮玩/卡牌文创(“谷子经济”)、IP衍生品开发、网络文学与影视演艺/实景文旅演艺、音乐版权、手机游戏发行及数字社交娱乐平台。","defaultSearchTerms":["潮玩","谷子经济","IP","盲盒","卡牌","文创","游戏","网文","短剧","文旅演艺","音乐","娱乐社交","Soul"],"themeTerms":["潮玩","谷子经济","IP","盲盒","卡牌","文创","游戏","网文","短剧","文旅演艺","音乐","娱乐社交"]},{"id":"beauty_personal_home","label":"美妆护肤/个护与家居家电","shortLabel":"美妆/家居家电","pillarId":"consumer_retail_media","description":"国货高端美妆与功效护肤品牌、香水香氛代理、个护卫生与母婴耐用品，以及白电大家电、扫地/庭院智能清洁小家电、厨具炊具与生态家居建材消费品。","defaultSearchTerms":["美妆","护肤品","彩妆","国货美妆","香水","卫生用品","大家电","小家电","厨具","按摩理疗","母婴推车","家居","口腔护理"],"themeTerms":["美妆","护肤品","彩妆","国货美妆","香水","卫生用品","大家电","小家电","厨具","按摩理疗","母婴推车","家居","口腔护理"]},{"id":"gold_jewelry_apparel","label":"黄金珠宝/服饰箱包与户外运动","shortLabel":"黄金珠宝/服饰","pillarId":"consumer_retail_media","description":"古法及婚庆黄金珠宝与贵金属腕表、男装羽绒服等品牌服饰、冲锋衣与渔具露营等户外运动装备、眼镜零售及线上运动科技健身平台。","defaultSearchTerms":["黄金珠宝","古法黄金","服饰","羽绒服","户外运动","冲锋衣","钓鱼装备","运动科技","眼镜连锁","黄金腕表","品牌鞋服"],"themeTerms":["黄金珠宝","古法黄金","服饰","羽绒服","户外运动","冲锋衣","钓鱼装备","运动科技","眼镜连锁","黄金腕表","品牌鞋服"]},{"id":"ecommerce_retail","label":"电商零售/量贩连锁与产业流通","shortLabel":"电商/量贩零售","pillarId":"consumer_retail_media","description":"全球跨境快时尚/家居品牌电商、零食量贩与生鲜/母婴/药妆线下连锁超市、无人零售终端、工业品/钢铁/汽配/生鲜B2B产业互联网平台及品牌电商代运营。","defaultSearchTerms":["跨境电商","零食量贩","连锁超市","生鲜零售","B2B电商","MRO工业品","电商代运营","品牌管理","自动售货","汽车后市场","二手车/数码回收","小商品城"],"themeTerms":["跨境电商","零食量贩","连锁超市","生鲜零售","B2B电商","MRO工业品","电商代运营","品牌管理","自动售货","汽车后市场","二手车/数码回收"]},{"id":"travel_hotel_mobility","label":"OTA酒旅/景区与出行平台","shortLabel":"酒旅/出行平台","pillarId":"consumer_retail_media","description":"连锁酒店集团与跨境度假村、景区运营及出入境旅游管理、OTA/航班实时出行信息平台、网约车与顺风车共享出行、汽车融资租赁及商用车队运营。","defaultSearchTerms":["酒店","旅游","OTA","景区","文旅","网约车","顺风车","共享出行","公交数据","汽车租赁","T3出行","航班管家"],"themeTerms":["酒店","旅游","OTA","景区","文旅","网约车","顺风车","共享出行","公交数据","汽车租赁"]},{"id":"ai_foundation_llm","label":"AI基础大模型与MaaS训推底座","shortLabel":"基础大模型/MaaS","pillarId":"ai_native","description":"通用大语言模型(LLM)与多模态基座模型、AI算力调度与MaaS训推一体云平台、对话语音交互底座及图计算/知识图谱推理基础设施。","defaultSearchTerms":["基础大模型","大模型","LLM","AGI","MaaS","智谱","GLM","MiniMax","推理算力","AI Infra","向量图谱","基座模型","语音大模型"],"themeTerms":["基础大模型","大模型","LLM","AGI","MaaS","推理算力","AI Infra","向量图谱","基座模型","语音大模型"]},{"id":"ai_multimodal_aigc","label":"视频生成 · 视觉3D与多模态AIGC","shortLabel":"视频/3D多模态AIGC","pillarId":"ai_native","description":"AI视频生成（如海螺AI/CogVideoX）、空间智能与3D云渲染/数字孪生生成、图像视觉算法与创意内容AIGC工具、数字人视频生成及多模态视觉检测。","defaultSearchTerms":["视频生成","海螺AI","Hailuo","CogVideoX","3D生成","空间智能","数字孪生","AIGC","数字人","多模态生成","计算机视觉","文生视频","图生视频"],"themeTerms":["视频生成","3D生成","空间智能","数字孪生","AIGC","数字人","多模态生成","计算机视觉","文生视频","图生视频"]},{"id":"ai_pharma_health","label":"AI制药(AIDD)与AI医疗健康","shortLabel":"AI制药/AI医疗","pillarId":"ai_native","description":"AI驱动药物发现与晶型分子生成(AIDD)、医疗大模型与AI病历质控、AI染色体核型/影像辅助诊断、认知数字疗法及AI慢病管理健康平台（通常双挂医药大健康对应赛道）。","defaultSearchTerms":["AI制药","AIDD","AI医疗","医疗大模型","晶泰","英矽智能","AI诊断","数字疗法","AI影像","智能病历","智慧医疗","互联网慢病"],"themeTerms":["AI制药","AIDD","AI医疗","医疗大模型","AI诊断","数字疗法","AI影像","智能病历","智慧医疗","互联网慢病"]},{"id":"ai_enterprise_agent","label":"企业级AI Agent · 文档与决策智能","shortLabel":"企业AI Agent/决策","pillarId":"ai_native","description":"企业工作流智能体(AI Agent)、多模态OCR与智能文档理解、企业级AI决策引擎与商业智能BI、AI+ERP/财税/人力/零售决策及工业视觉/制造智能决策平台。","defaultSearchTerms":["AI Agent","智能体","企业Agent","决策智能","OCR","文档智能","RPA","商业智能","AI+ERP","AI财税","AI零售","工业AI"],"themeTerms":["AI Agent","智能体","企业Agent","决策智能","OCR","文档智能","RPA","商业智能","AI+ERP","AI财税","AI零售","工业AI"]},{"id":"ai_vertical_scene","label":"垂直场景AI · 营销/电商/陪伴与教育","shortLabel":"营销/电商/陪伴AI","pillarId":"ai_native","description":"AI出海广告投放与AIGC创意素材营销Agent、AI社交情感陪伴(如Talkie/Soul)、AI内容推荐与网络文学出海，以及AI自适应学习与高校数字教育。","defaultSearchTerms":["AI营销","AI广告","出海营销AI","AI电商","AI陪伴","AI社交","Talkie","Soul","AI教育","自适应学习","智能推荐","Marketingforce"],"themeTerms":["AI营销","AI广告","出海营销AI","AI电商","AI陪伴","AI社交","AI教育","自适应学习","智能推荐"]},{"id":"enterprise_saas_ind_sw","label":"企业级SaaS/ERP与工业软件","shortLabel":"企业SaaS/工软","pillarId":"software_ent_cloud","description":"企业ERP与数字化转型服务、电商/零售/财税/人力/酒旅/临床研究垂直SaaS、半导体CIM/MES与工业仿真软件及数字教育平台（具AI Agent功能者双挂 ai_enterprise_agent）。","defaultSearchTerms":["SaaS","ERP","工业软件","CIM","MES","电商SaaS","财税SaaS","HR SaaS","零售数字化","工业互联网","数字教育","OCR"],"themeTerms":["SaaS","ERP","工业软件","CIM","MES","电商SaaS","财税SaaS","HR SaaS","零售数字化","工业互联网","数字教育","OCR"]},{"id":"cloud_data_cybersec","label":"云计算/数据基建与网络安全","shortLabel":"云计算/网安数据","pillarId":"software_ent_cloud","description":"分布式存储与边缘云/IDC算力基础设施、实时数据湖与API数据要素平台、工业及企业网络安全、RPA流程自动化及银行金融IT核心系统服务。","defaultSearchTerms":["云计算","边缘云","IDC","分布式存储","数据要素","大数据","API数据","网络安全","工控安全","RPA","金融IT","银行科技"],"themeTerms":["云计算","边缘云","IDC","分布式存储","数据要素","大数据","API数据","网络安全","工控安全","RPA","金融IT","银行科技"]},{"id":"digital_mkt_biz_svc","label":"数字营销/检测认证与商业服务","shortLabel":"数字营销/商服","pillarId":"software_ent_cloud","description":"出海效果营销与程序化广告代理、KOL内容与户外互动营销终端、跨境税务合规(VAT)与会展服务、第三方检测认证(TIC)及企业IT设备订阅（具AI营销Agent能力者双挂 ai_vertical_scene）。","defaultSearchTerms":["数字营销","出海营销","程序化广告","MCN","会展服务","检测认证","TIC","跨境税务","设备订阅","灵活用工","商业服务"],"themeTerms":["数字营销","出海营销","程序化广告","MCN","会展服务","检测认证","TIC","跨境税务","设备订阅","灵活用工","商业服务"]},{"id":"fin_fintech","label":"银行保险/券商资管与金融科技","shortLabel":"金融/金融科技","pillarId":"fin_logistics_re","description":"商业银行、证券公司、期货经纪与人寿保险、香港持牌虚拟资产交易平台、跨境支付与国内第三方收单、保险科技中介、私募创投及私募信贷基金(OFC)。","defaultSearchTerms":["银行","证券","期货","保险","虚拟资产","Web3","跨境支付","第三方支付","金融科技","保险科技","私募基金","OFC","助贷"],"themeTerms":["银行","证券","期货","保险","虚拟资产","Web3","跨境支付","第三方支付","金融科技","保险科技","私募基金","OFC","助贷"]},{"id":"logistics_supply_chain","label":"快递快运/跨境物流与供应链","shortLabel":"物流/供应链","pillarId":"fin_logistics_re","description":"综合物流与全球快递网络、同城及大件货运互联网平台、跨境直邮物流与海外仓、集装箱航运与铁路运输、生鲜与医药冷链仓储，以及工程设备/叉车/包装循环租赁。","defaultSearchTerms":["快递","综合物流","跨境物流","海外仓","集装箱航运","同城货运","冷链物流","医药冷链","设备租赁","循环包装","铁路货运","供应链"],"themeTerms":["快递","综合物流","跨境物流","海外仓","集装箱航运","同城货运","冷链物流","医药冷链","设备租赁","循环包装","铁路货运","供应链"]},{"id":"property_construction","label":"物业城市服务/建筑工程与不动产","shortLabel":"物管/建筑不动产","pillarId":"fin_logistics_re","description":"智能物流园/产业园不动产开发管理、住宅与城市公共物业管理及环卫清洁、国内外建筑施工总承包、钢结构/机电消防/岩土专业工程、通信工程与建筑材料。","defaultSearchTerms":["物业管理","城市运营","物流地产","产发","建筑工程","机电工程","钢结构","岩土工程","香港营造","通信工程","水泥外加剂","环卫清洁"],"themeTerms":["物业管理","城市运营","物流地产","产发","建筑工程","机电工程","钢结构","岩土工程","香港营造","通信工程","水泥外加剂","环卫清洁"]},{"id":"metals_mining","label":"黄金与有色金属矿业","shortLabel":"黄金/有色矿业","pillarId":"resources_util_infra","description":"黄金勘探与开采冶炼、铜/银/锡/钨等有色及稀有金属矿产、氧化铝与再生铝冶炼加工、高岭土非金属矿及民爆矿山工程服务。","defaultSearchTerms":["黄金","金矿","铜矿","白银","锡矿","钨矿","氧化铝","电解铝","再生铝","高岭土","矿业","民爆","有色金属"],"themeTerms":["黄金","金矿","铜矿","白银","锡矿","钨矿","氧化铝","电解铝","再生铝","高岭土","矿业","民爆","有色金属"]},{"id":"energy_utilities_env","label":"能源油气/电力公用与环保水务","shortLabel":"能源/公用环保","pillarId":"resources_util_infra","description":"天然气与油品分销贸易、城市智慧供热与综合能源运营、固废垃圾焚烧与危废资源化处理、石化及船舶废气脱硫环保装备、工业节能与低碳改造。","defaultSearchTerms":["天然气","油气","供热","垃圾焚烧","固废处理","危废","环保设备","脱硫脱硝","节能环保","公用事业","综合能源"],"themeTerms":["天然气","油气","供热","垃圾焚烧","固废处理","危废","环保设备","脱硫脱硝","节能环保","公用事业","综合能源"]}],"byIssuerId":{"konfoong materials international co., ltd.":{"tracks":["semi_fab_equip_mat"],"niche":"半导体高纯溅射靶材与零部件","aliases":["溅射靶材","半导体靶材","半导体零部件","晶圆材料","江丰电子"]},"csg smart science & technology co., ltd.":{"tracks":["ind_robot_automation","grid_aidc_power"],"niche":"工业机器人与智能配用电系统","aliases":["工业机器人","智能制造","配电自动化","新能源储能","科大智能"]},"shandong sinder technology co., ltd":{"tracks":["pharma_specialty_tcm"],"niche":"动物疫苗与兽药动保生物制品","aliases":["动物疫苗","兽药","动保","禽用疫苗","信得科技"]},"pinnacle marine holdings ltd":{"tracks":["logistics_supply_chain","heavy_equip_aerospace"],"niche":"新加坡海事工作船租建与海工","aliases":["工作船租赁","铝制工作船","海事物流","船舶代理","新加坡海工"]},"gaw capital real estate private debt ofc":{"tracks":["fin_fintech","property_construction"],"niche":"基汇资本房地产私募信贷OFC","aliases":["OFC","私募信贷","房地产基金","基汇资本","香港开放式基金"]},"acrobiosystems co., ltd":{"tracks":["cxo_lifesci_ai"],"niche":"重组蛋白与生物药上游试剂","aliases":["重组蛋白","生命科学上游","生物试剂","ADC试剂","百普赛斯"]},"datacanvas co., ltd.":{"tracks":["ai_foundation_llm","cloud_data_cybersec"],"niche":"Alaya NeW OS智算新云与Token工厂","aliases":["九章云极","DataCanvas","Alaya","NeoCloud","智算新云","DCU算力","AutoML","AI算力调度"],"aiFacets":["llm_infra"]},"yudo holdings co., limited":{"tracks":["precision_cnc_laser"],"niche":"注塑模具热流道精密系统","aliases":["热流道","精密注塑","温控器","模具部件","YUDO"]},"shandong linuo pharmaceutical packaging co.,ltd.":{"tracks":["medtech_ivd","beauty_personal_home"],"niche":"中硼硅药用玻璃与耐热玻璃","aliases":["药用玻璃","中硼硅玻璃","医药包装","日用耐热玻璃","力诺玻包"]},"voyager intelligent systems limited":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"VT-Pilot行泊一体与座舱视觉解决方案","aliases":["寅家电子","Voyager","VT-Pilot","行泊一体","视觉智驾","自动泊车","APA","HPA"]},"orbbec inc. - w":{"tracks":["humanoid_service_robot","ai_compute_chips"],"niche":"3D视觉传感器龙头 · 具身机器人之眼","aliases":["奥比中光","Orbbec","3D视觉","双目结构光","dToF","人形机器人视觉","结构光","激光雷达"]},"onyx international inc.":{"tracks":["smart_terminal_iot","consumer_elec_supply"],"niche":"BOOX电子墨水屏智能读写本","aliases":["墨水屏","电子纸","BOOX","AI读写本","E-ink"]},"guangdong rising mineral-rich mountain copper co., ltd.":{"tracks":["metals_mining"],"niche":"铜硫多金属矿山采选与冶炼","aliases":["铜矿","硫铁矿","有色金属","大宝山铜业","采矿"]},"dynamic electronics co., ltd.":{"tracks":["pcb_server_hw","auto_cockpit_parts"],"niche":"车载HDI第一 · AI服务器PCB","aliases":["车载HDI","AI服务器PCB","AI加速卡","DDR5内存板","超颖电子"]},"zhejiang jingxin pharmaceutical co., ltd.":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"中枢神经创新药与心血管慢病","aliases":["地达西尼","失眠创新药","CNS","仿创结合","精神神经药"]},"hai robotics innovation group co., ltd. - w":{"tracks":["ind_robot_automation"],"niche":"全球箱式仓储物流ACR料箱机器人龙头","aliases":["海柔创新","Hai Robotics","ACR料箱机器人","智能仓储","物流自动化","ACR","料箱机器人","AMR"]},"asr microelectronics co., ltd.":{"tracks":["storage_mcu_soc","smart_terminal_iot"],"niche":"蜂窝基带与AIoT多模SoC芯片","aliases":["基带芯片","5G RedCap","Cat.1","蜂窝物联网","翱捷科技"]},"guangdong mic-power new energy co., ltd.":{"tracks":["battery_ess","consumer_elec_supply"],"niche":"消费级微型扣式锂离子电池","aliases":["扣式电池","TWS耳机电池","智能穿戴电池","微型锂电","钢壳电池"]},"shenzhen salubris pharmaceuticals co., ltd.":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"心肾代谢慢病创新药龙头","aliases":["信立坦","CKM慢病","心血管创新药","JK07","抗血小板"]},"vatai holdings limited":{"tracks":["digital_mkt_biz_svc","enterprise_saas_ind_sw"],"niche":"跨境电商VAT税务合规SaaS","aliases":["VAT申报","跨境税务","EPR合规","出海SaaS","欧税通"]},"anew health limited":{"tracks":["med_service_digital"],"niche":"香港非侵入式痛症康复连锁","aliases":["痛症管理","机能再生","ANKH","康复连锁","非侵入式理疗"]},"guangxi yuchai marine and genset power co., ltd.":{"tracks":["grid_aidc_power","heavy_equip_aerospace"],"niche":"AIDC数据中心柴发与船电动力","aliases":["柴发","AIDC备用电源","数据中心发电","船用发动机","玉柴船电"]},"jiangxi tongbo technology co., ltd.":{"tracks":["battery_materials","pcb_server_hw"],"niche":"锂电电解铜箔与PCB电子铜箔","aliases":["锂电铜箔","极薄铜箔","PCB铜箔","负极集流体","铜博科技"]},"ningbo sunny smart autotech company limited":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"车载光学镜头第一 · 激光雷达","aliases":["车载镜头","激光雷达","LiDAR","车载摄像模组","舜宇系"]},"protelight pharmaceuticals (jiangsu) co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"全球首款抗菌肽PL-5抗感染药","aliases":["18A","抗菌肽","PL-5","多肽创新药","抗感染"]},"zhejiang iplusmobot technology co., ltd.":{"tracks":["ind_robot_automation"],"niche":"工业AMR自主移动物流机器人","aliases":["AMR","AGV","工业移动机器人","智能工厂物流","迦智科技"]},"beijing xsky technology co., ltd.":{"tracks":["cloud_data_cybersec","ai_foundation_llm"],"niche":"软件定义分布式存储与AI数据湖底座","aliases":["星辰天合","XSKY","分布式存储","AI数据湖","智算存储","SDS","对象存储","AI数据基础设施"],"aiFacets":["llm_infra"]},"hangzhou bangshun pharmaceutical co., ltd. - b":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"血液瘤JAK2与肿瘤自免小分子","aliases":["18A","JAK2抑制剂","泽昔替尼","BTK","分子胶"]},"zhe jiang hai liang co., ltd.":{"tracks":["chem_new_materials","battery_materials","grid_aidc_power"],"niche":"全球铜管龙头 · 锂电铜箔液冷","aliases":["铜管","锂电铜箔","PCB铜箔","AI液冷铜材","海亮股份"]},"betta pharmaceuticals co., ltd.":{"tracks":["biotech_oncology","pharma_specialty_tcm"],"niche":"肺癌EGFR/ALK靶向创新药龙头","aliases":["埃克替尼","恩沙替尼","贝福替尼","肺癌靶向药","小分子肿瘤药"]},"clubmed lifestyle group":{"tracks":["travel_hotel_mobility"],"niche":"全球高端一价全包度假村品牌","aliases":["ClubMed","地中海俱乐部","跨境度假村","冰雪度假","复星旅文"]},"exegenesis bio inc. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"rAAV基因治疗SMA与眼科管线","aliases":["18A","基因治疗","rAAV","SMA","干性AMD"]},"frontera therapeutics - b":{"tracks":["biotech_metabolic_cgt"],"niche":"眼科与心血管AAV基因治疗","aliases":["18A","基因治疗","AAV","视网膜病变","芳拓生物"]},"hangzhou tangji medical technology co., ltd. - b":{"tracks":["medtech_ivd"],"niche":"内镜减重代谢胃转流支架器械","aliases":["18A","减重器械","胃转流支架","代谢干预","消化内镜"]},"nanjing novlead biotechnology co., ltd. - b":{"tracks":["medtech_ivd"],"niche":"一氧化氮吸入气体诊疗器械","aliases":["18A","一氧化氮","NO治疗","心肺重症","肺动脉高压"]},"shenzhen capchem technology co., ltd.":{"tracks":["battery_materials","chem_new_materials","semi_fab_equip_mat"],"niche":"锂电电解液 · 含氟半导体化学品","aliases":["电解液","有机氟化学品","半导体湿电子","冷却液","新宙邦"]},"vivavision biotech (zhejiang) co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"干眼症等眼科炎症小分子新药","aliases":["18A","干眼症","眼科创新药","LFA-1抑制剂","眼表炎症"]},"zhejiang chint electrics co., ltd.":{"tracks":["grid_aidc_power","solar_wind_hydrogen"],"niche":"低压电器龙头 · 光伏逆变配电","aliases":["低压电器","智能电网","光伏电站","逆变器","数据中心配电"]},"dizal pharmaceutical co., ltd.":{"tracks":["biotech_oncology"],"niche":"肺癌舒沃替尼与淋巴瘤靶向药","aliases":["舒沃替尼","EGFR exon20ins","戈利昔替尼","JAK1","迪哲医药"]},"shanghai vision star media co.,ltd.":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene","ip_toys_media_gaming"],"niche":"剧综IP营销与星河AI全链路工具","aliases":["剧星传媒","星河AI","剧综IP营销","AIGC广告","整合营销","内容营销","剧集植入","达人MCN"],"aiFacets":["ai_mkt_ecom"]},"zenshine pharmaceuticals (nanjing) group co., ltd. - b":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"抗流感创新药玛硒洛沙韦","aliases":["18A","玛硒洛沙韦","PA抑制剂","抗病毒","流感创新药"]},"sublime china information co., ltd.":{"tracks":["cloud_data_cybersec","digital_mkt_biz_svc"],"niche":"大宗商品价格数据要素与资讯","aliases":["大宗商品数据","价格指数","资讯SaaS","数据要素","卓创资讯"]},"ugreen group limited":{"tracks":["smart_terminal_iot","consumer_elec_supply"],"niche":"出海3C充电外设与私有云NAS","aliases":["NAS","私有云","3C充电配件","出海消费电子","绿联"]},"shanghai eigencomm technologies co., ltd.":{"tracks":["storage_mcu_soc","smart_terminal_iot"],"niche":"蜂窝物联网NB/Cat.1芯片","aliases":["NB-IoT","Cat.1","蜂窝通信芯片","物联网SoC","移芯通信"]},"zhejiang rongtai electric material co., ltd.":{"tracks":["chem_new_materials","humanoid_service_robot","auto_cockpit_parts"],"niche":"EV云母绝缘件 · 收购狄兹切入机器人丝杠","aliases":["浙江荣泰","云母材料","狄兹精密","微型丝杠","人形机器人执行器","人形机器人丝杠","行星滚柱丝杠","云母绝缘"]},"eaglerise electric & electronic (china) co., ltd.":{"tracks":["grid_aidc_power","solar_wind_hydrogen"],"niche":"光伏储能变压器 · AIDC电源","aliases":["AIDC电源","800V固态变压器","移相变压器","光伏变压器","伊戈尔"]},"inventisbio co., limited - b":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"乳腺癌SERD与自免TYK2小分子","aliases":["18A","口服SERD","TYK2","银屑病","贝福替尼"]},"kunlun new energy materials technology (yichang) co., ltd.":{"tracks":["battery_materials"],"niche":"锂电池电解液核心供应商","aliases":["电解液","锂电材料","储能电解液","固态电解质","昆仑新材"]},"qdama international holding ltd.":{"tracks":["ecommerce_retail"],"niche":"社区生鲜日清连锁零售龙头","aliases":["社区生鲜","生鲜连锁","不卖隔夜肉","线下商超","钱大妈"]},"red avenue new materials group co., ltd.":{"tracks":["semi_fab_equip_mat","chem_new_materials"],"niche":"半导体光刻胶 · 特种橡胶助剂","aliases":["光刻胶","KrF光刻胶","ArF光刻胶","电子材料","彤程新材"]},"ssi new material (zhenjiang) co., ltd.":{"tracks":["consumer_elec_supply","chem_new_materials"],"niche":"声学增强材料第一 · 电子胶","aliases":["声学材料","N'BASS","电子陶瓷","电子胶","光伏银浆"]},"tyligand bioscience ltd. - b":{"tracks":["biotech_oncology"],"niche":"KRAS G12D与ADC肿瘤药","aliases":["18A","KRAS G12D","TSN1611","ADC","肿瘤小分子"]},"zhuhai kingsware artificial intelligence co., ltd.":{"tracks":["ai_enterprise_agent","cloud_data_cybersec"],"niche":"企业级AI数字员工(RPA+Agent)龙头","aliases":["金智维","Kingsware","RPA","AI数字员工","企业智能体","18C","AI Agent","流程自动化"],"aiFacets":["ent_agent"]},"junlebao dairy group co., ltd.":{"tracks":["food_bev_agri"],"niche":"大型常温低温乳品与婴配奶粉","aliases":["乳制品","低温酸奶","婴幼儿配方奶粉","悦鲜活","简醇"]},"panacro (hangzhou) pharmaceutical consulting co., ltd.":{"tracks":["cxo_lifesci_ai"],"niche":"临床研究CRO医药研发外包","aliases":["临床CRO","SMO","医药外包","临床试验服务","博纳西亚"]},"direct drive tech limited":{"tracks":["humanoid_service_robot","ind_robot_automation"],"niche":"去减速器直驱动力模组与轮足机器人","aliases":["本末动力","Direct Drive","直驱关节模组","刑天轮足机器人","具身关节","直驱电机","关节模组","轮足机器人"]},"skg health technologies co., ltd.":{"tracks":["beauty_personal_home","smart_terminal_iot"],"niche":"便携智能可穿戴按摩仪龙头","aliases":["智能按摩仪","可穿戴健康","个护小家电","颈椎按摩仪","SKG"]},"shenzhen immunofoco biotechnology co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"实体瘤CLDN18.2 CAR-T","aliases":["18A","CAR-T","实体瘤细胞治疗","CLDN18.2","易慕峰"]},"tianjin chenxing technology co., ltd. (formerly known as tianjin atomrobot co., ltd.)":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"并联工业机器人与高速分拣线","aliases":["并联机器人","Delta机器人","阿童木机器人","高速分拣","具身智能"]},"hunan yuneng new energy battery material co., ltd.":{"tracks":["battery_materials"],"niche":"磷酸铁锂正极材料全球龙头","aliases":["磷酸铁锂","LFP","正极材料","磷酸锰铁锂","湖南裕能"]},"shenzhen woke technology co., ltd":{"tracks":["ecommerce_retail"],"niche":"东南亚3C小家电B2B2C跨境","aliases":["东南亚跨境电商","B2B出海","WOOK","印尼零售","3C小家电"]},"hunan junxin environmental protection co., ltd.":{"tracks":["energy_utilities_env"],"niche":"垃圾焚烧发电与固废环保运营","aliases":["垃圾焚烧","固废处理","绿色电力","中亚出海环保","军信环保"]},"suzhou zelgen biopharmaceuticals co., ltd.":{"tracks":["biotech_oncology"],"niche":"肝癌多纳非尼与DLL3三抗","aliases":["多纳非尼","DLL3三抗","ZG006","双抗","泽璟制药"]},"hangzhou ciec group co., ltd.":{"tracks":["logistics_supply_chain","metals_mining"],"niche":"大宗商品产业供应链与贸易","aliases":["大宗商品贸易","黑色金属","化工供应链","期现结合","热联集团"]},"ever glory united holdings limited":{"tracks":["property_construction"],"niche":"新加坡综合机电消防M&E工程","aliases":["机电工程","M&E","ACMV","新加坡建筑","消防工程"]},"relyez energy storage technology co., ltd.":{"tracks":["battery_ess"],"niche":"大型及工商业液冷储能系统集成","aliases":["储能集成","大储","工商业储能","液冷储能","远信储能"]},"suzhou genhouse bio co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"KRAS与PRMT5合成致死肿瘤药","aliases":["18A","KRAS","SHP2","PRMT5","合成致死"]},"zhejiang energy marine environmental technology co., ltd":{"tracks":["energy_utilities_env","heavy_equip_aerospace"],"niche":"船舶尾气脱硫塔与绿色航运装备","aliases":["船舶脱硫塔","EGCS","绿色航运","甲醇燃料系统","浙能迈领"]},"sichuan biokin pharmaceutical co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"EGFR×HER3双抗ADC出海龙头","aliases":["18A","双抗ADC","BL-B01D1","EGFR/HER3","百利天恒"]},"hangzhou yodosmart automotive technology co., ltd.":{"tracks":["auto_cockpit_parts","smart_terminal_iot"],"niche":"车载智能网联终端eCall与域控","aliases":["车联网","T-BOX","eCall","车载通信","云动智能"]},"beijing eswin computing technology co., ltd.":{"tracks":["ai_compute_chips","storage_mcu_soc"],"niche":"RISC-V智能计算SoC与人机交互芯片","aliases":["奕斯伟计算","ESWIN","RISC-V第一股","AI计算芯片","多媒体SoC","车规芯片","RISC-V","AI SoC"]},"luxvisions innovation technology corp. limited":{"tracks":["consumer_elec_supply"],"niche":"立讯系苹果摄像头模组龙头","aliases":["果链","摄像头模组","CCM","立讯系","光学模组"]},"cosmoplat iot technology co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"海尔工业互联网大模型与数据智能","aliases":["卡奥斯","COSMOPlat","天智工业大模型","工业互联网","海尔系","双跨平台","天智大模型","灯塔工厂"],"aiFacets":["ai_industrial","ent_agent"]},"harbin yuyantang traditional chinese medicine outpatient group co., ltd.":{"tracks":["med_service_digital"],"niche":"连锁中医门诊与中医诊疗服务","aliases":["中医连锁","中医门诊","民营医疗","誉研堂","中医诊疗"]},"yuen kee food group co., ltd.":{"tracks":["tea_catering","food_bev_agri"],"niche":"袁记云饺鲜饺连锁餐饮龙头","aliases":["袁记云饺","连锁餐饮","鲜饺","加盟连锁","快餐小吃"]},"changzhou xingyu automotive lighting systems co., ltd.":{"tracks":["auto_cockpit_parts"],"niche":"智能ADB/DLP汽车车灯自主龙头","aliases":["汽车车灯","ADB车灯","DLP大灯","汽车电子","星宇股份"]},"hand enterprise solutions co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"得·灵AI应用与灵猿企业AutoAgent","aliases":["汉得信息","HAND","得灵AI","灵猿中台","AutoAgent","ChatBI","ERP实施","企业数字化"],"aiFacets":["ent_agent","ai_industrial"]},"shenzhen yueshi holding co., ltd. (formerly known as shenzhen yueshi digital intelligence co., ltd.)":{"tracks":["ecommerce_retail","logistics_supply_chain"],"niche":"农产品冷链B2B与智慧冷链SaaS","aliases":["冷链供应链","冻品B2B","冷链SaaS","WMS","前海粤十"]},"giantec semiconductor corporation":{"tracks":["storage_mcu_soc","ai_compute_chips"],"niche":"EEPROM与AI DDR5 SPD","aliases":["DDR5 SPD","EEPROM","内存接口","AI服务器存储","聚辰股份"]},"ningbo deye technology corporation":{"tracks":["battery_ess","solar_wind_hydrogen"],"niche":"全球户储逆变器与微逆龙头","aliases":["户储逆变器","微型逆变器","储能PCS","光储一体","德业股份"]},"standard robots (wuxi) co., ltd.":{"tracks":["ind_robot_automation"],"niche":"工业AMR移动机器人与具身厂内物流","aliases":["斯坦德机器人","Standard Robots","工业AMR","厂内物流","具身智能","AMR","工业移动机器人","半导体AMR"]},"guangzhou novaken pharm co., ltd. - b":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"可溶性微针贴剂与复杂改良制剂","aliases":["18A","微针贴剂","改良型新药","鼻腔吸入","经皮递送"]},"primegenx therapeutics co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"皮炎外用JAK抑制剂创新药","aliases":["18A","外用JAK","特应性皮炎","普美昔替尼","自免创新药"]},"zhongan information technology (shenzhen) co., ltd.":{"tracks":["ai_enterprise_agent","enterprise_saas_ind_sw","fin_fintech"],"niche":"XK-QianAI底座与企业智能营销运管","aliases":["众安信科","ZhongAn Tech","XK-QianAI","智慧营销","智慧运管","企业AI","保险科技","金融IT"],"aiFacets":["ent_agent","ai_mkt_ecom"]},"guangxi baifei dairy co., ltd.":{"tracks":["food_bev_agri"],"niche":"水牛奶特色常温低温乳制品","aliases":["水牛奶","乳制品","特色乳品","低温奶","百菲乳业"]},"leadrive technology (shanghai) co., ltd.":{"tracks":["auto_cockpit_parts","analog_power_sensor"],"niche":"车规碳化硅SiC功率模块与电驱","aliases":["碳化硅","SiC功率模块","电驱电控","MCU","臻驱科技"]},"shanghai shengsheng pharmaceutical cold chain technology co., ltd.":{"tracks":["logistics_supply_chain","cxo_lifesci_ai"],"niche":"生物医药临床样本温控冷链物流","aliases":["医药冷链","临床样本物流","温控供应链","细胞治疗冷链","生生冷链"]},"guangdong topstar technology co., ltd.":{"tracks":["ind_robot_automation","precision_cnc_laser"],"niche":"工业机器人 · 注塑机与五轴机床","aliases":["工业机器人","五轴数控机床","工业母机","注塑机","拓斯达"]},"silicon magic semiconductor technology (hangzhou) co., ltd.":{"tracks":["analog_power_sensor"],"niche":"全球OLED显示与手机PMIC芯片","aliases":["PMIC","电源管理芯片","OLED显示PMIC","功率半导体","芯迈半导体"]},"aulton new energy co., ltd.":{"tracks":["battery_ess","energy_utilities_env"],"niche":"新能源汽车共享换电网络运营","aliases":["汽车换电","换电站","电池银行","充换电网络","奥动新能源"]},"jpj (tcm) limited":{"tracks":["pharma_specialty_tcm","med_service_digital"],"niche":"香港品牌中成药保济丸与诊所","aliases":["保济丸","中成药","天喜丸","中医诊所","浓缩中药"]},"immvira bioscience inc. - b":{"tracks":["biotech_oncology"],"niche":"HSV-1溶瘤病毒与工程化外泌体","aliases":["18A","溶瘤病毒","T3011","外泌体","肿瘤免疫"]},"yonyou network technology co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"YonGPT企业大模型与智友多智能体","aliases":["用友网络","Yonyou","YonGPT","智友Agent","用友BIP","ERP龙头","ERP","企业AI"],"aiFacets":["ent_agent"]},"jinan janbon metallic materials co., ltd. (formerly known as janbon materials co., ltd.)":{"tracks":["solar_wind_hydrogen","chem_new_materials"],"niche":"TOPCon/xBC光伏银粉供应商","aliases":["光伏银粉","光伏银浆","xBC电池","TOPCon","电子粉体"]},"shenzhen vergiga semiconductor co., ltd.":{"tracks":["analog_power_sensor"],"niche":"全系列MOSFET/SiC功率器件","aliases":["MOSFET","功率半导体","SiC","GaN","威兆半导体"]},"hangzhou boco electronics co., ltd.":{"tracks":["grid_aidc_power","battery_ess"],"niche":"AI算力服务器液冷电源与储能PCS","aliases":["杭州铂科","BOCO","液冷电源","AI服务器电源","AIDC供电","AIDC电源","储能PCS"]},"xtx technology inc.":{"tracks":["storage_mcu_soc"],"niche":"NOR/SLC NAND存储芯片","aliases":["NOR Flash","SLC NAND","存储芯片","代码闪存","芯天下"]},"ziyond pharmaceutical co., ltd.":{"tracks":["pharma_specialty_tcm"],"niche":"皮肤科与肾病特色专科制药","aliases":["皮肤用药","肾病用药","专科制药","丽芙","知原药业"]},"ming yu pharmaceutical limited - b":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"TROP-2 ADC与双抗创新药","aliases":["18A","ADC","TROP-2","双抗","自免创新药"]},"poco holding co., ltd.":{"tracks":["pcb_server_hw","chem_new_materials","grid_aidc_power"],"niche":"合金软磁粉芯 · AI GPU芯片电感龙头","aliases":["铂科新材","POCO","AI芯片电感","TLVR电感","GPU供电电感","软磁粉芯","芯片电感","AI算力电感"]},"guangzhou shiyuan electronic technology company limited":{"tracks":["consumer_elec_supply","smart_terminal_iot","ai_vertical_scene"],"niche":"希沃AI教学大模型与MAXHUB智能终端","aliases":["视源股份","希沃seewo","希沃教学大模型","MAXHUB","AI教育硬件","液晶主控板","教育平板","具身智能"],"aiFacets":["ai_social_edu"]},"hubei dinglong co., ltd.":{"tracks":["semi_fab_equip_mat","consumer_elec_supply"],"niche":"半导体CMP抛光垫/光刻胶","aliases":["CMP抛光垫","抛光液","KrF/ArF光刻胶","柔性显示PI","鼎龙股份"]},"new shicoh motor co., ltd.":{"tracks":["consumer_elec_supply"],"niche":"手机摄像头音圈马达VCM器件","aliases":["VCM","音圈马达","光学防抖OIS","摄像头部件","新思考电机"]},"shenzhen forms syntron information co., ltd.":{"tracks":["cloud_data_cybersec","fin_fintech"],"niche":"银行IT与数字货币桥跨境系统","aliases":["银行IT","数字人民币","mBridge","跨境支付","稳定币Web3"]},"hosin global electronics co., ltd.":{"tracks":["storage_mcu_soc","pcb_server_hw"],"niche":"AI/企业级SSD主控芯片与独立存储商","aliases":["宏芯宇","HOSIN","存储主控芯片","企业级SSD","eMMC/UFS","AI存储","存储主控","SSD"]},"jingze biopharmaceutical (hefei) co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"辅助生殖促卵泡素与眼科抗VEGF","aliases":["18A","辅助生殖","促卵泡激素","眼科抗VEGF","景泽生物"]},"shenzhen kinwong electronic co., ltd.":{"tracks":["pcb_server_hw","auto_cockpit_parts","optical_comm"],"niche":"车规PCB龙头 · AI算力与光模块PCB","aliases":["景旺电子","Kinwong","汽车PCB","AI服务器PCB","光模块PCB","800G光模块PCB","液冷FPC"]},"leading interconnect semiconductor technology (shenzhen) co., ltd.":{"tracks":["semi_fab_equip_mat","pcb_server_hw"],"niche":"臻鼎旗下AI芯片ABF/FCBGA封装载板","aliases":["礼鼎半导体","臻鼎科技","ABF载板","FCBGA","AI芯片先进封装载板","IC载板","先进封装","臻鼎系"]},"autel intelligent technology corp., ltd.":{"tracks":["auto_cockpit_parts","battery_ess","humanoid_service_robot"],"niche":"AI车辆诊断 · 海外充电桩与具身巡检","aliases":["道通科技","Autel","AI Voice Agent","欧美充电桩","空地一体巡检机器人","汽车诊断","海外充电桩","AI巡检机器人"],"aiFacets":["ai_industrial"]},"avatr technology (chongqing) company limited":{"tracks":["ev_oem_vehicles"],"niche":"长安华为宁德时代赋能新能源车","aliases":["新能源汽车","整车OEM","华为HI模式","增程纯电","阿维塔"]},"beijing siliconflow technology co., ltd. - p":{"tracks":["ai_foundation_llm","cloud_data_cybersec"],"niche":"开放Token推理引擎与MaaS平台(18C)","aliases":["硅基流动","SiliconFlow","SiliconCloud","Token工厂","MaaS","AI推理引擎","18C","大模型推理"],"aiFacets":["llm_infra"]},"chengdu olymvax biopharmaceuticals inc.":{"tracks":["biotech_metabolic_cgt","pharma_specialty_tcm"],"niche":"成人破伤风与超级细菌创新疫苗","aliases":["破伤风疫苗","金葡菌疫苗","超级细菌疫苗","成人疫苗","欧林生物"]},"coree company limited":{"tracks":["med_service_digital","food_bev_agri"],"niche":"儿科医药与妈咪爱益生菌推广商","aliases":["妈咪爱","易坦静","儿科医药","益生菌","院外医药分销"]},"guangzhou haote energy saving technology co., ltd.":{"tracks":["grid_aidc_power","energy_utilities_env"],"niche":"数据中心冷板液冷与能效管理","aliases":["数据中心液冷","冷板液冷","IDC温控","AI能源管理","豪特节能"]},"hiseas international tourism group":{"tracks":["travel_hotel_mobility"],"niche":"跨境出入境旅游目的地综合管理","aliases":["出境游","入境游","目的地管理DMC","国际旅行社","远海国旅"]},"jiangsu jasung intelligent industrial technology co., ltd.":{"tracks":["heavy_equip_aerospace","ind_robot_automation"],"niche":"矿山港口永磁直驱电动滚筒装备","aliases":["永磁滚筒","永磁直驱","矿山输送装备","工业电机","嘉轩智能"]},"joint stock company national company kazakhstan temir zholy":{"tracks":["logistics_supply_chain"],"niche":"哈萨克斯坦国家铁路货运干线","aliases":["中欧班列","铁路货运","哈萨克斯坦国铁","跨境铁路","KTZ"]},"lontium semiconductor corporation":{"tracks":["ai_compute_chips","auto_cockpit_parts"],"niche":"高速视频桥接与25G车载SerDes","aliases":["SerDes","车载SerDes","高清桥接芯片","PCIe/CXL","龙迅股份"]},"shandong huanneng design institute company limited":{"tracks":["energy_utilities_env","property_construction"],"niche":"电力能源与环保市政工程设计院","aliases":["工程设计","供热设计","电力市政","新能源设计院","环能设计院"]},"shanghai synyi intelligent technology co., ltd. (formerly known as shanghai syny":{"tracks":["ai_pharma_health","med_service_digital"],"niche":"医疗大模型与医院智能决策平台(18C)","aliases":["森亿智能","森亿智慧","Synyi","医疗大模型","AI辅助诊疗","智慧医院","18C","医疗AI"],"aiFacets":["ai_med","llm_infra"]},"t-all inspection group co., ltd.":{"tracks":["digital_mkt_biz_svc","energy_utilities_env"],"niche":"油气能源与工业无损检测认证","aliases":["第三方检测","TIC","油田检测","无损检测","通奥检测"]},"wubo technology co., ltd.":{"tracks":["logistics_supply_chain"],"niche":"大宗钢铁工业互联网数字货运","aliases":["网络货运","大宗物流","钢铁供应链","数字货运","物泊科技"]},"beijing shengjing wanglian science and technology service co., ltd.":{"tracks":["digital_mkt_biz_svc","fin_fintech"],"niche":"科创企业孵化赋能与母基金管理","aliases":["科创服务","企业咨询","私募母基金","产业孵化","盛景网联"]},"linktel technologies co., ltd.":{"tracks":["optical_comm"],"niche":"800G/1.6T数通光模块核心供应商","aliases":["联特科技","Linktel","800G光模块","1.6T","硅光","光通信","光模块","800G"]},"shengwei times technology co., ltd.":{"tracks":["travel_hotel_mobility"],"niche":"城际客运与定制网约出行SaaS","aliases":["客运联网售票","城际网约车","出行SaaS","智慧交通","盛威时代"]},"yangtuo holdings inc.":{"tracks":["ecommerce_retail","beauty_personal_home"],"niche":"跨境美妆母婴潮牌孵化与电商","aliases":["跨境电商","品牌孵化","美妆个护出海","社交电商","洋葱集团"]},"allystar technology (shenzhen) co., ltd.":{"tracks":["storage_mcu_soc","adas_lidar_driving"],"niche":"北斗高精度定位导航基带芯片","aliases":["北斗芯片","GNSS定位","高精度导航","车规定位","华大北斗"]},"dyness digital energy technology co., ltd.":{"tracks":["battery_ess"],"niche":"海外户用及工商业分布式储能","aliases":["户用储能","工商业储能","储能电池","海外光储","大秦数能"]},"fosun adgenvax (chengdu) biopharmaceutical co., ltd.":{"tracks":["biotech_metabolic_cgt","pharma_specialty_tcm"],"niche":"复星旗下13价肺炎与狂犬疫苗","aliases":["人用疫苗","PCV13","13价肺炎疫苗","狂犬疫苗","复星医药系"]},"shanghai union technology corporation":{"tracks":["precision_cnc_laser"],"niche":"工业级SLA光固化3D打印设备","aliases":["3D打印","增材制造","SLA光固化","工业级打印","联泰科技"]},"shenzhen megmeet electrical co., ltd.":{"tracks":["grid_aidc_power","auto_cockpit_parts","ind_robot_automation"],"niche":"英伟达AIDC 800V HVDC电源核心商","aliases":["麦格米特","Megmeet","AI服务器电源","800V HVDC","PSU","英伟达电源","HVDC","电驱电控"]},"zhejiang new sorl auto parts co., ltd.":{"tracks":["ecommerce_retail","auto_cockpit_parts"],"niche":"商用车汽配供应链B2B流通平台","aliases":["商用车汽配","汽车后市场","汽配B2B","重卡配件","新瑞立"]},"consumer solutions worldwide (csw), (cayman) limited":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"北美出口装饰园艺花盆制造龙头","aliases":["园艺花盆","户外家居","北美出口ODM","装饰园艺","环球园艺"]},"hangzhou lygo technology co., ltd.":{"tracks":["digital_mkt_biz_svc","ai_enterprise_agent"],"niche":"灵工打卡/青团社 · 小灵AI用工智能体","aliases":["杭州灵卡","青团社","灵工打卡","小灵AI","AI招聘排班","灵活用工","兼职招聘","AI Agent就业"],"aiFacets":["ent_agent"]},"neurogen pharma limited":{"tracks":["pharma_specialty_tcm"],"niche":"中枢神经CNS与疼痛过敏专科药","aliases":["CNS神经科","疼痛管理","过敏药物","UCB资产收购","神基制药"]},"winhealth international holding group company limited":{"tracks":["pharma_specialty_tcm","med_service_digital"],"niche":"肾病血液罕见病药商业化CSO","aliases":["医药CSO","License-in","罕见病药物","肾病血液","维健国际"]},"epimab biotherapeutics inc. - b":{"tracks":["biotech_oncology"],"niche":"FIT-Ig双抗平台与TCE免疫管线","aliases":["18A","双抗","FIT-Ig","TCE双抗","岸迈生物"]},"jiiov technology (tianjin) co., ltd.":{"tracks":["analog_power_sensor","consumer_elec_supply"],"niche":"手机屏下光学与超声波指纹芯片","aliases":["指纹识别芯片","超声波指纹","屏下光学指纹","传感器芯片","极豪科技"]},"zixun technology (fujian) co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_vertical_scene","ecommerce_retail"],"niche":"紫鸟浏览器 · LinkFox跨境AI工具","aliases":["紫讯技术","紫鸟浏览器","LinkFox","AI跨境选品","AI作图文案","跨境电商SaaS","多店铺管理","亚马逊工具"],"aiFacets":["ai_mkt_ecom"]},"kidswant children products co., ltd.":{"tracks":["ecommerce_retail","beauty_personal_home"],"niche":"母婴新零售龙头 · 收购丝域养发","aliases":["母婴零售","丝域养发","养发护发","连锁零售","孩子王"]},"wuxi dongheng new energy technology co., ltd.":{"tracks":["battery_materials"],"niche":"锂电池碳纳米管导电浆料龙头","aliases":["碳纳米管","CNT导电剂","锂电导电浆料","石墨烯","东恒新能源"]},"ddpai technology co., ltd.":{"tracks":["smart_terminal_iot","auto_cockpit_parts"],"niche":"智能行车记录仪与车载视觉硬件","aliases":["行车记录仪","车载影像","汽车后装硬件","盯盯拍","DDPai"]},"shanghai yuepu digital intelligence technology co., ltd.":{"tracks":["digital_mkt_biz_svc"],"niche":"社交KOL内容与小红书数字营销","aliases":["社交营销","KOL/MCN","小红书代理","内容营销","悦普数智"]},"taihe music group":{"tracks":["ip_toys_media_gaming"],"niche":"华语音乐版权运营与现场演出","aliases":["音乐版权","现场演出","Livehouse","文娱内容","太合音乐"]},"weichai lovol intelligent agricultural technology co., ltd.":{"tracks":["heavy_equip_aerospace"],"niche":"拖拉机收获机与智慧农机龙头","aliases":["智慧农机","拖拉机","收获机械","农业装备","潍柴雷沃"]},"cspc innovation pharmaceutical co., ltd.":{"tracks":["biotech_oncology","pharma_specialty_tcm"],"niche":"巨石生物ADC与功能性原料","aliases":["ADC","EGFR ADC","mRNA疫苗","巨石生物","新诺威"]},"datastory artificial intelligence technology co., ltd.":{"tracks":["ai_vertical_scene","ai_enterprise_agent","digital_mkt_biz_svc"],"niche":"SocialGPT商业大模型与EnlightAI","aliases":["数说故事","DataStory","SocialGPT","EnlightAI","商业增长智能体","消费大数据","社交大数据","AI营销决策"],"aiFacets":["ai_mkt_ecom","ent_agent"]},"guangzhou zhiyi biotechnology co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"新一代益生菌与活体生物药LBP","aliases":["18A","活体生物药","LBP","肠道微生态","知易生物"]},"shenzhen transsion holdings co., ltd.":{"tracks":["smart_terminal_iot"],"niche":"非洲新兴市场手机与AIoT终端王","aliases":["非洲手机之王","智能手机","AIoT终端","出海品牌","传音控股"]},"banu international holding ltd":{"tracks":["tea_catering"],"niche":"毛肚特色中式高端连锁火锅","aliases":["连锁火锅","巴奴毛肚火锅","中式餐饮","直营连锁","餐饮"]},"beijing rongxin datainfo science and technology co., ltd.":{"tracks":["cloud_data_cybersec","ai_enterprise_agent"],"niche":"多源异构政务交通数据要素与决策AI","aliases":["融信数联","决策智能","数据要素","政务大数据","AI决策","城市大数据","交通大数据","政务数智化"],"aiFacets":["ent_agent","ai_industrial"]},"jiangsu boqian new materials stock co., ltd.":{"tracks":["pcb_server_hw","consumer_elec_supply","solar_wind_hydrogen"],"niche":"AI高容MLCC超细镍粉与铜粉","aliases":["MLCC镍粉","纳米级镍粉","光伏铜粉","电子粉体","博迁新材"]},"juhui food technology co., ltd":{"tracks":["food_bev_agri"],"niche":"B端火锅餐调复合调味料供应商","aliases":["复合调味料","火锅底料","餐饮供应链","B端调味品","聚慧餐调"]},"beijing rc tech co., ltd.":{"tracks":["cloud_data_cybersec","enterprise_saas_ind_sw"],"niche":"即时通讯IM与实时音视频云PaaS","aliases":["融云","IM通信云","RTC音视频","通信PaaS","云中融信"]},"beijing sifang automation co., ltd.":{"tracks":["grid_aidc_power"],"niche":"电网继保 · AIDC固态变压器","aliases":["继电保护","电网自动化","AIDC电源","固态变压器SST","四方股份"]},"growatt technology co., ltd":{"tracks":["battery_ess","solar_wind_hydrogen"],"niche":"全球户储与分布式光伏逆变器","aliases":["光伏逆变器","户用储能","分布式光伏","储能系统","古瑞瓦特"]},"shanghai juncell therapeutics co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"实体瘤TIL细胞免疫治疗创新药","aliases":["18A","TIL细胞治疗","实体瘤免疫","细胞疗法","君赛生物"]},"shenzhen cubenergy co., ltd.":{"tracks":["battery_ess"],"niche":"海外大型及工商业分布式储能","aliases":["分布式储能","工商业储能","储能集成","海外储能","库博能源"]},"zhejiang taotao vehicles co., ltd.":{"tracks":["ev_oem_vehicles","humanoid_service_robot"],"niche":"欧美电动高尔夫车 · 人形机器人","aliases":["电动高尔夫球车","全地形车","人形机器人","K-Bot","涛涛车业"]},"kaifeng millennium city park inc.":{"tracks":["travel_hotel_mobility","ip_toys_media_gaming"],"niche":"宋文化实景文旅景区与演艺运营","aliases":["文旅景区","实景演艺","主题公园","开封清明上河园","旅游"]},"lynk pharmaceuticals co., ltd. - b":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"高选择性JAK1自免与肿瘤小分子","aliases":["18A","JAK1抑制剂","类风湿关节炎","特应性皮炎","凌科药业"]},"ningbo yunsheng co., ltd.":{"tracks":["chem_new_materials","humanoid_service_robot","auto_cockpit_parts"],"niche":"稀土永磁钕铁硼 · 人形电机磁材","aliases":["稀土永磁","钕铁硼","人形机器人磁材","空心杯电机","宁波韵升"]},"triapex laboratories co., ltd.":{"tracks":["cxo_lifesci_ai"],"niche":"创新药非临床安全性评价CRO","aliases":["临床前CRO","安评CRO","毒理药代","新药研发外包","鼎泰药研"]},"unidt co., ltd.":{"tracks":["ai_enterprise_agent","cloud_data_cybersec"],"niche":"独立认知智能算法与工业运营智能体","aliases":["华院计算","UniDT","认知智能","工业智能体","运营决策Agent","工业AI","知识图谱","大模型应用"],"aiFacets":["ent_agent","ai_industrial"]},"visual china group co., ltd.":{"tracks":["ip_toys_media_gaming","ai_multimodal_aigc"],"niche":"正版视觉训练语料底座与AIGC创意生成","aliases":["视觉中国","Visual China","AI训练语料","多模态数据集","3D资产","AIGC版权","视觉版权","图片素材"],"aiFacets":["video_3d_aigc"]},"annto supply chain technology co., ltd.":{"tracks":["logistics_supply_chain"],"niche":"美的系全渠道端到端智慧供应链","aliases":["美的系物流","仓配一体","统仓统配","大件物流","安得智联"]},"miduoduo group inc.":{"tracks":["digital_mkt_biz_svc","ecommerce_retail"],"niche":"出海跨境电商海外数字营销服务","aliases":["出海营销","跨境广告代理","Meta/Google代理","跨境电商服务","米多多"]},"ningbo sanxing medical electric co., ltd.":{"tracks":["grid_aidc_power","med_service_digital"],"niche":"全球智能电表配电 · 连锁康复医院","aliases":["智能电表","出海配电","康复医院","明州医疗","三星医疗"]},"trunk technology (beijing) co., ltd.":{"tracks":["adas_lidar_driving","logistics_supply_chain"],"niche":"港口无人集卡与高速干线L4自动驾驶","aliases":["主线科技","Trunk","AiTrucker","港口无人驾驶","干线无人重卡","L4自动驾驶","无人重卡","智慧港口"],"aiFacets":["ai_industrial"]},"yantai lannacheng biotechnology co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"东诚分拆诊疗一体化核药RDC","aliases":["18A","核药","RDC","镥177","诊疗一体化"]},"anhui huachuang new materials co., ltd.":{"tracks":["battery_materials"],"niche":"华友系高性能锂电电解铜箔","aliases":["锂电铜箔","极薄电解铜箔","华友控股","动力电池材料","华创新材"]},"audiowell electronics (guangdong) co., ltd.":{"tracks":["analog_power_sensor","grid_aidc_power","humanoid_service_robot"],"niche":"超声波传感器 · AI液冷与触觉","aliases":["超声波传感器","AI液冷泵","液冷流量传感","机器人触觉","奥迪威"]},"fujian senda electric co., ltd.":{"tracks":["grid_aidc_power"],"niche":"数据中心智能母线与高低压配电","aliases":["数据中心配电","智能母线","高低压开关柜","电网配电","森达电气"]},"pplabs technology limited":{"tracks":["ai_foundation_llm","cloud_data_cybersec"],"niche":"PPIO分布式AI算力云与大模型推理","aliases":["派想未来","PPLabs","PPIO","派欧云","AI算力调度","边缘云推理","Token","边缘云"],"aiFacets":["llm_infra"]},"shenzhen fengyi technology group co., ltd.":{"tracks":["logistics_supply_chain","ecommerce_retail"],"niche":"丰巢智能快递柜末端物流服务","aliases":["丰巢智能柜","末端物流","快递柜","社区生活服务","丰宜科技"]},"guangdong toya technology co., ltd.":{"tracks":["consumer_elec_supply","pcb_server_hw"],"niche":"超微细极细同轴线材与AI高速线","aliases":["超微细线缆","精密导体","机器人线束","算力中心线材","同亚科技"]},"chaozhou three-circle (group) co., ltd.":{"tracks":["consumer_elec_supply","optical_comm","solar_wind_hydrogen"],"niche":"MLCC · 光通信插芯与SOFC","aliases":["MLCC","陶瓷插芯","光通信器件","SOFC燃料电池","三环集团"]},"ganzhou hemay pharmaceutical co., ltd. - b":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"银屑病PDE4莫米司特与肿瘤小分子","aliases":["18A","PDE4抑制剂","莫米司特","银屑病","和美药业"]},"guangdong true health medical technology development co., ltd. - b":{"tracks":["medtech_ivd"],"niche":"经皮穿刺导航定位手术机器人","aliases":["18A","手术机器人","穿刺导航机器人","肿瘤微创介入","真健康"]},"hangzhou highlightll pharmaceutical co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"自免TYK2/JAK1与神经炎症新药","aliases":["18A","TYK2/JAK1","TLL-018","神经炎症","高光制药"]},"qunce technology co., ltd.":{"tracks":["semi_fab_equip_mat","pcb_server_hw"],"niche":"欣兴系AI算力FCBGA/FCCSP封装载板","aliases":["群策科技","欣兴电子","FCBGA","ABF载板","HPC载板","IC载板","FCCSP"]},"glb intelligent power technologies co., ltd.":{"tracks":["auto_cockpit_parts"],"niche":"新能源车多合一智能电驱系统","aliases":["电驱总成","多合一电驱","扁线电机","新能源汽车三电","格雷博"]},"basic semiconductor co., ltd.":{"tracks":["analog_power_sensor"],"niche":"车规级碳化硅SiC功率芯片模块","aliases":["碳化硅","SiC MOSFET","车规功率芯片","第三代半导体","基本半导体"]},"fjd inc.":{"tracks":["ind_robot_automation","heavy_equip_aerospace"],"niche":"大疆系农机自动驾驶 · 3D测绘与割草机器人","aliases":["丰疆智能","FJDynamics","FJD","农机自动驾驶","3D激光扫描","割草机器人","智慧农业","建筑机器人"],"aiFacets":["ai_industrial"]},"qst information technology limited":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"出口退税大模型与税小萌AI数字人","aliases":["擎天全税通","QST","税小萌","出口退税大模型","跨境财税SaaS","出口退税","外贸数字化","税务软件"],"aiFacets":["ent_agent","voice_avatar"]},"shenzhen cva innovation co., ltd.":{"tracks":["storage_mcu_soc","auto_cockpit_parts"],"niche":"车规级MCU与智能座舱触控芯片","aliases":["车规MCU","智能触控","离手检测HOD","汽车芯片","曦华科技"]},"wus printed circuit (kunshan) co., ltd.":{"tracks":["pcb_server_hw","optical_comm"],"niche":"AI超节点服务器与800G/1.6T交换机PCB","aliases":["沪士电子","沪电股份","WUS","AI服务器PCB","交换机PCB","1.6T光模块PCB","1.6T交换机","224G高速板"]},"guangdong dtech technology co., ltd.":{"tracks":["pcb_server_hw","precision_cnc_laser"],"niche":"全球PCB微型钻针龙头 · AI涂层","aliases":["PCB钻针","AI PCB耗材","微型刀具","M9高硬板钻针","鼎泰高科"]},"anker innovations technology co., ltd.":{"tracks":["smart_terminal_iot","battery_ess"],"niche":"出海3C充电 · 阳台户储SOLIX","aliases":["Anker","Anker SOLIX","阳台储能","氮化镓快充","安克创新"]},"fubei (shanghai) co., ltd.":{"tracks":["food_bev_agri"],"niche":"国产宠物主粮ODM与比乐品牌","aliases":["宠物食品","宠物主粮","猫粮狗粮ODM","比乐","福贝宠物"]},"intellective biologics (suzhou) co., ltd.":{"tracks":["cxo_lifesci_ai"],"niche":"大分子单抗与ADC生物药CDMO","aliases":["CDMO","大分子CDMO","ADC外包","生物药代工","智享生物"]},"chengdu crp robot technology co., ltd.":{"tracks":["ind_robot_automation"],"niche":"工业焊接六轴及协作机器人本体","aliases":["工业机器人","焊接机器人","协作机器人","六轴机器人","卡诺普"]},"dst sustainable technology (shenzhen) co., ltd.":{"tracks":["logistics_supply_chain","travel_hotel_mobility"],"niche":"新能源城配物流车队运营租赁","aliases":["新能源物流车","车队运营","城配运力","商用车租赁","地上铁"]},"genuine biotech limited - b":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"抗病毒阿兹夫定与肿瘤创新药","aliases":["18A","阿兹夫定","抗病毒","HIV/新冠","真实生物"]},"guangzhou eholly intelligent equipment co., ltd.":{"tracks":["precision_cnc_laser","ind_robot_automation"],"niche":"锂电AI机器视觉检测与涂布辊压装备","aliases":["易鸿智能","EHolly","锂电视觉检测","机器视觉AI","辊压分切","锂电设备","机器视觉","AOI检测"],"aiFacets":["ai_industrial"]},"jiangsu bbl home technology company limited":{"tracks":["beauty_personal_home"],"niche":"北美出口PVC及新型木地板龙头","aliases":["PVC地板","SPC地板","家居建材","北美出口ODM","贝尔家居"]},"leo group co., ltd.":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene","grid_aidc_power"],"niche":"CubSwarm营销智能体 · 工业与液冷泵","aliases":["利欧集团","利欧数字","CubSwarm","LEO AIAD","AI营销","液冷泵","数字营销","AIGC广告"],"aiFacets":["ai_mkt_ecom"]},"megatronix inc.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"汽车智能座舱与舱驾融合域控OS","aliases":["镁佳科技","Megatronix","智能座舱","舱驾融合","汽车OS","舱驾一体","域控制器"]},"shanghai gona semiconductor technology co., ltd.":{"tracks":["semi_fab_equip_mat","ind_robot_automation"],"niche":"前道晶圆搬运EFEM与AMHS系统","aliases":["晶圆搬运","EFEM","AMHS","半导体设备","果纳半导体"]},"shenzhen longsys electronics co., ltd.":{"tracks":["storage_mcu_soc","pcb_server_hw"],"niche":"企业级eSSD与AI服务器独立存储龙头","aliases":["江波龙","Longsys","企业级SSD","AI服务器存储","Lexar雷克沙","CXL内存","NAND Flash"]},"union semiconductor (hefei) co., ltd.":{"tracks":["semi_fab_equip_mat","storage_mcu_soc"],"niche":"显示驱动DDIC金凸块先进封测","aliases":["DDIC封测","OSAT","金凸块","先进封装","新汇成"]},"wuxi autolink intelligence tech co., ltd.":{"tracks":["auto_cockpit_parts"],"niche":"高通骁龙智能座舱与舱驾域控","aliases":["智能座舱","舱驾融合","高通8155/8775","域控制器","车联天下"]},"zhejiang china commodities city group co., ltd.":{"tracks":["ecommerce_retail","fin_fintech"],"niche":"义乌小商品枢纽 · 跨境电商支付","aliases":["义乌小商品城","Chinagoods","YiwuPay","跨境支付","外贸B2B"]},"zhejiang laifual drive co., ltd.":{"tracks":["humanoid_service_robot","ind_robot_automation"],"niche":"人形及工业机器人精密谐波减速器龙头","aliases":["来福谐波","Laifual","谐波减速器","关节模组","人形机器人传动","人形机器人关节","精密传动","机械臂"]},"zhejiang zentel memory technology co. ltd":{"tracks":["storage_mcu_soc"],"niche":"利基型DRAM存储芯片设计与模组","aliases":["DRAM","利基型存储","AI存算一体","内存芯片","力积存储"]},"zhizu iot technology group co., ltd.":{"tracks":["battery_ess","travel_hotel_mobility"],"niche":"两轮电动车智能换电网络平台","aliases":["两轮车换电","智能换电柜","即时配送运力","物联网电池","智租换电"]},"jiangsu zeron automobile technology company limited":{"tracks":["ev_oem_vehicles","adas_lidar_driving"],"niche":"正向研发智能驾驶新能源重卡","aliases":["新能源重卡","智能重卡","电驱桥","商用车自动驾驶","零一汽车"]},"lupeng pharmaceutical ltd. - b":{"tracks":["biotech_oncology"],"niche":"全球首款四代BTK与Bcl-2血液瘤","aliases":["18A","四代BTK","洛布替尼","Bcl-2","血液肿瘤"]},"shanghai keying e-commerce co., ltd.":{"tracks":["ecommerce_retail","digital_mkt_biz_svc"],"niche":"头部快消品牌全渠道电商代运营","aliases":["电商代运营","TP服务商","品牌零售数字化","直播电商","凯诘电商"]},"shanghai seer intelligent technology co., ltd.":{"tracks":["humanoid_service_robot","ind_robot_automation"],"niche":"具身智能机器人大脑SRC控制器龙头(18C)","aliases":["仙工智能","SEER","SRC控制器","机器人大脑","具身智能","AMR","18C","机器人控制器"],"aiFacets":["ai_industrial"]},"shenzhen jiecheng new energy technology co., ltd.":{"tracks":["battery_materials"],"niche":"动力电池梯次利用与湿法回收","aliases":["电池回收","锂电再生","碳酸锂提取","梯次利用","杰成新能源"]},"suzhou calmcar electronics technology co., limited":{"tracks":["adas_lidar_driving"],"niche":"高阶智驾感知与记忆行泊一体方案商","aliases":["天瞳威视","Calmcar","记忆泊车","行泊一体","BEV视觉感知","自动驾驶","智驾感知","NOA"]},"yangzhou nanopore innovative materials technology co., ltd.":{"tracks":["battery_materials"],"niche":"高安全锂电复合铜箔复合铝箔","aliases":["复合集流体","复合铜箔","复合铝箔","固态电池材料","纳力新材料"]},"aier eye hospital group co., ltd.":{"tracks":["med_service_digital"],"niche":"全球最大连锁眼科专科医疗集团","aliases":["眼科医院","连锁专科医疗","屈光手术","视光","爱尔眼科"]},"aiswei technology co., ltd.":{"tracks":["battery_ess","solar_wind_hydrogen"],"niche":"光伏并网逆变器与智慧储能系统","aliases":["光伏逆变器","户用储能","智慧能源AI","光储系统","爱士惟"]},"elpiscience biopharmaceuticals, inc. - b":{"tracks":["biotech_oncology"],"niche":"肿瘤免疫双抗创新药(18A)","aliases":["18A","肿瘤免疫","双抗","OX40","CD39","BiME平台"]},"hanwei electronics group corporation":{"tracks":["analog_power_sensor","humanoid_service_robot"],"niche":"传感器龙头 · 能斯达全身柔性电子皮肤","aliases":["汉威科技","Hanwei","苏州能斯达","电子皮肤","柔性触觉传感器","灵巧手触觉","传感器","具身智能"]},"shanghai simpletouch robot co., ltd. - b":{"tracks":["medtech_ivd"],"niche":"经皮穿刺手术机器人(18A)","aliases":["手术机器人","18A","肺部穿刺","手术导航","医疗器械"]},"sino medical sciences technology inc.":{"tracks":["medtech_ivd"],"niche":"冠脉与神经介入高值耗材","aliases":["高值耗材","心脏支架","神经介入","药物球囊","冠脉介入"]},"zhejiang kingdom new material group co., ltd.":{"tracks":["chem_new_materials","property_construction"],"niche":"高分子石晶环保装饰板材","aliases":["石晶地板","PVC装饰板","高分子材料","绿色建材"]},"freetech (zhejiang) intelligent technology co., ltd.":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"ODIN数智底座与量产ADAS智驾域控龙头","aliases":["福瑞泰克","Freetech","ODIN","行泊一体","ADAS域控","L2+智驾","ADAS","高阶智驾"]},"hla group corp., ltd.":{"tracks":["gold_jewelry_apparel","ecommerce_retail"],"niche":"国民男装与多品牌服饰零售","aliases":["男装","品牌服饰","海澜优选","斯搏兹","全渠道零售"]},"ingenic semiconductor co., ltd.":{"tracks":["storage_mcu_soc","ai_compute_chips"],"niche":"车规存储ISSI与AI视觉芯片","aliases":["ISSI","车规DRAM","SRAM","NOR Flash","AI视觉芯片","MCU"]},"silvercorp metals inc.":{"tracks":["metals_mining"],"niche":"白银铅锌有色金属矿业","aliases":["白银","银矿","铅锌矿","贵金属","有色金属"]},"inner mongolia xingye silver & tin mining co., ltd.":{"tracks":["metals_mining"],"niche":"国内白银锡矿龙头矿企","aliases":["白银","锡矿","锑矿","银漫矿业","有色金属"]},"shanh technology limited":{"tracks":["ecommerce_retail"],"niche":"二手消费电子以旧换新平台","aliases":["二手手机","数码回收","以旧换新","闪回有品","循环零售"]},"yanwen logistics co., ltd.":{"tracks":["logistics_supply_chain"],"niche":"跨境电商直邮小包物流龙头","aliases":["跨境物流","直邮小包","国际专线","跨境电商物流","供应链"]},"zhejiang jinlong electrical machinery stock co., ltd.":{"tracks":["ind_robot_automation","precision_cnc_laser"],"niche":"高效工业电机与电控系统","aliases":["工业电机","永磁同步电机","工控","电控系统","机器人电机"]},"enjoygo technology limited":{"tracks":["travel_hotel_mobility","adas_lidar_driving"],"niche":"上汽系网约车与Robotaxi","aliases":["网约车","Robotaxi","共享出行","自动驾驶","车队运营"]},"guangdong rong tai pharmaceutical co., ltd.":{"tracks":["med_service_digital","ecommerce_retail"],"niche":"院外医药数字营销与流通","aliases":["医药流通","医药电商","B2O","O2O","院外医药"]},"puxiang healthcare holding limited":{"tracks":["med_service_digital"],"niche":"华北医养结合医院连锁","aliases":["民营医院","医养结合","肿瘤康复","专科连锁","中医诊疗"]},"sinocelltech group limited":{"tracks":["pharma_specialty_tcm","biotech_oncology"],"niche":"重组蛋白凝血因子与抗体药","aliases":["重组凝血因子","安佳因","单抗","HPV疫苗","生物药"]},"bethel automotive safety systems co., ltd.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"线控制动与智能底盘龙头","aliases":["线控制动","线控底盘","EMB","EPB","WCBS","ADAS"]},"liuliumei co., ltd. (formerly known as liuliu orchard group co., ltd.)":{"tracks":["food_bev_agri"],"niche":"青梅果类休闲零食龙头","aliases":["休闲零食","青梅","梅冻","果干","新消费食品"]},"nanjing silicon intelligence technology group co., ltd.":{"tracks":["ai_multimodal_aigc","ai_enterprise_agent"],"niche":"DUIX多模态数字人智能体与炎帝大模型","aliases":["硅基智能","DUIX","炎帝大模型","数字人","硅基劳动力","AIGC视频","数字人直播","多模态"],"aiFacets":["voice_avatar","video_3d_aigc"]},"ctg hongkong and macao culture and tourism holding limited":{"tracks":["travel_hotel_mobility"],"niche":"港澳跨境客运酒店与文旅","aliases":["港澳文旅","跨境客运","酒店","景区","中旅集团"]},"lingong heavy machinery co., ltd":{"tracks":["heavy_equip_aerospace"],"niche":"矿用宽体自卸车与高机龙头","aliases":["工程机械","矿山机械","高空作业平台","电动矿卡","重工"]},"lingyi itech (guangdong) company":{"tracks":["consumer_elec_supply","humanoid_service_robot","pcb_server_hw"],"niche":"果链精密结构件 · 具身机器人组装与散热","aliases":["领益智造","Lingyi","果链","人形机器人代工","灵巧手结构件","AI手机散热","精密结构件","具身智能"]},"shanghai guan an information technology co., ltd.":{"tracks":["cloud_data_cybersec"],"niche":"AI数据安全与网络安全方案","aliases":["网络安全","数据安全","工控安全","大数据安全","信创"]},"shanghai keliang information technology co., ltd.":{"tracks":["enterprise_saas_ind_sw","grid_aidc_power"],"niche":"新型电力HIL仿真工业软件","aliases":["工业软件","仿真测试","HIL","数字能源","新型电力系统"]},"tage idriver technology co., ltd.":{"tracks":["adas_lidar_driving","heavy_equip_aerospace"],"niche":"矿山无人驾驶系统与露天矿车无人运营","aliases":["踏歌智行","Tage iDriver","矿山无人驾驶","无人矿卡","智慧矿山","矿区无人驾驶","自动驾驶","特种智驾"],"aiFacets":["ai_industrial"]},"suzhou dongshan precision manufacturing co., ltd.":{"tracks":["pcb_server_hw","optical_comm","consumer_elec_supply"],"niche":"FPC/PCB龙头 · 收购索尔思光模块光芯片","aliases":["东山精密","DSBJ","索尔思光电","Source Photonics","光芯片","光模块","EML","果链"]},"xiaoe inc.":{"tracks":["enterprise_saas_ind_sw","ecommerce_retail"],"niche":"私域电商运营与知识SaaS","aliases":["SaaS","私域运营","去中心化电商","CRM","知识付费"]},"brightgene bio-medical technology co., ltd.":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"特色制剂·BGM0504减重药","aliases":["GLP-1","BGM0504","减重","特色原料药","吸入制剂","多肽"]},"guangdong jinsheng new energy co., ltd.":{"tracks":["battery_materials"],"niche":"退役锂电池再生利用龙头","aliases":["锂电回收","电池循环利用","碳酸锂再生","三元前驱体","梯次利用"]},"zhejiang shimai pharmaceutical co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"T细胞衔接器双抗创新药(18A)","aliases":["18A","双抗","TCE","实体瘤","EGFR","肿瘤免疫"]},"grace fabric technology co., ltd.":{"tracks":["pcb_server_hw","chem_new_materials"],"niche":"AI服务器Low-Dk低介电特种电子布龙头","aliases":["宏和科技","Grace Fabric","低介电电子布","Low-Dk","Low-CTE","AI CCL基材","电子布","低介电玻纤"]},"greensun inc.":{"tracks":["precision_cnc_laser","battery_ess"],"niche":"锂电池切叠一体中段智能装备","aliases":["锂电设备","切叠机","固态电池设备","专机设备","中段装备"]},"guangdong huacheng electric power energy co., ltd.":{"tracks":["grid_aidc_power","property_construction"],"niche":"输配电与新能源电力工程方案","aliases":["配电","电力工程","储能EPC","南方电网","综合能源"]},"shandong ande healthcare apparatus co., ltd.":{"tracks":["medtech_ivd"],"niche":"血管通路与输液微创医用耗材","aliases":["医疗器械","医用耗材","血管通路","PICC","介入治疗"]},"shenzhen adtek technology co., ltd.":{"tracks":["optical_comm"],"niche":"AI智算中心MPO高密度光连接器","aliases":["爱德泰","ADTEK","MPO连接器","光配线","AI数据中心光连接","光连接","MPO","MTP"]},"zhongding intelligent (wuxi) technology co., ltd.":{"tracks":["ind_robot_automation","logistics_supply_chain"],"niche":"新能源锂电智能场内物流集成","aliases":["智能物流","仓储自动化","立库","AGV","诺力股份分拆"]},"adaspace technology co., ltd.":{"tracks":["heavy_equip_aerospace","ai_foundation_llm"],"niche":"商业航天AI智算卫星与星算网络","aliases":["国星宇航","Adaspace","AI卫星","星算计划","太空算力","太空AI","商业航天","卫星"],"aiFacets":["llm_infra","ai_industrial"]},"axbio international limited - b":{"tracks":["medtech_ivd"],"niche":"CMOS芯片基因测序仪(18A)","aliases":["基因测序","IVD","分子诊断","生物芯片","18A","POCT"]},"guangdong arcair appliance co., ltd":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"出海欧式厨电Ciarra品牌","aliases":["小家电","厨电","出海品牌","跨境电商","Ciarra"]},"shenzhen hosonsoft co., ltd.":{"tracks":["precision_cnc_laser"],"niche":"工业级数字喷墨打印控制系统","aliases":["工业打印","喷墨控制板卡","专机设备","数码印花"]},"ningbo physis technology co., ltd.":{"tracks":["ind_robot_automation","humanoid_service_robot","auto_cockpit_parts"],"niche":"高端伺服驱动与人形空心杯电机","aliases":["伺服系统","空心杯电机","具身智能","人形机器人","电驱","工控"]},"robotechnik intelligent technology co., ltd.":{"tracks":["optical_comm","semi_fab_equip_mat","solar_wind_hydrogen"],"niche":"ficonTEC硅光与CPO耦合封装设备龙头","aliases":["罗博特科","RoboTechnik","ficonTEC","CPO设备","硅光封装测试","光芯片耦合","CPO","硅光"]},"biwin storage technoloy co., ltd.":{"tracks":["storage_mcu_soc","semi_fab_equip_mat","pcb_server_hw"],"niche":"AI端侧嵌入式存储模组与先进封测","aliases":["佰维存储","Biwin","AI手机存储","eSSD","NAND/DRAM","晶圆级先进封测","存储芯片","NAND"]},"hubei dsphos co., ltd.":{"tracks":["chem_new_materials","metals_mining"],"niche":"磷矿采选与磷化工全产业链","aliases":["磷化工","磷矿","磷酸一铵","精细化工","矿业"]},"guolian green technology (wuxi) co., ltd.":{"tracks":["energy_utilities_env","grid_aidc_power"],"niche":"建筑与数据中心智慧能源管理","aliases":["综合能源","节能环保","数据中心节能","智慧能源","低碳改造"]},"hj science co., ltd. - b":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"自免代谢小分子创新药(18A)","aliases":["18A","小分子靶向","自免","代谢","肿瘤"]},"shenzhen everwin precision technology co., ltd.":{"tracks":["consumer_elec_supply","humanoid_service_robot","auto_cockpit_parts"],"niche":"消费电子金属结构件 · 人形灵巧手与关节","aliases":["长盈精密","Everwin","灵巧手","T链人形结构件","Figure供应链","果链","精密结构件","具身智能"]},"shenzhen mindray bio-medical electronics co., ltd.":{"tracks":["medtech_ivd"],"niche":"全球医疗器械监护影像IVD龙头","aliases":["医疗器械","医学影像","IVD","体外诊断","监护仪","呼吸机"]},"digiwin co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"鼎捷雅典娜制造业AI Agent与工业软件","aliases":["鼎捷数智","Digiwin","鼎捷雅典娜","AiGP","Agent Space","工业软件","ERP","MES"],"aiFacets":["ent_agent","ai_industrial"]},"gonature outdoor sports group co., ltd. (formerly known as boxihe outdoor sports":{"tracks":["gold_jewelry_apparel"],"niche":"伯希和高性能户外服饰品牌","aliases":["户外运动","冲锋衣","伯希和","PELLIOT","品牌服饰"]},"guangdong tinoos group co., ltd.":{"tracks":["food_bev_agri"],"niche":"清远鸡与生猪全产业链养殖","aliases":["生猪养殖","清远鸡","黄羽肉鸡","农牧生鲜","畜禽养殖"]},"jiangsu silicon integrity semiconductor technology co., ltd.":{"tracks":["semi_fab_equip_mat"],"niche":"2.5D/3D先进封装测试","aliases":["先进封装","OSAT","Chiplet","CoWoS","TGV玻璃基板"]},"crealights technology co., ltd.":{"tracks":["optical_comm"],"niche":"400G/800G硅光互连光模块专家","aliases":["海光芯正","Crealights","硅光模块","800G","AOC","AI硅光互连","光模块","硅光"]},"deepway technology co., ltd.":{"tracks":["ev_oem_vehicles","adas_lidar_driving"],"niche":"正向研发纯电智能自动驾驶重卡","aliases":["新能源重卡","智能重卡","自动驾驶","整车","公路货运"]},"kexing biopharm co., ltd.":{"tracks":["pharma_specialty_tcm"],"niche":"重组蛋白生物药与海外商业化","aliases":["生物药","重组蛋白","医药出海","干扰素","人促红素"]},"yusheng holdings limited":{"tracks":["ecommerce_retail","travel_hotel_mobility"],"niche":"淘车车二手车全渠道零售平台","aliases":["二手车","淘车车","汽车电商","汽车新零售","易鑫系"]},"keytop parking inc.":{"tracks":["ai_enterprise_agent","enterprise_saas_ind_sw"],"niche":"AI智慧停车空间运营与智能体方案","aliases":["科拓通讯","科拓股份","Keytop","速停车","AI智慧停车","智慧停车","物联网","停车SaaS"],"aiFacets":["ai_industrial"]},"alebund pharmaceuticals (jiangsu) limited - b":{"tracks":["biotech_metabolic_cgt"],"niche":"肾脏病与代谢创新药研发(18A)","aliases":["18A","肾脏病","慢性肾病","小分子","双抗","代谢"]},"hangzhou qiandaohu xunlong sci-tech co., ltd.":{"tracks":["food_bev_agri"],"niche":"卡露伽全球鱼子酱市占第一龙头","aliases":["鱼子酱","卡露伽","水产养殖","高端食品","农业消费"]},"jiangxi institute of biological products inc.":{"tracks":["pharma_specialty_tcm"],"niche":"人用破伤风抗毒素血清龙头","aliases":["抗血清","破伤风抗毒素","生物制品","免疫球蛋白","医药出海"]},"zephyr intelligent system (shanghai) co., ltd.":{"tracks":["battery_ess","auto_cockpit_parts"],"niche":"动力与储能电池热安全系统","aliases":["电池热安全","储能消防","储能","动力电池","热管理"]},"anhui huaheng biotechnology co., ltd.":{"tracks":["chem_new_materials","cxo_lifesci_ai"],"niche":"合成生物学氨基酸制造全球龙头","aliases":["合成生物学","丙氨酸","缬氨酸","生物制造","精细化工"]},"junqi holdings limited":{"tracks":["med_service_digital"],"niche":"中国台湾医美诊所B2B2C运营","aliases":["医美","女性健康","诊所运营","专科连锁","台湾消费医疗"]},"lalatech holdings limited - w":{"tracks":["logistics_supply_chain"],"niche":"货拉拉全球同城货运平台龙头","aliases":["货拉拉","同城货运","物流平台","大件货运","数字货运"]},"proya cosmetics co., ltd.":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"国货美妆与功效护肤龙头集团","aliases":["国货美妆","护肤品","彩妆","早C晚A","彩棠","多品牌美妆"]},"shanghai newrank info & tech co., ltd.":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene"],"niche":"AI内容资产管理与新媒体数据营销SaaS","aliases":["新榜","Newrank","新榜有数","AI内容资产","AI内容营销","新媒体SaaS","数字营销","AI营销"],"aiFacets":["ai_mkt_ecom"]},"shantui construction machinery co., ltd.":{"tracks":["heavy_equip_aerospace"],"niche":"全球推土机与工程机械主机龙头","aliases":["工程机械","推土机","重工","矿山机械","智能施工"]},"sichuan neautus traditional chinese medicine co., ltd.":{"tracks":["pharma_specialty_tcm"],"niche":"现代中药饮片生产商龙头","aliases":["中药饮片","中药","中医药","川药","颗粒饮片"]},"dragon mining limited":{"tracks":["metals_mining"],"niche":"北欧黄金勘探采选与冶炼矿企","aliases":["黄金","金矿","贵金属","北欧矿山","有色金属"]},"eccogene inc. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"口服GLP-1减重药(18A)","aliases":["GLP-1","口服小分子","减重","MASH","18A","ECC5004"]},"infrawaves co., ltd.":{"tracks":["ai_foundation_llm","cloud_data_cybersec"],"niche":"独立万卡AI智算集群网络与调度","aliases":["基流科技","Infrawaves","Galaxy","Mercury网络","Venus智算","万卡集群","AI Infra","AI算力调度"],"aiFacets":["llm_infra"]},"nasn intelligent tech (zhejiang) co., ltd.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"国产汽车线控制动与底盘电控","aliases":["线控制动","线控底盘","汽车电子","EMB","NBooster"]},"shanghai buy quickly bmax technology services group co., ltd.":{"tracks":["ecommerce_retail","digital_mkt_biz_svc"],"niche":"高端时尚美妆品牌电商代运营","aliases":["电商代运营","TP代运营","奢侈品电商","品牌管理","直播电商"]},"shanghai fullhan microelectronics co., ltd.":{"tracks":["storage_mcu_soc","ai_compute_chips"],"niche":"安防与车载视觉ISP主控芯片","aliases":["ISP芯片","安防芯片","车载视觉","AI视觉芯片","CIS配套"]},"shenzhen intellifusion technologies co., ltd.":{"tracks":["ai_compute_chips","ai_foundation_llm"],"niche":"边缘AI推理芯片与云天天书大模型","aliases":["云天励飞","Intellifusion","云天天书","DeepEye","边缘AI芯片","NPU","AI芯片","国产算力"],"aiFacets":["llm_infra","ai_industrial"]},"tanboer group co., ltd.":{"tracks":["gold_jewelry_apparel"],"niche":"专业户外服饰与羽绒服国货品牌","aliases":["羽绒服","户外运动","冲锋衣","品牌服饰","服装零售"]},"wecare probiotics co., ltd.":{"tracks":["food_bev_agri","cxo_lifesci_ai"],"niche":"亚洲第一益生菌菌株原菌粉商","aliases":["益生菌","合成生物学","膳食补充剂","发酵剂","BLa80"]},"amos food (group) co., ltd.":{"tracks":["food_bev_agri"],"niche":"全球剥皮软糖与创意零食龙头","aliases":["休闲零食","剥皮软糖","糖果出海","食品饮料","山姆爆品"]},"beijing dynaflow lab solutions co., ltd.":{"tracks":["cxo_lifesci_ai","ind_robot_automation","ai_pharma_health"],"niche":"AI+黑灯智慧实验室与自动化机器人","aliases":["戴纳实验","Dynaflow","AI黑灯实验室","自动化合成","实验机器人","实验自动化","AI4S","黑灯实验室"],"aiFacets":["ai_drug","ai_industrial"]},"colipu technologies group co., ltd.":{"tracks":["ecommerce_retail"],"niche":"MRO工业品与政企阳光采购平台","aliases":["MRO工业品","B2B电商","政企采购","办公物资","晨光股份分拆"]},"shenzhen chuangzhi semi-link technology co., ltd.":{"tracks":["semi_fab_equip_mat","pcb_server_hw"],"niche":"半导体与IC载板湿制程镀层材料","aliases":["半导体材料","IC载板","化镀电镀","PCB湿制程","ENEPIG"]},"shenzhen inovance technology co., ltd":{"tracks":["ind_robot_automation","auto_cockpit_parts","humanoid_service_robot"],"niche":"工控伺服变频·电驱与具身智能","aliases":["工控","伺服系统","工业机器人","电驱","电控","人形机器人"]},"wuhan silicon integrated co., ltd.":{"tracks":["analog_power_sensor"],"niche":"3D ToF与智能音频芯片","aliases":["ToF传感器","3D视觉","音频功放","数模混合芯片","马达驱动"]},"chongqing afari technology co., ltd.":{"tracks":["ev_oem_vehicles","adas_lidar_driving","auto_cockpit_parts"],"niche":"印奇主导AI+Mobility大模型智驾与整车","aliases":["千里科技","力帆科技","印奇","旷视系","阶跃星辰","AI+Mobility","新能源汽车","整车"]},"gem co., ltd.":{"tracks":["battery_materials"],"niche":"三元前驱体与锂电回收全球龙头","aliases":["三元前驱体","锂电回收","镍钴资源","正极材料","电池循环"]},"guangzhou ruoyuchen technology co., ltd.":{"tracks":["ecommerce_retail","beauty_personal_home","digital_mkt_biz_svc"],"niche":"大健康美妆代运营与绽家品牌","aliases":["电商代运营","绽家","个护家清","品牌管理","营养保健"]},"pt mnc digital entertainment tbk - s":{"tracks":["ip_toys_media_gaming"],"niche":"印尼领先OTT与影视数字娱乐平台","aliases":["数字娱乐","OTT","印尼媒体","IP内容","二次上市"]},"befar group co., ltd.":{"tracks":["chem_new_materials","semi_fab_equip_mat"],"niche":"氯碱化工龙头与电子级氢氟酸","aliases":["氯碱化工","精细化工","环氧丙烷","电子级氢氟酸","半导体材料"]},"beijing ql biopharmaceutical co., ltd - b":{"tracks":["biotech_metabolic_cgt"],"niche":"重组GLP-1代谢药(18A)","aliases":["GLP-1","减重","代谢","18A","重组蛋白","糖尿病"]},"carraro china drive systems co., ltd.":{"tracks":["heavy_equip_aerospace","auto_cockpit_parts"],"niche":"非公路工程机械车桥与传动系统","aliases":["工程机械","车桥变速箱","农业机械","传动系统","重工"]},"extransfer limited - w":{"tracks":["fin_fintech","ai_enterprise_agent"],"niche":"B2B跨境贸易支付与TradePilot风控AI","aliases":["XTransfer","Extransfer","TradePilot","外贸大模型","B2B跨境支付","AI风控","跨境支付","金融科技"],"aiFacets":["ent_agent"]},"horen cortp co., ltd.":{"tracks":["logistics_supply_chain"],"niche":"绿色供应链智能循环包装平台","aliases":["循环包装","绿色供应链","智能物流","物流租赁","箱箱共用"]},"makesense energy technology co., limited":{"tracks":["battery_ess","grid_aidc_power"],"niche":"蘑菇电力AI大模型 · 工商业储能与VPP","aliases":["美克生能源","蘑菇电力AI","绿电来","虚拟电厂","分布式储能","物理AI","储能","工商业储能"],"aiFacets":["ai_industrial"]},"sungrow power supply co., ltd.":{"tracks":["battery_ess","solar_wind_hydrogen","grid_aidc_power"],"niche":"全球光伏逆变器与大储龙头","aliases":["逆变器","大储","储能","光伏","AIDC电源","氢能"]},"wybotics co.,ltd":{"tracks":["humanoid_service_robot","beauty_personal_home"],"niche":"全球无缆AI泳池清洁机器人龙头","aliases":["泳池机器人","服务机器人","家用机器人","出海智能硬件","AI清洁"]},"jvs (suzhou) technologies co., ltd.":{"tracks":["auto_cockpit_parts"],"niche":"全球大型客车铰接与热管理系统","aliases":["车辆铰接系统","客车零部件","汽车零部件","热管理","轨道交通"]},"beijing yuanxin technology group co., ltd.":{"tracks":["med_service_digital","fin_fintech"],"niche":"院外DTP特药房与商保直付平台","aliases":["互联网医疗","DTP药房","PBM商保","惠民保","医药电商"]},"hunan mingzhu mining chemical technology co., ltd.":{"tracks":["chem_new_materials","metals_mining"],"niche":"有色贵金属矿用浮选药剂方案商","aliases":["选矿药剂","浮选药剂","精细化工","矿业配套","有色金属"]},"nanjing lingxing technology co., ltd.":{"tracks":["travel_hotel_mobility","adas_lidar_driving"],"niche":"T3出行网约车与智驾运营","aliases":["T3出行","网约车","共享出行","Robotaxi","央企出行"]},"inxmed limited - b":{"tracks":["biotech_oncology"],"niche":"肿瘤FAK抑制剂创新药(18A)","aliases":["18A","FAK抑制剂","肿瘤","小分子靶向","卵巢癌"]},"pci technology group co., ltd.":{"tracks":["ai_enterprise_agent","enterprise_saas_ind_sw"],"niche":"知行交通大模型与智慧轨交龙头","aliases":["佳都科技","PCI","知行交通大模型","智慧轨交","城市交通AI","交通大模型","智能交通","工业AI"],"aiFacets":["ai_industrial","llm_infra"]},"weimai inc.":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"CareAI专病多智能体与全病程管理","aliases":["微脉","WeiMai","CareAI","全病程管理","专病智能体","AI医疗","互联网医疗","医疗AI"],"aiFacets":["ai_med"]},"wuhan dr laser technology corp., ltd":{"tracks":["precision_cnc_laser","solar_wind_hydrogen","semi_fab_equip_mat"],"niche":"光伏激光与半导体TGV激光装备","aliases":["激光装备","光伏激光","TGV","先进封装","BC电池设备"]},"capital securities corporation limited":{"tracks":["fin_fintech"],"niche":"北京国资全牌照精品券商资管","aliases":["证券","券商","资产管理","债券承销","A+H券商"]},"fairland corporation limited":{"tracks":["humanoid_service_robot","beauty_personal_home"],"niche":"AI智能泳池机器人与变频热泵","aliases":["泳池机器人","智能庭院","变频热泵","服务机器人","出海消费电子"]},"dke holding company limited":{"tracks":["consumer_elec_supply","smart_terminal_iot"],"niche":"全球电子纸显示模组核心供应商","aliases":["电子纸","ESL电子价签","显示模组","阅读器","消费电子"]},"prm technology co., ltd.":{"tracks":["precision_cnc_laser","battery_ess"],"niche":"锂电池精密测控与智能测试装备","aliases":["锂电设备","电池测试","精密装备","热管理测试","专机设备"]},"annoroad gene technology (beijing) co., ltd.":{"tracks":["medtech_ivd","cxo_lifesci_ai"],"niche":"NGS基因测序仪与生殖健康IVD","aliases":["NGS","基因测序","IVD","分子诊断","生殖健康"]},"jiangsu hsc new energy materials co., ltd.":{"tracks":["battery_materials"],"niche":"锂电电解液VC/FEC龙头","aliases":["电解液","VC添加剂","FEC","锂电材料","双氟磺酰亚胺锂"]},"hgtech company limited":{"tracks":["optical_comm","precision_cnc_laser"],"niche":"激光智造装备与800G/1.6T硅光CPO模块","aliases":["华工科技","HGTECH","华工正源","800G硅光","1.6T光模块","LPO","光模块","硅光"]},"nova insight technology limited":{"tracks":["ai_enterprise_agent","fin_fintech"],"niche":"独立保险AI承保理赔多智能体龙头","aliases":["暖哇洞察","暖哇科技","Nova Insight","AI承保","AI理赔","保险AI智能体","保险科技","医疗AI"],"aiFacets":["ent_agent","ai_med"]},"amlogic (shanghai) co.,ltd.":{"tracks":["storage_mcu_soc","smart_terminal_iot"],"niche":"智能多媒体与AIoT芯片","aliases":["智能电视芯片","AIoT芯片","Wi-Fi芯片","端侧AI","车载座舱SoC"]},"beijing zhongke wenge science and technology co., ltd.":{"tracks":["ai_foundation_llm","ai_enterprise_agent"],"niche":"雅意大模型与DIOS通用决策智能","aliases":["中科闻歌","WengeAI","雅意大模型","Yayi","DIOS","Decitron","决策大模型","大模型"],"aiFacets":["llm_infra","ent_agent"]},"huizhou desay sv automotive co., ltd.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"全球智能座舱与智驾域控龙头","aliases":["智能座舱","域控制器","智驾域控","汽车电子","HUD"]},"yeeper nutrition technology (qingdao) group co., ltd.":{"tracks":["food_bev_agri"],"niche":"羊奶粉及特医婴配营养品龙头","aliases":["乳制品","羊奶粉","婴配粉","特医食品","营养保健"]},"boffotto semiconductor co., ltd.":{"tracks":["semi_fab_equip_mat","pcb_server_hw"],"niche":"半导体与PCB等离子处理设备商","aliases":["半导体设备","等离子清洗","PCB设备","先进封装","专机设备"]},"good doctor cloud healthcare & technology group co., ltd.":{"tracks":["med_service_digital","ecommerce_retail"],"niche":"基层医疗药品直供与数字赋能平台","aliases":["医药电商","基层医疗","B2B医药","医学检验","数字医疗"]},"shenzhen huafu technology co., ltd.":{"tracks":["ai_foundation_llm","ai_enterprise_agent","cloud_data_cybersec"],"niche":"风火轮大模型与Unicorn全栈AI","aliases":["华付技术","Unicorn AI","风火轮大模型","AI智识","AI智算","AI Agent","智算服务","计算机视觉"],"aiFacets":["llm_infra","ent_agent","ai_industrial"]},"suzhou tfc optical communication co., ltd.":{"tracks":["optical_comm"],"niche":"CPO光引擎与高速光器件全球龙头","aliases":["天孚通信","TFC","光引擎","CPO","FAU无源器件","英伟达光通信","易中天","FAU"]},"dajin heavy industry co., ltd.":{"tracks":["solar_wind_hydrogen"],"niche":"全球海上风电单桩与塔筒龙头","aliases":["海风塔筒","风电","海上风电","单桩管桩","风电出海"]},"qingtao (kunshan) energy development group co., ltd.":{"tracks":["battery_ess","battery_materials"],"niche":"中国固态电池电芯产业化领军者","aliases":["固态电池","半固态电池","动力电池","固态电解质","上汽参股"]},"shenzhen camsense technologies co., ltd.":{"tracks":["humanoid_service_robot","analog_power_sensor"],"niche":"全球扫地机器人空间感知激光雷达第一","aliases":["欢创科技","Camsense","空间感知传感器","扫地机雷达","3DTOF","XR定位","激光雷达","空间感知"]},"wuhan ammunition life-tech co., ltd. - b":{"tracks":["medtech_ivd"],"niche":"甲基化泛癌早筛IVD(18A)","aliases":["早筛","IVD","DNA甲基化","肝癌早筛","18A","分子诊断"]},"binhui biopharmaceutical co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"溶瘤病毒肿瘤创新药(18A)","aliases":["溶瘤病毒","18A","肿瘤免疫","BS001","OH2"]},"casstime holdings ltd.":{"tracks":["ecommerce_retail","enterprise_saas_ind_sw"],"niche":"汽车后市场汽配B2B数字化平台","aliases":["汽车后市场","B2B电商","汽配供应链","产业互联网","汽修SaaS"]},"chando global holding limited":{"tracks":["beauty_personal_home"],"niche":"自然堂国货美妆与护肤品牌集团","aliases":["国货美妆","护肤品","彩妆","自然堂","珀莱雅可比"]},"enginetech computer co., ltd.":{"tracks":["pcb_server_hw"],"niche":"国内领先独立AI智算服务器整机厂商","aliases":["安擎计算机","EngineTech","AI服务器","GPU训推整机","液冷服务器","算力硬件","GPU服务器","国产算力"]},"guangdong chj industry co., ltd.":{"tracks":["gold_jewelry_apparel"],"niche":"时尚黄金珠宝与女包连锁龙头","aliases":["黄金珠宝","古法黄金","时尚首饰","潮宏基","品牌零售"]},"new hope dairy co., ltd.":{"tracks":["food_bev_agri"],"niche":"全国领先低温鲜奶与乳制品集团","aliases":["乳制品","低温鲜奶","冷链乳业","食品饮料","24小时鲜奶"]},"rigol technologies co., ltd.":{"tracks":["precision_cnc_laser"],"niche":"国产高端数字示波器与测试仪器","aliases":["示波器","测试仪器","电子测量","频谱仪","科学仪器"]},"shanghai huilun pharmaceutical co., ltd.":{"tracks":["pharma_specialty_tcm"],"niche":"小分子创新药与特色专科仿制药","aliases":["特色仿制药","小分子化学药","综合药企","妇科抗肿瘤","心血管"]},"shanghai innovatech information technology co., ltd.":{"tracks":["smart_terminal_iot"],"niche":"全球智能终端与AIoT硬件ODM","aliases":["ODM","智能手机ODM","AIoT","智能终端","传音供应链"]},"streamax technology co., ltd.":{"tracks":["adas_lidar_driving","smart_terminal_iot"],"niche":"商用车AI视觉安全与行业大模型车队管理","aliases":["锐明技术","Streamax","商用车ADAS","AI车载监控","出海主动安全","车载监控","车联网","智能车载"],"aiFacets":["ai_industrial"]},"suzhou canmax technologies limited":{"tracks":["battery_materials"],"niche":"氢氧化锂锂盐与防静电洁净龙头","aliases":["氢氧化锂","碳酸锂","锂电材料","正极上游","防静电超净"]},"suzhou uigreen micro&nano technologies co., ltd.":{"tracks":["semi_fab_equip_mat","ai_compute_chips"],"niche":"AI算力芯片FT测试探针全球龙头","aliases":["测试探针","FT探针","AI算力芯片","半导体设备","MEMS"]},"zhejiang maoyuanchang eyewear co., ltd.":{"tracks":["gold_jewelry_apparel","ecommerce_retail"],"niche":"百年老字号区域眼镜零售龙头","aliases":["眼镜连锁","老字号","专业验配","线下零售","新消费"]},"ekh limited":{"tracks":["logistics_supply_chain"],"niche":"东南亚领先集装箱堆场与物流商","aliases":["集装箱航运","集装箱堆场","东南亚物流","供应链","航运配套"]},"milian technology inc.":{"tracks":["ip_toys_media_gaming"],"niche":"伊对在线视频相亲与社交平台","aliases":["娱乐社交","伊对","音视频社交","消费互联网","算法红娘"]},"sg micro corp":{"tracks":["analog_power_sensor"],"niche":"国产模拟信号链与电源IC龙头","aliases":["模拟芯片","信号链","电源管理","PMIC","国产替代"]},"shenzhen image technology co., ltd.":{"tracks":["pcb_server_hw","precision_cnc_laser"],"niche":"全球第二大PCB光学质量检测设备","aliases":["PCB","AOI检测","PCB设备","机器视觉","泛半导体检测"]},"shida shinghwa advanced material group co., ltd.":{"tracks":["battery_materials","chem_new_materials"],"niche":"锂电池电解液溶剂全球龙头","aliases":["电解液","碳酸酯溶剂","六氟磷酸锂","锂电材料","硅基负极"]},"verisilicon microelectronics (shanghai) co., ltd.":{"tracks":["ai_compute_chips"],"niche":"全球半导体IP授权与AI ASIC芯片定制","aliases":["芯原股份","VeriSilicon","SiPaaS","AI ASIC","NPU IP","Chiplet","芯片IP","ASIC"]},"xreal ltd.":{"tracks":["smart_terminal_iot"],"niche":"全球市占第一AR智能眼镜品牌","aliases":["AR/VR","XR","AR眼镜","空间计算","AI眼镜","出海智能硬件"]},"alkaidsemi (shanghai) technologies corporation":{"tracks":["analog_power_sensor"],"niche":"SiC功率器件与音频芯片","aliases":["功率半导体","碳化硅","SiC","MOSFET","AIDC电源","音频芯片"]},"beijing data intelink technology co., ltd.":{"tracks":["ecommerce_retail","digital_mkt_biz_svc"],"niche":"全链路品牌电商代运营与出海","aliases":["电商代运营","品牌管理","跨境电商","TP代运营","数字营销"]},"changzhou microintelligence co., ltd":{"tracks":["ind_robot_automation","ai_enterprise_agent","humanoid_service_robot"],"niche":"工业具身智能(EIIR)物理AI大脑龙头","aliases":["微亿智造","3275","EIIR","工业具身智能","物理AI大脑","一脑多形","机器视觉","工业AI"],"aiFacets":["ai_industrial"]},"focus international group ltd.":{"tracks":["beauty_personal_home"],"niche":"一次性婴儿与女性卫生用品制造商","aliases":["卫生用品","母婴护理","个护","OEM代工","日化消费品"]},"hefei youibot robotics co., ltd.":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"半导体晶圆AMR与一脑多形具身机器人","aliases":["优艾智合","Youibot","半导体AMR","具身操作机器人","电力巡检","AMR","AGV","移动操作机器人"]},"kunshan mazo tech co., ltd.":{"tracks":["pcb_server_hw","analog_power_sensor"],"niche":"AI算力芯片功率电感商","aliases":["芯片电感","功率电感","AI服务器","消费电子","汽车电子"]},"nexchip semiconductor corporation":{"tracks":["semi_fab_equip_mat"],"niche":"中国大陆第三大纯晶圆代工企业","aliases":["晶圆代工","DDIC","CIS","PMIC","28nm","Foundry"]},"ningbo tuopu group co., ltd.":{"tracks":["auto_cockpit_parts","humanoid_service_robot"],"niche":"智能底盘空悬龙头 · 人形电驱执行器","aliases":["拓普集团","Tuopu","T链执行器","直线旋转执行器","空气悬架","人形机器人","执行器","热管理"]},"rayson hi-tech(sz) co., ltd.":{"tracks":["storage_mcu_soc"],"niche":"独立嵌入式存储芯片模组商","aliases":["存储芯片","DRAM","NAND","eMMC","UFS","SSD"]},"rokae (shandong) robotics group inc.":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"柔性协作机械臂与轮式人形机器人","aliases":["珞石机器人","ROKAE","协作机器人","柔性力控","轮式人形","工业机器人","人形机器人","具身智能"]},"semi-tech group co., ltd.":{"tracks":["enterprise_saas_ind_sw"],"niche":"半导体CIM/MES工业软件","aliases":["CIM","MES","工业软件","半导体软件","EAP"]},"shaanxi micot pharmaceutical technology co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"代谢心血管多肽药(18A)","aliases":["18A","多肽","代谢","心脑血管","GLP-1","CKD"]},"sirius therapeutics - b":{"tracks":["biotech_metabolic_cgt"],"niche":"心血管代谢siRNA药(18A)","aliases":["siRNA","小核酸","18A","心血管","Lp(a)","代谢"]},"top toy international group limited":{"tracks":["ip_toys_media_gaming","ecommerce_retail"],"niche":"名创系潮玩集合品牌与IP衍生品","aliases":["潮玩","谷子经济","盲盒","积木","IP","名创优品分拆"]},"china micro semicon (shenzhen) limited":{"tracks":["storage_mcu_soc","analog_power_sensor"],"niche":"家电与车规级智能控制MCU芯片","aliases":["MCU","数模混合芯片","智能家电芯片","电机驱动","车规MCU"]},"fujian wanchen food group co., ltd. (formerly known as fujian wanchen biotechnol":{"tracks":["ecommerce_retail","food_bev_agri"],"niche":"好想来万店规模量贩零食连锁龙头","aliases":["零食量贩","好想来","连锁零售","来优品","休闲零食"]},"jiangsu slender west lake cultural tourism co. ltd":{"tracks":["travel_hotel_mobility"],"niche":"扬州瘦西湖景区水上文旅运营","aliases":["景区","文旅","游船客运","瘦西湖","旅游"]},"kunshan wanyuantong electronics technology co., ltd.":{"tracks":["pcb_server_hw"],"niche":"高多层板与HDI印制电路板制造商","aliases":["PCB","HDI","高多层板","汽车PCB","泰国工厂"]},"shanghai xizhi technology co., ltd. - p":{"tracks":["optical_comm","ai_compute_chips"],"niche":"光电混合计算与Scale-up光互连(18C)","aliases":["曦智科技","Lightelligence","曦智天枢","Photowave","光互连","光计算","CXL","18C"]},"aqara international ltd":{"tracks":["smart_terminal_iot"],"niche":"绿米联创全屋空间智能家居龙头","aliases":["智能家居","空间智能","AIoT","小米生态链","传感器"]},"joinsilicon microelectronics (beijing) co., ltd.":{"tracks":["ai_compute_chips"],"niche":"AI ASIC平台化芯片定制与高速接口IP","aliases":["中茵微电子","Joinsilicon","AI ASIC","SerDes","HBM接口IP","D2D互联","ASIC","AI芯片"]},"beijing geoenviron engineering & technology, inc.":{"tracks":["energy_utilities_env","metals_mining"],"niche":"多金属危废资源化再生与环境治理","aliases":["危废","固废处理","金属资源化","环保","再生金属"]},"beijing shougang lanzatech technology co., ltd.":{"tracks":["energy_utilities_env","chem_new_materials"],"niche":"CCUS工业尾气生物发酵乙醇蛋白","aliases":["CCUS","合成生物学","低碳环保","燃料乙醇","微生物蛋白"]},"easylive group inc.":{"tracks":["digital_mkt_biz_svc","enterprise_saas_ind_sw"],"niche":"娱乐直播SaaS与线上效果营销商","aliases":["SaaS","数字营销","直播技术","流量变现","新零售"]},"guangzhou tinci materials technology co., ltd.":{"tracks":["battery_materials"],"niche":"全球锂电池电解液与六氟磷酸锂龙头","aliases":["电解液","六氟磷酸锂","LiFSI","锂电材料","磷酸铁锂"]},"impact therapeutics, inc. - b":{"tracks":["biotech_oncology"],"niche":"PARP抑制剂肿瘤药(18A)","aliases":["18A","PARP抑制剂","合成致死","肿瘤","塞纳帕利","ATR"]},"shanghai jin jiang international hotels co., ltd.":{"tracks":["travel_hotel_mobility"],"niche":"全球规模领先的连锁酒店集团","aliases":["酒店","连锁酒店","文旅","锦江都城","丽笙酒店"]},"shanjin international gold co., ltd.":{"tracks":["metals_mining"],"niche":"高品位低成本黄金采选矿业龙头","aliases":["黄金","金矿","银矿","贵金属","有色金属"]},"shenzhen xiaokuo technology co., ltd.":{"tracks":["beauty_personal_home"],"niche":"参半国货口腔护理消费品龙头","aliases":["口腔护理","参半","个护","漱口水","牙膏"]},"sigmastar technology ltd.":{"tracks":["ai_compute_chips","storage_mcu_soc","smart_terminal_iot"],"niche":"端边侧视觉AI SoC与机器人芯片龙头","aliases":["星宸科技","SigmaStar","视觉AI芯片","安防SoC","智能车载芯片","机器人芯片","AI视觉芯片","安防芯片"]},"autoai (nanjing) technology co., ltd.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"四维图新系智能座舱与舱泊一体方案","aliases":["四维智联","AutoAI","智能座舱","舱泊一体","四维图新分拆","车联网","汽车电子","软硬一体"]},"easy click worldwide network technology co., ltd.":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene"],"niche":"KreadoAI与Agentic出海营销龙头","aliases":["易点天下","EasyClick","KreadoAI","Agentic AI","出海程序化广告","AIGC素材","出海营销","AI营销"],"aiFacets":["ai_mkt_ecom","video_3d_aigc"]},"guangzhou xaircraft technology co., ltd.":{"tracks":["heavy_equip_aerospace","adas_lidar_driving"],"niche":"全球农业植保无人机与智慧农机","aliases":["无人机","智慧农机","低空经济","农业机器人","精准农业"]},"reconova technologies co., ltd.":{"tracks":["ai_multimodal_aigc","ai_enterprise_agent"],"niche":"民航与商业视觉大模型及具身智能体","aliases":["瑞为技术","Reconova","视觉大模型","视觉具身智能","智慧民航","18C","计算机视觉","视觉AI"],"aiFacets":["video_3d_aigc","ai_industrial"]},"shuanglin co., ltd.":{"tracks":["auto_cockpit_parts","humanoid_service_robot"],"niche":"汽车精密传动 · 行星滚柱与灵巧手丝杠","aliases":["双林股份","Shuanglin","行星滚柱丝杠","滚珠丝杠","科之鑫磨床","人形机器人","汽车零部件","丝杠"]},"mabwell (shanghai) bioscience co., ltd. - b":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"ADC肿瘤与骨科抗体(18A)","aliases":["ADC","18A","Nectin-4","肿瘤","迈利舒","单抗"]},"metis techbio co., ltd. - p":{"tracks":["ai_pharma_health","cxo_lifesci_ai"],"niche":"AI纳米递送与药物发现(18C)","aliases":["剂泰科技","Metis TechBio","NanoForge","AiLNP","AiRNA","AI制药","LNP递送","18C"],"aiFacets":["ai_drug"]},"transwarp technology (shanghai) co., ltd.":{"tracks":["cloud_data_cybersec","ai_foundation_llm"],"niche":"企业级分布式数据库与大模型底座","aliases":["星环科技","Transwarp","向量数据库","Sophon","LLMOps","大模型底座","18C","大数据"],"aiFacets":["llm_infra","ent_agent"]},"yuanjie semiconductor technology co., ltd.":{"tracks":["optical_comm"],"niche":"高速EML/CW硅光光源与光芯片龙头","aliases":["源杰科技","Yuanjie","EML光芯片","CW光源","DFB激光器","100G/200G光芯片","光芯片","EML"]},"cosin solar technology co., ltd.":{"tracks":["solar_wind_hydrogen","battery_ess"],"niche":"全球塔式光热发电与熔盐储能龙头","aliases":["光热发电","熔盐储能","长时储能","新能源发电","清洁能源"]},"hangzhou sciwind biosciences co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"GLP-1减重创新药(18A)","aliases":["GLP-1","减重","代谢","18A","口服多肽","埃诺格鲁肽"]},"huaqin co., ltd.":{"tracks":["smart_terminal_iot","pcb_server_hw","auto_cockpit_parts"],"niche":"智能硬件ODM·AI服务器","aliases":["ODM","AI服务器","AIPC","智能终端","数据中心","汽车电子"]},"shenzhen cheng-tech co., ltd.":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"国产前向4D成像毫米波雷达出货第一","aliases":["承泰科技","Cheng-Tech","4D毫米波雷达","前向雷达","比亚迪供应链","毫米波雷达","4D雷达","ADAS"]},"atom therapeutics co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"痛风URAT1创新药(18A)","aliases":["18A","代谢","痛风","URAT1","ABP-671","小分子"]},"pt merdeka gold resources tbk - s":{"tracks":["metals_mining"],"niche":"印尼大型黄金矿业开采商(DRS)","aliases":["黄金","金矿","印尼矿业","二次上市","贵金属"]},"sichuan yingfa ruineng technology co., ltd.":{"tracks":["solar_wind_hydrogen"],"niche":"专业N型TOPCon光伏电池","aliases":["光伏","TOPCon","光伏电池片","xBC","新能源"]},"baige online digital technology co., ltd.":{"tracks":["fin_fintech"],"niche":"场景险数字化风控保险科技平台","aliases":["保险科技","场景险","金融科技","TPA","数字风控"]},"banma intelligence group":{"tracks":["auto_cockpit_parts","ai_foundation_llm"],"niche":"系统级智能座舱OS与车用全栈AI","aliases":["斑马智行","斑马网络","Banma","AliOS","智能座舱OS","车载大模型","智能座舱","车载OS"],"aiFacets":["voice_avatar","ai_industrial"]},"shanghai ark biopharmaceutical co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"RSV呼吸儿科创新药(18A)","aliases":["18A","呼吸抗感染","RSV","儿科药物","IPF","齐瑞索韦"]},"cofoe medical technology co., ltd.":{"tracks":["medtech_ivd"],"niche":"国产家用医疗器械与助听器龙头","aliases":["家用器械","医疗器械","康复辅具","助听器","血糖监测"]},"shanghai putailai new energy technology group co., ltd.":{"tracks":["battery_materials","precision_cnc_laser"],"niche":"锂电负极材料涂覆隔膜与锂电设备","aliases":["负极材料","隔膜","涂覆隔膜","锂电设备","锂电材料"]},"shenzhen hqvt technology co., ltd.":{"tracks":["ai_multimodal_aigc","smart_terminal_iot"],"niche":"多光谱AI感知模组与智元起源大模型","aliases":["海清智元","HQVT","多光谱AI","智元起源大模型","光感图算","IDC安全感知","物理AI","红外感知"],"aiFacets":["video_3d_aigc","ai_industrial"]},"smartmore inc.":{"tracks":["ai_enterprise_agent","ind_robot_automation"],"niche":"全球工业AI智能体与边缘视觉龙头","aliases":["思谋科技","SmartMore","IndustryMore","工业AI智能体","机器视觉","港投公司","工业AI","IndustryGPT"],"aiFacets":["ai_industrial","ent_agent"]},"circuit fabology microelectronics equipment co., ltd.":{"tracks":["semi_fab_equip_mat","pcb_server_hw"],"niche":"直写光刻LDI半导体设备","aliases":["直写光刻","LDI","半导体设备","PCB设备","先进封装"]},"hope sea inc.":{"tracks":["logistics_supply_chain"],"niche":"芯片电子元器件跨境供应链服务","aliases":["跨境供应链","芯片进口","集成电路物流","供应链","电子元器件"]},"holyfire technology group limited":{"tracks":["digital_mkt_biz_svc"],"niche":"一物一码数字化品牌营销服务商","aliases":["数字营销","一物一码","二维码营销","品牌营销","快消数字化"]},"jiangxi qiyunshan food co., ltd.":{"tracks":["food_bev_agri"],"niche":"南酸枣糕果类休闲食品龙头企业","aliases":["休闲零食","南酸枣糕","果类零食","食品饮料","区域品牌"]},"medcaptain medical technology co., ltd.":{"tracks":["medtech_ivd"],"niche":"输注生命支持微创介入与IVD器械","aliases":["医疗器械","IVD","体外诊断","输液泵","微创介入"]},"herb standard holdings limited":{"tracks":["food_bev_agri","beauty_personal_home"],"niche":"香港营养保健品与健康品牌分销商","aliases":["营养保健","香港品牌","炎痛消","万宁渠道","保健品"]},"shenzhen creality 3d technology co., ltd.":{"tracks":["precision_cnc_laser","smart_terminal_iot"],"niche":"全球消费级3D打印机出货量龙头","aliases":["3D打印","增材制造","出海智能硬件","消费级3D打印","创想三维"]},"sigenergy technology co., ltd.":{"tracks":["battery_ess","grid_aidc_power"],"niche":"SigenAgent AI分布式光储充一体机","aliases":["思格新能源","Sigenergy","SigenStor","SigenAgent","AI光储","户储","工商业储能","光储一体机"],"aiFacets":["ai_industrial"]},"huaming power equipment co., ltd.":{"tracks":["grid_aidc_power"],"niche":"全球变压器有载分接开关绝对龙头","aliases":["变压器","分接开关","特高压","电网设备","AIDC电源","出海电网"]},"senasic electronics technology co., ltd.":{"tracks":["analog_power_sensor"],"niche":"车规TPMS与BMS传感芯片","aliases":["传感器芯片","TPMS","BMS芯片","车规芯片","电源管理"]},"ligent technologies, inc.":{"tracks":["optical_comm"],"niche":"芯模一体光芯片与800G数通光模块","aliases":["纳真科技","Ligent","海信宽带","光芯片","800G光模块","LPO","光模块","800G"]},"star sports medicine co., ltd.":{"tracks":["medtech_ivd"],"niche":"国产运动医学植入物与微创器械","aliases":["运动医学","高值耗材","医疗器械","关节镜","植入物"]},"glorysoft (shanghai) co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"泛半导体CIM/MES与AI晶圆厂软件(18C)","aliases":["哥瑞利","Glorysoft","半导体CIM","MES","AI晶圆厂","18C","CIM","工业软件"],"aiFacets":["ai_industrial"]},"anhui sinomags technology co., ltd":{"tracks":["analog_power_sensor"],"niche":"垂直整合xMR磁传感器IDM龙头","aliases":["磁传感器","TMR","电流传感器","IDM","传感器芯片","AIDC"]},"beijing wehand-bio pharmaceutical co., ltd. - b":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"植物天然糖尿病新药(18A)","aliases":["18A","天然药物","糖尿病","桑博恩","代谢"]},"col global co., ltd.":{"tracks":["ip_toys_media_gaming","ai_multimodal_aigc","ai_vertical_scene"],"niche":"中文逍遥大模型 · AI漫剧与短剧出海","aliases":["中文在线","中文逍遥","AI漫剧","ReelShort","短剧出海","IP语料","网文","短剧"],"aiFacets":["video_3d_aigc","ai_social_edu"]},"huge dental limited":{"tracks":["medtech_ivd"],"niche":"高品质口腔临床与技工齿科材料","aliases":["齿科","口腔耗材","义齿材料","医疗器械","数字化齿科"]},"luxshare precision industry co., ltd.":{"tracks":["consumer_elec_supply","optical_comm","auto_cockpit_parts"],"niche":"果链精密智造 · AI算力铜光高速互连","aliases":["立讯精密","Luxshare","果链","224G高速铜缆","光模块","AI服务器互连","立讯","精密结构件"]},"radvance cayman limited":{"tracks":["ev_oem_vehicles"],"niche":"欧洲电助力自行车品牌","aliases":["TENWAYS","E-bike","电助力自行车","两轮电动出行"]},"tecdo technology co., limited":{"tracks":["ai_vertical_scene","digital_mkt_biz_svc"],"niche":"钛极多模态大模型 · 出海营销Agent","aliases":["钛动科技","TecDo","钛极","Navos","Multi-Agent","出海AI营销","AI广告视频","出海营销"],"aiFacets":["ai_mkt_ecom","video_3d_aigc","ent_agent"]},"wolong electric group co., ltd.":{"tracks":["ind_robot_automation","humanoid_service_robot","heavy_equip_aerospace"],"niche":"工业电驱龙头 · 具身仿生关节与eVTOL","aliases":["卧龙电驱","Wolong","希尔机器人","无框力矩电机","智元合作伙伴","eVTOL电驱","人形机器人","eVTOL"]},"qingdao tgood electric co., ltd.":{"tracks":["grid_aidc_power","battery_ess"],"niche":"特来电充电网·算电岛变电","aliases":["特锐德","特来电","充电桩","高压预制舱","AIDC电源","算电协同"]},"jinxin eldercare industry group limited":{"tracks":["med_service_digital"],"niche":"医养结合连锁康养服务","aliases":["锦欣康养","养老服务","医养结合","连锁康养"]},"longbio pharma (suzhou) co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"抗IgE及补体双抗自免18A","aliases":["天辰生物","18A","自免","抗IgE","补体双抗","LP-003"]},"shandong hanfang pharmaceutical co., ltd.":{"tracks":["pharma_specialty_tcm"],"niche":"皮肤外用中成药制剂企业","aliases":["汉方制药","中成药","复方黄柏液","皮肤用药"]},"manycore tech inc.":{"tracks":["ai_multimodal_aigc","enterprise_saas_ind_sw","humanoid_service_robot"],"niche":"SpatialLM空间大模型与3D生成","aliases":["群核科技","Manycore","酷家乐","SpatialLM","SpatialGen","SpatialVerse","空间智能","3D生成"],"aiFacets":["video_3d_aigc","ent_agent"]},"shanghai w-ibeda high tech. group co., ltd.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"汽车动力测试与智驾高精惯导","aliases":["华依科技","动力总成测试","组合惯导","IMU","自动驾驶"]},"victory giant technology (huizhou) co., ltd.":{"tracks":["pcb_server_hw"],"niche":"英伟达AI服务器高阶HDI与PCB龙头","aliases":["胜宏科技","Victory Giant","AI服务器PCB","GB200 HDI","高多层PCB","高阶HDI","英伟达链","GB200"]},"hangzhou greencloud software co., ltd.":{"tracks":["enterprise_saas_ind_sw","travel_hotel_mobility"],"niche":"大住宿业云PMS酒店SaaS","aliases":["绿云软件","酒店SaaS","云PMS","酒旅数字化"]},"shenzhen hongyeji geotechnical technology co., ltd.":{"tracks":["property_construction"],"niche":"桩基与基坑支护岩土工程","aliases":["宏业基岩土","岩土工程","桩基支护","工程施工"]},"shenzhen poweroak newener co., ltd.":{"tracks":["battery_ess","smart_terminal_iot"],"niche":"BLUETTI便携与户用储能","aliases":["德兰明海","BLUETTI","铂陆帝","便携储能","户储"]},"zaihui inc.":{"tracks":["ai_vertical_scene","digital_mkt_biz_svc"],"niche":"AI小惠本地生活餐饮智能运营平台","aliases":["再惠","Zaihui","AI小惠","AI达人匹配","餐饮AI营销","本地生活","餐饮SaaS","AI营销"],"aiFacets":["ai_mkt_ecom"]},"suzhou leadsynbio technology co., ltd.":{"tracks":["cxo_lifesci_ai","chem_new_materials","food_bev_agri"],"niche":"合成生物营养品及中间体","aliases":["引航生物","合成生物学","NMN","生物制造","原料药中间体"]},"sieyuan electric co., ltd.":{"tracks":["grid_aidc_power"],"niche":"输配电开关变压器出海龙头","aliases":["思源电气","电网设备","变压器","开关","出海电网","特高压"]},"ics corporate services group inc.":{"tracks":["digital_mkt_biz_svc"],"niche":"企业出海离岸架构及企服","aliases":["ICS集团","离岸架构","基金行政","跨境财税","企业服务"]},"shenzhen zeroth ai technology co., ltd.":{"tracks":["ai_enterprise_agent","enterprise_saas_ind_sw"],"niche":"BlackZero混合智能体与合同自动化","aliases":["第零智能","Zeroth AI","BlackZero","AaaS","合同智能体","企业Agent","AI智能体","合同AI"],"aiFacets":["ent_agent"]},"vitalink technology co., ltd.":{"tracks":["consumer_elec_supply","auto_cockpit_parts"],"niche":"消费电子与车载PVD镀膜方案","aliases":["维达力科技","PVD镀膜","果链","车载光学","精密结构件"]},"weiheng intelligent technology co., ltd.":{"tracks":["battery_ess"],"niche":"数智化工商业与源网侧储能","aliases":["为恒智能","工商业储能","储能系统","源网侧储能"]},"lockin technology (beijing) co., ltd.":{"tracks":["smart_terminal_iot"],"niche":"掌静脉智能门锁与AI安防","aliases":["鹿客科技","智能门锁","掌静脉","智能家居","AI安防"]},"knature biopharmaceutical co., ltd":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"线粒体医学与NAD+创新药","aliases":["康诺生物","线粒体医学","NAD+","辅酶I","恩艾地"]},"tennor therapeutics (suzhou) limited - b":{"tracks":["biotech_metabolic_cgt"],"niche":"细菌感染小分子创新药18A","aliases":["丹诺医药","18A","抗感染","幽门螺杆菌","利福特尼唑"]},"anhui haimacloud technology co., ltd.":{"tracks":["cloud_data_cybersec","ai_foundation_llm","ai_multimodal_aigc"],"niche":"实时云渲染GPUaaS与AIGC算力云","aliases":["海马云","HaimaCloud","GPUaaS","实时云渲染","云游戏算力","AIGC算力","云渲染","云游戏"],"aiFacets":["llm_infra","video_3d_aigc"]},"beijing tiandi hexing technology co., ltd.":{"tracks":["cloud_data_cybersec","grid_aidc_power"],"niche":"能源与工业网络安全龙头","aliases":["天地和兴","工业网络安全","工控安全","能源数智化"]},"guangzhou great power energy & technology co., ltd.":{"tracks":["battery_ess"],"niche":"储能与消费动力锂电池","aliases":["鹏辉能源","储能电池","固态电池","动力电池"]},"jiangsu zhongxin pridon new material co., ltd.":{"tracks":["beauty_personal_home","chem_new_materials"],"niche":"SPC石塑及PVC地板出海","aliases":["中鑫家居","PVC地板","SPC地板","家居建材"]},"ruigu group co., ltd.":{"tracks":["ecommerce_retail"],"niche":"工业品MRO数字化B2B平台","aliases":["锐锢商城","鑫谊麟禾","MRO工业品","B2B电商"]},"shenzhen senior technology material co., ltd.":{"tracks":["battery_materials"],"niche":"锂电池隔膜及固态膜龙头","aliases":["星源材质","锂电隔膜","湿法隔膜","固态电池隔膜"]},"sunwoda electronic co., ltd.":{"tracks":["battery_ess","consumer_elec_supply"],"niche":"消费电池龙头·动力储能矩阵","aliases":["欣旺达","消费锂电","动力电池","储能系统","果链"]},"tailg technology co., ltd.":{"tracks":["ev_oem_vehicles"],"niche":"长续航电动两轮车整车龙头","aliases":["台铃科技","电动两轮车","两轮电动车","钠电两轮车"]},"ti testing & certification group co., ltd.":{"tracks":["digital_mkt_biz_svc"],"niche":"通信汽车第三方检测认证","aliases":["钛和检测","TIC","检测认证","汽车检测"]},"wisetek med ltd.":{"tracks":["medtech_ivd"],"niche":"一次性内窥镜微创器械","aliases":["明智科技","一次性内窥镜","微创器械","医疗器械"]},"yesmro holdings limited":{"tracks":["ecommerce_retail"],"niche":"FA工厂自动化零部件B2B","aliases":["易买工品","FA零部件","工业品电商","自动化备件"]},"gemilai holdings limited":{"tracks":["tea_catering","beauty_personal_home"],"niche":"商用及家用咖啡机品牌龙头","aliases":["格米莱","咖啡机","商用咖啡机","小家电"]},"shanghai boonray intelligent technology co., ltd.":{"tracks":["adas_lidar_driving","heavy_equip_aerospace"],"niche":"零碳纯电矿区无人驾驶与换电运营","aliases":["伯镭智能","Boonray","纯电无人矿卡","矿区自动驾驶","矿区无人驾驶","纯电矿卡","无人矿山"],"aiFacets":["ai_industrial"]},"sirio pharma co., ltd.":{"tracks":["food_bev_agri"],"niche":"营养保健食品全球CDMO龙头","aliases":["仙乐健康","营养保健","膳食补充剂","保健品CDMO"]},"hefei kuxin microelectronics co., ltd.":{"tracks":["ai_compute_chips","storage_mcu_soc"],"niche":"端侧AI视觉SoC(AR眼镜/无人机龙头)","aliases":["酷芯微电子","Artosyn","AR眼镜AI芯片","无人机视觉SoC","无线图传芯片","AI视觉芯片","SoC","无人机图传芯片"]},"hangzhou ganzhicao technology co., ltd.":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"轩岐问对AI辅助线上中医诊疗平台","aliases":["甘之草","甘草医生","轩岐问对","中医AI","线上中医","互联网医疗"],"aiFacets":["ai_med"]},"jiangsu xinquan automotive trim co., ltd.":{"tracks":["auto_cockpit_parts"],"niche":"新能源汽车内外饰总成龙头","aliases":["新泉股份","汽车饰件","汽车零部件","新能源车配套"]},"wayon energy technology co., ltd.":{"tracks":["grid_aidc_power","battery_ess"],"niche":"智能配电/AIDC电源与储能","aliases":["惟远能源","威胜系","AIDC电源","智能配电网","新型储能"]},"beijing tong ren tang healthcare investment co., ltd.":{"tracks":["med_service_digital","pharma_specialty_tcm"],"niche":"同仁堂系连锁中医医养机构","aliases":["同仁堂医养","中医医院","连锁中医","中医药"]},"guangzhou yanqu information technology co., ltd.":{"tracks":["ecommerce_retail","digital_mkt_biz_svc"],"niche":"人人租线上信用租赁平台","aliases":["研趣信息","人人租","设备租赁","消费电子租赁"]},"jingdong property, inc.":{"tracks":["property_construction","logistics_supply_chain"],"niche":"京东系智能物流产发不动产","aliases":["京东智能产发","物流地产","产业园","仓储不动产"]},"shanghai aucta pharmaceuticals co., ltd. - b":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"CNS与代谢改良型新药18A","aliases":["奥科达医药","18A","改良型新药","中枢神经","罕见病"]},"shenzhen hbn technology (group) company limited":{"tracks":["beauty_personal_home"],"niche":"A醇抗老功效护肤国货品牌","aliases":["护家科技","HBN","功效护肤","国货美妆","抗老护肤"]},"tobita (group) holdings limited":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"全息路网AI与智慧交通解决方案","aliases":["拓必达","Tobita","全息路网","智慧交通","交通AI","AIoT","交通数字化"],"aiFacets":["ai_industrial"]},"shanghai junyi industrial automation co., ltd.":{"tracks":["ind_robot_automation","auto_cockpit_parts"],"niche":"汽车焊接与电池PACK产线","aliases":["上海君屹","产线自动化","汽车焊接","电池PACK","机器人集成"]},"shanghai a&i co., ltd.":{"tracks":["precision_cnc_laser","auto_cockpit_parts","grid_aidc_power"],"niche":"沃土工业AI制造系统与基站热管理","aliases":["精智实业","沃土AI","AI+制造","精密装备","热管理","智能装备","精密零部件","液冷热管理"],"aiFacets":["ai_industrial"]},"anhui zhongji guoyi medical technology co., ltd.":{"tracks":["med_service_digital","logistics_supply_chain"],"niche":"院内医用耗材SPD智慧供应链","aliases":["国医科技","SPD","医药供应链","医用耗材"]},"beijing deltaphone technology co., limited":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"能源工业互联网与AIoT生产智能","aliases":["德风新征程","Deltaphone","工业互联网","能源AIoT","工业大模型","德风科技","AIoT","能源数字化"],"aiFacets":["ai_industrial"]},"suzhou junion intelligent technology co., ltd.":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"工业具身智能AMR与光伏工厂物流龙头","aliases":["玖物智能","Junion","具身产业机器人","工业AMR","工厂物流","具身智能","AMR","移动操作机器人"]},"viewtrix technology co., ltd.":{"tracks":["storage_mcu_soc","consumer_elec_supply"],"niche":"OLED显示驱动芯片DDIC龙头","aliases":["云英谷","DDIC","显示驱动芯片","AMOLED","MicroOLED"]},"zhejiang huaray technology co., ltd.":{"tracks":["ind_robot_automation","ai_enterprise_agent"],"niche":"大华系工业机器视觉与AMR移动机器人","aliases":["华睿科技","HuaRay","大华股份分拆","工业相机","机器视觉","AMR","大华系","仓储机器人"],"aiFacets":["ai_industrial"]},"shanghai duoning biotechnology co., ltd.":{"tracks":["cxo_lifesci_ai"],"niche":"生物工艺反应器与培养基上游","aliases":["多宁生物","生命科学上游","培养基","生物反应器","过滤纯化"]},"shanghai fuiou payment service corp., ltd.":{"tracks":["fin_fintech"],"niche":"全牌照线下收单与跨境支付","aliases":["富友支付","第三方支付","跨境支付","数字支付"]},"akuvox (xiamen) networks co., ltd.":{"tracks":["smart_terminal_iot"],"niche":"出海AI智慧社区对讲终端","aliases":["睿云联","Akuvox","智能对讲","AIoT","智慧社区"]},"big catering international holding co., ltd":{"tracks":["tea_catering"],"niche":"本土连锁自助比萨餐饮品牌","aliases":["比格餐饮","比格比萨","连锁餐饮","自助比萨"]},"mgs eco-home limited":{"tracks":["beauty_personal_home","chem_new_materials"],"niche":"莫干山环保板材与全屋定制","aliases":["云峰莫干山","生态家居","家居建材","全屋定制"]},"shandong huawutang cosmetics co., ltd.":{"tracks":["beauty_personal_home"],"niche":"半亩花田天然个护品牌母公司","aliases":["花物堂","半亩花田","身体护理","国货美妆","个护"]},"shanghai meditrust health technology group co., ltd.":{"tracks":["med_service_digital","fin_fintech"],"niche":"创新药PBM商保直付服务平台","aliases":["镁信健康","PBM商保","医药多元支付","惠民保","保险科技"]},"changzhou fusion new material co., ltd.":{"tracks":["solar_wind_hydrogen","semi_fab_equip_mat"],"niche":"光伏导电银浆龙头·拓掩膜版","aliases":["聚和新材","光伏银浆","TOPCon","半导体掩膜版"]},"chengdu zenitar biomedical technology co., ltd. - b":{"tracks":["biotech_oncology","ai_pharma_health"],"niche":"ZeniMin AI小分子药物设计18A","aliases":["赜灵生物","Zenitar","ZeniMin","AI药物设计","AIDD","18A","肿瘤小分子","AI制药"],"aiFacets":["ai_drug"]},"henan kingstar brewery co., ltd":{"tracks":["food_bev_agri"],"niche":"中式精酿与区域啤酒酿造商","aliases":["金星啤酒","中式精酿","啤酒","食品饮料"]},"joulwatt technology co., ltd.":{"tracks":["analog_power_sensor","pcb_server_hw"],"niche":"模拟芯片·AI服务器DrMOS","aliases":["杰华特","模拟芯片","电源管理","PMIC","AI服务器电源","DrMOS"]},"lianchi hospital group co., ltd.":{"tracks":["med_service_digital"],"niche":"妇产骨科专科民营医院连锁","aliases":["莲池医院","民营医院","专科医院","骨科妇产"]},"robotphoenix intelligent technology co., ltd.":{"tracks":["ind_robot_automation"],"niche":"轻工业全品类并联工业机器人","aliases":["翼菲智能","翼菲科技","工业机器人","并联机器人","Scara"]},"shanghai sunmi technology co., ltd. - w":{"tracks":["smart_terminal_iot"],"niche":"商业物联网BIoT及智能POS","aliases":["商米科技","商用POS","BIoT","智能终端","同股不同权"]},"haid international holdings limited":{"tracks":["food_bev_agri"],"niche":"海大集团分拆海外水产畜禽饲料","aliases":["海大国际","海大集团","水产饲料","海外农牧"]},"jiwusiwei limited":{"tracks":["tea_catering"],"niche":"COMMUNE幻师连锁餐酒吧","aliases":["极物思维","COMMUNE","幻师","餐酒吧","连锁餐饮"]},"simcere zaiming pharmaceutical co., ltd.":{"tracks":["biotech_oncology"],"niche":"先声分拆肿瘤ADC与双抗平台","aliases":["先声再明","ADC","双抗","肿瘤免疫","先声药业"]},"hunan xizi health group co., ltd":{"tracks":["food_bev_agri"],"niche":"fiboo线上运动营养功能食品","aliases":["西子健康","fiboo","谷本日记","运动营养","功能食品"]},"lxj international holdings limited":{"tracks":["tea_catering"],"niche":"全国连锁中式快餐龙头老乡鸡","aliases":["老乡鸡","中式快餐","连锁餐饮","加盟连锁"]},"sunny & sandy (hunan) group limited":{"tracks":["ip_toys_media_gaming"],"niche":"平价IP授权潮玩盲盒制造龙头","aliases":["桑尼森迪","潮玩","谷子经济","IP盲盒","哪吒IP"]},"bioray biopharmaceutical co., ltd.":{"tracks":["biotech_oncology","pharma_specialty_tcm"],"niche":"自免肿瘤单抗ADC及核药平台","aliases":["博锐生物","ADC","单抗","生物类似药","核药","自免"]},"grandpa's farm international holdings limited":{"tracks":["food_bev_agri"],"niche":"高端婴童零辅食与健康食品","aliases":["爷爷的农场","婴童辅食","健康食品","母婴食品"]},"inmyshow digital technology (group) co., ltd.":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene"],"niche":"红人WEIQ · 灵感岛AIGC与数字人直播","aliases":["天下秀","Inmyshow","WEIQ","灵感岛","数字人直播","红人经济","红人营销","MCN"],"aiFacets":["ai_mkt_ecom","voice_avatar"]},"wanbang digital energy co., ltd.":{"tracks":["battery_ess","grid_aidc_power"],"niche":"星星充电系智能充电与微电网","aliases":["万帮数字能源","星星充电","充电桩","光储充","微电网"]},"eve energy co., ltd.":{"tracks":["battery_ess","consumer_elec_supply"],"niche":"消费动力储能锂电池全球龙头","aliases":["亿纬锂能","动力电池","大储","大圆柱电池","锂原电池"]},"pinecone wisdom inc.":{"tracks":["travel_hotel_mobility"],"niche":"下沉市场共享电单车出行平台","aliases":["松果出行","共享电单车","共享出行","下沉出行"]},"guangdong asensing technology co., ltd.":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"车规级MEMS高精组合惯导IMU龙头","aliases":["导远科技","Asensing","组合惯导","IMU","高精定位","高精度定位","MEMS","自动驾驶"]},"healife group co., ltd.":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"MedEvidence医学学术AI解决方案","aliases":["万怡医学","Healife","MedEvidence","MedAssistant","医学AI智能体","医学学术","医疗AI","医药数字化"],"aiFacets":["ai_med"]},"suplay inc.":{"tracks":["ip_toys_media_gaming"],"niche":"卡卡沃收藏卡牌与潮玩IP龙头","aliases":["Suplay","卡卡沃","CCV","卡牌","谷子经济","潮玩"]},"xtool innovate limited":{"tracks":["precision_cnc_laser","smart_terminal_iot"],"niche":"桌面级激光雕刻机出海全球龙头","aliases":["xTool","开物致知","激光雕刻机","消费级激光","跨境消费科技"]},"beijing roborock technology co., ltd.":{"tracks":["beauty_personal_home","humanoid_service_robot"],"niche":"扫地机及割草机器人全球龙头","aliases":["石头科技","扫地机器人","割草机器人","洗地机","智能清洁"]},"coosea smart technology company limited":{"tracks":["smart_terminal_iot"],"niche":"出海智能手机与AI硬件ODM","aliases":["酷赛智能","手机ODM","智能硬件","AI终端"]},"hoosun technology group co., ltd.":{"tracks":["precision_cnc_laser","battery_materials"],"niche":"锂电正负极材料智能产线龙头","aliases":["琥崧科技","锂电材料设备","流程工业产线","负极材料设备"]},"suzhou ecmax technology co., ltd. (formerly known as suzhou ecmax information te":{"tracks":["ecommerce_retail","ai_vertical_scene","digital_mkt_biz_svc"],"niche":"AI数智电商代运营与全球品牌管理","aliases":["极易科技","ecMAX","AI电商运营","跨境品牌管理","数字零售","电商代运营","丝路电商","品牌管理"],"aiFacets":["ai_mkt_ecom"]},"bluefocus intelligent communications group co., ltd.":{"tracks":["ai_vertical_scene","digital_mkt_biz_svc"],"niche":"BlueAI大模型驱动出海整合数字营销","aliases":["蓝色光标","BlueFocus","BlueAI","出海广告","短剧营销","AIGC营销","出海营销","AI营销"],"aiFacets":["ai_mkt_ecom","video_3d_aigc"]},"tojoy shared smart enterprise services co., ltd.":{"tracks":["digital_mkt_biz_svc"],"niche":"老板云企业资源共享服务平台","aliases":["天九企服","天九共享","天九老板云","企业服务"]},"eacon group co., ltd":{"tracks":["adas_lidar_driving","heavy_equip_aerospace"],"niche":"全球最大露天矿区无人驾驶运营服务商","aliases":["易控智驾","EACON","露天矿无人驾驶","无人矿卡","TaaS","矿区无人驾驶","自动驾驶"],"aiFacets":["ai_industrial"]},"intsig information co., ltd.":{"tracks":["ai_enterprise_agent","enterprise_saas_ind_sw"],"niche":"扫描全能王 · 多模态OCR与Agent","aliases":["合合信息","IntSig","扫描全能王","启信宝","TextIn","多模态OCR","文档智能","OCR"],"aiFacets":["ent_agent"]},"youcare pharmaceutical group co., ltd.":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"心脑血管综合药企·布局小核酸","aliases":["悦康药业","心脑血管","小核酸","siRNA","综合药企"]},"yusys technologies co., ltd.":{"tracks":["cloud_data_cybersec","fin_fintech","ai_enterprise_agent"],"niche":"银行IT龙头 · 星睿智调金融AI Agent","aliases":["宇信科技","Yusys","星睿智调","SSP智能平台","银行IT","金融AI","金融IT","银行科技"],"aiFacets":["ent_agent"]},"zhejiang meorient commerce & exhibition inc.":{"tracks":["digital_mkt_biz_svc"],"niche":"一带一路境外自办贸易会展龙头","aliases":["米奥兰特","会展服务","出海展览","一带一路"]},"ringpai veterinary hospital management holdings co., ltd.":{"tracks":["med_service_digital"],"niche":"全国大型连锁宠物医疗医院集团","aliases":["瑞派宠物","宠物医院","宠物医疗","动物诊疗"]},"geneplus technology (shaoxing) co., limited":{"tracks":["medtech_ivd","ai_pharma_health","cxo_lifesci_ai"],"niche":"AI多组学肿瘤精准诊断与NGS平台","aliases":["吉因加","Geneplus","肿瘤NGS","多组学AI","精准医疗","NGS","基因测序","肿瘤早筛"],"aiFacets":["ai_med"]},"fortunetone technology co., ltd.":{"tracks":["adas_lidar_driving","enterprise_saas_ind_sw"],"niche":"卫星时空数字与车联网方案商","aliases":["福信富通","北斗定位","卫星时空","车联网"]},"gpixel changchun microelectronics inc.":{"tracks":["storage_mcu_soc","semi_fab_equip_mat"],"niche":"高性能CIS图像传感器芯片龙头","aliases":["长光辰芯","CIS","图像传感器","机器视觉传感器","科学仪器芯片"]},"enn natural gas co., ltd.":{"tracks":["energy_utilities_env"],"niche":"天然气全产业链及综合能源龙头","aliases":["新奥天然气","天然气","LNG","综合能源","公用事业"]},"guangdong marubi biotechnology co., ltd.":{"tracks":["beauty_personal_home"],"niche":"重组胶原蛋白抗衰护肤龙头","aliases":["丸美生物","丸美","恋火","重组胶原蛋白","国货美妆"]},"sainte nutritional inc.":{"tracks":["food_bev_agri"],"niche":"婴幼儿及全人群特医营养食品","aliases":["圣桐特医","特医食品","婴幼儿配方","营养健康"]},"unisplendour corporation limited":{"tracks":["pcb_server_hw","cloud_data_cybersec","ai_foundation_llm"],"niche":"新华三AI服务器·交换机与灵犀大模型","aliases":["紫光股份","新华三","H3C","AI服务器","800G交换机","LinSeer灵犀大模型","交换机","智算中心"],"aiFacets":["llm_infra"]},"pharmeyes cayman holding limited":{"tracks":["med_service_digital","enterprise_saas_ind_sw"],"niche":"医药渠道数字化与数据赋能平台","aliases":["倍通数智","医药数据","渠道数字化","医疗SaaS"]},"shenzhen sdmc technology co., ltd.":{"tracks":["smart_terminal_iot","ai_vertical_scene"],"niche":"AI Home智能终端与Cedar家庭智能体","aliases":["华曦达","SDMC","AI Home","Cedar智能体","Google TV终端","Google TV","智能终端","Wi-Fi路由"],"aiFacets":["voice_avatar"]},"sunking semiconductor co., limited":{"tracks":["analog_power_sensor"],"niche":"定制化MOSFET功率芯片","aliases":["尚鼎芯","MOSFET","功率半导体","电源管理"]},"beijing deepzero technology co., ltd.":{"tracks":["ai_vertical_scene","ai_enterprise_agent","digital_mkt_biz_svc"],"niche":"AlphaDesk决策AI营销智能体","aliases":["深演智能","DeepZero","AlphaDesk","AlphaData","Deep Agent","决策AI营销","营销智能体","决策AI"],"aiFacets":["ai_mkt_ecom","ent_agent"]},"huoli group holdings limited":{"tracks":["travel_hotel_mobility"],"niche":"航班管家与高铁管家出行平台","aliases":["活力集团","航班管家","高铁管家","OTA","大出行"]},"shenzhen ldrobot co., ltd":{"tracks":["humanoid_service_robot","analog_power_sensor"],"niche":"扫地机/割草机视觉dTOF激光雷达龙头","aliases":["乐动机器人","LDRobot","机器人激光雷达","dTOF","SLAM","割草机器人","激光雷达","机器人视觉"]},"lung fung group holdings limited":{"tracks":["ecommerce_retail","beauty_personal_home"],"niche":"香港龙头连锁药妆及美妆零售","aliases":["龙丰集团","香港药妆","连锁零售","美妆个护"]},"uisee technologies (beijing) co., ltd.":{"tracks":["adas_lidar_driving","ind_robot_automation"],"niche":"机场及厂区封闭场景L4无人物流龙头","aliases":["驭势科技","UISEE","U-Drive","机场无人驾驶","L4无人物流","L4无人驾驶","无人牵引车","自动驾驶"],"aiFacets":["ai_industrial"]},"ningbo haishangxian information technology co., ltd.":{"tracks":["ecommerce_retail","food_bev_agri"],"niche":"海洋渔业卫星通信与海鲜B2B","aliases":["海上鲜","海鲜B2B","海洋渔业","北斗通信"]},"soulgate inc.":{"tracks":["ai_vertical_scene","ip_toys_media_gaming"],"niche":"AI原生开放式情感社交与元宇宙平台","aliases":["Soul","Soulgate","任意门","Soul X大模型","AI陪伴社交","情绪价值","社交娱乐","AI社交"],"aiFacets":["ai_social_edu","voice_avatar"]},"shanghai top numerical control technology co., ltd.":{"tracks":["precision_cnc_laser","heavy_equip_aerospace"],"niche":"航空航天五轴数控机床母机","aliases":["拓璞数控","五轴机床","工业母机","航空航天装备","CNC"]},"xgd inc.":{"tracks":["smart_terminal_iot","fin_fintech"],"niche":"POS智能支付终端与跨境收单","aliases":["新国都","商用POS","跨境支付","收单终端"]},"terminus smart technology co., ltd. (formerly known as chongqing terminus smart":{"tracks":["ai_enterprise_agent","smart_terminal_iot","ai_foundation_llm"],"niche":"TacOS空间智能体与城市级AIoT算力","aliases":["特斯联","Terminus","TacOS","空间智能","AIoT智算","领域大模型","AIoT","智慧城市"],"aiFacets":["ai_industrial","ent_agent","llm_infra"]},"zhejiang zhongjian technology co., ltd.":{"tracks":["humanoid_service_robot","heavy_equip_aerospace"],"niche":"园林机械转型 · 四足机器狗与1X人形链","aliases":["中坚科技","Zhongjian","四足机器狗","1X Technologies","具身智能","割草机器人","四足机器人","园林机械"]},"mandi inc.":{"tracks":["pharma_specialty_tcm","beauty_personal_home"],"niche":"三生分拆脱发米诺地尔皮肤龙头","aliases":["蔓迪国际","蔓迪","米诺地尔","脱发治疗","皮肤用药"]},"genor biopharma holdings limited":{"tracks":["pharma_specialty_tcm","biotech_oncology"],"niche":"亿腾合并嘉和·抗感染肿瘤药企","aliases":["亿腾嘉和","嘉和生物","亿腾医药","抗感染","肿瘤药"]},"janbon materials co., ltd. (formerly known as janbon high tech co., ltd.)":{"tracks":["solar_wind_hydrogen","chem_new_materials"],"niche":"光伏导电银粉核心国产供应商","aliases":["建邦高科","建邦金属","光伏银粉","光伏银浆","TOPCon"]},"nanjing healthnice pharmaceutical technology co., ltd.":{"tracks":["cxo_lifesci_ai","pharma_specialty_tcm"],"niche":"改良型新药CXO+MAH研发平台","aliases":["海纳医药","CXO","改良型新药","MAH","仿创结合"]},"artificial intelligent interconnection technology co., ltd.":{"tracks":["ai_multimodal_aigc","adas_lidar_driving"],"niche":"高精度空间智能视觉与智慧交通","aliases":["智慧互通","AICT","爱泊车","AIPARK","空间智能","车路协同","智慧交通"],"aiFacets":["ai_industrial","video_3d_aigc"]},"novabridge biosciences - b":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"肿瘤双抗与眼科生物药18A平台","aliases":["新桥生物","天境生物","18A","Claudin18.2双抗","眼科双抗"]},"dermavon holdings limited":{"tracks":["pharma_specialty_tcm","beauty_personal_home"],"niche":"康哲分拆皮肤处方药及护肤平台","aliases":["德镁医药","康哲药业","皮肤药","功效护肤","实物分派"]},"sichuan teway food group co., ltd.":{"tracks":["food_bev_agri"],"niche":"好人家复合调味料及底料龙头","aliases":["天味食品","好人家","复合调味料","火锅底料"]},"beijing hiducation technology corporation limited":{"tracks":["enterprise_saas_ind_sw"],"niche":"职业资格在线教育培训平台","aliases":["嗨学网","职业教育","数字教育","在线培训"]},"xiamen hithium energy storage technology co., ltd.":{"tracks":["battery_ess"],"niche":"大储与长时储能专精电芯龙头","aliases":["海辰储能","大储","储能电芯","钠离子储能"]},"everdisplay optronics (shanghai) co., ltd.":{"tracks":["consumer_elec_supply"],"niche":"中大尺寸AMOLED显示面板龙头","aliases":["和辉光电","AMOLED","OLED面板","平板显示","车载显示"]},"sharetronic data technology co., ltd.":{"tracks":["pcb_server_hw","cloud_data_cybersec","smart_terminal_iot"],"niche":"AI算力服务器租赁 · 存储与AIoT终端","aliases":["协创数据","Sharetronic","AI算力租赁","GPU服务器","企业级存储","AIoT","算力服务器","数据存储"],"aiFacets":["llm_infra"]},"jintan limited":{"tracks":["ip_toys_media_gaming","food_bev_agri"],"niche":"热门动漫IP趣玩零食潮玩食玩","aliases":["金添动漫","IP食玩","奥特曼","谷子经济","休闲零食"]},"yuwang bionutrition limited":{"tracks":["food_bev_agri","cxo_lifesci_ai"],"niche":"全球食品级精制鱼油CDMO龙头","aliases":["禹王生物","精制鱼油","营养保健","Omega-3","膳食补充剂"]},"lakala payment co., ltd.":{"tracks":["fin_fintech"],"niche":"第三方数字支付与跨境收单龙头","aliases":["拉卡拉","第三方支付","跨境支付","商户SaaS"]},"simco infrastructure private credit ofc":{"tracks":["fin_fintech"],"niche":"香港基础设施私募信贷基金OFC","aliases":["思卓私募信贷","OFC","私募信贷","基建基金"]},"baishan cloud holdings limited":{"tracks":["cloud_data_cybersec","ai_foundation_llm"],"niche":"全球边缘云安全与AI边缘推理调度","aliases":["白山云","Baishan Cloud","边缘云","AI推理","边缘CDN","出海算力","CDN","零信任安全"],"aiFacets":["llm_infra"]},"listed:02439":{"tracks":["chem_new_materials"],"niche":"生物可降解塑料制品制造商","aliases":["中宝新材","生物可降解","新材料","环保包装"]},"listed:02405":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene"],"niche":"出海数字营销与PowerTokens大模型API","aliases":["力盟科技","Powerwin","PowerTokens.ai","大模型聚合","跨境出海营销","出海营销","数字营销","跨境SaaS"],"aiFacets":["ai_mkt_ecom","llm_infra"]},"listed:09669":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"一体化HR SaaS与AI面试招聘智能体","aliases":["北森控股","Beisen","HR SaaS","AI面试","招聘智能体","HCM","人才管理"],"aiFacets":["ent_agent"]},"listed:06623":{"tracks":["fin_fintech"],"niche":"小微企业及零售信贷金融科技","aliases":["陆金所","金融科技","助贷","小微金融"]},"listed:02415":{"tracks":["med_service_digital","ai_pharma_health","digital_mkt_biz_svc"],"niche":"医生平台与梅斯小智医学科研大模型","aliases":["梅斯健康","MedSci","梅斯小智","DeepEvidence","医学大模型","药企数字营销","数字医疗","医药数字营销"],"aiFacets":["ai_med"]},"listed:06979":{"tracks":["food_bev_agri"],"niche":"港股酱香与兼香白酒核心标的","aliases":["珍酒李渡","白酒","酱香白酒","珍酒"]},"listed:02480":{"tracks":["biotech_metabolic_cgt"],"niche":"带状疱疹及传染病疫苗18A","aliases":["绿竹生物","18A","带状疱疹疫苗","LZ901","重组疫苗"]},"listed:02442":{"tracks":["property_construction"],"niche":"香港被动消防工程分包商","aliases":["怡俊集团","香港营造","消防工程","建筑工程"]},"listed:02486":{"tracks":["digital_mkt_biz_svc"],"niche":"快消行业线下现场营销服务商","aliases":["普乐师","商品营销","快消督导","线下营销"]},"listed:09689":{"tracks":["energy_utilities_env"],"niche":"华南成品油及燃料油贸易调和","aliases":["金泰丰","油品贸易","成品油","能源分销"]},"listed:02416":{"tracks":["digital_mkt_biz_svc","enterprise_saas_ind_sw"],"niche":"企业办公IT设备订阅服务龙头","aliases":["易点云","设备订阅","IT租赁","企业服务"]},"listed:09930":{"tracks":["logistics_supply_chain","property_construction"],"niche":"高空作业车等工程设备运营龙头","aliases":["宏信建发","设备租赁","高空作业车","工程设备"]},"listed:02487":{"tracks":["biotech_metabolic_cgt","pharma_specialty_tcm"],"niche":"皮肤外用及防脱发创新药18A","aliases":["科笛集团","18A","皮肤药","脱发治疗","外用米诺地尔"]},"listed:00933":{"tracks":["gold_jewelry_apparel"],"niche":"Clarks鞋履及李宁系消费控股","aliases":["非凡领越","Clarks","堡狮龙","品牌鞋服","李宁系"]},"listed:09885":{"tracks":["med_service_digital","ecommerce_retail"],"niche":"院外医药B2B数字化电商龙头","aliases":["药师帮","医药电商","医药B2B","基层医疗"]},"listed:02105":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"肿瘤与ActRII增肌减脂18A","aliases":["来凯医药","18A","LAE102","减重","ActRII","肿瘤"]},"listed:09860":{"tracks":["medtech_ivd"],"niche":"全国第三方独立医学检验ICL","aliases":["艾迪康","第三方检验","ICL","IVD","特检"]},"listed:02481":{"tracks":["energy_utilities_env"],"niche":"跨省清洁供热与智慧热网运营","aliases":["慧居科技","智慧供热","城市供暖","公用事业"]},"listed:06990":{"tracks":["biotech_oncology"],"niche":"TROP2 ADC创新药龙头","aliases":["科伦博泰","18A","ADC","芦康沙妥珠单抗","TROP2"]},"listed:03650":{"tracks":["gold_jewelry_apparel","ai_vertical_scene","smart_terminal_iot"],"niche":"Keepace.ai运动大模型与智能健身生态","aliases":["Keep","Keepace.ai","AI健身教练","运动大模型","超级AI会员","运动科技","居家健身","运动消费品"],"aiFacets":["ai_social_edu","ai_med"]},"listed:06683":{"tracks":["ip_toys_media_gaming","ecommerce_retail"],"niche":"明星IP运营与魔胴新零售平台","aliases":["巨星传奇","周杰伦IP","IP运营","魔胴咖啡","潮玩文创"]},"listed:01284":{"tracks":["digital_mkt_biz_svc"],"niche":"香港新媒体整合广告营销服务","aliases":["新传企划","香港营销","数字媒体","整合营销"]},"listed:02271":{"tracks":["property_construction"],"niche":"长三角城市物业管理服务商","aliases":["众安智慧生活","物业管理","城市服务"]},"listed:01541":{"tracks":["biotech_oncology"],"niche":"CD47与VEGF双抗肿瘤18A","aliases":["宜明昂科","18A","CD47","VEGF双抗","IO","肿瘤免疫"]},"listed:02490":{"tracks":["logistics_supply_chain"],"niche":"跨境海运物流与船舶运营服务","aliases":["乐舱物流","跨境物流","集装箱航运","海运代理"]},"listed:02496":{"tracks":["biotech_oncology"],"niche":"肿瘤双特异性抗体创新药18A","aliases":["友芝友生物","18A","双抗","肿瘤免疫"]},"listed:09690":{"tracks":["ecommerce_retail","auto_cockpit_parts"],"niche":"O2O汽车养护与后市场服务龙头","aliases":["途虎养车","汽车后市场","连锁汽修","O2O零售"]},"listed:06682":{"tracks":["ai_foundation_llm","ai_enterprise_agent"],"niche":"式说大模型与先知AI Agent决策平台","aliases":["第四范式","4Paradigm","式说大模型","先知AI平台","SageOS","AI Agent","决策AI","企业级AI"],"aiFacets":["llm_infra","ent_agent"]},"listed:09686":{"tracks":["med_service_digital"],"niche":"城市云医院与数字健康网络","aliases":["东软熙康","云医院","互联网医疗","智慧医疗"]},"listed:09890":{"tracks":["ip_toys_media_gaming","digital_mkt_biz_svc"],"niche":"贪玩游戏精确买量发行运营","aliases":["中旭未来","贪玩游戏","游戏发行","买量营销"]},"listed:09882":{"tracks":["heavy_equip_aerospace"],"niche":"矿山及工程机械回转支承部件","aliases":["永联丰","工程机械","矿山机械","机械零部件"]},"listed:01973":{"tracks":["fin_fintech"],"niche":"专注新消费赛道的私募股权投资","aliases":["天图投资","私募股权","VC/PE","消费投资"]},"listed:02501":{"tracks":["enterprise_saas_ind_sw","cloud_data_cybersec"],"niche":"广西高校及政务信息化方案商","aliases":["迈越科技","教育信息化","智慧校园","云桌面"]},"listed:02451":{"tracks":["ev_oem_vehicles"],"niche":"液冷电机电动两轮车龙头品牌","aliases":["绿源集团","电动两轮车","液冷电机","智能出行"]},"listed:09676":{"tracks":["food_bev_agri"],"niche":"厨房主食大米与玉米杂粮龙头","aliases":["十月稻田","东北大米","杂粮主食","食品消费"]},"listed:01519":{"tracks":["logistics_supply_chain"],"niche":"东南亚及中国全球化快递网络","aliases":["极兔速递","快递物流","东南亚快递","跨境物流"]},"listed:02517":{"tracks":["tea_catering","ecommerce_retail"],"niche":"万店在家吃饭火锅烧烤食材连锁","aliases":["锅圈","火锅食材","连锁门店","社区餐饮零售"]},"listed:02429":{"tracks":["ecommerce_retail"],"niche":"全国智能无人自动售货机龙头","aliases":["友宝在线","自动售货","无人零售","智能货柜"]},"listed:02473":{"tracks":["travel_hotel_mobility","fin_fintech"],"niche":"淘汽汽车融资租赁及车队零售","aliases":["喜相逢","汽车融资租赁","以租代购","汽车金融"]},"listed:02499":{"tracks":["logistics_supply_chain"],"niche":"全国B2B叉车场内物流设备租赁","aliases":["佛朗斯","叉车租赁","场内物流","设备运营"]},"listed:01111":{"tracks":["digital_mkt_biz_svc"],"niche":"品牌广告与全案整合营销商","aliases":["华视集团","品牌营销","广告代理","数字营销"]},"listed:02268":{"tracks":["cxo_lifesci_ai"],"niche":"全球ADC偶联药CRDMO龙头","aliases":["药明合联","ADC CRDMO","CXO","生物偶联药","XDC"]},"listed:02520":{"tracks":["property_construction","energy_utilities_env"],"niche":"工业与新能源专业安装EPC","aliases":["山西安装","安装工程","新能源EPC","建筑工程"]},"listed:02483":{"tracks":["fin_fintech"],"niche":"香港遥距无抵押个人放贷科技","aliases":["K Cash","香港金融科技","消费信贷","数字放贷"]},"listed:02521":{"tracks":["property_construction"],"niche":"广深商业楼宇及公共环卫清洁","aliases":["升辉清洁","环卫清洁","物业保洁","城市服务"]},"listed:09663":{"tracks":["solar_wind_hydrogen"],"niche":"氢燃料电池电堆及系统龙头","aliases":["国鸿氢能","氢燃料电池","氢能","电堆系统"]},"listed:02419":{"tracks":["food_bev_agri"],"niche":"西南生猪及黄羽鸡一体化养殖","aliases":["德康农牧","生猪养殖","农牧养殖","食品农业"]},"listed:01497":{"tracks":["food_bev_agri"],"niche":"即食燕窝及中式滋补食品龙头","aliases":["燕之屋","燕窝","滋补营养品","消费食品"]},"listed:00666":{"tracks":["battery_ess"],"niche":"青山系储能与动力锂电池龙头","aliases":["瑞浦兰钧","储能电池","动力电池","问顶电池","青山系"]},"listed:02502":{"tracks":["chem_new_materials","solar_wind_hydrogen"],"niche":"氢化苯精细化工与清洁能源","aliases":["金源氢化","精细化工","氢能副产氢","LNG"]},"listed:01274":{"tracks":["adas_lidar_driving"],"niche":"乘用车高阶智驾域控制器Tier1龙头","aliases":["知行科技","知行汽车","iMotion","iDC域控","行泊一体","ADAS","知行汽车科技","智能驾驶"]},"listed:02516":{"tracks":["logistics_supply_chain"],"niche":"跨境电商端到端直邮物流服务","aliases":["泛远国际","跨境物流","电商物流","国际货运"]},"listed:02511":{"tracks":["biotech_metabolic_cgt"],"niche":"MASH及代谢疾病小分子18A","aliases":["君圣泰医药","18A","MASH","NASH","代谢疾病","HTD1801"]},"listed:02489":{"tracks":["metals_mining"],"niche":"山东烟台黄金开采与金矿运营","aliases":["集海资源","黄金","金矿开采","有色矿业"]},"listed:06911":{"tracks":["tea_catering","food_bev_agri"],"niche":"原叶普洱茶品牌与经销连锁","aliases":["澜沧古茶","普洱茶","原叶茶","茶叶连锁"]},"listed:02149":{"tracks":["analog_power_sensor"],"niche":"工业级模拟芯片与图案晶圆商","aliases":["贝克微","模拟芯片","图案晶圆","电源管理","信号链"]},"listed:09880":{"tracks":["humanoid_service_robot"],"niche":"港股人形与工业具身机器人整机龙头","aliases":["优必选","UBTECH","Walker S","人形机器人","具身智能","服务机器人","Walker"]},"listed:02498":{"tracks":["adas_lidar_driving","humanoid_service_robot"],"niche":"车载数字激光雷达与机器人视觉龙头","aliases":["速腾聚创","RoboSense","M系列激光雷达","EMX","Active Camera","具身之眼","激光雷达","LiDAR"]},"listed:06959":{"tracks":["ecommerce_retail","auto_cockpit_parts"],"niche":"汽车质押车监控与经销商服务","aliases":["长久股份","汽车流通","质押车监管","汽车后市场"]},"listed:02453":{"tracks":["med_service_digital"],"niche":"质子治疗肿瘤医院医疗集团","aliases":["美中嘉和","肿瘤医院","质子治疗","民营医院"]},"listed:02503":{"tracks":["property_construction"],"niche":"深圳建筑总承包与市政施工商","aliases":["中深建业","建筑工程","总承包","市政施工"]},"listed:02477":{"tracks":["property_construction","cloud_data_cybersec"],"niche":"电信网络运维与通信工程服务","aliases":["经纬天地","通信工程","网络运维","ICT服务"]},"listed:02540":{"tracks":["digital_mkt_biz_svc"],"niche":"中国移动互联网信息流广告代理","aliases":["乐思集团","移动广告","数字营销","信息流广告"]},"listed:02535":{"tracks":["property_construction"],"niche":"香港公私营钢结构建筑工程","aliases":["泓基集团","钢结构","香港营造","建筑工程"]},"listed:02509":{"tracks":["biotech_metabolic_cgt"],"niche":"银屑病及哮喘自免抗体18A","aliases":["荃信生物","18A","自免","单抗","银屑病","特应性皮炎"]},"listed:09879":{"tracks":["chem_new_materials","food_bev_agri"],"niche":"国内特种钾肥及氯化钾生产商","aliases":["米高集团","钾肥","农化","复合肥"]},"listed:02536":{"tracks":["travel_hotel_mobility","ip_toys_media_gaming"],"niche":"中欧捷克奥地利博彩娱乐酒店","aliases":["百乐皇宫","博彩酒店","欧洲文旅","娱乐度假"]},"listed:02497":{"tracks":["food_bev_agri"],"niche":"山东设施农业盆栽蔬菜种植商","aliases":["富景中国","盆栽蔬菜","设施农业","农牧生鲜"]},"listed:02598":{"tracks":["fin_fintech"],"niche":"全球跨境数字支付与收单龙头","aliases":["连连数字","跨境支付","全球收单","金融科技"]},"listed:02555":{"tracks":["tea_catering"],"niche":"鲜果奶茶万店现制茶饮品牌","aliases":["茶百道","现制茶饮","新茶饮","加盟连锁"]},"listed:02515":{"tracks":["property_construction"],"niche":"天津市政与石化工程建筑商","aliases":["天津建发","建筑工程","市政工程","工程施工"]},"listed:02438":{"tracks":["ai_multimodal_aigc","ai_foundation_llm"],"niche":"序列猴子大模型 · 魔音与奇妙元数字人","aliases":["出门问问","Mobvoi","序列猴子","魔音工坊","奇妙元","TicNote","数字人","AIGC配音"],"aiFacets":["voice_avatar","video_3d_aigc","llm_infra"]},"listed:02556":{"tracks":["ai_vertical_scene","enterprise_saas_ind_sw","digital_mkt_biz_svc"],"niche":"Tforce营销大模型与智能体中台","aliases":["迈富时","Marketingforce","珍岛集团","AI-Agentforce","Tforce大模型","营销SaaS","AI SaaS","T云"],"aiFacets":["ai_mkt_ecom","ent_agent"]},"listed:02529":{"tracks":["property_construction"],"niche":"长沙国资城市运营与物管服务","aliases":["泓盈城市服务","城市运营","物业管理","国资物管"]},"listed:02898":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"抗体细胞因子肿瘤免疫18A","aliases":["盛禾生物","18A","抗体细胞因子","肿瘤免疫","IO"]},"listed:00917":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene","smart_terminal_iot"],"niche":"全感物理AI智能体终端交互营销","aliases":["趣致集团","Qunabox","趣拿","物理AI营销","AI数字人导购","互动终端","智能终端营销","互动营销"],"aiFacets":["ai_mkt_ecom","voice_avatar"]},"listed:02505":{"tracks":["logistics_supply_chain"],"niche":"大件跨境电商海外仓供应链","aliases":["EDA集团","海外仓","跨境物流","大件电商物流"]},"listed:02443":{"tracks":["ecommerce_retail","travel_hotel_mobility"],"niche":"全国B2B二手车拍卖交易平台","aliases":["汽车街","二手车拍卖","汽车流通","B2B平台"]},"listed:02550":{"tracks":["ip_toys_media_gaming","ai_vertical_scene","digital_mkt_biz_svc"],"niche":"六层AI推荐引擎与AIGC数字阅读营销","aliases":["宜搜科技","Easou","AI推荐引擎","AIGC数字阅读","AI营销","数字阅读","网文","AI推荐"],"aiFacets":["ai_mkt_ecom"]},"listed:02522":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"医学影像连锁龙头 · 影禾医脉大模型","aliases":["一脉阳光","影禾医脉","影像AI大模型","第三方医学影像","小君医生","医学影像","医疗服务","影像AI"],"aiFacets":["ai_med"]},"listed:02228":{"tracks":["ai_pharma_health","cxo_lifesci_ai"],"niche":"量子物理+AI制药(AIDD)与自动化实验室","aliases":["晶泰科技","QuantumPharm","XtalPi","AI制药","AIDD","晶型预测","自动化实验室","18C"],"aiFacets":["ai_drug"]},"listed:02512":{"tracks":["cloud_data_cybersec","ai_foundation_llm"],"niche":"灵境云边缘计算与EdgeAIoT算力调度","aliases":["云工场","Cloud Factory","灵境云","边缘云","EdgeAIoT","IDC算力","IDC","算力租赁"],"aiFacets":["llm_infra"]},"listed:02881":{"tracks":["chem_new_materials"],"niche":"苯甲酸系精细化工全球龙头","aliases":["精细化工","苯甲酸","防腐剂","化工新材料","食品添加剂"]},"listed:02559":{"tracks":["travel_hotel_mobility"],"niche":"顺风车与智慧出租车出行平台","aliases":["顺风车","共享出行","网约车","嘀嗒","智慧交通"]},"listed:06181":{"tracks":["gold_jewelry_apparel"],"niche":"古法黄金高端珠宝连锁龙头","aliases":["古法黄金","黄金珠宝","高端消费","老铺黄金","足金饰品"]},"listed:02479":{"tracks":["cloud_data_cybersec"],"niche":"API数据流通与数据要素平台","aliases":["API数据","聚合数据","数据要素","大数据","数据服务"]},"listed:01354":{"tracks":["property_construction"],"niche":"陕西国资城市服务与物业管理","aliases":["物业管理","城市运营","国资物管","经发物业"]},"listed:02545":{"tracks":["property_construction","cloud_data_cybersec"],"niche":"通信网络基础设施工程与运维","aliases":["通信工程","新基建","5G基站","智能化工程","中赣通信"]},"listed:06657":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"AI Native票财税大模型与企信智能体","aliases":["百望股份","百望云","票财税大模型","AI Native","企业智能体","电子发票","财税SaaS","企业Agent"],"aiFacets":["ent_agent"]},"listed:06086":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"杏石医疗大模型与H2H线上慢病管理","aliases":["方舟云康","方舟健客","杏石大模型","AI+H2H","慢病管理","互联网医疗","AI医疗","医药电商"],"aiFacets":["ai_med"]},"listed:09680":{"tracks":["travel_hotel_mobility","adas_lidar_driving"],"niche":"大湾区网约车与Robotaxi平台","aliases":["网约车","Robotaxi","共享出行","自动驾驶","广汽系"]},"listed:01334":{"tracks":["energy_utilities_env","heavy_equip_aerospace"],"niche":"石化炼化硫回收与环保装备","aliases":["石化装备","硫回收","环保设备","催化裂化","VOCs治理"]},"listed:02495":{"tracks":["ai_foundation_llm","ai_enterprise_agent"],"niche":"可信智能体与企业级交互式语音AI","aliases":["声通科技","Voicecomm","Trusted Agents","交互式AI","企业语音AI","对话智能","语音AI","企业Agent"],"aiFacets":["voice_avatar","ent_agent"]},"listed:02507":{"tracks":["heavy_equip_aerospace"],"niche":"全球私人通航飞机制造龙头","aliases":["通航飞机","低空经济","公务机","航空制造","西锐"]},"listed:02531":{"tracks":["enterprise_saas_ind_sw","auto_cockpit_parts"],"niche":"汽车后市场智能硬件与车联网","aliases":["车联网","汽车SaaS","4S店数字化","智能车载","广联科技"]},"listed:01471":{"tracks":["fin_fintech"],"niche":"海尔系数字化保险经纪平台","aliases":["保险代理","保险科技","金融科技","海尔系","众淼控股"]},"listed:02533":{"tracks":["adas_lidar_driving","ai_compute_chips"],"niche":"车规级华山/武当跨域智驾SoC芯片(18C)","aliases":["黑芝麻智能","Black Sesame","华山A1000","武当C1200","车规AI芯片","舱驾一体","智驾芯片","车规级SoC"]},"listed:02410":{"tracks":["biotech_oncology"],"niche":"EGFR三代及CDK4/6肿瘤18A","aliases":["18A","肿瘤","小分子靶向","EGFR-TKI","NSCLC","同源康"]},"listed:00300":{"tracks":["beauty_personal_home","ind_robot_automation","grid_aidc_power"],"niche":"白电龙头 · 库卡机器人与液冷","aliases":["大家电","白电","库卡","KUKA","工业机器人","数据中心液冷"]},"listed:02549":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"跨境出海DTC厨具炊具品牌","aliases":["厨具","炊具","跨境电商","DTC出海","卡罗特"]},"listed:02576":{"tracks":["ai_pharma_health","cxo_lifesci_ai","enterprise_saas_ind_sw"],"niche":"Wiz临床AI大模型与药物试验智能体","aliases":["太美医疗","TrialOS","Wiz文思大模型","临床AI智能体","iPV","临床SaaS","医药研发数字化","CRO"],"aiFacets":["ai_drug","ent_agent"]},"listed:09639":{"tracks":["property_construction"],"niche":"香港土木工程建造与机电营造","aliases":["香港营造","建筑工程","土木工程","机电工程","公营基建"]},"listed:02567":{"tracks":["cloud_data_cybersec","ai_foundation_llm","ai_multimodal_aigc"],"niche":"音视频云PaaS · 灵矽多模态AI推理","aliases":["七牛智能","七牛云","Qiniu","灵矽AI","音视频云","MaaS推理","云计算","MaaS"],"aiFacets":["llm_infra","video_3d_aigc"]},"listed:02460":{"tracks":["food_bev_agri"],"niche":"包装饮用水(怡宝)与软饮龙头","aliases":["包装饮用水","怡宝","软饮料","食品饮料","华润饮料"]},"listed:09660":{"tracks":["adas_lidar_driving","ai_compute_chips"],"niche":"征程智驾计算芯片与HSD端到端NOA龙头","aliases":["地平线","Horizon Robotics","征程6","HSD","BPU","端到端智驾","智驾芯片","征程芯片"]},"listed:02465":{"tracks":["battery_materials"],"niche":"磷酸铁锂正极材料与环保车品","aliases":["磷酸铁锂","正极材料","锂电材料","LFP","龙蟠科技"]},"listed:02562":{"tracks":["ai_vertical_scene","ecommerce_retail","enterprise_saas_ind_sw"],"niche":"Geene 2.0多模型AI电商与东南亚商务","aliases":["狮腾控股","Synagistics","Geene 2.0","AI数字商务","东南亚D2C","De-SPAC","东南亚电商","电商代运营"],"aiFacets":["ai_mkt_ecom","ent_agent"]},"listed:02563":{"tracks":["biotech_oncology"],"niche":"埃博霉素微管稳定剂肿瘤18A","aliases":["18A","肿瘤","优替德隆","乳腺癌","微管稳定剂","华昊中天"]},"listed:02510":{"tracks":["logistics_supply_chain"],"niche":"亚太区域集装箱班轮航运商","aliases":["集装箱航运","海运","跨境物流","亚太航线","德翔海运"]},"listed:02551":{"tracks":["auto_cockpit_parts","consumer_elec_supply"],"niche":"吉利系智能车载LED与新型显示","aliases":["车灯","车载LED","Mini LED","吉利系","汽车电子","晶科电子"]},"listed:02519":{"tracks":["ecommerce_retail","logistics_supply_chain"],"niche":"欧美家居跨境电商与大件物流","aliases":["跨境电商","家居出海","大件物流","海外仓","傲基"]},"listed:02582":{"tracks":["solar_wind_hydrogen"],"niche":"车载供氢系统与加氢站装备","aliases":["氢能","储氢","加氢站","绿氢","国富氢能"]},"listed:06936":{"tracks":["logistics_supply_chain"],"niche":"亚洲最大综合物流与快递龙头","aliases":["快递","综合物流","跨境物流","供应链","顺丰"]},"listed:02566":{"tracks":["biotech_metabolic_cgt","pharma_specialty_tcm"],"niche":"GLP-1生物类似药与骨科蛋白","aliases":["GLP-1","司美格鲁肽","减重","生物类似药","九源基因"]},"listed:02585":{"tracks":["gold_jewelry_apparel"],"niche":"下沉市场纯金首饰珠宝品牌","aliases":["黄金珠宝","足金饰品","加盟连锁","婚庆黄金","梦金园"]},"listed:02586":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"AI优品/定价智能体与零售数字化OS","aliases":["多点数智","Dmall","Dmall OS","AI零售智能体","AI定价","零售SaaS","零售数字化","SaaS"],"aiFacets":["ent_agent"]},"listed:02570":{"tracks":["solar_wind_hydrogen"],"niche":"氢燃料电池系统与绿氢电解槽","aliases":["燃料电池","氢能","电解槽","绿氢","重塑能源"]},"listed:01318":{"tracks":["beauty_personal_home"],"niche":"中国高端国货彩妆与护肤龙头","aliases":["国货美妆","彩妆","高端护肤","毛戈平","化妆品"]},"listed:02593":{"tracks":["food_bev_agri"],"niche":"香港本土膳食营养保健品品牌","aliases":["营养保健","保健品","免疫健康","香港消费","草姬"]},"listed:00999":{"tracks":["tea_catering"],"niche":"大众直营新徽菜连锁餐饮龙头","aliases":["连锁餐饮","大众中餐","徽菜","直营餐饮","小菜园"]},"listed:02432":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"协作机械臂龙头 · 具身人形Atom","aliases":["越疆","Dobot","协作机器人","Dobot Atom","具身智能","人形机器人","工业机器人"]},"listed:02431":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"L2+量产智驾iPilot与智能座舱DMS方案","aliases":["佑驾创新","Minieye","iPilot","DMS座舱","L2+智驾","L4小巴","高阶智驾","ADAS"]},"listed:02587":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"医疗AI数字员工与全周期健康管理","aliases":["健康之路","HealthyWay","医疗AI数字员工","AI医助","互联网医疗","数字医疗","在线问诊","健康管理"],"aiFacets":["ai_med"]},"listed:02577":{"tracks":["analog_power_sensor","grid_aidc_power"],"niche":"硅基氮化镓GaN功率芯片全球龙头","aliases":["英诺赛科","InnoScience","氮化镓","GaN","800V AIDC电源","英伟达GaN","功率半导体","800VDC"]},"listed:02506":{"tracks":["ai_pharma_health","med_service_digital"],"niche":"星火医疗大模型与智医助理诊疗龙头","aliases":["讯飞医疗","星火医疗大模型","智医助理","AI辅诊","医学大模型","AI医疗","医疗大模型","互联网医疗"],"aiFacets":["ai_med"]},"listed:06681":{"tracks":["ai_pharma_health","medtech_ivd"],"niche":"认知障碍AI数字疗法(DTx)18A龙头","aliases":["脑动极光","BrainAurora","AI数字疗法","DTx","脑科学","认知障碍","18A","数字疗法"],"aiFacets":["ai_med"]},"listed:02560":{"tracks":["property_construction","chem_new_materials"],"niche":"水泥与混凝土外加剂化工龙头","aliases":["水泥外加剂","混凝土外加剂","建筑材料","海螺材料","聚醚单体"]},"listed:02613":{"tracks":["energy_utilities_env","heavy_equip_aerospace"],"niche":"船舶脱硫系统与海工环保装备","aliases":["船舶环保","脱硫系统","海工装备","节能减排","汇舸环保"]},"listed:00325":{"tracks":["ip_toys_media_gaming"],"niche":"拼搭角色类潮玩积木龙头","aliases":["潮玩","谷子经济","拼搭玩具","IP衍生品","布鲁可"]},"listed:02530":{"tracks":["food_bev_agri"],"niche":"高端母婴藻油DHA营养食品","aliases":["母婴营养","DHA","营养保健","益生菌","纽曼思"]},"listed:00805":{"tracks":["ev_oem_vehicles"],"niche":"澳新欧美房车制造与出口商","aliases":["房车","拖挂房车","新能源房车","整车","新吉奥"]},"listed:02596":{"tracks":["fin_fintech"],"niche":"四川宜宾产业特色城市商业银行","aliases":["银行","城商行","五粮液系","区域金融","宜宾商行"]},"listed:02571":{"tracks":["adas_lidar_driving","enterprise_saas_ind_sw"],"niche":"Sim Pro自动驾驶AI仿真测试与验证龙头","aliases":["赛目科技","Saimo","Sim Pro","自动驾驶仿真","合成场景","ICV测试","仿真测试","自动驾驶"],"aiFacets":["ai_industrial"]},"listed:01364":{"tracks":["tea_catering"],"niche":"下沉大众现制茶饮连锁龙头","aliases":["现制茶饮","新茶饮","加盟连锁","冷链配送","古茗"]},"listed:09893":{"tracks":["metals_mining"],"niche":"民用爆破与海外金铜矿山一体","aliases":["民爆","矿业","金矿","铜矿","比优集团"]},"listed:02097":{"tracks":["tea_catering"],"niche":"全球门店第一现制茶饮龙头","aliases":["现制茶饮","新茶饮","蜜雪冰城","雪王","出海连锁"]},"listed:06676":{"tracks":["ecommerce_retail","logistics_supply_chain"],"niche":"钢铁产业互联网B2B交易平台","aliases":["B2B电商","钢铁电商","产业互联网","De-SPAC","找钢网"]},"listed:06693":{"tracks":["metals_mining"],"niche":"国际化高成长纯黄金开采矿企","aliases":["黄金","金矿","有色金属","海外矿山","赤峰黄金"]},"listed:02561":{"tracks":["biotech_metabolic_cgt"],"niche":"长效生长激素与罕见病18A","aliases":["18A","内分泌","生长激素","长效制剂","维昇药业"]},"listed:02610":{"tracks":["metals_mining"],"niche":"东南亚印尼氧化铝生产领先企","aliases":["氧化铝","电解铝","有色金属","印尼基地","南山铝业国际"]},"listed:02569":{"tracks":["beauty_personal_home"],"niche":"出海欧亚市场婴童个护用品","aliases":["卫生用品","纸尿裤","母婴个护","海外ODM","舒宝国际"]},"listed:02625":{"tracks":["ecommerce_retail"],"niche":"苏中地区连锁商超与便利店","aliases":["连锁超市","便利店","生鲜零售","区域零售","宏信超市"]},"listed:03677":{"tracks":["battery_ess"],"niche":"新能源乘用车及储能动力电池","aliases":["动力电池","储能","锂电池","正力新能","PHEV电池"]},"listed:09606":{"tracks":["biotech_oncology"],"niche":"重磅出海ADC平台型18A龙头","aliases":["18A","ADC","HER2 ADC","B7-H3","BioNTech合作","映恩生物"]},"listed:01333":{"tracks":["heavy_equip_aerospace","adas_lidar_driving","ev_oem_vehicles"],"niche":"电动工程机械与无人驾驶矿卡","aliases":["电动工程机械","无人驾驶矿卡","新能源重卡","零碳矿山","博雷顿"],"aiFacets":["ai_industrial"]},"listed:02589":{"tracks":["tea_catering"],"niche":"北方及下沉现制茶饮连锁品牌","aliases":["现制茶饮","新茶饮","加盟连锁","沪上阿姨","轻果茶"]},"listed:02865":{"tracks":["solar_wind_hydrogen"],"niche":"N型TOPCon光伏电池片龙头","aliases":["光伏","TOPCon","光伏电池","N型电池","钧达股份"]},"listed:06831":{"tracks":["tea_catering"],"niche":"直营融合风味休闲中餐连锁","aliases":["连锁餐饮","休闲中餐","直营餐厅","绿茶集团","大众餐饮"]},"listed:03750":{"tracks":["battery_ess"],"niche":"全球动力与储能电池绝对龙头","aliases":["动力电池","储能","固态电池","麒麟电池","神行电池","宁德时代"]},"listed:02629":{"tracks":["medtech_ivd"],"niche":"miRNA胃癌早筛分子诊断18A","aliases":["早筛","IVD","分子诊断","miRNA","18A","Mirxes"]},"listed:01276":{"tracks":["pharma_specialty_tcm","biotech_oncology"],"niche":"创新药综合Big Pharma龙头","aliases":["Big Pharma","创新药","ADC","肿瘤","GLP-1","恒瑞医药"]},"listed:02565":{"tracks":["biotech_metabolic_cgt"],"niche":"长效GLP-1与减重代谢18A","aliases":["18A","GLP-1","减重","代谢","MASH","派格生物"]},"listed:02603":{"tracks":["ecommerce_retail","ai_vertical_scene","digital_mkt_biz_svc"],"niche":"Giikin AI+跨境社交电商与快消包装","aliases":["吉宏股份","Giikin AI","跨境社交电商","AI选品投放","TikTok电商","跨境电商","AI营销","快消包装"],"aiFacets":["ai_mkt_ecom"]},"listed:02621":{"tracks":["fin_fintech"],"niche":"人身险数字化中介保险科技","aliases":["保险科技","保险中介","小雨伞","金融科技","手回集团"]},"listed:02605":{"tracks":["travel_hotel_mobility","cloud_data_cybersec"],"niche":"车来了实时公交大数据平台","aliases":["公交数据","车来了","智慧交通","出行平台","MetaLight"]},"listed:02573":{"tracks":["food_bev_agri","chem_new_materials"],"niche":"全球三氯蔗糖代糖与甘氨酸龙头","aliases":["三氯蔗糖","食品添加剂","代糖","甘氨酸","新琪安"]},"listed:09881":{"tracks":["smart_terminal_iot"],"niche":"商用AIDC票据打印与POS终端","aliases":["商用POS","热敏打印机","AIDC","自动识别","容大合众"]},"listed:03288":{"tracks":["food_bev_agri"],"niche":"酱油蚝油基础调味品绝对龙头","aliases":["调味品","酱油","蚝油","复合调味料","海天味业"]},"listed:02609":{"tracks":["med_service_digital"],"niche":"肿瘤早筛治疗民营专科医院","aliases":["肿瘤医院","民营医院","医疗服务","连锁专科","佰泽医疗"]},"listed:02617":{"tracks":["biotech_oncology"],"niche":"FGFR肿瘤小分子靶向18A","aliases":["18A","肿瘤","小分子靶向","FGFR","替恩戈替尼","药捷安康"]},"listed:02050":{"tracks":["auto_cockpit_parts","humanoid_service_robot","beauty_personal_home"],"niche":"热管理全球龙头 · 人形机器人机电执行器","aliases":["三花智控","Sanhua","人形机器人执行器","T链执行器","汽车热管理","仿生关节","热管理","人形机器人"]},"listed:02643":{"tracks":["travel_hotel_mobility","adas_lidar_driving"],"niche":"吉利系共享网约车与Robotaxi","aliases":["网约车","共享出行","Robotaxi","吉利系","曹操出行"]},"listed:02619":{"tracks":["beauty_personal_home"],"niche":"厨房与生活小家电出口ODM","aliases":["小家电","厨房家电","ODM","家居电器","香江电器"]},"listed:06883":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"大中华高端香水品牌管理龙头","aliases":["香水","美妆","品牌管理","香氛分销","颖通控股"]},"listed:02508":{"tracks":["med_service_digital","beauty_personal_home"],"niche":"中国高端连锁月子中心龙头","aliases":["月子中心","产后护理","高端服务","圣贝拉","大健康"]},"listed:06168":{"tracks":["gold_jewelry_apparel"],"niche":"轻资产加盟黄金珠宝连锁龙头","aliases":["黄金珠宝","加盟连锁","婚庆首饰","周六福","时尚珠宝"]},"listed:06603":{"tracks":["food_bev_agri"],"niche":"泰国天然椰子水品牌(IF)龙头","aliases":["椰子水","植物基饮品","IF椰子水","食品饮料","IFBH"]},"listed:03880":{"tracks":["cxo_lifesci_ai"],"niche":"GLP-1多肽与寡核苷酸CRDMO","aliases":["CRDMO","多肽","GLP-1","CXO","TIDES","泰德医药"]},"listed:09678":{"tracks":["ai_foundation_llm","ai_pharma_health","ai_enterprise_agent"],"niche":"山海大模型 · 医疗病历与语音交互AI","aliases":["云知声","Unisound","山海大模型","山海知医","AI病历","语音大模型","AGI","大模型"],"aiFacets":["llm_infra","voice_avatar","ai_med"]},"listed:02592":{"tracks":["biotech_metabolic_cgt"],"niche":"眼科翼状胬肉与近视滴眼液18A","aliases":["18A","眼科","滴眼液","翼状胬肉","近视防控","拨康视云"]},"listed:02648":{"tracks":["food_bev_agri"],"niche":"速冻火锅料与预制菜绝对龙头","aliases":["速冻食品","火锅料","预制菜","食品饮料","安井食品"]},"listed:01828":{"tracks":["fin_fintech"],"niche":"盈科系泛亚太区人寿保险集团","aliases":["人寿保险","香港保险","东南亚金融","盈科系","富卫集团"]},"listed:02590":{"tracks":["ind_robot_automation"],"niche":"全球仓储物流AMR移动机器人龙头","aliases":["极智嘉","Geekplus","Geek+","仓储机器人","AMR","智能物流","AGV"]},"listed:02597":{"tracks":["cloud_data_cybersec","enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"全栈云通信CPaaS · AI语音客服与算力","aliases":["讯众通信","CPaaS","AI语音客服","智算调度","云通信","AI客服","企业服务"],"aiFacets":["voice_avatar","ent_agent"]},"listed:01304":{"tracks":["analog_power_sensor","humanoid_service_robot"],"niche":"电机驱动IC · 机器人关节控制","aliases":["电机驱动","BLDC","人形机器人","MCU","峰岹科技"]},"listed:06613":{"tracks":["consumer_elec_supply","humanoid_service_robot","auto_cockpit_parts"],"niche":"果链玻璃龙头 · AI眼镜与人形整机组装","aliases":["蓝思科技","Lens","果链","AI眼镜","人形机器人整机","智元/灵犀组装","盖板玻璃","人形机器人"]},"listed:02651":{"tracks":["med_service_digital"],"niche":"华中直营连锁口腔医疗服务商","aliases":["口腔连锁","齿科服务","民营医院","医疗服务","大众口腔"]},"listed:09887":{"tracks":["biotech_oncology"],"niche":"PD-L1双抗与TCE肿瘤18A","aliases":["18A","双抗","TCE","肿瘤","IO","维立志博"]},"listed:06887":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"抗流感可威 · GLP-1与慢病转型","aliases":["Big Pharma","奥司他韦","可威","GLP-1","东阳光药"]},"listed:02627":{"tracks":["biotech_metabolic_cgt"],"niche":"四价流感亚单位与带疱疫苗18A","aliases":["18A","疫苗","流感疫苗","带状疱疹","RSV疫苗","中慧元通"]},"listed:02591":{"tracks":["biotech_metabolic_cgt"],"niche":"超长效GLP-1减重降糖18A龙头","aliases":["18A","GLP-1","减重","糖尿病","MASH","银诺医药"]},"listed:02631":{"tracks":["analog_power_sensor","semi_fab_equip_mat","consumer_elec_supply"],"niche":"碳化硅SiC衬底 · AR光波导布局","aliases":["碳化硅","SiC衬底","AR光波导","AI眼镜","天岳先进"]},"listed:06960":{"tracks":["battery_ess","grid_aidc_power"],"niche":"AIDC智算中心与通信备电储能龙头","aliases":["双登集团","Shuangdeng","AIDC储能","数据中心备电","BBU电源","数据中心电池","通信储能","液冷储能"]},"listed:03858":{"tracks":["metals_mining"],"niche":"哈萨克斯坦巴库塔世界级钨矿","aliases":["钨矿","有色金属","中亚矿产","江铜参股","佳鑫国际"]},"listed:02580":{"tracks":["beauty_personal_home"],"niche":"家用及商用空调制造品牌龙头","aliases":["空调","大家电","白电","海外ODM","奥克斯"]},"listed:02543":{"tracks":["ev_oem_vehicles","gold_jewelry_apparel"],"niche":"全球折叠自行车与电助力龙头","aliases":["折叠自行车","E-bike","DAHON","大行科工","绿色出行"]},"listed:02525":{"tracks":["adas_lidar_driving"],"niche":"全球车载ADAS与Robotaxi激光雷达龙头","aliases":["禾赛科技","Hesai","AT128","ATX","激光雷达","LiDAR","自动驾驶","Robotaxi"]},"listed:02656":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"160AI医院智能体与数字医疗平台","aliases":["健康160","160AI医院","医疗AI Agent","AI导诊","医院数字化","互联网医疗","医药电商","数字医疗"],"aiFacets":["ai_med"]},"listed:02595":{"tracks":["biotech_oncology"],"niche":"KRAS肿瘤靶向小分子18A","aliases":["18A","KRAS","肿瘤","小分子靶向","氟泽雷塞","劲方医药"]},"listed:06090":{"tracks":["beauty_personal_home"],"niche":"BeBeBus高端母婴推车与耐用品","aliases":["母婴推车","BeBeBus","安全座椅","母婴消费","不同集团"]},"listed:09973":{"tracks":["ev_oem_vehicles"],"niche":"出口第一中国乘用车整车OEM","aliases":["整车","乘用车","汽车出海","新能源汽车","奇瑞汽车"]},"listed:02889":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"软硬芯云一体智能座舱域控制器龙头","aliases":["博泰车联网","PATEO","擎AI","智能座舱域控","车联网OS","智能座舱","车联网","域控制器"]},"listed:02583":{"tracks":["gold_jewelry_apparel"],"niche":"足金贵金属腕表设计制造龙头","aliases":["黄金腕表","足金手表","黄金珠宝","贵金属","西普尼"]},"listed:02259":{"tracks":["metals_mining"],"niche":"紫金矿业分拆境外黄金矿业平台","aliases":["黄金","金矿","紫金系","海外金矿","紫金黄金国际"]},"listed:02652":{"tracks":["pharma_specialty_tcm"],"niche":"呼吸系统复杂吸入制剂龙头","aliases":["吸入制剂","呼吸药物","复杂制剂","仿创结合","长风药业"]},"listed:02650":{"tracks":["battery_ess","grid_aidc_power"],"niche":"家用EV充电桩与智慧充电网络","aliases":["充电桩","家庭充电","充电机器人","数字能源","挚达科技"]},"listed:02575":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"四环系消化/乳腺癌/ADC 18A","aliases":["18A","肿瘤","ADC","CDK4/6","NASH","轩竹生物"]},"listed:02670":{"tracks":["humanoid_service_robot"],"niche":"酒店楼宇商用服务与配送机器人龙头","aliases":["云迹科技","Yunji","酒店机器人","商用服务机器人","HDOS智能体","服务机器人","商用机器人","酒店配送"]},"listed:02637":{"tracks":["pharma_specialty_tcm","biotech_oncology"],"niche":"商业化呼吸消化药与肿瘤创新","aliases":["综合药企","仿创结合","肿瘤","呼吸系统","海西新药"]},"listed:06687":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent","ecommerce_retail"],"niche":"电商ERP SaaS龙头 · 水宝AI智能体","aliases":["聚水潭","JST","水宝智能体","电商ERP","跨境ERP","SaaS","电商SaaS","ERP"],"aiFacets":["ent_agent","ai_mkt_ecom"]},"listed:00638":{"tracks":["smart_terminal_iot","humanoid_service_robot"],"niche":"无线通信模组与端侧AI算力龙头","aliases":["物联网模组","无线模组","端侧AI","具身智能","广和通"]},"listed:06980":{"tracks":["tea_catering","food_bev_agri"],"niche":"原叶茶与高端礼茶连锁零售龙头","aliases":["八马茶业","原叶茶","加盟连锁","高端礼品茶","茶馆"]},"listed:06166":{"tracks":["optical_comm","smart_terminal_iot"],"niche":"800G/1.6T光模块与高速宽带接入","aliases":["剑桥科技","CIG","800G光模块","LPO","硅光模块","数通光互连","光模块","800G"]},"listed:01384":{"tracks":["ai_foundation_llm","ai_enterprise_agent"],"niche":"Deepexi企业大模型OS与FastData","aliases":["滴普科技","Deepexi","FastData","FastAGI","DeepWorks","企业大模型","AI Agent","大模型"],"aiFacets":["llm_infra","ent_agent"]},"listed:06031":{"tracks":["heavy_equip_aerospace"],"niche":"全球工程机械挖机与电动化龙头","aliases":["工程机械","挖掘机","重工","出海设备","三一重工"]},"listed:02718":{"tracks":["ai_enterprise_agent","ai_vertical_scene","digital_mkt_biz_svc"],"niche":"企业级数据决策与营销智能AI龙头","aliases":["明略科技","Mininglamp","营销智能","知识图谱","企业Agent","秒针系统","营销AI","大模型"],"aiFacets":["ent_agent","ai_mkt_ecom"]},"listed:09876":{"tracks":["food_bev_agri"],"niche":"香港冷冻海产进口加工及批发商","aliases":["冷冻海产","食品贸易","香港消费","水产供应链","大洋环球"]},"listed:09927":{"tracks":["ev_oem_vehicles"],"niche":"华为鸿蒙智行问界豪华新能源车","aliases":["新能源汽车","问界","华为智选车","增程","赛力斯"]},"listed:00699":{"tracks":["auto_cockpit_parts","adas_lidar_driving","humanoid_service_robot"],"niche":"汽车安全智能座舱 · 具身拓展","aliases":["汽车安全","智能座舱","域控","人形机器人","均胜电子"]},"listed:02026":{"tracks":["adas_lidar_driving","travel_hotel_mobility"],"niche":"全球L4自动驾驶Robotaxi与重卡龙头","aliases":["小马智行","Pony.ai","PonyAI","Robotaxi","L4自动驾驶","无人重卡","自动驾驶","L4"]},"listed:02630":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"抗病毒VV116与中枢神经18A","aliases":["18A","抗病毒","VV116","中枢神经","小分子","旺山旺水"]},"listed:00800":{"tracks":["adas_lidar_driving","travel_hotel_mobility"],"niche":"全球L4通用自动驾驶Robotaxi龙头","aliases":["文远知行","WeRide","Robotaxi","Robobus","WePilot","L4自动驾驶","自动驾驶","L4"]},"listed:02698":{"tracks":["beauty_personal_home"],"niche":"非洲市占第一纸尿裤与卫生巾","aliases":["卫生用品","纸尿裤","非洲出海","Softcare","乐舒适"]},"listed:02579":{"tracks":["battery_materials"],"niche":"全球三元前驱体材料出货龙头","aliases":["三元前驱体","正极材料","锂电材料","磷系材料","中伟新材"]},"listed:02788":{"tracks":["metals_mining"],"niche":"绿色电解铝及再生铝产业链龙头","aliases":["再生铝","电解铝","氧化铝","有色金属","创新实业"]},"listed:02685":{"tracks":["ecommerce_retail","ai_vertical_scene"],"niche":"AI算法精准撮合与数字化消费平台","aliases":["量化派","Quantgroup","量星球","AI流量撮合","精准营销","消费平台","AI营销","数字营销"],"aiFacets":["ai_mkt_ecom"]},"listed:09609":{"tracks":["chem_new_materials","battery_materials"],"niche":"新能源超薄电容器薄膜冠军","aliases":["电容器薄膜","电子新材料","新能源膜材","海伟电子","特种材料"]},"listed:02693":{"tracks":["metals_mining"],"niche":"精密铸造及耐火煤系高岭土矿","aliases":["高岭土","非金属矿","矿业","莫来石","金岩高岭土"]},"listed:02539":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"智能共享按摩椅无人零售网点","aliases":["按摩理疗","共享按摩","无人零售","乐摩吧","乐摩科技"]},"listed:02658":{"tracks":["analog_power_sensor","semi_fab_equip_mat"],"niche":"碳化硅SiC外延晶片独立龙头","aliases":["碳化硅","SiC外延","第三代半导体","功率半导体","天域半导体"]},"listed:02408":{"tracks":["tea_catering"],"niche":"渝味连锁中式面馆餐饮品牌","aliases":["面馆","连锁餐饮","加盟连锁","快餐","遇见小面"]},"listed:02687":{"tracks":["ai_vertical_scene","enterprise_saas_ind_sw"],"niche":"智慧树高校AI数字教学内容与环境","aliases":["卓越睿新","智慧树","高校AI教学","AI知识图谱课程","数字教育","AI教育","高校SaaS"],"aiFacets":["ai_social_edu"]},"listed:02676":{"tracks":["analog_power_sensor","auto_cockpit_parts"],"niche":"车规模拟信号链及隔离芯片龙头","aliases":["模拟芯片","信号链","车规芯片","隔离芯片","纳芯微"]},"listed:02659":{"tracks":["biotech_metabolic_cgt"],"niche":"大容量皮下给药与自免生殖18A","aliases":["18A","透明质酸酶","皮下给药","自免","宝济药业"]},"listed:02665":{"tracks":["adas_lidar_driving"],"niche":"1550nm超远距图像级车载激光雷达","aliases":["图达通","Seyond","猎鹰Falcon","1550nm激光雷达","蔚来供应链","De-SPAC","激光雷达","LiDAR"]},"listed:07618":{"tracks":["ecommerce_retail","logistics_supply_chain"],"niche":"中国最大MRO工业品供应链平台","aliases":["MRO工业品","B2B电商","京东系","工业供应链","京东工业"]},"listed:02655":{"tracks":["battery_ess","grid_aidc_power"],"niche":"果下星涵AI大模型与智慧储能系统","aliases":["果下科技","果下星涵","AI储能","EMS调度","工商业储能","储能","大储","户储"],"aiFacets":["ai_industrial"]},"listed:03887":{"tracks":["fin_fintech"],"niche":"香港持牌合规虚拟资产交易所","aliases":["虚拟资产","Web3","合规交易所","数字资产","HashKey"]},"listed:03881":{"tracks":["adas_lidar_driving","heavy_equip_aerospace"],"niche":"矿区无人驾驶纯电矿卡与V2X(18C)","aliases":["希迪智驾","CiDi","矿区无人驾驶","V2X车路协同","无人矿卡","18C","自动驾驶","V2X"],"aiFacets":["ai_industrial"]},"listed:02546":{"tracks":["metals_mining"],"niche":"西藏高海拔锌铅铜多金属矿开采","aliases":["锌精矿","铅精矿","铜矿","有色金属","智汇矿业"]},"listed:02396":{"tracks":["biotech_metabolic_cgt"],"niche":"创面修复重组生长因子生物药18A","aliases":["18A","创面修复","生物药","PDGF","华芢生物"]},"listed:02581":{"tracks":["med_service_digital"],"niche":"华东大型民营综合医院集团龙头","aliases":["民营医院","综合医院","医疗服务","明基医院"]},"listed:02695":{"tracks":["ip_toys_media_gaming","travel_hotel_mobility"],"niche":"武夷山实景文旅演艺与茶旅运营","aliases":["文旅演艺","景区","文旅","张艺谋印象","印象大红袍"]},"listed:02691":{"tracks":["fin_fintech"],"niche":"跨境清算与衍生品经纪期货龙头","aliases":["期货","跨境金融","衍生品","风险管理","南华期货"]},"listed:03378":{"tracks":["biotech_oncology"],"niche":"PD-1双抗肿瘤免疫18A","aliases":["18A","双抗","IO","PD-1","SIRPa","翰思艾泰"]},"listed:02635":{"tracks":["ai_enterprise_agent","ind_robot_automation"],"niche":"NBK-INTARI轨交电力工业AI检测","aliases":["诺比侃","NBK-INTARI","轨交AI","电力AI巡检","工业视觉","工业AI","智能检测","AI视觉"],"aiFacets":["ai_industrial"]},"listed:02661":{"tracks":["ai_pharma_health","med_service_digital","fin_fintech"],"niche":"Dr.GPT医疗大模型与数字健康保障","aliases":["轻松健康","AIcare","轻松问医","Dr.GPT","证元芳","健康保障","互联网医疗","保险科技"],"aiFacets":["ai_med"]},"listed:06651":{"tracks":["ai_multimodal_aigc","adas_lidar_driving"],"niche":"3D数字孪生底座与51Sim智驾仿真","aliases":["五一视界","51WORLD","数字孪生","51Sim","51Aes","物理AI","合成数据","空间智能"],"aiFacets":["video_3d_aigc","ai_industrial"]},"listed:03696":{"tracks":["ai_pharma_health","cxo_lifesci_ai"],"niche":"Pharma.AI生成式药物发现与临床管线","aliases":["英矽智能","Insilico Medicine","Pharma.AI","Chemistry42","PandaOmics","AI制药","AIDD","大模型制药"],"aiFacets":["ai_drug"]},"listed:06600":{"tracks":["humanoid_service_robot","smart_terminal_iot"],"niche":"SwitchBot具身家庭机器人系统龙头","aliases":["卧安机器人","OneRobotics","SwitchBot","家用具身机器人","智能家居机器人","家用机器人","具身智能","智能家居"]},"listed:02657":{"tracks":["beauty_personal_home"],"niche":"山茶花抗老国货高端护肤龙头","aliases":["护肤品","国货美妆","山茶花精华油","高端护肤","林清轩"]},"listed:03317":{"tracks":["cloud_data_cybersec","ai_enterprise_agent"],"niche":"资管实时数据基建与TokenOS底座","aliases":["迅策科技","Xunce","中国版Palantir","实时数据基建","资管AI","Token商业化","大数据","金融IT"],"aiFacets":["ent_agent","llm_infra"]},"listed:02671":{"tracks":["property_construction"],"niche":"高端预制钢结构建筑系统方案","aliases":["钢结构","装配式建筑","工业厂房","建筑工程","美联钢结构"]},"listed:06082":{"tracks":["ai_compute_chips"],"niche":"国产云端通用GPU芯片龙头(18C)","aliases":["壁仞科技","Biren","壁砺GPU","国产算力","GPGPU","AI训练芯片","GPU","AI芯片"]},"listed:02513":{"tracks":["ai_foundation_llm","ai_multimodal_aigc","ai_enterprise_agent"],"niche":"GLM基座大模型与CogVideoX","aliases":["智谱","智谱华章","Zhipu","GLM","智谱清言","CogVideoX","AutoGLM","MaaS"],"aiFacets":["llm_infra","video_3d_aigc","ent_agent"]},"listed:09903":{"tracks":["ai_compute_chips"],"niche":"量产云端训练推理GPGPU芯片(18C)","aliases":["天数智芯","Iluvatar CoreX","天垓","智铠","GPGPU","国产算力","GPU","AI芯片"]},"listed:02675":{"tracks":["medtech_ivd"],"niche":"国产多孔单孔腔镜手术机器人","aliases":["手术机器人","腔镜机器人","医疗器械","18A","精锋医疗"]},"listed:00100":{"tracks":["ai_foundation_llm","ai_multimodal_aigc","ai_vertical_scene"],"niche":"全模态基座大模型 · 海螺视频与Talkie","aliases":["MiniMax","稀宇科技","海螺AI","Hailuo","视频生成","Talkie","星野","Speech-02"],"aiFacets":["llm_infra","video_3d_aigc","voice_avatar","ai_social_edu"]},"listed:06938":{"tracks":["biotech_metabolic_cgt"],"niche":"小核酸siRNA肝靶向与慢病18A","aliases":["18A","siRNA","小核酸","RNA疗法","瑞博生物"]},"listed:03636":{"tracks":["metals_mining"],"niche":"非洲刚果金赞比亚铜钴矿产开发","aliases":["铜矿","钴矿","非洲矿业","阴极铜","金浔资源"]},"listed:00501":{"tracks":["storage_mcu_soc","adas_lidar_driving","consumer_elec_supply"],"niche":"CMOS图像传感器与LCOS芯片龙头","aliases":["CIS","图像传感器","豪威集团","车载CIS","LCOS","AI眼镜"]},"listed:03986":{"tracks":["storage_mcu_soc","analog_power_sensor"],"niche":"NOR Flash存储芯片与国产MCU龙头","aliases":["兆易创新","GigaDevice","NOR Flash","DRAM","车规MCU","AI终端存储","MCU","存储芯片"]},"listed:01641":{"tracks":["logistics_supply_chain"],"niche":"中部生鲜冷冻食品冷链仓储物流","aliases":["冷链物流","冷冻仓储","食品供应链","红星冷链","冷库"]},"listed:09611":{"tracks":["smart_terminal_iot","consumer_elec_supply"],"niche":"智能硬件ODM·AIPC/AI眼镜","aliases":["ODM","AIPC","AI眼镜","AI手机","龙旗科技"]},"listed:01768":{"tracks":["ecommerce_retail","food_bev_agri"],"niche":"门店第一零食量贩连锁龙头","aliases":["零食量贩","连锁零售","零食很忙","赵一鸣","鸣鸣很忙"]},"listed:09980":{"tracks":["food_bev_agri"],"niche":"中国功能饮料与电解质水龙头","aliases":["功能饮料","能量饮料","东鹏特饮","电解质水","东鹏饮料"]},"listed:02768":{"tracks":["chem_new_materials","humanoid_service_robot","battery_materials"],"niche":"改性塑料龙头 · PEEK轻量化","aliases":["PEEK","改性塑料","人形机器人","轻量化","国恩科技"]},"listed:02677":{"tracks":["med_service_digital"],"niche":"中高端连锁全科及专科诊所","aliases":["连锁诊所","私立医疗","全科医疗","医疗服务","卓正医疗"]},"listed:02714":{"tracks":["food_bev_agri"],"niche":"全球生猪养殖一体化绝对龙头","aliases":["生猪养殖","农牧","猪肉","养殖龙头","牧原股份"]},"listed:03200":{"tracks":["pcb_server_hw","precision_cnc_laser"],"niche":"AI服务器高多层PCB钻孔设备全球龙头","aliases":["大族数控","Han's CNC","PCB钻孔机","AI服务器PCB设备","激光钻孔","PCB设备","钻孔机","AI服务器PCB"]},"listed:06809":{"tracks":["ai_compute_chips","storage_mcu_soc"],"niche":"DDR5内存接口与Retimer全球龙头","aliases":["澜起科技","Montage","DDR5 RCD","PCIe Retimer","MRCD/MDB","CXL MXC","AI互连芯片","内存接口"]},"listed:00600":{"tracks":["ai_compute_chips","adas_lidar_driving"],"niche":"端边侧AI视觉NPU与智驾SoC芯片","aliases":["爱芯元智","Axera","爱芯通元NPU","智驾芯片","边缘AI芯片","AI视觉SoC","AI视觉芯片","端侧AI"]},"listed:02720":{"tracks":["gold_jewelry_apparel"],"niche":"全球钓鱼装备与户外用品龙头","aliases":["钓鱼装备","户外运动","露营装备","出口ODM","乐欣户外"]},"listed:00470":{"tracks":["precision_cnc_laser","battery_ess"],"niche":"全球锂电与固态电池装备龙头","aliases":["锂电设备","固态电池设备","光伏设备","精密装备","先导智能"]},"listed:02706":{"tracks":["ai_foundation_llm","ai_enterprise_agent"],"niche":"原生图计算与图模融合AI除幻Agent","aliases":["海致科技","Haizhi","Atlas图数据库","图计算","知识图谱","AI除幻","DMC Agent","图数据库"],"aiFacets":["llm_infra","ent_agent"]},"listed:09981":{"tracks":["chem_new_materials","optical_comm","pcb_server_hw"],"niche":"热缩材料龙头 · 224G高速铜缆DAC/AEC","aliases":["沃尔核材","乐庭智联","224G高速铜缆","DAC","AEC","安费诺铜缆","高速铜缆","224G"]},"listed:02649":{"tracks":["logistics_supply_chain"],"niche":"汽车零部件循环共享包装龙头","aliases":["循环包装","供应链物流","汽车零部件物流","共享周转箱","优乐赛"]},"listed:02715":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"国产多关节工业机器人与运动控制龙头","aliases":["埃斯顿","ESTUN","工业机器人","酷卓人形机器人","伺服系统","运动控制","具身智能"]},"listed:02692":{"tracks":["humanoid_service_robot","auto_cockpit_parts","ind_robot_automation"],"niche":"微型传动龙头 · 灵巧手空心杯电机模组","aliases":["兆威机电","Zhaowei","灵巧手","空心杯电机","微型减速箱","人形机器人","微型传动","具身智能"]},"listed:03268":{"tracks":["smart_terminal_iot","humanoid_service_robot"],"niche":"高算力端侧AI模组与通信模组","aliases":["物联网模组","端侧AI","高算力模组","车载模组","美格智能"]},"listed:07489":{"tracks":["ev_oem_vehicles"],"niche":"东风旗下高端智能新能源乘用车","aliases":["新能源汽车","整车","华为乾崑智驾","岚图汽车","MPV"]},"listed:01989":{"tracks":["pcb_server_hw"],"niche":"算力服务器高多层PCB核心厂商","aliases":["广合科技","Delton","AI服务器PCB","算力板","高多层PCB","服务器PCB","AI服务器","高多层板"]},"listed:02701":{"tracks":["storage_mcu_soc","analog_power_sensor"],"niche":"通用MCU及金融安全芯片","aliases":["MCU","安全芯片","汽车电子","人形机器人","国民技术"]},"listed:03355":{"tracks":["optical_comm","pcb_server_hw","ecommerce_retail"],"niche":"FS.com企业网络与800G光模块DTC龙头","aliases":["飞速创新","FS.com","800G光模块","高速交换机","数据中心布线","光模块","1.6T","交换机"]},"listed:02632":{"tracks":["auto_cockpit_parts"],"niche":"国产车载W-HUD与AR-HUD龙头","aliases":["HUD","AR-HUD","智能座舱","汽车电子","泽景电子"]},"listed:02729":{"tracks":["ind_robot_automation"],"niche":"四向穿梭车与智能仓储AMR系统","aliases":["凯乐士","Galaxis","四向穿梭车","智能仓储","物流机器人","仓储机器人","AMR","智能物流"]},"listed:01021":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"大族系协作机械臂与双臂具身机器人","aliases":["华沿机器人","大族机器人","Huayan","协作机器人","双臂具身","工业机器人","七轴双臂","具身智能"]},"listed:02526":{"tracks":["ai_pharma_health","medtech_ivd"],"niche":"iMedImage医学影像基座与AI核型分析","aliases":["德适生物","Diagens","iMedImage","iMedMaaS","AI染色体核型","生殖诊断","18A","AI医疗"],"aiFacets":["ai_med"]},"listed:02726":{"tracks":["analog_power_sensor","semi_fab_equip_mat"],"niche":"全球碳化硅SiC外延晶片龙头","aliases":["碳化硅","SiC外延","第三代半导体","功率半导体","瀚天天成"]},"listed:06636":{"tracks":["ai_multimodal_aigc","ai_enterprise_agent"],"niche":"AI视觉算法商城与星际视觉大模型","aliases":["极视角","Extreme Vision","视觉大模型","CV算法商城","Token调用","工业视觉AI","计算机视觉","星际大模型"],"aiFacets":["video_3d_aigc","ai_industrial"]},"listed:00664":{"tracks":["ip_toys_media_gaming"],"niche":"全铜工艺IP国潮文创与潮玩品牌","aliases":["文创","潮玩","IP衍生品","国潮","铜师傅"]},"listed:03625":{"tracks":["analog_power_sensor","storage_mcu_soc"],"niche":"智能音频Smart PA与触觉芯片","aliases":["音频芯片","Smart PA","触觉反馈","数模混合","傅里叶半导体"]},"listed:06051":{"tracks":["enterprise_saas_ind_sw","ai_vertical_scene"],"niche":"私域门店SaaS · 有赞龙虾AI经营智能体","aliases":["有赞","Youzan","有赞龙虾","AI经营Agent","AI导购","私域SaaS","电商SaaS","私域零售"],"aiFacets":["ai_mkt_ecom","ent_agent"]},"listed:03774":{"tracks":["med_service_digital"],"niche":"香港本土医学美容及抗衰连锁","aliases":["医美","香港医美","轻医美","连锁专科","亮晴控股"]},"listed:06880":{"tracks":["adas_lidar_driving"],"niche":"乘用车量产端到端城市NOA方案全球龙头","aliases":["Momenta","飞轮大模型","城市NOA","端到端智驾","MSD","量产智驾","高阶智驾","NOA"]},"listed:03308":{"tracks":["optical_comm","pcb_server_hw"],"niche":"全球800G/1.6T高速光模块龙头","aliases":["中际旭创","InnoLight","800G光模块","1.6T光模块","硅光","易中天","CPO","光模块"]},"listed:09615":{"tracks":["ind_robot_automation","humanoid_service_robot","ai_multimodal_aigc"],"niche":"3D视觉+Mech-GPT具身大脑(18C)","aliases":["梅卡曼德","Mech-Mind","Mech-GPT","Mech-Eye","3D视觉","灵巧手","具身智能","18C"],"aiFacets":["ai_industrial","video_3d_aigc"]},"listed:00625":{"tracks":["ecommerce_retail","gold_jewelry_apparel"],"niche":"全球跨境快时尚DTC与柔性链","aliases":["跨境电商","快时尚","DTC","小单快反","SHEIN","希音"]},"listed:03231":{"tracks":["humanoid_service_robot"],"niche":"商用楼宇配送与清洁服务机器人","aliases":["优地机器人","Excelland","商用配送机器人","清洁机器人","RaaS","商用机器人","服务机器人","无人配送"]},"listed:09917":{"tracks":["ai_compute_chips"],"niche":"GPU+片内异构云端GPGPU芯片(18C)","aliases":["登临科技","Denglin","Goldwasser","Minsky架构","GPGPU","18C","GPU","AI芯片"]},"listed:02065":{"tracks":["ai_compute_chips","humanoid_service_robot","storage_mcu_soc"],"niche":"移动机器人专用SLAM AI SoC芯片龙头","aliases":["一微科技","Amicro","SLAM SoC","机器人AI芯片","扫地机芯片","扫地机器人芯片","SLAM","机器人芯片"]},"csrc_notice:7672176":{"tracks":["storage_mcu_soc","smart_terminal_iot"],"niche":"5G/6G蜂窝基带与卫星通信芯片","aliases":["基带芯片","卫星通信芯片","5G","星地融合","星思半导体"]},"csrc_notice:7598251":{"tracks":["biotech_oncology"],"niche":"核医学放射性诊疗核药RDC龙头","aliases":["核药","RDC","177Lu","肿瘤","PET示踪剂","先通医药"]},"csrc_notice:7591744":{"tracks":["medtech_ivd"],"niche":"医用C型臂影像与骨科手术机器人","aliases":["医疗器械","手术机器人","C形臂","骨科导航","普爱医疗"]},"dosilicon co., ltd.":{"tracks":["storage_mcu_soc","ai_compute_chips"],"niche":"利基存储芯片龙头 · 砺算科技国产GPU布局","aliases":["东芯股份","SLC NAND","利基存储","NOR Flash","砺算科技","国产GPU","7G100"]}},"totalIssuers":859};
+globalThis.YINGSIGHT_ECM_TAXONOMY={"version":"2026-12-02-ecm-v2","pillars":[{"id":"tmt_semi_hw","label":"TMT · 半导体与算力硬件","shortLabel":"半导体/算力硬件","enLabel":"TMT, Semiconductors & Compute Hardware","order":1},{"id":"ai_native","label":"人工智能 · 大模型与垂直AI应用","shortLabel":"AI大模型/垂直应用","enLabel":"AI Foundation Models, Multimodal AIGC & Vertical AI","order":2,"crossLinkTracks":["ai_compute_chips","optical_comm","humanoid_service_robot","adas_lidar_driving"],"crossLinkLabel":"联看：AI芯片/光通信/具身/智驾"},{"id":"robotics_auto_mfg","label":"机器人 · 智能汽车与高端装备","shortLabel":"机器人/智驾/装备","enLabel":"Robotics, Smart Auto & Advanced Manufacturing","order":3},{"id":"new_energy_materials","label":"新能源 · 电力设备与工业新材料","shortLabel":"新能源/电新材料","enLabel":"New Energy, Power Grid & Industrial Materials","order":4},{"id":"healthcare_biotech","label":"医药 · 生物科技与大健康","shortLabel":"医药/18A/医疗","enLabel":"Healthcare, 18A Biotech & MedTech","order":5},{"id":"consumer_retail_media","label":"大消费 · 品牌零售与餐饮文娱","shortLabel":"大消费/餐饮文娱","enLabel":"Consumer, Branded Retail, F&B & Media","order":6},{"id":"software_ent_cloud","label":"软件 · 企业SaaS/云计算与商服","shortLabel":"企业SaaS/云计算","enLabel":"Enterprise SaaS, Cloud Infrastructure & Business Services","order":7},{"id":"fin_logistics_re","label":"金融 · 物流供应链与地产基建","shortLabel":"金融/物流/不动产","enLabel":"Financials, Logistics & Property / Construction","order":8},{"id":"resources_util_infra","label":"资源 · 有色矿业与能源公用","shortLabel":"有色矿业/能源公用","enLabel":"Metals & Mining, Energy & Utilities","order":9}],"aiFacets":[{"id":"llm_infra","label":"基础大模型与MaaS底座","shortLabel":"基础大模型"},{"id":"video_3d_aigc","label":"视频/3D与视觉多模态生成","shortLabel":"视频/3D多模态生成"},{"id":"voice_avatar","label":"语音交互与数字人AIGC","shortLabel":"语音与数字人"},{"id":"ai_drug","label":"AI制药与分子发现 (AIDD)","shortLabel":"AI制药(AIDD)"},{"id":"ai_med","label":"AI医疗诊断与数字健康","shortLabel":"AI医疗诊断与健管"},{"id":"ent_agent","label":"企业级Agent与文档决策","shortLabel":"企业Agent与决策"},{"id":"ai_mkt_ecom","label":"AI营销投放与跨境电商","shortLabel":"AI营销与电商"},{"id":"ai_social_edu","label":"AI社交陪伴与智能教育","shortLabel":"AI陪伴与教育"},{"id":"ai_industrial","label":"工业AI与特种行业智能","shortLabel":"工业/特种AI"}],"tracks":[{"id":"optical_comm","label":"光通信与光芯片","shortLabel":"光通信/光芯片","pillarId":"tmt_semi_hw","description":"800G/1.6T光模块、EML/CW/DFB光芯片、光引擎与无源器件、CPO硅光封装及设备、数据中心高速铜缆及光网络直连（含通过并购切入光通信业务的制造企业，如东山精密收购索尔思光电）。","defaultSearchTerms":["光模块","光芯片","光通信","CPO","硅光","易中天","索尔思","索尔思光电","800G","1.6T","EML","CW光源","高速铜缆","DAC","MPO","光引擎","光互连"],"themeTerms":["光模块","光芯片","光通信","CPO","硅光","易中天","800G","1.6T","EML","CW光源","高速铜缆","DAC","MPO","光引擎","光互连"]},{"id":"ai_compute_chips","label":"AI算力与GPU/ASIC芯片","shortLabel":"AI算力/GPU芯片","pillarId":"tmt_semi_hw","description":"云端及边缘AI训练推理GPU/GPGPU、ASIC、内存接口与PCIe Retimer芯片、AI视觉SoC、SerDes与高速互连芯片及芯片IP设计（含智能驾驶AI芯片之第二属性标签）。","defaultSearchTerms":["GPU","GPGPU","ASIC","AI芯片","算力芯片","NPU","内存接口","Retimer","CXL","Chiplet","国产算力","AI视觉芯片","RISC-V","芯片IP"],"themeTerms":["GPU","GPGPU","ASIC","AI芯片","算力芯片","NPU","内存接口","Retimer","CXL","Chiplet","国产算力","AI视觉芯片","RISC-V","芯片IP"]},{"id":"analog_power_sensor","label":"模拟/功率与传感器芯片","shortLabel":"模拟/功率/传感","pillarId":"tmt_semi_hw","description":"模拟与数模混合芯片（信号链/电源管理PMIC/BMS）、碳化硅SiC与氮化镓GaN第三代功率半导体、IGBT/MOSFET、电机驱动IC及MEMS/磁/声学传感器。","defaultSearchTerms":["模拟芯片","电源管理","PMIC","信号链","功率半导体","碳化硅","SiC","氮化镓","GaN","IGBT","MOSFET","电机驱动","MEMS","传感器芯片"],"themeTerms":["模拟芯片","电源管理","PMIC","信号链","功率半导体","碳化硅","SiC","氮化镓","GaN","IGBT","MOSFET","电机驱动","MEMS","传感器芯片"]},{"id":"storage_mcu_soc","label":"存储/MCU与基带SoC","shortLabel":"存储/MCU/SoC","pillarId":"tmt_semi_hw","description":"NOR/NAND Flash及DRAM存储芯片与模组主控、车规/工业MCU与安全芯片、CMOS图像传感器(CIS)、OLED显示驱动DDIC及蜂窝基带/卫星/多媒体SoC。","defaultSearchTerms":["存储芯片","NAND","NOR Flash","DRAM","SSD","HBM","MCU","CIS","图像传感器","基带芯片","DDIC","安全芯片","EEPROM","卫星通信芯片"],"themeTerms":["存储芯片","NAND","NOR Flash","DRAM","SSD","HBM","MCU","CIS","图像传感器","基带芯片","DDIC","安全芯片","EEPROM","卫星通信芯片"]},{"id":"semi_fab_equip_mat","label":"晶圆封测与半导体设备材料","shortLabel":"晶圆/设备材料","pillarId":"tmt_semi_hw","description":"晶圆代工(Foundry)、先进封装与测试(OSAT/IC载板)、直写光刻/晶圆搬运/测试探针等半导体专用设备，以及靶材、光刻胶、CMP抛光垫/液、电子粉体等半导体材料。","defaultSearchTerms":["晶圆代工","先进封装","CoWoS","OSAT","IC载板","ABF载板","光刻胶","溅射靶材","CMP","半导体设备","半导体材料","直写光刻","测试探针"],"themeTerms":["晶圆代工","先进封装","CoWoS","OSAT","IC载板","ABF载板","光刻胶","溅射靶材","CMP","半导体设备","半导体材料","直写光刻","测试探针"]},{"id":"pcb_server_hw","label":"PCB与服务器/算力硬件","shortLabel":"PCB/算力硬件","pillarId":"tmt_semi_hw","description":"AI服务器/交换机高多层板与HDI PCB、覆铜板CCL、铜箔与低介电玻纤布等上游材料、PCB钻针及数控设备、AI服务器整机/存储硬件及AI芯片电感等算力基础设施硬件。","defaultSearchTerms":["PCB","HDI","FPC","覆铜板","CCL","AI服务器","交换机","铜箔","电子布","钻针","算力硬件","芯片电感","东山精密","GB200"],"themeTerms":["PCB","HDI","FPC","覆铜板","CCL","AI服务器","交换机","铜箔","电子布","钻针","算力硬件","芯片电感","GB200"]},{"id":"consumer_elec_supply","label":"消费电子供应链与声光电","shortLabel":"消费电子供应链","pillarId":"tmt_semi_hw","description":"苹果/安卓及AI硬件供应链精密结构件、盖板玻璃、声学/马达/光学器件、OLED/电子纸显示模组、MLCC及被动元器件、消费电子精密制造与整机组装。","defaultSearchTerms":["苹果产业链","精密结构件","声学","光学","盖板玻璃","MLCC","FPC","OLED","电子纸","马达","立讯","蓝思","领益"],"themeTerms":["苹果产业链","精密结构件","声学","光学","盖板玻璃","MLCC","FPC","OLED","电子纸","马达"]},{"id":"smart_terminal_iot","label":"智能硬件ODM与物联网模组","shortLabel":"智能终端/模组","pillarId":"tmt_semi_hw","description":"消费电子及AI硬件ODM、出海智能终端与充电外设品牌、XR空间计算、电子墨水/商用POS终端、蜂窝/Wi-Fi无线通信模组、车载物联网终端及全屋智能家居。","defaultSearchTerms":["ODM","智能终端","AI手机","AIPC","物联网模组","无线模组","智能家居","AR/VR","XR","出海品牌","跨境消费电子","商用POS","安防监控"],"themeTerms":["ODM","智能终端","AI手机","AIPC","物联网模组","无线模组","智能家居","AR/VR","XR","出海品牌","跨境消费电子","商用POS","安防监控"]},{"id":"humanoid_service_robot","label":"人形与具身智能/服务机器人","shortLabel":"人形/服务机器人","pillarId":"robotics_auto_mfg","description":"人形与双足机器人整机、具身智能大小脑、灵巧手/行星滚柱丝杠/谐波减速器/空心杯电机等核心执行器供应链、3D视觉感知以及商用配送/清洁/家用服务机器人。","defaultSearchTerms":["人形机器人","具身智能","灵巧手","谐波减速器","丝杠","执行器","服务机器人","商用机器人","家用机器人","3D视觉","割草机器人","泳池机器人"],"themeTerms":["人形机器人","具身智能","灵巧手","谐波减速器","丝杠","执行器","服务机器人","商用机器人","家用机器人","3D视觉","割草机器人","泳池机器人"]},{"id":"ind_robot_automation","label":"工业机器人与仓储自动化","shortLabel":"工业/仓储机器人","pillarId":"robotics_auto_mfg","description":"多关节工业机器人、协作机器人、工控伺服与变频器、智能仓储物流AGV/AMR箱式与潜伏式移动机器人、智能产线整线集成及工业机器视觉检测系统。","defaultSearchTerms":["工业机器人","协作机器人","仓储机器人","AGV","AMR","工控","伺服系统","机器视觉","智能物流","产线自动化","料箱机器人"],"themeTerms":["工业机器人","协作机器人","仓储机器人","AGV","AMR","工控","伺服系统","机器视觉","智能物流","产线自动化","料箱机器人"]},{"id":"adas_lidar_driving","label":"智能驾驶芯片/激光雷达与智驾","shortLabel":"智驾/激光雷达","pillarId":"robotics_auto_mfg","description":"车规级智能驾驶计算芯片与域控、车载激光雷达与高精惯导/毫米波雷达、乘用车NOA智驾方案、Robotaxi自动驾驶出行及矿山/港口封闭场景无人驾驶。","defaultSearchTerms":["智驾芯片","自动驾驶","高阶智驾","NOA","激光雷达","LiDAR","Robotaxi","矿区无人驾驶","域控制器","毫米波雷达","组合惯导","仿真测试"],"themeTerms":["智驾芯片","自动驾驶","高阶智驾","NOA","激光雷达","LiDAR","Robotaxi","矿区无人驾驶","域控制器","毫米波雷达","组合惯导","仿真测试"]},{"id":"auto_cockpit_parts","label":"智能座舱/电驱与汽车零部件","shortLabel":"汽车电子/零部件","pillarId":"robotics_auto_mfg","description":"智能座舱域控与操作系统、车载HUD与智能车灯、线控底盘/制动与热管理系统、三电电驱电控系统、汽车安全气囊及轻量化内外饰精密零部件。","defaultSearchTerms":["智能座舱","汽车电子","线控底盘","线控制动","热管理","HUD","车灯","电驱","电控","汽车零部件","空气悬架","车联网"],"themeTerms":["智能座舱","汽车电子","线控底盘","线控制动","热管理","HUD","车灯","电驱","电控","汽车零部件","空气悬架","车联网"]},{"id":"ev_oem_vehicles","label":"整车制造与两轮/商用新能源车","shortLabel":"整车/新能源车","pillarId":"robotics_auto_mfg","description":"乘用车及新能源整车OEM、新能源智能重卡及商用车、电动两轮车/电助力自行车(E-bike)、全地形车与房车制造等终端整车企业。","defaultSearchTerms":["整车","新能源汽车","乘用车","新能源重卡","电动两轮车","E-bike","智能电动","增程","混动","房车","全地形车"],"themeTerms":["整车","新能源汽车","乘用车","新能源重卡","电动两轮车","E-bike","智能电动","增程","混动","房车","全地形车"]},{"id":"heavy_equip_aerospace","label":"工程机械/商业航天与船海装备","shortLabel":"重工/航天海工","pillarId":"robotics_auto_mfg","description":"传统及电动工程机械、智慧农机与植保无人机、商业航天卫星研发与通航飞机、低空经济装备、船舶动力及海工环保配套装备。","defaultSearchTerms":["工程机械","商业航天","卫星","低空经济","通航飞机","无人机","智慧农机","船舶动力","海工装备","矿山机械","重工"],"themeTerms":["工程机械","商业航天","卫星","低空经济","通航飞机","无人机","智慧农机","船舶动力","海工装备","矿山机械","重工"]},{"id":"precision_cnc_laser","label":"工业母机/激光与精密智造装备","shortLabel":"母机/激光装备","pillarId":"robotics_auto_mfg","description":"五轴联动高端数控机床、激光加工与光通信/光伏激光装备、消费及工业级3D打印增材制造、通用电子测试仪器、智能点胶检测及热流道精密装备。","defaultSearchTerms":["工业母机","数控机床","激光装备","3D打印","增材制造","测试仪器","示波器","精密装备","热流道","锂电设备","专机设备"],"themeTerms":["工业母机","数控机床","激光装备","3D打印","增材制造","测试仪器","示波器","精密装备","热流道","锂电设备","专机设备"]},{"id":"battery_ess","label":"锂电池与储能系统","shortLabel":"锂电池/储能","pillarId":"new_energy_materials","description":"动力电池及固态电池电芯、大型储能与工商业/户用储能系统、光伏及储能逆变器、便携式移动储能电源及新能源充换电网络与充电桩设备。","defaultSearchTerms":["动力电池","储能","大储","户储","固态电池","逆变器","微逆","充电桩","换电","便携储能","AIDC储能","钠电池"],"themeTerms":["动力电池","储能","大储","户储","固态电池","逆变器","微逆","充电桩","换电","便携储能","AIDC储能","钠电池"]},{"id":"battery_materials","label":"锂电材料与电池回收","shortLabel":"锂电材料/回收","pillarId":"new_energy_materials","description":"磷酸铁锂与三元正极材料、前驱体、人造/硅基负极、锂电湿/干法隔膜、电解液与六氟磷酸锂添加剂、复合集流体及废旧锂电池循环回收利用。","defaultSearchTerms":["正极材料","磷酸铁锂","三元前驱体","负极材料","隔膜","电解液","六氟磷酸锂","锂电回收","复合集流体","硅碳负极"],"themeTerms":["正极材料","磷酸铁锂","三元前驱体","负极材料","隔膜","电解液","六氟磷酸锂","锂电回收","复合集流体","硅碳负极"]},{"id":"solar_wind_hydrogen","label":"光伏/风电与氢能装备","shortLabel":"光伏/风电/氢能","pillarId":"new_energy_materials","description":"N型TOPCon/BC光伏电池与银浆设备、光热发电、海上风电塔筒管桩与永磁电机，以及绿氢制取、储运加氢装备与氢燃料电池系统。","defaultSearchTerms":["光伏","TOPCon","光伏银浆","光热发电","风电","海风塔筒","氢能","燃料电池","电解槽","储氢","绿氢"],"themeTerms":["光伏","TOPCon","光伏银浆","光热发电","风电","海风塔筒","氢能","燃料电池","电解槽","储氢","绿氢"]},{"id":"grid_aidc_power","label":"电网设备/AIDC电源与温控","shortLabel":"电网/AIDC电源","pillarId":"new_energy_materials","description":"特高压与输配电开关变压器、智能电网二次保护自动化、数据中心AIDC高压直流电源与服务器电源模块、特箱微电网与储能温控热管理设备。","defaultSearchTerms":["电网设备","特高压","变压器","AIDC电源","HVDC","服务器电源","液冷","温控","配电","电力自动化","电表","出海电网"],"themeTerms":["电网设备","特高压","变压器","AIDC电源","HVDC","服务器电源","液冷","温控","配电","电力自动化","电表","出海电网"]},{"id":"chem_new_materials","label":"化工新材料与特种材料","shortLabel":"化工/特种材料","pillarId":"new_energy_materials","description":"含氟化学品、氯碱及精细化工、可降解及改性高分子塑料、电容器薄膜、云母绝缘与热缩线缆材料、金属新材料加工及合成生物低碳化工。","defaultSearchTerms":["精细化工","氟化工","改性塑料","电容器薄膜","生物可降解","特种材料","铜加工","磁材","CCUS","钾肥","农化"],"themeTerms":["精细化工","氟化工","改性塑料","电容器薄膜","生物可降解","特种材料","铜加工","磁材","CCUS","钾肥","农化"]},{"id":"biotech_oncology","label":"肿瘤与ADC/双抗创新药 (18A)","shortLabel":"肿瘤/ADC创新药","pillarId":"healthcare_biotech","description":"专注恶性肿瘤领域的18A未盈利生物科技及创新药研发公司，覆盖ADC抗体偶联药物、双/多特异性抗体、IO肿瘤免疫、靶向小分子、细胞治疗(CAR-T/TIL)及核药RDC。","defaultSearchTerms":["18A","ADC","双抗","肿瘤","IO","PD-1","PD-L1","VEGF","CAR-T","TIL","溶瘤病毒","核药","RDC","小分子靶向","BTK","KRAS"],"themeTerms":["ADC","双抗","肿瘤","IO","PD-1","PD-L1","VEGF","CAR-T","TIL","溶瘤病毒","核药","RDC","小分子靶向","BTK","KRAS"]},{"id":"biotech_metabolic_cgt","label":"代谢/自免/眼科与RNA疫苗 (18A)","shortLabel":"代谢/自免/疫苗","pillarId":"healthcare_biotech","description":"非肿瘤赛道18A及生物前沿创新药企，覆盖GLP-1/减重代谢与NASH、自身免疫与皮肤病、眼科生物药、小核酸siRNA/mRNA及基因治疗(CGT)、新型疫苗与抗感染。","defaultSearchTerms":["GLP-1","减重","代谢","MASH","NASH","自免","眼科","siRNA","小核酸","基因治疗","AAV","疫苗","mRNA","呼吸抗感染"],"themeTerms":["GLP-1","减重","代谢","MASH","NASH","自免","眼科","siRNA","小核酸","基因治疗","AAV","疫苗","mRNA","呼吸抗感染"]},{"id":"pharma_specialty_tcm","label":"综合性药企/特色制剂与中药","shortLabel":"综合药企/中药","pillarId":"healthcare_biotech","description":"已商业化大型综合性制药集团（创新+仿制药）、复杂吸入/多肽/脂质体特色制剂、生物类似药、动物疫苗动保、现代中药饮片及OTC专科品牌药企。","defaultSearchTerms":["Big Pharma","综合药企","仿创结合","中药","中药饮片","吸入制剂","生物类似药","原料药","动保","OTC","皮肤药","脱发"],"themeTerms":["Big Pharma","综合药企","仿创结合","中药","中药饮片","吸入制剂","生物类似药","原料药","动保","OTC","皮肤药","脱发"]},{"id":"medtech_ivd","label":"医疗器械/高值耗材与IVD诊断","shortLabel":"医疗器械/IVD","pillarId":"healthcare_biotech","description":"医学影像与生命信息监护大器械、微创手术机器人、心血管/运动医学/齿科高值耗材、早筛与NGS/POCT分子诊断(IVD)、第三方医学检验及药用玻璃包装。","defaultSearchTerms":["医疗器械","手术机器人","高值耗材","IVD","体外诊断","早筛","NGS","分子诊断","运动医学","齿科","口腔耗材","第三方检验","家用器械"],"themeTerms":["医疗器械","手术机器人","高值耗材","IVD","体外诊断","早筛","NGS","分子诊断","运动医学","齿科","口腔耗材","第三方检验","家用器械"]},{"id":"cxo_lifesci_ai","label":"CXO/AI制药与生命科学上游","shortLabel":"CXO/AI制药","pillarId":"healthcare_biotech","description":"ADC/多肽/小分子及细胞基因治疗CRO/CDMO医药研发外包、AI驱动药物发现(AIDD，双挂 ai_pharma_health)、重组蛋白/生物反应器等生命科学上游及合成生物学。","defaultSearchTerms":["CXO","CRO","CDMO","CRDMO","AI制药","AIDD","生命科学上游","生物试剂","培养基","合成生物学","临床SaaS","实验自动化"],"themeTerms":["CXO","CRO","CDMO","CRDMO","AI制药","AIDD","生命科学上游","生物试剂","培养基","合成生物学","临床SaaS","实验自动化"]},{"id":"med_service_digital","label":"医疗服务/连锁专科与数字医疗","shortLabel":"医疗服务/数字医疗","pillarId":"healthcare_biotech","description":"眼科/肿瘤/口腔/综合民营医院与连锁诊所、中医医养与月子中心、医美及宠物医院专科连锁、医药B2B电商流通，以及互联网医疗、医疗大模型与商保直付平台。","defaultSearchTerms":["民营医院","眼科","口腔连锁","肿瘤医院","医美","月子中心","宠物医院","互联网医疗","医药电商","医学影像","医疗AI","脑机/数字疗法","PBM商保"],"themeTerms":["民营医院","眼科","口腔连锁","肿瘤医院","医美","月子中心","宠物医院","互联网医疗","医药电商","医学影像","医疗AI","脑机/数字疗法","PBM商保"]},{"id":"tea_catering","label":"现制茶饮/咖啡与连锁餐饮","shortLabel":"现制茶饮/餐饮","pillarId":"consumer_retail_media","description":"现制茶饮与新式咖啡连锁、原叶茶与连锁茶馆、大众中餐/面馆/火锅/快餐/比萨连锁品牌及家庭火锅食材连锁、商用半自动咖啡机等餐饮生态链。","defaultSearchTerms":["现制茶饮","新茶饮","咖啡","连锁餐饮","火锅","中式快餐","面馆","八马茶业","老乡鸡","巴奴","锅圈","加盟连锁"],"themeTerms":["现制茶饮","新茶饮","咖啡","连锁餐饮","火锅","中式快餐","面馆","加盟连锁"]},{"id":"food_bev_agri","label":"食品饮料/乳品与农牧生鲜","shortLabel":"食品饮料/农牧","pillarId":"consumer_retail_media","description":"功能饮料/包装水/椰子水/酒类等饮品、基础及复合调味料、速冻及休闲零食食品、低温及常温乳制品与婴配特医营养品、保健品/宠物食品及生猪家禽养殖水产。","defaultSearchTerms":["食品饮料","功能饮料","白酒","调味品","复合调味料","乳制品","速冻食品","生猪养殖","营养保健","燕窝","宠物食品","益生菌","食品添加剂"],"themeTerms":["食品饮料","功能饮料","白酒","调味品","复合调味料","乳制品","速冻食品","生猪养殖","营养保健","燕窝","宠物食品","益生菌","食品添加剂"]},{"id":"ip_toys_media_gaming","label":"潮玩IP/谷子经济与文娱游戏","shortLabel":"潮玩IP/文娱","pillarId":"consumer_retail_media","description":"拼搭积木与盲盒潮玩/卡牌文创(“谷子经济”)、IP衍生品开发、网络文学与影视演艺/实景文旅演艺、音乐版权、手机游戏发行及数字社交娱乐平台。","defaultSearchTerms":["潮玩","谷子经济","IP","盲盒","卡牌","文创","游戏","网文","短剧","文旅演艺","音乐","娱乐社交","Soul"],"themeTerms":["潮玩","谷子经济","IP","盲盒","卡牌","文创","游戏","网文","短剧","文旅演艺","音乐","娱乐社交"]},{"id":"beauty_personal_home","label":"美妆护肤/个护与家居家电","shortLabel":"美妆/家居家电","pillarId":"consumer_retail_media","description":"国货高端美妆与功效护肤品牌、香水香氛代理、个护卫生与母婴耐用品，以及白电大家电、扫地/庭院智能清洁小家电、厨具炊具与生态家居建材消费品。","defaultSearchTerms":["美妆","护肤品","彩妆","国货美妆","香水","卫生用品","大家电","小家电","厨具","按摩理疗","母婴推车","家居","口腔护理"],"themeTerms":["美妆","护肤品","彩妆","国货美妆","香水","卫生用品","大家电","小家电","厨具","按摩理疗","母婴推车","家居","口腔护理"]},{"id":"gold_jewelry_apparel","label":"黄金珠宝/服饰箱包与户外运动","shortLabel":"黄金珠宝/服饰","pillarId":"consumer_retail_media","description":"古法及婚庆黄金珠宝与贵金属腕表、男装羽绒服等品牌服饰、冲锋衣与渔具露营等户外运动装备、眼镜零售及线上运动科技健身平台。","defaultSearchTerms":["黄金珠宝","古法黄金","服饰","羽绒服","户外运动","冲锋衣","钓鱼装备","运动科技","眼镜连锁","黄金腕表","品牌鞋服"],"themeTerms":["黄金珠宝","古法黄金","服饰","羽绒服","户外运动","冲锋衣","钓鱼装备","运动科技","眼镜连锁","黄金腕表","品牌鞋服"]},{"id":"ecommerce_retail","label":"电商零售/量贩连锁与产业流通","shortLabel":"电商/量贩零售","pillarId":"consumer_retail_media","description":"全球跨境快时尚/家居品牌电商、零食量贩与生鲜/母婴/药妆线下连锁超市、无人零售终端、工业品/钢铁/汽配/生鲜B2B产业互联网平台及品牌电商代运营。","defaultSearchTerms":["跨境电商","零食量贩","连锁超市","生鲜零售","B2B电商","MRO工业品","电商代运营","品牌管理","自动售货","汽车后市场","二手车/数码回收","小商品城"],"themeTerms":["跨境电商","零食量贩","连锁超市","生鲜零售","B2B电商","MRO工业品","电商代运营","品牌管理","自动售货","汽车后市场","二手车/数码回收"]},{"id":"travel_hotel_mobility","label":"OTA酒旅/景区与出行平台","shortLabel":"酒旅/出行平台","pillarId":"consumer_retail_media","description":"连锁酒店集团与跨境度假村、景区运营及出入境旅游管理、OTA/航班实时出行信息平台、网约车与顺风车共享出行、汽车融资租赁及商用车队运营。","defaultSearchTerms":["酒店","旅游","OTA","景区","文旅","网约车","顺风车","共享出行","公交数据","汽车租赁","T3出行","航班管家"],"themeTerms":["酒店","旅游","OTA","景区","文旅","网约车","顺风车","共享出行","公交数据","汽车租赁"]},{"id":"ai_foundation_llm","label":"AI基础大模型与MaaS训推底座","shortLabel":"基础大模型/MaaS","pillarId":"ai_native","description":"通用大语言模型(LLM)与多模态基座模型、AI算力调度与MaaS训推一体云平台、对话语音交互底座及图计算/知识图谱推理基础设施。","defaultSearchTerms":["基础大模型","大模型","LLM","AGI","MaaS","智谱","GLM","MiniMax","推理算力","AI Infra","向量图谱","基座模型","语音大模型"],"themeTerms":["基础大模型","大模型","LLM","AGI","MaaS","推理算力","AI Infra","向量图谱","基座模型","语音大模型"]},{"id":"ai_multimodal_aigc","label":"视频生成 · 视觉3D与多模态AIGC","shortLabel":"视频/3D多模态AIGC","pillarId":"ai_native","description":"AI视频生成（如海螺AI/CogVideoX）、空间智能与3D云渲染/数字孪生生成、图像视觉算法与创意内容AIGC工具、数字人视频生成及多模态视觉检测。","defaultSearchTerms":["视频生成","海螺AI","Hailuo","CogVideoX","3D生成","空间智能","数字孪生","AIGC","数字人","多模态生成","计算机视觉","文生视频","图生视频"],"themeTerms":["视频生成","3D生成","空间智能","数字孪生","AIGC","数字人","多模态生成","计算机视觉","文生视频","图生视频"]},{"id":"ai_pharma_health","label":"AI制药(AIDD)与AI医疗健康","shortLabel":"AI制药/AI医疗","pillarId":"ai_native","description":"AI驱动药物发现与晶型分子生成(AIDD)、医疗大模型与AI病历质控、AI染色体核型/影像辅助诊断、认知数字疗法及AI慢病管理健康平台（通常双挂医药大健康对应赛道）。","defaultSearchTerms":["AI制药","AIDD","AI医疗","医疗大模型","晶泰","英矽智能","AI诊断","数字疗法","AI影像","智能病历","智慧医疗","互联网慢病"],"themeTerms":["AI制药","AIDD","AI医疗","医疗大模型","AI诊断","数字疗法","AI影像","智能病历","智慧医疗","互联网慢病"]},{"id":"ai_enterprise_agent","label":"企业级AI Agent · 文档与决策智能","shortLabel":"企业AI Agent/决策","pillarId":"ai_native","description":"企业工作流智能体(AI Agent)、多模态OCR与智能文档理解、企业级AI决策引擎与商业智能BI、AI+ERP/财税/人力/零售决策及工业视觉/制造智能决策平台。","defaultSearchTerms":["AI Agent","智能体","企业Agent","决策智能","OCR","文档智能","RPA","商业智能","AI+ERP","AI财税","AI零售","工业AI"],"themeTerms":["AI Agent","智能体","企业Agent","决策智能","OCR","文档智能","RPA","商业智能","AI+ERP","AI财税","AI零售","工业AI"]},{"id":"ai_vertical_scene","label":"垂直场景AI · 营销/电商/陪伴与教育","shortLabel":"营销/电商/陪伴AI","pillarId":"ai_native","description":"AI出海广告投放与AIGC创意素材营销Agent、AI社交情感陪伴(如Talkie/Soul)、AI内容推荐与网络文学出海，以及AI自适应学习与高校数字教育。","defaultSearchTerms":["AI营销","AI广告","出海营销AI","AI电商","AI陪伴","AI社交","Talkie","Soul","AI教育","自适应学习","智能推荐","Marketingforce"],"themeTerms":["AI营销","AI广告","出海营销AI","AI电商","AI陪伴","AI社交","AI教育","自适应学习","智能推荐"]},{"id":"enterprise_saas_ind_sw","label":"企业级SaaS/ERP与工业软件","shortLabel":"企业SaaS/工软","pillarId":"software_ent_cloud","description":"企业ERP与数字化转型服务、电商/零售/财税/人力/酒旅/临床研究垂直SaaS、半导体CIM/MES与工业仿真软件及数字教育平台（具AI Agent功能者双挂 ai_enterprise_agent）。","defaultSearchTerms":["SaaS","ERP","工业软件","CIM","MES","电商SaaS","财税SaaS","HR SaaS","零售数字化","工业互联网","数字教育","OCR"],"themeTerms":["SaaS","ERP","工业软件","CIM","MES","电商SaaS","财税SaaS","HR SaaS","零售数字化","工业互联网","数字教育","OCR"]},{"id":"cloud_data_cybersec","label":"云计算/数据基建与网络安全","shortLabel":"云计算/网安数据","pillarId":"software_ent_cloud","description":"分布式存储与边缘云/IDC算力基础设施、实时数据湖与API数据要素平台、工业及企业网络安全、RPA流程自动化及银行金融IT核心系统服务。","defaultSearchTerms":["云计算","边缘云","IDC","分布式存储","数据要素","大数据","API数据","网络安全","工控安全","RPA","金融IT","银行科技"],"themeTerms":["云计算","边缘云","IDC","分布式存储","数据要素","大数据","API数据","网络安全","工控安全","RPA","金融IT","银行科技"]},{"id":"digital_mkt_biz_svc","label":"数字营销/检测认证与商业服务","shortLabel":"数字营销/商服","pillarId":"software_ent_cloud","description":"出海效果营销与程序化广告代理、KOL内容与户外互动营销终端、跨境税务合规(VAT)与会展服务、第三方检测认证(TIC)及企业IT设备订阅（具AI营销Agent能力者双挂 ai_vertical_scene）。","defaultSearchTerms":["数字营销","出海营销","程序化广告","MCN","会展服务","检测认证","TIC","跨境税务","设备订阅","灵活用工","商业服务"],"themeTerms":["数字营销","出海营销","程序化广告","MCN","会展服务","检测认证","TIC","跨境税务","设备订阅","灵活用工","商业服务"]},{"id":"fin_fintech","label":"银行保险/券商资管与金融科技","shortLabel":"金融/金融科技","pillarId":"fin_logistics_re","description":"商业银行、证券公司、期货经纪与人寿保险、香港持牌虚拟资产交易平台、跨境支付与国内第三方收单、保险科技中介、私募创投及私募信贷基金(OFC)。","defaultSearchTerms":["银行","证券","期货","保险","虚拟资产","Web3","跨境支付","第三方支付","金融科技","保险科技","私募基金","OFC","助贷"],"themeTerms":["银行","证券","期货","保险","虚拟资产","Web3","跨境支付","第三方支付","金融科技","保险科技","私募基金","OFC","助贷"]},{"id":"logistics_supply_chain","label":"快递快运/跨境物流与供应链","shortLabel":"物流/供应链","pillarId":"fin_logistics_re","description":"综合物流与全球快递网络、同城及大件货运互联网平台、跨境直邮物流与海外仓、集装箱航运与铁路运输、生鲜与医药冷链仓储，以及工程设备/叉车/包装循环租赁。","defaultSearchTerms":["快递","综合物流","跨境物流","海外仓","集装箱航运","同城货运","冷链物流","医药冷链","设备租赁","循环包装","铁路货运","供应链"],"themeTerms":["快递","综合物流","跨境物流","海外仓","集装箱航运","同城货运","冷链物流","医药冷链","设备租赁","循环包装","铁路货运","供应链"]},{"id":"property_construction","label":"物业城市服务/建筑工程与不动产","shortLabel":"物管/建筑不动产","pillarId":"fin_logistics_re","description":"智能物流园/产业园不动产开发管理、住宅与城市公共物业管理及环卫清洁、国内外建筑施工总承包、钢结构/机电消防/岩土专业工程、通信工程与建筑材料。","defaultSearchTerms":["物业管理","城市运营","物流地产","产发","建筑工程","机电工程","钢结构","岩土工程","香港营造","通信工程","水泥外加剂","环卫清洁"],"themeTerms":["物业管理","城市运营","物流地产","产发","建筑工程","机电工程","钢结构","岩土工程","香港营造","通信工程","水泥外加剂","环卫清洁"]},{"id":"metals_mining","label":"黄金与有色金属矿业","shortLabel":"黄金/有色矿业","pillarId":"resources_util_infra","description":"黄金勘探与开采冶炼、铜/银/锡/钨等有色及稀有金属矿产、氧化铝与再生铝冶炼加工、高岭土非金属矿及民爆矿山工程服务。","defaultSearchTerms":["黄金","金矿","铜矿","白银","锡矿","钨矿","氧化铝","电解铝","再生铝","高岭土","矿业","民爆","有色金属"],"themeTerms":["黄金","金矿","铜矿","白银","锡矿","钨矿","氧化铝","电解铝","再生铝","高岭土","矿业","民爆","有色金属"]},{"id":"energy_utilities_env","label":"能源油气/电力公用与环保水务","shortLabel":"能源/公用环保","pillarId":"resources_util_infra","description":"天然气与油品分销贸易、城市智慧供热与综合能源运营、固废垃圾焚烧与危废资源化处理、石化及船舶废气脱硫环保装备、工业节能与低碳改造。","defaultSearchTerms":["天然气","油气","供热","垃圾焚烧","固废处理","危废","环保设备","脱硫脱硝","节能环保","公用事业","综合能源"],"themeTerms":["天然气","油气","供热","垃圾焚烧","固废处理","危废","环保设备","脱硫脱硝","节能环保","公用事业","综合能源"]}],"byIssuerId":{"konfoong materials international co., ltd.":{"tracks":["semi_fab_equip_mat"],"niche":"半导体高纯溅射靶材与零部件","aliases":["溅射靶材","半导体靶材","半导体零部件","晶圆材料","江丰电子"]},"csg smart science & technology co., ltd.":{"tracks":["ind_robot_automation","grid_aidc_power"],"niche":"工业机器人与智能配用电系统","aliases":["工业机器人","智能制造","配电自动化","新能源储能","科大智能"]},"shandong sinder technology co., ltd":{"tracks":["pharma_specialty_tcm"],"niche":"动物疫苗与兽药动保生物制品","aliases":["动物疫苗","兽药","动保","禽用疫苗","信得科技"]},"pinnacle marine holdings ltd":{"tracks":["logistics_supply_chain","heavy_equip_aerospace"],"niche":"新加坡海事工作船租建与海工","aliases":["工作船租赁","铝制工作船","海事物流","船舶代理","新加坡海工"]},"gaw capital real estate private debt ofc":{"tracks":["fin_fintech","property_construction"],"niche":"基汇资本房地产私募信贷OFC","aliases":["OFC","私募信贷","房地产基金","基汇资本","香港开放式基金"]},"acrobiosystems co., ltd":{"tracks":["cxo_lifesci_ai"],"niche":"重组蛋白与生物药上游试剂","aliases":["重组蛋白","生命科学上游","生物试剂","ADC试剂","百普赛斯"]},"datacanvas co., ltd.":{"tracks":["ai_foundation_llm","cloud_data_cybersec"],"niche":"Alaya NeW OS智算云与推理","aliases":["九章云极","DataCanvas","Alaya","NeoCloud","智算新云","DCU算力","AutoML","AI算力调度"],"aiFacets":["llm_infra"]},"yudo holdings co., limited":{"tracks":["precision_cnc_laser"],"niche":"注塑模具热流道精密系统","aliases":["热流道","精密注塑","温控器","模具部件","YUDO"]},"shandong linuo pharmaceutical packaging co.,ltd.":{"tracks":["medtech_ivd","beauty_personal_home"],"niche":"中硼硅药用玻璃与耐热玻璃","aliases":["药用玻璃","中硼硅玻璃","医药包装","日用耐热玻璃","力诺玻包"]},"voyager intelligent systems limited":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"VT-Pilot行泊一体与座舱视觉解决方案","aliases":["寅家电子","Voyager","VT-Pilot","行泊一体","视觉智驾","自动泊车","APA","HPA"]},"orbbec inc. - w":{"tracks":["humanoid_service_robot","ai_compute_chips"],"niche":"3D视觉传感器与具身视觉感知","aliases":["奥比中光","Orbbec","3D视觉","双目结构光","dToF","人形机器人视觉","结构光","激光雷达"]},"onyx international inc.":{"tracks":["smart_terminal_iot","consumer_elec_supply"],"niche":"BOOX电子墨水屏智能读写本","aliases":["墨水屏","电子纸","BOOX","AI读写本","E-ink"]},"guangdong rising mineral-rich mountain copper co., ltd.":{"tracks":["metals_mining"],"niche":"铜硫多金属矿山采选与冶炼","aliases":["铜矿","硫铁矿","有色金属","大宝山铜业","采矿"]},"dynamic electronics co., ltd.":{"tracks":["pcb_server_hw","auto_cockpit_parts"],"niche":"车载HDI与AI服务器PCB","aliases":["车载HDI","AI服务器PCB","AI加速卡","DDR5内存板","超颖电子"]},"zhejiang jingxin pharmaceutical co., ltd.":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"中枢神经创新药与心血管慢病","aliases":["地达西尼","失眠创新药","CNS","仿创结合","精神神经药"]},"hai robotics innovation group co., ltd. - w":{"tracks":["ind_robot_automation"],"niche":"箱式仓储ACR料箱机器人","aliases":["海柔创新","Hai Robotics","ACR料箱机器人","智能仓储","物流自动化","ACR","料箱机器人","AMR"]},"asr microelectronics co., ltd.":{"tracks":["storage_mcu_soc","smart_terminal_iot"],"niche":"蜂窝基带与AIoT多模SoC芯片","aliases":["基带芯片","5G RedCap","Cat.1","蜂窝物联网","翱捷科技"]},"guangdong mic-power new energy co., ltd.":{"tracks":["battery_ess","consumer_elec_supply"],"niche":"消费级微型扣式锂离子电池","aliases":["扣式电池","TWS耳机电池","智能穿戴电池","微型锂电","钢壳电池"]},"shenzhen salubris pharmaceuticals co., ltd.":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"心肾代谢慢病创新药","aliases":["信立坦","CKM慢病","心血管创新药","JK07","抗血小板"]},"vatai holdings limited":{"tracks":["digital_mkt_biz_svc","enterprise_saas_ind_sw"],"niche":"跨境电商VAT税务合规SaaS","aliases":["VAT申报","跨境税务","EPR合规","出海SaaS","欧税通"]},"anew health limited":{"tracks":["med_service_digital"],"niche":"香港非侵入式痛症康复连锁","aliases":["痛症管理","机能再生","ANKH","康复连锁","非侵入式理疗"]},"guangxi yuchai marine and genset power co., ltd.":{"tracks":["grid_aidc_power","heavy_equip_aerospace"],"niche":"AIDC数据中心柴发与船电动力","aliases":["柴发","AIDC备用电源","数据中心发电","船用发动机","玉柴船电"]},"jiangxi tongbo technology co., ltd.":{"tracks":["battery_materials","pcb_server_hw"],"niche":"锂电电解铜箔与PCB电子铜箔","aliases":["锂电铜箔","极薄铜箔","PCB铜箔","负极集流体","铜博科技"]},"ningbo sunny smart autotech company limited":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"车载光学镜头与激光雷达","aliases":["车载镜头","激光雷达","LiDAR","车载摄像模组","舜宇系"]},"protelight pharmaceuticals (jiangsu) co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"抗菌肽PL-5抗感染创新药","aliases":["18A","抗菌肽","PL-5","多肽创新药","抗感染"]},"zhejiang iplusmobot technology co., ltd.":{"tracks":["ind_robot_automation"],"niche":"工业AMR自主移动物流机器人","aliases":["AMR","AGV","工业移动机器人","智能工厂物流","迦智科技"]},"beijing xsky technology co., ltd.":{"tracks":["cloud_data_cybersec","ai_foundation_llm"],"niche":"软件定义分布式存储与AI数据湖底座","aliases":["星辰天合","XSKY","分布式存储","AI数据湖","智算存储","SDS","对象存储","AI数据基础设施"],"aiFacets":["llm_infra"]},"hangzhou bangshun pharmaceutical co., ltd. - b":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"血液瘤JAK2与肿瘤自免小分子","aliases":["18A","JAK2抑制剂","泽昔替尼","BTK","分子胶"]},"zhe jiang hai liang co., ltd.":{"tracks":["chem_new_materials","battery_materials","grid_aidc_power"],"niche":"铜管加工与锂电铜箔液冷","aliases":["铜管","锂电铜箔","PCB铜箔","AI液冷铜材","海亮股份"]},"betta pharmaceuticals co., ltd.":{"tracks":["biotech_oncology","pharma_specialty_tcm"],"niche":"肺癌EGFR/ALK靶向创新药","aliases":["埃克替尼","恩沙替尼","贝福替尼","肺癌靶向药","小分子肿瘤药"]},"clubmed lifestyle group":{"tracks":["travel_hotel_mobility"],"niche":"全球高端一价全包度假村品牌","aliases":["ClubMed","地中海俱乐部","跨境度假村","冰雪度假","复星旅文"]},"exegenesis bio inc. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"rAAV基因治疗SMA与眼科管线","aliases":["18A","基因治疗","rAAV","SMA","干性AMD"]},"frontera therapeutics - b":{"tracks":["biotech_metabolic_cgt"],"niche":"眼科与心血管AAV基因治疗","aliases":["18A","基因治疗","AAV","视网膜病变","芳拓生物"]},"hangzhou tangji medical technology co., ltd. - b":{"tracks":["medtech_ivd"],"niche":"内镜减重代谢胃转流支架器械","aliases":["18A","减重器械","胃转流支架","代谢干预","消化内镜"]},"nanjing novlead biotechnology co., ltd. - b":{"tracks":["medtech_ivd"],"niche":"一氧化氮吸入气体诊疗器械","aliases":["18A","一氧化氮","NO治疗","心肺重症","肺动脉高压"]},"shenzhen capchem technology co., ltd.":{"tracks":["battery_materials","chem_new_materials","semi_fab_equip_mat"],"niche":"锂电电解液 · 含氟半导体化学品","aliases":["电解液","有机氟化学品","半导体湿电子","冷却液","新宙邦"]},"vivavision biotech (zhejiang) co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"干眼症等眼科炎症小分子新药","aliases":["18A","干眼症","眼科创新药","LFA-1抑制剂","眼表炎症"]},"zhejiang chint electrics co., ltd.":{"tracks":["grid_aidc_power","solar_wind_hydrogen"],"niche":"低压电器与光伏逆变配电","aliases":["低压电器","智能电网","光伏电站","逆变器","数据中心配电"]},"dizal pharmaceutical co., ltd.":{"tracks":["biotech_oncology"],"niche":"肺癌舒沃替尼与淋巴瘤靶向药","aliases":["舒沃替尼","EGFR exon20ins","戈利昔替尼","JAK1","迪哲医药"]},"shanghai vision star media co.,ltd.":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene","ip_toys_media_gaming"],"niche":"剧综IP营销与星河AI全链路工具","aliases":["剧星传媒","星河AI","剧综IP营销","AIGC广告","整合营销","内容营销","剧集植入","达人MCN"],"aiFacets":["ai_mkt_ecom"]},"zenshine pharmaceuticals (nanjing) group co., ltd. - b":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"抗流感创新药玛硒洛沙韦","aliases":["18A","玛硒洛沙韦","PA抑制剂","抗病毒","流感创新药"]},"sublime china information co., ltd.":{"tracks":["cloud_data_cybersec","digital_mkt_biz_svc"],"niche":"大宗商品价格数据要素与资讯","aliases":["大宗商品数据","价格指数","资讯SaaS","数据要素","卓创资讯"]},"ugreen group limited":{"tracks":["smart_terminal_iot","consumer_elec_supply"],"niche":"出海3C充电外设与私有云NAS","aliases":["NAS","私有云","3C充电配件","出海消费电子","绿联"]},"shanghai eigencomm technologies co., ltd.":{"tracks":["storage_mcu_soc","smart_terminal_iot"],"niche":"蜂窝物联网NB/Cat.1芯片","aliases":["NB-IoT","Cat.1","蜂窝通信芯片","物联网SoC","移芯通信"]},"zhejiang rongtai electric material co., ltd.":{"tracks":["chem_new_materials","humanoid_service_robot","auto_cockpit_parts"],"niche":"EV云母绝缘件 · 收购狄兹切入机器人丝杠","aliases":["浙江荣泰","云母材料","狄兹精密","微型丝杠","人形机器人执行器","人形机器人丝杠","行星滚柱丝杠","云母绝缘"]},"eaglerise electric & electronic (china) co., ltd.":{"tracks":["grid_aidc_power","solar_wind_hydrogen"],"niche":"光伏储能变压器 · AIDC电源","aliases":["AIDC电源","800V固态变压器","移相变压器","光伏变压器","伊戈尔"]},"inventisbio co., limited - b":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"乳腺癌SERD与自免TYK2小分子","aliases":["18A","口服SERD","TYK2","银屑病","贝福替尼"]},"kunlun new energy materials technology (yichang) co., ltd.":{"tracks":["battery_materials"],"niche":"锂电池电解液核心供应商","aliases":["电解液","锂电材料","储能电解液","固态电解质","昆仑新材"]},"qdama international holding ltd.":{"tracks":["ecommerce_retail"],"niche":"社区生鲜日清连锁零售","aliases":["社区生鲜","生鲜连锁","不卖隔夜肉","线下商超","钱大妈"]},"red avenue new materials group co., ltd.":{"tracks":["semi_fab_equip_mat","chem_new_materials"],"niche":"半导体光刻胶 · 特种橡胶助剂","aliases":["光刻胶","KrF光刻胶","ArF光刻胶","电子材料","彤程新材"]},"ssi new material (zhenjiang) co., ltd.":{"tracks":["consumer_elec_supply","chem_new_materials"],"niche":"声学增强材料与电子胶","aliases":["声学材料","N'BASS","电子陶瓷","电子胶","光伏银浆"]},"tyligand bioscience ltd. - b":{"tracks":["biotech_oncology"],"niche":"KRAS G12D与ADC肿瘤药","aliases":["18A","KRAS G12D","TSN1611","ADC","肿瘤小分子"]},"zhuhai kingsware artificial intelligence co., ltd.":{"tracks":["ai_enterprise_agent","cloud_data_cybersec"],"niche":"企业级RPA与Agent数字员工","aliases":["金智维","Kingsware","RPA","AI数字员工","企业智能体","18C","AI Agent","流程自动化"],"aiFacets":["ent_agent"]},"junlebao dairy group co., ltd.":{"tracks":["food_bev_agri"],"niche":"大型常温低温乳品与婴配奶粉","aliases":["乳制品","低温酸奶","婴幼儿配方奶粉","悦鲜活","简醇"]},"panacro (hangzhou) pharmaceutical consulting co., ltd.":{"tracks":["cxo_lifesci_ai"],"niche":"临床研究CRO医药研发外包","aliases":["临床CRO","SMO","医药外包","临床试验服务","博纳西亚"]},"direct drive tech limited":{"tracks":["humanoid_service_robot","ind_robot_automation"],"niche":"去减速器直驱动力模组与轮足机器人","aliases":["本末动力","Direct Drive","直驱关节模组","刑天轮足机器人","具身关节","直驱电机","关节模组","轮足机器人"]},"skg health technologies co., ltd.":{"tracks":["beauty_personal_home","smart_terminal_iot"],"niche":"便携智能可穿戴按摩仪","aliases":["智能按摩仪","可穿戴健康","个护小家电","颈椎按摩仪","SKG"]},"shenzhen immunofoco biotechnology co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"实体瘤CLDN18.2 CAR-T","aliases":["18A","CAR-T","实体瘤细胞治疗","CLDN18.2","易慕峰"]},"tianjin chenxing technology co., ltd. (formerly known as tianjin atomrobot co., ltd.)":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"并联工业机器人与高速分拣线","aliases":["并联机器人","Delta机器人","阿童木机器人","高速分拣","具身智能"]},"hunan yuneng new energy battery material co., ltd.":{"tracks":["battery_materials"],"niche":"磷酸铁锂正极材料制造","aliases":["磷酸铁锂","LFP","正极材料","磷酸锰铁锂","湖南裕能"]},"shenzhen woke technology co., ltd":{"tracks":["ecommerce_retail"],"niche":"东南亚3C小家电B2B2C跨境","aliases":["东南亚跨境电商","B2B出海","WOOK","印尼零售","3C小家电"]},"hunan junxin environmental protection co., ltd.":{"tracks":["energy_utilities_env"],"niche":"垃圾焚烧发电与固废环保运营","aliases":["垃圾焚烧","固废处理","绿色电力","中亚出海环保","军信环保"]},"suzhou zelgen biopharmaceuticals co., ltd.":{"tracks":["biotech_oncology"],"niche":"肝癌多纳非尼与DLL3三抗","aliases":["多纳非尼","DLL3三抗","ZG006","双抗","泽璟制药"]},"hangzhou ciec group co., ltd.":{"tracks":["logistics_supply_chain","metals_mining"],"niche":"大宗商品产业供应链与贸易","aliases":["大宗商品贸易","黑色金属","化工供应链","期现结合","热联集团"]},"ever glory united holdings limited":{"tracks":["property_construction"],"niche":"新加坡综合机电消防M&E工程","aliases":["机电工程","M&E","ACMV","新加坡建筑","消防工程"]},"relyez energy storage technology co., ltd.":{"tracks":["battery_ess"],"niche":"大型及工商业液冷储能系统集成","aliases":["储能集成","大储","工商业储能","液冷储能","远信储能"]},"suzhou genhouse bio co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"KRAS与PRMT5合成致死肿瘤药","aliases":["18A","KRAS","SHP2","PRMT5","合成致死"]},"zhejiang energy marine environmental technology co., ltd":{"tracks":["energy_utilities_env","heavy_equip_aerospace"],"niche":"船舶尾气脱硫塔与绿色航运装备","aliases":["船舶脱硫塔","EGCS","绿色航运","甲醇燃料系统","浙能迈领"]},"sichuan biokin pharmaceutical co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"EGFR×HER3双抗ADC研发","aliases":["18A","双抗ADC","BL-B01D1","EGFR/HER3","百利天恒"]},"hangzhou yodosmart automotive technology co., ltd.":{"tracks":["auto_cockpit_parts","smart_terminal_iot"],"niche":"车载智能网联终端eCall与域控","aliases":["车联网","T-BOX","eCall","车载通信","云动智能"]},"beijing eswin computing technology co., ltd.":{"tracks":["ai_compute_chips","storage_mcu_soc"],"niche":"RISC-V智能计算SoC与人机交互芯片","aliases":["奕斯伟计算","ESWIN","RISC-V芯片","AI计算芯片","多媒体SoC","车规芯片","RISC-V","AI SoC"]},"luxvisions innovation technology corp. limited":{"tracks":["consumer_elec_supply"],"niche":"消费电子精密摄像头模组","aliases":["苹果产业链","摄像头模组","CCM","立讯系","光学模组"]},"cosmoplat iot technology co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"海尔工业互联网大模型与数据智能","aliases":["卡奥斯","COSMOPlat","天智工业大模型","工业互联网","海尔系","双跨平台","天智大模型","灯塔工厂"],"aiFacets":["ai_industrial","ent_agent"]},"harbin yuyantang traditional chinese medicine outpatient group co., ltd.":{"tracks":["med_service_digital"],"niche":"连锁中医门诊与中医诊疗服务","aliases":["中医连锁","中医门诊","民营医疗","誉研堂","中医诊疗"]},"yuen kee food group co., ltd.":{"tracks":["tea_catering","food_bev_agri"],"niche":"袁记云饺鲜饺连锁餐饮","aliases":["袁记云饺","连锁餐饮","鲜饺","加盟连锁","快餐小吃"]},"changzhou xingyu automotive lighting systems co., ltd.":{"tracks":["auto_cockpit_parts"],"niche":"智能ADB/DLP汽车车灯","aliases":["汽车车灯","ADB车灯","DLP大灯","汽车电子","星宇股份"]},"hand enterprise solutions co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"得·灵AI应用与灵猿企业AutoAgent","aliases":["汉得信息","HAND","得灵AI","灵猿中台","AutoAgent","ChatBI","ERP实施","企业数字化"],"aiFacets":["ent_agent","ai_industrial"]},"shenzhen yueshi holding co., ltd. (formerly known as shenzhen yueshi digital intelligence co., ltd.)":{"tracks":["ecommerce_retail","logistics_supply_chain"],"niche":"农产品冷链B2B与智慧冷链SaaS","aliases":["冷链供应链","冻品B2B","冷链SaaS","WMS","前海粤十"]},"giantec semiconductor corporation":{"tracks":["storage_mcu_soc","ai_compute_chips"],"niche":"EEPROM与AI DDR5 SPD","aliases":["DDR5 SPD","EEPROM","内存接口","AI服务器存储","聚辰股份"]},"ningbo deye technology corporation":{"tracks":["battery_ess","solar_wind_hydrogen"],"niche":"户储逆变器与微型逆变器","aliases":["户储逆变器","微型逆变器","储能PCS","光储一体","德业股份"]},"standard robots (wuxi) co., ltd.":{"tracks":["ind_robot_automation"],"niche":"工业AMR移动机器人与具身厂内物流","aliases":["斯坦德机器人","Standard Robots","工业AMR","厂内物流","具身智能","AMR","工业移动机器人","半导体AMR"]},"guangzhou novaken pharm co., ltd. - b":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"可溶性微针贴剂与复杂改良制剂","aliases":["18A","微针贴剂","改良型新药","鼻腔吸入","经皮递送"]},"primegenx therapeutics co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"皮炎外用JAK抑制剂创新药","aliases":["18A","外用JAK","特应性皮炎","普美昔替尼","自免创新药"]},"zhongan information technology (shenzhen) co., ltd.":{"tracks":["ai_enterprise_agent","enterprise_saas_ind_sw","fin_fintech"],"niche":"XK-QianAI底座与企业智能营销运管","aliases":["众安信科","ZhongAn Tech","XK-QianAI","智慧营销","智慧运管","企业AI","保险科技","金融IT"],"aiFacets":["ent_agent","ai_mkt_ecom"]},"guangxi baifei dairy co., ltd.":{"tracks":["food_bev_agri"],"niche":"水牛奶特色常温低温乳制品","aliases":["水牛奶","乳制品","特色乳品","低温奶","百菲乳业"]},"leadrive technology (shanghai) co., ltd.":{"tracks":["auto_cockpit_parts","analog_power_sensor"],"niche":"车规碳化硅SiC功率模块与电驱","aliases":["碳化硅","SiC功率模块","电驱电控","MCU","臻驱科技"]},"shanghai shengsheng pharmaceutical cold chain technology co., ltd.":{"tracks":["logistics_supply_chain","cxo_lifesci_ai"],"niche":"生物医药临床样本温控冷链物流","aliases":["医药冷链","临床样本物流","温控供应链","细胞治疗冷链","生生冷链"]},"guangdong topstar technology co., ltd.":{"tracks":["ind_robot_automation","precision_cnc_laser"],"niche":"工业机器人 · 注塑机与五轴机床","aliases":["工业机器人","五轴数控机床","工业母机","注塑机","拓斯达"]},"silicon magic semiconductor technology (hangzhou) co., ltd.":{"tracks":["analog_power_sensor"],"niche":"全球OLED显示与手机PMIC芯片","aliases":["PMIC","电源管理芯片","OLED显示PMIC","功率半导体","芯迈半导体"]},"aulton new energy co., ltd.":{"tracks":["battery_ess","energy_utilities_env"],"niche":"新能源汽车共享换电网络运营","aliases":["汽车换电","换电站","电池银行","充换电网络","奥动新能源"]},"jpj (tcm) limited":{"tracks":["pharma_specialty_tcm","med_service_digital"],"niche":"香港品牌中成药保济丸与诊所","aliases":["保济丸","中成药","天喜丸","中医诊所","浓缩中药"]},"immvira bioscience inc. - b":{"tracks":["biotech_oncology"],"niche":"HSV-1溶瘤病毒与工程化外泌体","aliases":["18A","溶瘤病毒","T3011","外泌体","肿瘤免疫"]},"yonyou network technology co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"YonGPT企业大模型与智友多智能体","aliases":["用友网络","Yonyou","YonGPT","智友Agent","用友BIP","企业ERP","ERP","企业AI"],"aiFacets":["ent_agent"]},"jinan janbon metallic materials co., ltd. (formerly known as janbon materials co., ltd.)":{"tracks":["solar_wind_hydrogen","chem_new_materials"],"niche":"TOPCon/xBC光伏银粉供应商","aliases":["光伏银粉","光伏银浆","xBC电池","TOPCon","电子粉体"]},"shenzhen vergiga semiconductor co., ltd.":{"tracks":["analog_power_sensor"],"niche":"全系列MOSFET/SiC功率器件","aliases":["MOSFET","功率半导体","SiC","GaN","威兆半导体"]},"hangzhou boco electronics co., ltd.":{"tracks":["grid_aidc_power","battery_ess"],"niche":"AI算力服务器液冷电源与储能PCS","aliases":["杭州铂科","BOCO","液冷电源","AI服务器电源","AIDC供电","AIDC电源","储能PCS"]},"xtx technology inc.":{"tracks":["storage_mcu_soc"],"niche":"NOR/SLC NAND存储芯片","aliases":["NOR Flash","SLC NAND","存储芯片","代码闪存","芯天下"]},"ziyond pharmaceutical co., ltd.":{"tracks":["pharma_specialty_tcm"],"niche":"皮肤科与肾病特色专科制药","aliases":["皮肤用药","肾病用药","专科制药","丽芙","知原药业"]},"ming yu pharmaceutical limited - b":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"TROP-2 ADC与双抗创新药","aliases":["18A","ADC","TROP-2","双抗","自免创新药"]},"poco holding co., ltd.":{"tracks":["pcb_server_hw","chem_new_materials","grid_aidc_power"],"niche":"合金软磁粉芯与GPU电感","aliases":["铂科新材","POCO","AI芯片电感","TLVR电感","GPU供电电感","软磁粉芯","芯片电感","AI算力电感"]},"guangzhou shiyuan electronic technology company limited":{"tracks":["consumer_elec_supply","smart_terminal_iot","ai_vertical_scene"],"niche":"希沃AI教学大模型与MAXHUB智能终端","aliases":["视源股份","希沃seewo","希沃教学大模型","MAXHUB","AI教育硬件","液晶主控板","教育平板","具身智能"],"aiFacets":["ai_social_edu"]},"hubei dinglong co., ltd.":{"tracks":["semi_fab_equip_mat","consumer_elec_supply"],"niche":"半导体CMP抛光垫/光刻胶","aliases":["CMP抛光垫","抛光液","KrF/ArF光刻胶","柔性显示PI","鼎龙股份"]},"new shicoh motor co., ltd.":{"tracks":["consumer_elec_supply"],"niche":"手机摄像头音圈马达VCM器件","aliases":["VCM","音圈马达","光学防抖OIS","摄像头部件","新思考电机"]},"shenzhen forms syntron information co., ltd.":{"tracks":["cloud_data_cybersec","fin_fintech"],"niche":"银行IT与数字货币桥跨境系统","aliases":["银行IT","数字人民币","mBridge","跨境支付","稳定币Web3"]},"hosin global electronics co., ltd.":{"tracks":["storage_mcu_soc","pcb_server_hw"],"niche":"AI/企业级SSD主控芯片与独立存储商","aliases":["宏芯宇","HOSIN","存储主控芯片","企业级SSD","eMMC/UFS","AI存储","存储主控","SSD"]},"jingze biopharmaceutical (hefei) co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"辅助生殖促卵泡素与眼科抗VEGF","aliases":["18A","辅助生殖","促卵泡激素","眼科抗VEGF","景泽生物"]},"shenzhen kinwong electronic co., ltd.":{"tracks":["pcb_server_hw","auto_cockpit_parts","optical_comm"],"niche":"车规PCB与AI算力光模块板","aliases":["景旺电子","Kinwong","汽车PCB","AI服务器PCB","光模块PCB","800G光模块PCB","液冷FPC"]},"leading interconnect semiconductor technology (shenzhen) co., ltd.":{"tracks":["semi_fab_equip_mat","pcb_server_hw"],"niche":"臻鼎旗下AI芯片ABF/FCBGA封装载板","aliases":["礼鼎半导体","臻鼎科技","ABF载板","FCBGA","AI芯片先进封装载板","IC载板","先进封装","臻鼎系"]},"autel intelligent technology corp., ltd.":{"tracks":["auto_cockpit_parts","battery_ess","humanoid_service_robot"],"niche":"AI车辆诊断 · 海外充电桩与具身巡检","aliases":["道通科技","Autel","AI Voice Agent","欧美充电桩","空地一体巡检机器人","汽车诊断","海外充电桩","AI巡检机器人"],"aiFacets":["ai_industrial"]},"avatr technology (chongqing) company limited":{"tracks":["ev_oem_vehicles"],"niche":"长安华为宁德时代赋能新能源车","aliases":["新能源汽车","整车OEM","华为HI模式","增程纯电","阿维塔"]},"beijing siliconflow technology co., ltd. - p":{"tracks":["ai_foundation_llm","cloud_data_cybersec"],"niche":"Token推理引擎与MaaS(18C)","aliases":["硅基流动","SiliconFlow","SiliconCloud","Token工厂","MaaS","AI推理引擎","18C","大模型推理"],"aiFacets":["llm_infra"]},"chengdu olymvax biopharmaceuticals inc.":{"tracks":["biotech_metabolic_cgt","pharma_specialty_tcm"],"niche":"成人破伤风与超级细菌创新疫苗","aliases":["破伤风疫苗","金葡菌疫苗","超级细菌疫苗","成人疫苗","欧林生物"]},"coree company limited":{"tracks":["med_service_digital","food_bev_agri"],"niche":"儿科医药与妈咪爱益生菌推广商","aliases":["妈咪爱","易坦静","儿科医药","益生菌","院外医药分销"]},"guangzhou haote energy saving technology co., ltd.":{"tracks":["grid_aidc_power","energy_utilities_env"],"niche":"数据中心冷板液冷与能效管理","aliases":["数据中心液冷","冷板液冷","IDC温控","AI能源管理","豪特节能"]},"hiseas international tourism group":{"tracks":["travel_hotel_mobility"],"niche":"跨境出入境旅游目的地综合管理","aliases":["出境游","入境游","目的地管理DMC","国际旅行社","远海国旅"]},"jiangsu jasung intelligent industrial technology co., ltd.":{"tracks":["heavy_equip_aerospace","ind_robot_automation"],"niche":"矿山港口永磁直驱电动滚筒装备","aliases":["永磁滚筒","永磁直驱","矿山输送装备","工业电机","嘉轩智能"]},"joint stock company national company kazakhstan temir zholy":{"tracks":["logistics_supply_chain"],"niche":"哈萨克斯坦国家铁路货运干线","aliases":["中欧班列","铁路货运","哈萨克斯坦国铁","跨境铁路","KTZ"]},"lontium semiconductor corporation":{"tracks":["ai_compute_chips","auto_cockpit_parts"],"niche":"高速视频桥接与25G车载SerDes","aliases":["SerDes","车载SerDes","高清桥接芯片","PCIe/CXL","龙迅股份"]},"shandong huanneng design institute company limited":{"tracks":["energy_utilities_env","property_construction"],"niche":"电力能源与环保市政工程设计院","aliases":["工程设计","供热设计","电力市政","新能源设计院","环能设计院"]},"shanghai synyi intelligent technology co., ltd. (formerly known as shanghai syny":{"tracks":["ai_pharma_health","med_service_digital"],"niche":"医疗大模型与医院智能决策平台(18C)","aliases":["森亿智能","森亿智慧","Synyi","医疗大模型","AI辅助诊疗","智慧医院","18C","医疗AI"],"aiFacets":["ai_med","llm_infra"]},"t-all inspection group co., ltd.":{"tracks":["digital_mkt_biz_svc","energy_utilities_env"],"niche":"油气能源与工业无损检测认证","aliases":["第三方检测","TIC","油田检测","无损检测","通奥检测"]},"wubo technology co., ltd.":{"tracks":["logistics_supply_chain"],"niche":"大宗钢铁工业互联网数字货运","aliases":["网络货运","大宗物流","钢铁供应链","数字货运","物泊科技"]},"beijing shengjing wanglian science and technology service co., ltd.":{"tracks":["digital_mkt_biz_svc","fin_fintech"],"niche":"科创企业孵化赋能与母基金管理","aliases":["科创服务","企业咨询","私募母基金","产业孵化","盛景网联"]},"linktel technologies co., ltd.":{"tracks":["optical_comm"],"niche":"800G/1.6T数通光模块核心供应商","aliases":["联特科技","Linktel","800G光模块","1.6T","硅光","光通信","光模块","800G"]},"shengwei times technology co., ltd.":{"tracks":["travel_hotel_mobility"],"niche":"城际客运与定制网约出行SaaS","aliases":["客运联网售票","城际网约车","出行SaaS","智慧交通","盛威时代"]},"yangtuo holdings inc.":{"tracks":["ecommerce_retail","beauty_personal_home"],"niche":"跨境美妆母婴潮牌孵化与电商","aliases":["跨境电商","品牌孵化","美妆个护出海","社交电商","洋葱集团"]},"allystar technology (shenzhen) co., ltd.":{"tracks":["storage_mcu_soc","adas_lidar_driving"],"niche":"北斗高精度定位导航基带芯片","aliases":["北斗芯片","GNSS定位","高精度导航","车规定位","华大北斗"]},"dyness digital energy technology co., ltd.":{"tracks":["battery_ess"],"niche":"海外户用及工商业分布式储能","aliases":["户用储能","工商业储能","储能电池","海外光储","大秦数能"]},"fosun adgenvax (chengdu) biopharmaceutical co., ltd.":{"tracks":["biotech_metabolic_cgt","pharma_specialty_tcm"],"niche":"复星旗下13价肺炎与狂犬疫苗","aliases":["人用疫苗","PCV13","13价肺炎疫苗","狂犬疫苗","复星医药系"]},"shanghai union technology corporation":{"tracks":["precision_cnc_laser"],"niche":"工业级SLA光固化3D打印设备","aliases":["3D打印","增材制造","SLA光固化","工业级打印","联泰科技"]},"shenzhen megmeet electrical co., ltd.":{"tracks":["grid_aidc_power","auto_cockpit_parts","ind_robot_automation"],"niche":"英伟达AIDC 800V HVDC电源核心商","aliases":["麦格米特","Megmeet","AI服务器电源","800V HVDC","PSU","英伟达电源","HVDC","电驱电控"]},"zhejiang new sorl auto parts co., ltd.":{"tracks":["ecommerce_retail","auto_cockpit_parts"],"niche":"商用车汽配供应链B2B流通平台","aliases":["商用车汽配","汽车后市场","汽配B2B","重卡配件","新瑞立"]},"consumer solutions worldwide (csw), (cayman) limited":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"北美出口装饰园艺花盆制造","aliases":["园艺花盆","户外家居","北美出口ODM","装饰园艺","环球园艺"]},"hangzhou lygo technology co., ltd.":{"tracks":["digital_mkt_biz_svc","ai_enterprise_agent"],"niche":"灵工打卡/青团社 · 小灵AI用工智能体","aliases":["杭州灵卡","青团社","灵工打卡","小灵AI","AI招聘排班","灵活用工","兼职招聘","AI Agent就业"],"aiFacets":["ent_agent"]},"neurogen pharma limited":{"tracks":["pharma_specialty_tcm"],"niche":"中枢神经CNS与疼痛过敏专科药","aliases":["CNS神经科","疼痛管理","过敏药物","UCB资产收购","神基制药"]},"winhealth international holding group company limited":{"tracks":["pharma_specialty_tcm","med_service_digital"],"niche":"肾病血液罕见病药商业化CSO","aliases":["医药CSO","License-in","罕见病药物","肾病血液","维健国际"]},"epimab biotherapeutics inc. - b":{"tracks":["biotech_oncology"],"niche":"FIT-Ig双抗平台与TCE免疫管线","aliases":["18A","双抗","FIT-Ig","TCE双抗","岸迈生物"]},"jiiov technology (tianjin) co., ltd.":{"tracks":["analog_power_sensor","consumer_elec_supply"],"niche":"手机屏下光学与超声波指纹芯片","aliases":["指纹识别芯片","超声波指纹","屏下光学指纹","传感器芯片","极豪科技"]},"zixun technology (fujian) co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_vertical_scene","ecommerce_retail"],"niche":"紫鸟浏览器 · LinkFox跨境AI工具","aliases":["紫讯技术","紫鸟浏览器","LinkFox","AI跨境选品","AI作图文案","跨境电商SaaS","多店铺管理","亚马逊工具"],"aiFacets":["ai_mkt_ecom"]},"kidswant children products co., ltd.":{"tracks":["ecommerce_retail","beauty_personal_home"],"niche":"母婴新零售与养发护理连锁","aliases":["母婴零售","丝域养发","养发护发","连锁零售","孩子王"]},"wuxi dongheng new energy technology co., ltd.":{"tracks":["battery_materials"],"niche":"锂电池碳纳米管导电浆料","aliases":["碳纳米管","CNT导电剂","锂电导电浆料","石墨烯","东恒新能源"]},"ddpai technology co., ltd.":{"tracks":["smart_terminal_iot","auto_cockpit_parts"],"niche":"智能行车记录仪与车载视觉硬件","aliases":["行车记录仪","车载影像","汽车后装硬件","盯盯拍","DDPai"]},"shanghai yuepu digital intelligence technology co., ltd.":{"tracks":["digital_mkt_biz_svc"],"niche":"社交KOL内容与小红书数字营销","aliases":["社交营销","KOL/MCN","小红书代理","内容营销","悦普数智"]},"taihe music group":{"tracks":["ip_toys_media_gaming"],"niche":"华语音乐版权运营与现场演出","aliases":["音乐版权","现场演出","Livehouse","文娱内容","太合音乐"]},"weichai lovol intelligent agricultural technology co., ltd.":{"tracks":["heavy_equip_aerospace"],"niche":"拖拉机收获机与智慧农机","aliases":["智慧农机","拖拉机","收获机械","农业装备","潍柴雷沃"]},"cspc innovation pharmaceutical co., ltd.":{"tracks":["biotech_oncology","pharma_specialty_tcm"],"niche":"巨石生物ADC与功能性原料","aliases":["ADC","EGFR ADC","mRNA疫苗","巨石生物","新诺威"]},"datastory artificial intelligence technology co., ltd.":{"tracks":["ai_vertical_scene","ai_enterprise_agent","digital_mkt_biz_svc"],"niche":"SocialGPT与商业大模型","aliases":["数说故事","DataStory","SocialGPT","EnlightAI","商业增长智能体","消费大数据","社交大数据","AI营销决策"],"aiFacets":["ai_mkt_ecom","ent_agent"]},"guangzhou zhiyi biotechnology co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"新一代益生菌与活体生物药LBP","aliases":["18A","活体生物药","LBP","肠道微生态","知易生物"]},"shenzhen transsion holdings co., ltd.":{"tracks":["smart_terminal_iot"],"niche":"非洲新兴市场手机与AIoT终端王","aliases":["非洲手机之王","智能手机","AIoT终端","出海品牌","传音控股"]},"banu international holding ltd":{"tracks":["tea_catering"],"niche":"毛肚特色中式高端连锁火锅","aliases":["连锁火锅","巴奴毛肚火锅","中式餐饮","直营连锁","餐饮"]},"beijing rongxin datainfo science and technology co., ltd.":{"tracks":["cloud_data_cybersec","ai_enterprise_agent"],"niche":"多源异构政务交通数据要素与决策AI","aliases":["融信数联","决策智能","数据要素","政务大数据","AI决策","城市大数据","交通大数据","政务数智化"],"aiFacets":["ent_agent","ai_industrial"]},"jiangsu boqian new materials stock co., ltd.":{"tracks":["pcb_server_hw","consumer_elec_supply","solar_wind_hydrogen"],"niche":"AI高容MLCC超细镍粉与铜粉","aliases":["MLCC镍粉","纳米级镍粉","光伏铜粉","电子粉体","博迁新材"]},"juhui food technology co., ltd":{"tracks":["food_bev_agri"],"niche":"B端火锅餐调复合调味料供应商","aliases":["复合调味料","火锅底料","餐饮供应链","B端调味品","聚慧餐调"]},"beijing rc tech co., ltd.":{"tracks":["cloud_data_cybersec","enterprise_saas_ind_sw"],"niche":"即时通讯IM与实时音视频云PaaS","aliases":["融云","IM通信云","RTC音视频","通信PaaS","云中融信"]},"beijing sifang automation co., ltd.":{"tracks":["grid_aidc_power"],"niche":"电网继保 · AIDC固态变压器","aliases":["继电保护","电网自动化","AIDC电源","固态变压器SST","四方股份"]},"growatt technology co., ltd":{"tracks":["battery_ess","solar_wind_hydrogen"],"niche":"全球户储与分布式光伏逆变器","aliases":["光伏逆变器","户用储能","分布式光伏","储能系统","古瑞瓦特"]},"shanghai juncell therapeutics co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"实体瘤TIL细胞免疫治疗创新药","aliases":["18A","TIL细胞治疗","实体瘤免疫","细胞疗法","君赛生物"]},"shenzhen cubenergy co., ltd.":{"tracks":["battery_ess"],"niche":"海外大型及工商业分布式储能","aliases":["分布式储能","工商业储能","储能集成","海外储能","库博能源"]},"zhejiang taotao vehicles co., ltd.":{"tracks":["ev_oem_vehicles","humanoid_service_robot"],"niche":"欧美电动高尔夫车 · 人形机器人","aliases":["电动高尔夫球车","全地形车","人形机器人","K-Bot","涛涛车业"]},"kaifeng millennium city park inc.":{"tracks":["travel_hotel_mobility","ip_toys_media_gaming"],"niche":"宋文化实景文旅景区与演艺运营","aliases":["文旅景区","实景演艺","主题公园","开封清明上河园","旅游"]},"lynk pharmaceuticals co., ltd. - b":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"高选择性JAK1自免与肿瘤小分子","aliases":["18A","JAK1抑制剂","类风湿关节炎","特应性皮炎","凌科药业"]},"ningbo yunsheng co., ltd.":{"tracks":["chem_new_materials","humanoid_service_robot","auto_cockpit_parts"],"niche":"稀土永磁钕铁硼 · 人形电机磁材","aliases":["稀土永磁","钕铁硼","人形机器人磁材","空心杯电机","宁波韵升"]},"triapex laboratories co., ltd.":{"tracks":["cxo_lifesci_ai"],"niche":"创新药非临床安全性评价CRO","aliases":["临床前CRO","安评CRO","毒理药代","新药研发外包","鼎泰药研"]},"unidt co., ltd.":{"tracks":["ai_enterprise_agent","cloud_data_cybersec"],"niche":"独立认知智能算法与工业运营智能体","aliases":["华院计算","UniDT","认知智能","工业智能体","运营决策Agent","工业AI","知识图谱","大模型应用"],"aiFacets":["ent_agent","ai_industrial"]},"visual china group co., ltd.":{"tracks":["ip_toys_media_gaming","ai_multimodal_aigc"],"niche":"正版视觉训练语料底座与AIGC创意生成","aliases":["视觉中国","Visual China","AI训练语料","多模态数据集","3D资产","AIGC版权","视觉版权","图片素材"],"aiFacets":["video_3d_aigc"]},"annto supply chain technology co., ltd.":{"tracks":["logistics_supply_chain"],"niche":"美的系全渠道端到端智慧供应链","aliases":["美的系物流","仓配一体","统仓统配","大件物流","安得智联"]},"miduoduo group inc.":{"tracks":["digital_mkt_biz_svc","ecommerce_retail"],"niche":"出海跨境电商海外数字营销服务","aliases":["出海营销","跨境广告代理","Meta/Google代理","跨境电商服务","米多多"]},"ningbo sanxing medical electric co., ltd.":{"tracks":["grid_aidc_power","med_service_digital"],"niche":"全球智能电表配电 · 连锁康复医院","aliases":["智能电表","出海配电","康复医院","明州医疗","三星医疗"]},"trunk technology (beijing) co., ltd.":{"tracks":["adas_lidar_driving","logistics_supply_chain"],"niche":"港口无人集卡与高速干线L4自动驾驶","aliases":["主线科技","Trunk","AiTrucker","港口无人驾驶","干线无人重卡","L4自动驾驶","无人重卡","智慧港口"],"aiFacets":["ai_industrial"]},"yantai lannacheng biotechnology co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"东诚分拆诊疗一体化核药RDC","aliases":["18A","核药","RDC","镥177","诊疗一体化"]},"anhui huachuang new materials co., ltd.":{"tracks":["battery_materials"],"niche":"华友系高性能锂电电解铜箔","aliases":["锂电铜箔","极薄电解铜箔","华友控股","动力电池材料","华创新材"]},"audiowell electronics (guangdong) co., ltd.":{"tracks":["analog_power_sensor","grid_aidc_power","humanoid_service_robot"],"niche":"超声波传感器 · AI液冷与触觉","aliases":["超声波传感器","AI液冷泵","液冷流量传感","机器人触觉","奥迪威"]},"fujian senda electric co., ltd.":{"tracks":["grid_aidc_power"],"niche":"数据中心智能母线与高低压配电","aliases":["数据中心配电","智能母线","高低压开关柜","电网配电","森达电气"]},"pplabs technology limited":{"tracks":["ai_foundation_llm","cloud_data_cybersec"],"niche":"PPIO分布式AI算力云与大模型推理","aliases":["派想未来","PPLabs","PPIO","派欧云","AI算力调度","边缘云推理","Token","边缘云"],"aiFacets":["llm_infra"]},"shenzhen fengyi technology group co., ltd.":{"tracks":["logistics_supply_chain","ecommerce_retail"],"niche":"丰巢智能快递柜末端物流服务","aliases":["丰巢智能柜","末端物流","快递柜","社区生活服务","丰宜科技"]},"guangdong toya technology co., ltd.":{"tracks":["consumer_elec_supply","pcb_server_hw"],"niche":"超微细极细同轴线材与AI高速线","aliases":["超微细线缆","精密导体","机器人线束","算力中心线材","同亚科技"]},"chaozhou three-circle (group) co., ltd.":{"tracks":["consumer_elec_supply","optical_comm","solar_wind_hydrogen"],"niche":"MLCC · 光通信插芯与SOFC","aliases":["MLCC","陶瓷插芯","光通信器件","SOFC燃料电池","三环集团"]},"ganzhou hemay pharmaceutical co., ltd. - b":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"银屑病PDE4莫米司特与肿瘤小分子","aliases":["18A","PDE4抑制剂","莫米司特","银屑病","和美药业"]},"guangdong true health medical technology development co., ltd. - b":{"tracks":["medtech_ivd"],"niche":"经皮穿刺导航定位手术机器人","aliases":["18A","手术机器人","穿刺导航机器人","肿瘤微创介入","真健康"]},"hangzhou highlightll pharmaceutical co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"自免TYK2/JAK1与神经炎症新药","aliases":["18A","TYK2/JAK1","TLL-018","神经炎症","高光制药"]},"qunce technology co., ltd.":{"tracks":["semi_fab_equip_mat","pcb_server_hw"],"niche":"欣兴系AI算力FCBGA/FCCSP封装载板","aliases":["群策科技","欣兴电子","FCBGA","ABF载板","HPC载板","IC载板","FCCSP"]},"glb intelligent power technologies co., ltd.":{"tracks":["auto_cockpit_parts"],"niche":"新能源车多合一智能电驱系统","aliases":["电驱总成","多合一电驱","扁线电机","新能源汽车三电","格雷博"]},"basic semiconductor co., ltd.":{"tracks":["analog_power_sensor"],"niche":"车规级碳化硅SiC功率芯片模块","aliases":["碳化硅","SiC MOSFET","车规功率芯片","第三代半导体","基本半导体"]},"fjd inc.":{"tracks":["ind_robot_automation","heavy_equip_aerospace"],"niche":"大疆系农机自动驾驶 · 3D测绘与割草机器人","aliases":["丰疆智能","FJDynamics","FJD","农机自动驾驶","3D激光扫描","割草机器人","智慧农业","建筑机器人"],"aiFacets":["ai_industrial"]},"qst information technology limited":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"出口退税大模型与税小萌AI数字人","aliases":["擎天全税通","QST","税小萌","出口退税大模型","跨境财税SaaS","出口退税","外贸数字化","税务软件"],"aiFacets":["ent_agent","voice_avatar"]},"shenzhen cva innovation co., ltd.":{"tracks":["storage_mcu_soc","auto_cockpit_parts"],"niche":"车规级MCU与智能座舱触控芯片","aliases":["车规MCU","智能触控","离手检测HOD","汽车芯片","曦华科技"]},"wus printed circuit (kunshan) co., ltd.":{"tracks":["pcb_server_hw","optical_comm"],"niche":"AI服务器与800G交换机PCB","aliases":["沪士电子","沪电股份","WUS","AI服务器PCB","交换机PCB","1.6T光模块PCB","1.6T交换机","224G高速板"]},"guangdong dtech technology co., ltd.":{"tracks":["pcb_server_hw","precision_cnc_laser"],"niche":"PCB微型钻针与功能涂层","aliases":["PCB钻针","AI PCB耗材","微型刀具","M9高硬板钻针","鼎泰高科"]},"anker innovations technology co., ltd.":{"tracks":["smart_terminal_iot","battery_ess"],"niche":"出海3C充电 · 阳台户储SOLIX","aliases":["Anker","Anker SOLIX","阳台储能","氮化镓快充","安克创新"]},"fubei (shanghai) co., ltd.":{"tracks":["food_bev_agri"],"niche":"国产宠物主粮ODM与比乐品牌","aliases":["宠物食品","宠物主粮","猫粮狗粮ODM","比乐","福贝宠物"]},"intellective biologics (suzhou) co., ltd.":{"tracks":["cxo_lifesci_ai"],"niche":"大分子单抗与ADC生物药CDMO","aliases":["CDMO","大分子CDMO","ADC外包","生物药代工","智享生物"]},"chengdu crp robot technology co., ltd.":{"tracks":["ind_robot_automation"],"niche":"工业焊接六轴及协作机器人本体","aliases":["工业机器人","焊接机器人","协作机器人","六轴机器人","卡诺普"]},"dst sustainable technology (shenzhen) co., ltd.":{"tracks":["logistics_supply_chain","travel_hotel_mobility"],"niche":"新能源城配物流车队运营租赁","aliases":["新能源物流车","车队运营","城配运力","商用车租赁","地上铁"]},"genuine biotech limited - b":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"抗病毒阿兹夫定与肿瘤创新药","aliases":["18A","阿兹夫定","抗病毒","HIV/新冠","真实生物"]},"guangzhou eholly intelligent equipment co., ltd.":{"tracks":["precision_cnc_laser","ind_robot_automation"],"niche":"锂电AI机器视觉检测与涂布辊压装备","aliases":["易鸿智能","EHolly","锂电视觉检测","机器视觉AI","辊压分切","锂电设备","机器视觉","AOI检测"],"aiFacets":["ai_industrial"]},"jiangsu bbl home technology company limited":{"tracks":["beauty_personal_home"],"niche":"北美出口PVC及新型木地板","aliases":["PVC地板","SPC地板","家居建材","北美出口ODM","贝尔家居"]},"leo group co., ltd.":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene","grid_aidc_power"],"niche":"CubSwarm营销智能体 · 工业与液冷泵","aliases":["利欧集团","利欧数字","CubSwarm","LEO AIAD","AI营销","液冷泵","数字营销","AIGC广告"],"aiFacets":["ai_mkt_ecom"]},"megatronix inc.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"汽车智能座舱与舱驾融合域控OS","aliases":["镁佳科技","Megatronix","智能座舱","舱驾融合","汽车OS","舱驾一体","域控制器"]},"shanghai gona semiconductor technology co., ltd.":{"tracks":["semi_fab_equip_mat","ind_robot_automation"],"niche":"前道晶圆搬运EFEM与AMHS系统","aliases":["晶圆搬运","EFEM","AMHS","半导体设备","果纳半导体"]},"shenzhen longsys electronics co., ltd.":{"tracks":["storage_mcu_soc","pcb_server_hw"],"niche":"企业级eSSD与AI服务器存储","aliases":["江波龙","Longsys","企业级SSD","AI服务器存储","Lexar雷克沙","CXL内存","NAND Flash"]},"union semiconductor (hefei) co., ltd.":{"tracks":["semi_fab_equip_mat","storage_mcu_soc"],"niche":"显示驱动DDIC金凸块先进封测","aliases":["DDIC封测","OSAT","金凸块","先进封装","新汇成"]},"wuxi autolink intelligence tech co., ltd.":{"tracks":["auto_cockpit_parts"],"niche":"高通骁龙智能座舱与舱驾域控","aliases":["智能座舱","舱驾融合","高通8155/8775","域控制器","车联天下"]},"zhejiang china commodities city group co., ltd.":{"tracks":["ecommerce_retail","fin_fintech"],"niche":"义乌小商品枢纽 · 跨境电商支付","aliases":["义乌小商品城","Chinagoods","YiwuPay","跨境支付","外贸B2B"]},"zhejiang laifual drive co., ltd.":{"tracks":["humanoid_service_robot","ind_robot_automation"],"niche":"人形与工业精密谐波减速器","aliases":["来福谐波","Laifual","谐波减速器","关节模组","人形机器人传动","人形机器人关节","精密传动","机械臂"]},"zhejiang zentel memory technology co. ltd":{"tracks":["storage_mcu_soc"],"niche":"利基型DRAM存储芯片设计与模组","aliases":["DRAM","利基型存储","AI存算一体","内存芯片","力积存储"]},"zhizu iot technology group co., ltd.":{"tracks":["battery_ess","travel_hotel_mobility"],"niche":"两轮电动车智能换电网络平台","aliases":["两轮车换电","智能换电柜","即时配送运力","物联网电池","智租换电"]},"jiangsu zeron automobile technology company limited":{"tracks":["ev_oem_vehicles","adas_lidar_driving"],"niche":"正向研发智能驾驶新能源重卡","aliases":["新能源重卡","智能重卡","电驱桥","商用车自动驾驶","零一汽车"]},"lupeng pharmaceutical ltd. - b":{"tracks":["biotech_oncology"],"niche":"四代BTK与Bcl-2血液瘤新药","aliases":["18A","四代BTK","洛布替尼","Bcl-2","血液肿瘤"]},"shanghai keying e-commerce co., ltd.":{"tracks":["ecommerce_retail","digital_mkt_biz_svc"],"niche":"快消品牌全渠道电商代运营","aliases":["电商代运营","TP服务商","品牌零售数字化","直播电商","凯诘电商"]},"shanghai seer intelligent technology co., ltd.":{"tracks":["humanoid_service_robot","ind_robot_automation"],"niche":"具身机器人SRC控制器(18C)","aliases":["仙工智能","SEER","SRC控制器","机器人大脑","具身智能","AMR","18C","机器人控制器"],"aiFacets":["ai_industrial"]},"shenzhen jiecheng new energy technology co., ltd.":{"tracks":["battery_materials"],"niche":"动力电池梯次利用与湿法回收","aliases":["电池回收","锂电再生","碳酸锂提取","梯次利用","杰成新能源"]},"suzhou calmcar electronics technology co., limited":{"tracks":["adas_lidar_driving"],"niche":"高阶智驾感知与记忆行泊一体方案商","aliases":["天瞳威视","Calmcar","记忆泊车","行泊一体","BEV视觉感知","自动驾驶","智驾感知","NOA"]},"yangzhou nanopore innovative materials technology co., ltd.":{"tracks":["battery_materials"],"niche":"高安全锂电复合铜箔复合铝箔","aliases":["复合集流体","复合铜箔","复合铝箔","固态电池材料","纳力新材料"]},"aier eye hospital group co., ltd.":{"tracks":["med_service_digital"],"niche":"连锁眼科专科医疗集团","aliases":["眼科医院","连锁专科医疗","屈光手术","视光","爱尔眼科"]},"aiswei technology co., ltd.":{"tracks":["battery_ess","solar_wind_hydrogen"],"niche":"光伏并网逆变器与智慧储能系统","aliases":["光伏逆变器","户用储能","智慧能源AI","光储系统","爱士惟"]},"elpiscience biopharmaceuticals, inc. - b":{"tracks":["biotech_oncology"],"niche":"肿瘤免疫双抗创新药(18A)","aliases":["18A","肿瘤免疫","双抗","OX40","CD39","BiME平台"]},"hanwei electronics group corporation":{"tracks":["analog_power_sensor","humanoid_service_robot"],"niche":"传感器与柔性电子皮肤","aliases":["汉威科技","Hanwei","苏州能斯达","电子皮肤","柔性触觉传感器","灵巧手触觉","传感器","具身智能"]},"shanghai simpletouch robot co., ltd. - b":{"tracks":["medtech_ivd"],"niche":"经皮穿刺手术机器人(18A)","aliases":["手术机器人","18A","肺部穿刺","手术导航","医疗器械"]},"sino medical sciences technology inc.":{"tracks":["medtech_ivd"],"niche":"冠脉与神经介入高值耗材","aliases":["高值耗材","心脏支架","神经介入","药物球囊","冠脉介入"]},"zhejiang kingdom new material group co., ltd.":{"tracks":["chem_new_materials","property_construction"],"niche":"高分子石晶环保装饰板材","aliases":["石晶地板","PVC装饰板","高分子材料","绿色建材"]},"freetech (zhejiang) intelligent technology co., ltd.":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"ODIN底座与量产ADAS智驾域控","aliases":["福瑞泰克","Freetech","ODIN","行泊一体","ADAS域控","L2+智驾","ADAS","高阶智驾"]},"hla group corp., ltd.":{"tracks":["gold_jewelry_apparel","ecommerce_retail"],"niche":"国民男装与多品牌服饰零售","aliases":["男装","品牌服饰","海澜优选","斯搏兹","全渠道零售"]},"ingenic semiconductor co., ltd.":{"tracks":["storage_mcu_soc","ai_compute_chips"],"niche":"车规存储ISSI与AI视觉芯片","aliases":["ISSI","车规DRAM","SRAM","NOR Flash","AI视觉芯片","MCU"]},"silvercorp metals inc.":{"tracks":["metals_mining"],"niche":"白银铅锌有色金属矿业","aliases":["白银","银矿","铅锌矿","贵金属","有色金属"]},"inner mongolia xingye silver & tin mining co., ltd.":{"tracks":["metals_mining"],"niche":"白银与锡有色金属矿采选","aliases":["白银","锡矿","锑矿","银漫矿业","有色金属"]},"shanh technology limited":{"tracks":["ecommerce_retail"],"niche":"二手消费电子以旧换新平台","aliases":["二手手机","数码回收","以旧换新","闪回有品","循环零售"]},"yanwen logistics co., ltd.":{"tracks":["logistics_supply_chain"],"niche":"跨境电商直邮小包物流","aliases":["跨境物流","直邮小包","国际专线","跨境电商物流","供应链"]},"zhejiang jinlong electrical machinery stock co., ltd.":{"tracks":["ind_robot_automation","precision_cnc_laser"],"niche":"高效工业电机与电控系统","aliases":["工业电机","永磁同步电机","工控","电控系统","机器人电机"]},"enjoygo technology limited":{"tracks":["travel_hotel_mobility","adas_lidar_driving"],"niche":"上汽系网约车与Robotaxi","aliases":["网约车","Robotaxi","共享出行","自动驾驶","车队运营"]},"guangdong rong tai pharmaceutical co., ltd.":{"tracks":["med_service_digital","ecommerce_retail"],"niche":"院外医药数字营销与流通","aliases":["医药流通","医药电商","B2O","O2O","院外医药"]},"puxiang healthcare holding limited":{"tracks":["med_service_digital"],"niche":"华北医养结合医院连锁","aliases":["民营医院","医养结合","肿瘤康复","专科连锁","中医诊疗"]},"sinocelltech group limited":{"tracks":["pharma_specialty_tcm","biotech_oncology"],"niche":"重组蛋白凝血因子与抗体药","aliases":["重组凝血因子","安佳因","单抗","HPV疫苗","生物药"]},"bethel automotive safety systems co., ltd.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"线控制动与智能底盘系统","aliases":["线控制动","线控底盘","EMB","EPB","WCBS","ADAS"]},"liuliumei co., ltd. (formerly known as liuliu orchard group co., ltd.)":{"tracks":["food_bev_agri"],"niche":"青梅果类休闲零食制造","aliases":["休闲零食","青梅","梅冻","果干","新消费食品"]},"nanjing silicon intelligence technology group co., ltd.":{"tracks":["ai_multimodal_aigc","ai_enterprise_agent"],"niche":"DUIX多模态数字人智能体与炎帝大模型","aliases":["硅基智能","DUIX","炎帝大模型","数字人","硅基劳动力","AIGC视频","数字人直播","多模态"],"aiFacets":["voice_avatar","video_3d_aigc"]},"ctg hongkong and macao culture and tourism holding limited":{"tracks":["travel_hotel_mobility"],"niche":"港澳跨境客运酒店与文旅","aliases":["港澳文旅","跨境客运","酒店","景区","中旅集团"]},"lingong heavy machinery co., ltd":{"tracks":["heavy_equip_aerospace"],"niche":"矿用宽体自卸车与高空机械","aliases":["工程机械","矿山机械","高空作业平台","电动矿卡","重工"]},"lingyi itech (guangdong) company":{"tracks":["consumer_elec_supply","humanoid_service_robot","pcb_server_hw"],"niche":"精密结构件与机器人组装散热","aliases":["领益智造","Lingyi","苹果产业链","人形机器人代工","灵巧手结构件","AI手机散热","精密结构件","具身智能"]},"shanghai guan an information technology co., ltd.":{"tracks":["cloud_data_cybersec"],"niche":"AI数据安全与网络安全方案","aliases":["网络安全","数据安全","工控安全","大数据安全","信创"]},"shanghai keliang information technology co., ltd.":{"tracks":["enterprise_saas_ind_sw","grid_aidc_power"],"niche":"新型电力HIL仿真工业软件","aliases":["工业软件","仿真测试","HIL","数字能源","新型电力系统"]},"tage idriver technology co., ltd.":{"tracks":["adas_lidar_driving","heavy_equip_aerospace"],"niche":"矿山无人驾驶系统与露天矿车无人运营","aliases":["踏歌智行","Tage iDriver","矿山无人驾驶","无人矿卡","智慧矿山","矿区无人驾驶","自动驾驶","特种智驾"],"aiFacets":["ai_industrial"]},"suzhou dongshan precision manufacturing co., ltd.":{"tracks":["pcb_server_hw","optical_comm","consumer_elec_supply"],"niche":"FPC/PCB与光模块光芯片","aliases":["东山精密","DSBJ","索尔思光电","Source Photonics","光芯片","光模块","EML","苹果产业链"]},"xiaoe inc.":{"tracks":["enterprise_saas_ind_sw","ecommerce_retail"],"niche":"私域电商运营与知识SaaS","aliases":["SaaS","私域运营","去中心化电商","CRM","知识付费"]},"brightgene bio-medical technology co., ltd.":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"特色制剂·BGM0504减重药","aliases":["GLP-1","BGM0504","减重","特色原料药","吸入制剂","多肽"]},"guangdong jinsheng new energy co., ltd.":{"tracks":["battery_materials"],"niche":"退役锂电池再生利用","aliases":["锂电回收","电池循环利用","碳酸锂再生","三元前驱体","梯次利用"]},"zhejiang shimai pharmaceutical co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"T细胞衔接器双抗创新药(18A)","aliases":["18A","双抗","TCE","实体瘤","EGFR","肿瘤免疫"]},"grace fabric technology co., ltd.":{"tracks":["pcb_server_hw","chem_new_materials"],"niche":"AI服务器Low-Dk特种电子布","aliases":["宏和科技","Grace Fabric","低介电电子布","Low-Dk","Low-CTE","AI CCL基材","电子布","低介电玻纤"]},"greensun inc.":{"tracks":["precision_cnc_laser","battery_ess"],"niche":"锂电池切叠一体中段智能装备","aliases":["锂电设备","切叠机","固态电池设备","专机设备","中段装备"]},"guangdong huacheng electric power energy co., ltd.":{"tracks":["grid_aidc_power","property_construction"],"niche":"输配电与新能源电力工程方案","aliases":["配电","电力工程","储能EPC","南方电网","综合能源"]},"shandong ande healthcare apparatus co., ltd.":{"tracks":["medtech_ivd"],"niche":"血管通路与输液微创医用耗材","aliases":["医疗器械","医用耗材","血管通路","PICC","介入治疗"]},"shenzhen adtek technology co., ltd.":{"tracks":["optical_comm"],"niche":"AI智算中心MPO高密度光连接器","aliases":["爱德泰","ADTEK","MPO连接器","光配线","AI数据中心光连接","光连接","MPO","MTP"]},"zhongding intelligent (wuxi) technology co., ltd.":{"tracks":["ind_robot_automation","logistics_supply_chain"],"niche":"新能源锂电智能场内物流集成","aliases":["智能物流","仓储自动化","立库","AGV","诺力股份分拆"]},"adaspace technology co., ltd.":{"tracks":["heavy_equip_aerospace","ai_foundation_llm"],"niche":"商业航天AI智算卫星与星算网络","aliases":["国星宇航","Adaspace","AI卫星","星算计划","太空算力","太空AI","商业航天","卫星"],"aiFacets":["llm_infra","ai_industrial"]},"axbio international limited - b":{"tracks":["medtech_ivd"],"niche":"CMOS芯片基因测序仪(18A)","aliases":["基因测序","IVD","分子诊断","生物芯片","18A","POCT"]},"guangdong arcair appliance co., ltd":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"出海欧式厨电Ciarra品牌","aliases":["小家电","厨电","出海品牌","跨境电商","Ciarra"]},"shenzhen hosonsoft co., ltd.":{"tracks":["precision_cnc_laser"],"niche":"工业级数字喷墨打印控制系统","aliases":["工业打印","喷墨控制板卡","专机设备","数码印花"]},"ningbo physis technology co., ltd.":{"tracks":["ind_robot_automation","humanoid_service_robot","auto_cockpit_parts"],"niche":"高端伺服驱动与人形空心杯电机","aliases":["伺服系统","空心杯电机","具身智能","人形机器人","电驱","工控"]},"robotechnik intelligent technology co., ltd.":{"tracks":["optical_comm","semi_fab_equip_mat","solar_wind_hydrogen"],"niche":"硅光与CPO耦合封装设备","aliases":["罗博特科","RoboTechnik","ficonTEC","CPO设备","硅光封装测试","光芯片耦合","CPO","硅光"]},"biwin storage technoloy co., ltd.":{"tracks":["storage_mcu_soc","semi_fab_equip_mat","pcb_server_hw"],"niche":"AI端侧嵌入式存储模组与先进封测","aliases":["佰维存储","Biwin","AI手机存储","eSSD","NAND/DRAM","晶圆级先进封测","存储芯片","NAND"]},"hubei dsphos co., ltd.":{"tracks":["chem_new_materials","metals_mining"],"niche":"磷矿采选与磷化工全产业链","aliases":["磷化工","磷矿","磷酸一铵","精细化工","矿业"]},"guolian green technology (wuxi) co., ltd.":{"tracks":["energy_utilities_env","grid_aidc_power"],"niche":"建筑与数据中心智慧能源管理","aliases":["综合能源","节能环保","数据中心节能","智慧能源","低碳改造"]},"hj science co., ltd. - b":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"自免代谢小分子创新药(18A)","aliases":["18A","小分子靶向","自免","代谢","肿瘤"]},"shenzhen everwin precision technology co., ltd.":{"tracks":["consumer_elec_supply","humanoid_service_robot","auto_cockpit_parts"],"niche":"消费电子金属结构件 · 人形灵巧手与关节","aliases":["长盈精密","Everwin","灵巧手","T链人形结构件","Figure供应链","苹果产业链","精密结构件","具身智能"]},"shenzhen mindray bio-medical electronics co., ltd.":{"tracks":["medtech_ivd"],"niche":"医疗器械监护影像与IVD","aliases":["医疗器械","医学影像","IVD","体外诊断","监护仪","呼吸机"]},"digiwin co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"鼎捷雅典娜制造业AI Agent与工业软件","aliases":["鼎捷数智","Digiwin","鼎捷雅典娜","AiGP","Agent Space","工业软件","ERP","MES"],"aiFacets":["ent_agent","ai_industrial"]},"gonature outdoor sports group co., ltd. (formerly known as boxihe outdoor sports":{"tracks":["gold_jewelry_apparel"],"niche":"伯希和高性能户外服饰品牌","aliases":["户外运动","冲锋衣","伯希和","PELLIOT","品牌服饰"]},"guangdong tinoos group co., ltd.":{"tracks":["food_bev_agri"],"niche":"清远鸡与生猪全产业链养殖","aliases":["生猪养殖","清远鸡","黄羽肉鸡","农牧生鲜","畜禽养殖"]},"jiangsu silicon integrity semiconductor technology co., ltd.":{"tracks":["semi_fab_equip_mat"],"niche":"2.5D/3D先进封装测试","aliases":["先进封装","OSAT","Chiplet","CoWoS","TGV玻璃基板"]},"crealights technology co., ltd.":{"tracks":["optical_comm"],"niche":"400G/800G硅光互连光模块专家","aliases":["海光芯正","Crealights","硅光模块","800G","AOC","AI硅光互连","光模块","硅光"]},"deepway technology co., ltd.":{"tracks":["ev_oem_vehicles","adas_lidar_driving"],"niche":"正向研发纯电智能自动驾驶重卡","aliases":["新能源重卡","智能重卡","自动驾驶","整车","公路货运"]},"kexing biopharm co., ltd.":{"tracks":["pharma_specialty_tcm"],"niche":"重组蛋白生物药与海外商业化","aliases":["生物药","重组蛋白","医药出海","干扰素","人促红素"]},"yusheng holdings limited":{"tracks":["ecommerce_retail","travel_hotel_mobility"],"niche":"淘车车二手车全渠道零售平台","aliases":["二手车","淘车车","汽车电商","汽车新零售","易鑫系"]},"keytop parking inc.":{"tracks":["ai_enterprise_agent","enterprise_saas_ind_sw"],"niche":"AI智慧停车空间运营与智能体方案","aliases":["科拓通讯","科拓股份","Keytop","速停车","AI智慧停车","智慧停车","物联网","停车SaaS"],"aiFacets":["ai_industrial"]},"alebund pharmaceuticals (jiangsu) limited - b":{"tracks":["biotech_metabolic_cgt"],"niche":"肾脏病与代谢创新药研发(18A)","aliases":["18A","肾脏病","慢性肾病","小分子","双抗","代谢"]},"hangzhou qiandaohu xunlong sci-tech co., ltd.":{"tracks":["food_bev_agri"],"niche":"卡露伽鱼子酱养殖与加工","aliases":["鱼子酱","卡露伽","水产养殖","高端食品","农业消费"]},"jiangxi institute of biological products inc.":{"tracks":["pharma_specialty_tcm"],"niche":"人用破伤风抗毒素血清","aliases":["抗血清","破伤风抗毒素","生物制品","免疫球蛋白","医药出海"]},"zephyr intelligent system (shanghai) co., ltd.":{"tracks":["battery_ess","auto_cockpit_parts"],"niche":"动力与储能电池热安全系统","aliases":["电池热安全","储能消防","储能","动力电池","热管理"]},"anhui huaheng biotechnology co., ltd.":{"tracks":["chem_new_materials","cxo_lifesci_ai"],"niche":"合成生物学氨基酸生物制造","aliases":["合成生物学","丙氨酸","缬氨酸","生物制造","精细化工"]},"junqi holdings limited":{"tracks":["med_service_digital"],"niche":"中国台湾医美诊所B2B2C运营","aliases":["医美","女性健康","诊所运营","专科连锁","台湾消费医疗"]},"lalatech holdings limited - w":{"tracks":["logistics_supply_chain"],"niche":"货拉拉同城与跨境货运平台","aliases":["货拉拉","同城货运","物流平台","大件货运","数字货运"]},"proya cosmetics co., ltd.":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"国货美妆与功效护肤集团","aliases":["国货美妆","护肤品","彩妆","早C晚A","彩棠","多品牌美妆"]},"shanghai newrank info & tech co., ltd.":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene"],"niche":"AI内容资产管理与新媒体数据营销SaaS","aliases":["新榜","Newrank","新榜有数","AI内容资产","AI内容营销","新媒体SaaS","数字营销","AI营销"],"aiFacets":["ai_mkt_ecom"]},"shantui construction machinery co., ltd.":{"tracks":["heavy_equip_aerospace"],"niche":"推土机与工程机械整机","aliases":["工程机械","推土机","重工","矿山机械","智能施工"]},"sichuan neautus traditional chinese medicine co., ltd.":{"tracks":["pharma_specialty_tcm"],"niche":"现代中药饮片研发生产","aliases":["中药饮片","中药","中医药","川药","颗粒饮片"]},"dragon mining limited":{"tracks":["metals_mining"],"niche":"北欧黄金勘探采选与冶炼矿企","aliases":["黄金","金矿","贵金属","北欧矿山","有色金属"]},"eccogene inc. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"口服GLP-1减重药(18A)","aliases":["GLP-1","口服小分子","减重","MASH","18A","ECC5004"]},"infrawaves co., ltd.":{"tracks":["ai_foundation_llm","cloud_data_cybersec"],"niche":"独立万卡AI智算集群网络与调度","aliases":["基流科技","Infrawaves","Galaxy","Mercury网络","Venus智算","万卡集群","AI Infra","AI算力调度"],"aiFacets":["llm_infra"]},"nasn intelligent tech (zhejiang) co., ltd.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"国产汽车线控制动与底盘电控","aliases":["线控制动","线控底盘","汽车电子","EMB","NBooster"]},"shanghai buy quickly bmax technology services group co., ltd.":{"tracks":["ecommerce_retail","digital_mkt_biz_svc"],"niche":"高端时尚美妆品牌电商代运营","aliases":["电商代运营","TP代运营","奢侈品电商","品牌管理","直播电商"]},"shanghai fullhan microelectronics co., ltd.":{"tracks":["storage_mcu_soc","ai_compute_chips"],"niche":"安防与车载视觉ISP主控芯片","aliases":["ISP芯片","安防芯片","车载视觉","AI视觉芯片","CIS配套"]},"shenzhen intellifusion technologies co., ltd.":{"tracks":["ai_compute_chips","ai_foundation_llm"],"niche":"边缘AI推理芯片与云天天书大模型","aliases":["云天励飞","Intellifusion","云天天书","DeepEye","边缘AI芯片","NPU","AI芯片","国产算力"],"aiFacets":["llm_infra","ai_industrial"]},"tanboer group co., ltd.":{"tracks":["gold_jewelry_apparel"],"niche":"专业户外服饰与羽绒服国货品牌","aliases":["羽绒服","户外运动","冲锋衣","品牌服饰","服装零售"]},"wecare probiotics co., ltd.":{"tracks":["food_bev_agri","cxo_lifesci_ai"],"niche":"益生菌菌株原菌粉研发制造","aliases":["益生菌","合成生物学","膳食补充剂","发酵剂","BLa80"]},"amos food (group) co., ltd.":{"tracks":["food_bev_agri"],"niche":"剥皮软糖与创意糖果零食","aliases":["休闲零食","剥皮软糖","糖果出海","食品饮料","山姆爆品"]},"beijing dynaflow lab solutions co., ltd.":{"tracks":["cxo_lifesci_ai","ind_robot_automation","ai_pharma_health"],"niche":"AI+黑灯智慧实验室与自动化机器人","aliases":["戴纳实验","Dynaflow","AI黑灯实验室","自动化合成","实验机器人","实验自动化","AI4S","黑灯实验室"],"aiFacets":["ai_drug","ai_industrial"]},"colipu technologies group co., ltd.":{"tracks":["ecommerce_retail"],"niche":"MRO工业品与政企阳光采购平台","aliases":["MRO工业品","B2B电商","政企采购","办公物资","晨光股份分拆"]},"shenzhen chuangzhi semi-link technology co., ltd.":{"tracks":["semi_fab_equip_mat","pcb_server_hw"],"niche":"半导体与IC载板湿制程镀层材料","aliases":["半导体材料","IC载板","化镀电镀","PCB湿制程","ENEPIG"]},"shenzhen inovance technology co., ltd":{"tracks":["ind_robot_automation","auto_cockpit_parts","humanoid_service_robot"],"niche":"工控伺服变频·电驱与具身智能","aliases":["工控","伺服系统","工业机器人","电驱","电控","人形机器人"]},"wuhan silicon integrated co., ltd.":{"tracks":["analog_power_sensor"],"niche":"3D ToF与智能音频芯片","aliases":["ToF传感器","3D视觉","音频功放","数模混合芯片","马达驱动"]},"chongqing afari technology co., ltd.":{"tracks":["ev_oem_vehicles","adas_lidar_driving","auto_cockpit_parts"],"niche":"AI+Mobility大模型智驾整车","aliases":["千里科技","力帆科技","印奇","旷视系","阶跃星辰","AI+Mobility","新能源汽车","整车"]},"gem co., ltd.":{"tracks":["battery_materials"],"niche":"三元前驱体与锂电循环回收","aliases":["三元前驱体","锂电回收","镍钴资源","正极材料","电池循环"]},"guangzhou ruoyuchen technology co., ltd.":{"tracks":["ecommerce_retail","beauty_personal_home","digital_mkt_biz_svc"],"niche":"大健康美妆代运营与绽家品牌","aliases":["电商代运营","绽家","个护家清","品牌管理","营养保健"]},"pt mnc digital entertainment tbk - s":{"tracks":["ip_toys_media_gaming"],"niche":"印尼OTT与影视数字娱乐平台","aliases":["数字娱乐","OTT","印尼媒体","IP内容","二次上市"]},"befar group co., ltd.":{"tracks":["chem_new_materials","semi_fab_equip_mat"],"niche":"氯碱化工与电子级氢氟酸","aliases":["氯碱化工","精细化工","环氧丙烷","电子级氢氟酸","半导体材料"]},"beijing ql biopharmaceutical co., ltd - b":{"tracks":["biotech_metabolic_cgt"],"niche":"重组GLP-1代谢药(18A)","aliases":["GLP-1","减重","代谢","18A","重组蛋白","糖尿病"]},"carraro china drive systems co., ltd.":{"tracks":["heavy_equip_aerospace","auto_cockpit_parts"],"niche":"非公路工程机械车桥与传动系统","aliases":["工程机械","车桥变速箱","农业机械","传动系统","重工"]},"extransfer limited - w":{"tracks":["fin_fintech","ai_enterprise_agent"],"niche":"B2B跨境贸易支付与风控AI","aliases":["XTransfer","Extransfer","TradePilot","外贸大模型","B2B跨境支付","AI风控","跨境支付","金融科技"],"aiFacets":["ent_agent"]},"horen cortp co., ltd.":{"tracks":["logistics_supply_chain"],"niche":"绿色供应链智能循环包装平台","aliases":["循环包装","绿色供应链","智能物流","物流租赁","箱箱共用"]},"makesense energy technology co., limited":{"tracks":["battery_ess","grid_aidc_power"],"niche":"蘑菇电力AI大模型 · 工商业储能与VPP","aliases":["美克生能源","蘑菇电力AI","绿电来","虚拟电厂","分布式储能","物理AI","储能","工商业储能"],"aiFacets":["ai_industrial"]},"sungrow power supply co., ltd.":{"tracks":["battery_ess","solar_wind_hydrogen","grid_aidc_power"],"niche":"光伏逆变器与大型储能系统","aliases":["逆变器","大储","储能","光伏","AIDC电源","氢能"]},"wybotics co.,ltd":{"tracks":["humanoid_service_robot","beauty_personal_home"],"niche":"无缆AI泳池清洁机器人","aliases":["泳池机器人","服务机器人","家用机器人","出海智能硬件","AI清洁"]},"jvs (suzhou) technologies co., ltd.":{"tracks":["auto_cockpit_parts"],"niche":"全球大型客车铰接与热管理系统","aliases":["车辆铰接系统","客车零部件","汽车零部件","热管理","轨道交通"]},"beijing yuanxin technology group co., ltd.":{"tracks":["med_service_digital","fin_fintech"],"niche":"院外DTP特药房与商保直付平台","aliases":["互联网医疗","DTP药房","PBM商保","惠民保","医药电商"]},"hunan mingzhu mining chemical technology co., ltd.":{"tracks":["chem_new_materials","metals_mining"],"niche":"有色贵金属矿用浮选药剂方案商","aliases":["选矿药剂","浮选药剂","精细化工","矿业配套","有色金属"]},"nanjing lingxing technology co., ltd.":{"tracks":["travel_hotel_mobility","adas_lidar_driving"],"niche":"T3出行网约车与智驾运营","aliases":["T3出行","网约车","共享出行","Robotaxi","央企出行"]},"inxmed limited - b":{"tracks":["biotech_oncology"],"niche":"肿瘤FAK抑制剂创新药(18A)","aliases":["18A","FAK抑制剂","肿瘤","小分子靶向","卵巢癌"]},"pci technology group co., ltd.":{"tracks":["ai_enterprise_agent","enterprise_saas_ind_sw"],"niche":"知行交通大模型与智慧轨交","aliases":["佳都科技","PCI","知行交通大模型","智慧轨交","城市交通AI","交通大模型","智能交通","工业AI"],"aiFacets":["ai_industrial","llm_infra"]},"weimai inc.":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"CareAI专病多智能体与全病程管理","aliases":["微脉","WeiMai","CareAI","全病程管理","专病智能体","AI医疗","互联网医疗","医疗AI"],"aiFacets":["ai_med"]},"wuhan dr laser technology corp., ltd":{"tracks":["precision_cnc_laser","solar_wind_hydrogen","semi_fab_equip_mat"],"niche":"光伏激光与半导体TGV激光装备","aliases":["激光装备","光伏激光","TGV","先进封装","BC电池设备"]},"capital securities corporation limited":{"tracks":["fin_fintech"],"niche":"北京国资全牌照精品券商资管","aliases":["证券","券商","资产管理","债券承销","A+H券商"]},"fairland corporation limited":{"tracks":["humanoid_service_robot","beauty_personal_home"],"niche":"AI智能泳池机器人与变频热泵","aliases":["泳池机器人","智能庭院","变频热泵","服务机器人","出海消费电子"]},"dke holding company limited":{"tracks":["consumer_elec_supply","smart_terminal_iot"],"niche":"全球电子纸显示模组核心供应商","aliases":["电子纸","ESL电子价签","显示模组","阅读器","消费电子"]},"prm technology co., ltd.":{"tracks":["precision_cnc_laser","battery_ess"],"niche":"锂电池精密测控与智能测试装备","aliases":["锂电设备","电池测试","精密装备","热管理测试","专机设备"]},"annoroad gene technology (beijing) co., ltd.":{"tracks":["medtech_ivd","cxo_lifesci_ai"],"niche":"NGS基因测序仪与生殖健康IVD","aliases":["NGS","基因测序","IVD","分子诊断","生殖健康"]},"jiangsu hsc new energy materials co., ltd.":{"tracks":["battery_materials"],"niche":"锂电电解液VC/FEC添加剂","aliases":["电解液","VC添加剂","FEC","锂电材料","双氟磺酰亚胺锂"]},"hgtech company limited":{"tracks":["optical_comm","precision_cnc_laser"],"niche":"激光智造装备与800G硅光模块","aliases":["华工科技","HGTECH","华工正源","800G硅光","1.6T光模块","LPO","光模块","硅光"]},"nova insight technology limited":{"tracks":["ai_enterprise_agent","fin_fintech"],"niche":"独立保险AI承保理赔智能体","aliases":["暖哇洞察","暖哇科技","Nova Insight","AI承保","AI理赔","保险AI智能体","保险科技","医疗AI"],"aiFacets":["ent_agent","ai_med"]},"amlogic (shanghai) co.,ltd.":{"tracks":["storage_mcu_soc","smart_terminal_iot"],"niche":"智能多媒体与AIoT芯片","aliases":["智能电视芯片","AIoT芯片","Wi-Fi芯片","端侧AI","车载座舱SoC"]},"beijing zhongke wenge science and technology co., ltd.":{"tracks":["ai_foundation_llm","ai_enterprise_agent"],"niche":"雅意大模型与DIOS通用决策智能","aliases":["中科闻歌","WengeAI","雅意大模型","Yayi","DIOS","Decitron","决策大模型","大模型"],"aiFacets":["llm_infra","ent_agent"]},"huizhou desay sv automotive co., ltd.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"智能座舱与智驾域控制器","aliases":["智能座舱","域控制器","智驾域控","汽车电子","HUD"]},"yeeper nutrition technology (qingdao) group co., ltd.":{"tracks":["food_bev_agri"],"niche":"羊奶粉及特医婴配营养品","aliases":["乳制品","羊奶粉","婴配粉","特医食品","营养保健"]},"boffotto semiconductor co., ltd.":{"tracks":["semi_fab_equip_mat","pcb_server_hw"],"niche":"半导体与PCB等离子处理设备商","aliases":["半导体设备","等离子清洗","PCB设备","先进封装","专机设备"]},"good doctor cloud healthcare & technology group co., ltd.":{"tracks":["med_service_digital","ecommerce_retail"],"niche":"基层医疗药品直供与数字赋能平台","aliases":["医药电商","基层医疗","B2B医药","医学检验","数字医疗"]},"shenzhen huafu technology co., ltd.":{"tracks":["ai_foundation_llm","ai_enterprise_agent","cloud_data_cybersec"],"niche":"风火轮大模型与Unicorn全栈AI","aliases":["华付技术","Unicorn AI","风火轮大模型","AI智识","AI智算","AI Agent","智算服务","计算机视觉"],"aiFacets":["llm_infra","ent_agent","ai_industrial"]},"suzhou tfc optical communication co., ltd.":{"tracks":["optical_comm"],"niche":"CPO光引擎与高速无源光器件","aliases":["天孚通信","TFC","光引擎","CPO","FAU无源器件","英伟达光通信","易中天","FAU"]},"dajin heavy industry co., ltd.":{"tracks":["solar_wind_hydrogen"],"niche":"海上风电单桩与管桩塔筒","aliases":["海风塔筒","风电","海上风电","单桩管桩","风电出海"]},"qingtao (kunshan) energy development group co., ltd.":{"tracks":["battery_ess","battery_materials"],"niche":"固态电池电芯产业化研发","aliases":["固态电池","半固态电池","动力电池","固态电解质","上汽参股"]},"shenzhen camsense technologies co., ltd.":{"tracks":["humanoid_service_robot","analog_power_sensor"],"niche":"扫地机器人空间感知激光雷达","aliases":["欢创科技","Camsense","空间感知传感器","扫地机雷达","3DTOF","XR定位","激光雷达","空间感知"]},"wuhan ammunition life-tech co., ltd. - b":{"tracks":["medtech_ivd"],"niche":"甲基化泛癌早筛IVD(18A)","aliases":["早筛","IVD","DNA甲基化","肝癌早筛","18A","分子诊断"]},"binhui biopharmaceutical co., ltd. - b":{"tracks":["biotech_oncology"],"niche":"溶瘤病毒肿瘤创新药(18A)","aliases":["溶瘤病毒","18A","肿瘤免疫","BS001","OH2"]},"casstime holdings ltd.":{"tracks":["ecommerce_retail","enterprise_saas_ind_sw"],"niche":"汽车后市场汽配B2B数字化平台","aliases":["汽车后市场","B2B电商","汽配供应链","产业互联网","汽修SaaS"]},"chando global holding limited":{"tracks":["beauty_personal_home"],"niche":"自然堂国货美妆与护肤品牌集团","aliases":["国货美妆","护肤品","彩妆","自然堂","珀莱雅可比"]},"enginetech computer co., ltd.":{"tracks":["pcb_server_hw"],"niche":"独立AI智算服务器整机厂商","aliases":["安擎计算机","EngineTech","AI服务器","GPU训推整机","液冷服务器","算力硬件","GPU服务器","国产算力"]},"guangdong chj industry co., ltd.":{"tracks":["gold_jewelry_apparel"],"niche":"时尚黄金珠宝与女包连锁","aliases":["黄金珠宝","古法黄金","时尚首饰","潮宏基","品牌零售"]},"new hope dairy co., ltd.":{"tracks":["food_bev_agri"],"niche":"低温鲜奶与乳制品集团","aliases":["乳制品","低温鲜奶","冷链乳业","食品饮料","24小时鲜奶"]},"rigol technologies co., ltd.":{"tracks":["precision_cnc_laser"],"niche":"国产高端数字示波器与测试仪器","aliases":["示波器","测试仪器","电子测量","频谱仪","科学仪器"]},"shanghai huilun pharmaceutical co., ltd.":{"tracks":["pharma_specialty_tcm"],"niche":"小分子创新药与特色专科仿制药","aliases":["特色仿制药","小分子化学药","综合药企","妇科抗肿瘤","心血管"]},"shanghai innovatech information technology co., ltd.":{"tracks":["smart_terminal_iot"],"niche":"全球智能终端与AIoT硬件ODM","aliases":["ODM","智能手机ODM","AIoT","智能终端","传音供应链"]},"streamax technology co., ltd.":{"tracks":["adas_lidar_driving","smart_terminal_iot"],"niche":"商用车AI视觉安全与行业大模型车队管理","aliases":["锐明技术","Streamax","商用车ADAS","AI车载监控","出海主动安全","车载监控","车联网","智能车载"],"aiFacets":["ai_industrial"]},"suzhou canmax technologies limited":{"tracks":["battery_materials"],"niche":"氢氧化锂锂盐与防静电洁净","aliases":["氢氧化锂","碳酸锂","锂电材料","正极上游","防静电超净"]},"suzhou uigreen micro&nano technologies co., ltd.":{"tracks":["semi_fab_equip_mat","ai_compute_chips"],"niche":"AI算力芯片FT测试探针","aliases":["测试探针","FT探针","AI算力芯片","半导体设备","MEMS"]},"zhejiang maoyuanchang eyewear co., ltd.":{"tracks":["gold_jewelry_apparel","ecommerce_retail"],"niche":"百年老字号区域眼镜零售","aliases":["眼镜连锁","老字号","专业验配","线下零售","新消费"]},"ekh limited":{"tracks":["logistics_supply_chain"],"niche":"东南亚集装箱堆场与物流服务","aliases":["集装箱航运","集装箱堆场","东南亚物流","供应链","航运配套"]},"milian technology inc.":{"tracks":["ip_toys_media_gaming"],"niche":"伊对在线视频相亲与社交平台","aliases":["娱乐社交","伊对","音视频社交","消费互联网","算法红娘"]},"sg micro corp":{"tracks":["analog_power_sensor"],"niche":"模拟信号链与电源管理IC","aliases":["模拟芯片","信号链","电源管理","PMIC","国产替代"]},"shenzhen image technology co., ltd.":{"tracks":["pcb_server_hw","precision_cnc_laser"],"niche":"PCB光学质量检测AOI设备","aliases":["PCB","AOI检测","PCB设备","机器视觉","泛半导体检测"]},"shida shinghwa advanced material group co., ltd.":{"tracks":["battery_materials","chem_new_materials"],"niche":"锂电池电解液溶剂制造","aliases":["电解液","碳酸酯溶剂","六氟磷酸锂","锂电材料","硅基负极"]},"verisilicon microelectronics (shanghai) co., ltd.":{"tracks":["ai_compute_chips"],"niche":"全球半导体IP授权与AI ASIC芯片定制","aliases":["芯原股份","VeriSilicon","SiPaaS","AI ASIC","NPU IP","Chiplet","芯片IP","ASIC"]},"xreal ltd.":{"tracks":["smart_terminal_iot"],"niche":"AR智能眼镜研发与品牌","aliases":["AR/VR","XR","AR眼镜","空间计算","AI眼镜","出海智能硬件"]},"alkaidsemi (shanghai) technologies corporation":{"tracks":["analog_power_sensor"],"niche":"SiC功率器件与音频芯片","aliases":["功率半导体","碳化硅","SiC","MOSFET","AIDC电源","音频芯片"]},"beijing data intelink technology co., ltd.":{"tracks":["ecommerce_retail","digital_mkt_biz_svc"],"niche":"全链路品牌电商代运营与出海","aliases":["电商代运营","品牌管理","跨境电商","TP代运营","数字营销"]},"changzhou microintelligence co., ltd":{"tracks":["ind_robot_automation","ai_enterprise_agent","humanoid_service_robot"],"niche":"工业具身智能(EIIR)AI大脑","aliases":["微亿智造","3275","EIIR","工业具身智能","物理AI大脑","一脑多形","机器视觉","工业AI"],"aiFacets":["ai_industrial"]},"focus international group ltd.":{"tracks":["beauty_personal_home"],"niche":"一次性婴儿与女性卫生用品制造商","aliases":["卫生用品","母婴护理","个护","OEM代工","日化消费品"]},"hefei youibot robotics co., ltd.":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"半导体晶圆AMR与一脑多形具身机器人","aliases":["优艾智合","Youibot","半导体AMR","具身操作机器人","电力巡检","AMR","AGV","移动操作机器人"]},"kunshan mazo tech co., ltd.":{"tracks":["pcb_server_hw","analog_power_sensor"],"niche":"AI算力芯片功率电感商","aliases":["芯片电感","功率电感","AI服务器","消费电子","汽车电子"]},"nexchip semiconductor corporation":{"tracks":["semi_fab_equip_mat"],"niche":"晶圆代工(Foundry)制造","aliases":["晶圆代工","DDIC","CIS","PMIC","28nm","Foundry"]},"ningbo tuopu group co., ltd.":{"tracks":["auto_cockpit_parts","humanoid_service_robot"],"niche":"智能底盘空悬与人形电驱执行器","aliases":["拓普集团","Tuopu","T链执行器","直线旋转执行器","空气悬架","人形机器人","执行器","热管理"]},"rayson hi-tech(sz) co., ltd.":{"tracks":["storage_mcu_soc"],"niche":"独立嵌入式存储芯片模组商","aliases":["存储芯片","DRAM","NAND","eMMC","UFS","SSD"]},"rokae (shandong) robotics group inc.":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"柔性协作机械臂与轮式人形机器人","aliases":["珞石机器人","ROKAE","协作机器人","柔性力控","轮式人形","工业机器人","人形机器人","具身智能"]},"semi-tech group co., ltd.":{"tracks":["enterprise_saas_ind_sw"],"niche":"半导体CIM/MES工业软件","aliases":["CIM","MES","工业软件","半导体软件","EAP"]},"shaanxi micot pharmaceutical technology co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"代谢心血管多肽药(18A)","aliases":["18A","多肽","代谢","心脑血管","GLP-1","CKD"]},"sirius therapeutics - b":{"tracks":["biotech_metabolic_cgt"],"niche":"心血管代谢siRNA药(18A)","aliases":["siRNA","小核酸","18A","心血管","Lp(a)","代谢"]},"top toy international group limited":{"tracks":["ip_toys_media_gaming","ecommerce_retail"],"niche":"名创系潮玩集合品牌与IP衍生品","aliases":["潮玩","谷子经济","盲盒","积木","IP","名创优品分拆"]},"china micro semicon (shenzhen) limited":{"tracks":["storage_mcu_soc","analog_power_sensor"],"niche":"家电与车规级智能控制MCU芯片","aliases":["MCU","数模混合芯片","智能家电芯片","电机驱动","车规MCU"]},"fujian wanchen food group co., ltd. (formerly known as fujian wanchen biotechnol":{"tracks":["ecommerce_retail","food_bev_agri"],"niche":"好想来量贩零食线下连锁","aliases":["零食量贩","好想来","连锁零售","来优品","休闲零食"]},"jiangsu slender west lake cultural tourism co. ltd":{"tracks":["travel_hotel_mobility"],"niche":"扬州瘦西湖景区水上文旅运营","aliases":["景区","文旅","游船客运","瘦西湖","旅游"]},"kunshan wanyuantong electronics technology co., ltd.":{"tracks":["pcb_server_hw"],"niche":"高多层板与HDI印制电路板制造商","aliases":["PCB","HDI","高多层板","汽车PCB","泰国工厂"]},"shanghai xizhi technology co., ltd. - p":{"tracks":["optical_comm","ai_compute_chips"],"niche":"光电混合计算与光互连(18C)","aliases":["曦智科技","Lightelligence","曦智天枢","Photowave","光互连","光计算","CXL","18C"]},"aqara international ltd":{"tracks":["smart_terminal_iot"],"niche":"绿米联创全屋空间智能家居","aliases":["智能家居","空间智能","AIoT","小米生态链","传感器"]},"joinsilicon microelectronics (beijing) co., ltd.":{"tracks":["ai_compute_chips"],"niche":"AI ASIC平台化芯片定制与高速接口IP","aliases":["中茵微电子","Joinsilicon","AI ASIC","SerDes","HBM接口IP","D2D互联","ASIC","AI芯片"]},"beijing geoenviron engineering & technology, inc.":{"tracks":["energy_utilities_env","metals_mining"],"niche":"多金属危废资源化再生与环境治理","aliases":["危废","固废处理","金属资源化","环保","再生金属"]},"beijing shougang lanzatech technology co., ltd.":{"tracks":["energy_utilities_env","chem_new_materials"],"niche":"CCUS工业尾气生物发酵乙醇蛋白","aliases":["CCUS","合成生物学","低碳环保","燃料乙醇","微生物蛋白"]},"easylive group inc.":{"tracks":["digital_mkt_biz_svc","enterprise_saas_ind_sw"],"niche":"娱乐直播SaaS与线上效果营销商","aliases":["SaaS","数字营销","直播技术","流量变现","新零售"]},"guangzhou tinci materials technology co., ltd.":{"tracks":["battery_materials"],"niche":"锂电池电解液与六氟磷酸锂","aliases":["电解液","六氟磷酸锂","LiFSI","锂电材料","磷酸铁锂"]},"impact therapeutics, inc. - b":{"tracks":["biotech_oncology"],"niche":"PARP抑制剂肿瘤药(18A)","aliases":["18A","PARP抑制剂","合成致死","肿瘤","塞纳帕利","ATR"]},"shanghai jin jiang international hotels co., ltd.":{"tracks":["travel_hotel_mobility"],"niche":"综合连锁酒店运营集团","aliases":["酒店","连锁酒店","文旅","锦江都城","丽笙酒店"]},"shanjin international gold co., ltd.":{"tracks":["metals_mining"],"niche":"高品位低成本黄金采选矿业","aliases":["黄金","金矿","银矿","贵金属","有色金属"]},"shenzhen xiaokuo technology co., ltd.":{"tracks":["beauty_personal_home"],"niche":"参半国货口腔护理消费品","aliases":["口腔护理","参半","个护","漱口水","牙膏"]},"sigmastar technology ltd.":{"tracks":["ai_compute_chips","storage_mcu_soc","smart_terminal_iot"],"niche":"端边侧视觉AI SoC芯片","aliases":["星宸科技","SigmaStar","视觉AI芯片","安防SoC","智能车载芯片","机器人芯片","AI视觉芯片","安防芯片"]},"autoai (nanjing) technology co., ltd.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"四维图新系智能座舱与舱泊一体方案","aliases":["四维智联","AutoAI","智能座舱","舱泊一体","四维图新分拆","车联网","汽车电子","软硬一体"]},"easy click worldwide network technology co., ltd.":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene"],"niche":"KreadoAI与Agentic出海营销","aliases":["易点天下","EasyClick","KreadoAI","Agentic AI","出海程序化广告","AIGC素材","出海营销","AI营销"],"aiFacets":["ai_mkt_ecom","video_3d_aigc"]},"guangzhou xaircraft technology co., ltd.":{"tracks":["heavy_equip_aerospace","adas_lidar_driving"],"niche":"全球农业植保无人机与智慧农机","aliases":["无人机","智慧农机","低空经济","农业机器人","精准农业"]},"reconova technologies co., ltd.":{"tracks":["ai_multimodal_aigc","ai_enterprise_agent"],"niche":"民航与商业视觉大模型及具身智能体","aliases":["瑞为技术","Reconova","视觉大模型","视觉具身智能","智慧民航","18C","计算机视觉","视觉AI"],"aiFacets":["video_3d_aigc","ai_industrial"]},"shuanglin co., ltd.":{"tracks":["auto_cockpit_parts","humanoid_service_robot"],"niche":"汽车精密传动 · 行星滚柱与灵巧手丝杠","aliases":["双林股份","Shuanglin","行星滚柱丝杠","滚珠丝杠","科之鑫磨床","人形机器人","汽车零部件","丝杠"]},"mabwell (shanghai) bioscience co., ltd. - b":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"ADC肿瘤与骨科抗体(18A)","aliases":["ADC","18A","Nectin-4","肿瘤","迈利舒","单抗"]},"metis techbio co., ltd. - p":{"tracks":["ai_pharma_health","cxo_lifesci_ai"],"niche":"AI纳米递送与药物发现(18C)","aliases":["剂泰科技","Metis TechBio","NanoForge","AiLNP","AiRNA","AI制药","LNP递送","18C"],"aiFacets":["ai_drug"]},"transwarp technology (shanghai) co., ltd.":{"tracks":["cloud_data_cybersec","ai_foundation_llm"],"niche":"企业级分布式数据库与大模型底座","aliases":["星环科技","Transwarp","向量数据库","Sophon","LLMOps","大模型底座","18C","大数据"],"aiFacets":["llm_infra","ent_agent"]},"yuanjie semiconductor technology co., ltd.":{"tracks":["optical_comm"],"niche":"高速EML/CW硅光光源与光芯片","aliases":["源杰科技","Yuanjie","EML光芯片","CW光源","DFB激光器","100G/200G光芯片","光芯片","EML"]},"cosin solar technology co., ltd.":{"tracks":["solar_wind_hydrogen","battery_ess"],"niche":"塔式光热发电与熔盐储能","aliases":["光热发电","熔盐储能","长时储能","新能源发电","清洁能源"]},"hangzhou sciwind biosciences co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"GLP-1减重创新药(18A)","aliases":["GLP-1","减重","代谢","18A","口服多肽","埃诺格鲁肽"]},"huaqin co., ltd.":{"tracks":["smart_terminal_iot","pcb_server_hw","auto_cockpit_parts"],"niche":"智能硬件ODM·AI服务器","aliases":["ODM","AI服务器","AIPC","智能终端","数据中心","汽车电子"]},"shenzhen cheng-tech co., ltd.":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"前向4D成像毫米波雷达研发","aliases":["承泰科技","Cheng-Tech","4D毫米波雷达","前向雷达","比亚迪供应链","毫米波雷达","4D雷达","ADAS"]},"atom therapeutics co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"痛风URAT1创新药(18A)","aliases":["18A","代谢","痛风","URAT1","ABP-671","小分子"]},"pt merdeka gold resources tbk - s":{"tracks":["metals_mining"],"niche":"印尼大型黄金矿业开采商(DRS)","aliases":["黄金","金矿","印尼矿业","二次上市","贵金属"]},"sichuan yingfa ruineng technology co., ltd.":{"tracks":["solar_wind_hydrogen"],"niche":"专业N型TOPCon光伏电池","aliases":["光伏","TOPCon","光伏电池片","xBC","新能源"]},"baige online digital technology co., ltd.":{"tracks":["fin_fintech"],"niche":"场景险数字化风控保险科技平台","aliases":["保险科技","场景险","金融科技","TPA","数字风控"]},"banma intelligence group":{"tracks":["auto_cockpit_parts","ai_foundation_llm"],"niche":"系统级智能座舱OS与车用全栈AI","aliases":["斑马智行","斑马网络","Banma","AliOS","智能座舱OS","车载大模型","智能座舱","车载OS"],"aiFacets":["voice_avatar","ai_industrial"]},"shanghai ark biopharmaceutical co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"RSV呼吸儿科创新药(18A)","aliases":["18A","呼吸抗感染","RSV","儿科药物","IPF","齐瑞索韦"]},"cofoe medical technology co., ltd.":{"tracks":["medtech_ivd"],"niche":"家用医疗器械与助听器制造","aliases":["家用器械","医疗器械","康复辅具","助听器","血糖监测"]},"shanghai putailai new energy technology group co., ltd.":{"tracks":["battery_materials","precision_cnc_laser"],"niche":"锂电负极材料涂覆隔膜与锂电设备","aliases":["负极材料","隔膜","涂覆隔膜","锂电设备","锂电材料"]},"shenzhen hqvt technology co., ltd.":{"tracks":["ai_multimodal_aigc","smart_terminal_iot"],"niche":"多光谱AI感知模组与智元起源大模型","aliases":["海清智元","HQVT","多光谱AI","智元起源大模型","光感图算","IDC安全感知","物理AI","红外感知"],"aiFacets":["video_3d_aigc","ai_industrial"]},"smartmore inc.":{"tracks":["ai_enterprise_agent","ind_robot_automation"],"niche":"工业AI智能体与边缘视觉","aliases":["思谋科技","SmartMore","IndustryMore","工业AI智能体","机器视觉","港投公司","工业AI","IndustryGPT"],"aiFacets":["ai_industrial","ent_agent"]},"circuit fabology microelectronics equipment co., ltd.":{"tracks":["semi_fab_equip_mat","pcb_server_hw"],"niche":"直写光刻LDI半导体设备","aliases":["直写光刻","LDI","半导体设备","PCB设备","先进封装"]},"hope sea inc.":{"tracks":["logistics_supply_chain"],"niche":"芯片电子元器件跨境供应链服务","aliases":["跨境供应链","芯片进口","集成电路物流","供应链","电子元器件"]},"holyfire technology group limited":{"tracks":["digital_mkt_biz_svc"],"niche":"一物一码数字化品牌营销服务商","aliases":["数字营销","一物一码","二维码营销","品牌营销","快消数字化"]},"jiangxi qiyunshan food co., ltd.":{"tracks":["food_bev_agri"],"niche":"南酸枣糕果类休闲食品","aliases":["休闲零食","南酸枣糕","果类零食","食品饮料","区域品牌"]},"medcaptain medical technology co., ltd.":{"tracks":["medtech_ivd"],"niche":"输注生命支持微创介入与IVD器械","aliases":["医疗器械","IVD","体外诊断","输液泵","微创介入"]},"herb standard holdings limited":{"tracks":["food_bev_agri","beauty_personal_home"],"niche":"香港营养保健品与健康品牌分销商","aliases":["营养保健","香港品牌","炎痛消","万宁渠道","保健品"]},"shenzhen creality 3d technology co., ltd.":{"tracks":["precision_cnc_laser","smart_terminal_iot"],"niche":"消费级3D打印机研发制造","aliases":["3D打印","增材制造","出海智能硬件","消费级3D打印","创想三维"]},"sigenergy technology co., ltd.":{"tracks":["battery_ess","grid_aidc_power"],"niche":"SigenAgent AI分布式光储充一体机","aliases":["思格新能源","Sigenergy","SigenStor","SigenAgent","AI光储","户储","工商业储能","光储一体机"],"aiFacets":["ai_industrial"]},"huaming power equipment co., ltd.":{"tracks":["grid_aidc_power"],"niche":"变压器有载分接开关制造","aliases":["变压器","分接开关","特高压","电网设备","AIDC电源","出海电网"]},"senasic electronics technology co., ltd.":{"tracks":["analog_power_sensor"],"niche":"车规TPMS与BMS传感芯片","aliases":["传感器芯片","TPMS","BMS芯片","车规芯片","电源管理"]},"ligent technologies, inc.":{"tracks":["optical_comm"],"niche":"芯模一体光芯片与800G数通光模块","aliases":["纳真科技","Ligent","海信宽带","光芯片","800G光模块","LPO","光模块","800G"]},"star sports medicine co., ltd.":{"tracks":["medtech_ivd"],"niche":"国产运动医学植入物与微创器械","aliases":["运动医学","高值耗材","医疗器械","关节镜","植入物"]},"glorysoft (shanghai) co., ltd.":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"半导体CIM/MES工业软件(18C)","aliases":["哥瑞利","Glorysoft","半导体CIM","MES","AI晶圆厂","18C","CIM","工业软件"],"aiFacets":["ai_industrial"]},"anhui sinomags technology co., ltd":{"tracks":["analog_power_sensor"],"niche":"垂直整合xMR磁传感器IDM","aliases":["磁传感器","TMR","电流传感器","IDM","传感器芯片","AIDC"]},"beijing wehand-bio pharmaceutical co., ltd. - b":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"植物天然糖尿病新药(18A)","aliases":["18A","天然药物","糖尿病","桑博恩","代谢"]},"col global co., ltd.":{"tracks":["ip_toys_media_gaming","ai_multimodal_aigc","ai_vertical_scene"],"niche":"中文逍遥大模型 · AI漫剧与短剧出海","aliases":["中文在线","中文逍遥","AI漫剧","ReelShort","短剧出海","IP语料","网文","短剧"],"aiFacets":["video_3d_aigc","ai_social_edu"]},"huge dental limited":{"tracks":["medtech_ivd"],"niche":"高品质口腔临床与技工齿科材料","aliases":["齿科","口腔耗材","义齿材料","医疗器械","数字化齿科"]},"luxshare precision industry co., ltd.":{"tracks":["consumer_elec_supply","optical_comm","auto_cockpit_parts"],"niche":"精密结构件与高速铜光互连","aliases":["立讯精密","Luxshare","苹果产业链","224G高速铜缆","光模块","AI服务器互连","立讯","精密结构件"]},"radvance cayman limited":{"tracks":["ev_oem_vehicles"],"niche":"欧洲电助力自行车品牌","aliases":["TENWAYS","E-bike","电助力自行车","两轮电动出行"]},"tecdo technology co., limited":{"tracks":["ai_vertical_scene","digital_mkt_biz_svc"],"niche":"钛极多模态大模型 · 出海营销Agent","aliases":["钛动科技","TecDo","钛极","Navos","Multi-Agent","出海AI营销","AI广告视频","出海营销"],"aiFacets":["ai_mkt_ecom","video_3d_aigc","ent_agent"]},"wolong electric group co., ltd.":{"tracks":["ind_robot_automation","humanoid_service_robot","heavy_equip_aerospace"],"niche":"工业电驱与仿生关节eVTOL","aliases":["卧龙电驱","Wolong","希尔机器人","无框力矩电机","智元合作伙伴","eVTOL电驱","人形机器人","eVTOL"]},"qingdao tgood electric co., ltd.":{"tracks":["grid_aidc_power","battery_ess"],"niche":"特来电充电网·算电岛变电","aliases":["特锐德","特来电","充电桩","高压预制舱","AIDC电源","算电协同"]},"jinxin eldercare industry group limited":{"tracks":["med_service_digital"],"niche":"医养结合连锁康养服务","aliases":["锦欣康养","养老服务","医养结合","连锁康养"]},"longbio pharma (suzhou) co., ltd. - b":{"tracks":["biotech_metabolic_cgt"],"niche":"抗IgE及补体双抗自免18A","aliases":["天辰生物","18A","自免","抗IgE","补体双抗","LP-003"]},"shandong hanfang pharmaceutical co., ltd.":{"tracks":["pharma_specialty_tcm"],"niche":"皮肤外用中成药制剂企业","aliases":["汉方制药","中成药","复方黄柏液","皮肤用药"]},"manycore tech inc.":{"tracks":["ai_multimodal_aigc","enterprise_saas_ind_sw","humanoid_service_robot"],"niche":"SpatialLM空间大模型与3D生成","aliases":["群核科技","Manycore","酷家乐","SpatialLM","SpatialGen","SpatialVerse","空间智能","3D生成"],"aiFacets":["video_3d_aigc","ent_agent"]},"shanghai w-ibeda high tech. group co., ltd.":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"汽车动力测试与智驾高精惯导","aliases":["华依科技","动力总成测试","组合惯导","IMU","自动驾驶"]},"victory giant technology (huizhou) co., ltd.":{"tracks":["pcb_server_hw"],"niche":"AI服务器高阶HDI与PCB制造","aliases":["胜宏科技","Victory Giant","AI服务器PCB","GB200 HDI","高多层PCB","高阶HDI","英伟达链","GB200"]},"hangzhou greencloud software co., ltd.":{"tracks":["enterprise_saas_ind_sw","travel_hotel_mobility"],"niche":"大住宿业云PMS酒店SaaS","aliases":["绿云软件","酒店SaaS","云PMS","酒旅数字化"]},"shenzhen hongyeji geotechnical technology co., ltd.":{"tracks":["property_construction"],"niche":"桩基与基坑支护岩土工程","aliases":["宏业基岩土","岩土工程","桩基支护","工程施工"]},"shenzhen poweroak newener co., ltd.":{"tracks":["battery_ess","smart_terminal_iot"],"niche":"BLUETTI便携与户用储能","aliases":["德兰明海","BLUETTI","铂陆帝","便携储能","户储"]},"zaihui inc.":{"tracks":["ai_vertical_scene","digital_mkt_biz_svc"],"niche":"AI小惠本地生活餐饮智能运营平台","aliases":["再惠","Zaihui","AI小惠","AI达人匹配","餐饮AI营销","本地生活","餐饮SaaS","AI营销"],"aiFacets":["ai_mkt_ecom"]},"suzhou leadsynbio technology co., ltd.":{"tracks":["cxo_lifesci_ai","chem_new_materials","food_bev_agri"],"niche":"合成生物营养品及中间体","aliases":["引航生物","合成生物学","NMN","生物制造","原料药中间体"]},"sieyuan electric co., ltd.":{"tracks":["grid_aidc_power"],"niche":"输配电开关变压器设备出海","aliases":["思源电气","电网设备","变压器","开关","出海电网","特高压"]},"ics corporate services group inc.":{"tracks":["digital_mkt_biz_svc"],"niche":"企业出海离岸架构及企服","aliases":["ICS集团","离岸架构","基金行政","跨境财税","企业服务"]},"shenzhen zeroth ai technology co., ltd.":{"tracks":["ai_enterprise_agent","enterprise_saas_ind_sw"],"niche":"BlackZero混合智能体与合同自动化","aliases":["第零智能","Zeroth AI","BlackZero","AaaS","合同智能体","企业Agent","AI智能体","合同AI"],"aiFacets":["ent_agent"]},"vitalink technology co., ltd.":{"tracks":["consumer_elec_supply","auto_cockpit_parts"],"niche":"消费电子与车载PVD镀膜方案","aliases":["维达力科技","PVD镀膜","苹果产业链","车载光学","精密结构件"]},"weiheng intelligent technology co., ltd.":{"tracks":["battery_ess"],"niche":"数智化工商业与源网侧储能","aliases":["为恒智能","工商业储能","储能系统","源网侧储能"]},"lockin technology (beijing) co., ltd.":{"tracks":["smart_terminal_iot"],"niche":"掌静脉智能门锁与AI安防","aliases":["鹿客科技","智能门锁","掌静脉","智能家居","AI安防"]},"knature biopharmaceutical co., ltd":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"线粒体医学与NAD+创新药","aliases":["康诺生物","线粒体医学","NAD+","辅酶I","恩艾地"]},"tennor therapeutics (suzhou) limited - b":{"tracks":["biotech_metabolic_cgt"],"niche":"细菌感染小分子创新药18A","aliases":["丹诺医药","18A","抗感染","幽门螺杆菌","利福特尼唑"]},"anhui haimacloud technology co., ltd.":{"tracks":["cloud_data_cybersec","ai_foundation_llm","ai_multimodal_aigc"],"niche":"实时云渲染GPUaaS与AIGC算力云","aliases":["海马云","HaimaCloud","GPUaaS","实时云渲染","云游戏算力","AIGC算力","云渲染","云游戏"],"aiFacets":["llm_infra","video_3d_aigc"]},"beijing tiandi hexing technology co., ltd.":{"tracks":["cloud_data_cybersec","grid_aidc_power"],"niche":"能源与工业网络安全系统","aliases":["天地和兴","工业网络安全","工控安全","能源数智化"]},"guangzhou great power energy & technology co., ltd.":{"tracks":["battery_ess"],"niche":"储能与消费动力锂电池","aliases":["鹏辉能源","储能电池","固态电池","动力电池"]},"jiangsu zhongxin pridon new material co., ltd.":{"tracks":["beauty_personal_home","chem_new_materials"],"niche":"SPC石塑及PVC地板出海","aliases":["中鑫家居","PVC地板","SPC地板","家居建材"]},"ruigu group co., ltd.":{"tracks":["ecommerce_retail"],"niche":"工业品MRO数字化B2B平台","aliases":["锐锢商城","鑫谊麟禾","MRO工业品","B2B电商"]},"shenzhen senior technology material co., ltd.":{"tracks":["battery_materials"],"niche":"锂电池隔膜与固态电解质膜","aliases":["星源材质","锂电隔膜","湿法隔膜","固态电池隔膜"]},"sunwoda electronic co., ltd.":{"tracks":["battery_ess","consumer_elec_supply"],"niche":"消费锂电与动力储能电池矩阵","aliases":["欣旺达","消费锂电","动力电池","储能系统","苹果产业链"]},"tailg technology co., ltd.":{"tracks":["ev_oem_vehicles"],"niche":"长续航电动两轮车整车制造","aliases":["台铃科技","电动两轮车","两轮电动车","钠电两轮车"]},"ti testing & certification group co., ltd.":{"tracks":["digital_mkt_biz_svc"],"niche":"通信汽车第三方检测认证","aliases":["钛和检测","TIC","检测认证","汽车检测"]},"wisetek med ltd.":{"tracks":["medtech_ivd"],"niche":"一次性内窥镜微创器械","aliases":["明智科技","一次性内窥镜","微创器械","医疗器械"]},"yesmro holdings limited":{"tracks":["ecommerce_retail"],"niche":"FA工厂自动化零部件B2B","aliases":["易买工品","FA零部件","工业品电商","自动化备件"]},"gemilai holdings limited":{"tracks":["tea_catering","beauty_personal_home"],"niche":"商用及家用咖啡机研发制造","aliases":["格米莱","咖啡机","商用咖啡机","小家电"]},"shanghai boonray intelligent technology co., ltd.":{"tracks":["adas_lidar_driving","heavy_equip_aerospace"],"niche":"零碳纯电矿区无人驾驶与换电运营","aliases":["伯镭智能","Boonray","纯电无人矿卡","矿区自动驾驶","矿区无人驾驶","纯电矿卡","无人矿山"],"aiFacets":["ai_industrial"]},"sirio pharma co., ltd.":{"tracks":["food_bev_agri"],"niche":"营养保健食品CDMO制造","aliases":["仙乐健康","营养保健","膳食补充剂","保健品CDMO"]},"hefei kuxin microelectronics co., ltd.":{"tracks":["ai_compute_chips","storage_mcu_soc"],"niche":"端侧AR眼镜与无人机视觉SoC","aliases":["酷芯微电子","Artosyn","AR眼镜AI芯片","无人机视觉SoC","无线图传芯片","AI视觉芯片","SoC","无人机图传芯片"]},"hangzhou ganzhicao technology co., ltd.":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"轩岐问对AI辅助线上中医诊疗平台","aliases":["甘之草","甘草医生","轩岐问对","中医AI","线上中医","互联网医疗"],"aiFacets":["ai_med"]},"jiangsu xinquan automotive trim co., ltd.":{"tracks":["auto_cockpit_parts"],"niche":"新能源汽车内外饰总成","aliases":["新泉股份","汽车饰件","汽车零部件","新能源车配套"]},"wayon energy technology co., ltd.":{"tracks":["grid_aidc_power","battery_ess"],"niche":"智能配电/AIDC电源与储能","aliases":["惟远能源","威胜系","AIDC电源","智能配电网","新型储能"]},"beijing tong ren tang healthcare investment co., ltd.":{"tracks":["med_service_digital","pharma_specialty_tcm"],"niche":"同仁堂系连锁中医医养机构","aliases":["同仁堂医养","中医医院","连锁中医","中医药"]},"guangzhou yanqu information technology co., ltd.":{"tracks":["ecommerce_retail","digital_mkt_biz_svc"],"niche":"人人租线上信用租赁平台","aliases":["研趣信息","人人租","设备租赁","消费电子租赁"]},"jingdong property, inc.":{"tracks":["property_construction","logistics_supply_chain"],"niche":"京东系智能物流产发不动产","aliases":["京东智能产发","物流地产","产业园","仓储不动产"]},"shanghai aucta pharmaceuticals co., ltd. - b":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"CNS与代谢改良型新药18A","aliases":["奥科达医药","18A","改良型新药","中枢神经","罕见病"]},"shenzhen hbn technology (group) company limited":{"tracks":["beauty_personal_home"],"niche":"A醇抗老功效护肤国货品牌","aliases":["护家科技","HBN","功效护肤","国货美妆","抗老护肤"]},"tobita (group) holdings limited":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"全息路网AI与智慧交通解决方案","aliases":["拓必达","Tobita","全息路网","智慧交通","交通AI","AIoT","交通数字化"],"aiFacets":["ai_industrial"]},"shanghai junyi industrial automation co., ltd.":{"tracks":["ind_robot_automation","auto_cockpit_parts"],"niche":"汽车焊接与电池PACK产线","aliases":["上海君屹","产线自动化","汽车焊接","电池PACK","机器人集成"]},"shanghai a&i co., ltd.":{"tracks":["precision_cnc_laser","auto_cockpit_parts","grid_aidc_power"],"niche":"沃土工业AI制造系统与基站热管理","aliases":["精智实业","沃土AI","AI+制造","精密装备","热管理","智能装备","精密零部件","液冷热管理"],"aiFacets":["ai_industrial"]},"anhui zhongji guoyi medical technology co., ltd.":{"tracks":["med_service_digital","logistics_supply_chain"],"niche":"院内医用耗材SPD智慧供应链","aliases":["国医科技","SPD","医药供应链","医用耗材"]},"beijing deltaphone technology co., limited":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"能源工业互联网与AIoT生产智能","aliases":["德风新征程","Deltaphone","工业互联网","能源AIoT","工业大模型","德风科技","AIoT","能源数字化"],"aiFacets":["ai_industrial"]},"suzhou junion intelligent technology co., ltd.":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"工业AMR与光伏工厂物流系统","aliases":["玖物智能","Junion","具身产业机器人","工业AMR","工厂物流","具身智能","AMR","移动操作机器人"]},"viewtrix technology co., ltd.":{"tracks":["storage_mcu_soc","consumer_elec_supply"],"niche":"OLED显示驱动芯片DDIC","aliases":["云英谷","DDIC","显示驱动芯片","AMOLED","MicroOLED"]},"zhejiang huaray technology co., ltd.":{"tracks":["ind_robot_automation","ai_enterprise_agent"],"niche":"大华系工业机器视觉与AMR移动机器人","aliases":["华睿科技","HuaRay","大华股份分拆","工业相机","机器视觉","AMR","大华系","仓储机器人"],"aiFacets":["ai_industrial"]},"shanghai duoning biotechnology co., ltd.":{"tracks":["cxo_lifesci_ai"],"niche":"生物工艺反应器与培养基上游","aliases":["多宁生物","生命科学上游","培养基","生物反应器","过滤纯化"]},"shanghai fuiou payment service corp., ltd.":{"tracks":["fin_fintech"],"niche":"全牌照线下收单与跨境支付","aliases":["富友支付","第三方支付","跨境支付","数字支付"]},"akuvox (xiamen) networks co., ltd.":{"tracks":["smart_terminal_iot"],"niche":"出海AI智慧社区对讲终端","aliases":["睿云联","Akuvox","智能对讲","AIoT","智慧社区"]},"big catering international holding co., ltd":{"tracks":["tea_catering"],"niche":"本土连锁自助比萨餐饮品牌","aliases":["比格餐饮","比格比萨","连锁餐饮","自助比萨"]},"mgs eco-home limited":{"tracks":["beauty_personal_home","chem_new_materials"],"niche":"莫干山环保板材与全屋定制","aliases":["云峰莫干山","生态家居","家居建材","全屋定制"]},"shandong huawutang cosmetics co., ltd.":{"tracks":["beauty_personal_home"],"niche":"半亩花田天然个护品牌母公司","aliases":["花物堂","半亩花田","身体护理","国货美妆","个护"]},"shanghai meditrust health technology group co., ltd.":{"tracks":["med_service_digital","fin_fintech"],"niche":"创新药PBM商保直付服务平台","aliases":["镁信健康","PBM商保","医药多元支付","惠民保","保险科技"]},"changzhou fusion new material co., ltd.":{"tracks":["solar_wind_hydrogen","semi_fab_equip_mat"],"niche":"光伏导电银浆与半导体掩膜版","aliases":["聚和新材","光伏银浆","TOPCon","半导体掩膜版"]},"chengdu zenitar biomedical technology co., ltd. - b":{"tracks":["biotech_oncology","ai_pharma_health"],"niche":"ZeniMin AI小分子药物设计18A","aliases":["赜灵生物","Zenitar","ZeniMin","AI药物设计","AIDD","18A","肿瘤小分子","AI制药"],"aiFacets":["ai_drug"]},"henan kingstar brewery co., ltd":{"tracks":["food_bev_agri"],"niche":"中式精酿与区域啤酒酿造商","aliases":["金星啤酒","中式精酿","啤酒","食品饮料"]},"joulwatt technology co., ltd.":{"tracks":["analog_power_sensor","pcb_server_hw"],"niche":"模拟芯片·AI服务器DrMOS","aliases":["杰华特","模拟芯片","电源管理","PMIC","AI服务器电源","DrMOS"]},"lianchi hospital group co., ltd.":{"tracks":["med_service_digital"],"niche":"妇产骨科专科民营医院连锁","aliases":["莲池医院","民营医院","专科医院","骨科妇产"]},"robotphoenix intelligent technology co., ltd.":{"tracks":["ind_robot_automation"],"niche":"轻工业全品类并联工业机器人","aliases":["翼菲智能","翼菲科技","工业机器人","并联机器人","Scara"]},"shanghai sunmi technology co., ltd. - w":{"tracks":["smart_terminal_iot"],"niche":"商业物联网BIoT及智能POS","aliases":["商米科技","商用POS","BIoT","智能终端","同股不同权"]},"haid international holdings limited":{"tracks":["food_bev_agri"],"niche":"海大集团分拆海外水产畜禽饲料","aliases":["海大国际","海大集团","水产饲料","海外农牧"]},"jiwusiwei limited":{"tracks":["tea_catering"],"niche":"COMMUNE幻师连锁餐酒吧","aliases":["极物思维","COMMUNE","幻师","餐酒吧","连锁餐饮"]},"simcere zaiming pharmaceutical co., ltd.":{"tracks":["biotech_oncology"],"niche":"先声分拆肿瘤ADC与双抗平台","aliases":["先声再明","ADC","双抗","肿瘤免疫","先声药业"]},"hunan xizi health group co., ltd":{"tracks":["food_bev_agri"],"niche":"fiboo线上运动营养功能食品","aliases":["西子健康","fiboo","谷本日记","运动营养","功能食品"]},"lxj international holdings limited":{"tracks":["tea_catering"],"niche":"老乡鸡直营连锁中式快餐","aliases":["老乡鸡","中式快餐","连锁餐饮","加盟连锁"]},"sunny & sandy (hunan) group limited":{"tracks":["ip_toys_media_gaming"],"niche":"平价IP授权潮玩盲盒制造","aliases":["桑尼森迪","潮玩","谷子经济","IP盲盒","哪吒IP"]},"bioray biopharmaceutical co., ltd.":{"tracks":["biotech_oncology","pharma_specialty_tcm"],"niche":"自免肿瘤单抗ADC及核药平台","aliases":["博锐生物","ADC","单抗","生物类似药","核药","自免"]},"grandpa's farm international holdings limited":{"tracks":["food_bev_agri"],"niche":"高端婴童零辅食与健康食品","aliases":["爷爷的农场","婴童辅食","健康食品","母婴食品"]},"inmyshow digital technology (group) co., ltd.":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene"],"niche":"红人WEIQ · 灵感岛AIGC与数字人直播","aliases":["天下秀","Inmyshow","WEIQ","灵感岛","数字人直播","红人经济","红人营销","MCN"],"aiFacets":["ai_mkt_ecom","voice_avatar"]},"wanbang digital energy co., ltd.":{"tracks":["battery_ess","grid_aidc_power"],"niche":"星星充电系智能充电与微电网","aliases":["万帮数字能源","星星充电","充电桩","光储充","微电网"]},"eve energy co., ltd.":{"tracks":["battery_ess","consumer_elec_supply"],"niche":"消费、动力与储能锂电池","aliases":["亿纬锂能","动力电池","大储","大圆柱电池","锂原电池"]},"pinecone wisdom inc.":{"tracks":["travel_hotel_mobility"],"niche":"下沉市场共享电单车出行平台","aliases":["松果出行","共享电单车","共享出行","下沉出行"]},"guangdong asensing technology co., ltd.":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"车规级MEMS高精组合惯导IMU","aliases":["导远科技","Asensing","组合惯导","IMU","高精定位","高精度定位","MEMS","自动驾驶"]},"healife group co., ltd.":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"MedEvidence医学学术AI解决方案","aliases":["万怡医学","Healife","MedEvidence","MedAssistant","医学AI智能体","医学学术","医疗AI","医药数字化"],"aiFacets":["ai_med"]},"suplay inc.":{"tracks":["ip_toys_media_gaming"],"niche":"卡卡沃收藏卡牌与潮玩IP","aliases":["Suplay","卡卡沃","CCV","卡牌","谷子经济","潮玩"]},"xtool innovate limited":{"tracks":["precision_cnc_laser","smart_terminal_iot"],"niche":"桌面级激光雕刻机研发出海","aliases":["xTool","开物致知","激光雕刻机","消费级激光","跨境消费科技"]},"beijing roborock technology co., ltd.":{"tracks":["beauty_personal_home","humanoid_service_robot"],"niche":"扫地机及割草机器人研发制造","aliases":["石头科技","扫地机器人","割草机器人","洗地机","智能清洁"]},"coosea smart technology company limited":{"tracks":["smart_terminal_iot"],"niche":"出海智能手机与AI硬件ODM","aliases":["酷赛智能","手机ODM","智能硬件","AI终端"]},"hoosun technology group co., ltd.":{"tracks":["precision_cnc_laser","battery_materials"],"niche":"锂电正负极材料智能产线","aliases":["琥崧科技","锂电材料设备","流程工业产线","负极材料设备"]},"suzhou ecmax technology co., ltd. (formerly known as suzhou ecmax information te":{"tracks":["ecommerce_retail","ai_vertical_scene","digital_mkt_biz_svc"],"niche":"AI数智电商代运营与全球品牌管理","aliases":["极易科技","ecMAX","AI电商运营","跨境品牌管理","数字零售","电商代运营","丝路电商","品牌管理"],"aiFacets":["ai_mkt_ecom"]},"bluefocus intelligent communications group co., ltd.":{"tracks":["ai_vertical_scene","digital_mkt_biz_svc"],"niche":"BlueAI大模型驱动出海整合数字营销","aliases":["蓝色光标","BlueFocus","BlueAI","出海广告","短剧营销","AIGC营销","出海营销","AI营销"],"aiFacets":["ai_mkt_ecom","video_3d_aigc"]},"tojoy shared smart enterprise services co., ltd.":{"tracks":["digital_mkt_biz_svc"],"niche":"老板云企业资源共享服务平台","aliases":["天九企服","天九共享","天九老板云","企业服务"]},"eacon group co., ltd":{"tracks":["adas_lidar_driving","heavy_equip_aerospace"],"niche":"露天矿区无人驾驶运营服务","aliases":["易控智驾","EACON","露天矿无人驾驶","无人矿卡","TaaS","矿区无人驾驶","自动驾驶"],"aiFacets":["ai_industrial"]},"intsig information co., ltd.":{"tracks":["ai_enterprise_agent","enterprise_saas_ind_sw"],"niche":"扫描全能王 · 多模态OCR与Agent","aliases":["合合信息","IntSig","扫描全能王","启信宝","TextIn","多模态OCR","文档智能","OCR"],"aiFacets":["ent_agent"]},"youcare pharmaceutical group co., ltd.":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"心脑血管综合药企·布局小核酸","aliases":["悦康药业","心脑血管","小核酸","siRNA","综合药企"]},"yusys technologies co., ltd.":{"tracks":["cloud_data_cybersec","fin_fintech","ai_enterprise_agent"],"niche":"银行IT与星睿金融AI Agent","aliases":["宇信科技","Yusys","星睿智调","SSP智能平台","银行IT","金融AI","金融IT","银行科技"],"aiFacets":["ent_agent"]},"zhejiang meorient commerce & exhibition inc.":{"tracks":["digital_mkt_biz_svc"],"niche":"境外自办贸易会展运营服务","aliases":["米奥兰特","会展服务","出海展览","一带一路"]},"ringpai veterinary hospital management holdings co., ltd.":{"tracks":["med_service_digital"],"niche":"全国大型连锁宠物医疗医院集团","aliases":["瑞派宠物","宠物医院","宠物医疗","动物诊疗"]},"geneplus technology (shaoxing) co., limited":{"tracks":["medtech_ivd","ai_pharma_health","cxo_lifesci_ai"],"niche":"AI多组学肿瘤精准诊断与NGS平台","aliases":["吉因加","Geneplus","肿瘤NGS","多组学AI","精准医疗","NGS","基因测序","肿瘤早筛"],"aiFacets":["ai_med"]},"fortunetone technology co., ltd.":{"tracks":["adas_lidar_driving","enterprise_saas_ind_sw"],"niche":"卫星时空数字与车联网方案商","aliases":["福信富通","北斗定位","卫星时空","车联网"]},"gpixel changchun microelectronics inc.":{"tracks":["storage_mcu_soc","semi_fab_equip_mat"],"niche":"高性能CIS图像传感器芯片","aliases":["长光辰芯","CIS","图像传感器","机器视觉传感器","科学仪器芯片"]},"enn natural gas co., ltd.":{"tracks":["energy_utilities_env"],"niche":"天然气全产业链与综合能源","aliases":["新奥天然气","天然气","LNG","综合能源","公用事业"]},"guangdong marubi biotechnology co., ltd.":{"tracks":["beauty_personal_home"],"niche":"重组胶原蛋白抗衰护肤品","aliases":["丸美生物","丸美","恋火","重组胶原蛋白","国货美妆"]},"sainte nutritional inc.":{"tracks":["food_bev_agri"],"niche":"婴幼儿及全人群特医营养食品","aliases":["圣桐特医","特医食品","婴幼儿配方","营养健康"]},"unisplendour corporation limited":{"tracks":["pcb_server_hw","cloud_data_cybersec","ai_foundation_llm"],"niche":"新华三AI服务器·交换机与灵犀大模型","aliases":["紫光股份","新华三","H3C","AI服务器","800G交换机","LinSeer灵犀大模型","交换机","智算中心"],"aiFacets":["llm_infra"]},"pharmeyes cayman holding limited":{"tracks":["med_service_digital","enterprise_saas_ind_sw"],"niche":"医药渠道数字化与数据赋能平台","aliases":["倍通数智","医药数据","渠道数字化","医疗SaaS"]},"shenzhen sdmc technology co., ltd.":{"tracks":["smart_terminal_iot","ai_vertical_scene"],"niche":"AI Home智能终端与Cedar家庭智能体","aliases":["华曦达","SDMC","AI Home","Cedar智能体","Google TV终端","Google TV","智能终端","Wi-Fi路由"],"aiFacets":["voice_avatar"]},"sunking semiconductor co., limited":{"tracks":["analog_power_sensor"],"niche":"定制化MOSFET功率芯片","aliases":["尚鼎芯","MOSFET","功率半导体","电源管理"]},"beijing deepzero technology co., ltd.":{"tracks":["ai_vertical_scene","ai_enterprise_agent","digital_mkt_biz_svc"],"niche":"AlphaDesk决策AI营销智能体","aliases":["深演智能","DeepZero","AlphaDesk","AlphaData","Deep Agent","决策AI营销","营销智能体","决策AI"],"aiFacets":["ai_mkt_ecom","ent_agent"]},"huoli group holdings limited":{"tracks":["travel_hotel_mobility"],"niche":"航班管家与高铁管家出行平台","aliases":["活力集团","航班管家","高铁管家","OTA","大出行"]},"shenzhen ldrobot co., ltd":{"tracks":["humanoid_service_robot","analog_power_sensor"],"niche":"扫地与割草机dTOF激光雷达","aliases":["乐动机器人","LDRobot","机器人激光雷达","dTOF","SLAM","割草机器人","激光雷达","机器人视觉"]},"lung fung group holdings limited":{"tracks":["ecommerce_retail","beauty_personal_home"],"niche":"香港连锁药妆及美妆零售","aliases":["龙丰集团","香港药妆","连锁零售","美妆个护"]},"uisee technologies (beijing) co., ltd.":{"tracks":["adas_lidar_driving","ind_robot_automation"],"niche":"机场及厂区L4无人物流方案","aliases":["驭势科技","UISEE","U-Drive","机场无人驾驶","L4无人物流","L4无人驾驶","无人牵引车","自动驾驶"],"aiFacets":["ai_industrial"]},"ningbo haishangxian information technology co., ltd.":{"tracks":["ecommerce_retail","food_bev_agri"],"niche":"海洋渔业卫星通信与海鲜B2B","aliases":["海上鲜","海鲜B2B","海洋渔业","北斗通信"]},"soulgate inc.":{"tracks":["ai_vertical_scene","ip_toys_media_gaming"],"niche":"AI原生开放式情感社交与元宇宙平台","aliases":["Soul","Soulgate","任意门","Soul X大模型","AI陪伴社交","情绪价值","社交娱乐","AI社交"],"aiFacets":["ai_social_edu","voice_avatar"]},"shanghai top numerical control technology co., ltd.":{"tracks":["precision_cnc_laser","heavy_equip_aerospace"],"niche":"航空航天五轴数控机床母机","aliases":["拓璞数控","五轴机床","工业母机","航空航天装备","CNC"]},"xgd inc.":{"tracks":["smart_terminal_iot","fin_fintech"],"niche":"POS智能支付终端与跨境收单","aliases":["新国都","商用POS","跨境支付","收单终端"]},"terminus smart technology co., ltd. (formerly known as chongqing terminus smart":{"tracks":["ai_enterprise_agent","smart_terminal_iot","ai_foundation_llm"],"niche":"TacOS空间智能体与城市级AIoT算力","aliases":["特斯联","Terminus","TacOS","空间智能","AIoT智算","领域大模型","AIoT","智慧城市"],"aiFacets":["ai_industrial","ent_agent","llm_infra"]},"zhejiang zhongjian technology co., ltd.":{"tracks":["humanoid_service_robot","heavy_equip_aerospace"],"niche":"园林机械转型 · 四足机器狗与1X人形链","aliases":["中坚科技","Zhongjian","四足机器狗","1X Technologies","具身智能","割草机器人","四足机器人","园林机械"]},"mandi inc.":{"tracks":["pharma_specialty_tcm","beauty_personal_home"],"niche":"脱发米诺地尔与皮肤专科药","aliases":["蔓迪国际","蔓迪","米诺地尔","脱发治疗","皮肤用药"]},"genor biopharma holdings limited":{"tracks":["pharma_specialty_tcm","biotech_oncology"],"niche":"亿腾合并嘉和·抗感染肿瘤药企","aliases":["亿腾嘉和","嘉和生物","亿腾医药","抗感染","肿瘤药"]},"janbon materials co., ltd. (formerly known as janbon high tech co., ltd.)":{"tracks":["solar_wind_hydrogen","chem_new_materials"],"niche":"光伏导电银粉核心国产供应商","aliases":["建邦高科","建邦金属","光伏银粉","光伏银浆","TOPCon"]},"nanjing healthnice pharmaceutical technology co., ltd.":{"tracks":["cxo_lifesci_ai","pharma_specialty_tcm"],"niche":"改良型新药CXO+MAH研发平台","aliases":["海纳医药","CXO","改良型新药","MAH","仿创结合"]},"artificial intelligent interconnection technology co., ltd.":{"tracks":["ai_multimodal_aigc","adas_lidar_driving"],"niche":"高精度空间智能视觉与智慧交通","aliases":["智慧互通","AICT","爱泊车","AIPARK","空间智能","车路协同","智慧交通"],"aiFacets":["ai_industrial","video_3d_aigc"]},"novabridge biosciences - b":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"肿瘤双抗与眼科生物药18A平台","aliases":["新桥生物","天境生物","18A","Claudin18.2双抗","眼科双抗"]},"dermavon holdings limited":{"tracks":["pharma_specialty_tcm","beauty_personal_home"],"niche":"康哲分拆皮肤处方药及护肤平台","aliases":["德镁医药","康哲药业","皮肤药","功效护肤","实物分派"]},"sichuan teway food group co., ltd.":{"tracks":["food_bev_agri"],"niche":"好人家复合调味料与底料","aliases":["天味食品","好人家","复合调味料","火锅底料"]},"beijing hiducation technology corporation limited":{"tracks":["enterprise_saas_ind_sw"],"niche":"职业资格在线教育培训平台","aliases":["嗨学网","职业教育","数字教育","在线培训"]},"xiamen hithium energy storage technology co., ltd.":{"tracks":["battery_ess"],"niche":"大储与长时储能专精电芯","aliases":["海辰储能","大储","储能电芯","钠离子储能"]},"everdisplay optronics (shanghai) co., ltd.":{"tracks":["consumer_elec_supply"],"niche":"中大尺寸AMOLED显示面板","aliases":["和辉光电","AMOLED","OLED面板","平板显示","车载显示"]},"sharetronic data technology co., ltd.":{"tracks":["pcb_server_hw","cloud_data_cybersec","smart_terminal_iot"],"niche":"AI算力服务器租赁 · 存储与AIoT终端","aliases":["协创数据","Sharetronic","AI算力租赁","GPU服务器","企业级存储","AIoT","算力服务器","数据存储"],"aiFacets":["llm_infra"]},"jintan limited":{"tracks":["ip_toys_media_gaming","food_bev_agri"],"niche":"热门动漫IP趣玩零食潮玩食玩","aliases":["金添动漫","IP食玩","奥特曼","谷子经济","休闲零食"]},"yuwang bionutrition limited":{"tracks":["food_bev_agri","cxo_lifesci_ai"],"niche":"食品级精制鱼油CDMO研发","aliases":["禹王生物","精制鱼油","营养保健","Omega-3","膳食补充剂"]},"lakala payment co., ltd.":{"tracks":["fin_fintech"],"niche":"第三方数字支付与跨境收单","aliases":["拉卡拉","第三方支付","跨境支付","商户SaaS"]},"simco infrastructure private credit ofc":{"tracks":["fin_fintech"],"niche":"香港基础设施私募信贷基金OFC","aliases":["思卓私募信贷","OFC","私募信贷","基建基金"]},"baishan cloud holdings limited":{"tracks":["cloud_data_cybersec","ai_foundation_llm"],"niche":"全球边缘云安全与AI边缘推理调度","aliases":["白山云","Baishan Cloud","边缘云","AI推理","边缘CDN","出海算力","CDN","零信任安全"],"aiFacets":["llm_infra"]},"listed:02439":{"tracks":["chem_new_materials"],"niche":"生物可降解塑料制品制造商","aliases":["中宝新材","生物可降解","新材料","环保包装"]},"listed:02405":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene"],"niche":"出海数字营销与大模型API","aliases":["力盟科技","Powerwin","PowerTokens.ai","大模型聚合","跨境出海营销","出海营销","数字营销","跨境SaaS"],"aiFacets":["ai_mkt_ecom","llm_infra"]},"listed:09669":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"一体化HR SaaS与AI面试招聘智能体","aliases":["北森控股","Beisen","HR SaaS","AI面试","招聘智能体","HCM","人才管理"],"aiFacets":["ent_agent"]},"listed:06623":{"tracks":["fin_fintech"],"niche":"小微企业及零售信贷金融科技","aliases":["陆金所","金融科技","助贷","小微金融"]},"listed:02415":{"tracks":["med_service_digital","ai_pharma_health","digital_mkt_biz_svc"],"niche":"医生平台与梅斯小智医学科研大模型","aliases":["梅斯健康","MedSci","梅斯小智","DeepEvidence","医学大模型","药企数字营销","数字医疗","医药数字营销"],"aiFacets":["ai_med"]},"listed:06979":{"tracks":["food_bev_agri"],"niche":"港股酱香与兼香白酒核心标的","aliases":["珍酒李渡","白酒","酱香白酒","珍酒"]},"listed:02480":{"tracks":["biotech_metabolic_cgt"],"niche":"带状疱疹及传染病疫苗18A","aliases":["绿竹生物","18A","带状疱疹疫苗","LZ901","重组疫苗"]},"listed:02442":{"tracks":["property_construction"],"niche":"香港被动消防工程分包商","aliases":["怡俊集团","香港营造","消防工程","建筑工程"]},"listed:02486":{"tracks":["digital_mkt_biz_svc"],"niche":"快消行业线下现场营销服务商","aliases":["普乐师","商品营销","快消督导","线下营销"]},"listed:09689":{"tracks":["energy_utilities_env"],"niche":"华南成品油及燃料油贸易调和","aliases":["金泰丰","油品贸易","成品油","能源分销"]},"listed:02416":{"tracks":["digital_mkt_biz_svc","enterprise_saas_ind_sw"],"niche":"企业办公IT设备订阅服务","aliases":["易点云","设备订阅","IT租赁","企业服务"]},"listed:09930":{"tracks":["logistics_supply_chain","property_construction"],"niche":"高空作业车工程设备运营服务","aliases":["宏信建发","设备租赁","高空作业车","工程设备"]},"listed:02487":{"tracks":["biotech_metabolic_cgt","pharma_specialty_tcm"],"niche":"皮肤外用及防脱发创新药18A","aliases":["科笛集团","18A","皮肤药","脱发治疗","外用米诺地尔"]},"listed:00933":{"tracks":["gold_jewelry_apparel"],"niche":"Clarks鞋履及李宁系消费控股","aliases":["非凡领越","Clarks","堡狮龙","品牌鞋服","李宁系"]},"listed:09885":{"tracks":["med_service_digital","ecommerce_retail"],"niche":"院外医药B2B数字化电商","aliases":["药师帮","医药电商","医药B2B","基层医疗"]},"listed:02105":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"肿瘤与ActRII增肌减脂18A","aliases":["来凯医药","18A","LAE102","减重","ActRII","肿瘤"]},"listed:09860":{"tracks":["medtech_ivd"],"niche":"全国第三方独立医学检验ICL","aliases":["艾迪康","第三方检验","ICL","IVD","特检"]},"listed:02481":{"tracks":["energy_utilities_env"],"niche":"跨省清洁供热与智慧热网运营","aliases":["慧居科技","智慧供热","城市供暖","公用事业"]},"listed:06990":{"tracks":["biotech_oncology"],"niche":"TROP2 ADC肿瘤创新药","aliases":["科伦博泰","18A","ADC","芦康沙妥珠单抗","TROP2"]},"listed:03650":{"tracks":["gold_jewelry_apparel","ai_vertical_scene","smart_terminal_iot"],"niche":"Keepace.ai运动大模型与智能健身生态","aliases":["Keep","Keepace.ai","AI健身教练","运动大模型","超级AI会员","运动科技","居家健身","运动消费品"],"aiFacets":["ai_social_edu","ai_med"]},"listed:06683":{"tracks":["ip_toys_media_gaming","ecommerce_retail"],"niche":"文娱IP运营与魔胴新零售平台","aliases":["巨星传奇","周杰伦IP","IP运营","魔胴咖啡","潮玩文创"]},"listed:01284":{"tracks":["digital_mkt_biz_svc"],"niche":"香港新媒体整合广告营销服务","aliases":["新传企划","香港营销","数字媒体","整合营销"]},"listed:02271":{"tracks":["property_construction"],"niche":"长三角城市物业管理服务商","aliases":["众安智慧生活","物业管理","城市服务"]},"listed:01541":{"tracks":["biotech_oncology"],"niche":"CD47与VEGF双抗肿瘤18A","aliases":["宜明昂科","18A","CD47","VEGF双抗","IO","肿瘤免疫"]},"listed:02490":{"tracks":["logistics_supply_chain"],"niche":"跨境海运物流与船舶运营服务","aliases":["乐舱物流","跨境物流","集装箱航运","海运代理"]},"listed:02496":{"tracks":["biotech_oncology"],"niche":"肿瘤双特异性抗体创新药18A","aliases":["友芝友生物","18A","双抗","肿瘤免疫"]},"listed:09690":{"tracks":["ecommerce_retail","auto_cockpit_parts"],"niche":"O2O汽车养护与后市场服务","aliases":["途虎养车","汽车后市场","连锁汽修","O2O零售"]},"listed:06682":{"tracks":["ai_foundation_llm","ai_enterprise_agent"],"niche":"式说大模型与先知AI Agent决策平台","aliases":["第四范式","4Paradigm","式说大模型","先知AI平台","SageOS","AI Agent","决策AI","企业级AI"],"aiFacets":["llm_infra","ent_agent"]},"listed:09686":{"tracks":["med_service_digital"],"niche":"城市云医院与数字健康网络","aliases":["东软熙康","云医院","互联网医疗","智慧医疗"]},"listed:09890":{"tracks":["ip_toys_media_gaming","digital_mkt_biz_svc"],"niche":"贪玩游戏精确买量发行运营","aliases":["中旭未来","贪玩游戏","游戏发行","买量营销"]},"listed:09882":{"tracks":["heavy_equip_aerospace"],"niche":"矿山及工程机械回转支承部件","aliases":["永联丰","工程机械","矿山机械","机械零部件"]},"listed:01973":{"tracks":["fin_fintech"],"niche":"专注新消费赛道的私募股权投资","aliases":["天图投资","私募股权","VC/PE","消费投资"]},"listed:02501":{"tracks":["enterprise_saas_ind_sw","cloud_data_cybersec"],"niche":"广西高校及政务信息化方案商","aliases":["迈越科技","教育信息化","智慧校园","云桌面"]},"listed:02451":{"tracks":["ev_oem_vehicles"],"niche":"液冷电机电动两轮车整车","aliases":["绿源集团","电动两轮车","液冷电机","智能出行"]},"listed:09676":{"tracks":["food_bev_agri"],"niche":"厨房主食大米与玉米杂粮","aliases":["十月稻田","东北大米","杂粮主食","食品消费"]},"listed:01519":{"tracks":["logistics_supply_chain"],"niche":"东南亚及中国全球化快递网络","aliases":["极兔速递","快递物流","东南亚快递","跨境物流"]},"listed:02517":{"tracks":["tea_catering","ecommerce_retail"],"niche":"万店在家吃饭火锅烧烤食材连锁","aliases":["锅圈","火锅食材","连锁门店","社区餐饮零售"]},"listed:02429":{"tracks":["ecommerce_retail"],"niche":"智能无人自动售货机网络","aliases":["友宝在线","自动售货","无人零售","智能货柜"]},"listed:02473":{"tracks":["travel_hotel_mobility","fin_fintech"],"niche":"淘汽汽车融资租赁及车队零售","aliases":["喜相逢","汽车融资租赁","以租代购","汽车金融"]},"listed:02499":{"tracks":["logistics_supply_chain"],"niche":"全国B2B叉车场内物流设备租赁","aliases":["佛朗斯","叉车租赁","场内物流","设备运营"]},"listed:01111":{"tracks":["digital_mkt_biz_svc"],"niche":"品牌广告与全案整合营销商","aliases":["华视集团","品牌营销","广告代理","数字营销"]},"listed:02268":{"tracks":["cxo_lifesci_ai"],"niche":"ADC偶联药CRDMO外包服务","aliases":["药明合联","ADC CRDMO","CXO","生物偶联药","XDC"]},"listed:02520":{"tracks":["property_construction","energy_utilities_env"],"niche":"工业与新能源专业安装EPC","aliases":["山西安装","安装工程","新能源EPC","建筑工程"]},"listed:02483":{"tracks":["fin_fintech"],"niche":"香港遥距无抵押个人放贷科技","aliases":["K Cash","香港金融科技","消费信贷","数字放贷"]},"listed:02521":{"tracks":["property_construction"],"niche":"广深商业楼宇及公共环卫清洁","aliases":["升辉清洁","环卫清洁","物业保洁","城市服务"]},"listed:09663":{"tracks":["solar_wind_hydrogen"],"niche":"氢燃料电池电堆及动力系统","aliases":["国鸿氢能","氢燃料电池","氢能","电堆系统"]},"listed:02419":{"tracks":["food_bev_agri"],"niche":"西南生猪及黄羽鸡一体化养殖","aliases":["德康农牧","生猪养殖","农牧养殖","食品农业"]},"listed:01497":{"tracks":["food_bev_agri"],"niche":"即食燕窝及中式滋补食品","aliases":["燕之屋","燕窝","滋补营养品","消费食品"]},"listed:00666":{"tracks":["battery_ess"],"niche":"储能与动力磷酸铁锂电池","aliases":["瑞浦兰钧","储能电池","动力电池","问顶电池","青山系"]},"listed:02502":{"tracks":["chem_new_materials","solar_wind_hydrogen"],"niche":"氢化苯精细化工与清洁能源","aliases":["金源氢化","精细化工","氢能副产氢","LNG"]},"listed:01274":{"tracks":["adas_lidar_driving"],"niche":"乘用车高阶智驾域控Tier1","aliases":["知行科技","知行汽车","iMotion","iDC域控","行泊一体","ADAS","知行汽车科技","智能驾驶"]},"listed:02516":{"tracks":["logistics_supply_chain"],"niche":"跨境电商端到端直邮物流服务","aliases":["泛远国际","跨境物流","电商物流","国际货运"]},"listed:02511":{"tracks":["biotech_metabolic_cgt"],"niche":"MASH及代谢疾病小分子18A","aliases":["君圣泰医药","18A","MASH","NASH","代谢疾病","HTD1801"]},"listed:02489":{"tracks":["metals_mining"],"niche":"山东烟台黄金开采与金矿运营","aliases":["集海资源","黄金","金矿开采","有色矿业"]},"listed:06911":{"tracks":["tea_catering","food_bev_agri"],"niche":"原叶普洱茶品牌与经销连锁","aliases":["澜沧古茶","普洱茶","原叶茶","茶叶连锁"]},"listed:02149":{"tracks":["analog_power_sensor"],"niche":"工业级模拟芯片与图案晶圆商","aliases":["贝克微","模拟芯片","图案晶圆","电源管理","信号链"]},"listed:09880":{"tracks":["humanoid_service_robot"],"niche":"人形与工业具身机器人整机","aliases":["优必选","UBTECH","Walker S","人形机器人","具身智能","服务机器人","Walker"]},"listed:02498":{"tracks":["adas_lidar_driving","humanoid_service_robot"],"niche":"车载数字激光雷达与机器人视觉","aliases":["速腾聚创","RoboSense","M系列激光雷达","EMX","Active Camera","具身之眼","激光雷达","LiDAR"]},"listed:06959":{"tracks":["ecommerce_retail","auto_cockpit_parts"],"niche":"汽车质押车监控与经销商服务","aliases":["长久股份","汽车流通","质押车监管","汽车后市场"]},"listed:02453":{"tracks":["med_service_digital"],"niche":"质子治疗肿瘤医院医疗集团","aliases":["美中嘉和","肿瘤医院","质子治疗","民营医院"]},"listed:02503":{"tracks":["property_construction"],"niche":"深圳建筑总承包与市政施工商","aliases":["中深建业","建筑工程","总承包","市政施工"]},"listed:02477":{"tracks":["property_construction","cloud_data_cybersec"],"niche":"电信网络运维与通信工程服务","aliases":["经纬天地","通信工程","网络运维","ICT服务"]},"listed:02540":{"tracks":["digital_mkt_biz_svc"],"niche":"中国移动互联网信息流广告代理","aliases":["乐思集团","移动广告","数字营销","信息流广告"]},"listed:02535":{"tracks":["property_construction"],"niche":"香港公私营钢结构建筑工程","aliases":["泓基集团","钢结构","香港营造","建筑工程"]},"listed:02509":{"tracks":["biotech_metabolic_cgt"],"niche":"银屑病及哮喘自免抗体18A","aliases":["荃信生物","18A","自免","单抗","银屑病","特应性皮炎"]},"listed:09879":{"tracks":["chem_new_materials","food_bev_agri"],"niche":"国内特种钾肥及氯化钾生产商","aliases":["米高集团","钾肥","农化","复合肥"]},"listed:02536":{"tracks":["travel_hotel_mobility","ip_toys_media_gaming"],"niche":"中欧捷克奥地利博彩娱乐酒店","aliases":["百乐皇宫","博彩酒店","欧洲文旅","娱乐度假"]},"listed:02497":{"tracks":["food_bev_agri"],"niche":"山东设施农业盆栽蔬菜种植商","aliases":["富景中国","盆栽蔬菜","设施农业","农牧生鲜"]},"listed:02598":{"tracks":["fin_fintech"],"niche":"跨境数字支付与全球收单","aliases":["连连数字","跨境支付","全球收单","金融科技"]},"listed:02555":{"tracks":["tea_catering"],"niche":"鲜果奶茶万店现制茶饮品牌","aliases":["茶百道","现制茶饮","新茶饮","加盟连锁"]},"listed:02515":{"tracks":["property_construction"],"niche":"天津市政与石化工程建筑商","aliases":["天津建发","建筑工程","市政工程","工程施工"]},"listed:02438":{"tracks":["ai_multimodal_aigc","ai_foundation_llm"],"niche":"序列猴子大模型 · 魔音与奇妙元数字人","aliases":["出门问问","Mobvoi","序列猴子","魔音工坊","奇妙元","TicNote","数字人","AIGC配音"],"aiFacets":["voice_avatar","video_3d_aigc","llm_infra"]},"listed:02556":{"tracks":["ai_vertical_scene","enterprise_saas_ind_sw","digital_mkt_biz_svc"],"niche":"Tforce营销大模型与智能体中台","aliases":["迈富时","Marketingforce","珍岛集团","AI-Agentforce","Tforce大模型","营销SaaS","AI SaaS","T云"],"aiFacets":["ai_mkt_ecom","ent_agent"]},"listed:02529":{"tracks":["property_construction"],"niche":"长沙国资城市运营与物管服务","aliases":["泓盈城市服务","城市运营","物业管理","国资物管"]},"listed:02898":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"抗体细胞因子肿瘤免疫18A","aliases":["盛禾生物","18A","抗体细胞因子","肿瘤免疫","IO"]},"listed:00917":{"tracks":["digital_mkt_biz_svc","ai_vertical_scene","smart_terminal_iot"],"niche":"全感物理AI智能体终端交互营销","aliases":["趣致集团","Qunabox","趣拿","物理AI营销","AI数字人导购","互动终端","智能终端营销","互动营销"],"aiFacets":["ai_mkt_ecom","voice_avatar"]},"listed:02505":{"tracks":["logistics_supply_chain"],"niche":"大件跨境电商海外仓供应链","aliases":["EDA集团","海外仓","跨境物流","大件电商物流"]},"listed:02443":{"tracks":["ecommerce_retail","travel_hotel_mobility"],"niche":"全国B2B二手车拍卖交易平台","aliases":["汽车街","二手车拍卖","汽车流通","B2B平台"]},"listed:02550":{"tracks":["ip_toys_media_gaming","ai_vertical_scene","digital_mkt_biz_svc"],"niche":"六层AI推荐引擎与AIGC数字阅读营销","aliases":["宜搜科技","Easou","AI推荐引擎","AIGC数字阅读","AI营销","数字阅读","网文","AI推荐"],"aiFacets":["ai_mkt_ecom"]},"listed:02522":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"医学影像连锁与影禾医脉大模型","aliases":["一脉阳光","影禾医脉","影像AI大模型","第三方医学影像","小君医生","医学影像","医疗服务","影像AI"],"aiFacets":["ai_med"]},"listed:02228":{"tracks":["ai_pharma_health","cxo_lifesci_ai"],"niche":"量子物理+AI制药(AIDD)与自动化实验室","aliases":["晶泰科技","QuantumPharm","XtalPi","AI制药","AIDD","晶型预测","自动化实验室","18C"],"aiFacets":["ai_drug"]},"listed:02512":{"tracks":["cloud_data_cybersec","ai_foundation_llm"],"niche":"灵境云边缘计算与EdgeAIoT算力调度","aliases":["云工场","Cloud Factory","灵境云","边缘云","EdgeAIoT","IDC算力","IDC","算力租赁"],"aiFacets":["llm_infra"]},"listed:02881":{"tracks":["chem_new_materials"],"niche":"苯甲酸系精细化工产品制造","aliases":["精细化工","苯甲酸","防腐剂","化工新材料","食品添加剂"]},"listed:02559":{"tracks":["travel_hotel_mobility"],"niche":"顺风车与智慧出租车出行平台","aliases":["顺风车","共享出行","网约车","嘀嗒","智慧交通"]},"listed:06181":{"tracks":["gold_jewelry_apparel"],"niche":"古法黄金高端珠宝连锁","aliases":["古法黄金","黄金珠宝","高端消费","老铺黄金","足金饰品"]},"listed:02479":{"tracks":["cloud_data_cybersec"],"niche":"API数据流通与数据要素平台","aliases":["API数据","聚合数据","数据要素","大数据","数据服务"]},"listed:01354":{"tracks":["property_construction"],"niche":"陕西国资城市服务与物业管理","aliases":["物业管理","城市运营","国资物管","经发物业"]},"listed:02545":{"tracks":["property_construction","cloud_data_cybersec"],"niche":"通信网络基础设施工程与运维","aliases":["通信工程","新基建","5G基站","智能化工程","中赣通信"]},"listed:06657":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"AI Native票财税大模型与企信智能体","aliases":["百望股份","百望云","票财税大模型","AI Native","企业智能体","电子发票","财税SaaS","企业Agent"],"aiFacets":["ent_agent"]},"listed:06086":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"杏石医疗大模型与H2H线上慢病管理","aliases":["方舟云康","方舟健客","杏石大模型","AI+H2H","慢病管理","互联网医疗","AI医疗","医药电商"],"aiFacets":["ai_med"]},"listed:09680":{"tracks":["travel_hotel_mobility","adas_lidar_driving"],"niche":"大湾区网约车与Robotaxi平台","aliases":["网约车","Robotaxi","共享出行","自动驾驶","广汽系"]},"listed:01334":{"tracks":["energy_utilities_env","heavy_equip_aerospace"],"niche":"石化炼化硫回收与环保装备","aliases":["石化装备","硫回收","环保设备","催化裂化","VOCs治理"]},"listed:02495":{"tracks":["ai_foundation_llm","ai_enterprise_agent"],"niche":"可信智能体与企业级交互式语音AI","aliases":["声通科技","Voicecomm","Trusted Agents","交互式AI","企业语音AI","对话智能","语音AI","企业Agent"],"aiFacets":["voice_avatar","ent_agent"]},"listed:02507":{"tracks":["heavy_equip_aerospace"],"niche":"私人通航飞机研发制造","aliases":["通航飞机","低空经济","公务机","航空制造","西锐"]},"listed:02531":{"tracks":["enterprise_saas_ind_sw","auto_cockpit_parts"],"niche":"汽车后市场智能硬件与车联网","aliases":["车联网","汽车SaaS","4S店数字化","智能车载","广联科技"]},"listed:01471":{"tracks":["fin_fintech"],"niche":"海尔系数字化保险经纪平台","aliases":["保险代理","保险科技","金融科技","海尔系","众淼控股"]},"listed:02533":{"tracks":["adas_lidar_driving","ai_compute_chips"],"niche":"车规级华山/武当跨域智驾SoC芯片(18C)","aliases":["黑芝麻智能","Black Sesame","华山A1000","武当C1200","车规AI芯片","舱驾一体","智驾芯片","车规级SoC"]},"listed:02410":{"tracks":["biotech_oncology"],"niche":"EGFR三代及CDK4/6肿瘤18A","aliases":["18A","肿瘤","小分子靶向","EGFR-TKI","NSCLC","同源康"]},"listed:00300":{"tracks":["beauty_personal_home","ind_robot_automation","grid_aidc_power"],"niche":"白色家电与暖通空调 · 库卡","aliases":["大家电","白电","库卡","KUKA","工业机器人","数据中心液冷"]},"listed:02549":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"跨境出海DTC厨具炊具品牌","aliases":["厨具","炊具","跨境电商","DTC出海","卡罗特"]},"listed:02576":{"tracks":["ai_pharma_health","cxo_lifesci_ai","enterprise_saas_ind_sw"],"niche":"Wiz临床AI大模型与药物试验智能体","aliases":["太美医疗","TrialOS","Wiz文思大模型","临床AI智能体","iPV","临床SaaS","医药研发数字化","CRO"],"aiFacets":["ai_drug","ent_agent"]},"listed:09639":{"tracks":["property_construction"],"niche":"香港土木工程建造与机电营造","aliases":["香港营造","建筑工程","土木工程","机电工程","公营基建"]},"listed:02567":{"tracks":["cloud_data_cybersec","ai_foundation_llm","ai_multimodal_aigc"],"niche":"音视频云PaaS · 灵矽多模态AI推理","aliases":["七牛智能","七牛云","Qiniu","灵矽AI","音视频云","MaaS推理","云计算","MaaS"],"aiFacets":["llm_infra","video_3d_aigc"]},"listed:02460":{"tracks":["food_bev_agri"],"niche":"包装饮用水(怡宝)与软饮","aliases":["包装饮用水","怡宝","软饮料","食品饮料","华润饮料"]},"listed:09660":{"tracks":["adas_lidar_driving","ai_compute_chips"],"niche":"征程智驾芯片与端到端NOA","aliases":["地平线","Horizon Robotics","征程6","HSD","BPU","端到端智驾","智驾芯片","征程芯片"]},"listed:02465":{"tracks":["battery_materials"],"niche":"磷酸铁锂正极材料与环保车品","aliases":["磷酸铁锂","正极材料","锂电材料","LFP","龙蟠科技"]},"listed:02562":{"tracks":["ai_vertical_scene","ecommerce_retail","enterprise_saas_ind_sw"],"niche":"Geene 2.0多模型AI电商与东南亚商务","aliases":["狮腾控股","Synagistics","Geene 2.0","AI数字商务","东南亚D2C","De-SPAC","东南亚电商","电商代运营"],"aiFacets":["ai_mkt_ecom","ent_agent"]},"listed:02563":{"tracks":["biotech_oncology"],"niche":"埃博霉素微管稳定剂肿瘤18A","aliases":["18A","肿瘤","优替德隆","乳腺癌","微管稳定剂","华昊中天"]},"listed:02510":{"tracks":["logistics_supply_chain"],"niche":"亚太区域集装箱班轮航运商","aliases":["集装箱航运","海运","跨境物流","亚太航线","德翔海运"]},"listed:02551":{"tracks":["auto_cockpit_parts","consumer_elec_supply"],"niche":"吉利系智能车载LED与新型显示","aliases":["车灯","车载LED","Mini LED","吉利系","汽车电子","晶科电子"]},"listed:02519":{"tracks":["ecommerce_retail","logistics_supply_chain"],"niche":"欧美家居跨境电商与大件物流","aliases":["跨境电商","家居出海","大件物流","海外仓","傲基"]},"listed:02582":{"tracks":["solar_wind_hydrogen"],"niche":"车载供氢系统与加氢站装备","aliases":["氢能","储氢","加氢站","绿氢","国富氢能"]},"listed:06936":{"tracks":["logistics_supply_chain"],"niche":"综合物流与快递网络","aliases":["快递","综合物流","跨境物流","供应链","顺丰"]},"listed:02566":{"tracks":["biotech_metabolic_cgt","pharma_specialty_tcm"],"niche":"GLP-1生物类似药与骨科蛋白","aliases":["GLP-1","司美格鲁肽","减重","生物类似药","九源基因"]},"listed:02585":{"tracks":["gold_jewelry_apparel"],"niche":"下沉市场纯金首饰珠宝品牌","aliases":["黄金珠宝","足金饰品","加盟连锁","婚庆黄金","梦金园"]},"listed:02586":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"AI优品/定价智能体与零售数字化OS","aliases":["多点数智","Dmall","Dmall OS","AI零售智能体","AI定价","零售SaaS","零售数字化","SaaS"],"aiFacets":["ent_agent"]},"listed:02570":{"tracks":["solar_wind_hydrogen"],"niche":"氢燃料电池系统与绿氢电解槽","aliases":["燃料电池","氢能","电解槽","绿氢","重塑能源"]},"listed:01318":{"tracks":["beauty_personal_home"],"niche":"高端国货彩妆与护肤品牌","aliases":["国货美妆","彩妆","高端护肤","毛戈平","化妆品"]},"listed:02593":{"tracks":["food_bev_agri"],"niche":"香港本土膳食营养保健品品牌","aliases":["营养保健","保健品","免疫健康","香港消费","草姬"]},"listed:00999":{"tracks":["tea_catering"],"niche":"大众直营新徽菜连锁餐饮","aliases":["连锁餐饮","大众中餐","徽菜","直营餐饮","小菜园"]},"listed:02432":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"协作机械臂与具身人形Atom","aliases":["越疆","Dobot","协作机器人","Dobot Atom","具身智能","人形机器人","工业机器人"]},"listed:02431":{"tracks":["adas_lidar_driving","auto_cockpit_parts"],"niche":"量产智驾iPilot与座舱DMS","aliases":["佑驾创新","Minieye","iPilot","DMS座舱","L2+智驾","L4小巴","高阶智驾","ADAS"]},"listed:02587":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"医疗AI数字员工与全周期健康管理","aliases":["健康之路","HealthyWay","医疗AI数字员工","AI医助","互联网医疗","数字医疗","在线问诊","健康管理"],"aiFacets":["ai_med"]},"listed:02577":{"tracks":["analog_power_sensor","grid_aidc_power"],"niche":"硅基氮化镓GaN功率芯片IDM","aliases":["英诺赛科","InnoScience","氮化镓","GaN","800V AIDC电源","英伟达GaN","功率半导体","800VDC"]},"listed:02506":{"tracks":["ai_pharma_health","med_service_digital"],"niche":"星火医疗大模型与智医助理","aliases":["讯飞医疗","星火医疗大模型","智医助理","AI辅诊","医学大模型","AI医疗","医疗大模型","互联网医疗"],"aiFacets":["ai_med"]},"listed:06681":{"tracks":["ai_pharma_health","medtech_ivd"],"niche":"认知障碍AI数字疗法(DTx)","aliases":["脑动极光","BrainAurora","AI数字疗法","DTx","脑科学","认知障碍","18A","数字疗法"],"aiFacets":["ai_med"]},"listed:02560":{"tracks":["property_construction","chem_new_materials"],"niche":"水泥与混凝土外加剂化工","aliases":["水泥外加剂","混凝土外加剂","建筑材料","海螺材料","聚醚单体"]},"listed:02613":{"tracks":["energy_utilities_env","heavy_equip_aerospace"],"niche":"船舶脱硫系统与海工环保装备","aliases":["船舶环保","脱硫系统","海工装备","节能减排","汇舸环保"]},"listed:00325":{"tracks":["ip_toys_media_gaming"],"niche":"拼搭角色类潮玩积木品牌","aliases":["潮玩","谷子经济","拼搭玩具","IP衍生品","布鲁可"]},"listed:02530":{"tracks":["food_bev_agri"],"niche":"高端母婴藻油DHA营养食品","aliases":["母婴营养","DHA","营养保健","益生菌","纽曼思"]},"listed:00805":{"tracks":["ev_oem_vehicles"],"niche":"澳新欧美房车制造与出口商","aliases":["房车","拖挂房车","新能源房车","整车","新吉奥"]},"listed:02596":{"tracks":["fin_fintech"],"niche":"四川宜宾产业特色城市商业银行","aliases":["银行","城商行","五粮液系","区域金融","宜宾商行"]},"listed:02571":{"tracks":["adas_lidar_driving","enterprise_saas_ind_sw"],"niche":"Sim Pro智驾AI仿真测试验证","aliases":["赛目科技","Saimo","Sim Pro","自动驾驶仿真","合成场景","ICV测试","仿真测试","自动驾驶"],"aiFacets":["ai_industrial"]},"listed:01364":{"tracks":["tea_catering"],"niche":"下沉大众现制茶饮连锁","aliases":["现制茶饮","新茶饮","加盟连锁","冷链配送","古茗"]},"listed:09893":{"tracks":["metals_mining"],"niche":"民用爆破与海外金铜矿山一体","aliases":["民爆","矿业","金矿","铜矿","比优集团"]},"listed:02097":{"tracks":["tea_catering"],"niche":"现制茶饮与冰淇淋连锁","aliases":["现制茶饮","新茶饮","蜜雪冰城","雪王","出海连锁"]},"listed:06676":{"tracks":["ecommerce_retail","logistics_supply_chain"],"niche":"钢铁产业互联网B2B交易平台","aliases":["B2B电商","钢铁电商","产业互联网","De-SPAC","找钢网"]},"listed:06693":{"tracks":["metals_mining"],"niche":"国际化纯黄金开采矿企","aliases":["黄金","金矿","有色金属","海外矿山","赤峰黄金"]},"listed:02561":{"tracks":["biotech_metabolic_cgt"],"niche":"长效生长激素与罕见病18A","aliases":["18A","内分泌","生长激素","长效制剂","维昇药业"]},"listed:02610":{"tracks":["metals_mining"],"niche":"印尼氧化铝冶炼与生产","aliases":["氧化铝","电解铝","有色金属","印尼基地","南山铝业国际"]},"listed:02569":{"tracks":["beauty_personal_home"],"niche":"出海欧亚市场婴童个护用品","aliases":["卫生用品","纸尿裤","母婴个护","海外ODM","舒宝国际"]},"listed:02625":{"tracks":["ecommerce_retail"],"niche":"苏中地区连锁商超与便利店","aliases":["连锁超市","便利店","生鲜零售","区域零售","宏信超市"]},"listed:03677":{"tracks":["battery_ess"],"niche":"新能源乘用车及储能动力电池","aliases":["动力电池","储能","锂电池","正力新能","PHEV电池"]},"listed:09606":{"tracks":["biotech_oncology"],"niche":"出海ADC创新药研发平台(18A)","aliases":["18A","ADC","HER2 ADC","B7-H3","BioNTech合作","映恩生物"]},"listed:01333":{"tracks":["heavy_equip_aerospace","adas_lidar_driving","ev_oem_vehicles"],"niche":"电动工程机械与无人驾驶矿卡","aliases":["电动工程机械","无人驾驶矿卡","新能源重卡","零碳矿山","博雷顿"],"aiFacets":["ai_industrial"]},"listed:02589":{"tracks":["tea_catering"],"niche":"北方及下沉现制茶饮连锁品牌","aliases":["现制茶饮","新茶饮","加盟连锁","沪上阿姨","轻果茶"]},"listed:02865":{"tracks":["solar_wind_hydrogen"],"niche":"N型TOPCon光伏电池片","aliases":["光伏","TOPCon","光伏电池","N型电池","钧达股份"]},"listed:06831":{"tracks":["tea_catering"],"niche":"直营融合风味休闲中餐连锁","aliases":["连锁餐饮","休闲中餐","直营餐厅","绿茶集团","大众餐饮"]},"listed:03750":{"tracks":["battery_ess"],"niche":"动力与储能电池","aliases":["动力电池","储能","固态电池","麒麟电池","神行电池","宁德时代"]},"listed:02629":{"tracks":["medtech_ivd"],"niche":"miRNA胃癌早筛分子诊断18A","aliases":["早筛","IVD","分子诊断","miRNA","18A","Mirxes"]},"listed:01276":{"tracks":["pharma_specialty_tcm","biotech_oncology"],"niche":"创新药与综合制药","aliases":["Big Pharma","创新药","ADC","肿瘤","GLP-1","恒瑞医药"]},"listed:02565":{"tracks":["biotech_metabolic_cgt"],"niche":"长效GLP-1与减重代谢18A","aliases":["18A","GLP-1","减重","代谢","MASH","派格生物"]},"listed:02603":{"tracks":["ecommerce_retail","ai_vertical_scene","digital_mkt_biz_svc"],"niche":"Giikin AI+跨境社交电商与快消包装","aliases":["吉宏股份","Giikin AI","跨境社交电商","AI选品投放","TikTok电商","跨境电商","AI营销","快消包装"],"aiFacets":["ai_mkt_ecom"]},"listed:02621":{"tracks":["fin_fintech"],"niche":"人身险数字化中介保险科技","aliases":["保险科技","保险中介","小雨伞","金融科技","手回集团"]},"listed:02605":{"tracks":["travel_hotel_mobility","cloud_data_cybersec"],"niche":"车来了实时公交大数据平台","aliases":["公交数据","车来了","智慧交通","出行平台","MetaLight"]},"listed:02573":{"tracks":["food_bev_agri","chem_new_materials"],"niche":"三氯蔗糖代糖与甘氨酸制造","aliases":["三氯蔗糖","食品添加剂","代糖","甘氨酸","新琪安"]},"listed:09881":{"tracks":["smart_terminal_iot"],"niche":"商用AIDC票据打印与POS终端","aliases":["商用POS","热敏打印机","AIDC","自动识别","容大合众"]},"listed:03288":{"tracks":["food_bev_agri"],"niche":"基础及复合调味品","aliases":["调味品","酱油","蚝油","复合调味料","海天味业"]},"listed:02609":{"tracks":["med_service_digital"],"niche":"肿瘤早筛治疗民营专科医院","aliases":["肿瘤医院","民营医院","医疗服务","连锁专科","佰泽医疗"]},"listed:02617":{"tracks":["biotech_oncology"],"niche":"FGFR肿瘤小分子靶向18A","aliases":["18A","肿瘤","小分子靶向","FGFR","替恩戈替尼","药捷安康"]},"listed:02050":{"tracks":["auto_cockpit_parts","humanoid_service_robot","beauty_personal_home"],"niche":"热管理零部件与人形机电执行器","aliases":["三花智控","Sanhua","人形机器人执行器","T链执行器","汽车热管理","仿生关节","热管理","人形机器人"]},"listed:02643":{"tracks":["travel_hotel_mobility","adas_lidar_driving"],"niche":"吉利系共享网约车与Robotaxi","aliases":["网约车","共享出行","Robotaxi","吉利系","曹操出行"]},"listed:02619":{"tracks":["beauty_personal_home"],"niche":"厨房与生活小家电出口ODM","aliases":["小家电","厨房家电","ODM","家居电器","香江电器"]},"listed:06883":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"大中华高端香水品牌管理","aliases":["香水","美妆","品牌管理","香氛分销","颖通控股"]},"listed:02508":{"tracks":["med_service_digital","beauty_personal_home"],"niche":"高端连锁月子中心服务","aliases":["月子中心","产后护理","高端服务","圣贝拉","大健康"]},"listed:06168":{"tracks":["gold_jewelry_apparel"],"niche":"轻资产加盟黄金珠宝连锁","aliases":["黄金珠宝","加盟连锁","婚庆首饰","周六福","时尚珠宝"]},"listed:06603":{"tracks":["food_bev_agri"],"niche":"泰国天然椰子水品牌(IF)","aliases":["椰子水","植物基饮品","IF椰子水","食品饮料","IFBH"]},"listed:03880":{"tracks":["cxo_lifesci_ai"],"niche":"GLP-1多肽与寡核苷酸CRDMO","aliases":["CRDMO","多肽","GLP-1","CXO","TIDES","泰德医药"]},"listed:09678":{"tracks":["ai_foundation_llm","ai_pharma_health","ai_enterprise_agent"],"niche":"山海大模型 · 医疗病历与语音交互AI","aliases":["云知声","Unisound","山海大模型","山海知医","AI病历","语音大模型","AGI","大模型"],"aiFacets":["llm_infra","voice_avatar","ai_med"]},"listed:02592":{"tracks":["biotech_metabolic_cgt"],"niche":"眼科翼状胬肉与近视滴眼液18A","aliases":["18A","眼科","滴眼液","翼状胬肉","近视防控","拨康视云"]},"listed:02648":{"tracks":["food_bev_agri"],"niche":"速冻火锅料与预制菜","aliases":["速冻食品","火锅料","预制菜","食品饮料","安井食品"]},"listed:01828":{"tracks":["fin_fintech"],"niche":"盈科系泛亚太区人寿保险集团","aliases":["人寿保险","香港保险","东南亚金融","盈科系","富卫集团"]},"listed:02590":{"tracks":["ind_robot_automation"],"niche":"仓储物流AMR移动机器人","aliases":["极智嘉","Geekplus","Geek+","仓储机器人","AMR","智能物流","AGV"]},"listed:02597":{"tracks":["cloud_data_cybersec","enterprise_saas_ind_sw","ai_enterprise_agent"],"niche":"全栈云通信CPaaS · AI语音客服与算力","aliases":["讯众通信","CPaaS","AI语音客服","智算调度","云通信","AI客服","企业服务"],"aiFacets":["voice_avatar","ent_agent"]},"listed:01304":{"tracks":["analog_power_sensor","humanoid_service_robot"],"niche":"电机驱动IC · 机器人关节控制","aliases":["电机驱动","BLDC","人形机器人","MCU","峰岹科技"]},"listed:06613":{"tracks":["consumer_elec_supply","humanoid_service_robot","auto_cockpit_parts"],"niche":"消费电子精密结构件与整机组装","aliases":["蓝思科技","Lens","苹果产业链","AI眼镜","人形机器人整机","智元/灵犀组装","盖板玻璃","人形机器人"]},"listed:02651":{"tracks":["med_service_digital"],"niche":"华中直营连锁口腔医疗服务商","aliases":["口腔连锁","齿科服务","民营医院","医疗服务","大众口腔"]},"listed:09887":{"tracks":["biotech_oncology"],"niche":"PD-L1双抗与TCE肿瘤18A","aliases":["18A","双抗","TCE","肿瘤","IO","维立志博"]},"listed:06887":{"tracks":["pharma_specialty_tcm","biotech_metabolic_cgt"],"niche":"抗流感可威 · GLP-1与慢病转型","aliases":["Big Pharma","奥司他韦","可威","GLP-1","东阳光药"]},"listed:02627":{"tracks":["biotech_metabolic_cgt"],"niche":"四价流感亚单位与带疱疫苗18A","aliases":["18A","疫苗","流感疫苗","带状疱疹","RSV疫苗","中慧元通"]},"listed:02591":{"tracks":["biotech_metabolic_cgt"],"niche":"超长效GLP-1减重降糖18A","aliases":["18A","GLP-1","减重","糖尿病","MASH","银诺医药"]},"listed:02631":{"tracks":["analog_power_sensor","semi_fab_equip_mat","consumer_elec_supply"],"niche":"碳化硅SiC衬底 · AR光波导布局","aliases":["碳化硅","SiC衬底","AR光波导","AI眼镜","天岳先进"]},"listed:06960":{"tracks":["battery_ess","grid_aidc_power"],"niche":"AIDC智算与通信备电储能","aliases":["双登集团","Shuangdeng","AIDC储能","数据中心备电","BBU电源","数据中心电池","通信储能","液冷储能"]},"listed:03858":{"tracks":["metals_mining"],"niche":"哈萨克斯坦巴库塔世界级钨矿","aliases":["钨矿","有色金属","中亚矿产","江铜参股","佳鑫国际"]},"listed:02580":{"tracks":["beauty_personal_home"],"niche":"家用及商用空调制造品牌","aliases":["空调","大家电","白电","海外ODM","奥克斯"]},"listed:02543":{"tracks":["ev_oem_vehicles","gold_jewelry_apparel"],"niche":"折叠自行车与电助力整车","aliases":["折叠自行车","E-bike","DAHON","大行科工","绿色出行"]},"listed:02525":{"tracks":["adas_lidar_driving"],"niche":"车载ADAS与Robotaxi激光雷达","aliases":["禾赛科技","Hesai","AT128","ATX","激光雷达","LiDAR","自动驾驶","Robotaxi"]},"listed:02656":{"tracks":["med_service_digital","ai_pharma_health"],"niche":"160AI医院智能体与数字医疗平台","aliases":["健康160","160AI医院","医疗AI Agent","AI导诊","医院数字化","互联网医疗","医药电商","数字医疗"],"aiFacets":["ai_med"]},"listed:02595":{"tracks":["biotech_oncology"],"niche":"KRAS肿瘤靶向小分子18A","aliases":["18A","KRAS","肿瘤","小分子靶向","氟泽雷塞","劲方医药"]},"listed:06090":{"tracks":["beauty_personal_home"],"niche":"BeBeBus高端母婴推车与耐用品","aliases":["母婴推车","BeBeBus","安全座椅","母婴消费","不同集团"]},"listed:09973":{"tracks":["ev_oem_vehicles"],"niche":"乘用车整车制造与海外出口","aliases":["整车","乘用车","汽车出海","新能源汽车","奇瑞汽车"]},"listed:02889":{"tracks":["auto_cockpit_parts","adas_lidar_driving"],"niche":"软硬芯云一体智能座舱域控","aliases":["博泰车联网","PATEO","擎AI","智能座舱域控","车联网OS","智能座舱","车联网","域控制器"]},"listed:02583":{"tracks":["gold_jewelry_apparel"],"niche":"足金贵金属腕表设计制造","aliases":["黄金腕表","足金手表","黄金珠宝","贵金属","西普尼"]},"listed:02259":{"tracks":["metals_mining"],"niche":"紫金矿业分拆境外黄金矿业平台","aliases":["黄金","金矿","紫金系","海外金矿","紫金黄金国际"]},"listed:02652":{"tracks":["pharma_specialty_tcm"],"niche":"呼吸系统复杂吸入制剂","aliases":["吸入制剂","呼吸药物","复杂制剂","仿创结合","长风药业"]},"listed:02650":{"tracks":["battery_ess","grid_aidc_power"],"niche":"家用EV充电桩与智慧充电网络","aliases":["充电桩","家庭充电","充电机器人","数字能源","挚达科技"]},"listed:02575":{"tracks":["biotech_oncology","biotech_metabolic_cgt"],"niche":"四环系消化/乳腺癌/ADC 18A","aliases":["18A","肿瘤","ADC","CDK4/6","NASH","轩竹生物"]},"listed:02670":{"tracks":["humanoid_service_robot"],"niche":"酒店楼宇商用服务配送机器人","aliases":["云迹科技","Yunji","酒店机器人","商用服务机器人","HDOS智能体","服务机器人","商用机器人","酒店配送"]},"listed:02637":{"tracks":["pharma_specialty_tcm","biotech_oncology"],"niche":"商业化呼吸消化药与肿瘤创新","aliases":["综合药企","仿创结合","肿瘤","呼吸系统","海西新药"]},"listed:06687":{"tracks":["enterprise_saas_ind_sw","ai_enterprise_agent","ecommerce_retail"],"niche":"电商ERP SaaS与水宝AI","aliases":["聚水潭","JST","水宝智能体","电商ERP","跨境ERP","SaaS","电商SaaS","ERP"],"aiFacets":["ent_agent","ai_mkt_ecom"]},"listed:00638":{"tracks":["smart_terminal_iot","humanoid_service_robot"],"niche":"无线通信模组与端侧AI算力","aliases":["物联网模组","无线模组","端侧AI","具身智能","广和通"]},"listed:06980":{"tracks":["tea_catering","food_bev_agri"],"niche":"原叶茶与高端礼茶连锁零售","aliases":["八马茶业","原叶茶","加盟连锁","高端礼品茶","茶馆"]},"listed:06166":{"tracks":["optical_comm","smart_terminal_iot"],"niche":"800G/1.6T光模块与高速宽带接入","aliases":["剑桥科技","CIG","800G光模块","LPO","硅光模块","数通光互连","光模块","800G"]},"listed:01384":{"tracks":["ai_foundation_llm","ai_enterprise_agent"],"niche":"Deepexi大模型OS与数据平台","aliases":["滴普科技","Deepexi","FastData","FastAGI","DeepWorks","企业大模型","AI Agent","大模型"],"aiFacets":["llm_infra","ent_agent"]},"listed:06031":{"tracks":["heavy_equip_aerospace"],"niche":"工程机械挖机与电动化设备","aliases":["工程机械","挖掘机","重工","出海设备","三一重工"]},"listed:02718":{"tracks":["ai_enterprise_agent","ai_vertical_scene","digital_mkt_biz_svc"],"niche":"企业级数据决策与营销AI","aliases":["明略科技","Mininglamp","营销智能","知识图谱","企业Agent","秒针系统","营销AI","大模型"],"aiFacets":["ent_agent","ai_mkt_ecom"]},"listed:09876":{"tracks":["food_bev_agri"],"niche":"香港冷冻海产进口加工及批发商","aliases":["冷冻海产","食品贸易","香港消费","水产供应链","大洋环球"]},"listed:09927":{"tracks":["ev_oem_vehicles"],"niche":"华为鸿蒙智行问界豪华新能源车","aliases":["新能源汽车","问界","华为智选车","增程","赛力斯"]},"listed:00699":{"tracks":["auto_cockpit_parts","adas_lidar_driving","humanoid_service_robot"],"niche":"汽车安全智能座舱 · 具身拓展","aliases":["汽车安全","智能座舱","域控","人形机器人","均胜电子"]},"listed:02026":{"tracks":["adas_lidar_driving","travel_hotel_mobility"],"niche":"L4自动驾驶Robotaxi与重卡","aliases":["小马智行","Pony.ai","PonyAI","Robotaxi","L4自动驾驶","无人重卡","自动驾驶","L4"]},"listed:02630":{"tracks":["biotech_metabolic_cgt","biotech_oncology"],"niche":"抗病毒VV116与中枢神经18A","aliases":["18A","抗病毒","VV116","中枢神经","小分子","旺山旺水"]},"listed:00800":{"tracks":["adas_lidar_driving","travel_hotel_mobility"],"niche":"L4通用自动驾驶Robotaxi","aliases":["文远知行","WeRide","Robotaxi","Robobus","WePilot","L4自动驾驶","自动驾驶","L4"]},"listed:02698":{"tracks":["beauty_personal_home"],"niche":"非洲纸尿裤与卫生巾制造","aliases":["卫生用品","纸尿裤","非洲出海","Softcare","乐舒适"]},"listed:02579":{"tracks":["battery_materials"],"niche":"锂电三元前驱体材料制造","aliases":["三元前驱体","正极材料","锂电材料","磷系材料","中伟新材"]},"listed:02788":{"tracks":["metals_mining"],"niche":"绿色电解铝及再生铝产业链","aliases":["再生铝","电解铝","氧化铝","有色金属","创新实业"]},"listed:02685":{"tracks":["ecommerce_retail","ai_vertical_scene"],"niche":"AI算法精准撮合与数字化消费平台","aliases":["量化派","Quantgroup","量星球","AI流量撮合","精准营销","消费平台","AI营销","数字营销"],"aiFacets":["ai_mkt_ecom"]},"listed:09609":{"tracks":["chem_new_materials","battery_materials"],"niche":"新能源超薄电容器薄膜制造","aliases":["电容器薄膜","电子新材料","新能源膜材","海伟电子","特种材料"]},"listed:02693":{"tracks":["metals_mining"],"niche":"精密铸造及耐火煤系高岭土矿","aliases":["高岭土","非金属矿","矿业","莫来石","金岩高岭土"]},"listed:02539":{"tracks":["beauty_personal_home","ecommerce_retail"],"niche":"智能共享按摩椅无人零售网点","aliases":["按摩理疗","共享按摩","无人零售","乐摩吧","乐摩科技"]},"listed:02658":{"tracks":["analog_power_sensor","semi_fab_equip_mat"],"niche":"碳化硅SiC外延晶片独立制造","aliases":["碳化硅","SiC外延","第三代半导体","功率半导体","天域半导体"]},"listed:02408":{"tracks":["tea_catering"],"niche":"渝味连锁中式面馆餐饮品牌","aliases":["面馆","连锁餐饮","加盟连锁","快餐","遇见小面"]},"listed:02687":{"tracks":["ai_vertical_scene","enterprise_saas_ind_sw"],"niche":"智慧树高校AI数字教学内容与环境","aliases":["卓越睿新","智慧树","高校AI教学","AI知识图谱课程","数字教育","AI教育","高校SaaS"],"aiFacets":["ai_social_edu"]},"listed:02676":{"tracks":["analog_power_sensor","auto_cockpit_parts"],"niche":"车规模拟信号链及隔离芯片","aliases":["模拟芯片","信号链","车规芯片","隔离芯片","纳芯微"]},"listed:02659":{"tracks":["biotech_metabolic_cgt"],"niche":"大容量皮下给药与自免生殖18A","aliases":["18A","透明质酸酶","皮下给药","自免","宝济药业"]},"listed:02665":{"tracks":["adas_lidar_driving"],"niche":"1550nm超远距图像级车载激光雷达","aliases":["图达通","Seyond","猎鹰Falcon","1550nm激光雷达","蔚来供应链","De-SPAC","激光雷达","LiDAR"]},"listed:07618":{"tracks":["ecommerce_retail","logistics_supply_chain"],"niche":"MRO工业品数字化供应链","aliases":["MRO工业品","B2B电商","京东系","工业供应链","京东工业"]},"listed:02655":{"tracks":["battery_ess","grid_aidc_power"],"niche":"果下星涵AI大模型与智慧储能系统","aliases":["果下科技","果下星涵","AI储能","EMS调度","工商业储能","储能","大储","户储"],"aiFacets":["ai_industrial"]},"listed:03887":{"tracks":["fin_fintech"],"niche":"香港持牌合规虚拟资产交易所","aliases":["虚拟资产","Web3","合规交易所","数字资产","HashKey"]},"listed:03881":{"tracks":["adas_lidar_driving","heavy_equip_aerospace"],"niche":"矿区无人驾驶纯电矿卡与V2X(18C)","aliases":["希迪智驾","CiDi","矿区无人驾驶","V2X车路协同","无人矿卡","18C","自动驾驶","V2X"],"aiFacets":["ai_industrial"]},"listed:02546":{"tracks":["metals_mining"],"niche":"西藏高海拔锌铅铜多金属矿开采","aliases":["锌精矿","铅精矿","铜矿","有色金属","智汇矿业"]},"listed:02396":{"tracks":["biotech_metabolic_cgt"],"niche":"创面修复重组生长因子生物药18A","aliases":["18A","创面修复","生物药","PDGF","华芢生物"]},"listed:02581":{"tracks":["med_service_digital"],"niche":"华东民营综合医院专科集团","aliases":["民营医院","综合医院","医疗服务","明基医院"]},"listed:02695":{"tracks":["ip_toys_media_gaming","travel_hotel_mobility"],"niche":"武夷山实景文旅演艺与茶旅运营","aliases":["文旅演艺","景区","文旅","张艺谋印象","印象大红袍"]},"listed:02691":{"tracks":["fin_fintech"],"niche":"跨境清算与衍生品经纪期货","aliases":["期货","跨境金融","衍生品","风险管理","南华期货"]},"listed:03378":{"tracks":["biotech_oncology"],"niche":"PD-1双抗肿瘤免疫18A","aliases":["18A","双抗","IO","PD-1","SIRPa","翰思艾泰"]},"listed:02635":{"tracks":["ai_enterprise_agent","ind_robot_automation"],"niche":"NBK-INTARI轨交电力工业AI检测","aliases":["诺比侃","NBK-INTARI","轨交AI","电力AI巡检","工业视觉","工业AI","智能检测","AI视觉"],"aiFacets":["ai_industrial"]},"listed:02661":{"tracks":["ai_pharma_health","med_service_digital","fin_fintech"],"niche":"Dr.GPT医疗大模型与数字健康保障","aliases":["轻松健康","AIcare","轻松问医","Dr.GPT","证元芳","健康保障","互联网医疗","保险科技"],"aiFacets":["ai_med"]},"listed:06651":{"tracks":["ai_multimodal_aigc","adas_lidar_driving"],"niche":"3D数字孪生底座与51Sim智驾仿真","aliases":["五一视界","51WORLD","数字孪生","51Sim","51Aes","物理AI","合成数据","空间智能"],"aiFacets":["video_3d_aigc","ai_industrial"]},"listed:03696":{"tracks":["ai_pharma_health","cxo_lifesci_ai"],"niche":"Pharma.AI生成式药物发现与临床管线","aliases":["英矽智能","Insilico Medicine","Pharma.AI","Chemistry42","PandaOmics","AI制药","AIDD","大模型制药"],"aiFacets":["ai_drug"]},"listed:06600":{"tracks":["humanoid_service_robot","smart_terminal_iot"],"niche":"SwitchBot具身家庭机器人","aliases":["卧安机器人","OneRobotics","SwitchBot","家用具身机器人","智能家居机器人","家用机器人","具身智能","智能家居"]},"listed:02657":{"tracks":["beauty_personal_home"],"niche":"山茶花抗老国货高端护肤","aliases":["护肤品","国货美妆","山茶花精华油","高端护肤","林清轩"]},"listed:03317":{"tracks":["cloud_data_cybersec","ai_enterprise_agent"],"niche":"资管实时数据基建与TokenOS底座","aliases":["迅策科技","Xunce","中国版Palantir","实时数据基建","资管AI","Token商业化","大数据","金融IT"],"aiFacets":["ent_agent","llm_infra"]},"listed:02671":{"tracks":["property_construction"],"niche":"高端预制钢结构建筑系统方案","aliases":["钢结构","装配式建筑","工业厂房","建筑工程","美联钢结构"]},"listed:06082":{"tracks":["ai_compute_chips"],"niche":"国产云端通用GPU芯片(18C)","aliases":["壁仞科技","Biren","壁砺GPU","国产算力","GPGPU","AI训练芯片","GPU","AI芯片"]},"listed:02513":{"tracks":["ai_foundation_llm","ai_multimodal_aigc","ai_enterprise_agent"],"niche":"GLM基座大模型与CogVideoX","aliases":["智谱","智谱华章","Zhipu","GLM","智谱清言","CogVideoX","AutoGLM","MaaS"],"aiFacets":["llm_infra","video_3d_aigc","ent_agent"]},"listed:09903":{"tracks":["ai_compute_chips"],"niche":"量产云端训练推理GPGPU芯片(18C)","aliases":["天数智芯","Iluvatar CoreX","天垓","智铠","GPGPU","国产算力","GPU","AI芯片"]},"listed:02675":{"tracks":["medtech_ivd"],"niche":"国产多孔单孔腔镜手术机器人","aliases":["手术机器人","腔镜机器人","医疗器械","18A","精锋医疗"]},"listed:00100":{"tracks":["ai_foundation_llm","ai_multimodal_aigc","ai_vertical_scene"],"niche":"全模态基座大模型 · 海螺视频与Talkie","aliases":["MiniMax","稀宇科技","海螺AI","Hailuo","视频生成","Talkie","星野","Speech-02"],"aiFacets":["llm_infra","video_3d_aigc","voice_avatar","ai_social_edu"]},"listed:06938":{"tracks":["biotech_metabolic_cgt"],"niche":"小核酸siRNA肝靶向与慢病18A","aliases":["18A","siRNA","小核酸","RNA疗法","瑞博生物"]},"listed:03636":{"tracks":["metals_mining"],"niche":"非洲刚果金赞比亚铜钴矿产开发","aliases":["铜矿","钴矿","非洲矿业","阴极铜","金浔资源"]},"listed:00501":{"tracks":["storage_mcu_soc","adas_lidar_driving","consumer_elec_supply"],"niche":"CMOS图像传感器与LCOS芯片","aliases":["CIS","图像传感器","豪威集团","车载CIS","LCOS","AI眼镜"]},"listed:03986":{"tracks":["storage_mcu_soc","analog_power_sensor"],"niche":"NOR Flash存储与车规MCU","aliases":["兆易创新","GigaDevice","NOR Flash","DRAM","车规MCU","AI终端存储","MCU","存储芯片"]},"listed:01641":{"tracks":["logistics_supply_chain"],"niche":"中部生鲜冷冻食品冷链仓储物流","aliases":["冷链物流","冷冻仓储","食品供应链","红星冷链","冷库"]},"listed:09611":{"tracks":["smart_terminal_iot","consumer_elec_supply"],"niche":"智能硬件ODM·AIPC/AI眼镜","aliases":["ODM","AIPC","AI眼镜","AI手机","龙旗科技"]},"listed:01768":{"tracks":["ecommerce_retail","food_bev_agri"],"niche":"量贩零食线下连锁零售","aliases":["零食量贩","连锁零售","零食很忙","赵一鸣","鸣鸣很忙"]},"listed:09980":{"tracks":["food_bev_agri"],"niche":"功能饮料与电解质水饮品","aliases":["功能饮料","能量饮料","东鹏特饮","电解质水","东鹏饮料"]},"listed:02768":{"tracks":["chem_new_materials","humanoid_service_robot","battery_materials"],"niche":"改性塑料与PEEK轻量化材料","aliases":["PEEK","改性塑料","人形机器人","轻量化","国恩科技"]},"listed:02677":{"tracks":["med_service_digital"],"niche":"中高端连锁全科及专科诊所","aliases":["连锁诊所","私立医疗","全科医疗","医疗服务","卓正医疗"]},"listed:02714":{"tracks":["food_bev_agri"],"niche":"生猪养殖与屠宰","aliases":["生猪养殖","农牧","猪肉","牧原股份"]},"listed:03200":{"tracks":["pcb_server_hw","precision_cnc_laser"],"niche":"AI服务器高多层PCB钻孔设备","aliases":["大族数控","Han's CNC","PCB钻孔机","AI服务器PCB设备","激光钻孔","PCB设备","钻孔机","AI服务器PCB"]},"listed:06809":{"tracks":["ai_compute_chips","storage_mcu_soc"],"niche":"DDR5内存接口与Retimer芯片","aliases":["澜起科技","Montage","DDR5 RCD","PCIe Retimer","MRCD/MDB","CXL MXC","AI互连芯片","内存接口"]},"listed:00600":{"tracks":["ai_compute_chips","adas_lidar_driving"],"niche":"端边侧AI视觉NPU与智驾SoC芯片","aliases":["爱芯元智","Axera","爱芯通元NPU","智驾芯片","边缘AI芯片","AI视觉SoC","AI视觉芯片","端侧AI"]},"listed:02720":{"tracks":["gold_jewelry_apparel"],"niche":"钓鱼装备与户外运动用品","aliases":["钓鱼装备","户外运动","露营装备","出口ODM","乐欣户外"]},"listed:00470":{"tracks":["precision_cnc_laser","battery_ess"],"niche":"锂电与固态电池智能装备","aliases":["锂电设备","固态电池设备","光伏设备","精密装备","先导智能"]},"listed:02706":{"tracks":["ai_foundation_llm","ai_enterprise_agent"],"niche":"原生图计算与图模融合AI除幻Agent","aliases":["海致科技","Haizhi","Atlas图数据库","图计算","知识图谱","AI除幻","DMC Agent","图数据库"],"aiFacets":["llm_infra","ent_agent"]},"listed:09981":{"tracks":["chem_new_materials","optical_comm","pcb_server_hw"],"niche":"热缩材料与224G高速铜缆","aliases":["沃尔核材","乐庭智联","224G高速铜缆","DAC","AEC","安费诺铜缆","高速铜缆","224G"]},"listed:02649":{"tracks":["logistics_supply_chain"],"niche":"汽车零部件循环共享包装","aliases":["循环包装","供应链物流","汽车零部件物流","共享周转箱","优乐赛"]},"listed:02715":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"多关节工业机器人与运动控制","aliases":["埃斯顿","ESTUN","工业机器人","酷卓人形机器人","伺服系统","运动控制","具身智能"]},"listed:02692":{"tracks":["humanoid_service_robot","auto_cockpit_parts","ind_robot_automation"],"niche":"微型传动与灵巧手空心杯电机","aliases":["兆威机电","Zhaowei","灵巧手","空心杯电机","微型减速箱","人形机器人","微型传动","具身智能"]},"listed:03268":{"tracks":["smart_terminal_iot","humanoid_service_robot"],"niche":"高算力端侧AI模组与通信模组","aliases":["物联网模组","端侧AI","高算力模组","车载模组","美格智能"]},"listed:07489":{"tracks":["ev_oem_vehicles"],"niche":"东风旗下高端智能新能源乘用车","aliases":["新能源汽车","整车","华为乾崑智驾","岚图汽车","MPV"]},"listed:01989":{"tracks":["pcb_server_hw"],"niche":"算力服务器高多层PCB核心厂商","aliases":["广合科技","Delton","AI服务器PCB","算力板","高多层PCB","服务器PCB","AI服务器","高多层板"]},"listed:02701":{"tracks":["storage_mcu_soc","analog_power_sensor"],"niche":"通用MCU及金融安全芯片","aliases":["MCU","安全芯片","汽车电子","人形机器人","国民技术"]},"listed:03355":{"tracks":["optical_comm","pcb_server_hw","ecommerce_retail"],"niche":"企业网络与800G光模块DTC","aliases":["飞速创新","FS.com","800G光模块","高速交换机","数据中心布线","光模块","1.6T","交换机"]},"listed:02632":{"tracks":["auto_cockpit_parts"],"niche":"车载W-HUD与AR-HUD研发","aliases":["HUD","AR-HUD","智能座舱","汽车电子","泽景电子"]},"listed:02729":{"tracks":["ind_robot_automation"],"niche":"四向穿梭车与智能仓储AMR系统","aliases":["凯乐士","Galaxis","四向穿梭车","智能仓储","物流机器人","仓储机器人","AMR","智能物流"]},"listed:01021":{"tracks":["ind_robot_automation","humanoid_service_robot"],"niche":"大族系协作机械臂与双臂具身机器人","aliases":["华沿机器人","大族机器人","Huayan","协作机器人","双臂具身","工业机器人","七轴双臂","具身智能"]},"listed:02526":{"tracks":["ai_pharma_health","medtech_ivd"],"niche":"iMedImage医学影像基座与AI核型分析","aliases":["德适生物","Diagens","iMedImage","iMedMaaS","AI染色体核型","生殖诊断","18A","AI医疗"],"aiFacets":["ai_med"]},"listed:02726":{"tracks":["analog_power_sensor","semi_fab_equip_mat"],"niche":"碳化硅SiC外延晶片制造","aliases":["碳化硅","SiC外延","第三代半导体","功率半导体","瀚天天成"]},"listed:06636":{"tracks":["ai_multimodal_aigc","ai_enterprise_agent"],"niche":"AI视觉算法商城与星际视觉大模型","aliases":["极视角","Extreme Vision","视觉大模型","CV算法商城","Token调用","工业视觉AI","计算机视觉","星际大模型"],"aiFacets":["video_3d_aigc","ai_industrial"]},"listed:00664":{"tracks":["ip_toys_media_gaming"],"niche":"全铜工艺IP国潮文创与潮玩品牌","aliases":["文创","潮玩","IP衍生品","国潮","铜师傅"]},"listed:03625":{"tracks":["analog_power_sensor","storage_mcu_soc"],"niche":"智能音频Smart PA与触觉芯片","aliases":["音频芯片","Smart PA","触觉反馈","数模混合","傅里叶半导体"]},"listed:06051":{"tracks":["enterprise_saas_ind_sw","ai_vertical_scene"],"niche":"私域门店SaaS · 有赞龙虾AI经营智能体","aliases":["有赞","Youzan","有赞龙虾","AI经营Agent","AI导购","私域SaaS","电商SaaS","私域零售"],"aiFacets":["ai_mkt_ecom","ent_agent"]},"listed:03774":{"tracks":["med_service_digital"],"niche":"香港本土医学美容及抗衰连锁","aliases":["医美","香港医美","轻医美","连锁专科","亮晴控股"]},"listed:06880":{"tracks":["adas_lidar_driving"],"niche":"乘用车量产端到端城市NOA","aliases":["Momenta","飞轮大模型","城市NOA","端到端智驾","MSD","量产智驾","高阶智驾","NOA"]},"listed:03308":{"tracks":["optical_comm","pcb_server_hw"],"niche":"800G/1.6T高速光模块","aliases":["中际旭创","InnoLight","800G光模块","1.6T光模块","硅光","易中天","CPO","光模块"]},"listed:09615":{"tracks":["ind_robot_automation","humanoid_service_robot","ai_multimodal_aigc"],"niche":"3D视觉+Mech-GPT具身大脑(18C)","aliases":["梅卡曼德","Mech-Mind","Mech-GPT","Mech-Eye","3D视觉","灵巧手","具身智能","18C"],"aiFacets":["ai_industrial","video_3d_aigc"]},"listed:00625":{"tracks":["ecommerce_retail","gold_jewelry_apparel"],"niche":"全球跨境快时尚DTC与柔性链","aliases":["跨境电商","快时尚","DTC","小单快反","SHEIN","希音"]},"listed:03231":{"tracks":["humanoid_service_robot"],"niche":"商用楼宇配送与清洁服务机器人","aliases":["优地机器人","Excelland","商用配送机器人","清洁机器人","RaaS","商用机器人","服务机器人","无人配送"]},"listed:09917":{"tracks":["ai_compute_chips"],"niche":"GPU+片内异构云端GPGPU芯片(18C)","aliases":["登临科技","Denglin","Goldwasser","Minsky架构","GPGPU","18C","GPU","AI芯片"]},"listed:02065":{"tracks":["ai_compute_chips","humanoid_service_robot","storage_mcu_soc"],"niche":"移动机器人专用SLAM AI芯片","aliases":["一微科技","Amicro","SLAM SoC","机器人AI芯片","扫地机芯片","扫地机器人芯片","SLAM","机器人芯片"]},"csrc_notice:7672176":{"tracks":["storage_mcu_soc","smart_terminal_iot"],"niche":"5G/6G蜂窝基带与卫星通信芯片","aliases":["基带芯片","卫星通信芯片","5G","星地融合","星思半导体"]},"csrc_notice:7598251":{"tracks":["biotech_oncology"],"niche":"核医学放射性诊疗核药RDC","aliases":["核药","RDC","177Lu","肿瘤","PET示踪剂","先通医药"]},"csrc_notice:7591744":{"tracks":["medtech_ivd"],"niche":"医用C型臂影像与骨科手术机器人","aliases":["医疗器械","手术机器人","C形臂","骨科导航","普爱医疗"]},"dosilicon co., ltd.":{"tracks":["storage_mcu_soc","ai_compute_chips"],"niche":"利基存储芯片与国产GPU布局","aliases":["东芯股份","SLC NAND","利基存储","NOR Flash","砺算科技","国产GPU","7G100"]}},"totalIssuers":859};
 /* === END YINGSIGHT_ECM_TAXONOMY === */
+
+/* === BEGIN YINGSIGHT_HIST_FEES === */
+globalThis.YINGSIGHT_HIST_FEES_BY_CODE={"00300":{"grossHkd":35666497800.0,"fixedBps":60,"extraBps":20,"upperBps":80,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0909/2024090900005.pdf","feePage":406},"06936":{"grossHkd":5831000000.0,"fixedBps":80,"extraBps":70,"upperBps":150,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1119/2024111900011.pdf","feePage":461},"01519":{"grossHkd":3918604800.0,"fixedBps":196,"extraBps":154,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1016/2023101600009.pdf","feePage":426},"09660":{"grossHkd":6086881458.0,"fixedBps":200,"extraBps":150,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1016/2024101600017.pdf","feePage":492},"00666":{"grossHkd":2124084660.0,"fixedBps":175,"extraBps":75,"upperBps":250,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1208/2023120800019.pdf","feePage":489},"06623":{"route":"introduction","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0411/2023041100011.pdf"},"02460":{"grossHkd":5773850700.0,"fixedBps":120,"extraBps":50,"upperBps":170,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1015/2024101500009.pdf","feePage":418},"09880":{"grossHkd":1041673500.0,"fixedBps":250,"extraBps":110,"upperBps":360,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1219/2023121900021.pdf","feePage":551},"02268":{"grossHkd":4070652700.0,"fixedBps":270,"extraBps":80,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1107/2023110700021.pdf","feePage":377},"06979":{"grossHkd":5309371836.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0417/2023041700013.pdf","feePage":338},"02577":{"grossHkd":1451296424.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1218/2024121800031.pdf","feePage":463},"06682":{"grossHkd":1122797520.0,"fixedBps":230,"extraBps":100,"upperBps":330,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0918/2023091800009.pdf","feePage":402},"01318":{"grossHkd":2687569620.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1202/2024120200011.pdf","feePage":407},"09690":{"grossHkd":1315042400.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0914/2023091400011.pdf","feePage":485},"09676":{"grossHkd":820339200.0,"fixedBps":280,"extraBps":250,"upperBps":530,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0928/2023092800446.pdf","feePage":379},"02228":{"grossHkd":1035772320.0,"extraBps":45,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0604/2024060400065.pdf","feePage":629},"02498":{"grossHkd":1059412500.0,"fixedBps":300,"extraBps":200,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1227/2023122700027.pdf","feePage":341},"02555":{"grossHkd":2585859500.0,"fixedBps":200,"extraBps":100,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0415/2024041500022.pdf","feePage":372},"09669":{"grossHkd":238906800.0,"fixedBps":300,"extraBps":150,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0330/2023033000235.pdf","feePage":383},"02517":{"grossHkd":462615192.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1020/2023102000007.pdf","feePage":356},"03650":{"grossHkd":313452312.0,"fixedBps":325,"extraBps":125,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0630/2023063000203.pdf","feePage":349},"00933":{"route":"gem_to_main_transfer","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0620/2023062000028.pdf"},"02419":{"grossHkd":994398400.0,"fixedBps":280,"extraBps":120,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1127/2023112700009.pdf","feePage":508},"06990":{"grossHkd":1564267800.0,"fixedBps":350,"extraBps":150,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0629/2023062900043.pdf","feePage":574},"09885":{"grossHkd":344708000.0,"fixedBps":350,"extraBps":100,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0615/2023061500041.pdf","feePage":339},"02570":{"grossHkd":713111700.0,"fixedBps":300,"extraBps":150,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1128/2024112800011.pdf","feePage":529},"02586":{"grossHkd":778632540.0,"fixedBps":289.25,"extraBps":35.75,"upperBps":325,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1128/2024112800015.pdf","feePage":446},"02556":{"grossHkd":259406920.0,"fixedBps":300,"extraBps":50,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0507/2024050700011.pdf","feePage":488},"02533":{"grossHkd":1036000000.0,"fixedBps":250,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0731/2024073100015.pdf","feePage":435},"06181":{"grossHkd":1041830100.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0620/2024062000017.pdf","feePage":381},"02429":{"grossHkd":233666775.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1024/2023102400007.pdf","feePage":516},"00999":{"grossHkd":860036800.0,"fixedBps":275,"extraBps":125,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1212/2024121200007.pdf","feePage":335},"02443":{"grossHkd":153000000.0,"fixedBps":300,"extraBps":200,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0523/2024052300027.pdf","feePage":465},"02506":{"grossHkd":582543540.0,"fixedBps":250,"extraBps":150,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1218/2024121800019.pdf","feePage":492},"09930":{"grossHkd":1648416880.0,"fixedBps":200,"extraBps":100,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0512/2023051200007.pdf","feePage":442},"09663":{"grossHkd":1563363200.0,"fixedBps":200,"extraBps":120,"upperBps":320,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1127/2023112700007.pdf","feePage":510},"02598":{"grossHkd":657146000.0,"fixedBps":280,"extraBps":100,"upperBps":380,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0320/2024032000031.pdf","feePage":481},"02507":{"grossHkd":1513201250.0,"fixedBps":250,"extraBps":50,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062800083.pdf","feePage":466},"09860":{"grossHkd":457010400.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0619/2023061900005.pdf","feePage":325},"02587":{"grossHkd":195000000.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1218/2024121800023.pdf"},"00917":{"grossHkd":492600000.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0517/2024051700009.pdf"},"06657":{"grossHkd":333432000.0,"fixedBps":400,"extraBps":200,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062800069.pdf","feePage":441},"02582":{"grossHkd":390000000.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1107/2024110700009.pdf"},"02453":{"grossHkd":562920456.0,"fixedBps":240,"extraBps":160,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1229/2023122900023.pdf","feePage":397},"02431":{"grossHkd":679088800.0,"fixedBps":200,"extraBps":180,"upperBps":380,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1217/2024121700015.pdf","feePage":462},"02563":{"grossHkd":233408000.0,"fixedBps":200,"extraBps":200,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1023/2024102300015.pdf","feePage":519},"02432":{"grossHkd":830873520.0,"fixedBps":250,"extraBps":200,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1213/2024121300029.pdf","feePage":369},"09890":{"grossHkd":265664000.0,"fixedBps":300,"extraBps":300,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0918/2023091800015.pdf","feePage":488},"02562":{"route":"de_spac","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1030/2024103001229.pdf"},"01541":{"grossHkd":336009000.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0824/2023082400037.pdf"},"09680":{"grossHkd":1050168000.0,"fixedBps":127.5,"extraBps":122.5,"upperBps":250,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062800065.pdf","feePage":549},"02510":{"grossHkd":1107829580.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1024/2024102400036.pdf"},"02487":{"grossHkd":465007330.0,"fixedBps":350,"extraBps":100,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0531/10753466/2023053100199.pdf","feePage":12},"02465":{"grossHkd":550000000.0,"fixedBps":225,"extraBps":50,"upperBps":275,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1022/2024102200007.pdf","feePage":490},"02511":{"grossHkd":278231000.0,"fixedBps":550,"extraBps":450,"upperBps":1000,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1214/2023121400045.pdf","feePage":452},"06086":{"grossHkd":194684000.0,"fixedBps":800,"extraBps":600,"upperBps":1400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062800041.pdf","feePage":440},"02105":{"grossHkd":790864480.0,"fixedBps":300,"extraBps":150,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0616/2023061600013.pdf","feePage":440},"01274":{"grossHkd":655739400.0,"fixedBps":250,"extraBps":200,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1212/2023121200019.pdf","feePage":467},"02519":{"grossHkd":466357320.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1031/2024103100187.pdf","feePage":409},"02416":{"grossHkd":596879250.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0515/2023051500005.pdf","feePage":363},"02415":{"grossHkd":607779900.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0417/2023041700009.pdf","feePage":495},"02438":{"grossHkd":360981000.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0416/2024041600025.pdf"},"02509":{"grossHkd":238518720.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0312/2024031200007.pdf"},"02522":{"grossHkd":266883680.0,"fixedBps":250,"extraBps":150,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0530/2024053000044.pdf","feePage":490},"02576":{"grossHkd":335127000.0,"fixedBps":320,"extraBps":130,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0927/2024092700025.pdf","feePage":459},"02499":{"grossHkd":173302080.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1031/2023103100017.pdf","feePage":385},"02410":{"grossHkd":579348000.0,"fixedBps":350,"extraBps":150,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0812/2024081200005.pdf","feePage":525},"02549":{"grossHkd":863208320.0,"fixedBps":250,"extraBps":200,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0923/2024092300003.pdf","feePage":457},"02495":{"grossHkd":679123458.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062800079.pdf"},"02559":{"grossHkd":234546000.0,"fixedBps":1100,"extraBps":400,"upperBps":1500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0620/2024062000015.pdf","feePage":442},"01497":{"grossHkd":310400000.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1130/2023113000061.pdf"},"02480":{"grossHkd":340660800.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0425/2023042500039.pdf"},"06683":{"grossHkd":546241875.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0531/2023053100019.pdf"},"09879":{"grossHkd":954475200.0,"fixedBps":200,"extraBps":100,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0313/2024031300019.pdf","feePage":488},"02550":{"grossHkd":85854500.0,"fixedBps":350,"extraBps":100,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0530/2024053000009.pdf","feePage":456},"02585":{"grossHkd":527481600.0,"fixedBps":380,"extraBps":150,"upperBps":530,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1121/2024112100017.pdf","feePage":555},"01973":{"grossHkd":1126177000.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0925/2023092500007.pdf","feePage":497},"02451":{"grossHkd":786135790.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0928/2023092800027.pdf","feePage":474},"02496":{"grossHkd":189587200.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0913/2023091300013.pdf"},"02479":{"grossHkd":401500606.0,"fixedBps":250,"extraBps":150,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0620/2024062000191.pdf","feePage":410},"02520":{"grossHkd":814199480.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1110/2023111000017.pdf","feePage":609},"02551":{"grossHkd":139490400.0,"fixedBps":920,"extraBps":100,"upperBps":1020,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1031/11420785/2024103100103.pdf","feePage":12},"02536":{"grossHkd":400002200.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0318/2024031800024.pdf"},"02567":{"grossHkd":439312500.0,"fixedBps":380,"extraBps":140,"upperBps":520,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0930/2024093000011.pdf","feePage":465},"09686":{"grossHkd":636914180.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0918/2023091800017.pdf","feePage":466},"02898":{"grossHkd":461049300.0,"fixedBps":300,"extraBps":200,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0516/2024051600013.pdf","feePage":519},"02566":{"grossHkd":563853096.0,"fixedBps":350,"extraBps":140,"upperBps":490,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1120/2024112000019.pdf","feePage":594},"02505":{"grossHkd":222585000.0,"fixedBps":350,"extraBps":150,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0519/11214160/2024051900071.pdf","feePage":17},"02531":{"grossHkd":298920000.0,"fixedBps":300,"extraBps":300,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062800067.pdf","feePage":514},"02512":{"grossHkd":529000000.0,"fixedBps":300,"extraBps":0,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0605/2024060500041.pdf","feePage":445},"02490":{"grossHkd":157624380.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0913/2023091300017.pdf"},"06959":{"grossHkd":300713000.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1229/2023122900027.pdf","feePage":350},"02149":{"grossHkd":412050000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1218/2023121800007.pdf","feePage":375},"02477":{"grossHkd":125000000.0,"fixedBps":300,"extraBps":200,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1228/2023122800033.pdf","feePage":426},"01111":{"grossHkd":130000000.0,"fixedBps":400,"extraBps":200,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1031/2023103100019.pdf","feePage":467},"02535":{"grossHkd":125000000.0,"fixedBps":300,"extraBps":300,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0229/11078996/2024022900041.pdf","feePage":8},"09882":{"route":"gem_to_main_transfer","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0922/2023092201796.pdf"},"02489":{"grossHkd":275000000.0,"fixedBps":350,"extraBps":20,"upperBps":370,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1214/11005541/2023121400115.pdf","feePage":11},"02481":{"grossHkd":272160000.0,"fixedBps":300,"extraBps":150,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0628/2023062800029.pdf","feePage":600},"01471":{"grossHkd":247100000.0,"fixedBps":300,"extraBps":200,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0729/2024072900013.pdf","feePage":406},"02486":{"grossHkd":265000000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0428/2023042800147.pdf","feePage":447},"02483":{"grossHkd":225000000.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1127/2023112700082.pdf","feePage":319},"02473":{"grossHkd":113437500.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1030/2023103000013.pdf","feePage":457},"02502":{"grossHkd":286692000.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1212/2023121200021.pdf","feePage":431},"02501":{"grossHkd":147500000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0928/10913343/2023092800124.pdf","feePage":14},"02516":{"grossHkd":126000000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1212/11003145/2023121200117.pdf","feePage":14},"02540":{"grossHkd":137500000.0,"fixedBps":500,"extraBps":300,"upperBps":800,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0229/2024022900168.pdf","feePage":358},"02497":{"grossHkd":108000000.0,"fixedBps":450,"extraBps":150,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1130/2023113000009.pdf","feePage":383},"06911":{"grossHkd":224700000.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1214/2023121400011.pdf"},"02439":{"grossHkd":262500000.0,"fixedBps":600,"extraBps":200,"upperBps":800,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0321/10638301/2023032100075.pdf","feePage":14},"02405":{"grossHkd":140000000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0321/2023032100009.pdf","feePage":385},"02881":{"grossHkd":100650000.0,"extraBps":100,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0607/2024060700013.pdf","feePage":344},"09639":{"grossHkd":182500000.0,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0927/2024092700039.pdf"},"02271":{"grossHkd":162148520.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0630/2023063000209.pdf","feePage":478},"09689":{"route":"gem_to_main_transfer","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0511/2023051100303.pdf"},"01334":{"grossHkd":131250000.0,"fixedBps":450,"extraBps":150,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062800081.pdf","feePage":362},"01284":{"grossHkd":138000000.0,"fixedBps":500,"extraBps":0,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0630/2023063000045.pdf","feePage":308},"02593":{"grossHkd":125001000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1211/2024121100009.pdf","feePage":296},"02521":{"grossHkd":132600000.0,"fixedBps":700,"extraBps":0,"upperBps":700,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1127/2023112700086.pdf","feePage":383},"02529":{"grossHkd":128000000.0,"fixedBps":400,"extraBps":100,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0508/2024050800029.pdf","feePage":515},"01354":{"grossHkd":125001000.0,"fixedBps":250,"extraBps":83,"upperBps":333,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0624/2024062400007.pdf","feePage":410},"02545":{"grossHkd":200000000.0,"fixedBps":500,"extraBps":400,"upperBps":900,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0621/2024062100099.pdf","feePage":409},"02442":{"grossHkd":130560000.0,"fixedBps":600,"extraBps":100,"upperBps":700,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0425/2023042500029.pdf","feePage":372},"02503":{"grossHkd":128700000.0,"fixedBps":650,"extraBps":0,"upperBps":650,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1228/2023122800045.pdf","feePage":363},"02515":{"grossHkd":134875000.0,"fixedBps":500,"extraBps":150,"upperBps":650,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1229/2023122900110.pdf","feePage":421},"06681":{"grossHkd":583180640.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1230/2024123000045.pdf","feePage":513},"02560":{"grossHkd":434922000.0,"fixedBps":130,"extraBps":90,"upperBps":220,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1231/2024123100162.pdf","feePage":494},"02613":{"grossHkd":318000000.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1231/2024123100011.pdf","feePage":403},"00325":{"grossHkd":1925104650.0,"fixedBps":276,"extraBps":149,"upperBps":425,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1231/2024123100152.pdf","feePage":351},"02530":{"grossHkd":200000000.0,"fixedBps":350,"extraBps":100,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1230/2024123000005.pdf","feePage":423},"00805":{"grossHkd":304800000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1231/2024123100017.pdf","feePage":392},"02596":{"grossHkd":1782956000.0,"fixedBps":98,"extraBps":52,"upperBps":150,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1230/2024123000047.pdf","feePage":545},"02571":{"grossHkd":433000866.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1231/2024123100154.pdf","feePage":514},"01364":{"grossHkd":2030471632.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0204/2025020400011.pdf","feePage":410},"09893":{"route":"gem_to_main_transfer"},"02097":{"grossHkd":3972807000.0,"fixedBps":110,"extraBps":90,"upperBps":200,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0221/2025022100009.pdf","feePage":387},"06676":{"route":"de_spac"},"06693":{"grossHkd":3244777256.0,"fixedBps":180,"extraBps":120,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0228/2025022800056.pdf","feePage":616},"02561":{"grossHkd":783288000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0313/2025031300017.pdf","feePage":495},"02610":{"grossHkd":2378976320.0,"fixedBps":180,"extraBps":120,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0317/2025031700019.pdf","feePage":396},"02569":{"grossHkd":127500000.0,"fixedBps":402,"extraBps":198,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0319/2025031900013.pdf","feePage":349},"02625":{"grossHkd":133905000.0,"fixedBps":450,"extraBps":150,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0321/2025032100009.pdf","feePage":513},"03677":{"grossHkd":1005000999.0,"fixedBps":200,"extraBps":100,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0403/2025040300013.pdf","feePage":495},"09606":{"grossHkd":1885576660.0,"fixedBps":300,"extraBps":150,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0407/2025040700009.pdf","feePage":547},"01333":{"grossHkd":234000000.0,"fixedBps":1423,"extraBps":666,"upperBps":2089,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042500055.pdf","feePage":420},"02589":{"grossHkd":313684022.4,"fixedBps":300,"extraBps":200,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042800055.pdf","feePage":377},"02865":{"grossHkd":1405025445.0,"fixedBps":250,"extraBps":200,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042800051.pdf","feePage":476},"06831":{"grossHkd":1210537160.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0508/2025050800013.pdf","feePage":343},"03750":{"grossHkd":41005723900.0,"fixedBps":20,"extraBps":60,"upperBps":80,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0512/2025051200005.pdf","feePage":331},"01276":{"grossHkd":11373604280.0,"fixedBps":60,"extraBps":20,"upperBps":80,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0515/2025051500019.pdf","feePage":451},"02629":{"grossHkd":1086246000.0,"fixedBps":632,"extraBps":30,"upperBps":662,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0515/2025051500021.pdf","feePage":591},"02565":{"grossHkd":300822600.0,"fixedBps":500,"extraBps":150,"upperBps":650,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0519/2025051900013.pdf","feePage":483},"02603":{"grossHkd":521548800.0,"fixedBps":280,"extraBps":230,"upperBps":510,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0519/2025051900011.pdf","feePage":425},"02621":{"grossHkd":196815872.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0522/2025052200031.pdf","feePage":471},"02573":{"grossHkd":200064060.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0530/2025053000073.pdf","feePage":399},"02605":{"grossHkd":242346000.0,"fixedBps":425,"extraBps":575,"upperBps":1000,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0602/2025060200008.pdf","feePage":384},"09881":{"grossHkd":184000000.0,"fixedBps":400,"extraBps":100,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0530/2025053000009.pdf","feePage":416},"03288":{"grossHkd":10571445720.0,"fixedBps":50,"extraBps":30,"upperBps":80,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0611/2025061100017.pdf","feePage":346},"02050":{"grossHkd":10736365092.0,"fixedBps":80,"extraBps":60,"upperBps":140,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0613/2025061300017.pdf","feePage":398},"02609":{"grossHkd":561706476.0,"fixedBps":350,"extraBps":100,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0613/2025061300019.pdf","feePage":623},"02617":{"grossHkd":200945150.0,"fixedBps":300,"extraBps":125,"upperBps":425,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0613/2025061300035.pdf","feePage":511},"02619":{"grossHkd":195109200.0,"fixedBps":500,"extraBps":0,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0617/2025061700043.pdf","feePage":411},"02643":{"grossHkd":1852850484.0,"fixedBps":200,"extraBps":75,"upperBps":275,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0617/2025061700008.pdf","feePage":452},"02508":{"grossHkd":804052970.0,"fixedBps":350,"extraBps":125,"upperBps":475,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0618/2025061800127.pdf","feePage":452},"06168":{"grossHkd":1485684000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0618/2025061800023.pdf","feePage":452},"06883":{"grossHkd":960192000.0,"fixedBps":250,"extraBps":50,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0618/2025061800005.pdf","feePage":427},"03880":{"grossHkd":514080000.0,"fixedBps":350,"extraBps":150,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0620/2025062000021.pdf","feePage":406},"06603":{"grossHkd":1332087040.0,"fixedBps":275,"extraBps":100,"upperBps":375,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0620/2025062000033.pdf","feePage":344},"09678":{"grossHkd":367999600.0,"fixedBps":300,"extraBps":200,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0620/2025062000023.pdf","feePage":357},"02592":{"grossHkd":611878200.0,"fixedBps":300,"extraBps":300,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0624/2025062400005.pdf","feePage":529},"02648":{"grossHkd":2399682000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0625/2025062500043.pdf","feePage":366},"01828":{"grossHkd":3661053000.0,"fixedBps":200,"extraBps":100,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062600017.pdf","feePage":569},"01304":{"grossHkd":2597498000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0630/2025063000015.pdf","feePage":294},"02590":{"grossHkd":2991670080.0,"fixedBps":250,"extraBps":150,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0630/2025063000025.pdf","feePage":471},"02597":{"grossHkd":412462000.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0630/2025063000023.pdf","feePage":399},"02651":{"grossHkd":217236000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0630/2025063000019.pdf","feePage":404},"06613":{"grossHkd":5483000736.0,"fixedBps":50,"extraBps":30,"upperBps":80,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0630/2025063000031.pdf","feePage":337},"09887":{"grossHkd":1483713000.0,"fixedBps":350,"extraBps":150,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0717/2025071700005.pdf","feePage":558},"06887":{"route":"introduction","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0629/2025062900233.pdf"},"02627":{"grossHkd":431409540.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0731/2025073100087.pdf","feePage":455},"02591":{"grossHkd":682873552.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0807/2025080700013.pdf","feePage":457},"02631":{"grossHkd":2350041000.0,"fixedBps":200,"extraBps":100,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0811/2025081100005.pdf","feePage":383},"06960":{"grossHkd":977110655.0,"fixedBps":200,"extraBps":200,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0818/2025081800011.pdf","feePage":428},"03858":{"grossHkd":1378977600.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0820/2025082000021.pdf","feePage":479},"02580":{"grossHkd":4150057184.0,"fixedBps":245,"extraBps":100,"upperBps":345,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0825/2025082500011.pdf","feePage":408},"02543":{"grossHkd":447529500.0,"fixedBps":400,"extraBps":100,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0901/2025090100007.pdf","feePage":318},"02525":{"grossHkd":4784276000.0,"fixedBps":225,"extraBps":125,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0908/2025090800017.pdf","feePage":474},"02656":{"grossHkd":400044995.0,"fixedBps":300,"extraBps":200,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0909/2025090900019.pdf","feePage":536},"02595":{"grossHkd":2092544140.0,"fixedBps":350,"extraBps":100,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0911/2025091100031.pdf","feePage":574},"06090":{"grossHkd":781840080.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0915/2025091500009.pdf","feePage":410},"09973":{"grossHkd":10417266675.0,"fixedBps":90,"extraBps":90,"upperBps":180,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0917/2025091700013.pdf","feePage":464},"02259":{"grossHkd":28731880487.0,"fixedBps":120,"extraBps":50,"upperBps":170,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0919/2025091900073.pdf","feePage":556},"02583":{"grossHkd":313760000.0,"fixedBps":325,"extraBps":100,"upperBps":425,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0919/2025091900019.pdf","feePage":596},"02889":{"grossHkd":1066964287.0,"fixedBps":400,"extraBps":200,"upperBps":600,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0922/2025092200011.pdf","feePage":461},"02652":{"grossHkd":607670500.0,"fixedBps":300,"extraBps":250,"upperBps":550,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0926/2025092600041.pdf","feePage":462},"02650":{"grossHkd":400107988.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0930/2025093000033.pdf","feePage":468},"02575":{"grossHkd":781068600.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1006/2025100600007.pdf","feePage":515},"02670":{"grossHkd":758586000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1008/2025100800003.pdf","feePage":511},"02637":{"grossHkd":993600000.0,"fixedBps":150,"extraBps":150,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1009/2025100900041.pdf","feePage":461},"06687":{"grossHkd":2398767660.0,"fixedBps":240,"extraBps":160,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1013/2025101300005.pdf","feePage":371},"00638":{"grossHkd":2904224300.0,"fixedBps":200,"extraBps":50,"upperBps":250,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1014/2025101400007.pdf","feePage":400},"01384":{"grossHkd":710009120.0,"fixedBps":375,"extraBps":250,"upperBps":625,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1020/2025102000015.pdf","feePage":422},"06031":{"grossHkd":15349086720.0,"fixedBps":50,"extraBps":30,"upperBps":80,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1020/2025102000017.pdf","feePage":500},"06166":{"grossHkd":5308030560.0,"fixedBps":100,"extraBps":120,"upperBps":220,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1020/2025102000019.pdf","feePage":409},"06980":{"grossHkd":450000000.0,"fixedBps":250,"extraBps":150,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1020/2025102000021.pdf","feePage":495},"02718":{"grossHkd":1170553800.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1023/2025102300005.pdf","feePage":511},"09876":{"route":"gem_to_main_transfer"},"09927":{"grossHkd":14283398500.0,"fixedBps":90,"extraBps":50,"upperBps":140,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1027/2025102700059.pdf","feePage":389},"00699":{"grossHkd":3412200000.0,"fixedBps":220,"extraBps":100,"upperBps":320,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1028/2025102800057.pdf","feePage":463},"00800":{"grossHkd":2391575000.0,"fixedBps":200,"extraBps":150,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1028/2025102800019.pdf","feePage":541},"02026":{"grossHkd":6706611000.0,"fixedBps":250,"extraBps":150,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1028/2025102800087.pdf","feePage":589},"02630":{"grossHkd":587238586.0,"fixedBps":320,"extraBps":130,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1028/2025102800017.pdf","feePage":531},"02698":{"grossHkd":2738334920.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1031/2025103100021.pdf","feePage":439},"02579":{"grossHkd":3543663600.0,"fixedBps":140,"extraBps":30,"upperBps":170,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1107/2025110700019.pdf","feePage":359},"02788":{"grossHkd":6319250000.0,"fixedBps":150,"extraBps":100,"upperBps":250,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1114/2025111400009.pdf","feePage":454},"02685":{"grossHkd":147955500.0,"fixedBps":400,"extraBps":100,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1119/2025111900009.pdf","feePage":344},"09609":{"grossHkd":531424488.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1120/2025112000009.pdf","feePage":344},"02539":{"grossHkd":222224000.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1125/2025112500051.pdf","feePage":403},"02693":{"grossHkd":177390000.0,"fixedBps":260,"extraBps":80,"upperBps":340,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1125/2025112500049.pdf","feePage":415},"02408":{"grossHkd":685446080.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1127/2025112700009.pdf","feePage":397},"02658":{"grossHkd":1744089000.0,"fixedBps":198,"extraBps":30,"upperBps":228,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1127/2025112700013.pdf","feePage":467},"02676":{"grossHkd":2331020000.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1128/2025112800015.pdf","feePage":369},"02687":{"grossHkd":450002250.0,"fixedBps":250,"extraBps":50,"upperBps":300,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1128/2025112800005.pdf","feePage":321},"02659":{"grossHkd":1000110646.0,"fixedBps":250,"extraBps":150,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1202/2025120200034.pdf","feePage":523},"02665":{"route":"de_spac"},"07618":{"grossHkd":3033843420.0,"fixedBps":110,"extraBps":90,"upperBps":200,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1203/2025120300086.pdf","feePage":371},"02655":{"grossHkd":899885040.0,"fixedBps":500,"extraBps":200,"upperBps":700,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1208/2025120800011.pdf","feePage":438},"03887":{"grossHkd":1612968832.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1209/2025120900025.pdf","feePage":499},"02546":{"grossHkd":550003520.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1211/2025121100043.pdf","feePage":370},"03881":{"grossHkd":1422298740.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1211/2025121100007.pdf","feePage":486},"02396":{"grossHkd":674184160.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1212/2025121200081.pdf","feePage":506},"02581":{"grossHkd":625780000.0,"fixedBps":300,"extraBps":100,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1212/2025121200057.pdf","feePage":445},"02691":{"grossHkd":1291908000.0,"fixedBps":250,"extraBps":150,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1212/2025121200021.pdf","feePage":436},"02695":{"grossHkd":129960000.0,"fixedBps":160,"extraBps":40,"upperBps":200,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1212/2025121200055.pdf","feePage":395},"02635":{"grossHkd":302928000.0,"fixedBps":350,"extraBps":150,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1215/2025121500019.pdf","feePage":472},"02661":{"grossHkd":601927200.0,"fixedBps":350,"extraBps":100,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1215/2025121500031.pdf","feePage":306},"03378":{"grossHkd":586272000.0,"fixedBps":240,"extraBps":100,"upperBps":340,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1215/2025121500027.pdf","feePage":523},"02657":{"grossHkd":1249095078.0,"fixedBps":250,"extraBps":100,"upperBps":350,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800221.pdf","feePage":386},"02671":{"grossHkd":174660000.0,"fixedBps":210,"extraBps":190,"upperBps":400,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800035.pdf","feePage":479},"03317":{"grossHkd":1089331200.0,"fixedBps":350,"extraBps":100,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800027.pdf","feePage":363},"03696":{"grossHkd":2618900700.0,"fixedBps":300,"extraBps":250,"upperBps":550,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800031.pdf","feePage":447},"06600":{"grossHkd":1871280180.0,"fixedBps":225,"extraBps":225,"upperBps":450,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800167.pdf","feePage":479},"06651":{"grossHkd":731243600.0,"fixedBps":300,"extraBps":200,"upperBps":500,"prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800029.pdf","feePage":394}};
+/* === END YINGSIGHT_HIST_FEES === */
 
 const P0_WAITING = {"asOf":"2026-11-21","calendar":{"holidays":["2017-01-01","2017-01-02","2017-01-27","2017-01-28","2017-01-29","2017-01-30","2017-01-31","2017-02-01","2017-02-02","2017-04-02","2017-04-03","2017-04-04","2017-05-01","2017-05-28","2017-05-29","2017-05-30","2017-10-01","2017-10-02","2017-10-03","2017-10-04","2017-10-05","2017-10-06","2017-10-07","2017-10-08","2018-01-01","2018-02-15","2018-02-16","2018-02-17","2018-02-18","2018-02-19","2018-02-20","2018-02-21","2018-04-05","2018-04-06","2018-04-07","2018-04-29","2018-04-30","2018-05-01","2018-06-18","2018-09-24","2018-10-01","2018-10-02","2018-10-03","2018-10-04","2018-10-05","2018-10-06","2018-10-07","2018-12-30","2018-12-31","2019-01-01","2019-02-04","2019-02-05","2019-02-06","2019-02-07","2019-02-08","2019-02-09","2019-02-10","2019-04-05","2019-05-01","2019-05-02","2019-05-03","2019-05-04","2019-06-07","2019-09-13","2019-10-01","2019-10-02","2019-10-03","2019-10-04","2019-10-05","2019-10-06","2019-10-07","2020-01-01","2020-01-24","2020-01-25","2020-01-26","2020-01-27","2020-01-28","2020-01-29","2020-01-30","2020-01-31","2020-02-01","2020-02-02","2020-04-04","2020-04-05","2020-04-06","2020-05-01","2020-05-02","2020-05-03","2020-05-04","2020-05-05","2020-06-25","2020-06-26","2020-06-27","2020-10-01","2020-10-02","2020-10-03","2020-10-04","2020-10-05","2020-10-06","2020-10-07","2020-10-08","2021-01-01","2021-01-02","2021-01-03","2021-02-11","2021-02-12","2021-02-13","2021-02-14","2021-02-15","2021-02-16","2021-02-17","2021-04-03","2021-04-04","2021-04-05","2021-05-01","2021-05-02","2021-05-03","2021-05-04","2021-05-05","2021-06-12","2021-06-13","2021-06-14","2021-09-19","2021-09-20","2021-09-21","2021-10-01","2021-10-02","2021-10-03","2021-10-04","2021-10-05","2021-10-06","2021-10-07","2022-01-01","2022-01-02","2022-01-03","2022-01-31","2022-02-01","2022-02-02","2022-02-03","2022-02-04","2022-02-05","2022-02-06","2022-04-03","2022-04-04","2022-04-05","2022-04-30","2022-05-01","2022-05-02","2022-05-03","2022-05-04","2022-06-03","2022-06-04","2022-06-05","2022-09-10","2022-09-11","2022-09-12","2022-10-01","2022-10-02","2022-10-03","2022-10-04","2022-10-05","2022-10-06","2022-10-07","2022-12-31","2023-01-01","2023-01-02","2023-01-21","2023-01-22","2023-01-23","2023-01-24","2023-01-25","2023-01-26","2023-01-27","2023-04-05","2023-04-29","2023-04-30","2023-05-01","2023-05-02","2023-05-03","2023-06-22","2023-06-23","2023-06-24","2023-09-29","2023-09-30","2023-10-01","2023-10-02","2023-10-03","2023-10-04","2023-10-05","2023-10-06","2024-01-01","2024-02-10","2024-02-11","2024-02-12","2024-02-13","2024-02-14","2024-02-15","2024-02-16","2024-02-17","2024-04-04","2024-04-05","2024-04-06","2024-05-01","2024-05-02","2024-05-03","2024-05-04","2024-05-05","2024-06-10","2024-09-15","2024-09-16","2024-09-17","2024-10-01","2024-10-02","2024-10-03","2024-10-04","2024-10-05","2024-10-06","2024-10-07","2025-01-01","2025-01-28","2025-01-29","2025-01-30","2025-01-31","2025-02-01","2025-02-02","2025-02-03","2025-02-04","2025-04-04","2025-04-05","2025-04-06","2025-05-01","2025-05-02","2025-05-03","2025-05-04","2025-05-05","2025-05-31","2025-06-01","2025-06-02","2025-10-01","2025-10-02","2025-10-03","2025-10-04","2025-10-05","2025-10-06","2025-10-07","2025-10-08","2026-01-01","2026-01-02","2026-01-03","2026-02-15","2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-21","2026-02-22","2026-02-23","2026-04-04","2026-04-05","2026-04-06","2026-05-01","2026-05-02","2026-05-03","2026-05-04","2026-05-05","2026-06-19","2026-06-20","2026-06-21","2026-09-25","2026-09-26","2026-09-27","2026-10-01","2026-10-02","2026-10-03","2026-10-04","2026-10-05","2026-10-06","2026-10-07","2027-01-01","2027-01-02","2027-01-03","2027-02-05","2027-02-06","2027-02-07","2027-02-08","2027-02-09","2027-02-10","2027-02-11","2027-02-12","2027-02-13","2027-04-03","2027-04-04","2027-04-05","2027-05-01","2027-05-02","2027-05-03","2027-05-04","2027-05-05","2027-06-09","2027-09-15","2027-10-01","2027-10-02","2027-10-03","2027-10-04","2027-10-05","2027-10-06","2027-10-07"],"workdays":["2017-01-22","2017-02-04","2017-04-01","2017-05-27","2017-09-30","2018-02-11","2018-02-24","2018-04-08","2018-04-28","2018-09-29","2018-09-30","2018-12-29","2019-02-02","2019-02-03","2019-04-28","2019-05-05","2019-09-29","2019-10-12","2020-01-19","2020-04-26","2020-05-09","2020-06-28","2020-09-27","2020-10-10","2021-02-07","2021-02-20","2021-04-25","2021-05-08","2021-09-18","2021-09-26","2021-10-09","2022-01-29","2022-01-30","2022-04-02","2022-04-24","2022-05-07","2022-10-08","2022-10-09","2023-01-28","2023-01-29","2023-04-23","2023-05-06","2023-06-25","2023-10-07","2023-10-08","2024-02-04","2024-02-18","2024-04-07","2024-04-28","2024-05-11","2024-09-14","2024-09-29","2024-10-12","2025-01-26","2025-02-08","2025-04-27","2025-09-28","2025-10-11","2026-01-04","2026-02-14","2026-02-28","2026-05-09","2026-09-20","2026-10-10","2027-01-31","2027-02-14","2027-05-08","2027-09-26","2027-10-09"],"years":[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027]},"dates":{"2019-04-08":{"calendar":2784,"business":1900},"2019-12-31":{"calendar":2517,"business":1715},"2020-07-10":{"calendar":2325,"business":1586},"2020-10-08":{"calendar":2235,"business":1527},"2021-02-10":{"calendar":2110,"business":1437},"2021-03-29":{"calendar":2063,"business":1408},"2021-04-14":{"calendar":2047,"business":1397},"2021-04-30":{"calendar":2031,"business":1384},"2021-05-31":{"calendar":2000,"business":1365},"2021-06-15":{"calendar":1985,"business":1355},"2021-06-24":{"calendar":1976,"business":1348},"2021-06-29":{"calendar":1971,"business":1345},"2021-06-30":{"calendar":1970,"business":1344},"2021-08-13":{"calendar":1926,"business":1312},"2021-08-25":{"calendar":1914,"business":1304},"2021-09-30":{"calendar":1878,"business":1278},"2021-10-29":{"calendar":1849,"business":1261},"2022-01-10":{"calendar":1776,"business":1211},"2022-01-24":{"calendar":1762,"business":1201},"2022-02-25":{"calendar":1730,"business":1180},"2022-02-28":{"calendar":1727,"business":1179},"2022-03-30":{"calendar":1697,"business":1157},"2022-04-19":{"calendar":1677,"business":1144},"2022-04-29":{"calendar":1667,"business":1135},"2022-05-20":{"calendar":1646,"business":1122},"2022-05-24":{"calendar":1642,"business":1120},"2022-05-27":{"calendar":1639,"business":1117},"2022-05-30":{"calendar":1636,"business":1116},"2022-05-31":{"calendar":1635,"business":1115},"2022-06-07":{"calendar":1628,"business":1111},"2022-06-15":{"calendar":1620,"business":1105},"2022-06-16":{"calendar":1619,"business":1104},"2022-06-17":{"calendar":1618,"business":1103},"2022-06-27":{"calendar":1608,"business":1097},"2022-06-28":{"calendar":1607,"business":1096},"2022-06-29":{"calendar":1606,"business":1095},"2022-06-30":{"calendar":1605,"business":1094},"2022-07-06":{"calendar":1599,"business":1090},"2022-07-21":{"calendar":1584,"business":1079},"2022-09-09":{"calendar":1534,"business":1043},"2022-10-24":{"calendar":1489,"business":1016},"2022-10-28":{"calendar":1485,"business":1012},"2022-11-09":{"calendar":1473,"business":1004},"2022-11-17":{"calendar":1465,"business":998},"2022-11-21":{"calendar":1461,"business":996},"2022-11-22":{"calendar":1460,"business":995},"2022-11-25":{"calendar":1457,"business":992},"2022-12-07":{"calendar":1445,"business":984},"2022-12-08":{"calendar":1444,"business":983},"2022-12-09":{"calendar":1443,"business":982},"2022-12-14":{"calendar":1438,"business":979},"2022-12-15":{"calendar":1437,"business":978},"2022-12-29":{"calendar":1423,"business":968},"2022-12-30":{"calendar":1422,"business":967},"2023-01-13":{"calendar":1408,"business":958},"2023-01-26":{"calendar":1395,"business":953},"2023-01-31":{"calendar":1390,"business":949},"2023-02-01":{"calendar":1389,"business":948},"2023-02-13":{"calendar":1377,"business":940},"2023-02-20":{"calendar":1370,"business":935},"2023-02-21":{"calendar":1369,"business":934},"2023-02-24":{"calendar":1366,"business":931},"2023-02-27":{"calendar":1363,"business":930},"2023-02-28":{"calendar":1362,"business":929},"2023-03-03":{"calendar":1359,"business":926},"2023-03-10":{"calendar":1352,"business":921},"2023-03-13":{"calendar":1349,"business":920},"2023-03-14":{"calendar":1348,"business":919},"2023-03-16":{"calendar":1346,"business":917},"2023-03-20":{"calendar":1342,"business":915},"2023-03-26":{"calendar":1336,"business":911},"2023-03-28":{"calendar":1334,"business":909},"2023-03-29":{"calendar":1333,"business":908},"2023-03-30":{"calendar":1332,"business":907},"2023-03-31":{"calendar":1331,"business":906},"2023-04-03":{"calendar":1328,"business":905},"2023-04-04":{"calendar":1327,"business":904},"2023-04-11":{"calendar":1320,"business":900},"2023-04-13":{"calendar":1318,"business":898},"2023-04-20":{"calendar":1311,"business":893},"2023-04-24":{"calendar":1307,"business":890},"2023-04-28":{"calendar":1303,"business":886},"2023-05-05":{"calendar":1296,"business":884},"2023-05-10":{"calendar":1291,"business":880},"2023-05-11":{"calendar":1290,"business":879},"2023-05-16":{"calendar":1285,"business":876},"2023-05-22":{"calendar":1279,"business":872},"2023-05-25":{"calendar":1276,"business":869},"2023-05-29":{"calendar":1272,"business":867},"2023-05-30":{"calendar":1271,"business":866},"2023-05-31":{"calendar":1270,"business":865},"2023-06-01":{"calendar":1269,"business":864},"2023-06-06":{"calendar":1264,"business":861},"2023-06-07":{"calendar":1263,"business":860},"2023-06-08":{"calendar":1262,"business":859},"2023-06-11":{"calendar":1259,"business":858},"2023-06-12":{"calendar":1258,"business":857},"2023-06-13":{"calendar":1257,"business":856},"2023-06-16":{"calendar":1254,"business":853},"2023-06-19":{"calendar":1251,"business":852},"2023-06-21":{"calendar":1249,"business":850},"2023-06-25":{"calendar":1245,"business":849},"2023-06-27":{"calendar":1243,"business":847},"2023-06-28":{"calendar":1242,"business":846},"2023-06-29":{"calendar":1241,"business":845},"2023-06-30":{"calendar":1240,"business":844},"2023-07-09":{"calendar":1231,"business":839},"2023-07-25":{"calendar":1215,"business":827},"2023-07-31":{"calendar":1209,"business":823},"2023-08-03":{"calendar":1206,"business":820},"2023-08-08":{"calendar":1201,"business":817},"2023-08-10":{"calendar":1199,"business":815},"2023-08-11":{"calendar":1198,"business":814},"2023-08-15":{"calendar":1194,"business":812},"2023-08-17":{"calendar":1192,"business":810},"2023-08-18":{"calendar":1191,"business":809},"2023-08-21":{"calendar":1188,"business":808},"2023-08-22":{"calendar":1187,"business":807},"2023-08-25":{"calendar":1184,"business":804},"2023-08-28":{"calendar":1181,"business":803},"2023-08-30":{"calendar":1179,"business":801},"2023-09-04":{"calendar":1174,"business":798},"2023-09-08":{"calendar":1170,"business":794},"2023-09-19":{"calendar":1159,"business":787},"2023-09-20":{"calendar":1158,"business":786},"2023-09-22":{"calendar":1156,"business":784},"2023-09-27":{"calendar":1151,"business":781},"2023-09-28":{"calendar":1150,"business":780},"2023-09-29":{"calendar":1149,"business":780},"2023-10-03":{"calendar":1145,"business":780},"2023-10-04":{"calendar":1144,"business":780},"2023-10-05":{"calendar":1143,"business":780},"2023-10-06":{"calendar":1142,"business":780},"2023-10-24":{"calendar":1124,"business":766},"2023-11-03":{"calendar":1114,"business":758},"2023-11-10":{"calendar":1107,"business":753},"2023-11-17":{"calendar":1100,"business":748},"2023-11-22":{"calendar":1095,"business":745},"2023-11-30":{"calendar":1087,"business":739},"2023-12-01":{"calendar":1086,"business":738},"2023-12-04":{"calendar":1083,"business":737},"2023-12-05":{"calendar":1082,"business":736},"2023-12-15":{"calendar":1072,"business":728},"2023-12-28":{"calendar":1059,"business":719},"2023-12-29":{"calendar":1058,"business":718},"2024-01-02":{"calendar":1054,"business":717},"2024-01-11":{"calendar":1045,"business":710},"2024-01-12":{"calendar":1044,"business":709},"2024-01-16":{"calendar":1040,"business":707},"2024-01-22":{"calendar":1034,"business":703},"2024-01-26":{"calendar":1030,"business":699},"2024-01-29":{"calendar":1027,"business":698},"2024-01-30":{"calendar":1026,"business":697},"2024-02-01":{"calendar":1024,"business":695},"2024-02-06":{"calendar":1019,"business":691},"2024-02-09":{"calendar":1016,"business":688},"2024-02-14":{"calendar":1011,"business":688},"2024-02-22":{"calendar":1003,"business":683},"2024-02-23":{"calendar":1002,"business":682},"2024-02-26":{"calendar":999,"business":681},"2024-02-27":{"calendar":998,"business":680},"2024-02-28":{"calendar":997,"business":679},"2024-02-29":{"calendar":996,"business":678},"2024-03-04":{"calendar":992,"business":676},"2024-03-06":{"calendar":990,"business":674},"2024-03-08":{"calendar":988,"business":672},"2024-03-12":{"calendar":984,"business":670},"2024-03-15":{"calendar":981,"business":667},"2024-03-18":{"calendar":978,"business":666},"2024-03-19":{"calendar":977,"business":665},"2024-03-20":{"calendar":976,"business":664},"2024-03-22":{"calendar":974,"business":662},"2024-03-25":{"calendar":971,"business":661},"2024-03-26":{"calendar":970,"business":660},"2024-03-27":{"calendar":969,"business":659},"2024-03-28":{"calendar":968,"business":658},"2024-04-03":{"calendar":962,"business":654},"2024-04-08":{"calendar":957,"business":652},"2024-04-19":{"calendar":946,"business":643},"2024-04-22":{"calendar":943,"business":642},"2024-04-26":{"calendar":939,"business":638},"2024-04-29":{"calendar":936,"business":636},"2024-04-30":{"calendar":935,"business":635},"2024-05-03":{"calendar":932,"business":635},"2024-05-10":{"calendar":925,"business":630},"2024-05-13":{"calendar":922,"business":628},"2024-05-15":{"calendar":920,"business":626},"2024-05-16":{"calendar":919,"business":625},"2024-05-17":{"calendar":918,"business":624},"2024-05-27":{"calendar":908,"business":618},"2024-05-28":{"calendar":907,"business":617},"2024-05-30":{"calendar":905,"business":615},"2024-05-31":{"calendar":904,"business":614},"2024-06-12":{"calendar":892,"business":607},"2024-06-25":{"calendar":879,"business":598},"2024-06-26":{"calendar":878,"business":597},"2024-06-27":{"calendar":877,"business":596},"2024-06-28":{"calendar":876,"business":595},"2024-07-01":{"calendar":873,"business":594},"2024-07-10":{"calendar":864,"business":587},"2024-07-16":{"calendar":858,"business":583},"2024-07-18":{"calendar":856,"business":581},"2024-07-24":{"calendar":850,"business":577},"2024-07-26":{"calendar":848,"business":575},"2024-07-29":{"calendar":845,"business":574},"2024-07-30":{"calendar":844,"business":573},"2024-07-31":{"calendar":843,"business":572},"2024-08-12":{"calendar":831,"business":564},"2024-08-23":{"calendar":820,"business":555},"2024-08-26":{"calendar":817,"business":554},"2024-08-27":{"calendar":816,"business":553},"2024-08-30":{"calendar":813,"business":550},"2024-09-02":{"calendar":810,"business":549},"2024-09-13":{"calendar":799,"business":540},"2024-09-19":{"calendar":793,"business":537},"2024-09-20":{"calendar":792,"business":536},"2024-09-22":{"calendar":790,"business":536},"2024-09-26":{"calendar":786,"business":532},"2024-09-29":{"calendar":783,"business":530},"2024-09-30":{"calendar":782,"business":529},"2024-10-01":{"calendar":781,"business":529},"2024-10-04":{"calendar":778,"business":529},"2024-10-09":{"calendar":773,"business":527},"2024-10-14":{"calendar":768,"business":523},"2024-10-29":{"calendar":753,"business":512},"2024-10-31":{"calendar":751,"business":510},"2024-11-01":{"calendar":750,"business":509},"2024-11-07":{"calendar":744,"business":505},"2024-11-08":{"calendar":743,"business":504},"2024-11-12":{"calendar":739,"business":502},"2024-11-13":{"calendar":738,"business":501},"2024-11-15":{"calendar":736,"business":499},"2024-11-18":{"calendar":733,"business":498},"2024-11-22":{"calendar":729,"business":494},"2024-11-24":{"calendar":727,"business":494},"2024-11-25":{"calendar":726,"business":493},"2024-11-28":{"calendar":723,"business":490},"2024-11-29":{"calendar":722,"business":489},"2024-12-02":{"calendar":719,"business":488},"2024-12-03":{"calendar":718,"business":487},"2024-12-04":{"calendar":717,"business":486},"2024-12-06":{"calendar":715,"business":484},"2024-12-08":{"calendar":713,"business":484},"2024-12-09":{"calendar":712,"business":483},"2024-12-11":{"calendar":710,"business":481},"2024-12-12":{"calendar":709,"business":480},"2024-12-13":{"calendar":708,"business":479},"2024-12-15":{"calendar":706,"business":479},"2024-12-16":{"calendar":705,"business":478},"2024-12-20":{"calendar":701,"business":474},"2024-12-23":{"calendar":698,"business":473},"2024-12-27":{"calendar":694,"business":469},"2024-12-30":{"calendar":691,"business":468},"2024-12-31":{"calendar":690,"business":467},"2025-01-01":{"calendar":689,"business":467},"2025-01-02":{"calendar":688,"business":466},"2025-01-03":{"calendar":687,"business":465},"2025-01-06":{"calendar":684,"business":464},"2025-01-13":{"calendar":677,"business":459},"2025-01-15":{"calendar":675,"business":457},"2025-01-16":{"calendar":674,"business":456},"2025-01-17":{"calendar":673,"business":455},"2025-01-20":{"calendar":670,"business":454},"2025-01-21":{"calendar":669,"business":453},"2025-01-23":{"calendar":667,"business":451},"2025-01-24":{"calendar":666,"business":450},"2025-01-27":{"calendar":663,"business":448},"2025-01-28":{"calendar":662,"business":448},"2025-02-07":{"calendar":652,"business":445},"2025-02-11":{"calendar":648,"business":442},"2025-02-13":{"calendar":646,"business":440},"2025-02-14":{"calendar":645,"business":439},"2025-02-17":{"calendar":642,"business":438},"2025-02-18":{"calendar":641,"business":437},"2025-02-20":{"calendar":639,"business":435},"2025-02-21":{"calendar":638,"business":434},"2025-02-24":{"calendar":635,"business":433},"2025-02-25":{"calendar":634,"business":432},"2025-02-26":{"calendar":633,"business":431},"2025-02-27":{"calendar":632,"business":430},"2025-02-28":{"calendar":631,"business":429},"2025-03-07":{"calendar":624,"business":424},"2025-03-11":{"calendar":620,"business":422},"2025-03-21":{"calendar":610,"business":414},"2025-03-25":{"calendar":606,"business":412},"2025-03-30":{"calendar":601,"business":409},"2025-03-31":{"calendar":600,"business":408},"2025-04-03":{"calendar":597,"business":405},"2025-04-08":{"calendar":592,"business":403},"2025-04-09":{"calendar":591,"business":402},"2025-04-10":{"calendar":590,"business":401},"2025-04-11":{"calendar":589,"business":400},"2025-04-14":{"calendar":586,"business":399},"2025-04-15":{"calendar":585,"business":398},"2025-04-16":{"calendar":584,"business":397},"2025-04-17":{"calendar":583,"business":396},"2025-04-18":{"calendar":582,"business":395},"2025-04-22":{"calendar":578,"business":393},"2025-04-23":{"calendar":577,"business":392},"2025-04-25":{"calendar":575,"business":390},"2025-04-28":{"calendar":572,"business":388},"2025-04-29":{"calendar":571,"business":387},"2025-04-30":{"calendar":570,"business":386},"2025-05-02":{"calendar":568,"business":386},"2025-05-07":{"calendar":563,"business":384},"2025-05-09":{"calendar":561,"business":382},"2025-05-16":{"calendar":554,"business":377},"2025-05-19":{"calendar":551,"business":376},"2025-05-22":{"calendar":548,"business":373},"2025-05-23":{"calendar":547,"business":372},"2025-05-26":{"calendar":544,"business":371},"2025-05-27":{"calendar":543,"business":370},"2025-05-28":{"calendar":542,"business":369},"2025-05-29":{"calendar":541,"business":368},"2025-05-30":{"calendar":540,"business":367},"2025-06-01":{"calendar":538,"business":367},"2025-06-03":{"calendar":536,"business":366},"2025-06-04":{"calendar":535,"business":365},"2025-06-08":{"calendar":531,"business":363},"2025-06-09":{"calendar":530,"business":362},"2025-06-10":{"calendar":529,"business":361},"2025-06-11":{"calendar":528,"business":360},"2025-06-13":{"calendar":526,"business":358},"2025-06-16":{"calendar":523,"business":357},"2025-06-17":{"calendar":522,"business":356},"2025-06-18":{"calendar":521,"business":355},"2025-06-19":{"calendar":520,"business":354},"2025-06-20":{"calendar":519,"business":353},"2025-06-23":{"calendar":516,"business":352},"2025-06-25":{"calendar":514,"business":350},"2025-06-26":{"calendar":513,"business":349},"2025-06-27":{"calendar":512,"business":348},"2025-06-29":{"calendar":510,"business":348},"2025-06-30":{"calendar":509,"business":347},"2025-07-01":{"calendar":508,"business":346},"2025-07-07":{"calendar":502,"business":342},"2025-07-08":{"calendar":501,"business":341},"2025-07-09":{"calendar":500,"business":340},"2025-07-10":{"calendar":499,"business":339},"2025-07-11":{"calendar":498,"business":338},"2025-07-15":{"calendar":494,"business":336},"2025-07-16":{"calendar":493,"business":335},"2025-07-18":{"calendar":491,"business":333},"2025-07-21":{"calendar":488,"business":332},"2025-07-22":{"calendar":487,"business":331},"2025-07-24":{"calendar":485,"business":329},"2025-07-25":{"calendar":484,"business":328},"2025-07-29":{"calendar":480,"business":326},"2025-07-30":{"calendar":479,"business":325},"2025-07-31":{"calendar":478,"business":324},"2025-08-01":{"calendar":477,"business":323},"2025-08-06":{"calendar":472,"business":320},"2025-08-07":{"calendar":471,"business":319},"2025-08-12":{"calendar":466,"business":316},"2025-08-13":{"calendar":465,"business":315},"2025-08-14":{"calendar":464,"business":314},"2025-08-15":{"calendar":463,"business":313},"2025-08-18":{"calendar":460,"business":312},"2025-08-20":{"calendar":458,"business":310},"2025-08-21":{"calendar":457,"business":309},"2025-08-22":{"calendar":456,"business":308},"2025-08-25":{"calendar":453,"business":307},"2025-08-26":{"calendar":452,"business":306},"2025-08-27":{"calendar":451,"business":305},"2025-08-28":{"calendar":450,"business":304},"2025-08-29":{"calendar":449,"business":303},"2025-08-31":{"calendar":447,"business":303},"2025-09-02":{"calendar":445,"business":301},"2025-09-04":{"calendar":443,"business":299},"2025-09-05":{"calendar":442,"business":298},"2025-09-08":{"calendar":439,"business":297},"2025-09-09":{"calendar":438,"business":296},"2025-09-10":{"calendar":437,"business":295},"2025-09-11":{"calendar":436,"business":294},"2025-09-12":{"calendar":435,"business":293},"2025-09-15":{"calendar":432,"business":292},"2025-09-16":{"calendar":431,"business":291},"2025-09-19":{"calendar":428,"business":288},"2025-09-22":{"calendar":425,"business":287},"2025-09-23":{"calendar":424,"business":286},"2025-09-24":{"calendar":423,"business":285},"2025-09-25":{"calendar":422,"business":284},"2025-09-26":{"calendar":421,"business":283},"2025-09-28":{"calendar":419,"business":282},"2025-09-29":{"calendar":418,"business":281},"2025-09-30":{"calendar":417,"business":280},"2025-10-02":{"calendar":415,"business":280},"2025-10-05":{"calendar":412,"business":280},"2025-10-08":{"calendar":409,"business":280},"2025-10-09":{"calendar":408,"business":279},"2025-10-10":{"calendar":407,"business":278},"2025-10-11":{"calendar":406,"business":277},"2025-10-13":{"calendar":404,"business":276},"2025-10-14":{"calendar":403,"business":275},"2025-10-15":{"calendar":402,"business":274},"2025-10-16":{"calendar":401,"business":273},"2025-10-17":{"calendar":400,"business":272},"2025-10-20":{"calendar":397,"business":271},"2025-10-22":{"calendar":395,"business":269},"2025-10-23":{"calendar":394,"business":268},"2025-10-24":{"calendar":393,"business":267},"2025-10-27":{"calendar":390,"business":266},"2025-10-28":{"calendar":389,"business":265},"2025-10-29":{"calendar":388,"business":264},"2025-10-30":{"calendar":387,"business":263},"2025-10-31":{"calendar":386,"business":262},"2025-11-02":{"calendar":384,"business":262},"2025-11-03":{"calendar":383,"business":261},"2025-11-05":{"calendar":381,"business":259},"2025-11-06":{"calendar":380,"business":258},"2025-11-07":{"calendar":379,"business":257},"2025-11-10":{"calendar":376,"business":256},"2025-11-11":{"calendar":375,"business":255},"2025-11-12":{"calendar":374,"business":254},"2025-11-13":{"calendar":373,"business":253},"2025-11-14":{"calendar":372,"business":252},"2025-11-17":{"calendar":369,"business":251},"2025-11-18":{"calendar":368,"business":250},"2025-11-20":{"calendar":366,"business":248},"2025-11-21":{"calendar":365,"business":247},"2025-11-22":{"calendar":364,"business":247},"2025-11-24":{"calendar":362,"business":246},"2025-11-25":{"calendar":361,"business":245},"2025-11-26":{"calendar":360,"business":244},"2025-11-27":{"calendar":359,"business":243},"2025-11-28":{"calendar":358,"business":242},"2025-11-30":{"calendar":356,"business":242},"2025-12-01":{"calendar":355,"business":241},"2025-12-02":{"calendar":354,"business":240},"2025-12-03":{"calendar":353,"business":239},"2025-12-04":{"calendar":352,"business":238},"2025-12-05":{"calendar":351,"business":237},"2025-12-06":{"calendar":350,"business":237},"2025-12-08":{"calendar":348,"business":236},"2025-12-09":{"calendar":347,"business":235},"2025-12-10":{"calendar":346,"business":234},"2025-12-11":{"calendar":345,"business":233},"2025-12-12":{"calendar":344,"business":232},"2025-12-14":{"calendar":342,"business":232},"2025-12-15":{"calendar":341,"business":231},"2025-12-17":{"calendar":339,"business":229},"2025-12-18":{"calendar":338,"business":228},"2025-12-19":{"calendar":337,"business":227},"2025-12-21":{"calendar":335,"business":227},"2025-12-22":{"calendar":334,"business":226},"2025-12-23":{"calendar":333,"business":225},"2025-12-24":{"calendar":332,"business":224},"2025-12-29":{"calendar":327,"business":221},"2025-12-30":{"calendar":326,"business":220},"2025-12-31":{"calendar":325,"business":219},"2026-01-01":{"calendar":324,"business":219},"2026-01-02":{"calendar":323,"business":219},"2026-01-04":{"calendar":321,"business":218},"2026-01-05":{"calendar":320,"business":217},"2026-01-06":{"calendar":319,"business":216},"2026-01-07":{"calendar":318,"business":215},"2026-01-08":{"calendar":317,"business":214},"2026-01-09":{"calendar":316,"business":213},"2026-01-12":{"calendar":313,"business":212},"2026-01-13":{"calendar":312,"business":211},"2026-01-14":{"calendar":311,"business":210},"2026-01-15":{"calendar":310,"business":209},"2026-01-16":{"calendar":309,"business":208},"2026-01-18":{"calendar":307,"business":208},"2026-01-19":{"calendar":306,"business":207},"2026-01-20":{"calendar":305,"business":206},"2026-01-21":{"calendar":304,"business":205},"2026-01-22":{"calendar":303,"business":204},"2026-01-23":{"calendar":302,"business":203},"2026-01-25":{"calendar":300,"business":203},"2026-01-26":{"calendar":299,"business":202},"2026-01-27":{"calendar":298,"business":201},"2026-01-28":{"calendar":297,"business":200},"2026-01-29":{"calendar":296,"business":199},"2026-01-30":{"calendar":295,"business":198},"2026-02-02":{"calendar":292,"business":197},"2026-02-03":{"calendar":291,"business":196},"2026-02-04":{"calendar":290,"business":195},"2026-02-05":{"calendar":289,"business":194},"2026-02-06":{"calendar":288,"business":193},"2026-02-08":{"calendar":286,"business":193},"2026-02-09":{"calendar":285,"business":192},"2026-02-10":{"calendar":284,"business":191},"2026-02-11":{"calendar":283,"business":190},"2026-02-12":{"calendar":282,"business":189},"2026-02-13":{"calendar":281,"business":188},"2026-02-14":{"calendar":280,"business":187},"2026-02-15":{"calendar":279,"business":187},"2026-02-16":{"calendar":278,"business":187},"2026-02-20":{"calendar":274,"business":187},"2026-02-24":{"calendar":270,"business":186},"2026-02-25":{"calendar":269,"business":185},"2026-02-26":{"calendar":268,"business":184},"2026-02-27":{"calendar":267,"business":183},"2026-03-02":{"calendar":264,"business":181},"2026-03-03":{"calendar":263,"business":180},"2026-03-04":{"calendar":262,"business":179},"2026-03-05":{"calendar":261,"business":178},"2026-03-06":{"calendar":260,"business":177},"2026-03-09":{"calendar":257,"business":176},"2026-03-11":{"calendar":255,"business":174},"2026-03-13":{"calendar":253,"business":172},"2026-03-15":{"calendar":251,"business":172},"2026-03-16":{"calendar":250,"business":171},"2026-03-17":{"calendar":249,"business":170},"2026-03-18":{"calendar":248,"business":169},"2026-03-19":{"calendar":247,"business":168},"2026-03-20":{"calendar":246,"business":167},"2026-03-23":{"calendar":243,"business":166},"2026-03-24":{"calendar":242,"business":165},"2026-03-25":{"calendar":241,"business":164},"2026-03-26":{"calendar":240,"business":163},"2026-03-27":{"calendar":239,"business":162},"2026-03-29":{"calendar":237,"business":162},"2026-03-30":{"calendar":236,"business":161},"2026-03-31":{"calendar":235,"business":160},"2026-04-01":{"calendar":234,"business":159},"2026-04-02":{"calendar":233,"business":158},"2026-04-03":{"calendar":232,"business":157},"2026-04-07":{"calendar":228,"business":156},"2026-04-08":{"calendar":227,"business":155},"2026-04-09":{"calendar":226,"business":154},"2026-04-10":{"calendar":225,"business":153},"2026-04-12":{"calendar":223,"business":153},"2026-04-13":{"calendar":222,"business":152},"2026-04-14":{"calendar":221,"business":151},"2026-04-15":{"calendar":220,"business":150},"2026-04-16":{"calendar":219,"business":149},"2026-04-17":{"calendar":218,"business":148},"2026-04-20":{"calendar":215,"business":147},"2026-04-21":{"calendar":214,"business":146},"2026-04-22":{"calendar":213,"business":145},"2026-04-23":{"calendar":212,"business":144},"2026-04-24":{"calendar":211,"business":143},"2026-04-27":{"calendar":208,"business":142},"2026-04-28":{"calendar":207,"business":141},"2026-04-29":{"calendar":206,"business":140},"2026-04-30":{"calendar":205,"business":139},"2026-05-04":{"calendar":201,"business":139},"2026-05-05":{"calendar":200,"business":139},"2026-05-06":{"calendar":199,"business":138},"2026-05-07":{"calendar":198,"business":137},"2026-05-08":{"calendar":197,"business":136},"2026-05-09":{"calendar":196,"business":135},"2026-05-10":{"calendar":195,"business":135},"2026-05-11":{"calendar":194,"business":134},"2026-05-12":{"calendar":193,"business":133},"2026-05-13":{"calendar":192,"business":132},"2026-05-14":{"calendar":191,"business":131},"2026-05-15":{"calendar":190,"business":130},"2026-05-18":{"calendar":187,"business":129},"2026-05-19":{"calendar":186,"business":128},"2026-05-20":{"calendar":185,"business":127},"2026-05-21":{"calendar":184,"business":126},"2026-05-22":{"calendar":183,"business":125},"2026-05-25":{"calendar":180,"business":124},"2026-05-26":{"calendar":179,"business":123},"2026-05-27":{"calendar":178,"business":122},"2026-05-28":{"calendar":177,"business":121},"2026-05-29":{"calendar":176,"business":120},"2026-05-31":{"calendar":174,"business":120},"2026-06-01":{"calendar":173,"business":119},"2026-06-02":{"calendar":172,"business":118},"2026-06-03":{"calendar":171,"business":117},"2026-06-04":{"calendar":170,"business":116},"2026-06-05":{"calendar":169,"business":115},"2026-06-07":{"calendar":167,"business":115},"2026-06-08":{"calendar":166,"business":114},"2026-06-09":{"calendar":165,"business":113},"2026-06-10":{"calendar":164,"business":112},"2026-06-11":{"calendar":163,"business":111},"2026-06-12":{"calendar":162,"business":110},"2026-06-14":{"calendar":160,"business":110},"2026-06-15":{"calendar":159,"business":109},"2026-06-16":{"calendar":158,"business":108},"2026-06-17":{"calendar":157,"business":107},"2026-06-18":{"calendar":156,"business":106},"2026-06-22":{"calendar":152,"business":105},"2026-06-23":{"calendar":151,"business":104},"2026-06-24":{"calendar":150,"business":103},"2026-06-25":{"calendar":149,"business":102},"2026-06-26":{"calendar":148,"business":101},"2026-06-29":{"calendar":145,"business":100},"2026-06-30":{"calendar":144,"business":99},"2026-07-01":{"calendar":143,"business":98},"2026-07-02":{"calendar":142,"business":97},"2026-07-03":{"calendar":141,"business":96},"2026-07-05":{"calendar":139,"business":96},"2026-07-06":{"calendar":138,"business":95},"2026-07-07":{"calendar":137,"business":94},"2026-07-08":{"calendar":136,"business":93},"2026-07-09":{"calendar":135,"business":92},"2026-07-10":{"calendar":134,"business":91},"2026-07-13":{"calendar":131,"business":90},"2026-07-14":{"calendar":130,"business":89},"2026-07-15":{"calendar":129,"business":88},"2026-07-16":{"calendar":128,"business":87},"2026-07-17":{"calendar":127,"business":86},"2026-07-19":{"calendar":125,"business":86},"2026-07-20":{"calendar":124,"business":85},"2026-07-22":{"calendar":122,"business":83},"2026-07-23":{"calendar":121,"business":82},"2026-07-24":{"calendar":120,"business":81},"2026-07-27":{"calendar":117,"business":80},"2026-07-28":{"calendar":116,"business":79},"2026-07-29":{"calendar":115,"business":78},"2026-07-30":{"calendar":114,"business":77},"2026-07-31":{"calendar":113,"business":76},"2026-08-03":{"calendar":110,"business":75},"2026-08-04":{"calendar":109,"business":74},"2026-08-06":{"calendar":107,"business":72},"2026-08-07":{"calendar":106,"business":71},"2026-08-09":{"calendar":104,"business":71},"2026-08-10":{"calendar":103,"business":70},"2026-08-11":{"calendar":102,"business":69},"2026-08-12":{"calendar":101,"business":68},"2026-08-13":{"calendar":100,"business":67},"2026-08-14":{"calendar":99,"business":66},"2026-08-17":{"calendar":96,"business":65},"2026-08-18":{"calendar":95,"business":64},"2026-08-19":{"calendar":94,"business":63},"2026-08-20":{"calendar":93,"business":62},"2026-08-21":{"calendar":92,"business":61},"2026-08-24":{"calendar":89,"business":60},"2026-08-25":{"calendar":88,"business":59},"2026-08-26":{"calendar":87,"business":58},"2026-08-27":{"calendar":86,"business":57},"2026-08-28":{"calendar":85,"business":56},"2026-08-30":{"calendar":83,"business":56},"2026-08-31":{"calendar":82,"business":55},"2026-09-01":{"calendar":81,"business":54},"2026-09-02":{"calendar":80,"business":53},"2026-09-03":{"calendar":79,"business":52},"2026-09-04":{"calendar":78,"business":51},"2026-09-08":{"calendar":74,"business":49},"2026-09-10":{"calendar":72,"business":47},"2026-09-11":{"calendar":71,"business":46},"2026-09-13":{"calendar":69,"business":46},"2026-09-14":{"calendar":68,"business":45},"2026-09-15":{"calendar":67,"business":44},"2026-09-16":{"calendar":66,"business":43},"2026-09-17":{"calendar":65,"business":42},"2026-09-18":{"calendar":64,"business":41},"2026-09-19":{"calendar":63,"business":41},"2026-09-21":{"calendar":61,"business":39},"2026-09-22":{"calendar":60,"business":38},"2026-09-23":{"calendar":59,"business":37},"2026-09-24":{"calendar":58,"business":36},"2026-09-27":{"calendar":55,"business":36},"2026-09-28":{"calendar":54,"business":35},"2026-09-29":{"calendar":53,"business":34},"2026-09-30":{"calendar":52,"business":33},"2026-10-02":{"calendar":50,"business":33},"2026-10-08":{"calendar":44,"business":32},"2026-10-10":{"calendar":42,"business":30},"2026-10-14":{"calendar":38,"business":27},"2026-10-19":{"calendar":33,"business":24},"2026-10-22":{"calendar":30,"business":21},"2026-10-26":{"calendar":26,"business":19},"2026-10-29":{"calendar":23,"business":16},"2026-11-02":{"calendar":19,"business":14},"2026-11-04":{"calendar":17,"business":12},"2026-11-10":{"calendar":11,"business":8},"2026-11-11":{"calendar":10,"business":7},"2026-11-12":{"calendar":9,"business":6},"2026-11-16":{"calendar":5,"business":4}}};
 /*!
@@ -4215,7 +4219,7 @@ function filterFeeRoster(rows,c={}) {
   if(c.sort==='upper')return r.upperBps??null;
   if(c.sort==='sponsorFee')return p0DealSponsorFeeHkd(r).hkd;
   if(c.sort==='mcap')return mcapOf(r);
-  if(c.sort==='dispersedTail'||c.sort==='globalMandate')return globalThis.YINGSIGHT_FLOAT_MICRO_UI?.getFeeSortValue?.(r,c.sort)??null;
+  if(c.sort==='intlSub'||c.sort==='placees'||c.sort==='hkpoSub'||c.sort==='globalMandate')return globalThis.YINGSIGHT_FLOAT_MICRO_UI?.getFeeSortValue?.(r,c.sort)??null;
   return r.route==='paused_offer'?r.noticeDate:r.date;
  };
  return out.sort((a,b)=>{const av=value(a),bv=value(b);if(av===null&&bv!==null)return 1;if(bv===null&&av!==null)return-1;if(av!==null&&bv!==null&&av!==bv)return(typeof av==='number'?av-bv:String(av).localeCompare(String(bv)))*direction;return a.code.localeCompare(b.code);});
@@ -5992,14 +5996,21 @@ function resolveIpoStructureProfile(roundId, ctx = {}) {
         countLabel: `${d.cornerstones?.length || "多"} 席基石 · ${offeringNumber(cs)} 股`,
         lockupMonths: 6,
         amountHkdM: (cs * (o.final || 0)) / 1e6,
-        note: "按最终发售价及适用的禁售期限跟踪基石投资账面/封顶回报。",
-      } : null,
+        note: "",
+      } : {
+        countLabel: "无基石配售",
+        lockupMonths: 0,
+        amountHkdM: 0,
+        isZeroCs: true,
+        note: "100% 市场化分销",
+      },
       executionItems: [],
     };
   }
 
   if (row && row.route === "listed_offering") {
     const csCov = ensureCornerstoneCache().coverageOfferByRound.get(roundId);
+    const hasCs = Boolean(csCov && csCov.status === "known" && Number(csCov.amountHkd) > 0);
     return {
       roundId,
       code: row.code,
@@ -6016,18 +6027,25 @@ function resolveIpoStructureProfile(roundId, ctx = {}) {
         label: p0ShoeLabel(row) || "待稳市公告核实",
         maxShares: null,
         pctOfOffer: null,
-        stabilizingManager: "见稳市期结束公告",
+        stabilizingManager: "见稳市期届满公告",
         note: row.actual?.gross?.value && row.offered?.gross?.value
-          ? `绿鞋前基础募资 HK$${feeRosterMillion(row.offered.gross.value)}百万 → 绿鞋后实际募资 HK$${feeRosterMillion(row.actual.gross.value)}百万。`
-          : "基础发行规模已核入费用总表；鞋后实际额按稳市期届满公告核定。",
+          ? `绿鞋前基础募资 HK$${feeRosterMillion(row.offered.gross.value)}百万 → 绿鞋后实际募资 HK$${feeRosterMillion(row.actual.gross.value)}百万`
+          : "",
       },
       preIpo: null,
-      cornerstoneSummary: csCov && csCov.status === "known" ? {
-        countLabel: `${(csCov.allocations || []).length || "已披露"} 笔基石 · ${formatCornerstoneAllotmentAmount(csCov.amountHkd)}`,
-        lockupMonths: 6,
+      cornerstoneSummary: hasCs ? {
+        countLabel: `${(csCov.allocations || []).length || "已披露"} 席基石 · ${formatCornerstoneAllotmentAmount(csCov.amountHkd)}`,
+        lockupMonths: Number(csCov.lockupMonths) > 0 ? Number(csCov.lockupMonths) : 6,
+        lockupEndDate: csCov.lockupEndDate || "",
         amountHkdM: Number(csCov.amountHkd || 0) / 1e6,
-        note: "点击下方基石机构可跳转查阅跨项目单笔 Ticket 与累计封顶回报。",
-      } : null,
+        note: "",
+      } : {
+        countLabel: "无基石配售",
+        lockupMonths: 0,
+        amountHkdM: 0,
+        isZeroCs: true,
+        note: "100% 市场化分销",
+      },
       executionItems: [],
     };
   }
@@ -6080,14 +6098,12 @@ function renderIpoCapTableRingModule(profile) {
     return { ...s, pct, start, end, color: IPO_SLICE_PALETTE[s.key] || "#64748b" };
   });
 
-  // Ring 1 (Inner r=54..80): 6 Shareholding Identity slices
   const innerPaths = sliceGeom.filter(s => s.shares > 0).map(s => {
     const gap = (s.end - s.start) > 2.2 ? 0.55 : 0.1;
     const d = ipoDonutArcPath(cx, cy, 54, 80, s.start + gap / 2, s.end - gap / 2);
     return `<path class="ipo-ring-arc" data-ipo-slice="${escapeHtml(s.key)}" d="${d}" fill="${s.color}"><title>${escapeHtml(s.label)}：${offeringNumber(s.shares)} 股（${s.pct.toFixed(2)}% · ${s.lockup}）</title></path>`;
   }).join("");
 
-  // Ring 2 (Middle r=86..100): Non-Public vs HKEX Public Float (LR 8.08 / 19A.13A)
   const pubSlices = sliceGeom.filter(s => s.isPublic && s.shares > 0);
   const nonPubSlices = sliceGeom.filter(s => !s.isPublic && s.shares > 0);
   const nonPubStart = nonPubSlices.length ? nonPubSlices[0].start : 0;
@@ -6100,12 +6116,11 @@ function renderIpoCapTableRingModule(profile) {
     pubEnd > pubStart ? `<path class="ipo-ring-arc" d="${ipoDonutArcPath(cx, cy, 86, 100, pubStart + 0.3, pubEnd - 0.3)}" fill="#1e40af"><title>港交所公众持股（LR 8.08 / 19A.13A）：${offeringNumber(fl.publicShares || 0)} 股（${(fl.publicPct || 0).toFixed(2)}%）</title></path>` : "",
   ].join("");
 
-  // Ring 3 (Outer r=106..119): Locked Public (Pre-IPO Public + Cornerstone) vs Day-1 Free Float (LR 8.08A / 19A.13C)
   const lockedPub = sliceGeom.filter(s => s.isPublic && !s.isFreeFloat && s.shares > 0);
   const freeSlices = sliceGeom.filter(s => s.isFreeFloat && s.shares > 0);
   const outerRingPaths = [
     nonPubEnd > nonPubStart ? `<path d="${ipoDonutArcPath(cx, cy, 106, 119, nonPubStart + 0.3, nonPubEnd - 0.3)}" fill="#f1f5f9"></path>` : "",
-    lockedPub.length ? `<path class="ipo-ring-arc" d="${ipoDonutArcPath(cx, cy, 106, 119, lockedPub[0].start + 0.3, lockedPub.at(-1).end - 0.3)}" fill="url(#ipoLockedPubHatch-${escapeHtml(profile.code)})" stroke="#d97706" stroke-width="0.6"><title>受禁售限制之公众股（Pre-IPO 12M / 基石 6-9M）：不计入首日自由流通</title></path>` : "",
+    lockedPub.length ? `<path class="ipo-ring-arc" d="${ipoDonutArcPath(cx, cy, 106, 119, lockedPub[0].start + 0.3, lockedPub.at(-1).end - 0.3)}" fill="url(#ipoLockedPubHatch-${escapeHtml(profile.code)})" stroke="#d97706" stroke-width="0.6"><title>受禁售限制之公众股（存量 / 基石）：不计入首日自由流通</title></path>` : "",
     freeSlices.length ? `<path class="ipo-ring-arc" d="${ipoDonutArcPath(cx, cy, 106, 119, freeSlices[0].start + 0.3, freeSlices.at(-1).end - 0.3)}" fill="#10b981"><title>首日无禁售自由流通盘（LR 8.08A / 19A.13C）：${offeringNumber(fl.freeShares || 0)} 股（${(fl.freePct || 0).toFixed(2)}% · 约 HK$${offeringNumber(fl.freeHkdM || 0, 1)}百万）</title></path>` : "",
   ].join("");
 
@@ -6127,11 +6142,6 @@ function renderIpoCapTableRingModule(profile) {
     <text x="${cx}" y="${cy + 22}" text-anchor="middle" font-size="9" font-weight="650" fill="#047857">首日流通 ${(fl.freePct || 0).toFixed(2)}%</text>
     <text x="${cx}" y="${cy + 34}" text-anchor="middle" font-family="var(--font-mono)" font-size="8.5" font-weight="600" fill="#64748b">HK$${offeringNumber(fl.freeHkdM || 0, 0)}M</text>
   </svg>`;
-
-  const srcLinks = [
-    ...(profile.capTablePages || []).map(p => profile.prospectusUrl ? feeRosterSource(`${profile.prospectusUrl}#page=${p}`, `招股书 p.${p} ↗`) : ""),
-    ...(profile.allotmentPages || []).map(p => profile.allotmentUrl ? feeRosterSource(`${profile.allotmentUrl}#page=${p}`, `配发结果 p.${p} ↗`) : ""),
-  ].filter(Boolean).join(" ");
 
   const tableRowsHtml = sliceGeom.map(s => {
     const pubBadge = s.isPublic
@@ -6155,16 +6165,15 @@ function renderIpoCapTableRingModule(profile) {
         <h3>发行后股东构成与流通口径嵌套图</h3>
         <p>${escapeHtml(profile.regimeTag || "")}${profile.refPriceLabel ? ` · ${escapeHtml(profile.refPriceLabel)}` : ""}</p>
       </div>
-      <div class="consolidated-page-links">${srcLinks}</div>
     </div>
     <div class="ipo-cap-grid">
       <div class="ipo-ring-stage">
         ${svgHtml}
         <div class="ipo-ring-key" aria-label="三环图例说明">
-          <span><b>内环</b> 6类股东身份构成 (100%)</span>
-          <span><i style="background:#1e40af"></i><b>中环</b> 公众持股 LR 8.08 (${(fl.publicPct || 0).toFixed(2)}%)</span>
-          <span><i style="background:#f59e0b"></i><b>外环斜纹</b> 禁售公众股 (Pre-IPO/基石)</span>
-          <span><i style="background:#10b981"></i><b>外环实心</b> 首日无禁售流通 (${(fl.freePct || 0).toFixed(2)}%)</span>
+          <span><b>内环</b> 股本身份构成 (100%)</span>
+          <span><i style="background:#1e40af"></i><b>中环</b> LR 8.08 公众持股 (${(fl.publicPct || 0).toFixed(2)}%)</span>
+          <span><i style="background:#f59e0b"></i><b>外环斜纹</b> 禁售公众股 (存量 / 基石)</span>
+          <span><i style="background:#10b981"></i><b>外环实心</b> LR 8.08A 首日无禁售流通 (${(fl.freePct || 0).toFixed(2)}%)</span>
         </div>
       </div>
       <div>
@@ -6199,7 +6208,7 @@ function renderIpoCapTableRingModule(profile) {
           <div class="ipo-float-kpi">
             <span>禁售解禁阶梯</span>
             <strong style="font-size:12px;font-family:var(--font-sans)">${escapeHtml(fl.lockupNote || "法定禁售")}</strong>
-            <small>悬停圆环或表格行可联动高亮对应股份层级</small>
+            <small>按绿鞋前发行后股本口径</small>
           </div>
         </div>
       </div>
@@ -6208,54 +6217,118 @@ function renderIpoCapTableRingModule(profile) {
 }
 
 function ipoResolveMarketBenchmarkPrice(profile, row, record) {
-  if (profile.phase !== "listed") {
+  if (!profile || profile.phase !== "listed") {
     return {
-      px: profile.refPriceHkd || null,
-      basisLabel: profile.phase === "paused" ? "按原招股采用价测算" : "按招股中位价测算",
+      px: profile?.refPriceHkd || null,
+      basisLabel: profile?.phase === "paused" ? "按原招股采用价测算" : "按招股中位价测算",
       isLive: false,
-      date: "",
-    };
-  }
-  const q = csQuoteStore.get(profile.roundId);
-  if (q && q.status === "ready" && Number.isFinite(q.closeHkd) && q.closeHkd > 0) {
-    return {
-      px: q.closeHkd,
-      basisLabel: q.unlocked ? `解禁封顶价 HK$${offeringNumber(q.closeHkd, 2)} (${q.priceDate})` : `最新市价 HK$${offeringNumber(q.closeHkd, 2)} (${q.priceDate})`,
-      isLive: true,
-      unlocked: Boolean(q.unlocked),
-      date: q.priceDate || "",
-    };
-  }
-  const closeQ = listingDebutClose(record, row);
-  if (closeQ && Number.isFinite(Number(closeQ.price)) && Number(closeQ.price) > 0) {
-    const p = Number(closeQ.price);
-    return {
-      px: p,
-      basisLabel: `首日收市 HK$${offeringNumber(p, 2)}`,
-      isLive: true,
       unlocked: false,
-      date: row?.listingDate || "",
+      date: "",
+      day1Px: null,
+      day1ChangePct: null,
+      day1Date: "",
+      livePx: null,
+      liveDate: "",
+      liveUnlocked: false,
+      lockupEndDate: profile?.cornerstoneSummary?.lockupEndDate || "",
     };
   }
+
+  const microDeal = state.microstructureData?.deals?.[profile.roundId] || null;
+
+  // 1. Resolve Day-1 debut close (microstructureData.aftermarket.day1 -> listingDebutClose)
+  let day1Px = null;
+  let day1ChangePct = null;
+  let day1Date = row?.listingDate || "";
+  const d1 = microDeal?.aftermarket?.day1;
+  if (d1 && Number.isFinite(Number(d1.closeHkd)) && Number(d1.closeHkd) > 0) {
+    day1Px = Number(d1.closeHkd);
+    day1ChangePct = Number.isFinite(Number(d1.changePct)) ? Number(d1.changePct) : null;
+    day1Date = d1.priceDate || day1Date;
+  } else {
+    const closeQ = listingDebutClose(record, row);
+    if (closeQ && Number.isFinite(Number(closeQ.price)) && Number(closeQ.price) > 0) {
+      day1Px = Number(closeQ.price);
+    }
+  }
+
+  // 2. Resolve live or 6M lockup quote (csQuoteStore direct -> csQuoteStore |lockup:* -> aftermarket.lockup6m)
+  let livePx = null;
+  let liveDate = "";
+  let liveUnlocked = false;
+  let lockupEndDate = microDeal?.aftermarket?.lockup6m?.lockupEndDate || profile.cornerstoneSummary?.lockupEndDate || "";
+
+  let q = csQuoteStore.get(profile.roundId);
+  if (!(q && q.status === "ready" && Number.isFinite(q.closeHkd) && q.closeHkd > 0)) {
+    const prefix = `${profile.roundId}|lockup:`;
+    let bestQ = null;
+    for (const [k, cand] of csQuoteStore.entries()) {
+      if (k.startsWith(prefix) && cand?.status === "ready" && Number.isFinite(cand.closeHkd) && cand.closeHkd > 0) {
+        if (!bestQ || String(cand.priceDate || "") >= String(bestQ.priceDate || "")) bestQ = cand;
+      }
+    }
+    q = bestQ;
+  }
+
+  if (q && q.status === "ready" && Number.isFinite(q.closeHkd) && q.closeHkd > 0) {
+    livePx = Number(q.closeHkd);
+    liveDate = q.priceDate || "";
+    liveUnlocked = Boolean(q.unlocked);
+    if (q.lockupEndDate) lockupEndDate = q.lockupEndDate;
+  } else {
+    const lk = microDeal?.aftermarket?.lockup6m;
+    if (lk && lk.status === "unlocked" && Number.isFinite(Number(lk.closeHkd)) && Number(lk.closeHkd) > 0) {
+      livePx = Number(lk.closeHkd);
+      liveDate = lk.priceDate || "";
+      liveUnlocked = true;
+      if (lk.lockupEndDate) lockupEndDate = lk.lockupEndDate;
+    }
+  }
+
+  const px = livePx || day1Px || profile.refPriceHkd || null;
+  const isLive = Boolean(livePx || day1Px);
+  let basisLabel = "待核价";
+  if (livePx) {
+    basisLabel = liveUnlocked
+      ? `解禁收市 HK$${offeringNumber(livePx, 2)}${liveDate ? ` (${liveDate})` : ""}`
+      : `最新市价 HK$${offeringNumber(livePx, 2)}${liveDate ? ` (${liveDate})` : ""}`;
+  } else if (day1Px) {
+    basisLabel = `首日收市 HK$${offeringNumber(day1Px, 2)}${day1Date ? ` (${day1Date})` : ""}`;
+  } else if (profile.refPriceHkd) {
+    basisLabel = `发行定价 HK$${offeringNumber(profile.refPriceHkd, 2)}`;
+  }
+
   return {
-    px: profile.refPriceHkd || null,
-    basisLabel: profile.refPriceHkd ? `发行定价 HK$${offeringNumber(profile.refPriceHkd, 2)}（行情加载中）` : "待核价",
-    isLive: false,
-    date: "",
+    px,
+    basisLabel,
+    isLive,
+    unlocked: liveUnlocked,
+    date: liveDate || day1Date || "",
+    day1Px,
+    day1ChangePct,
+    day1Date,
+    livePx,
+    liveDate,
+    liveUnlocked,
+    lockupEndDate,
   };
 }
 
 function renderIpoShoeAndReturnsModule(profile, ctx = {}) {
-  if (!profile || (!profile.greenShoe && !profile.preIpo && !profile.cornerstoneSummary)) return "";
+  if (!profile) return "";
+  const microDeal = state.microstructureData?.deals?.[profile.roundId] || null;
   const shoe = profile.greenShoe;
   const pre = profile.preIpo;
   const cs = profile.cornerstoneSummary;
   const row = ctx.row;
   const record = ctx.record;
   const bench = ipoResolveMarketBenchmarkPrice(profile, row, record);
-  const offerPx = Number(profile.refPriceHkd) || Number(row?.offered?.price?.value) || null;
+  const offerPx = Number(profile.refPriceHkd) || Number(row?.offered?.price?.value) || Number(microDeal?.pricing?.offerPriceHkd) || null;
+  const offerShares = Number(profile.offerShares) || Number(row?.offered?.shares?.value) || Number(microDeal?.pricing?.finalOfferShares) || null;
 
-  // Shoe card
+  if (!shoe && !pre && !cs && profile.phase !== "listed") return "";
+
+  // ── Left Card: Green Shoe & Stabilisation ──
   let shoeTone = "is-none";
   if (shoe) {
     const st = String(shoe.status || "");
@@ -6263,13 +6336,10 @@ function renderIpoShoeAndReturnsModule(profile, ctx = {}) {
     else if (["partially_exercised", "partial", "option_granted"].includes(st)) shoeTone = "is-partial";
     else if (st === "stabilising") shoeTone = "is-stabilising";
   }
-  const shoeDocUrl = profile.allotmentUrl || profile.prospectusUrl || "";
-  const shoeSrcLink = shoe?.sourcePage && shoeDocUrl
-    ? feeRosterSource(`${shoeDocUrl}#page=${shoe.sourcePage}`, `原件 p.${shoe.sourcePage} ↗`)
-    : (row?.actual?.gross?.sources?.[0]?.url ? feeRosterSource(`${row.actual.gross.sources[0].url}#page=${row.actual.gross.sources[0].page || 1}`, "稳市公告 ↗") : "");
 
-  const offeredGross = Number(row?.offered?.gross?.value) || (profile.offerShares && offerPx ? profile.offerShares * offerPx : null);
-  const actualGross = Number(row?.actual?.gross?.value) || null;
+  const offeredGross = Number(row?.offered?.gross?.value) || Number(microDeal?.pricing?.initialGrossHkd) || (offerShares && offerPx ? offerShares * offerPx : null);
+  const actualGross = Number(row?.actual?.gross?.value) || Number(microDeal?.pricing?.actualGrossHkd) || null;
+  const overAlloc = Number(shoe?.overAllocatedShares) || Number(microDeal?.pricing?.overAllocatedShares) || 0;
 
   const shoeCardHtml = shoe ? `<article class="ipo-subcard">
     <div class="ipo-subcard-head">
@@ -6278,66 +6348,337 @@ function renderIpoShoeAndReturnsModule(profile, ctx = {}) {
     </div>
     <dl class="ipo-kv-list">
       <div><dt>超额配股上限</dt><dd>${shoe.maxShares != null ? (shoe.maxShares > 0 ? `最多 ${offeringNumber(shoe.maxShares)} 股（初始发售 ${shoe.pctOfOffer}%）` : "0 股（不设超额配股权）") : (actualGross && offeredGross ? `鞋后较基础变动 ${(((actualGross - offeredGross) / offeredGross) * 100).toFixed(2)}%` : "按国际包销协议上限 15%")}</dd></div>
-      ${shoe.overAllocatedShares ? `<div><dt>国际配售超额分配</dt><dd>${offeringNumber(shoe.overAllocatedShares)} 股（占初始发售 ${((shoe.overAllocatedShares / profile.offerShares) * 100).toFixed(2)}%）</dd></div>` : ""}
+      ${overAlloc > 0 && offerShares ? `<div><dt>国际配售超额分配</dt><dd>${offeringNumber(overAlloc)} 股（占初始发售 ${((overAlloc / offerShares) * 100).toFixed(2)}%）</dd></div>` : ""}
       <div><dt>稳定价格经办人</dt><dd>${escapeHtml(shoe.stabilizingManager || "—")}</dd></div>
-      ${offeredGross ? `<div><dt>募资规模对照</dt><dd>绿鞋前 HK$${offeringNumber(offeredGross / 1e6, 2)}M${actualGross ? ` → 鞋后实际 HK$${offeringNumber(actualGross / 1e6, 2)}M` : ""}</dd></div>` : ""}
+      ${offeredGross ? `<div><dt>募资规模对照</dt><dd>绿鞋前 HK$${offeringNumber(offeredGross / 1e6, 2)}M${actualGross && Math.abs(actualGross - offeredGross) > 100 ? ` → 鞋后实际 HK$${offeringNumber(actualGross / 1e6, 2)}M` : ""}</dd></div>` : ""}
     </dl>
-    <p style="margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.45">${escapeHtml(shoe.note || "")} ${shoeSrcLink}</p>
+    ${shoe.note ? `<p class="ipo-subcard-note">${escapeHtml(shoe.note)}</p>` : ""}
   </article>` : "";
 
-  // Returns comparison card (Pre-IPO Early + Pre-IPO Last Round + Cornerstone)
-  const fmtRetBadge = (costHkd, targetPx, showMoic = true) => {
-    if (!Number.isFinite(costHkd) || costHkd <= 0 || !Number.isFinite(targetPx) || targetPx <= 0) {
-      return `<div class="ipo-ret-val"><strong class="is-flat">—</strong><small>待核价</small></div>`;
+  // ── Right Card: T+0 / T+6M / T+12M Lockup Windows & Multi-Round Returns ──
+  const items = [];
+
+  // 1) T+0: Day-1 IPO Subscriber Return (all 124 listed deals)
+  if (profile.phase === "listed" && offerPx && offerPx > 0 && bench.day1Px && bench.day1Px > 0) {
+    const d1Pct = bench.day1ChangePct !== null ? bench.day1ChangePct : ((bench.day1Px / offerPx) - 1) * 100;
+    const d1Mult = bench.day1Px / offerPx;
+    items.push({
+      group: "market",
+      winTag: "T+0",
+      winCls: "is-t0",
+      title: "首日发行认购回报",
+      sub: `发售价 HK$${offeringNumber(offerPx, 2)} → 首日收 HK$${offeringNumber(bench.day1Px, 2)}${bench.day1Date ? `（${bench.day1Date}）` : ""}`,
+      pct: d1Pct,
+      mult: d1Mult,
+      showMoic: false,
+      valSub: `首日收市价 HK$${offeringNumber(bench.day1Px, 2)}`,
+    });
+  }
+
+  // 2) T+6M: Cornerstone Unlock Overhang & Return (or Zero-CS status / Latest cumulative return)
+  const microCsHkd = Number(microDeal?.blastOut?.slices?.cornerstone?.hkd) || 0;
+  const csAmountHkdM = microCsHkd > 0 ? microCsHkd / 1e6 : (Number(cs?.amountHkdM) || 0);
+  const microFreeHkd = Number(microDeal?.float?.day1FreeFloatHkd) || Number(microDeal?.float?.offerUnlockedHkd) || 0;
+  const freeFloatHkdM = microFreeHkd > 0 ? microFreeHkd / 1e6 : (Number(profile.floatSummary?.freeHkdM) || 0);
+
+  if (csAmountHkdM > 0) {
+    const lockMonths = Number(cs?.lockupMonths) > 0 ? Number(cs.lockupMonths) : 6;
+    const overhang = freeFloatHkdM > 0 ? csAmountHkdM / freeFloatHkdM : null;
+    const unlockMeta = [
+      bench.lockupEndDate ? `解禁日 ${bench.lockupEndDate}` : `禁售 ${lockMonths} 个月`,
+      `解禁规模 HK$${offeringNumber(csAmountHkdM, 1)}M`,
+      overhang !== null ? `相当于首日无禁售流通盘 ${overhang.toFixed(2)} 倍` : "",
+    ].filter(Boolean).join(" · ");
+
+    const refPx = bench.livePx || bench.day1Px;
+    if (profile.phase === "listed" && offerPx && offerPx > 0 && refPx && refPx > 0) {
+      const pct = ((refPx - offerPx) / offerPx) * 100;
+      const pnlM = csAmountHkdM * (pct / 100);
+      const sign = pct > 0.05 ? "+" : pct < -0.05 ? "−" : "";
+      const title = bench.liveUnlocked
+        ? "基石解禁窗口回报"
+        : (bench.livePx ? "最新市价 · 基石禁售追踪" : "基石解禁窗口追踪");
+      items.push({
+        group: "market",
+        winTag: `T+${lockMonths}M`,
+        winCls: "is-t6m",
+        title,
+        sub: unlockMeta,
+        pct,
+        mult: refPx / offerPx,
+        showMoic: false,
+        customBadge: `${sign}${Math.abs(pct).toFixed(1)}% (${sign}HK$${Math.abs(pnlM).toFixed(1)}M)`,
+        valSub: `${bench.liveDate || bench.day1Date || ""} · HK$${offeringNumber(refPx, 2)}`,
+      });
+    } else {
+      items.push({
+        group: "market",
+        winTag: `T+${lockMonths}M`,
+        winCls: "is-t6m",
+        title: "基石解禁窗口测算",
+        sub: unlockMeta,
+        pct: null,
+        flatLabel: profile.phase === "paused" ? "延期未交割" : "按发售价入场",
+        valSub: `认购 HK$${offeringNumber(csAmountHkdM, 1)}M`,
+      });
     }
-    const mult = targetPx / costHkd;
-    const pct = (mult - 1) * 100;
-    const cls = pct > 0.05 ? "is-up" : pct < -0.05 ? "is-down" : "is-flat";
-    const sign = pct > 0 ? "+" : pct < 0 ? "−" : "";
-    return `<div class="ipo-ret-val"><strong class="${cls}">${showMoic ? `${mult.toFixed(2)}x (${sign}${Math.abs(pct).toFixed(1)}%)` : `${sign}${Math.abs(pct).toFixed(1)}%`}</strong><small>成本 ~HK$${offeringNumber(costHkd, 2)}/股</small></div>`;
+  } else if (profile.phase === "listed" || cs) {
+    if (profile.phase === "listed" && offerPx && offerPx > 0 && bench.livePx && bench.livePx > 0 && bench.liveDate && bench.liveDate !== bench.day1Date) {
+      const pct = ((bench.livePx / offerPx) - 1) * 100;
+      items.push({
+        group: "market",
+        winTag: "T+6M",
+        winCls: "is-t6m",
+        title: "最新累计发行认购回报",
+        sub: `最新市价 HK$${offeringNumber(bench.livePx, 2)}（${bench.liveDate}）· 无基石解禁抛压`,
+        pct,
+        mult: bench.livePx / offerPx,
+        showMoic: false,
+        valSub: "100% 市场化分销",
+      });
+    } else {
+      items.push({
+        group: "market",
+        winTag: "T+6M",
+        winCls: "is-t6m",
+        title: "无基石解禁抛压",
+        sub: "本轮未设基石配售（100% 市场化分销），无 6 个月基石解禁窗口",
+        pct: null,
+        flatLabel: "无基石锁仓",
+        valSub: "全数发售股首日流通",
+      });
+    }
+  }
+
+  // 3) T+12M: Pre-IPO Multi-Round Returns (every private round if valuationLadder.points exists; else preIpo earliest & last)
+  const targetPx = bench.livePx || bench.day1Px || offerPx;
+  const ladder = profile.valuationLadder;
+  const ladderPts = Array.isArray(ladder?.points) ? ladder.points : [];
+  const privPts = ladderPts.filter(p => !p.proposed && Number(p.val) > 0);
+  const ipoPt = ladderPts.find(p => p.proposed) || ladderPts.at(-1);
+  const unitShort = /HKD|港/i.test(ladder?.unit || "") ? "HK$" : "RMB ";
+
+  if (privPts.length >= 1) {
+    const fx = Number(profile.fxHkdPerRmb) || 1.09;
+    const ipoVal = Number(ipoPt?.val) || 0;
+    const scaleFactor = (offerPx && offerPx > 0 && targetPx && targetPx > 0) ? (targetPx / offerPx) : 1;
+    const impliedVal = ipoVal > 0 ? ipoVal * scaleFactor : 0;
+
+    // Pass 1: Collect explicit per-share cost anchors across private rounds
+    const isTransferPt = (pt) => /转让|受让/.test(`${pt?.label || ""} ${pt?.note || ""}`);
+    let lastPrimIdx = -1;
+    for (let i = privPts.length - 1; i >= 0; i--) {
+      if (!isTransferPt(privPts[i])) {
+        lastPrimIdx = i;
+        break;
+      }
+    }
+    if (lastPrimIdx < 0) lastPrimIdx = privPts.length - 1;
+
+    const roundData = privPts.map((p, idx) => {
+      let costHkd = null;
+      let explicit = false;
+      let isInterpolated = false;
+      if (Number.isFinite(Number(p.costHkd)) && Number(p.costHkd) > 0) {
+        costHkd = Number(p.costHkd);
+        explicit = true;
+      } else if (p.note) {
+        const m = String(p.note).match(/RMB\s*([\d.]+)/i);
+        if (m && Number.isFinite(parseFloat(m[1])) && parseFloat(m[1]) > 0) {
+          costHkd = parseFloat(m[1]) * fx;
+          explicit = true;
+        }
+      }
+      if (!explicit && idx === 0 && Number.isFinite(pre?.earliestCostHkd) && pre.earliestCostHkd > 0) {
+        costHkd = Number(pre.earliestCostHkd);
+        explicit = true;
+      }
+      return { p, idx, val: Number(p.val) || 0, costHkd, explicit, isInterpolated };
+    });
+
+    if (lastPrimIdx >= 0 && !roundData[lastPrimIdx].explicit && Number.isFinite(pre?.lastCostHkd) && pre.lastCostHkd > 0) {
+      roundData[lastPrimIdx].costHkd = Number(pre.lastCostHkd);
+      roundData[lastPrimIdx].explicit = true;
+    }
+
+    // Trailing secondary transfer rounds after last primary round (no new primary share issuance)
+    for (let i = lastPrimIdx + 1; i < roundData.length; i++) {
+      const rd = roundData[i];
+      if (rd.explicit || !isTransferPt(rd.p)) continue;
+      const mTransfer = pre?.lastLabel ? String(pre.lastLabel).match(/受让[（(]\s*RMB\s*([\d.]+)/i) : null;
+      if (mTransfer && Number.isFinite(parseFloat(mTransfer[1])) && parseFloat(mTransfer[1]) > 0) {
+        rd.costHkd = parseFloat(mTransfer[1]) * fx;
+        rd.explicit = true;
+      } else {
+        const baseRd = roundData[lastPrimIdx];
+        if (baseRd && baseRd.costHkd > 0 && baseRd.val > 0 && rd.val > 0) {
+          rd.costHkd = baseRd.costHkd * (rd.val / baseRd.val);
+          rd.isInterpolated = true;
+        }
+      }
+    }
+
+    // Pass 2: Log-valuation dilution interpolation for intermediate rounds between explicit anchors
+    const explicitAnchors = roundData.filter(rd => rd.explicit && rd.costHkd > 0);
+    for (const rd of roundData) {
+      if (rd.costHkd && rd.costHkd > 0) continue;
+      let leftA = null;
+      let rightA = null;
+      for (const a of explicitAnchors) {
+        if (a.idx < rd.idx) leftA = a;
+        else if (a.idx > rd.idx && !rightA) rightA = a;
+      }
+      if (leftA && rightA && leftA.costHkd > 0 && rightA.costHkd > 0) {
+        const t = (rightA.val > leftA.val && leftA.val > 0 && rd.val > 0)
+          ? Math.max(0, Math.min(1, Math.log(rd.val / leftA.val) / Math.log(rightA.val / leftA.val)))
+          : (rd.idx - leftA.idx) / (rightA.idx - leftA.idx);
+        rd.costHkd = leftA.costHkd * Math.pow(rightA.costHkd / leftA.costHkd, t);
+        rd.isInterpolated = true;
+      }
+    }
+
+    roundData.forEach(({ p, costHkd, isInterpolated }) => {
+      const noteClean = p.note && !/RMB\s*[\d.]+/i.test(p.note) ? ` · ${p.note}` : "";
+      if (costHkd && costHkd > 0 && targetPx && targetPx > 0) {
+        const mult = targetPx / costHkd;
+        const pct = (mult - 1) * 100;
+        items.push({
+          group: "preipo",
+          winTag: "T+12M",
+          winCls: "is-t12m",
+          title: p.label,
+          sub: `投后 ${unitShort}${p.val}亿${noteClean}`,
+          pct,
+          mult,
+          showMoic: true,
+          valSub: isInterpolated
+            ? `摊薄折算 ~HK$${offeringNumber(costHkd, 2)}/股`
+            : `成本 ~HK$${offeringNumber(costHkd, 2)}/股`,
+        });
+      } else if (impliedVal > 0 && Number(p.val) > 0) {
+        const mult = impliedVal / Number(p.val);
+        const pct = (mult - 1) * 100;
+        items.push({
+          group: "preipo",
+          winTag: "T+12M",
+          winCls: "is-t12m",
+          title: p.label,
+          sub: `投后 ${unitShort}${p.val}亿${noteClean} · 估值口径`,
+          pct,
+          mult,
+          showMoic: true,
+          valSub: `当前对应 ${unitShort}${impliedVal.toFixed(1)}亿`,
+        });
+      }
+    });
+  } else if (pre) {
+    if (Number.isFinite(pre.earliestCostHkd) && pre.earliestCostHkd > 0 && targetPx && targetPx > 0) {
+      const mult = targetPx / pre.earliestCostHkd;
+      items.push({
+        group: "preipo",
+        winTag: "T+12M",
+        winCls: "is-t12m",
+        title: "首轮 Pre-IPO 股东",
+        sub: pre.earliestLabel || "",
+        pct: (mult - 1) * 100,
+        mult,
+        showMoic: true,
+        valSub: `成本 ~HK$${offeringNumber(pre.earliestCostHkd, 2)}/股`,
+      });
+    }
+    if (Number.isFinite(pre.lastCostHkd) && pre.lastCostHkd > 0 && targetPx && targetPx > 0) {
+      const mult = targetPx / pre.lastCostHkd;
+      items.push({
+        group: "preipo",
+        winTag: "T+12M",
+        winCls: "is-t12m",
+        title: "末轮 Pre-IPO 股东",
+        sub: pre.lastLabel || "",
+        pct: (mult - 1) * 100,
+        mult,
+        showMoic: true,
+        valSub: `成本 ~HK$${offeringNumber(pre.lastCostHkd, 2)}/股`,
+      });
+    }
+  }
+
+  // Shared horizontal return segment scale aligned on 1.0x (0%) baseline at 28%
+  const BASE_PCT = 28;
+  const maxPosPct = Math.max(100, ...items.map(it => (Number.isFinite(it.pct) && it.pct > 0 ? it.pct : 0)));
+  const posOfPct = (pct) => {
+    if (!Number.isFinite(pct)) return null;
+    if (Math.abs(pct) < 0.05) return BASE_PCT;
+    if (pct < 0) {
+      return BASE_PCT + (Math.max(-100, pct) / 100) * (BASE_PCT - 4);
+    }
+    const K = 40;
+    const frac = Math.log1p(pct / K) / Math.log1p(maxPosPct / K);
+    return BASE_PCT + Math.min(1, frac) * (95 - BASE_PCT);
   };
 
-  const retRows = [];
-  if (pre) {
-    if (Number.isFinite(pre.earliestCostHkd)) {
-      retRows.push(`<div class="ipo-ret-row"><div class="ipo-ret-who"><strong>首轮 Pre-IPO 股东</strong><small>${escapeHtml(pre.earliestLabel || "")}</small></div>${fmtRetBadge(pre.earliestCostHkd, bench.px, true)}</div>`);
+  const renderSegBar = (pct) => {
+    const end = posOfPct(pct);
+    if (end === null) {
+      return `<div class="ipo-ret-seg-bar is-neutral" aria-hidden="true">
+        <span class="ipo-ret-seg-rail"></span>
+        <span class="ipo-ret-seg-base" style="left:${BASE_PCT}%"></span>
+      </div>`;
     }
-    if (Number.isFinite(pre.lastCostHkd)) {
-      const ipoDiffNote = offerPx && bench.px && bench.px !== offerPx
-        ? ` · 发行价时 ${(((offerPx / pre.lastCostHkd) - 1) * 100 >= 0 ? "+" : "")}${(((offerPx / pre.lastCostHkd) - 1) * 100).toFixed(1)}%`
-        : "";
-      retRows.push(`<div class="ipo-ret-row"><div class="ipo-ret-who"><strong>末轮 Pre-IPO 股东</strong><small>${escapeHtml(pre.lastLabel || "")}${escapeHtml(ipoDiffNote)}</small></div>${fmtRetBadge(pre.lastCostHkd, bench.px, true)}</div>`);
-    }
-  }
-  if (cs) {
-    if (cs.amountHkdM > 0 && offerPx) {
-      const csRetHtml = profile.phase === "listed" && bench.isLive && bench.px
-        ? (() => {
-            const pct = ((bench.px - offerPx) / offerPx) * 100;
-            const pnlM = cs.amountHkdM * (pct / 100);
-            const cls = pct > 0.05 ? "is-up" : pct < -0.05 ? "is-down" : "is-flat";
-            const sign = pct > 0 ? "+" : pct < 0 ? "−" : "";
-            return `<div class="ipo-ret-val"><strong class="${cls}">${sign}${Math.abs(pct).toFixed(1)}% (${sign}HK$${Math.abs(pnlM).toFixed(1)}M)</strong><small>认购价 HK$${offeringNumber(offerPx, 2)} · 禁售${cs.lockupMonths}个月</small></div>`;
-          })()
-        : `<div class="ipo-ret-val"><strong class="is-flat">${profile.phase === "paused" ? "延期未交割" : "按最终发售价入场"}</strong><small>认购 HK$${offeringNumber(cs.amountHkdM, 1)}M · 禁售${cs.lockupMonths}个月</small></div>`;
-      retRows.push(`<div class="ipo-ret-row"><div class="ipo-ret-who"><strong>基石投资者（${escapeHtml(cs.countLabel)}）</strong><small>${escapeHtml(cs.note || "")}</small></div>${csRetHtml}</div>`);
-    } else {
-      retRows.push(`<div class="ipo-ret-row"><div class="ipo-ret-who"><strong>基石投资者（0 家）</strong><small>${escapeHtml(cs.note || "本轮未引入基石配售")}</small></div><div class="ipo-ret-val"><strong class="is-flat">无基石锁仓</strong><small>100% 市场化分销</small></div></div>`);
-    }
-  }
+    const isUp = pct > 0.05;
+    const isDown = pct < -0.05;
+    const tone = isUp ? "is-up" : isDown ? "is-down" : "is-flat";
+    const segLeft = isDown ? end : BASE_PCT;
+    const segW = Math.max(0, Math.abs(end - BASE_PCT));
+    return `<div class="ipo-ret-seg-bar ${tone}" aria-hidden="true">
+      <span class="ipo-ret-seg-rail"></span>
+      <span class="ipo-ret-seg-base" style="left:${BASE_PCT}%"></span>
+      ${segW > 0.3 ? `<span class="ipo-ret-seg-line ${tone}" style="left:${segLeft.toFixed(2)}%;width:${segW.toFixed(2)}%"></span>` : ""}
+      <span class="ipo-ret-seg-dot ${tone}" style="left:${end.toFixed(2)}%"></span>
+    </div>`;
+  };
 
-  const preSrcLinks = (pre?.sourcePages || []).map(p => profile.prospectusUrl ? feeRosterSource(`${profile.prospectusUrl}#page=${p}`, `Pre-IPO p.${p} ↗`) : "").join(" ");
-  const returnsCardHtml = retRows.length ? `<article class="ipo-subcard" data-ipo-returns-card="${escapeHtml(profile.roundId)}">
+  const renderRetRow = (it) => {
+    let valHtml = "";
+    if (Number.isFinite(it.pct)) {
+      const cls = it.pct > 0.05 ? "is-up" : it.pct < -0.05 ? "is-down" : "is-flat";
+      const sign = it.pct > 0.05 ? "+" : it.pct < -0.05 ? "−" : "";
+      const primaryTxt = it.customBadge
+        ? it.customBadge
+        : (it.showMoic && Number.isFinite(it.mult)
+            ? `${it.mult.toFixed(2)}x (${sign}${Math.abs(it.pct).toFixed(1)}%)`
+            : `${sign}${Math.abs(it.pct).toFixed(1)}%`);
+      valHtml = `<div class="ipo-ret-val"><strong class="${cls}">${escapeHtml(primaryTxt)}</strong>${it.valSub ? `<small>${escapeHtml(it.valSub)}</small>` : ""}</div>`;
+    } else {
+      valHtml = `<div class="ipo-ret-val"><strong class="is-flat">${escapeHtml(it.flatLabel || "—")}</strong>${it.valSub ? `<small>${escapeHtml(it.valSub)}</small>` : ""}</div>`;
+    }
+    return `<div class="ipo-ret-row${it.group === "preipo" ? " is-preipo-row" : ""}">
+      <div class="ipo-ret-who">
+        <div class="ipo-ret-title-line"><span class="ipo-win-tag ${it.winCls}">${escapeHtml(it.winTag)}</span><strong>${escapeHtml(it.title)}</strong></div>
+        ${it.sub ? `<small>${escapeHtml(it.sub)}</small>` : ""}
+      </div>
+      ${renderSegBar(it.pct)}
+      ${valHtml}
+    </div>`;
+  };
+
+  const marketItems = items.filter(it => it.group === "market");
+  const preipoItems = items.filter(it => it.group === "preipo");
+  const preipoDivider = preipoItems.length
+    ? `<div class="ipo-ret-group-sep"><span>T+12M 历轮 Pre-IPO 股东回报（${preipoItems.length} 轮）</span><small>${escapeHtml(pre?.lockup || "存量股东法定 12 个月禁售")}</small></div>`
+    : "";
+
+  const returnsCardHtml = items.length ? `<article class="ipo-subcard ipo-returns-card" data-ipo-returns-card="${escapeHtml(profile.roundId)}">
     <div class="ipo-subcard-head">
-      <h4>Pre-IPO 与基石投资者回报对照</h4>
+      <h4>T+0 / T+6M / T+12M 解禁窗口与历轮回报对照</h4>
       <span class="ipo-shoe-pill is-none">${escapeHtml(bench.basisLabel)}</span>
     </div>
-    <div>${retRows.join("")}</div>
-    ${pre?.note ? `<p style="margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.45">${escapeHtml(pre.note)} ${preSrcLinks}</p>` : ""}
+    <div class="ipo-ret-axis-hint" aria-hidden="true"><span>回报层级与解禁窗口</span><span class="ipo-ret-axis-mid">亏损 ← 1.0x (0%) → 盈利</span><span>账面倍数 / 回报</span></div>
+    <div class="ipo-ret-list">${marketItems.map(renderRetRow).join("")}${preipoDivider}${preipoItems.map(renderRetRow).join("")}</div>
+    ${pre?.note ? `<p class="ipo-subcard-note">${escapeHtml(pre.note)}</p>` : ""}
   </article>` : "";
 
   if (!shoeCardHtml && !returnsCardHtml) return "";
-  return `<section class="deal-section" id="shoe-returns" aria-label="绿鞋行使与投资者回报追踪">
+  return `<section class="deal-section" id="shoe-returns" aria-label="绿鞋行使与解禁窗口回报追踪">
     <div class="ipo-shoe-return-grid"${!shoeCardHtml || !returnsCardHtml ? ' style="grid-template-columns:minmax(0,1fr)"' : ""}>
       ${shoeCardHtml}
       ${returnsCardHtml}
@@ -6348,7 +6689,6 @@ function renderIpoShoeAndReturnsModule(profile, ctx = {}) {
 function renderIpoExecutionModule(profile) {
   const items = profile?.executionItems;
   if (!Array.isArray(items) || !items.length) return "";
-  const docUrl = profile.prospectusUrl || "";
   return `<section class="deal-section" id="execution" aria-label="招股书合规、内控与资质披露">
     <header><h3>招股书合规、内控与资质披露（${items.length} 项）</h3></header>
     ${items.map(x => `<article class="deal-execution">
@@ -6358,7 +6698,6 @@ function renderIpoExecutionModule(profile) {
       </div>
       <p>${escapeHtml(x.fact)}</p>
       ${x.action ? `<p class="deal-execution-action">${escapeHtml(x.action)}</p>` : ""}
-      ${docUrl && Array.isArray(x.pages) && x.pages.length ? `<div class="consolidated-page-links">${x.pages.map(p => feeRosterSource(`${docUrl}#page=${p}`, `招股书 p.${p} ↗`)).join(" ")}</div>` : ""}
     </article>`).join("")}
   </section>`;
 }
@@ -6406,56 +6745,184 @@ if (globalThis.document && typeof globalThis.document.addEventListener === "func
     }
   }, { passive: true });
 }
+function p0LegalAccountsFold(dossier, roundId) {
+  const accounts = Array.isArray(dossier?.float?.accounts) ? dossier.float.accounts : [];
+  const offer = ensureCornerstoneCache().coverageOfferByRound.get(roundId);
+  const srcNotes = (offer?.issuerPlacementSourceNotes || []).filter(n => n && n.manager && Array.isArray(n.funds) && n.funds.length);
+  const totalCount = accounts.length + srcNotes.length;
+  if (!totalCount) return "";
+
+  const acctHtml = accounts.map((a, i) => {
+    const titleInner = dossier && typeof accountEligibleForCornerstoneProfile === "function" && accountEligibleForCornerstoneProfile(dossier, a)
+      ? `<button type="button" class="cs-inline-jump" data-open-cornerstone="cs:${escapeHtml(dossier.code)}-acct-${i}">${escapeHtml(a.displayName)} · ${escapeHtml(a.structure || "")} <small>画像 →</small></button>`
+      : `${escapeHtml(a.displayName)}${a.structure ? ` · ${escapeHtml(a.structure)}` : ""}`;
+    return `<article class="ipo-legal-acct-item" id="account-${escapeHtml(String(a.id || i).replace(":", "-"))}">
+      <div class="ipo-legal-acct-head">
+        <h4>${titleInner}</h4>
+        <strong class="col-num">${offeringNumber(a.shares)} 股</strong>
+      </div>
+      <p>法律获配：${escapeHtml(a.legalHolder || "—")}${a.fund ? ` · 账户：${escapeHtml(a.fund)}` : (a.economicParty ? ` · 经济敞口：${escapeHtml(a.economicParty)}` : "")}</p>
+      ${[a.ownershipFact, a.fundingFact, a.rightsFact].filter(Boolean).map(t => `<p>${escapeHtml(t)}</p>`).join("")}
+    </article>`;
+  }).join("");
+
+  const noteHtml = srcNotes.map(n => `<article class="ipo-legal-acct-item">
+    <div class="ipo-legal-acct-head">
+      <h4>受托披露 · ${escapeHtml(n.manager)}</h4>
+      <strong class="col-num">${offeringNumber(n.disclosedShares)} 股</strong>
+    </div>
+    <p>${escapeHtml(n.role || "")}${n.channel ? ` · ${escapeHtml(n.channel)}` : ""}</p>
+    <p>${n.fundGroup ? `${escapeHtml(n.fundGroup)} 子基金：${escapeHtml(n.funds.join("、"))}` : `披露基金：${escapeHtml(n.funds.join("、"))}`}</p>
+  </article>`).join("");
+
+  return `<details class="deal-light-detail ipo-legal-accounts-fold" id="legal-accounts">
+    <summary>法律获配、场外互换及受托账户明细（${totalCount} 笔）</summary>
+    <div class="ipo-legal-acct-body">${acctHtml}${noteHtml}</div>
+  </details>`;
+}
+
+function p0ElegantFeeSection(row, feeObj = null, ctx = {}) {
+  const roundId = row?.id || feeObj?.roundId || ctx.roundId || "";
+  const issuerId = row?.issuerId || feeObj?.issuerId || ctx.issuerId || "";
+  const fixedBps = row?.fixedBps ?? feeObj?.contractTerms?.fixedBps ?? null;
+  const extraBps = row?.maximumExtraBps ?? feeObj?.contractTerms?.discretionaryCapBps ?? null;
+  const upperBps = row?.upperBps ?? feeObj?.contractTerms?.upperBps ?? (fixedBps != null && extraBps != null ? fixedBps + extraBps : fixedBps);
+
+  const dc = row ? p0DealCommissionAmounts(row, "offered") : null;
+  const gross = dc?.gross || (Number(feeObj?.grossHkd) > 0 ? Number(feeObj.grossHkd) : null);
+  const fixedComm = dc?.fixedComm ?? (gross && fixedBps != null ? gross * (fixedBps / 10000) : null);
+  const extraComm = dc?.extraComm ?? (gross && extraBps != null ? gross * (extraBps / 10000) : null);
+  const upperComm = dc?.upperComm ?? (gross && upperBps != null ? gross * (upperBps / 10000) : null);
+
+  const sp = row ? p0EffectiveSponsorFee(row) : (feeObj?.contractTerms?.sponsorFee ? {
+    value: Number(feeObj.contractTerms.sponsorFee.value),
+    currency: feeObj.contractTerms.sponsorFee.unit || feeObj.contractTerms.sponsorFee.currency || "HKD",
+    scope: feeObj.contractTerms.sponsorFee.scope || "engagement",
+    approximate: Boolean(feeObj.contractTerms.sponsorFee.approximate),
+  } : null);
+  const spHkd = row ? p0DealSponsorFeeHkd(row).hkd : null;
+  const scopeLabelMap = { sole_sponsor: "独家保荐", engagement: "整单约定", per_sponsor: "每家保荐人", joint_aggregate: "联席合计" };
+  const spScope = sp?.scopeLabel || scopeLabelMap[sp?.scope] || "";
+
+  // Visual stacked commission bar (fixed + discretionary cap)
+  const scaleMaxBps = Math.max(400, Math.ceil((Number(upperBps) || 0) / 100) * 100);
+  const fixW = fixedBps != null && fixedBps > 0 ? Math.min(100, (fixedBps / scaleMaxBps) * 100) : 0;
+  const extW = extraBps != null && extraBps > 0 ? Math.min(100 - fixW, (extraBps / scaleMaxBps) * 100) : 0;
+  const hasBar = fixW > 0 || extW > 0;
+
+  const barHtml = hasBar ? `<div class="ipo-fee-bar-block" aria-label="承销费率结构条">
+    <div class="ipo-fee-bar-meta">
+      <div class="ipo-fee-bar-legend">
+        <span><i style="background:#1e4b6e"></i>固定佣金 ${fixedBps != null ? feePercent(fixedBps) : "—"}</span>
+        ${extraBps != null && extraBps > 0 ? `<span><i style="background:#c27824"></i>酌情上限 ${feePercent(extraBps)}</span>` : `<span><i style="background:#cbd5e1"></i>无酌情上限</span>`}
+      </div>
+      <span class="ipo-fee-bar-cap col-num">合计费率上限 <strong>${upperBps != null ? feePercent(upperBps) : "—"}</strong></span>
+    </div>
+    <div class="ipo-fee-bar-track">
+      ${fixW > 0 ? `<span class="ipo-fee-bar-seg is-fixed" style="width:${fixW.toFixed(2)}%" title="固定承销佣金 ${feePercent(fixedBps)}"></span>` : ""}
+      ${extW > 0 ? `<span class="ipo-fee-bar-seg is-extra" style="width:${extW.toFixed(2)}%" title="酌情奖励上限 ${feePercent(extraBps)}"></span>` : ""}
+    </div>
+    <div class="ipo-fee-bar-ticks col-num" aria-hidden="true"><span>0%</span><span>${(scaleMaxBps / 400).toFixed(1)}%</span><span>${(scaleMaxBps / 200).toFixed(1)}%</span><span>${((scaleMaxBps * 3) / 400).toFixed(1)}%</span><span>${(scaleMaxBps / 100).toFixed(1)}%</span></div>
+  </div>` : "";
+
+  const fixedDisp = fixedBps != null ? feePercent(fixedBps) : (row ? p0FeeRate(row, "fixed") : "—");
+  const extraDisp = extraBps != null ? feePercent(extraBps) : (row ? p0FeeRate(row, "extra") : "—");
+  const upperDisp = upperBps != null ? feePercent(upperBps) : (row ? p0FeeRate(row, "upper") : "—");
+  const spDisp = sp && Number.isFinite(Number(sp.value))
+    ? escapeHtml(formatChineseUnitAmount(Number(sp.value), sp.currency, Boolean(sp.approximate)))
+    : (row ? p0Missing(row.feeStates?.sponsor) : "—");
+  const spSub = [spScope, sp && sp.currency !== "HKD" && spHkd ? `折合 ~${formatChineseUnitAmount(spHkd, "HKD")}` : ""].filter(Boolean).join(" · ");
+
+  const sponsorChipsHtml = ctx.sponsorHtml
+    || (row?.institutions?.length ? row.institutions.map(i => renderSponsorJumpChip(i.legalName, i.sponsorId, i.displayName)).join("") : "");
+
+  const extraLines = [];
+  if (feeObj?.estimatedExpensesHkd) {
+    extraLines.push(`预计上市总开支 HK$${feeRosterMillion(feeObj.estimatedExpensesHkd)}M（占发售总额 ${feePercent(feeObj.estimatedExpenseBps)}）· 估计净募资 HK$${feeRosterMillion(feeObj.netHkd)}M`);
+  }
+  const settled = row?.actualSettledCommission;
+  if (settled && Number.isFinite(Number(settled.amountHkd))) {
+    extraLines.push(`财报核实实付佣金 ${formatChineseUnitAmount(Number(settled.amountHkd), "HKD")}${settled.effectiveBps ? `（实际费率 ${feePercent(settled.effectiveBps)}）` : ""}`);
+  }
+  const supp = row?.postFeeSupplement || POST_PROSPECTUS_FEE_SUPPLEMENTS[roundId];
+  if (supp?.note) extraLines.push(supp.note);
+
+  return `<section class="deal-section ipo-fee-card" id="fees" aria-label="发行费用与承销条款">
+    <header class="ipo-fee-head">
+      <h3>发行费用与承销条款</h3>
+      <div class="ipo-fee-actions">
+        ${roundId ? `<button type="button" class="action-link-btn" data-same-size="${escapeHtml(roundId)}">${p0HasFeeOrigin() ? "← 返回原费用筛选" : "同规模费用横比 →"}</button>` : ""}
+        ${issuerId ? `<button type="button" class="action-link-btn is-subtle" data-open-regulatory="${escapeHtml(issuerId)}">监管档案 →</button>` : ""}
+      </div>
+    </header>
+    ${barHtml}
+    <div class="ipo-fee-kpi-grid">
+      <div class="ipo-fee-kpi">
+        <span>固定承销佣金</span>
+        <strong class="col-num">${fixedDisp}</strong>
+        <small class="col-num">${fixedComm !== null ? `测算约 ${escapeHtml(formatChineseUnitAmount(fixedComm, "HKD"))}` : "按发售总额计提"}</small>
+      </div>
+      <div class="ipo-fee-kpi">
+        <span>酌情奖励上限</span>
+        <strong class="col-num">${extraDisp}</strong>
+        <small class="col-num">${extraComm !== null && extraComm > 0 ? `最高约 ${escapeHtml(formatChineseUnitAmount(extraComm, "HKD"))}` : (extraBps === 0 ? "无额外酌情条款" : "视定价与认购酌情决定")}</small>
+      </div>
+      <div class="ipo-fee-kpi is-upper">
+        <span>合计费率上限</span>
+        <strong class="col-num">${upperDisp}</strong>
+        <small class="col-num">${upperComm !== null ? `最高佣金测算 ${escapeHtml(formatChineseUnitAmount(upperComm, "HKD"))}` : "固定 + 酌情合计上限"}</small>
+      </div>
+      <div class="ipo-fee-kpi">
+        <span>约定保荐费</span>
+        <strong class="col-num">${spDisp}</strong>
+        <small>${escapeHtml(spSub || "招股书合同条款")}</small>
+      </div>
+    </div>
+    ${sponsorChipsHtml ? `<div class="ipo-fee-sponsors-strip"><span class="ipo-fee-sp-lbl">保荐机构</span><div class="ipo-fee-sp-chips">${sponsorChipsHtml}</div></div>` : ""}
+    ${extraLines.length ? `<div class="ipo-fee-notes">${extraLines.map(t => `<p>${escapeHtml(t)}</p>`).join("")}</div>` : ""}
+  </section>`;
+}
+
 function renderDossier(d) {
- const row=eligibleFeeRoster().find(r=>r.id===d.roundId),f=eligibleOfferingFees().find(f=>f.roundId===d.roundId),o=d.offer,fl=d.float;
- const money=n=>`<span title="HKD ${offeringNumber(Number(n),2)}">${feeRosterMillion(n)}</span>`;
- const src=(url,p,label='p.')=>feeRosterSource(`${url}#page=${p}`,`${label}${p}`);
- const stat=(name,value)=>`<div><dt>${name}</dt><dd>${value}</dd></div>`;
- const exactRow=(label,shares,hkd)=>`<tr><th scope="row">${label}</th><td class="col-num" title="${offeringNumber(shares)} 股">${offeringNumber(shares/1e6,1)}</td><td class="col-num">${money(hkd)}</td></tr>`;
- const spCur=f.contractTerms.sponsorFee?.currency||'HKD',spVal=Number(f.contractTerms.sponsorFee?.value);
- const spDisplay=`<span title="${escapeHtml(spCur)} ${offeringNumber(spVal)}">${escapeHtml(formatChineseUnitAmount(spVal,spCur))}</span>`;
- const execPages=[...new Set(d.execution.flatMap(x=>x.pages||[]))];
- const rosterSponsorId=row?.institutions?.[0]?.sponsorId||'';
- const sponsorLineHtml=d.sponsors.map((s,idx)=>{
-  const spId=(row?.institutions?.[idx]?.sponsorId)||sponsorIdForName(s.name)||rosterSponsorId;
-  return spId
-   ? `<button type="button" class="sponsor-jump-link" data-global-firm="${escapeHtml(spId)}" title="${escapeHtml(s.name)} · 查看保荐人龙虎榜">${escapeHtml(s.role)}：${escapeHtml(s.name)} ↗</button>`
-   : `<span title="${escapeHtml(s.name)}">${escapeHtml(s.role)}：${escapeHtml(s.name)}</span>`;
- }).join(' · ');
- const unlockedOfPub = fl.officialPublicShares ? fl.unlockedShares / fl.officialPublicShares * 100 : 0;
- const adjustedOfPub = fl.officialPublicShares ? fl.adjustedShares / fl.officialPublicShares * 100 : 0;
- const floatWaterfallHtml = `<div class="float-waterfall" role="img" aria-label="港交所公众持股至上市无禁售公众股，再扣现有股东及关联承配后余量三阶瀑布">
-  <div class="float-wf-row is-official">
-   <div class="float-wf-meta"><strong>① 港交所公众持股</strong><span class="col-num">${offeringNumber(fl.officialPublicShares / 1e8, 2)}亿股 · 占总股本 ${offeringNumber(fl.officialPublicRatio, 2)}%</span></div>
-   <div class="float-wf-track"><i style="width:100%"></i></div>
-  </div>
-  <div class="float-wf-row is-unlocked">
-   <div class="float-wf-meta"><strong>② 上市无禁售公众股</strong><span class="col-num">${offeringNumber(fl.unlockedShares / 1e4, 0)}万股 · HKD ${offeringNumber(fl.unlockedHkd / 1e8, 2)}亿（占公众股 ${offeringNumber(unlockedOfPub, 1)}%）</span></div>
-   <div class="float-wf-track"><i style="width:${Math.max(7, unlockedOfPub).toFixed(1)}%"></i></div>
-  </div>
-  <div class="float-wf-row is-adjusted">
-   <div class="float-wf-meta"><strong>③ 扣现有股东及关联承配余量</strong><span class="col-num">${offeringNumber(fl.adjustedShares / 1e4, 0)}万股 · HKD ${offeringNumber(fl.adjustedHkd / 1e8, 2)}亿（占公众股 ${offeringNumber(adjustedOfPub, 1)}%）</span></div>
-   <div class="float-wf-track"><i style="width:${Math.max(5, adjustedOfPub).toFixed(1)}%"></i></div>
-  </div>
- </div>`;
- const record=row?state.data?.records?.find(r=>r.id===row.issuerId):null;
- const capProfile=resolveIpoStructureProfile(d.roundId,{row,dossier:d,record});
- const capRingHtml=renderIpoCapTableRingModule(capProfile);
- const shoeRetHtml=renderIpoShoeAndReturnsModule(capProfile,{row,dossier:d,record});
- const valLadderHtml=renderIpoValuationLadderModule(capProfile,{defaultOpen:!window.matchMedia?.('(max-width: 767px)').matches});
- const microBlastHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealBlastOutSection?.(d.roundId,{capProfile,row,dossier:d,record})||"";
- const microMandateHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealMandateSpectrumSection?.(d.roundId,{capProfile,row,dossier:d,record})||"";
- const microAnchorsHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDossierNavAnchors?.(d.roundId)||"";
- return `<article class="deal-sheet" data-dossier-round="${escapeHtml(d.roundId)}"><header class="deal-header"><div><p><span class="deal-status-pill is-listed">已上市 ${d.listingDate}</span> · ${d.code}.HK · ${escapeHtml(d.issuerType)}${p0ShoeLabel(row)?' · '+p0ShoeLabel(row):''}</p><h2>${escapeHtml(d.issuer)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLineHtml}</div></div></header>
- <dl class="deal-kpis">${stat('发行规模（绿鞋前 · HKD 百万）',money(o.gross))}${stat('最终发售价（HKD／股）',`${offeringNumber(o.final,2)}<small>${offeringNumber(o.low,2)}–${offeringNumber(o.high,2)} · ${o.final===o.low?'下限定价':o.final===o.high?'上限定价':'区间内定价'}</small>`)}${stat('估计所得净额（HKD 百万）',money(f.netHkd))}${stat('发行价总市值（HKD 百万）',`${money(o.postShares*o.final)}<small>发售比例 ${offeringNumber(o.shares/o.postShares*100,2)}%</small>`)}</dl>
- <nav class="deal-anchors">${capRingHtml?'<a href="#captable-float">股东构成与流通</a>':''}${microAnchorsHtml}${shoeRetHtml?'<a href="#shoe-returns">绿鞋与回报</a>':''}${valLadderHtml?'<a href="#ipo-valuation-ladder">历轮估值阶梯</a>':''}<a href="#allocation">配售与流通</a><a href="#fees">费用条款</a><a href="#execution">合规与监管</a></nav>
- ${capRingHtml}${microBlastHtml}${microMandateHtml}${shoeRetHtml}${valLadderHtml}
- <section class="deal-section" id="allocation"><header><h3>配售与上市时流通结构</h3></header><div class="deal-columns"><div><dl class="deal-facts">${stat('香港公开发售',`${offeringNumber(o.publicShares)} 股 · ${offeringNumber(o.publicShares/o.shares*100,2)}%`)}${stat('公开发售认购',`${offeringNumber(o.publicSubscription,2)} 倍`)}${stat('国际配售认购',`${offeringNumber(o.internationalSubscription,2)} 倍`)}${stat('港交所公众持股',`${offeringNumber(fl.officialPublicShares)} 股 · ${offeringNumber(fl.officialPublicRatio,2)}%`)}</dl><h4>基石获配</h4><div class="deal-allocation-list">${d.cornerstones.map((c,i)=>`<div><button type="button" class="cs-inline-jump" data-open-cornerstone="cs:${d.code}-cs-${i}">${escapeHtml(c.name)} <small>画像 →</small></button><strong class="col-num">${offeringNumber(c.shares)} 股</strong></div>`).join('')}</div></div><div>${floatWaterfallHtml}<table class="deal-float-table"><thead><tr><th>流通拆解</th><th class="col-num">百万股</th><th class="col-num">HKD 百万</th></tr></thead><tbody>${exactRow('基础发售',o.shares,o.gross)}${exactRow('− 基石禁售',-o.cornerstoneShares,-o.cornerstoneShares*o.final)}${exactRow('上市时无禁售',fl.unlockedShares,fl.unlockedHkd)}${exactRow('− 现有股东及关联客户',-(fl.unlockedShares-fl.adjustedShares),-(fl.unlockedHkd-fl.adjustedHkd))}${exactRow('追瑞调整后余量',fl.adjustedShares,fl.adjustedHkd)}</tbody></table></div></div>
- <div class="deal-account-list">${fl.accounts.map((a,i)=>`<article id="account-${a.id.replace(':','-')}"><h4>${accountEligibleForCornerstoneProfile(d, a) ? `<button type="button" class="cs-inline-jump" data-open-cornerstone="cs:${d.code}-acct-${i}">${escapeHtml(a.displayName)} · ${escapeHtml(a.structure)} <small>画像 →</small></button>` : `${escapeHtml(a.displayName)} · ${escapeHtml(a.structure)}`}<span>${offeringNumber(a.shares)} 股</span></h4><p>法律获配：${escapeHtml(a.legalHolder)} · ${a.fund?'账户：'+escapeHtml(a.fund):'经济敞口：'+escapeHtml(a.economicParty)}</p><p>${escapeHtml(a.ownershipFact)}${a.fundingFact?' · '+escapeHtml(a.fundingFact):''}${a.rightsFact?' · '+escapeHtml(a.rightsFact):''}</p></article>`).join('')}</div>
- <details class="deal-light-detail"><summary>其他获配及配售条件</summary>${fl.deductions.filter(x=>x.kind==='existing_shareholder_or_close_associate').map(x=>`<p>${escapeHtml(x.name)} · ${offeringNumber(x.shares)} 股</p>`).join('')}<p>上市规则 10.04、附录 F1 第 1C(1) 及 1C(2) 段的豁免或同意。</p></details></section>
- <section class="deal-section" id="fees"><header><h3>发行费用与合同条款</h3><button type="button" class="action-link-btn" data-same-size="${escapeHtml(d.roundId)}">${p0HasFeeOrigin()?'← 返回原费用筛选':'同规模费用横比 →'}</button></header><div class="deal-columns"><div><h4>承销与保荐合同</h4><dl class="deal-facts">${stat('固定承销佣金',feePercent(f.contractTerms.fixedBps))}${stat('额外酌情上限',feePercent(f.contractTerms.discretionaryCapBps))}${stat('承销合计上限',feePercent(f.contractTerms.upperBps))}${stat('约定保荐费 · 整单',spDisplay)}</dl></div><div class="deal-expenses"><h4>估计上市总开支</h4><dl class="deal-facts">${stat('估计总开支（HKD 百万）',money(f.estimatedExpensesHkd))}${stat('占发售总额',feePercent(f.estimatedExpenseBps))}${stat('估计净募资（HKD 百万）',money(f.netHkd))}</dl></div></div></section>
- <section class="deal-section" id="execution"><header><h3>执行参考与监管</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(d.issuerId)}">同案监管进度 →</button></header>${p0RegulatoryTimeline(d.issuerId)}${d.execution.map(x=>`<article class="deal-execution"><div class="deal-exec-head"><h4><span class="exec-ref-tag">执行参考</span>${escapeHtml(x.title)}</h4><button type="button" class="exec-ref-search-btn" data-exec-search="${escapeHtml(x.title)}">检索执行先例 ⌕</button></div><p>${escapeHtml(x.fact)}</p><p class="deal-execution-action">${escapeHtml(x.action)}</p></article>`).join('')}</section>
- <details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-source-grid"><div class="consolidated-doc-row"><strong>招股章程（${d.prospectusDate}）</strong><div class="consolidated-page-links">${feeRosterSource(d.prospectusUrl,'招股书全文 ↗')}${src(d.prospectusUrl,291,'承销佣金 p.')}${src(d.prospectusUrl,292,'保荐费 p.')}${execPages.map(p=>src(d.prospectusUrl,p,'合规与执行 p.')).join('')}</div></div><div class="consolidated-doc-row"><strong>定价及配发结果公告</strong><div class="consolidated-page-links">${feeRosterSource(d.allotmentUrl,'配发结果全文 ↗')}${src(d.allotmentUrl,3,'净额与认购 p.')}${src(d.allotmentUrl,6,'基石获配 p.')}${src(d.allotmentUrl,7,'关连豁免 p.')}${src(d.allotmentUrl,12,'获配名单 p.')}${src(d.allotmentUrl,14,'TRS 结构 p.')}${src(d.allotmentUrl,16,'公众流通 p.')}${feeRosterSource('https://www.hkexnews.hk/homeccasssearch.html','港交所 CCASS ↗')}</div></div></div></div></details></article>`;
+  const row = eligibleFeeRoster().find(r => r.id === d.roundId);
+  const f = eligibleOfferingFees().find(x => x.roundId === d.roundId);
+  const o = d.offer, fl = d.float;
+  const money = n => `<span title="HKD ${offeringNumber(Number(n), 2)}">${feeRosterMillion(n)}</span>`;
+  const src = (url, p, label = "p.") => feeRosterSource(`${url}#page=${p}`, `${label}${p}`);
+  const stat = (name, value) => `<div><dt>${name}</dt><dd>${value}</dd></div>`;
+  const execPages = [...new Set((d.execution || []).flatMap(x => x.pages || []))];
+  const rosterSponsorId = row?.institutions?.[0]?.sponsorId || "";
+  const sponsorLineHtml = (d.sponsors || []).map((s, idx) => {
+    const spId = (row?.institutions?.[idx]?.sponsorId) || sponsorIdForName(s.name) || rosterSponsorId;
+    return spId
+      ? `<button type="button" class="sponsor-jump-link" data-global-firm="${escapeHtml(spId)}" title="${escapeHtml(s.name)} · 查看保荐人龙虎榜">${escapeHtml(s.role)}：${escapeHtml(s.name)} ↗</button>`
+      : `<span title="${escapeHtml(s.name)}">${escapeHtml(s.role)}：${escapeHtml(s.name)}</span>`;
+  }).join(" · ");
+
+  const record = row ? state.data?.records?.find(r => r.id === row.issuerId) : null;
+  const capProfile = resolveIpoStructureProfile(d.roundId, { row, dossier: d, record });
+  const capRingHtml = renderIpoCapTableRingModule(capProfile);
+  const shoeRetHtml = renderIpoShoeAndReturnsModule(capProfile, { row, dossier: d, record });
+  const valLadderHtml = renderIpoValuationLadderModule(capProfile, { defaultOpen: !window.matchMedia?.("(max-width: 767px)").matches });
+  const microBlastHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealBlastOutSection?.(d.roundId, { capProfile, row, dossier: d, record, hasExternalCapRing: Boolean(capRingHtml) }) || "";
+  const microMandateHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealMandateSpectrumSection?.(d.roundId, { capProfile, row, dossier: d, record }) || "";
+  const microAnchorsHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDossierNavAnchors?.(d.roundId) || "";
+  const legalFoldHtml = p0LegalAccountsFold(d, d.roundId);
+  const feeCardHtml = p0ElegantFeeSection(row, f, { roundId: d.roundId, issuerId: d.issuerId, sponsorHtml: sponsorLineHtml });
+
+  // Fallback legacy #allocation only if microstructure bundle is absent
+  let legacyAllocHtml = "";
+  if (!microBlastHtml) {
+    const exactRow = (label, shares, hkd) => `<tr><th scope="row">${label}</th><td class="col-num" title="${offeringNumber(shares)} 股">${offeringNumber(shares / 1e6, 1)}</td><td class="col-num">${money(hkd)}</td></tr>`;
+    legacyAllocHtml = `<section class="deal-section" id="allocation"><header><h3>配售与上市时流通结构</h3></header><div class="deal-columns"><div><dl class="deal-facts">${stat("香港公开发售", `${offeringNumber(o.publicShares)} 股 · ${offeringNumber(o.publicShares / o.shares * 100, 2)}%`)}${stat("公开发售认购", `${offeringNumber(o.publicSubscription, 2)} 倍`)}${stat("国际配售认购", `${offeringNumber(o.internationalSubscription, 2)} 倍`)}${stat("港交所公众持股", `${offeringNumber(fl.officialPublicShares)} 股 · ${offeringNumber(fl.officialPublicRatio, 2)}%`)}</dl></div><div><table class="deal-float-table"><thead><tr><th>流通拆解</th><th class="col-num">百万股</th><th class="col-num">HKD 百万</th></tr></thead><tbody>${exactRow("基础发售", o.shares, o.gross)}${exactRow("− 基石禁售", -o.cornerstoneShares, -o.cornerstoneShares * o.final)}${exactRow("上市时无禁售", fl.unlockedShares, fl.unlockedHkd)}</tbody></table></div></div></section>`;
+  }
+
+  return `<article class="deal-sheet" data-dossier-round="${escapeHtml(d.roundId)}"><header class="deal-header"><div><p><span class="deal-status-pill is-listed">已上市 ${d.listingDate}</span> · ${d.code}.HK · ${escapeHtml(d.issuerType)}${p0ShoeLabel(row) ? " · " + p0ShoeLabel(row) : ""}</p><h2>${escapeHtml(d.issuer)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLineHtml}</div></div></header>
+  <dl class="deal-kpis">${stat("发行规模（绿鞋前 · HKD 百万）", money(o.gross))}${stat("最终发售价（HKD／股）", `${offeringNumber(o.final, 2)}<small>${offeringNumber(o.low, 2)}–${offeringNumber(o.high, 2)} · ${o.final === o.low ? "下限定价" : o.final === o.high ? "上限定价" : "区间内定价"}</small>`)}${stat("估计所得净额（HKD 百万）", money(f.netHkd))}${stat("发行价总市值（HKD 百万）", `${money(o.postShares * o.final)}<small>发售比例 ${offeringNumber(o.shares / o.postShares * 100, 2)}%</small>`)}</dl>
+  <nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${microAnchorsHtml}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与回报</a>' : ""}${valLadderHtml ? '<a href="#ipo-valuation-ladder">历轮估值阶梯</a>' : ""}${!microBlastHtml ? '<a href="#allocation">配售与流通</a>' : ""}<a href="#fees">费用条款</a><a href="#execution">合规与监管</a></nav>
+  ${capRingHtml}${microBlastHtml}${microMandateHtml}${legalFoldHtml}${shoeRetHtml}${valLadderHtml}${legacyAllocHtml}${feeCardHtml}
+  <section class="deal-section" id="execution"><header><h3>执行参考与监管</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(d.issuerId)}">同案监管进度 →</button></header>${p0RegulatoryTimeline(d.issuerId)}${(d.execution || []).map(x => `<article class="deal-execution"><div class="deal-exec-head"><h4><span class="exec-ref-tag">执行参考</span>${escapeHtml(x.title)}</h4><button type="button" class="exec-ref-search-btn" data-exec-search="${escapeHtml(x.title)}">检索执行先例 ⌕</button></div><p>${escapeHtml(x.fact)}</p><p class="deal-execution-action">${escapeHtml(x.action)}</p></article>`).join("")}</section>
+  <details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-source-grid"><div class="consolidated-doc-row"><strong>招股章程（${d.prospectusDate}）</strong><div class="consolidated-page-links">${feeRosterSource(d.prospectusUrl, "招股书全文 ↗")}${src(d.prospectusUrl, 291, "承销佣金 p.")}${src(d.prospectusUrl, 292, "保荐费 p.")}${execPages.map(p => src(d.prospectusUrl, p, "合规与执行 p.")).join("")}</div></div><div class="consolidated-doc-row"><strong>定价及配发结果公告</strong><div class="consolidated-page-links">${feeRosterSource(d.allotmentUrl, "配发结果全文 ↗")}${src(d.allotmentUrl, 3, "净额与认购 p.")}${src(d.allotmentUrl, 6, "基石获配 p.")}${src(d.allotmentUrl, 7, "关连豁免 p.")}${src(d.allotmentUrl, 12, "获配名单 p.")}${src(d.allotmentUrl, 14, "TRS 结构 p.")}${src(d.allotmentUrl, 16, "公众流通 p.")}${feeRosterSource("https://www.hkexnews.hk/homeccasssearch.html", "港交所 CCASS ↗")}</div></div></div></div></details></article>`;
 }
 
 function renderDossiers() {
@@ -6517,8 +6984,19 @@ function renderIpoValuationLadderModule(profile, opts = {}) {
 
   const solidPts = pts.slice(0, -1).map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(" ");
   const lastPrivate = pts.length - 2;
-  const isDownRound = pts[pts.length - 1].val < pts[lastPrivate].val;
-  const proposedLine = `<line class="val-ladder-proposed-line${isDownRound ? " is-down" : ""}" x1="${xOf(lastPrivate).toFixed(1)}" y1="${yOf(pts[lastPrivate].val).toFixed(1)}" x2="${xOf(pts.length - 1).toFixed(1)}" y2="${yOf(pts[pts.length - 1].val).toFixed(1)}" />`;
+  const ipoPt = pts[pts.length - 1];
+  const isDownRound = Number(ipoPt.val) < Number(pts[lastPrivate].val);
+  const ipoY = yOf(ipoPt.val);
+  const ipoValNum = Number(ipoPt.val) || 0;
+  const ipoValStr = ipoValNum < 10 ? ipoValNum.toFixed(2) : ipoValNum.toFixed(1);
+
+  // Horizontal dashed IPO valuation reference line spanning the full chart width
+  const ipoRefLine = `<g class="val-ladder-ipo-ref-g${isDownRound ? " is-down" : ""}" pointer-events="none">
+    <line class="val-ladder-ipo-ref" x1="${padL}" x2="${W - padR}" y1="${ipoY.toFixed(1)}" y2="${ipoY.toFixed(1)}" />
+    <text class="val-ladder-ipo-ref-lbl" x="${padL + 6}" y="${(ipoY - 5).toFixed(1)}" text-anchor="start">发行估值基线 ${ipoValStr}</text>
+  </g>`;
+
+  const proposedLine = `<line class="val-ladder-proposed-line${isDownRound ? " is-down" : ""}" x1="${xOf(lastPrivate).toFixed(1)}" y1="${yOf(pts[lastPrivate].val).toFixed(1)}" x2="${xOf(pts.length - 1).toFixed(1)}" y2="${ipoY.toFixed(1)}" />`;
 
   const nodesSvg = pts.map((p, i) => {
     const cx = xOf(i).toFixed(1), cy = yOf(p.val).toFixed(1);
@@ -6532,19 +7010,17 @@ function renderIpoValuationLadderModule(profile, opts = {}) {
     </g>`;
   }).join("");
 
-  const pages = Array.isArray(ladder.prospectusPages) ? ladder.prospectusPages : [];
-  const srcLinks = profile.prospectusUrl && pages.length
-    ? `<span class="consolidated-page-links" style="margin-left:8px">${pages.map(pg => feeRosterSource(`${profile.prospectusUrl}#page=${pg}`, `招股书 p.${pg} ↗`)).join(" ")}</span>`
-    : "";
-  const propText = ladder.proposedLabel || (profile.phase === "listed" ? "最终发行估值" : "拟发行估值");
+  const rawPropText = ladder.proposedLabel || (profile.phase === "listed" ? "最终发行估值" : "拟发行估值");
+  const propText = String(rawPropText).replace(/\s*[·・]\s*招股书[^）)]*/g, "").trim();
+
   return `<details class="deal-section offering-section offering-valuation-ladder" id="${escapeHtml(secId)}"${defaultOpen ? " open" : ""}>
     <summary><strong>历轮投后估值阶梯</strong><span>${escapeHtml(ladder.summaryText || "")}</span></summary>
     <div class="offering-section-body">
       <div class="val-ladder-head">
-        <span class="val-ladder-unit">单位：${escapeHtml(ladder.unit || "RMB 亿元")}（投后估值）${srcLinks}</span>
+        <span class="val-ladder-unit">单位：${escapeHtml(ladder.unit || "RMB 亿元")}（投后估值）</span>
         <span class="val-ladder-legend"><i class="is-solid"></i>历史融资轮次　<i class="is-hollow"></i>${escapeHtml(propText)}</span>
       </div>
-      <svg class="val-ladder-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(profile.issuer || "")} 历轮融资及发行投后估值阶梯图">${grid}<polyline class="val-ladder-line" points="${solidPts}" fill="none" />${proposedLine}${nodesSvg}</svg>
+      <svg class="val-ladder-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(profile.issuer || "")} 历轮融资及发行投后估值阶梯图">${grid}${ipoRefLine}<polyline class="val-ladder-line" points="${solidPts}" fill="none" />${proposedLine}${nodesSvg}</svg>
     </div>
   </details>`;
 }
@@ -7963,6 +8439,15 @@ const CS_INSTITUTION_CAMP_OVERRIDES = {
   "cs:institution:haikou-lanxin-zhitong": "conduit_spc",
   "cs:thalassa": "conduit_spc",
   "cs:elbe": "opaque_spv",
+  "cs:allocation:636585ab2548815af91f": "state_capital",
+  "cs:allocation:083dd5e7e1eb62062e4d": "state_capital",
+  "cs:02065-cs-0": "state_capital",
+  "cs:allocation:0c85fa7f4f9edc6cd67c": "state_capital",
+  "cs:allocation:ba0e6b3f6162f778a74e": "conduit_spc",
+  "cs:allocation:494a1669e56c36d50129": "conduit_spc",
+  "cs:allocation:6bc9f0f0df1011d4e5e3": "fundamental_pe",
+  "cs:allocation:4246501c99e56c42cf69": "strategic",
+  "cs:allocation:a7814b126e93a9eec808": "fundamental_pe",
 };
 
 function csClassifyTextBlob(headTxt, blob, rels = [], type = "disclosed") {
@@ -7982,8 +8467,8 @@ function csClassifyTextBlob(headTxt, blob, rels = [], type = "disclosed") {
     return "public_fund";
   }
   // Tier 3: Institutional PE/VC/Crossover GPs & flagship fundamental research-driven equity managers (including penetrated TRS)
-  if (/\b(HHLR|Hillhouse|CPE Bodhi|CPE Redwood|CPE Rosewood|CPE Global|CPE Investment|China Pinnacle|Yuanfeng|Aspex|Boyu|Tropical Terrain|Arcane Nexus|Perseverance|Gaoyi|Greenwoods|Yunfeng|YF Capital|New Alternative Limited|New Golden Future|Janchor|WT Asset|CloudAlpha|3W Fund|3W Global|Foresight Fund|Foresight Global Superior|Vision Fund 1 SP|Global Superior Choice Fund 1 SP|Horizon Next SP|Horizon Fund 1 SP|Hao Advisors|Hao Great China|Pinpoint|Bain Capital|BCC Asia|Tairen|IDG Capital|IDG Breyer|True Light|IvyRock|Emerald Prime|Tiger Global|Internet Fund IIIA|Jadestone|General Atlantic|Huadeng|Walden International|SummitVista|SummitView|Digital Vista|Digital Horizon|HSG Growth|HongShan|SCC Foresight|Kangchengheng|Qiming|Formosa Opportunity|Primavera|Ti-Capital|HK BVF|CDH Global|CDH Golden|CDH Investment|Orchid Asia|Scene Cloud|Wind Sabre|Ruihua|Focustar|Invus|Brilliance|Brilliant Partners|Panjing|Harbourview Investment|Alphahill|OrbiMed|AMR Action|PAG Capital|\bPAG\b|GRANITE ASIA|GGV|HEL VED|Hel Ved|TAL Funds|Trivest Advisors|Arc Avenue|Enreal China|LVC SG|Golden Valley Value|Golden Valley Global|Loyal Valley|Longrising|Springs Capital|GaoTeng|Gaoteng|TruMed|RTW Investments|RTW Master|RTW Funds|Wisdomshire|SymBiosis|Cormorant|Deerfield|Isometry|Eastern Bell|LYFE Capital|Lake Bleu|LBC HK|LAV Star|VVC Technology|Vertex China|Duckling Fund|Grandiflora Hook|Martis Fund|Pulsating Star|MPC VII|Heading Pioneer 10|Sage Partners|AGIC Partners|AGIC Fund|Asia-Germany Industrial)\b/i.test(blob)
-      || /高瓴|源峰|博裕|高毅|景林|云锋|雲鋒|睿远|睿遠|保银|保銀|IDG\s*资本|创客天地|老虎环球|兰璞|泛大西洋|华登|武岳峰|红杉|紅杉|康成亨|启明|啟明|春华|同创伟业|鼎晖|鼎暉|兰馨亚洲|瑞华|盘京|太盟|纪源|正心谷|源乐晟|淡水泉|高腾|睿郡|钟鼎|洲嶺|清池|礼来亚洲|祥峰|成为资本|经纬创投|銳智資本|汉德/.test(blob)) {
+  if (/\b(HHLR|Hillhouse|CPE Bodhi|CPE Redwood|CPE Rosewood|CPE Global|CPE Investment|China Pinnacle|Yuanfeng|Aspex|Boyu|Tropical Terrain|Arcane Nexus|Perseverance|Gaoyi|Greenwoods|Yunfeng|YF Capital|New Alternative Limited|New Golden Future|Janchor|WT Asset|CloudAlpha|3W Fund|3W Global|Foresight Fund|Foresight Global Superior|Vision Fund 1 SP|Global Superior Choice Fund 1 SP|Horizon Next SP|Horizon Fund 1 SP|Hao Advisors|Hao Great China|Pinpoint|Bain Capital|BCC Asia|Tairen|IDG Capital|IDG Breyer|True Light|IvyRock|Emerald Prime|Tiger Global|Internet Fund IIIA|Jadestone|General Atlantic|Huadeng|Walden International|HSG Growth|HongShan|SCC Foresight|Qiming|Formosa Opportunity|Primavera|Ti-Capital|HK BVF|CDH Global|CDH Golden|CDH Investment|Orchid Asia|Scene Cloud|Wind Sabre|Ruihua|Focustar|Invus|Brilliance|Brilliant Partners|Panjing|Harbourview Investment|Alphahill|OrbiMed|AMR Action|PAG Capital|\bPAG\b|GRANITE ASIA|GGV|HEL VED|Hel Ved|TAL Funds|Trivest Advisors|Arc Avenue|Enreal China|LVC SG|Golden Valley Value|Golden Valley Global|Loyal Valley|Longrising|Springs Capital|TruMed|RTW Investments|RTW Master|RTW Funds|Wisdomshire|SymBiosis|Cormorant|Deerfield|Isometry|Eastern Bell|LYFE Capital|Lake Bleu|LBC HK|LAV Star|VVC Technology|Vertex China|Duckling Fund|Grandiflora Hook|Martis Fund|Pulsating Star|MPC VII|Heading Pioneer 10|Sage Partners|AGIC Partners|AGIC Fund|Asia-Germany Industrial|GaoTeng Global|GaoTeng All Weather|GaoTeng SP)\b/i.test(blob)
+      || /高瓴|源峰|博裕|高毅|景林|云锋|雲鋒|睿远|睿遠|保银|保銀|IDG\s*资本|创客天地|老虎环球|兰璞|泛大西洋|华登|红杉|紅杉|启明|啟明|春华|同创伟业|鼎晖|鼎暉|兰馨亚洲|瑞华|盘京|太盟|纪源|正心谷|源乐晟|淡水泉|睿郡|钟鼎|洲嶺|清池|礼来亚洲|祥峰|成为资本|经纬创投|銳智資本|汉德|高腾国际|高腾资管/.test(blob)) {
     return "fundamental_pe";
   }
   // Tier 4: Independent global/Asian multi-strategy, event-driven & quant hedge funds (zero unpenetrated broker conduits)
@@ -8177,7 +8662,7 @@ function csShiftYearMonth(ym, deltaMonths) {
 
 function csSynopticGeomForCount(n) {
   const W = Math.max(1120, Math.max(1, n) * 84);
-  return { W, H: 234, padL: 38, padR: 8, barPad: 16, topY: 34, bandH: 158, volTop: 202, volH: 24 };
+  return { W, H: 220, padL: 38, padR: 8, barPad: 16, topY: 20, bandH: 158, volTop: 188, volH: 24 };
 }
 
 function csSynopticXAt(i, n, geom = csSynopticGeomForCount(n)) {
@@ -8303,9 +8788,24 @@ function ensureCsSynopticData(coverage, profiles) {
         if (Number.isFinite(hkd) && hkd > 0) addEntry(ancDeltaByMonth, m, camp, hkd / CS_HKD_PER_USD, lead);
       }
     }
+    const emittedAllocIds = new Set(
+      (o.allocations || [])
+        .filter(a => (Array.isArray(a.additionalInternationalAllocations) && a.additionalInternationalAllocations.length) || a.additionalInternationalAllocation)
+        .map(a => a.id)
+    );
+    const normSrc = u => {
+      const mt = String(u || "").match(/\/(\d+\.pdf(?:#page=\d+)?)/i);
+      return mt ? mt[1].toLowerCase() : String(u || "").toLowerCase();
+    };
+    const emittedShSrc = new Set();
+    for (const a of (o.allocations || [])) {
+      const extras = Array.isArray(a.additionalInternationalAllocations) ? a.additionalInternationalAllocations : (a.additionalInternationalAllocation ? [a.additionalInternationalAllocation] : []);
+      for (const x of extras) if (Number(x?.shares) > 0) emittedShSrc.add(`${Number(x.shares)}|${normSrc(x.source)}`);
+    }
     for (const x of (o.managerAdditionalInternationalAllocations || [])) {
       const hkd = Number(x?.amountHkd);
       if (!(Number.isFinite(hkd) && hkd > 0)) continue;
+      if (Number(x?.shares) > 0) emittedShSrc.add(`${Number(x.shares)}|${normSrc(x.source)}`);
       const pMatch = x.profileId ? profileById.get(x.profileId) : null;
       const label = pMatch?.name || x.displayName || x.legalName || "";
       const camp = pMatch ? csInferCampBucket(pMatch) : csClassifyTextBlob(label, `${label} ${x.legalName || ""}`);
@@ -8314,6 +8814,9 @@ function ensureCsSynopticData(coverage, profiles) {
     for (const x of (o.issuerInternationalPlacements || [])) {
       const hkd = Number(x?.amountHkd);
       if (!(Number.isFinite(hkd) && hkd > 0)) continue;
+      const dualId = x.dualTrancheEvidence?.cornerstoneAllocationId || x.cornerstoneAllocationId || "";
+      if (dualId && emittedAllocIds.has(dualId)) continue;
+      if (Number(x?.shares) > 0 && emittedShSrc.has(`${Number(x.shares)}|${normSrc(x.source)}`)) continue;
       const rawLbl = String(x.displayName || x.legalName || "").trim();
       const cleanLead = rawLbl.replace(/（.*?）|\(.*?\)/g, "").trim() || rawLbl;
       const camp = csClassifyTextBlob(rawLbl, rawLbl);
@@ -8682,11 +9185,10 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
     macroPts[mk.key] = pts;
     const poly = pts.filter((_, i) => vals[i] != null).map(p => `${p[0]},${p[1]}`).join(" ");
     const initPt = pts[csThermoState.idx] || ["27.0", "7.5"];
-    const cellTitle = mk.key === "us10y" ? (globalThis.YINGSIGHT_CS_POLICY_EVENTS?.us10yTooltip || "二级市场10年期美债到期收益率月末值（FRED DGS10），区别于美联储政策基准利率") : "";
-    const us10yHint = mk.key === "us10y" ? `<span class="cs-macro-name-hint" aria-hidden="true">i</span>` : "";
+    const cellTitle = mk.key === "us10y" ? (globalThis.YINGSIGHT_CS_POLICY_EVENTS?.us10yTooltip || "10年期美债到期收益率月末值") : "";
     return `<div class="cs-macro-cell" data-cs-macro-key="${mk.key}"${cellTitle ? ` title="${escapeHtml(cellTitle)}"` : ""}>
       <div class="cs-macro-top">
-        <span class="cs-macro-name">${escapeHtml(mk.name)}${mk.code ? ` <i>${escapeHtml(mk.code)}</i>` : ""}${us10yHint}</span>
+        <span class="cs-macro-name">${escapeHtml(mk.name)}${mk.code ? ` <i>${escapeHtml(mk.code)}</i>` : ""}</span>
         <span class="cs-macro-chg is-flat" data-cs-macro-chg="${mk.key}">—</span>
       </div>
       <div class="cs-macro-bot">
@@ -8743,7 +9245,6 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
             </g>
           </svg>
         </div>
-        ${globalThis.YINGSIGHT_CS_POLICY_EVENTS?.renderLegendBar?.(synData.months) || ""}
       </div>
       <div class="cs-synoptic-scrubber-bar">
         <button type="button" class="cs-synoptic-play-btn${csThermoState.playing ? " is-playing" : ""}" data-cs-thermo-play aria-pressed="${csThermoState.playing}">${csThermoState.playing ? "⏸ 暂停" : "▶ 播放锋面"}</button>
@@ -10284,237 +10785,550 @@ function getPaceFullSampleBaseline() {
   return paceFullBaselineMemo;
 }
 
+const paceFoldState = {
+  consultQuarter: true,
+  hkexConf: false,
+  cohortMonths: true,
+};
+
+function renderPaceConsultStrip(ctx) {
+  const {
+    consultRecs,
+    otherPendingRecs,
+    suppN,
+    recvN,
+    waitN0,
+    cA1Med,
+    cRecvMed,
+    oA1Med,
+    oRecvMed,
+    consultActive,
+    activeStatus,
+    isApplyingStage,
+  } = ctx;
+
+  const totalPending = consultRecs.length + suppN + recvN + waitN0;
+  const segments = [
+    { key: "regulator_opinion", label: "征询意见", count: consultRecs.length, cls: "is-consult" },
+    { key: "supplement_requested", label: "补材料", count: suppN, cls: "is-supp" },
+    { key: "csrc_received", label: "已接收", count: recvN, cls: "is-recv" },
+    { key: "waiting_received", label: "待接收", count: waitN0, cls: "is-wait" },
+  ];
+
+  const chipsHtml = segments.map((seg) => {
+    const isAct = isApplyingStage && activeStatus === seg.key;
+    return `<button type="button" class="pace-st-chip${isAct ? " is-active" : ""}" data-pace-filter-status="${seg.key}" title="筛选在审·${seg.label} (${seg.count} 宗)"><i class="pace-st-dot ${seg.cls}"></i>${seg.label} <strong>${seg.count}</strong></button>`;
+  }).join("");
+
+  const stackedSegsHtml = totalPending > 0
+    ? segments
+        .filter((s) => s.count > 0)
+        .map((seg) => {
+          const pct = (seg.count / totalPending) * 100;
+          const isAct = isApplyingStage && activeStatus === seg.key;
+          const showLbl = pct >= 12 ? `${seg.count}` : "";
+          return `<button type="button" class="pace-st-seg ${seg.cls}${isAct ? " is-active" : ""}" data-pace-filter-status="${seg.key}" style="width:${pct.toFixed(2)}%" title="${seg.label} ${seg.count} 宗（占在审 ${pct.toFixed(1)}%）">${showLbl}</button>`;
+        })
+        .join("")
+    : `<span class="pace-st-empty">暂无在审项目</span>`;
+
+  const maxDay = Math.max(
+    250,
+    Number(cA1Med) || 0,
+    Number(oA1Med) || 0,
+    Number(cRecvMed) || 0,
+    Number(oRecvMed) || 0
+  );
+  const wPct = (v) => (v != null && Number.isFinite(v) && v > 0 ? Math.min(100, (v / maxDay) * 100) : 0);
+
+  const renderWaitRow = ({ cls, filterStatus, isActive, label, count, a1Med, recvMed }) => {
+    const a1W = wPct(a1Med);
+    const recvW = Math.min(a1W, wPct(recvMed));
+    const tip = `${label}（${count} 宗）：自 A1 起中位已等 ${a1Med != null ? formatDayValue(a1Med) + " 天" : "—"}，其中接收后中位已等 ${recvMed != null ? formatDayValue(recvMed) + " 天" : "—"}`;
+    return `<button type="button" class="pace-wait-row ${cls}${isActive ? " is-active" : ""}" data-pace-filter-status="${filterStatus}" title="${escapeHtml(tip)}">
+      <span class="pace-wait-lbl">${escapeHtml(label)} <em class="col-num">(${count}宗)</em></span>
+      <span class="pace-wait-track" aria-hidden="true">
+        ${a1W > 0 ? `<i class="pace-wait-bar-a1" style="width:${a1W.toFixed(1)}%"></i>` : ""}
+        ${recvW > 0 ? `<i class="pace-wait-bar-recv" style="width:${recvW.toFixed(1)}%"></i>` : ""}
+      </span>
+      <span class="pace-wait-val col-num">A1后 <strong>${a1Med != null ? formatDayValue(a1Med) + "d" : "—"}</strong><em> · 接收后 ${recvMed != null ? formatDayValue(recvMed) + "d" : "—"}</em></span>
+    </button>`;
+  };
+
+  return `<div class="pace-pane pace-pane-consult">
+    <div class="pace-pane-head">
+      <span class="pace-pane-title">在审状态与分流耗时</span>
+      <div class="pace-st-chips" role="group" aria-label="在审状态筛选">${chipsHtml}</div>
+    </div>
+    <div class="pace-status-bar" role="group" aria-label="在审状态占比分布">${stackedSegsHtml}</div>
+    <div class="pace-wait-bars">
+      ${renderWaitRow({
+        cls: "is-consult",
+        filterStatus: "regulator_opinion",
+        isActive: consultActive,
+        label: "征询意见",
+        count: consultRecs.length,
+        a1Med: cA1Med,
+        recvMed: cRecvMed,
+      })}
+      ${renderWaitRow({
+        cls: "is-other",
+        filterStatus: "all",
+        isActive: false,
+        label: "其他在审",
+        count: otherPendingRecs.length,
+        a1Med: oA1Med,
+        recvMed: oRecvMed,
+      })}
+    </div>
+  </div>`;
+}
+
+function renderPaceQuarterlySvgCharts(qStats, paceYear) {
+  const qs = Array.isArray(qStats) ? qStats : [];
+  const count = Math.max(1, qs.length);
+
+  // Left micro-chart: A1 -> 接收 (90-day reception rate vertical bars + median day label)
+  const lw = 230;
+  const lh = 76;
+  const padX = 4;
+  const slotW = (lw - padX * 2) / count;
+  const barW = Math.min(28, Math.max(18, slotW * 0.48));
+  const trackTop = 20;
+  const trackH = 38;
+  const baseY = trackTop + trackH;
+
+  const leftCols = qs.map((s, i) => {
+    const cx = padX + (i + 0.5) * slotW;
+    const bx = cx - barW / 2;
+    const hasRate = s.rec90 != null;
+    const tip = hasRate
+      ? `${paceYear} ${s.q}：90日接收率 ${s.rec90}%（满90日 ${s.eligible}/${s.cohortN} 宗），已接收中位 ${s.recMed != null ? formatDayValue(s.recMed) + "d" : "—"}`
+      : s.cohortN
+        ? `${paceYear} ${s.q}：递表 ${s.cohortN} 宗，尚未满 90 日观察期`
+        : `${paceYear} ${s.q}：暂无样本`;
+
+    if (hasRate) {
+      const h = Math.max(3, (Math.min(100, Math.max(0, s.rec90)) / 100) * trackH);
+      const by = baseY - h;
+      const topTxt = `${s.rec90}%${s.recMed != null ? `·${formatDayValue(s.recMed)}d` : ""}`;
+      const fill = i === qs.length - 1 || (qs[i + 1] && qs[i + 1].rec90 == null) ? "#2e587a" : "#1d3550";
+      return `<g class="pace-q-col">
+        <title>${escapeHtml(tip)}</title>
+        <rect x="${bx.toFixed(1)}" y="${trackTop}" width="${barW.toFixed(1)}" height="${trackH}" rx="2" fill="#f1f1ec" />
+        <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}" />
+        <text x="${cx.toFixed(1)}" y="13.5" text-anchor="middle" font-size="8.6" font-weight="700" font-family="var(--font-mono)" fill="#1d3550">${escapeHtml(topTxt)}</text>
+        <text x="${cx.toFixed(1)}" y="71" text-anchor="middle" font-size="9.5" font-weight="650" font-family="var(--font-mono)" fill="#475569">${escapeHtml(s.q)}</text>
+      </g>`;
+    }
+
+    return `<g class="pace-q-col is-immature">
+      <title>${escapeHtml(tip)}</title>
+      <rect x="${bx.toFixed(1)}" y="${trackTop}" width="${barW.toFixed(1)}" height="${trackH}" rx="2" fill="#fafaf7" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="2 2" />
+      <text x="${cx.toFixed(1)}" y="13.5" text-anchor="middle" font-size="8.2" font-weight="550" fill="#8a94a0">${s.cohortN ? "未满90日" : "—"}</text>
+      <text x="${cx.toFixed(1)}" y="71" text-anchor="middle" font-size="9.5" font-weight="650" font-family="var(--font-mono)" fill="#64748b">${escapeHtml(s.q)}</text>
+    </g>`;
+  }).join("");
+
+  const leftSvg = `<svg class="pace-q-svg" viewBox="0 0 ${lw} ${lh}" role="img" aria-label="${escapeHtml(paceYear)} 季度 A1 至接收 90 日接收率与中位耗时">
+    <line x1="${padX}" y1="${(trackTop + trackH / 2).toFixed(1)}" x2="${lw - padX}" y2="${(trackTop + trackH / 2).toFixed(1)}" stroke="#e6e5df" stroke-width="0.7" stroke-dasharray="2 2" />
+    <line x1="${padX}" y1="${baseY}" x2="${lw - padX}" y2="${baseY}" stroke="#dde1e6" stroke-width="0.9" />
+    ${leftCols}
+  </svg>`;
+
+  // Right micro-chart: A1 -> 挂牌 (quarterly horizontal bars on a shared scale)
+  const rw = 244;
+  const rh = 76;
+  const rowStep = Math.min(18, Math.floor((rh - 4) / count));
+  const trackX = 24;
+  const trackW = 116;
+  const maxListMed = Math.max(400, ...qs.map((s) => Number(s.listMed) || 0));
+  const lastListedIdx = qs.reduce((acc, s, idx) => (s.listMed != null ? idx : acc), -1);
+
+  const rightRows = qs.map((s, i) => {
+    const y0 = 4 + i * rowStep;
+    const hasVal = s.listMed != null && s.listN > 0;
+    const bw = hasVal ? Math.max(4, (s.listMed / maxListMed) * trackW) : 0;
+    const fill = i === lastListedIdx ? "#1d3550" : "#366b6b";
+    const tip = hasVal
+      ? `${paceYear} ${s.q} 挂牌：共 ${s.listN} 宗，自 A1 至挂牌中位耗时 ${formatDayValue(s.listMed)} 天`
+      : `${paceYear} ${s.q}：暂无挂牌样本`;
+    return `<g class="pace-q-hbar">
+      <title>${escapeHtml(tip)}</title>
+      <text x="0" y="${y0 + 9}" font-size="9.5" font-weight="650" font-family="var(--font-mono)" fill="#334155">${escapeHtml(s.q)}</text>
+      <rect x="${trackX}" y="${y0}" width="${trackW}" height="11" rx="2" fill="#f1f1ec" />
+      ${hasVal ? `<rect x="${trackX}" y="${y0}" width="${bw.toFixed(1)}" height="11" rx="2" fill="${fill}" />` : ""}
+      <text x="${trackX + trackW + 6}" y="${y0 + 9}" font-size="9.5" font-family="var(--font-mono)">
+        ${hasVal
+          ? `<tspan font-weight="700" fill="#0f172a">${formatDayValue(s.listMed)}d</tspan><tspan fill="#64748b" font-size="8.6"> · ${s.listN}宗</tspan>`
+          : `<tspan fill="#8a94a0">—</tspan>`}
+      </text>
+    </g>`;
+  }).join("");
+
+  const rightSvg = `<svg class="pace-q-svg" viewBox="0 0 ${rw} ${rh}" role="img" aria-label="${escapeHtml(paceYear)} 季度 A1 至挂牌中位耗时">
+    ${rightRows}
+  </svg>`;
+
+  return `<div class="pace-pane pace-pane-quarter">
+    <div class="pace-pane-head">
+      <span class="pace-pane-title">${escapeHtml(paceYear)} 季度节奏</span>
+    </div>
+    <div class="pace-q-charts">
+      <div class="pace-q-box">
+        <div class="pace-q-box-head"><span>A1 → 接收</span><small>90日接收率 · 中位</small></div>
+        ${leftSvg}
+      </div>
+      <div class="pace-q-box">
+        <div class="pace-q-box-head"><span>A1 → 挂牌</span><small>中位耗时 · 宗数</small></div>
+        ${rightSvg}
+      </div>
+    </div>
+  </div>`;
+}
+
 function renderMetrics() {
- const records=getBaseFilteredRecords(),root=document.getElementById('metricsGrid'),groups=p0Cohorts(records);
- const activeExcludes=parseTrackerExcludes();
- const baseline=getPaceFullSampleBaseline();
- const baseTotal=baseline.total;
- const isFiltered=Boolean(
-  String(state.query||'').trim() ||
-  state.status!=='all' ||
-  state.structure!=='all' ||
-  state.industry!=='all' ||
-  state.sponsor!=='all' ||
-  activeExcludes.length>0 ||
-  state.dateFrom || state.dateTo || state.marketCapMin!=='' || state.marketCapMax!==''
- );
- const labels=(state.hkexStage==='applying'||state.hkexStage==='other')?{a1ToReceived:'A1 至接收',a1ToNotice:'A1 至备案完成'}:{a1ToReceived:'A1 至接收',a1ToNotice:'A1 至备案完成',a1ToListing:'A1 至上市'};
- const allLabels={a1ToReceived:'A1 至接收',a1ToNotice:'A1 至备案完成',receivedToNotice:'接收至备案',a1ToListing:'A1 至上市'};
- const pairs=records.map(r=>({record:r,entry:p0CohortEntry(r)})).filter(x=>x.entry);
- const donePairs=pairs.filter(x=>!x.entry.pending).sort((a,b)=>a.entry.days-b.entry.days||String(a.record.issuerName).localeCompare(String(b.record.issuerName),'en',{sensitivity:'base'}));
- const done=donePairs.map(x=>x.entry.days);
- const waitPairs=pairs.filter(x=>x.entry.pending).sort((a,b)=>a.entry.days-b.entry.days);
- const wait=waitPairs.map(x=>x.entry.days);
- const totalN=pairs.length,doneN=done.length,waitN=wait.length;
- const allMid=p0Quantile(done,.5),allP25=p0Quantile(done,.25),allP75=p0Quantile(done,.75),allAvg=doneN?done.reduce((a,b)=>a+b,0)/doneN:null,allWait=p0Quantile(wait,.5);
- const fastest=donePairs[0]||null;
- const slowest=donePairs.length?donePairs.find(x=>x.entry.days===donePairs[donePairs.length-1].entry.days):null;
- const sortFieldForMetric=dayMetricField(state.cohortMetric);
- // Lock axisMax against full-sample baseline when filtered so watermark comparison shares identical scale
- const filteredRawMax=Math.max(30,allP75||0,...groups.flatMap(g=>[g.p75||0,...(g.pts||[])]));
- const rawMax=isFiltered?Math.max(baseline.rawMax,filteredRawMax,(totalN>0&&totalN<=5?Math.max(...wait,0):0)):filteredRawMax;
- const isCompactViewport=typeof globalThis.innerWidth==='number'&&globalThis.innerWidth<=640;
- const step=p0NiceStep(rawMax),axisMax=step*3,scalePct=isCompactViewport?68:78;
- const pos=v=>Math.min(scalePct,Math.max(0,v/axisMax*scalePct));
- const basisText=state.dayCountMode==='business'?'工作日':'自然日';
+  const records = getBaseFilteredRecords();
+  const root = document.getElementById("metricsGrid");
+  if (!root) return;
 
- // Map waiting pairs by month only when narrowed to <=5 cases so pending applicants show their batch position
- const waitByMonth=new Map();
- if(isFiltered&&totalN>0&&totalN<=5){
-  for(const wp of waitPairs){
-   if(!waitByMonth.has(wp.entry.month))waitByMonth.set(wp.entry.month,[]);
-   waitByMonth.get(wp.entry.month).push(wp);
+  // Bind capture-phase <details> toggle persistence once on #metricsGrid
+  if (!root.dataset.paceFoldBound) {
+    root.dataset.paceFoldBound = "1";
+    root.addEventListener(
+      "toggle",
+      (ev) => {
+        const det = ev.target;
+        if (det && det.tagName === "DETAILS" && det.dataset?.paceFold) {
+          paceFoldState[det.dataset.paceFold] = Boolean(det.open);
+        }
+      },
+      true
+    );
   }
- }
 
- const extremeCell=(kicker,item,dir)=>item
-  ? `<button type="button" class="stat-cell is-clickable cohort-extreme-btn" data-record-id="${escapeHtml(item.record.id)}" data-sort-field="${escapeHtml(sortFieldForMetric)}" data-sort-dir="${dir}" title="定位并查看 ${escapeHtml(statRecordLabel(item.record))}"><span class="stat-label">${kicker} ↗</span><strong class="stat-val col-num">${formatDayValue(item.entry.days)}d</strong><small class="stat-sub">${escapeHtml(statRecordLabel(item.record))}</small></button>`
-  : `<div class="stat-cell"><span class="stat-label">${kicker}</span><strong class="stat-val col-num">—</strong><small class="stat-sub">暂无办结样本</small></div>`;
+  const groups = p0Cohorts(records);
+  const activeExcludes = parseTrackerExcludes();
+  const baseline = getPaceFullSampleBaseline();
+  const baseTotal = baseline.total;
+  const isFiltered = Boolean(
+    String(state.query || "").trim() ||
+    state.status !== "all" ||
+    state.structure !== "all" ||
+    state.industry !== "all" ||
+    state.sponsor !== "all" ||
+    activeExcludes.length > 0 ||
+    state.dateFrom ||
+    state.dateTo ||
+    state.marketCapMin !== "" ||
+    state.marketCapMax !== ""
+  );
+  const labels = (state.hkexStage === "applying" || state.hkexStage === "other")
+    ? { a1ToReceived: "A1 至接收", a1ToNotice: "A1 至备案完成" }
+    : { a1ToReceived: "A1 至接收", a1ToNotice: "A1 至备案完成", a1ToListing: "A1 至上市" };
+  const allLabels = {
+    a1ToReceived: "A1 至接收",
+    a1ToNotice: "A1 至备案完成",
+    receivedToNotice: "接收至备案",
+    a1ToListing: "A1 至上市",
+  };
 
- let excludeCompareStrip='';
- if(activeExcludes.length){
-  const preRecords=getBaseFilteredRecords({ignoreExcludes:true});
-  const prePairs=preRecords.map(r=>({record:r,entry:p0CohortEntry(r)})).filter(x=>x.entry);
-  const preDone=prePairs.filter(x=>!x.entry.pending).map(x=>x.entry.days).sort((a,b)=>a-b);
-  const preWait=prePairs.filter(x=>x.entry.pending).map(x=>x.entry.days).sort((a,b)=>a-b);
-  const preMid=p0Quantile(preDone,.5),preWaitMid=p0Quantile(preWait,.5);
-  const removedN=preRecords.length-records.length;
-  const excludedLabelTxt=activeExcludes.map(k=>TRACKER_EXCLUDE_OPTIONS.find(o=>o.key===k)?.fullLabel||k).join('、');
-  const midDelta=(doneN&&preDone.length&&allMid!=null&&preMid!=null)?(Math.ceil(allMid)-Math.ceil(preMid)):null;
-  const deltaBadge=midDelta===null?'':`（较剔除前 ${midDelta>=0?'+':'-'}${integerFormatter.format(Math.abs(midDelta))}d）`;
-  const nonCohortOnly=doneN===preDone.length&&waitN===preWait.length&&activeExcludes.every(k=>k==='confidential'||k==='special');
-  excludeCompareStrip=`<div class="cohort-exclude-summary" role="status">
-   <div class="cohort-exclude-left">
-    <span class="cohort-exclude-tag">已启用剔除对照</span>
-    <span>已剔除 <strong>${escapeHtml(excludedLabelTxt)}</strong>（移出 <strong>${removedN}</strong> 家，当前保留 <strong>${records.length}</strong> / ${preRecords.length} 家）</span>
-   </div>
-   <div class="cohort-exclude-right col-num">
-    <span>${escapeHtml(allLabels[state.cohortMetric]||'当前阶段')}中位 <strong>${doneN?formatDayValue(allMid)+'d':'—'}</strong> vs 剔除前 ${preDone.length?formatDayValue(preMid)+'d':'—'}${deltaBadge} · 均值 ${doneN?formatDayValue(allAvg)+'d':'—'}${doneN>=5?` · P25–P75 ${formatDayValue(allP25)}–${formatDayValue(allP75)}d`:''}${waitN||preWait.length?` · 在途中位 ${waitN?formatDayValue(allWait)+'d':'—'}（前 ${preWait.length?formatDayValue(preWaitMid)+'d':'—'}）`:''}${nonCohortOnly?' · 注：密交/特殊路径默认不计入标准 A1 分位，列表与计数已剔除':''}</span>
-    <button type="button" class="action-link-btn" data-exclude-clear>恢复全部 ×</button>
-   </div>
+  // Master-collapsed fast path: collapse the entire board into a single ~48px compact bar
+  if (state.cohortCollapsed) {
+    root.innerHTML = `<section class="cohort-panel is-collapsed"><header><div class="cohort-header-left"><nav aria-label="监管阶段">${Object.entries(labels).map(([k, label]) => `<button type="button" data-cohort-metric="${k}" aria-pressed="${state.cohortMetric === k}">${label}</button>`).join("")}</nav>${p0FoldedCohort(records)}</div><button type="button" class="cohort-toggle-btn" data-cohort-collapse aria-label="展开统计看板" aria-expanded="false">展开统计看板 ↓</button></header></section>`;
+    return;
+  }
+
+  const pairs = records.map((r) => ({ record: r, entry: p0CohortEntry(r) })).filter((x) => x.entry);
+  const donePairs = pairs
+    .filter((x) => !x.entry.pending)
+    .sort((a, b) => a.entry.days - b.entry.days || String(a.record.issuerName).localeCompare(String(b.record.issuerName), "en", { sensitivity: "base" }));
+  const done = donePairs.map((x) => x.entry.days);
+  const waitPairs = pairs.filter((x) => x.entry.pending).sort((a, b) => a.entry.days - b.entry.days);
+  const wait = waitPairs.map((x) => x.entry.days);
+  const totalN = pairs.length;
+  const doneN = done.length;
+  const waitN = wait.length;
+  const allMid = p0Quantile(done, 0.5);
+  const allP25 = p0Quantile(done, 0.25);
+  const allP75 = p0Quantile(done, 0.75);
+  const allAvg = doneN ? done.reduce((a, b) => a + b, 0) / doneN : null;
+  const allWait = p0Quantile(wait, 0.5);
+  const fastest = donePairs[0] || null;
+  const slowest = donePairs.length ? donePairs.find((x) => x.entry.days === donePairs[donePairs.length - 1].entry.days) : null;
+  const sortFieldForMetric = dayMetricField(state.cohortMetric);
+  const filteredRawMax = Math.max(30, allP75 || 0, ...groups.flatMap((g) => [g.p75 || 0, ...(g.pts || [])]));
+  const rawMax = isFiltered
+    ? Math.max(baseline.rawMax, filteredRawMax, (totalN > 0 && totalN <= 5 ? Math.max(...wait, 0) : 0))
+    : filteredRawMax;
+  const isCompactViewport = typeof globalThis.innerWidth === "number" && globalThis.innerWidth <= 640;
+  const step = p0NiceStep(rawMax);
+  const axisMax = step * 3;
+  const scalePct = isCompactViewport ? 68 : 78;
+  const pos = (v) => Math.min(scalePct, Math.max(0, (v / axisMax) * scalePct));
+  const basisText = state.dayCountMode === "business" ? "工作日" : "自然日";
+
+  const waitByMonth = new Map();
+  if (isFiltered && totalN > 0 && totalN <= 5) {
+    for (const wp of waitPairs) {
+      if (!waitByMonth.has(wp.entry.month)) waitByMonth.set(wp.entry.month, []);
+      waitByMonth.get(wp.entry.month).push(wp);
+    }
+  }
+
+  const extremeCell = (kicker, item, dir) => (item
+    ? `<button type="button" class="stat-cell is-clickable cohort-extreme-btn" data-record-id="${escapeHtml(item.record.id)}" data-sort-field="${escapeHtml(sortFieldForMetric)}" data-sort-dir="${dir}" title="定位并查看 ${escapeHtml(statRecordLabel(item.record))}"><span class="stat-label">${kicker} ↗</span><strong class="stat-val col-num">${formatDayValue(item.entry.days)}d</strong><small class="stat-sub">${escapeHtml(statRecordLabel(item.record))}</small></button>`
+    : `<div class="stat-cell"><span class="stat-label">${kicker}</span><strong class="stat-val col-num">—</strong><small class="stat-sub">暂无办结样本</small></div>`);
+
+  let excludeCompareStrip = "";
+  if (activeExcludes.length) {
+    const preRecords = getBaseFilteredRecords({ ignoreExcludes: true });
+    const prePairs = preRecords.map((r) => ({ record: r, entry: p0CohortEntry(r) })).filter((x) => x.entry);
+    const preDone = prePairs.filter((x) => !x.entry.pending).map((x) => x.entry.days).sort((a, b) => a - b);
+    const preWait = prePairs.filter((x) => x.entry.pending).map((x) => x.entry.days).sort((a, b) => a - b);
+    const preMid = p0Quantile(preDone, 0.5);
+    const preWaitMid = p0Quantile(preWait, 0.5);
+    const removedN = preRecords.length - records.length;
+    const excludedLabelTxt = activeExcludes.map((k) => TRACKER_EXCLUDE_OPTIONS.find((o) => o.key === k)?.fullLabel || k).join("、");
+    const midDelta = (doneN && preDone.length && allMid != null && preMid != null) ? (Math.ceil(allMid) - Math.ceil(preMid)) : null;
+    const deltaBadge = midDelta === null ? "" : `（较剔除前 ${midDelta >= 0 ? "+" : "-"}${integerFormatter.format(Math.abs(midDelta))}d）`;
+    const nonCohortOnly = doneN === preDone.length && waitN === preWait.length && activeExcludes.every((k) => k === "confidential" || k === "special");
+    excludeCompareStrip = `<div class="cohort-exclude-summary" role="status">
+      <div class="cohort-exclude-left">
+        <span class="cohort-exclude-tag">已启用剔除对照</span>
+        <span>已剔除 <strong>${escapeHtml(excludedLabelTxt)}</strong>（移出 <strong>${removedN}</strong> 家，当前保留 <strong>${records.length}</strong> / ${preRecords.length} 家）</span>
+      </div>
+      <div class="cohort-exclude-right col-num">
+        <span>${escapeHtml(allLabels[state.cohortMetric] || "当前阶段")}中位 <strong>${doneN ? formatDayValue(allMid) + "d" : "—"}</strong> vs 剔除前 ${preDone.length ? formatDayValue(preMid) + "d" : "—"}${deltaBadge} · 均值 ${doneN ? formatDayValue(allAvg) + "d" : "—"}${doneN >= 5 ? ` · P25–P75 ${formatDayValue(allP25)}–${formatDayValue(allP75)}d` : ""}${waitN || preWait.length ? ` · 在途中位 ${waitN ? formatDayValue(allWait) + "d" : "—"}（前 ${preWait.length ? formatDayValue(preWaitMid) + "d" : "—"}）` : ""}${nonCohortOnly ? " · 保密递交/特殊路径默认不计入标准 A1 分位，列表与计数已剔除" : ""}</span>
+        <button type="button" class="action-link-btn" data-exclude-clear>恢复全部 ×</button>
+      </div>
+    </div>`;
+  }
+
+  const overallMidWatermark = isFiltered && baseTotal?.doneN && baseTotal.mid != null
+    ? (() => {
+        const diff = doneN && allMid != null ? (Math.ceil(allMid) - Math.ceil(baseTotal.mid)) : null;
+        const diffTxt = diff === null ? "" : ` · ${diff < 0 ? `-${integerFormatter.format(Math.abs(diff))}d` : `+${integerFormatter.format(diff)}d`}`;
+        const rankTag = doneN && allMid != null ? computePaceRankTag(allMid, baseTotal, "全样本") : "";
+        const rankTxt = rankTag ? ` · ${rankTag}` : "";
+        return ` <em class="stat-wm-ref" title="未筛选同阶段全样本中位 ${formatDayValue(baseTotal.mid)}d（n=${baseTotal.doneN}）">全样本 ${formatDayValue(baseTotal.mid)}d${diffTxt}${rankTxt}</em>`;
+      })()
+    : "";
+
+  const overallStrip = `<div class="terminal-stat-strip cohort-overall-strip">
+    <div class="stat-cell"><span class="stat-label">${isFiltered ? "当前筛选中位" : "全样本总中位"}（${basisText} · 自 A1 起算）</span><strong class="stat-val col-num">${doneN ? formatDayValue(allMid) + "d" : "—"}${overallMidWatermark}</strong>${doneN >= 5 ? `<small class="stat-sub">P25–P75 ${formatDayValue(allP25)}–${formatDayValue(allP75)}d · 均值 ${formatDayValue(allAvg)}d</small>` : doneN ? `<small class="stat-sub">小样本（${doneN} 宗 · 均值 ${formatDayValue(allAvg)}d）</small>` : `<small class="stat-sub">暂无已办结样本${isFiltered && baseTotal?.mid != null ? ` · 全样本 P25–P75 ${formatDayValue(baseTotal.p25)}–${formatDayValue(baseTotal.p75)}d` : ""}</small>`}</div>
+    <div class="stat-cell"><span class="stat-label">有效统计总数</span><strong class="stat-val col-num">${totalN} 宗${isFiltered && baseTotal ? ` <em class="stat-wm-ref">/ 全样本 ${baseTotal.totalN}</em>` : ""}</strong><small class="stat-sub">已办结 ${doneN} 宗${waitN ? ` · 在途 ${waitN} 宗（自 A1 已等中位 ${formatDayValue(allWait)}d）` : " · 无在途"}</small></div>
+    ${extremeCell("最快办结", fastest, "asc")}
+    ${extremeCell("最长办结", slowest, "desc")}
   </div>`;
- }
 
- const overallMidWatermark=isFiltered&&baseTotal?.doneN&&baseTotal.mid!=null
-  ? (() => {
-      const diff=doneN&&allMid!=null?(Math.ceil(allMid)-Math.ceil(baseTotal.mid)):null;
-      const diffTxt=diff===null?'':` · ${diff<0?`-${integerFormatter.format(Math.abs(diff))}d`:`+${integerFormatter.format(diff)}d`}`;
-      const rankTag=doneN&&allMid!=null?computePaceRankTag(allMid,baseTotal,'全样本'):'';
-      const rankTxt=rankTag?` · ${rankTag}`:'';
-      return ` <em class="stat-wm-ref" title="未筛选同阶段全样本中位 ${formatDayValue(baseTotal.mid)}d（n=${baseTotal.doneN}）">全样本 ${formatDayValue(baseTotal.mid)}d${diffTxt}${rankTxt}</em>`;
-    })()
-  : '';
+  // Fold 1 (Consult & Quarterly Pace) + Fold 2 (HKEX Accepted vs Public Filings)
+  let consultQuarterFoldHtml = "";
+  let hkexConfFoldHtml = "";
+  if (state.data?.records?.length) {
+    const allRecs = state.data.records.filter(
+      (r) =>
+        (!activeExcludes.length || !activeExcludes.some((k) => recordMatchesTrackerExclusion(r, k))) &&
+        (state.structure === "all" || recordMatchesRegimeFilter(r, state.structure))
+    );
+    const applyingRecs = allRecs.filter((r) => hkexListingStage(r) === "applying");
+    const consultRecs = applyingRecs.filter((r) => r.status === "regulator_opinion");
+    const otherPendingRecs = applyingRecs.filter((r) => ["waiting_received", "csrc_received", "supplement_requested"].includes(r.status));
+    const waitRecvDays = (list) => list.map((r) => p0Elapsed(r.csrcCurrentReceivedDate || r.csrcFirstReceivedDate || r.csrcReceivedDate, "calendar")).filter((x) => typeof x === "number" && x >= 0);
+    const waitA1Days = (list) => list.map((r) => p0Elapsed(r.currentA1Date || r.a1Date, "calendar")).filter((x) => typeof x === "number" && x >= 0);
+    const cRecvMed = p0Quantile(waitRecvDays(consultRecs), 0.5);
+    const cA1Med = p0Quantile(waitA1Days(consultRecs), 0.5);
+    const oRecvMed = p0Quantile(waitRecvDays(otherPendingRecs), 0.5);
+    const oA1Med = p0Quantile(waitA1Days(otherPendingRecs), 0.5);
+    const suppN = applyingRecs.filter((r) => r.status === "supplement_requested").length;
+    const recvN = applyingRecs.filter((r) => r.status === "csrc_received").length;
+    const waitN0 = applyingRecs.filter((r) => r.status === "waiting_received").length;
 
- const overallStrip=`<div class="terminal-stat-strip cohort-overall-strip">
-  <div class="stat-cell"><span class="stat-label">${isFiltered?'当前筛选中位':'全样本总中位'}（${basisText} · 自 A1 起算）</span><strong class="stat-val col-num">${doneN?formatDayValue(allMid)+'d':'—'}${overallMidWatermark}</strong>${doneN>=5?`<small class="stat-sub">P25–P75 ${formatDayValue(allP25)}–${formatDayValue(allP75)}d · 均值 ${formatDayValue(allAvg)}d</small>`:doneN?`<small class="stat-sub">小样本（${doneN} 宗 · 均值 ${formatDayValue(allAvg)}d）</small>`:`<small class="stat-sub">暂无已办结样本${isFiltered&&baseTotal?.mid!=null?` · 全样本 P25–P75 ${formatDayValue(baseTotal.p25)}–${formatDayValue(baseTotal.p75)}d`:''}</small>`}</div>
-  <div class="stat-cell"><span class="stat-label">有效统计总数</span><strong class="stat-val col-num">${totalN} 宗${isFiltered&&baseTotal?` <em class="stat-wm-ref">/ 全样本 ${baseTotal.totalN}</em>`:''}</strong><small class="stat-sub">已办结 ${doneN} 宗${waitN?` · 在途 ${waitN} 宗（自 A1 已等中位 ${formatDayValue(allWait)}d）`:' · 无在途'}</small></div>
-  ${extremeCell('最快办结',fastest,'asc')}
-  ${extremeCell('最长办结',slowest,'desc')}
- </div>`;
+    const paceAsOf = state.data.meta.generatedAt.slice(0, 10);
+    const paceYear = paceAsOf.slice(0, 4);
+    const lastQ = Math.ceil(Number(paceAsOf.slice(5, 7)) / 3);
+    const qStats = Array.from({ length: lastQ }, (_, i) => {
+      const q = i + 1;
+      const reception = paceQuarterReception(allRecs, paceAsOf, q);
+      const listedQ = allRecs.filter(
+        (r) =>
+          hkexListingStage(r) === "listed" &&
+          r.hkexListingDate?.slice(0, 4) === paceYear &&
+          Math.ceil(Number(r.hkexListingDate.slice(5, 7)) / 3) === q &&
+          r.hkexListingDate <= paceAsOf
+      );
+      const listVals = listedQ
+        .map((r) => timingSample(r, "a1ToListing", "calendarDaysA1ToListing", "calendarDaysCurrentA1ToReceived", "listed", r.hkexListingDate, state.data?.meta?.csrcRegimeEffectiveDate))
+        .filter((x) => typeof x === "number");
+      return {
+        q: "Q" + q,
+        rec90: reception.eligible ? Math.round((reception.success / reception.eligible) * 100) : null,
+        recMed: reception.median,
+        eligible: reception.eligible,
+        cohortN: reception.total,
+        listN: listVals.length,
+        listMed: p0Quantile(listVals, 0.5),
+      };
+    });
 
- let paceIntelStrip='';
- if(state.data?.records?.length){
-  const allRecs=state.data.records.filter(r=>(!activeExcludes.length||!activeExcludes.some(k=>recordMatchesTrackerExclusion(r,k)))&&(state.structure==='all'||recordMatchesRegimeFilter(r,state.structure)));
-  const applyingRecs=allRecs.filter(r=>hkexListingStage(r)==='applying');
-  const consultRecs=applyingRecs.filter(r=>r.status==='regulator_opinion');
-  const otherPendingRecs=applyingRecs.filter(r=>['waiting_received','csrc_received','supplement_requested'].includes(r.status));
-  const waitRecvDays=list=>list.map(r=>p0Elapsed(r.csrcCurrentReceivedDate||r.csrcFirstReceivedDate||r.csrcReceivedDate,'calendar')).filter(x=>typeof x==='number'&&x>=0);
-  const waitA1Days=list=>list.map(r=>p0Elapsed(r.currentA1Date||r.a1Date,'calendar')).filter(x=>typeof x==='number'&&x>=0);
-  const cRecvMed=p0Quantile(waitRecvDays(consultRecs),0.5),cA1Med=p0Quantile(waitA1Days(consultRecs),0.5);
-  const oRecvMed=p0Quantile(waitRecvDays(otherPendingRecs),0.5),oA1Med=p0Quantile(waitA1Days(otherPendingRecs),0.5);
-  const suppN=applyingRecs.filter(r=>r.status==='supplement_requested').length;
-  const recvN=applyingRecs.filter(r=>r.status==='csrc_received').length;
-  const waitN0=applyingRecs.filter(r=>r.status==='waiting_received').length;
-  const paceAsOf=state.data.meta.generatedAt.slice(0,10);
-  const paceYear=paceAsOf.slice(0,4), lastQ=Math.ceil(Number(paceAsOf.slice(5,7))/3);
-  const qStats=Array.from({length:lastQ},(_,i)=>{
-   const q=i+1;
-   const reception=paceQuarterReception(allRecs,paceAsOf,q);
-   const listedQ=allRecs.filter(r=>hkexListingStage(r)==='listed'&&r.hkexListingDate?.slice(0,4)===paceYear&&
-       Math.ceil(Number(r.hkexListingDate.slice(5,7))/3)===q&&r.hkexListingDate<=paceAsOf);
-   const listVals=listedQ.map(r=>timingSample(r,'a1ToListing','calendarDaysA1ToListing','calendarDaysCurrentA1ToReceived','listed',r.hkexListingDate,state.data?.meta?.csrcRegimeEffectiveDate)).filter(x=>typeof x==='number');
-   return {q:'Q'+q,rec90:reception.eligible?Math.round(reception.success/reception.eligible*100):null,
-       recMed:reception.median,eligible:reception.eligible,cohortN:reception.total,listN:listVals.length,listMed:p0Quantile(listVals,0.5)};
-  });
-  const consultActive=state.hkexStage==='applying'&&publicStatusKey(state.status)==='regulator_opinion';
-  const confWidgetHtml=typeof globalThis.YingSightMarketUI?.renderConfidentialFilingWidget==='function'
-   ? globalThis.YingSightMarketUI.renderConfidentialFilingWidget({
-       microstructure: state.microstructureData || null,
-       state,
-       records: state.data?.records || [],
-       feeRows: typeof eligibleFeeRoster === 'function' ? eligibleFeeRoster() : [],
-       taxonomy: globalThis.YINGSIGHT_ECM_TAXONOMY || null,
-       recordRegimeMeta,
-     })
-   : '';
-  paceIntelStrip=`<div class="pace-intel-strip">
-   <div class="pace-intel-card pace-consult-card">
-    <div class="pace-intel-head"><span>部委征询分流对比（在审项目 · 统一自 A1 起算）</span><div class="pace-sub-pills">
-     <button type="button" class="pace-mini-chip${consultActive?' is-active':''}" data-pace-filter-status="regulator_opinion">征询意见 ${consultRecs.length}</button>
-     <button type="button" class="pace-mini-chip${state.hkexStage==='applying'&&publicStatusKey(state.status)==='supplement_requested'?' is-active':''}" data-pace-filter-status="supplement_requested">补材料 ${suppN}</button>
-     <button type="button" class="pace-mini-chip${state.hkexStage==='applying'&&publicStatusKey(state.status)==='csrc_received'?' is-active':''}" data-pace-filter-status="csrc_received">已接收 ${recvN}</button>
-     <button type="button" class="pace-mini-chip${state.hkexStage==='applying'&&publicStatusKey(state.status)==='waiting_received'?' is-active':''}" data-pace-filter-status="waiting_received">待接收 ${waitN0}</button>
-    </div></div>
-    <div class="pace-consult-split">
-     <button type="button" class="pace-split-box is-consult${consultActive?' is-active':''}" data-pace-filter-status="regulator_opinion">
-      <span class="pace-split-label">征询主管部门意见</span>
-      <strong class="col-num">${consultRecs.length} 宗 · A1 后已等中位 ${cA1Med!=null?formatDayValue(cA1Med)+'d':'—'}</strong>
-      <small class="col-num">其中接收后已等中位 ${cRecvMed!=null?formatDayValue(cRecvMed)+'d':'—'}</small>
-     </button>
-     <button type="button" class="pace-split-box is-other" data-pace-filter-status="all">
-      <span class="pace-split-label">其他公开在审（补材料 / 已接收 / 待接收）</span>
-      <strong class="col-num">${otherPendingRecs.length} 宗 · A1 后已等中位 ${oA1Med!=null?formatDayValue(oA1Med)+'d':'—'}</strong>
-      <small class="col-num">其中接收后已等中位 ${oRecvMed!=null?formatDayValue(oRecvMed)+'d':'—'}</small>
-     </button>
-    </div>
-   </div>
-   <div class="pace-intel-card pace-quarter-card">
-    <div class="pace-intel-head"><span>${paceYear} 季度节奏</span><small class="col-num">自然日口径 · ${activeExcludes.length||state.structure!=='all'?'当前样本口径':'全样本实证'}</small></div>
-    <div class="pace-quarter-rows">
-     <div class="pace-q-row">
-      <span class="pace-q-label">A1 → 接收（90 日接收率 / 已接收中位）</span>
-      <strong class="col-num">${qStats.map(s=>`${s.q} <em>${s.rec90!=null?s.rec90+'%':s.cohortN?'未满90日':'—'}</em> (${s.recMed!=null?formatDayValue(s.recMed)+'d':'—'})<small> ${s.eligible}/${s.cohortN} 宗满90日</small>`).join(' → ')}</strong>
-     </div>
-     <div class="pace-q-row">
-      <span class="pace-q-label">A1 → 挂牌（按挂牌季度 · 中位用时）</span>
-      <strong class="col-num">${qStats.map(s=>`${s.q} <em>${s.listMed!=null?formatDayValue(s.listMed)+'d':'—'}</em>`).join(' → ')}<small>（${qStats.map(s=>s.listN).join(' / ')} 宗）</small></strong>
-     </div>
-    </div>
-   </div>
-   ${confWidgetHtml}
-  </div>`;
- }
+    const activeStatus = publicStatusKey(state.status);
+    const isApplyingStage = state.hkexStage === "applying";
+    const consultActive = isApplyingStage && activeStatus === "regulator_opinion";
 
- let scopeContextNote='';
- if(state.hkexStage==='applying'&&(state.cohortMetric==='a1ToNotice'||state.cohortMetric==='receivedToNotice')&&state.data?.records?.length){
-  const fullNoticeDone=state.data.records.filter(r=>(!activeExcludes.length||!activeExcludes.some(k=>recordMatchesTrackerExclusion(r,k)))&&typeof durationValueForStats(r,{metric:'a1ToNotice'})==='number').length;
-  if(fullNoticeDone>doneN){
-   scopeContextNote=`<div class="cohort-scope-hint"><span>当前范围为「上市申请中」，多数早先获发备案通知书的企业已挂牌上市。</span><button type="button" class="action-link-btn" data-hkex-stage="all">切换全口径含已上市（${fullNoticeDone} 宗 A1→备案完成样本）→</button></div>`;
+    const consultPaneHtml = renderPaceConsultStrip({
+      consultRecs,
+      otherPendingRecs,
+      suppN,
+      recvN,
+      waitN0,
+      cA1Med,
+      cRecvMed,
+      oA1Med,
+      oRecvMed,
+      consultActive,
+      activeStatus,
+      isApplyingStage,
+    });
+    const quarterPaneHtml = renderPaceQuarterlySvgCharts(qStats, paceYear);
+    const fold1SummaryMeta = `征询意见 ${consultRecs.length} 宗 (${cA1Med != null ? formatDayValue(cA1Med) + "d" : "—"}) · 其他在审 ${otherPendingRecs.length} 宗 (${oA1Med != null ? formatDayValue(oA1Med) + "d" : "—"})`;
+
+    consultQuarterFoldHtml = `<details class="pace-fold-block" data-pace-fold="consultQuarter"${paceFoldState.consultQuarter ? " open" : ""}>
+      <summary class="pace-fold-summary">
+        <span class="pace-fold-title"><i class="pace-fold-chev" aria-hidden="true">▸</i>在审分流与 ${escapeHtml(paceYear)} 季度审查节奏</span>
+        <span class="pace-fold-meta col-num">${escapeHtml(fold1SummaryMeta)}</span>
+      </summary>
+      <div class="pace-fold-body pace-fold-split">
+        ${consultPaneHtml}
+        ${quarterPaneHtml}
+      </div>
+    </details>`;
+
+    const feeRows = typeof eligibleFeeRoster === "function" ? eligibleFeeRoster() : [];
+    const confOpts = {
+      microstructure: state.microstructureData || null,
+      state,
+      records: state.data?.records || [],
+      feeRows,
+      taxonomy: globalThis.YINGSIGHT_ECM_TAXONOMY || null,
+      recordRegimeMeta,
+    };
+    const confWidgetHtml = typeof globalThis.YingSightMarketUI?.renderConfidentialFilingWidget === "function"
+      ? globalThis.YingSightMarketUI.renderConfidentialFilingWidget(confOpts)
+      : "";
+    if (confWidgetHtml) {
+      const cm = typeof globalThis.YingSightMarketUI?.getConfidentialSummaryMeta === "function"
+        ? globalThis.YingSightMarketUI.getConfidentialSummaryMeta(confOpts)
+        : null;
+      const confMetaTxt = cm
+        ? `2026 累计新受理 ${integerFormatter.format(cm.ytdOfficial)} 宗 · 公开首版 ${integerFormatter.format(cm.ytdPublic)} 宗 · 未公开挂网 ${integerFormatter.format(cm.ytdImplied)} 宗 (${cm.ytdPct.toFixed(1)}%) · 已公开保密递交 ${integerFormatter.format(cm.unveiledCount)} 宗`
+        : "";
+      const hkexConfOpen = Boolean(paceFoldState.hkexConf || state.paceConfidentialOnly);
+      hkexConfFoldHtml = `<details class="pace-fold-block" data-pace-fold="hkexConf"${hkexConfOpen ? " open" : ""}>
+        <summary class="pace-fold-summary">
+          <span class="pace-fold-title"><i class="pace-fold-chev" aria-hidden="true">▸</i>港交所主板新受理与公开挂网对比</span>
+          ${confMetaTxt ? `<span class="pace-fold-meta col-num">${escapeHtml(confMetaTxt)}</span>` : ""}
+        </summary>
+        <div class="pace-fold-body pace-fold-conf-body">${confWidgetHtml}</div>
+      </details>`;
+    }
   }
- }
 
- const renderGhostLayer=(ref)=>{
-  if(!isFiltered||!ref||!(ref.n>=1||ref.doneN>=1)||ref.mid==null)return '';
-  const rn=ref.n??ref.doneN;
-  if(rn>=5&&ref.p25!=null&&ref.p75!=null){
-   const gLeft=pos(ref.p25),gW=Math.max(1.2,pos(ref.p75)-pos(ref.p25));
-   return `<i class="cohort-iqr-ghost" style="left:${gLeft}%;width:${gW}%"></i><i class="cohort-median-ghost" style="left:${pos(ref.mid)}%"></i>`;
+  let scopeContextNote = "";
+  if (state.hkexStage === "applying" && (state.cohortMetric === "a1ToNotice" || state.cohortMetric === "receivedToNotice") && state.data?.records?.length) {
+    const fullNoticeDone = state.data.records.filter(
+      (r) =>
+        (!activeExcludes.length || !activeExcludes.some((k) => recordMatchesTrackerExclusion(r, k))) &&
+        typeof durationValueForStats(r, { metric: "a1ToNotice" }) === "number"
+    ).length;
+    if (fullNoticeDone > doneN) {
+      scopeContextNote = `<div class="cohort-scope-hint"><span>当前范围为「上市申请中」，多数早先获发备案通知书的企业已挂牌上市。</span><button type="button" class="action-link-btn" data-hkex-stage="all">切换全口径含已上市（${fullNoticeDone} 宗 A1→备案完成样本）→</button></div>`;
+    }
   }
-  return `<i class="cohort-median-ghost" style="left:${pos(ref.mid)}%"></i>`;
- };
 
- const buildCompareSuffix=(mid,pts,ref,monthKey)=>{
-  if(!isFiltered||!ref||ref.mid==null)return '';
-  const rn=ref.n??ref.doneN;
-  if(!(rn>=1))return '';
-  if(mid!=null){
-   const dispMid=Math.ceil(mid),dispRef=Math.ceil(ref.mid);
-   const deltaDays=dispMid-dispRef;
-   const scopePrefix=monthKey?'批内':'全样本';
-   const rankTag=computePaceRankTag(mid,ref,scopePrefix);
-   const rankTxt=rankTag?` · ${rankTag}`:'';
-   const deltaStr=deltaDays<0?`-${integerFormatter.format(Math.abs(deltaDays))}d`:`+${integerFormatter.format(deltaDays)}d`;
-   const toneCls=deltaDays<0?'is-faster':deltaDays>0?'is-slower':'';
-   const totalRefN=ref.N??ref.totalN??rn;
-   const tipScope=monthKey?'同批全样本':'同阶段全样本';
-   return ` <em class="cohort-wm-inline ${toneCls}" title="${tipScope}中位 ${formatDayValue(ref.mid)}d（办结 ${rn}/${totalRefN} 宗）">/ 全样本 ${formatDayValue(ref.mid)}d (${deltaStr}${rankTxt})</em>`;
-  }
-  return ` <em class="cohort-wm-inline">全样本中位 ${formatDayValue(ref.mid)}d</em>`;
- };
+  const renderGhostLayer = (ref) => {
+    if (!isFiltered || !ref || !(ref.n >= 1 || ref.doneN >= 1) || ref.mid == null) return "";
+    const rn = ref.n ?? ref.doneN;
+    if (rn >= 5 && ref.p25 != null && ref.p75 != null) {
+      const gLeft = pos(ref.p25);
+      const gW = Math.max(1.2, pos(ref.p75) - pos(ref.p25));
+      return `<i class="cohort-iqr-ghost" style="left:${gLeft}%;width:${gW}%"></i><i class="cohort-median-ghost" style="left:${pos(ref.mid)}%"></i>`;
+    }
+    return `<i class="cohort-median-ghost" style="left:${pos(ref.mid)}%"></i>`;
+  };
 
- const trackContent=(n,p25,p75,mid,pts,ref,monthKey)=>{
-  const ghostHtml=renderGhostLayer(ref);
-  const cmpHtml=buildCompareSuffix(n>0?mid:null,pts,ref,monthKey);
-  if(n>=5){
-   const leftVal=pos(p25),widthVal=Math.max(1.2,pos(p75)-pos(p25));
-   const anchorPct=Math.max(leftVal+widthVal,pos(mid),...(isFiltered&&ref?.mid!=null?[pos(ref.mid)]:[]));
-   return `${ghostHtml}<i class="cohort-iqr" style="left:${leftVal}%;width:${widthVal}%"></i><i class="cohort-median" style="left:${pos(mid)}%"></i><i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 7px)"></i><b class="cohort-inline-val">${formatDayValue(mid)}d${cmpHtml}</b>`;
-  }
-  if(n>0){
-   const maxDot=Math.max(...(pts||[mid||0]),...(isFiltered&&ref?.mid!=null?[ref.mid]:[]));
-   const anchorPct=pos(maxDot);
-   return `${ghostHtml}${(pts||[]).map(d=>`<i class="cohort-dot" style="left:${pos(d)}%" title="办结个案 ${formatDayValue(d)}d"></i>`).join('')}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 8px)"></i><b class="cohort-inline-val is-small-n">${formatDayValue(mid)}d${cmpHtml}</b>`;
-  }
-  const mWaits=monthKey?waitByMonth.get(monthKey):null;
-  if(mWaits?.length){
-   const wDays=mWaits.map(x=>x.entry.days);
-   const wMax=Math.max(...wDays,...(ref?.mid!=null?[ref.mid]:[]));
-   const anchorPct=pos(wMax);
-   const wMid=p0Quantile(wDays,0.5);
-   const vsTxt=ref?.mid!=null?` <em class="cohort-wm-inline">/ 同批办结中位 ${formatDayValue(ref.mid)}d</em>`:'';
-   return `${ghostHtml}${mWaits.map(w=>`<i class="cohort-wait-diamond" style="left:${pos(w.entry.days)}%" title="${escapeHtml(statRecordLabel(w.record))}：在途已等 ${formatDayValue(w.entry.days)}d"></i>`).join('')}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 8px)"></i><b class="cohort-inline-val is-waiting-focus">在途 ${formatDayValue(wMid)}d${vsTxt}</b>`;
-  }
-  if(isFiltered&&ref?.mid!=null){
-   const anchorPct=pos(ref.p75??ref.mid);
-   return `${ghostHtml}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 7px)"></i><b class="cohort-inline-val is-ghost-only">尚无办结 <em class="cohort-wm-inline">/ 全样本 ${formatDayValue(ref.mid)}d</em></b>`;
-  }
-  return '<span class="cohort-none-label">尚无办结</span>';
- };
+  const buildCompareSuffix = (mid, pts, ref, monthKey) => {
+    if (!isFiltered || !ref || ref.mid == null) return "";
+    const rn = ref.n ?? ref.doneN;
+    if (!(rn >= 1)) return "";
+    if (mid != null) {
+      const dispMid = Math.ceil(mid);
+      const dispRef = Math.ceil(ref.mid);
+      const deltaDays = dispMid - dispRef;
+      const scopePrefix = monthKey ? "批内" : "全样本";
+      const rankTag = computePaceRankTag(mid, ref, scopePrefix);
+      const rankTxt = rankTag ? ` · ${rankTag}` : "";
+      const deltaStr = deltaDays < 0 ? `-${integerFormatter.format(Math.abs(deltaDays))}d` : `+${integerFormatter.format(deltaDays)}d`;
+      const toneCls = deltaDays < 0 ? "is-faster" : deltaDays > 0 ? "is-slower" : "";
+      const totalRefN = ref.N ?? ref.totalN ?? rn;
+      const tipScope = monthKey ? "同批全样本" : "同阶段全样本";
+      return ` <em class="cohort-wm-inline ${toneCls}" title="${tipScope}中位 ${formatDayValue(ref.mid)}d（办结 ${rn}/${totalRefN} 宗）">/ 全样本 ${formatDayValue(ref.mid)}d (${deltaStr}${rankTxt})</em>`;
+    }
+    return ` <em class="cohort-wm-inline">全样本中位 ${formatDayValue(ref.mid)}d</em>`;
+  };
 
- const totalDoneWatermark=isFiltered&&baseTotal&&baseTotal.totalN!==totalN?`<small class="cohort-wm-col">全样本 ${baseTotal.doneN}/${baseTotal.totalN}</small>`:'';
- const totalTrack=totalN?`<div class="cohort-month cohort-total-row${isFiltered?' has-watermark':''}" title="${isFiltered?'当前筛选合计':'全样本总计'}：办结 ${doneN}/${totalN}${doneN?`；中位 ${formatDayValue(allMid)}d`:''}${isFiltered&&baseTotal?.mid!=null?`（全样本中位 ${formatDayValue(baseTotal.mid)}d，办结 ${baseTotal.doneN}/${baseTotal.totalN}）`:''}"><time>${isFiltered?'当前筛选合计':'全样本总计'}</time><span class="cohort-track">${trackContent(doneN,allP25,allP75,allMid,done,baseTotal,'')}</span><span class="cohort-done-col col-num"><span>办结 ${doneN}/${totalN}</span>${totalDoneWatermark}</span><span class="cohort-wait-col col-num">${waitN?`在途 ${waitN} · ≥${formatDayValue(allWait)}d`:'全部办结'}</span></div>`:'';
+  const trackContent = (n, p25, p75, mid, pts, ref, monthKey) => {
+    const ghostHtml = renderGhostLayer(ref);
+    const cmpHtml = buildCompareSuffix(n > 0 ? mid : null, pts, ref, monthKey);
+    if (n >= 5) {
+      const leftVal = pos(p25);
+      const widthVal = Math.max(1.2, pos(p75) - pos(p25));
+      const anchorPct = Math.max(leftVal + widthVal, pos(mid), ...(isFiltered && ref?.mid != null ? [pos(ref.mid)] : []));
+      return `${ghostHtml}<i class="cohort-iqr" style="left:${leftVal}%;width:${widthVal}%"></i><i class="cohort-median" style="left:${pos(mid)}%"></i><i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 7px)"></i><b class="cohort-inline-val">${formatDayValue(mid)}d${cmpHtml}</b>`;
+    }
+    if (n > 0) {
+      const maxDot = Math.max(...(pts || [mid || 0]), ...(isFiltered && ref?.mid != null ? [ref.mid] : []));
+      const anchorPct = pos(maxDot);
+      return `${ghostHtml}${(pts || []).map((d) => `<i class="cohort-dot" style="left:${pos(d)}%" title="办结个案 ${formatDayValue(d)}d"></i>`).join("")}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 8px)"></i><b class="cohort-inline-val is-small-n">${formatDayValue(mid)}d${cmpHtml}</b>`;
+    }
+    const mWaits = monthKey ? waitByMonth.get(monthKey) : null;
+    if (mWaits?.length) {
+      const wDays = mWaits.map((x) => x.entry.days);
+      const wMax = Math.max(...wDays, ...(ref?.mid != null ? [ref.mid] : []));
+      const anchorPct = pos(wMax);
+      const wMid = p0Quantile(wDays, 0.5);
+      const vsTxt = ref?.mid != null ? ` <em class="cohort-wm-inline">/ 同批办结中位 ${formatDayValue(ref.mid)}d</em>` : "";
+      return `${ghostHtml}${mWaits.map((w) => `<i class="cohort-wait-diamond" style="left:${pos(w.entry.days)}%" title="${escapeHtml(statRecordLabel(w.record))}：在途已等 ${formatDayValue(w.entry.days)}d"></i>`).join("")}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 8px)"></i><b class="cohort-inline-val is-waiting-focus">在途 ${formatDayValue(wMid)}d${vsTxt}</b>`;
+    }
+    if (isFiltered && ref?.mid != null) {
+      const anchorPct = pos(ref.p75 ?? ref.mid);
+      return `${ghostHtml}<i class="cohort-val-pad" aria-hidden="true" style="flex:0 0 calc(${anchorPct.toFixed(2)}% + 7px)"></i><b class="cohort-inline-val is-ghost-only">尚无办结 <em class="cohort-wm-inline">/ 全样本 ${formatDayValue(ref.mid)}d</em></b>`;
+    }
+    return '<span class="cohort-none-label">尚无办结</span>';
+  };
 
- root.innerHTML=`<section class="cohort-panel${state.cohortCollapsed?' is-collapsed':''}"><header><div class="cohort-header-left"><nav aria-label="监管阶段">${Object.entries(labels).map(([k,label])=>`<button type="button" data-cohort-metric="${k}" aria-pressed="${state.cohortMetric===k}">${label}</button>`).join('')}</nav></div><button type="button" class="cohort-toggle-btn" data-cohort-collapse aria-label="${state.cohortCollapsed?'展开月度图':'收起月度图'}" aria-expanded="${!state.cohortCollapsed}">${state.cohortCollapsed?(allLabels[state.cohortMetric]||'趋势图')+' · 展开趋势图 ↓':'收起趋势图 ↑'}</button></header>${overallStrip}${excludeCompareStrip}${paceIntelStrip}${scopeContextNote}${state.cohortCollapsed?p0FoldedCohort(records):`<div class="cohort-labels"><span>A1 递表月</span><span class="cohort-track cohort-axis-track" aria-hidden="true">${[0,step,step*2,step*3].map(t=>`<i class="axis-tick" style="left:${pos(t)}%">${t?t+'d':'0'}</i>`).join('')}</span><span class="col-num">已办结</span><span class="col-num">在途进度</span></div>${totalTrack}<div class="cohort-months">${groups.length?groups.map(g=>{const bRef=baseline.byMonth.get(g.month);const wmCol=isFiltered&&bRef&&bRef.N!==g.N?`<small class="cohort-wm-col">全样本 ${bRef.n}/${bRef.N}</small>`:'';return `<button type="button" class="cohort-month${state.cohort===g.month?' is-active':''}${isFiltered?' has-watermark':''}" data-cohort-month="${g.month}" title="${g.month}：当前办结 ${g.n}/${g.N}${g.n?`，中位 ${formatDayValue(g.mid)}d，P25–P75 ${formatDayValue(g.p25)}–${formatDayValue(g.p75)}d`:'（尚无办结）'}${isFiltered&&bRef?` ｜ 全样本办结 ${bRef.n}/${bRef.N}${bRef.mid!=null?`，中位 ${formatDayValue(bRef.mid)}d`:''}`:''}${g.wait!==null?`；在途 ${g.pending} 家，中位已等 ${formatDayValue(g.wait)} 天`:''}"><time>${g.month}</time><span class="cohort-track">${trackContent(g.n,g.p25,g.p75,g.mid,g.pts,bRef,g.month)}</span><span class="cohort-done-col col-num"><span>办结 ${g.n}/${g.N}</span>${wmCol}</span><span class="cohort-wait-col col-num">${g.pending?`在途 ${g.pending} · ≥${formatDayValue(g.wait)}d`:'全部办结'}</span></button>`;}).join(''):'<span class="cohort-empty-msg">当前筛选暂无有效月度样本</span>'}</div><p class="cohort-key"><span><i class="legend-swatch is-solid"></i>已办结四分位与中位 (n≥5)　<i class="legend-swatch is-dot"></i>小样本实证点 (1≤n&lt;5)${isFiltered?'　<i class="legend-swatch is-ghost"></i>浅印水印：同批全样本基准':''}　右列单列在途与已等下限</span><span>${state.cohort?`<button type="button" class="cohort-clear-btn" data-cohort-month="">显示全部月份 (${state.cohort} ×)</button>`:''}<time>截至 ${state.data.meta.generatedAt.slice(0,10)}</time></span></p>`}</section>`;
+  const totalDoneWatermark = isFiltered && baseTotal && baseTotal.totalN !== totalN
+    ? `<small class="cohort-wm-col">全样本 ${baseTotal.doneN}/${baseTotal.totalN}</small>`
+    : "";
+  const totalTrack = totalN
+    ? `<div class="cohort-month cohort-total-row${isFiltered ? " has-watermark" : ""}" title="${isFiltered ? "当前筛选合计" : "全样本总计"}：办结 ${doneN}/${totalN}${doneN ? `；中位 ${formatDayValue(allMid)}d` : ""}${isFiltered && baseTotal?.mid != null ? `（全样本中位 ${formatDayValue(baseTotal.mid)}d，办结 ${baseTotal.doneN}/${baseTotal.totalN}）` : ""}"><time>${isFiltered ? "当前筛选合计" : "全样本总计"}</time><span class="cohort-track">${trackContent(doneN, allP25, allP75, allMid, done, baseTotal, "")}</span><span class="cohort-done-col col-num"><span>办结 ${doneN}/${totalN}</span>${totalDoneWatermark}</span><span class="cohort-wait-col col-num">${waitN ? `在途 ${waitN} · ≥${formatDayValue(allWait)}d` : "全部办结"}</span></div>`
+    : "";
+
+  const cohortBodyHtml = `<div class="cohort-labels"><span>A1 递表月</span><span class="cohort-track cohort-axis-track" aria-hidden="true">${[0, step, step * 2, step * 3].map((t) => `<i class="axis-tick" style="left:${pos(t)}%">${t ? t + "d" : "0"}</i>`).join("")}</span><span class="col-num">已办结</span><span class="col-num">在途进度</span></div>${totalTrack}<div class="cohort-months">${groups.length ? groups.map((g) => {
+    const bRef = baseline.byMonth.get(g.month);
+    const wmCol = isFiltered && bRef && bRef.N !== g.N ? `<small class="cohort-wm-col">全样本 ${bRef.n}/${bRef.N}</small>` : "";
+    return `<button type="button" class="cohort-month${state.cohort === g.month ? " is-active" : ""}${isFiltered ? " has-watermark" : ""}" data-cohort-month="${g.month}" title="${g.month}：当前办结 ${g.n}/${g.N}${g.n ? `，中位 ${formatDayValue(g.mid)}d，P25–P75 ${formatDayValue(g.p25)}–${formatDayValue(g.p75)}d` : "（尚无办结）"}${isFiltered && bRef ? ` ｜ 全样本办结 ${bRef.n}/${bRef.N}${bRef.mid != null ? `，中位 ${formatDayValue(bRef.mid)}d` : ""}` : ""}${g.wait !== null ? `；在途 ${g.pending} 家，中位已等 ${formatDayValue(g.wait)} 天` : ""}"><time>${g.month}</time><span class="cohort-track">${trackContent(g.n, g.p25, g.p75, g.mid, g.pts, bRef, g.month)}</span><span class="cohort-done-col col-num"><span>办结 ${g.n}/${g.N}</span>${wmCol}</span><span class="cohort-wait-col col-num">${g.pending ? `在途 ${g.pending} · ≥${formatDayValue(g.wait)}d` : "全部办结"}</span></button>`;
+  }).join("") : '<span class="cohort-empty-msg">当前筛选暂无有效月度样本</span>'}</div><p class="cohort-key"><span><i class="legend-swatch is-solid"></i>已办结四分位与中位 (n≥5)　<i class="legend-swatch is-dot"></i>小样本单点 (1≤n&lt;5)${isFiltered ? '　<i class="legend-swatch is-ghost"></i>浅印水印：同批全样本基准' : ""}　右列单列在途与已等下限</span><span>${state.cohort ? `<button type="button" class="cohort-clear-btn" data-cohort-month="">显示全部月份 (${state.cohort} ×)</button>` : ""}<time>截至 ${state.data.meta.generatedAt.slice(0, 10)}</time></span></p>`;
+
+  const cohortFoldMeta = `${groups.length} 个递表月份 · ${allLabels[state.cohortMetric] || "中位"} ${doneN ? formatDayValue(allMid) + "d" : "—"}${state.cohort ? ` · 已筛 ${state.cohort}` : ""}`;
+  const cohortFoldHtml = `<details class="pace-fold-block" data-pace-fold="cohortMonths"${paceFoldState.cohortMonths ? " open" : ""}>
+    <summary class="pace-fold-summary">
+      <span class="pace-fold-title"><i class="pace-fold-chev" aria-hidden="true">▸</i>按 A1 递表月份队列分布</span>
+      <span class="pace-fold-meta col-num">${escapeHtml(cohortFoldMeta)}</span>
+    </summary>
+    <div class="pace-fold-body pace-fold-cohort-body">${cohortBodyHtml}</div>
+  </details>`;
+
+  root.innerHTML = `<section class="cohort-panel"><header><div class="cohort-header-left"><nav aria-label="监管阶段">${Object.entries(labels).map(([k, label]) => `<button type="button" data-cohort-metric="${k}" aria-pressed="${state.cohortMetric === k}">${label}</button>`).join("")}</nav></div><button type="button" class="cohort-toggle-btn" data-cohort-collapse aria-label="收起统计看板" aria-expanded="true">收起统计看板 ↑</button></header>${overallStrip}${excludeCompareStrip}${scopeContextNote}<div class="pace-folds-stack">${consultQuarterFoldHtml}${hkexConfFoldHtml}${cohortFoldHtml}</div></section>`;
 }
 
 // Row-level reading stays separate from cohort eligibility: an HKEX application
@@ -10744,7 +11558,7 @@ function renderRows() {
       ? ` · 已剔除 ${escapeHtml(activeExcludes.map(k => TRACKER_EXCLUDE_OPTIONS.find(o => o.key === k)?.label || k).join("、"))}`
       : "";
     const activeTrackHtml = renderActiveIndustryPillHtml(state.industry, "industry", "tracker");
-    const confHint = state.paceConfidentialOnly ? " · 已筛已揭晓密交样本" : "";
+    const confHint = state.paceConfidentialOnly ? " · 已筛已公开保密递交项目" : "";
     metaStrip.innerHTML = `<span class="meta-strip-lead">当前范围：<strong>${escapeHtml(stageName)}</strong> · 共 <strong>${formatNumber(rows.length, "integer")}</strong> 家发行人${state.cohort ? `（已筛起始月 ${escapeHtml(state.cohort)}）` : ""}${confHint}${excludeHint}${activeTrackHtml}</span><span class="meta-strip-hint">港交所 A1 / PHIP 与证监会境外备案公开进度</span>`;
   }
 
@@ -14240,6 +15054,18 @@ function ensureAtlasProceedsLoaded() {
   bundleFetchPromises.atlasProceeds = read(ATLAS_PROCEEDS_URL)
     .then(val => {
       state.atlasProceedsData = val;
+      if (val && Array.isArray(val.byIssuer)) {
+        const byCode = {};
+        for (const item of val.byIssuer) {
+          if (!item || !item.code) continue;
+          const c5 = String(item.code).replace(/\.HK$/i, "").trim().padStart(5, "0");
+          const cents = Number(item.grossHkdCents);
+          if (Number.isFinite(cents) && cents > 0 && byCode[c5] == null) {
+            byCode[c5] = cents / 100;
+          }
+        }
+        globalThis.YINGSIGHT_ATLAS_PROCEEDS_BY_CODE = byCode;
+      }
       if (state.view === "sectors" && typeof globalThis.YingSightSectorAtlas?.render === "function") {
         globalThis.YingSightSectorAtlas.render();
       }
@@ -14886,196 +15712,256 @@ function p0Return(){
  if(row?.route==='bookbuilding'){state.feePhase='bookbuilding';switchView('fees');return;}
  switchView(row?.route==='paused_offer'?'pausedOfferings':'fees');
 }
-function restoreFromUrl(){
- closeDetail(false);
- applyStateFromUrl();
- if(state.data)syncControls();
- switchView(state.view,false);
- if(state.peek)openDetail(state.peek,false);
- const y=history.state?.scrollY||0,selector=history.state?.triggerSelector;
- window.scrollTo(0,y);
- requestAnimationFrame(()=>{
-  window.scrollTo(0,y);
-  if(selector)document.querySelector(selector)?.focus({preventScroll:true});
- });
-}
-function initP0(){
- window.addEventListener('popstate',restoreFromUrl);
- document.addEventListener('click',e=>{
-  const el=e.target.closest('button');if(!el)return;
-  if(el.dataset.resetView)p0Reset(el.dataset.resetView);
-  if(el.dataset.clearFilter){
-   state[el.dataset.clearFilter]=defaults[el.dataset.clearFilter];
-   if(el.dataset.clearFilter==='feeInstitution'&&['joint_lead','joint_co'].includes(state.feeSponsorRole))state.feeSponsorRole='all';
-   if(el.dataset.filterView==='fees'){state.feePage=1;renderFeeComparison();}
-   else if(el.dataset.filterView==='directory'){if(el.dataset.clearFilter==='dirIndustry')populateDirectoryFilters();renderDirectory();}
-   else{if(el.dataset.clearFilter==='industry')populateFilters();syncControls();renderRows();}
-   syncUrl();
+function restoreFromUrl() {
+  const prevView = state.view;
+  const prevRound = state.roundId || state.dossierId || "";
+  const hashId = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
+
+  closeDetail(false);
+  applyStateFromUrl();
+
+  const nextRound = state.roundId || state.dossierId || "";
+  const sameDossierHash = Boolean(
+    hashId &&
+    state.view === "dossiers" &&
+    prevView === "dossiers" &&
+    nextRound &&
+    nextRound === prevRound &&
+    document.getElementById(hashId)
+  );
+  if (sameDossierHash) {
+    const target = document.getElementById(hashId);
+    if (target) {
+      if (target.tagName === "DETAILS" && !target.open) target.open = true;
+      const parentDetails = target.closest?.("details");
+      if (parentDetails && !parentDetails.open) parentDetails.open = true;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    return;
   }
-  if(el.hasAttribute('data-return-context'))p0Return();
- });
- initVisitCounter();
+
+  if (state.data) syncControls();
+  switchView(state.view, false);
+  if (state.peek) openDetail(state.peek, false);
+
+  if (hashId) {
+    requestAnimationFrame(() => {
+      const target = document.getElementById(hashId);
+      if (target) {
+        if (target.tagName === "DETAILS" && !target.open) target.open = true;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    return;
+  }
+
+  const y = history.state?.scrollY || 0, selector = history.state?.triggerSelector;
+  window.scrollTo(0, y);
+  requestAnimationFrame(() => {
+    window.scrollTo(0, y);
+    if (selector) document.querySelector(selector)?.focus({ preventScroll: true });
+  });
 }
+
+function initP0() {
+  window.addEventListener("popstate", restoreFromUrl);
+  document.addEventListener("click", (e) => {
+    const anchorLink = e.target?.closest?.('.deal-anchors a[href^="#"]');
+    if (anchorLink) {
+      e.preventDefault();
+      const rawHash = anchorLink.getAttribute("href") || "";
+      const hashId = rawHash.slice(1);
+      const target = hashId ? document.getElementById(hashId) : null;
+      if (target) {
+        if (target.tagName === "DETAILS" && !target.open) target.open = true;
+        const parentDetails = target.closest?.("details");
+        if (parentDetails && !parentDetails.open) parentDetails.open = true;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        try {
+          const u = new URL(location.href);
+          u.hash = `#${hashId}`;
+          history.replaceState({ ...(history.state || {}), hashTarget: hashId }, "", u.toString());
+        } catch (_) {}
+      }
+      return;
+    }
+
+    const el = e.target.closest("button");
+    if (!el) return;
+    if (el.dataset.resetView) p0Reset(el.dataset.resetView);
+    if (el.dataset.clearFilter) {
+      state[el.dataset.clearFilter] = defaults[el.dataset.clearFilter];
+      if (el.dataset.clearFilter === "feeInstitution" && ["joint_lead", "joint_co"].includes(state.feeSponsorRole)) state.feeSponsorRole = "all";
+      if (el.dataset.filterView === "fees") { state.feePage = 1; renderFeeComparison(); }
+      else if (el.dataset.filterView === "directory") { if (el.dataset.clearFilter === "dirIndustry") populateDirectoryFilters(); renderDirectory(); }
+      else { if (el.dataset.clearFilter === "industry") populateFilters(); syncControls(); renderRows(); }
+      syncUrl();
+    }
+    if (el.hasAttribute("data-return-context")) p0Return();
+  });
+  initVisitCounter();
+}
+
 function p0RegulatoryTimeline(issuerOrId, options = {}) {
- const r = issuerOrId && typeof issuerOrId === "object"
-  ? issuerOrId
-  : state.data?.records?.find(x => x.id === issuerOrId);
- if (!r) return "";
- const notice = currentOfferingNotice(r);
- const firstRec = r.csrcFirstReceivedDate || r.csrcReceivedDate;
- const rawItems = [
-  ["首轮 A1", r.a1Date, "a1"],
-  ["证监会接收", firstRec, "received"],
-  ["当前 A1", r.currentA1Date && r.currentA1Date !== r.a1Date ? r.currentA1Date : null, "a1_renew"],
-  ["当前接收", r.csrcCurrentReceivedDate && r.csrcCurrentReceivedDate !== firstRec ? r.csrcCurrentReceivedDate : null, "received"],
-  ["备案通知", r.noticeDate, "notice"],
-  ...(notice
-   ? [
-      ["招股章程", notice.research?.date || null, "prospectus"],
-      [offeringNoticeLabels(notice)[0] || "发售搁置", notice.date || null, "paused"],
-      ...(RELAUNCH_COMPARISONS[notice.stockCode] ? [["重启招股", RELAUNCH_COMPARISONS[notice.stockCode].round2.prospectusDate, "prospectus"]] : [])
-     ]
-   : [
-      ...(liveBookbuildingOffers().filter(b => b.issuerId === r.id).map(b => ["刊发招股书", b.prospectusDate, "prospectus"])),
-      ...(r.specialListingRoute === "rto" && r.transactionCompletionDate ? [["RTO 交割完成", r.transactionCompletionDate, "listed"]] : [["挂牌", r.hkexListingDate, "listed"]])
-     ])
- ]
-  .filter(([, d]) => d && /^\d{4}-\d{2}-\d{2}$/.test(String(d)))
-  .map(([name, date, kind]) => ({ name, date: String(date), kind, proposed: false }))
-  .sort((a, b) => a.date.localeCompare(b.date));
+  const r = issuerOrId && typeof issuerOrId === "object"
+    ? issuerOrId
+    : state.data?.records?.find(x => x.id === issuerOrId);
+  if (!r) return "";
+  const notice = currentOfferingNotice(r);
+  const firstRec = r.csrcFirstReceivedDate || r.csrcReceivedDate;
+  const rawItems = [
+    ["首轮 A1", r.a1Date, "a1"],
+    ["证监会接收", firstRec, "received"],
+    ["当前 A1", r.currentA1Date && r.currentA1Date !== r.a1Date ? r.currentA1Date : null, "a1_renew"],
+    ["当前接收", r.csrcCurrentReceivedDate && r.csrcCurrentReceivedDate !== firstRec ? r.csrcCurrentReceivedDate : null, "received"],
+    ["备案通知", r.noticeDate, "notice"],
+    ...(notice
+      ? [
+          ["招股章程", notice.research?.date || null, "prospectus"],
+          [offeringNoticeLabels(notice)[0] || "发售搁置", notice.date || null, "paused"],
+          ...(RELAUNCH_COMPARISONS[notice.stockCode] ? [["重启招股", RELAUNCH_COMPARISONS[notice.stockCode].round2.prospectusDate, "prospectus"]] : []),
+        ]
+      : [
+          ...(liveBookbuildingOffers().filter(b => b.issuerId === r.id).map(b => ["刊发招股书", b.prospectusDate, "prospectus"])),
+          ...(r.specialListingRoute === "rto" && r.transactionCompletionDate ? [["RTO 交割完成", r.transactionCompletionDate, "listed"]] : [["挂牌", r.hkexListingDate, "listed"]]),
+        ]),
+  ]
+    .filter(([, d]) => d && /^\d{4}-\d{2}-\d{2}$/.test(String(d)))
+    .map(([name, date, kind]) => ({ name, date: String(date), kind, proposed: false }))
+    .sort((a, b) => a.date.localeCompare(b.date));
 
- const merged = [];
- for (const item of rawItems) {
-  const prev = merged.at(-1);
-  if (prev && prev.date === item.date) {
-   if (!prev.name.includes(item.name)) prev.name += ` / ${item.name}`;
-   prev.kind = item.kind;
-  } else {
-   merged.push({ ...item });
+  const merged = [];
+  for (const item of rawItems) {
+    const prev = merged.at(-1);
+    if (prev && prev.date === item.date) {
+      if (!prev.name.includes(item.name)) prev.name += ` / ${item.name}`;
+      prev.kind = item.kind;
+    } else {
+      merged.push({ ...item });
+    }
   }
- }
 
- const asOf = state.data?.meta?.generatedAt?.slice(0, 10) || P0_WAITING.asOf;
- if (
-  options.includeLiveTail &&
-  merged.length >= 1 &&
-  hkexListingStage(r) === "applying" &&
-  r.hkexApplicationStatusGroup === "active" &&
-  !notice &&
-  asOf &&
-  /^\d{4}-\d{2}-\d{2}$/.test(asOf) &&
-  asOf > merged.at(-1).date
- ) {
-  merged.push({ name: "在审至今", date: asOf, kind: "live_wait", proposed: true });
- }
-
- if (!merged.length) return "";
- if (merged.length === 1) {
-  const m = merged[0];
-  return `<div class="prop-timeline is-single"><div class="prop-timeline-head"><span class="prop-timeline-title">关键节点</span><span class="prop-timeline-span col-num"><strong>${escapeHtml(m.name)}</strong> · ${m.date}</span></div></div>`;
- }
-
- const parseUtc = iso => Date.parse(`${iso}T00:00:00Z`);
- const t0 = parseUtc(merged[0].date);
- const tEnd = parseUtc(merged.at(-1).date);
- const totalDays = Math.max(1, Math.round((tEnd - t0) / 864e5));
-
- const W = 860, H = 132, padL = 64, padR = 64, trackY = 66, trackW = W - padL - padR;
- const nodes = merged.map((m, i) => {
-  const ms = parseUtc(m.date);
-  const daysFromStart = Math.round((ms - t0) / 864e5);
-  const deltaDays = i === 0 ? 0 : Math.round((ms - parseUtc(merged[i - 1].date)) / 864e5);
-  const dotX = padL + (daysFromStart / totalDays) * trackW;
-  const lane = i % 2 === 0 ? "top" : "bottom";
-  return { ...m, i, daysFromStart, deltaDays, dotX, labelX: dotX, lane };
- });
-
- // Relax labelX within each lane separately so close dates never collide while dots stay 100% proportionate
- const minGap = 132, minX = 56, maxX = W - 56;
- for (const laneName of ["top", "bottom"]) {
-  const ln = nodes.filter(n => n.lane === laneName);
-  if (!ln.length) continue;
-  for (const n of ln) n.labelX = Math.min(maxX, Math.max(minX, n.dotX));
-  for (let j = 1; j < ln.length; j++) {
-   if (ln[j].labelX - ln[j - 1].labelX < minGap) ln[j].labelX = ln[j - 1].labelX + minGap;
+  const asOf = state.data?.meta?.generatedAt?.slice(0, 10) || P0_WAITING.asOf;
+  if (
+    options.includeLiveTail &&
+    merged.length >= 1 &&
+    hkexListingStage(r) === "applying" &&
+    r.hkexApplicationStatusGroup === "active" &&
+    !notice &&
+    asOf &&
+    /^\d{4}-\d{2}-\d{2}$/.test(asOf) &&
+    asOf > merged.at(-1).date
+  ) {
+    merged.push({ name: "在审至今", date: asOf, kind: "live_wait", proposed: true });
   }
-  if (ln.at(-1).labelX > maxX) ln.at(-1).labelX = maxX;
-  for (let j = ln.length - 2; j >= 0; j--) {
-   if (ln[j + 1].labelX - ln[j].labelX < minGap) ln[j].labelX = ln[j + 1].labelX - minGap;
+
+  if (!merged.length) return "";
+  if (merged.length === 1) {
+    const m = merged[0];
+    return `<div class="prop-timeline is-single"><div class="prop-timeline-head"><span class="prop-timeline-title">关键节点</span><span class="prop-timeline-span col-num"><strong>${escapeHtml(m.name)}</strong> · ${m.date}</span></div></div>`;
   }
-  for (const n of ln) n.labelX = Math.min(maxX, Math.max(minX, n.labelX));
- }
 
- const segsSvg = [];
- const inlineBadgesSvg = [];
- for (let i = 1; i < nodes.length; i++) {
-  const prev = nodes[i - 1], curr = nodes[i];
-  const segW = curr.dotX - prev.dotX;
-  const segCls = curr.proposed
-   ? "is-wait"
-   : curr.kind === "paused"
-    ? "is-paused"
-    : curr.kind === "listed"
-     ? "is-listed"
-     : curr.kind === "a1_renew"
-      ? "is-renew"
-      : "is-core";
-  segsSvg.push(`<line class="ptl-seg ${segCls}" x1="${prev.dotX.toFixed(1)}" y1="${trackY}" x2="${curr.dotX.toFixed(1)}" y2="${trackY}" />`);
-  if (segW >= 54) {
-   curr.hasInlineDelta = true;
-   const midX = (prev.dotX + curr.dotX) / 2;
-   const txt = `+${curr.deltaDays}d`;
-   const pillW = Math.max(36, txt.length * 6.8 + 10);
-   inlineBadgesSvg.push(`<g class="ptl-delta-pill ${segCls}"><rect x="${(midX - pillW / 2).toFixed(1)}" y="${(trackY - 8.5).toFixed(1)}" width="${pillW.toFixed(1)}" height="17" rx="8.5" /><text x="${midX.toFixed(1)}" y="${(trackY + 3.5).toFixed(1)}" text-anchor="middle">${txt}</text></g>`);
-  } else {
-   curr.hasInlineDelta = false;
+  const parseUtc = iso => Date.parse(`${iso}T00:00:00Z`);
+  const t0 = parseUtc(merged[0].date);
+  const tEnd = parseUtc(merged.at(-1).date);
+  const totalDays = Math.max(1, Math.round((tEnd - t0) / 864e5));
+
+  const W = 1080, H = 86, padL = 70, padR = 70, trackY = 43, trackW = W - padL - padR;
+  const nodes = merged.map((m, i) => {
+    const ms = parseUtc(m.date);
+    const daysFromStart = Math.round((ms - t0) / 864e5);
+    const deltaDays = i === 0 ? 0 : Math.round((ms - parseUtc(merged[i - 1].date)) / 864e5);
+    const dotX = padL + (daysFromStart / totalDays) * trackW;
+    const lane = i % 2 === 0 ? "top" : "bottom";
+    return { ...m, i, daysFromStart, deltaDays, dotX, labelX: dotX, lane };
+  });
+
+  const minGap = 136, minX = 62, maxX = W - 62;
+  for (const laneName of ["top", "bottom"]) {
+    const ln = nodes.filter(n => n.lane === laneName);
+    if (!ln.length) continue;
+    for (const n of ln) n.labelX = Math.min(maxX, Math.max(minX, n.dotX));
+    for (let j = 1; j < ln.length; j++) {
+      if (ln[j].labelX - ln[j - 1].labelX < minGap) ln[j].labelX = ln[j - 1].labelX + minGap;
+    }
+    if (ln.at(-1).labelX > maxX) ln.at(-1).labelX = maxX;
+    for (let j = ln.length - 2; j >= 0; j--) {
+      if (ln[j + 1].labelX - ln[j].labelX < minGap) ln[j].labelX = ln[j + 1].labelX - minGap;
+    }
+    for (const n of ln) n.labelX = Math.min(maxX, Math.max(minX, n.labelX));
   }
- }
 
- const nodesSvg = nodes.map(n => {
-  const isTop = n.lane === "top";
-  const stemY1 = isTop ? trackY - 7 : trackY + 7;
-  const kneeY = isTop ? trackY - 15 : trackY + 15;
-  const stemY2 = isTop ? trackY - 24 : trackY + 24;
-  const titleY = isTop ? 22 : 103;
-  const dateY = isTop ? 37 : 118;
-  const shortDelta = n.i > 0 && !n.hasInlineDelta ? ` (+${n.deltaDays}d)` : "";
-  const tip = `${n.name}：${n.date}${n.i > 0 ? `（距上一节点 ${n.deltaDays} 天，距起点 ${n.daysFromStart} 天）` : "（起点）"}`;
-  return `<g class="ptl-node is-${n.kind}">
-   <title>${escapeHtml(tip)}</title>
-   <polyline class="ptl-stem" points="${n.dotX.toFixed(1)},${stemY1} ${n.dotX.toFixed(1)},${kneeY} ${n.labelX.toFixed(1)},${stemY2}" fill="none" />
-   ${n.kind === "listed" || n.kind === "paused" ? `<circle class="ptl-halo is-${n.kind}" cx="${n.dotX.toFixed(1)}" cy="${trackY}" r="9" />` : ""}
-   <circle class="ptl-dot is-${n.kind}" cx="${n.dotX.toFixed(1)}" cy="${trackY}" r="5.5" />
-   <text class="ptl-title" x="${n.labelX.toFixed(1)}" y="${titleY}" text-anchor="middle">${escapeHtml(n.name)}${shortDelta ? `<tspan class="ptl-inline-delta">${escapeHtml(shortDelta)}</tspan>` : ""}</text>
-   <text class="ptl-date" x="${n.labelX.toFixed(1)}" y="${dateY}" text-anchor="middle">${n.date}</text>
-  </g>`;
- }).join("");
+  const segsSvg = [];
+  const inlineBadgesSvg = [];
+  for (let i = 1; i < nodes.length; i++) {
+    const prev = nodes[i - 1], curr = nodes[i];
+    const segW = curr.dotX - prev.dotX;
+    const segCls = curr.proposed
+      ? "is-wait"
+      : curr.kind === "paused"
+        ? "is-paused"
+        : curr.kind === "listed"
+          ? "is-listed"
+          : curr.kind === "a1_renew"
+            ? "is-renew"
+            : "is-core";
+    segsSvg.push(`<line class="ptl-seg ${segCls}" x1="${prev.dotX.toFixed(1)}" y1="${trackY}" x2="${curr.dotX.toFixed(1)}" y2="${trackY}" />`);
+    if (segW >= 58) {
+      curr.hasInlineDelta = true;
+      const midX = (prev.dotX + curr.dotX) / 2;
+      const txt = `+${curr.deltaDays}d`;
+      const pillW = Math.max(32, txt.length * 6.0 + 10);
+      inlineBadgesSvg.push(`<g class="ptl-delta-pill ${segCls}"><rect x="${(midX - pillW / 2).toFixed(1)}" y="${(trackY - 7).toFixed(1)}" width="${pillW.toFixed(1)}" height="14" rx="7" /><text x="${midX.toFixed(1)}" y="${(trackY + 3).toFixed(1)}" text-anchor="middle">${txt}</text></g>`);
+    } else {
+      curr.hasInlineDelta = false;
+    }
+  }
 
- const maxDelta = Math.max(1, ...nodes.slice(1).map(n => n.deltaDays));
- const mobileItemsHtml = nodes.map((n, i) => {
-  const segH = i === 0 ? 0 : Math.round(18 + (n.deltaDays / maxDelta) * 52);
-  const segCls = n.proposed ? "is-wait" : n.kind === "paused" ? "is-paused" : n.kind === "listed" ? "is-listed" : n.kind === "a1_renew" ? "is-renew" : "is-core";
-  return `<li class="ptl-m-step is-${n.kind}">
-   ${i > 0 ? `<div class="ptl-m-connector ${segCls}" style="height:${segH}px"><span>+${n.deltaDays}d</span></div>` : ""}
-   <div class="ptl-m-row"><i class="ptl-m-dot is-${n.kind}" aria-hidden="true"></i><b>${escapeHtml(n.name)}</b><time>${n.date}</time>${i > 0 ? `<em class="col-num">累计 ${n.daysFromStart}d</em>` : `<em class="col-num">起点</em>`}</div>
-  </li>`;
- }).join("");
+  const nodesSvg = nodes.map(n => {
+    const isTop = n.lane === "top";
+    const stemY1 = isTop ? trackY - 5.2 : trackY + 5.2;
+    const kneeY = isTop ? trackY - 10.5 : trackY + 10.5;
+    const stemY2 = isTop ? trackY - 15.5 : trackY + 15.5;
+    const titleY = isTop ? 13.5 : 69;
+    const dateY = isTop ? 24.5 : 80.5;
+    const shortDelta = n.i > 0 && !n.hasInlineDelta ? ` (+${n.deltaDays}d)` : "";
+    const tip = `${n.name}：${n.date}${n.i > 0 ? `（距上一节点 ${n.deltaDays} 天，距起点 ${n.daysFromStart} 天）` : "（起点）"}`;
+    return `<g class="ptl-node is-${n.kind}">
+      <title>${escapeHtml(tip)}</title>
+      <polyline class="ptl-stem" points="${n.dotX.toFixed(1)},${stemY1} ${n.dotX.toFixed(1)},${kneeY} ${n.labelX.toFixed(1)},${stemY2}" fill="none" />
+      ${n.kind === "listed" || n.kind === "paused" ? `<circle class="ptl-halo is-${n.kind}" cx="${n.dotX.toFixed(1)}" cy="${trackY}" r="6.5" />` : ""}
+      <circle class="ptl-dot is-${n.kind}" cx="${n.dotX.toFixed(1)}" cy="${trackY}" r="3.8" />
+      <text class="ptl-title" x="${n.labelX.toFixed(1)}" y="${titleY}" text-anchor="middle">${escapeHtml(n.name)}${shortDelta ? `<tspan class="ptl-inline-delta">${escapeHtml(shortDelta)}</tspan>` : ""}</text>
+      <text class="ptl-date" x="${n.labelX.toFixed(1)}" y="${dateY}" text-anchor="middle">${n.date}</text>
+    </g>`;
+  }).join("");
 
- const endLabel = merged.at(-1).proposed ? "在审累计" : `${merged[0].name} → ${merged.at(-1).name}`;
- return `<div class="prop-timeline${options.compactHeader ? " is-modal-banner" : ""}" role="group" aria-label="监管申报与挂牌时间线">
-  <div class="prop-timeline-head">
-   <span class="prop-timeline-title">${options.compactHeader ? "申报与挂牌里程碑" : `${nodes.length} 个披露节点`}</span>
-   <span class="prop-timeline-span col-num">${escapeHtml(endLabel)} · <strong>${totalDays} 天</strong> <small>（${merged[0].date} → ${merged.at(-1).date}）</small></span>
-  </div>
-  <svg class="prop-timeline-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(nodes.map(n => `${n.name} ${n.date}`).join(" → "))}">
-   <line class="ptl-rail-bg" x1="${padL}" y1="${trackY}" x2="${W - padR}" y2="${trackY}" />
-   ${segsSvg.join("")}
-   ${inlineBadgesSvg.join("")}
-   ${nodesSvg}
-  </svg>
-  <ol class="deal-timeline prop-timeline-mobile">${mobileItemsHtml}</ol>
- </div>`;
+  const maxDelta = Math.max(1, ...nodes.slice(1).map(n => n.deltaDays));
+  const mobileItemsHtml = nodes.map((n, i) => {
+    const segH = i === 0 ? 0 : Math.round(16 + (n.deltaDays / maxDelta) * 44);
+    const segCls = n.proposed ? "is-wait" : n.kind === "paused" ? "is-paused" : n.kind === "listed" ? "is-listed" : n.kind === "a1_renew" ? "is-renew" : "is-core";
+    return `<li class="ptl-m-step is-${n.kind}">
+      ${i > 0 ? `<div class="ptl-m-connector ${segCls}" style="height:${segH}px"><span>+${n.deltaDays}d</span></div>` : ""}
+      <div class="ptl-m-row"><i class="ptl-m-dot is-${n.kind}" aria-hidden="true"></i><b>${escapeHtml(n.name)}</b><time>${n.date}</time>${i > 0 ? `<em class="col-num">累计 ${n.daysFromStart}d</em>` : `<em class="col-num">起点</em>`}</div>
+    </li>`;
+  }).join("");
+
+  const endLabel = merged.at(-1).proposed ? "在审累计" : `${merged[0].name} → ${merged.at(-1).name}`;
+  return `<div class="prop-timeline${options.compactHeader ? " is-modal-banner" : ""}" role="group" aria-label="监管申报与挂牌时间线">
+    <div class="prop-timeline-head">
+      <span class="prop-timeline-title">${options.compactHeader ? "申报与挂牌里程碑" : `${nodes.length} 个披露节点`}</span>
+      <span class="prop-timeline-span col-num">${escapeHtml(endLabel)} · <strong>${totalDays} 天</strong> <small>（${merged[0].date} → ${merged.at(-1).date}）</small></span>
+    </div>
+    <svg class="prop-timeline-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(nodes.map(n => `${n.name} ${n.date}`).join(" → "))}">
+      <line class="ptl-rail-bg" x1="${padL}" y1="${trackY}" x2="${W - padR}" y2="${trackY}" />
+      ${segsSvg.join("")}
+      ${inlineBadgesSvg.join("")}
+      ${nodesSvg}
+    </svg>
+    <ol class="deal-timeline prop-timeline-mobile">${mobileItemsHtml}</ol>
+  </div>`;
 }
+
 function p0PausedWindowBar(f){
  const m=f?.market;if(!m)return '';
  const chg=Number(m.changePercent),chgStr=`${chg>0?'+':''}${offeringNumber(chg,2)}%`;
@@ -15100,72 +15986,121 @@ function p0DossierDisclosures(d){
  return `<section class="deal-section" id="allocation"><header><h3>配售与上市时流通结构</h3></header><div class="deal-columns"><div><dl class="deal-facts">${fact('招股区间',`HKD ${offeringNumber(o.low,2)}–${offeringNumber(o.high,2)}`)}${fact('香港公开发售（最终分配）',`${shares(o.publicShares)} · ${offeringNumber(o.publicShares/o.shares*100,2)}%`)}${fact('公开发售认购',count(o.publicSubscription))}${fact('国际配售认购',count(o.internationalSubscription))}${fact('估计所得净额',o.netReportedMillions==null?'—':`HKD ${offeringNumber(o.netReportedMillions,2)} 百万`)}</dl><h4>基石获配${csState==='unknown'?'':` · ${shares(o.cornerstoneShares)}`}</h4>${csHtml}</div><div><dl class="deal-facts">${fact('港交所公众持股',`${shares(fl.officialPublicShares)}${fl.officialPublicRatio==null?'':` · ${offeringNumber(fl.officialPublicRatio,2)}%`}`)}${fact('官披自由流通市值',money(fl.officialFreeFloatHkd))}${fact('官披上市时无禁售股数',shares(fl.unlockedShares))}${states.adjustedShares.state==='unknown'?'':fact('发售调整余量',shares(fl.adjustedShares))}</dl>${details}</div></div></section>${execution}`;
 }
 
-function p0StandardDossier(row){
- const record=state.data.records.find(r=>r.id===row.issuerId),notice=row.route==='paused_offer'?currentOfferingNotice(record):null;
- const dossier=eligibleOfferingDossiers().find(d=>d.roundId===row.id&&d.disclosureStates);
- const spEff=p0EffectiveSponsorFee(row);
- const desktopOpen=!window.matchMedia?.('(max-width: 767px)').matches;
- const sponsorLinks=(row.institutions||[]).map(i=>renderSponsorJumpChip(i.legalName,i.sponsorId,i.displayName)).join(' · ');
- const stat=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+function p0StandardDossier(row) {
+  const record = state.data.records.find(r => r.id === row.issuerId), notice = row.route === "paused_offer" ? currentOfferingNotice(record) : null;
+  const dossier = eligibleOfferingDossiers().find(d => d.roundId === row.id && d.disclosureStates);
+  const feeObj = eligibleOfferingFees().find(x => x.roundId === row.id) || null;
+  const spEff = p0EffectiveSponsorFee(row);
+  const desktopOpen = !window.matchMedia?.("(max-width: 767px)").matches;
+  const sponsorLinks = (row.institutions || []).map(i => renderSponsorJumpChip(i.legalName, i.sponsorId, i.displayName)).join(" · ");
+  const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
 
- if(row.route==='bookbuilding'){
-  const srcLinks=(row.sources||[]).map((u,i)=>feeRosterSource(u,i===0?'招股章程 ↗':'正式通告 ↗')).join('');
-  const mcapTxt=Number.isFinite(row.plannedMcapLowBn)&&Number.isFinite(row.plannedMcapHighBn)?`HKD ${(row.plannedMcapLowBn*10).toFixed(2)}–${(row.plannedMcapHighBn*10).toFixed(2)}亿${row.plannedMcapFloorBn?`<small>下调底价对应 ${(row.plannedMcapFloorBn*10).toFixed(2)}亿</small>`:''}`:'—';
-  const bookHeading=`<header class="deal-header"><div><p><span class="deal-status-pill is-bookbuilding">${escapeHtml(row.statusLabel)}</span> · ${row.code}.HK · 招股书 ${row.prospectusDate} · 预计挂牌 ${row.expectedListingDate||'—'}</p><h2>${escapeHtml(row.name)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLinks}</div></div></header>`;
-  const capProfile=resolveIpoStructureProfile(row.id,{row,record});
-  const capRingHtml=renderIpoCapTableRingModule(capProfile);
-  const shoeRetHtml=renderIpoShoeAndReturnsModule(capProfile,{row,record});
-  const valLadderHtml=renderIpoValuationLadderModule(capProfile,{defaultOpen:desktopOpen});
-  const execHtml=renderIpoExecutionModule(capProfile);
-  const bookAnchors=`<nav class="deal-anchors">${capRingHtml?'<a href="#captable-float">股东构成与流通</a>':''}${shoeRetHtml?'<a href="#shoe-returns">绿鞋与回报测算</a>':''}${valLadderHtml?'<a href="#ipo-valuation-ladder">历轮估值阶梯</a>':''}<a href="#book-terms">招股日程与费用</a>${execHtml?'<a href="#execution">合规披露</a>':''}<a href="#book-timeline">监管时间线</a></nav>`;
-  return `<article class="deal-sheet is-bookbuilding-sheet" data-dossier-round="${escapeHtml(row.id)}">${bookHeading}<dl class="deal-kpis">${stat('计划发售总额（绿鞋前 · HKD 百万）',`${feeRosterGross(row)}${row.gross?.floorHkd?`<small>下调后拟募 ${feeRosterMillion(row.gross.floorHkd)}</small>`:''}`)}${stat('招股价区间（HKD／股）',`${escapeHtml(row.priceRangeText||'—')}<small>${row.downwardFloorPrice?`可下调至 HK$${row.downwardFloorPrice} · `:''}每手${row.lotShares||100}股 HK$${offeringNumber(row.entryFeeHkd||0,2)}</small>`)}${stat('拟上市总市值',mcapTxt)}${stat('承销合计上限',`${p0FeeRate(row,'upper')}<small>固定 ${p0FeeRate(row,'fixed')} · 酌情 ${p0FeeRate(row,'extra')}</small>`)}</dl>${RELAUNCH_COMPARISONS[row.code]?renderRelaunchComparisonPanel(row.code):''}${bookAnchors}${capRingHtml}${shoeRetHtml}${valLadderHtml}<section class="deal-section" id="book-terms"><header><h3>招股日程、分配机制与费用合同</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">监管与申报档案 →</button></header><dl class="deal-facts">${stat('公开招股窗口',escapeHtml(row.bookWindow||'—'))}${stat('预计定价 / 挂牌',`${escapeHtml(row.pricingDate||'—')} 定价 · ${escapeHtml(row.expectedListingDate||'—')} 挂牌`)}${stat('发售股数与机制',`${offeringNumber(row.offerShares||0)} 股${row.postShares>0?`（占发行后 ${offeringNumber((row.offerShares||0)/row.postShares*100,2)}%）`:''} · ${escapeHtml(row.mechanism||'—')}`)}</dl>${p0RoundFeeTerms(row)}</section>${execHtml}<section class="deal-section" id="book-timeline"><header><h3>监管申报时间线</h3></header>${p0RegulatoryTimeline(row.issuerId)}</section><details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-page-links">${srcLinks}</div></div></details></article>`;
- }
+  if (row.route === "bookbuilding") {
+    const srcLinks = (row.sources || []).map((u, i) => feeRosterSource(u, i === 0 ? "招股章程 ↗" : "正式通告 ↗")).join("");
+    const mcapTxt = Number.isFinite(row.plannedMcapLowBn) && Number.isFinite(row.plannedMcapHighBn) ? `HKD ${(row.plannedMcapLowBn * 10).toFixed(2)}–${(row.plannedMcapHighBn * 10).toFixed(2)}亿${row.plannedMcapFloorBn ? `<small>下调底价对应 ${(row.plannedMcapFloorBn * 10).toFixed(2)}亿</small>` : ""}` : "—";
+    const bookHeading = `<header class="deal-header"><div><p><span class="deal-status-pill is-bookbuilding">${escapeHtml(row.statusLabel)}</span> · ${row.code}.HK · 招股书 ${row.prospectusDate} · 预计挂牌 ${row.expectedListingDate || "—"}</p><h2>${escapeHtml(row.name)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLinks}</div></div></header>`;
+    const capProfile = resolveIpoStructureProfile(row.id, { row, record });
+    const capRingHtml = renderIpoCapTableRingModule(capProfile);
+    const shoeRetHtml = renderIpoShoeAndReturnsModule(capProfile, { row, record });
+    const valLadderHtml = renderIpoValuationLadderModule(capProfile, { defaultOpen: desktopOpen });
+    const execHtml = renderIpoExecutionModule(capProfile);
+    const bookAnchors = `<nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与回报测算</a>' : ""}${valLadderHtml ? '<a href="#ipo-valuation-ladder">历轮估值阶梯</a>' : ""}<a href="#book-terms">招股日程与费用</a>${execHtml ? '<a href="#execution">合规披露</a>' : ""}<a href="#book-timeline">监管时间线</a></nav>`;
+    return `<article class="deal-sheet is-bookbuilding-sheet" data-dossier-round="${escapeHtml(row.id)}">${bookHeading}<dl class="deal-kpis">${stat("计划发售总额（绿鞋前 · HKD 百万）", `${feeRosterGross(row)}${row.gross?.floorHkd ? `<small>下调后拟募 ${feeRosterMillion(row.gross.floorHkd)}</small>` : ""}`)}${stat("招股价区间（HKD／股）", `${escapeHtml(row.priceRangeText || "—")}<small>${row.downwardFloorPrice ? `可下调至 HK$${row.downwardFloorPrice} · ` : ""}每手${row.lotShares || 100}股 HK$${offeringNumber(row.entryFeeHkd || 0, 2)}</small>`)}${stat("拟上市总市值", mcapTxt)}${stat("承销合计上限", `${p0FeeRate(row, "upper")}<small>固定 ${p0FeeRate(row, "fixed")} · 酌情 ${p0FeeRate(row, "extra")}</small>`)}</dl>${RELAUNCH_COMPARISONS[row.code] ? renderRelaunchComparisonPanel(row.code) : ""}${bookAnchors}${capRingHtml}${shoeRetHtml}${valLadderHtml}<section class="deal-section" id="book-terms"><header><h3>招股日程、分配机制与费用合同</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">监管与申报档案 →</button></header><dl class="deal-facts">${stat("公开招股窗口", escapeHtml(row.bookWindow || "—"))}${stat("预计定价 / 挂牌", `${escapeHtml(row.pricingDate || "—")} 定价 · ${escapeHtml(row.expectedListingDate || "—")} 挂牌`)}${stat("发售股数与机制", `${offeringNumber(row.offerShares || 0)} 股${row.postShares > 0 ? `（占发行后 ${offeringNumber((row.offerShares || 0) / row.postShares * 100, 2)}%）` : ""} · ${escapeHtml(row.mechanism || "—")}`)}</dl>${p0RoundFeeTerms(row)}</section>${execHtml}<section class="deal-section" id="book-timeline"><header><h3>监管申报时间线</h3></header>${p0RegulatoryTimeline(row.issuerId)}</section><details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-page-links">${srcLinks}</div></div></details></article>`;
+  }
 
- if(notice){
-  const labels=offeringNoticeLabels(notice),f=notice.research,feeObj=eligibleOfferingFees().find(x=>x.roundId===f.roundId);
-  const rlInfo=RELAUNCH_COMPARISONS[row.code];
-  const rlHeadBtn=rlInfo?`<button type="button" class="relaunch-jump-pill" data-jump-relaunch="${escapeHtml(rlInfo.liveRoundId)}">已于 11-23 调价重启招股 ↗</button>`:'';
-  const pausedHeading=`<header class="deal-header"><div><p><span class="deal-status-pill is-paused">${escapeHtml(labels[0])} · ${notice.date}</span> ${rlHeadBtn} · ${row.code}.HK · 招股书 ${f.date}${f.announcementWording?` · ${escapeHtml(f.announcementWording)}`:''}</p><h2>${escapeHtml(row.name)}</h2></div><div class="deal-header-meta"><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">监管与申报档案 →</button></div></header>`;
-  const capProfile=resolveIpoStructureProfile(f.roundId,{row,facts:f,record});
-  const capRingHtml=renderIpoCapTableRingModule(capProfile);
-  const shoeRetHtml=renderIpoShoeAndReturnsModule(capProfile,{row,facts:f,record});
-  const valLadderHtml=renderIpoValuationLadderModule(capProfile,{defaultOpen:desktopOpen,sectionId:'paused-valuation'});
-  const execHtml=renderIpoExecutionModule(capProfile);
-  const anchors=`<nav class="deal-anchors">${capRingHtml?'<a href="#captable-float">股东构成与流通</a>':''}${shoeRetHtml?'<a href="#shoe-returns">绿鞋与回报</a>':''}<a href="#paused-structure">发售结构</a><a href="#paused-cornerstones">认购与基石</a>${f.preIpo?'<a href="#paused-preipo">上市前投资</a>':''}${valLadderHtml?'<a href="#paused-valuation">历轮估值阶梯</a>':''}<a href="#paused-fees">发行费用</a>${execHtml?'<a href="#execution">合规披露</a>':''}<a href="#paused-timeline">监管时间线</a></nav>`;
-  return `<article class="deal-sheet is-paused-sheet" data-dossier-round="${escapeHtml(row.id)}">${pausedHeading}${p0PausedOverview(f)}${p0PausedWindowBar(f)}${rlInfo?renderRelaunchComparisonPanel(row.code,{context:'paused'}):''}${anchors}${capRingHtml}${shoeRetHtml}${renderOfferingResearch(f,notice,{openPrimary:desktopOpen})}${valLadderHtml}${execHtml}<section class="deal-section" id="paused-timeline"><header><h3>监管申报时间线</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">完整监管档案 →</button></header>${p0RegulatoryTimeline(row.issuerId)}</section>${renderOfferingSources(f,notice,feeObj)}</article>`;
- }
+  if (notice) {
+    const labels = offeringNoticeLabels(notice), f = notice.research, pFeeObj = eligibleOfferingFees().find(x => x.roundId === f.roundId);
+    const rlInfo = RELAUNCH_COMPARISONS[row.code];
+    const rlHeadBtn = rlInfo ? `<button type="button" class="relaunch-jump-pill" data-jump-relaunch="${escapeHtml(rlInfo.liveRoundId)}">已于 11-23 调价重启招股 ↗</button>` : "";
+    const pausedHeading = `<header class="deal-header"><div><p><span class="deal-status-pill is-paused">${escapeHtml(labels[0])} · ${notice.date}</span> ${rlHeadBtn} · ${row.code}.HK · 招股书 ${f.date}${f.announcementWording ? ` · ${escapeHtml(f.announcementWording)}` : ""}</p><h2>${escapeHtml(row.name)}</h2></div><div class="deal-header-meta"><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">监管与申报档案 →</button></div></header>`;
+    const capProfile = resolveIpoStructureProfile(f.roundId, { row, facts: f, record });
+    const capRingHtml = renderIpoCapTableRingModule(capProfile);
+    const shoeRetHtml = renderIpoShoeAndReturnsModule(capProfile, { row, facts: f, record });
+    const valLadderHtml = renderIpoValuationLadderModule(capProfile, { defaultOpen: desktopOpen, sectionId: "paused-valuation" });
+    const execHtml = renderIpoExecutionModule(capProfile);
+    const anchors = `<nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与回报</a>' : ""}<a href="#paused-structure">发售结构</a><a href="#paused-cornerstones">认购与基石</a>${f.preIpo ? '<a href="#paused-preipo">上市前投资</a>' : ""}${valLadderHtml ? '<a href="#paused-valuation">历轮估值阶梯</a>' : ""}<a href="#paused-fees">发行费用</a>${execHtml ? '<a href="#execution">合规披露</a>' : ""}<a href="#paused-timeline">监管时间线</a></nav>`;
+    return `<article class="deal-sheet is-paused-sheet" data-dossier-round="${escapeHtml(row.id)}">${pausedHeading}${p0PausedOverview(f)}${p0PausedWindowBar(f)}${rlInfo ? renderRelaunchComparisonPanel(row.code, { context: "paused" }) : ""}${anchors}${capRingHtml}${shoeRetHtml}${renderOfferingResearch(f, notice, { openPrimary: desktopOpen })}${valLadderHtml}${execHtml}<section class="deal-section" id="paused-timeline"><header><h3>监管申报时间线</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">完整监管档案 →</button></header>${p0RegulatoryTimeline(row.issuerId)}</section>${renderOfferingSources(f, notice, pFeeObj)}</article>`;
+  }
 
- const mcapBn=dossier?dossier.offer.postShares*dossier.offer.final/1e9:Number.isFinite(Number(row.marketCapHkdBn))?Number(row.marketCapHkdBn):(record?.listingMarketCapSampleEligible&&Number.isFinite(Number(record.listingMarketCapHkdBn))?Number(record.listingMarketCapHkdBn):null);
- const closeQ=listingDebutClose(record,row),offerPrice=Number(row.offered?.price?.value);
- let debutHtml='';
- if(closeQ&&Number.isFinite(Number(closeQ.price))&&Number.isFinite(offerPrice)&&offerPrice>0){
-  const rawChg=(Number(closeQ.price)/offerPrice-1)*100,chg=Math.abs(rawChg)<0.05?0:rawChg;
-  debutHtml=`<small class="debut-chg ${chg>0?'is-up':chg<0?'is-down':''}">首日收 HK$${escapeHtml(closeQ.price)} (${chg>0?'+':''}${offeringNumber(chg,1)}%)</small>`;
- }
- const srcItems=[];const seenSrc=new Set();
- const addSrc=(url,label)=>{if(!url||seenSrc.has(url))return;seenSrc.add(url);srcItems.push(feeRosterSource(url,feeRosterSourceLabel(url,label)+' ↗'));};
- const grossSrc=row.offered?.gross?.sources?.[0];
- if(grossSrc?.url)addSrc(grossSrc.url+(grossSrc.page?'#page='+grossSrc.page:''),'基础规模');
- const actSrc=row.actual?.gross?.sources?.[0];
- if(actSrc?.url)addSrc(actSrc.url+(actSrc.page?'#page='+actSrc.page:''),'鞋后实际额');
- addSrc(row.commissionSource,'承销佣金条款');
- addSrc(row.discretionarySource,'酌情费用条款');
- addSrc(spEff?.source,'保荐费条款');
- if(closeQ?.sourceUrl)addSrc(closeQ.sourceUrl,'首日收市行情');
- (row.sources||[]).forEach((u,i)=>addSrc(u,`公告原件 ${i+1}`));
+  const mcapBn = dossier ? dossier.offer.postShares * dossier.offer.final / 1e9 : Number.isFinite(Number(row.marketCapHkdBn)) ? Number(row.marketCapHkdBn) : (record?.listingMarketCapSampleEligible && Number.isFinite(Number(record.listingMarketCapHkdBn)) ? Number(record.listingMarketCapHkdBn) : null);
+  const closeQ = listingDebutClose(record, row), offerPrice = Number(row.offered?.price?.value);
+  const microDeal = state.microstructureData?.deals?.[row.id] || null;
+  let debutHtml = "";
+  const debutClosePx = Number.isFinite(Number(microDeal?.aftermarket?.day1?.closeHkd))
+    ? Number(microDeal.aftermarket.day1.closeHkd)
+    : (closeQ && Number.isFinite(Number(closeQ.price)) ? Number(closeQ.price) : null);
+  if (debutClosePx && debutClosePx > 0 && Number.isFinite(offerPrice) && offerPrice > 0) {
+    const rawChg = Number.isFinite(Number(microDeal?.aftermarket?.day1?.changePct))
+      ? Number(microDeal.aftermarket.day1.changePct)
+      : (debutClosePx / offerPrice - 1) * 100;
+    const chg = Math.abs(rawChg) < 0.05 ? 0 : rawChg;
+    debutHtml = `<small class="debut-chg ${chg > 0 ? "is-up" : chg < 0 ? "is-down" : ""}">首日收 HK$${offeringNumber(debutClosePx, 2)} (${chg > 0 ? "+" : ""}${offeringNumber(chg, 1)}%)</small>`;
+  }
 
- const capProfile=resolveIpoStructureProfile(row.id,{row,dossier,record});
- const capRingHtml=renderIpoCapTableRingModule(capProfile);
- const shoeRetHtml=renderIpoShoeAndReturnsModule(capProfile,{row,dossier,record});
- const valLadderHtml=renderIpoValuationLadderModule(capProfile,{defaultOpen:desktopOpen});
- const pilotExecHtml=(!dossier||!dossier.execution?.length)?renderIpoExecutionModule(capProfile):'';
- const microBlastHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealBlastOutSection?.(row.id,{capProfile,row,dossier,record})||"";
- const microMandateHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealMandateSpectrumSection?.(row.id,{capProfile,row,dossier,record})||"";
- const microAnchorsHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDossierNavAnchors?.(row.id)||"";
- const listedAnchors=(capRingHtml||microBlastHtml||microMandateHtml||shoeRetHtml||valLadderHtml)?`<nav class="deal-anchors">${capRingHtml?'<a href="#captable-float">股东构成与流通</a>':''}${microAnchorsHtml}${shoeRetHtml?'<a href="#shoe-returns">绿鞋与回报</a>':''}${valLadderHtml?'<a href="#ipo-valuation-ladder">历轮估值阶梯</a>':''}<a href="#fees">费用合同</a>${dossier?'<a href="#allocation">配售与流通</a>':'<a href="#cornerstone-allocation">基石获配</a>'}${(dossier?.execution?.length||pilotExecHtml)?'<a href="#execution">合规披露</a>':''}<a href="#listed-timeline">监管时间线</a></nav>`:'';
- const heading=`<header class="deal-header"><div><p><span class="deal-status-pill is-listed">已上市 ${row.listingDate||row.date}</span> · ${row.code}.HK${p0ShoeLabel(row)?' · '+p0ShoeLabel(row):''}</p><h2>${escapeHtml(row.name)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLinks}</div></div></header>`;
- return `<article class="deal-sheet" data-dossier-round="${escapeHtml(row.id)}">${heading}<dl class="deal-kpis">${stat('发行规模（绿鞋前 · HKD 百万）',row.offered?.gross?.value?feeRosterMillion(row.offered.gross.value):'—')}${stat('最终发售价（HKD／股）',`${row.offered?.price?.value?offeringNumber(row.offered.price.value,2):'—'}${debutHtml}`)}${stat(dossier?'发行价总市值':'上市日总市值',mcapBn!==null?`HKD ${rmbYiFormatter.format(mcapBn*10)}亿`:'—')}${stat('承销合计上限',`${p0FeeRate(row,'upper')}<small>固定 ${p0FeeRate(row,'fixed')} · 酌情 ${p0FeeRate(row,'extra')}</small>`)}</dl>${RELAUNCH_COMPARISONS[row.code]?renderRelaunchComparisonPanel(row.code):''}${listedAnchors}${capRingHtml}${microBlastHtml}${microMandateHtml}${shoeRetHtml}${valLadderHtml}<section class="deal-section" id="fees"><header><h3>费用合同与保荐机构</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">监管与申报档案 →</button></header><p class="deal-sponsors-line">${sponsorLinks}</p>${p0RoundFeeTerms(row)}</section>${dossier?p0DossierDisclosures(dossier):p0CornerstoneCoverageSection(row)}${p0IssuerInternationalPlacing(row.id)}${pilotExecHtml}<section class="deal-section" id="listed-timeline"><header><h3>监管时间线</h3></header>${p0RegulatoryTimeline(row.issuerId)}</section><details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-page-links">${srcItems.join('')}</div></div></details></article>`;
+  // Consolidate ALL primary filing links into the single bottom #sources drawer
+  const srcItems = [];
+  const seenSrc = new Set();
+  const addSrc = (url, label) => {
+    if (!url || seenSrc.has(url)) return;
+    seenSrc.add(url);
+    srcItems.push(feeRosterSource(url, feeRosterSourceLabel(url, label) + " ↗"));
+  };
+  const grossSrc = row.offered?.gross?.sources?.[0];
+  if (grossSrc?.url) addSrc(grossSrc.url + (grossSrc.page ? "#page=" + grossSrc.page : ""), "基础规模");
+  const actSrc = row.actual?.gross?.sources?.[0];
+  if (actSrc?.url) addSrc(actSrc.url + (actSrc.page ? "#page=" + actSrc.page : ""), "鞋后实际额");
+  addSrc(row.commissionSource, "承销佣金条款");
+  addSrc(row.discretionarySource, "酌情费用条款");
+  addSrc(spEff?.source, "保荐费条款");
+  const suppSrc = (row.postFeeSupplement || POST_PROSPECTUS_FEE_SUPPLEMENTS[row.id])?.sourceUrl;
+  if (suppSrc) addSrc(suppSrc, "补充费用公告");
+  if (microDeal?.allotmentUrl) {
+    addSrc(microDeal.allotmentUrl, "配发结果全文");
+    if (microDeal.concentration?.page) addSrc(`${microDeal.allotmentUrl.split("#")[0]}#page=${Math.round(microDeal.concentration.page)}`, "承配人集中度");
+    if (microDeal.float?.floatPage) addSrc(`${microDeal.allotmentUrl.split("#")[0]}#page=${Math.round(microDeal.float.floatPage)}`, "自由流通口径");
+  }
+  if (closeQ?.sourceUrl) addSrc(closeQ.sourceUrl, "首日收市行情");
+  (row.sources || []).forEach((u, i) => addSrc(u, `公告原件 ${i + 1}`));
+
+  const capProfile = resolveIpoStructureProfile(row.id, { row, dossier, record });
+  if (capProfile?.prospectusUrl) {
+    (capProfile.capTablePages || []).forEach(p => addSrc(`${capProfile.prospectusUrl.split("#")[0]}#page=${p}`, "股本构成"));
+    (capProfile.preIpo?.sourcePages || []).forEach(p => addSrc(`${capProfile.prospectusUrl.split("#")[0]}#page=${p}`, "上市前融资"));
+  }
+  const capRingHtml = renderIpoCapTableRingModule(capProfile);
+  const shoeRetHtml = renderIpoShoeAndReturnsModule(capProfile, { row, dossier, record });
+  const valLadderHtml = renderIpoValuationLadderModule(capProfile, { defaultOpen: desktopOpen });
+  const microBlastHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealBlastOutSection?.(row.id, { capProfile, row, dossier, record, hasExternalCapRing: Boolean(capRingHtml) }) || "";
+  const microMandateHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealMandateSpectrumSection?.(row.id, { capProfile, row, dossier, record }) || "";
+  const microAnchorsHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDossierNavAnchors?.(row.id) || "";
+  const feeCardHtml = p0ElegantFeeSection(row, feeObj, { roundId: row.id, issuerId: row.issuerId });
+  const legalFoldHtml = p0LegalAccountsFold(dossier, row.id);
+
+  // Clean execution disclosures (preserve dossier.execution without inline PDF links; fallback to pilot executionItems)
+  let execSectionHtml = "";
+  if (dossier?.execution?.length) {
+    dossier.execution.forEach(x => {
+      (x.pages || []).forEach(p => { if (x.sourceUrl) addSrc(`${x.sourceUrl.split("#")[0]}#page=${p}`, x.title.slice(0, 12)); });
+    });
+    execSectionHtml = `<section class="deal-section" id="execution"><details class="deal-light-detail"><summary>招股书合规与执行参考 · ${dossier.execution.length} 项</summary>${dossier.execution.map(x => `<article class="deal-execution"><div class="deal-exec-head"><h4><span class="exec-ref-tag">执行参考</span>${escapeHtml(x.title)}</h4><button type="button" class="exec-ref-search-btn" data-exec-search="${escapeHtml(x.title)}">检索执行先例 ⌕</button></div><p>${escapeHtml(x.fact)}</p>${x.action ? `<p class="deal-execution-action">${escapeHtml(x.action)}</p>` : ""}</article>`).join("")}</details></section>`;
+  } else {
+    execSectionHtml = renderIpoExecutionModule(capProfile);
+  }
+
+  // Retire duplicate #allocation / p0CornerstoneCoverageSection / p0IssuerInternationalPlacing when microBlastHtml renders
+  const legacyBottomHtml = microBlastHtml
+    ? `${legalFoldHtml}${execSectionHtml}`
+    : `${dossier ? p0DossierDisclosures(dossier) : p0CornerstoneCoverageSection(row)}${p0IssuerInternationalPlacing(row.id)}${execSectionHtml}`;
+
+  const listedAnchors = (capRingHtml || microBlastHtml || microMandateHtml || shoeRetHtml || valLadderHtml)
+    ? `<nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${microAnchorsHtml}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与回报</a>' : ""}${valLadderHtml ? '<a href="#ipo-valuation-ladder">历轮估值阶梯</a>' : ""}<a href="#fees">费用条款</a>${!microBlastHtml ? (dossier ? '<a href="#allocation">配售与流通</a>' : '<a href="#cornerstone-allocation">基石获配</a>') : ""}${execSectionHtml ? '<a href="#execution">合规披露</a>' : ""}<a href="#listed-timeline">监管时间线</a></nav>`
+    : "";
+
+  const heading = `<header class="deal-header"><div><p><span class="deal-status-pill is-listed">已上市 ${row.listingDate || row.date}</span> · ${row.code}.HK${p0ShoeLabel(row) ? " · " + p0ShoeLabel(row) : ""}</p><h2>${escapeHtml(row.name)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLinks}</div></div></header>`;
+
+  return `<article class="deal-sheet" data-dossier-round="${escapeHtml(row.id)}">${heading}<dl class="deal-kpis">${stat("发行规模（绿鞋前 · HKD 百万）", row.offered?.gross?.value ? feeRosterMillion(row.offered.gross.value) : "—")}${stat("最终发售价（HKD／股）", `${row.offered?.price?.value ? offeringNumber(row.offered.price.value, 2) : "—"}${debutHtml}`)}${stat(dossier ? "发行价总市值" : "上市日总市值", mcapBn !== null ? `HKD ${rmbYiFormatter.format(mcapBn * 10)}亿` : "—")}${stat("承销合计上限", `${p0FeeRate(row, "upper")}<small>固定 ${p0FeeRate(row, "fixed")} · 酌情 ${p0FeeRate(row, "extra")}</small>`)}</dl>${RELAUNCH_COMPARISONS[row.code] ? renderRelaunchComparisonPanel(row.code) : ""}${listedAnchors}${capRingHtml}${microBlastHtml}${microMandateHtml}${shoeRetHtml}${valLadderHtml}${feeCardHtml}${legacyBottomHtml}<section class="deal-section" id="listed-timeline"><header><h3>监管时间线</h3></header>${p0RegulatoryTimeline(row.issuerId)}</section><details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-page-links">${srcItems.join("")}</div></div></details></article>`;
 }
+
 let globalSearchVersion = 0;
 function p0GlobalSearch(){
  const rawQ=document.getElementById('globalSearchInput').value,q=normalizeSearchText(rawQ),root=document.getElementById('globalSearchResults');if(!q){root.innerHTML='';return;}
@@ -15420,9 +16355,6 @@ function p0RoundFeeTerms(r){
 
 
 /* === BEGIN YINGSIGHT_CS_POLICY_EVENTS === */
-// Staged helper for Cornerstone Synoptic Timeline (#csSynopticSvg):
-// Separates secondary-market 10Y UST yields (CS_DEFAULT_MACRO_CLOSES / FRED DGS10)
-// from discrete Federal Reserve policy rate event markers with official primary sources.
 (() => {
   "use strict";
 
@@ -15433,12 +16365,9 @@ function p0RoundFeeTerms(r){
       month: "2026-08",
       day: 28,
       daysInMonth: 31,
-      shortLabel: "8/28 Jackson Hole（Warsh）",
-      legendLabel: "8/28 Jackson Hole（Warsh 演讲）",
-      detail: "2026-08-28（8/27–29 Jackson Hole 全球央行年会）：Kevin Warsh 主题演讲（堪萨斯城联储官方页面）",
+      dateTag: "8/28",
+      detail: "2026-08-28 · Jackson Hole 全球央行年会",
       accent: false,
-      estWidth: 158,
-      url: "https://www.kansascityfed.org/research/jackson-hole-economic-symposium/2026/",
     },
     {
       id: "fed-2026-09-16-hike",
@@ -15446,12 +16375,9 @@ function p0RoundFeeTerms(r){
       month: "2026-09",
       day: 16,
       daysInMonth: 30,
-      shortLabel: "9/16 美联储 +25bp",
-      legendLabel: "9/16 美联储 +25bp（3.75%–4.00%）",
-      detail: "2026-09-16 FOMC 声明（9/17 生效）：联邦基金目标利率上调 25bp 至 3.75%–4.00%（美联储官方公告）",
+      dateTag: "9/16",
+      detail: "2026-09-16 · 美联储上调基准利率 25bp（3.75%–4.00%）",
       accent: true,
-      estWidth: 114,
-      url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
     },
     {
       id: "fed-2026-10-28-hold",
@@ -15459,16 +16385,13 @@ function p0RoundFeeTerms(r){
       month: "2026-10",
       day: 28,
       daysInMonth: 31,
-      shortLabel: "10/28 维持不变",
-      legendLabel: "10/28 维持不变（3.75%–4.00%）",
-      detail: "2026-10-28 FOMC 声明：维持联邦基金目标利率区间于 3.75%–4.00% 不变（美联储官方公告）",
+      dateTag: "10/28",
+      detail: "2026-10-28 · 美联储维持基准利率不变（3.75%–4.00%）",
       accent: false,
-      estWidth: 96,
-      url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
     },
   ]);
 
-  const US10Y_TOOLTIP = "二级市场10年期美债到期收益率月末值（FRED DGS10），区别于美联储政策基准利率";
+  const US10Y_TOOLTIP = "10年期美债到期收益率月末值";
 
   function esc(str) {
     return String(str == null ? "" : str)
@@ -15479,7 +16402,7 @@ function p0RoundFeeTerms(r){
       .replace(/'/g, "&#39;");
   }
 
-  function resolvePolicyEvents(months, geom, xAtFn) {
+  function resolveSubtleTicks(months, geom, xAtFn) {
     if (!Array.isArray(months) || !months.length || !geom || typeof xAtFn !== "function") return [];
     const n = months.length;
     const monthIndex = new Map(months.map((m, i) => [m, i]));
@@ -15491,109 +16414,42 @@ function p0RoundFeeTerms(r){
     for (const ev of FED_POLICY_EVENTS) {
       const idx = monthIndex.get(ev.month);
       if (idx == null) continue;
-      // Each month tick sits at month-end close; place day d/D chronologically between idx-1 (prior month-end) and idx (current month-end).
       const frac = Math.max(0.05, Math.min(1, ev.day / Math.max(28, ev.daysInMonth || 30)));
       const rawX = idx === 0
         ? xAtFn(0, n, geom)
         : xAtFn(idx, n, geom) - (1 - frac) * step;
       const anchorX = Math.max(plotLeft + 4, Math.min(plotRight - 4, rawX));
-      const w = ev.estWidth || 104;
-      placed.push({
-        ...ev,
-        monthIdx: idx,
-        anchorX,
-        pillW: w,
-        pillX: Math.max(plotLeft + 2, Math.min(plotRight - w - 2, anchorX - w / 2)),
-      });
+      placed.push({ ...ev, anchorX });
     }
-
-    if (!placed.length) return [];
     placed.sort((a, b) => a.anchorX - b.anchorX);
-
-    // Deterministic 0px-collision pass: keep primary accent pill centered over its date,
-    // push left neighbor left and right neighbor right with >= 12 SVG units clear air.
-    const minGap = 12;
-    const accentIdx = placed.findIndex(p => p.accent);
-    if (accentIdx >= 0) {
-      for (let i = accentIdx - 1; i >= 0; i--) {
-        const rightEdgeLimit = placed[i + 1].pillX - minGap;
-        if (placed[i].pillX + placed[i].pillW > rightEdgeLimit) {
-          placed[i].pillX = Math.max(plotLeft + 2, rightEdgeLimit - placed[i].pillW);
-        }
-      }
-      for (let i = accentIdx + 1; i < placed.length; i++) {
-        const leftEdgeMin = placed[i - 1].pillX + placed[i - 1].pillW + minGap;
-        if (placed[i].pillX < leftEdgeMin) {
-          placed[i].pillX = Math.min(plotRight - placed[i].pillW - 2, leftEdgeMin);
-        }
-      }
-    }
-    // Forward pass clamp
-    for (let i = 1; i < placed.length; i++) {
-      const prevEnd = placed[i - 1].pillX + placed[i - 1].pillW + minGap;
-      if (placed[i].pillX < prevEnd) placed[i].pillX = prevEnd;
-    }
-    // Backward pass clamp against plotRight
-    for (let i = placed.length - 1; i >= 0; i--) {
-      const maxX = i === placed.length - 1
-        ? plotRight - placed[i].pillW - 2
-        : placed[i + 1].pillX - minGap - placed[i].pillW;
-      if (placed[i].pillX > maxX) placed[i].pillX = Math.max(plotLeft + 2, maxX);
-    }
-
     return placed;
   }
 
   function renderPolicyEventSvgLayer(months, geom, xAtFn) {
-    const items = resolvePolicyEvents(months, geom, xAtFn);
+    const items = resolveSubtleTicks(months, geom, xAtFn);
     if (!items.length) return "";
-    const { padL, topY, bandH } = geom;
-    const pillY = 4;
-    const pillH = 19;
-    const pillMidY = pillY + pillH / 2;
+    const { topY, bandH } = geom;
     const bandBottom = topY + bandH;
-    const railLabel = `<text class="cs-policy-rail-label" x="${padL - 8}" y="${(pillMidY + 3.5).toFixed(1)}" text-anchor="end">政策</text>`;
 
-    const pins = items.map(ev => {
+    const ticks = items.map((ev) => {
       const ax = ev.anchorX.toFixed(1);
-      const px = ev.pillX.toFixed(1);
-      const pw = ev.pillW.toFixed(1);
-      const textX = (ev.pillX + ev.pillW / 2).toFixed(1);
-      // Connect bottom of pill near anchorX (clamped inside pill width with 8px margin) down to (anchorX, topY)
-      const stemTopX = Math.max(ev.pillX + 10, Math.min(ev.pillX + ev.pillW - 10, ev.anchorX));
-      const needsElbow = Math.abs(stemTopX - ev.anchorX) > 1.5;
-      const connectorPath = needsElbow
-        ? `M ${stemTopX.toFixed(1)} ${(pillY + pillH).toFixed(1)} L ${stemTopX.toFixed(1)} ${(topY - 6).toFixed(1)} L ${ax} ${(topY - 2).toFixed(1)}`
-        : `M ${ax} ${(pillY + pillH).toFixed(1)} L ${ax} ${topY.toFixed(1)}`;
-      const cls = `cs-policy-pin${ev.accent ? " is-accent" : ""}`;
-      return `<g class="${cls}" data-cs-policy-pin="${esc(ev.id)}">
+      const cls = `cs-policy-tick${ev.accent ? " is-accent" : ""}`;
+      return `<g class="${cls}" data-cs-policy-tick="${esc(ev.id)}">
+        <title>${esc(ev.detail)}</title>
         <line class="cs-policy-guide-under" x1="${ax}" y1="${topY}" x2="${ax}" y2="${bandBottom}" pointer-events="none" />
-        <line class="cs-policy-guide" x1="${ax}" y1="${topY}" x2="${ax}" y2="${bandBottom}" pointer-events="none" />
-        <path class="cs-policy-stem" d="${connectorPath}" fill="none" pointer-events="none" />
-        <polygon class="cs-policy-diamond" points="${ax},${(topY - 3.6).toFixed(1)} ${(ev.anchorX + 3.6).toFixed(1)},${topY} ${ax},${(topY + 3.6).toFixed(1)} ${(ev.anchorX - 3.6).toFixed(1)},${topY}" pointer-events="none" />
-        <a class="cs-policy-link" href="${esc(ev.url)}" target="_blank" rel="noopener" data-cs-policy-event="${esc(ev.id)}" aria-label="${esc(ev.detail)}">
-          <title>${esc(ev.detail)}（点击查看官方原件）</title>
-          <rect class="cs-policy-pill-bg" x="${px}" y="${pillY}" width="${pw}" height="${pillH}" rx="3.5" />
-          <text class="cs-policy-pill-text" x="${textX}" y="${(pillMidY + 3.3).toFixed(1)}" text-anchor="middle">${esc(ev.shortLabel)}</text>
-        </a>
+        <line class="cs-policy-guide-subtle" x1="${ax}" y1="${topY}" x2="${ax}" y2="${bandBottom}" pointer-events="none" />
+        <circle class="cs-policy-dot-subtle" cx="${ax}" cy="${topY}" r="2.2" />
+        <text class="cs-policy-date-subtle" x="${ax}" y="${(topY - 6).toFixed(1)}" text-anchor="middle">${esc(ev.dateTag)}</text>
+        <rect x="${(ev.anchorX - 10).toFixed(1)}" y="${Math.max(0, topY - 16).toFixed(1)}" width="20" height="22" fill="transparent" />
       </g>`;
     }).join("");
 
-    return `<g class="cs-policy-layer" aria-label="美联储政策利率事件节点">${railLabel}${pins}</g>`;
+    return `<g class="cs-policy-layer" aria-label="宏观利率参考节点">${ticks}</g>`;
   }
 
-  function renderPolicyEventLegendBar(months) {
-    if (!Array.isArray(months) || !months.length) return "";
-    const monthSet = new Set(months);
-    const visible = FED_POLICY_EVENTS.filter(ev => monthSet.has(ev.month));
-    if (!visible.length) return "";
-    return `<div class="cs-policy-legend-bar" role="region" aria-label="美联储政策利率事件与官方原件">
-      <span class="cs-policy-legend-kicker" title="时间轴上方标示美联储政策基准利率节点，区别于上方二级市场 10Y 美债到期收益率">政策节点</span>
-      <div class="cs-policy-legend-chips">
-        ${visible.map(ev => `<a class="cs-policy-chip${ev.accent ? " is-accent" : ""}" href="${esc(ev.url)}" target="_blank" rel="noopener" data-cs-policy-event="${esc(ev.id)}" title="${esc(ev.detail)}">${esc(ev.legendLabel)} <span aria-hidden="true">↗</span></a>`).join("")}
-      </div>
-      <span class="cs-policy-legend-note" title="${esc(US10Y_TOOLTIP)}">注：上方 US10Y 为二级市场 10 年期美债收益率月末值</span>
-    </div>`;
+  // Quietly return empty string: no bottom policy strip and no defensive US10Y footnote
+  function renderPolicyEventLegendBar() {
+    return "";
   }
 
   globalThis.YINGSIGHT_CS_POLICY_EVENTS = Object.freeze({
@@ -15606,8 +16462,8 @@ function p0RoundFeeTerms(r){
 /* === END YINGSIGHT_CS_POLICY_EVENTS === */
 
 /* === BEGIN YINGSIGHT_FLOAT_MICRO_UI === */
-// Single-Deal 3-Ring + Dual-Track Blast-Out Anatomy, Deal Mandate Look-Through Spectrum,
-// and Fees 2D Distribution Quadrant + Empirical Aftermarket Validation Cockpit.
+// Single-Deal Offering Allocation & Concentration Breakdown, Cornerstone Mandate Composition,
+// and Fees 2D Bookbuilding × Cornerstone & Aftermarket Cockpit.
 // Self-contained IIFE exposing globalThis.YINGSIGHT_FLOAT_MICRO_UI (safe under Node VM tests).
 (() => {
   "use strict";
@@ -15699,20 +16555,23 @@ function p0RoundFeeTerms(r){
     resources_util_infra: { id: "resources_util_infra", label: "资源·公用与基建", short: "资源公用", color: "#787166" },
   };
 
-  const BLAST_SLICE_ORDER = [
-    "cornerstone",
-    "existingNonCs",
-    "connectedNonCs",
-    "otherTop25Intl",
-    "dispersedTail",
-  ];
+  const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤", "⑥"];
 
-  const BLAST_SLICE_STYLE = {
-    cornerstone: { num: "①", label: "基石禁售锁仓", subTag: "6–12M 禁售", color: "#b45309", soft: "#fef3c7" },
-    existingNonCs: { num: "②", label: "现有股东及紧密联系人获配", subTag: "Rule 10.04 · 非基石净额", color: "#7c4d6b", soft: "#f5edf3" },
-    connectedNonCs: { num: "③", label: "承销商关连客户获配", subTag: "附录 F1 · 非基石净额", color: "#a35b4b", soft: "#f9efec" },
-    otherTop25Intl: { num: "④", label: "其余前 25 大国配集中席位", subTag: "FINI Top 25 内无禁售", color: "#475569", soft: "#eef2f6" },
-    dispersedTail: { num: "⑤", label: "首日离散可交易余量", subTag: "国配第 26 名起 + 香港公开发售", color: "#0d7a5f", soft: "#e8f6f2", hkpoColor: "#33a384" },
+  const OFFER_SLICE_STYLE = {
+    cornerstone: { label: "基石配售（禁售）", short: "基石禁售", color: "#b45309", soft: "#fef3c7" },
+    csAddlIntl: { label: "基石投资人另获国配（无禁售）", short: "基石国配加仓", color: "#1d6f8a", soft: "#e9f5f9" },
+    existingNonCs: { label: "现有股东及联系人（无禁售）", short: "现有股东", color: "#7c4d6b", soft: "#f5edf3" },
+    connectedNonCs: { label: "承销商关连客户（无禁售）", short: "关连客户", color: "#9c5a4c", soft: "#f9efec" },
+    otherIntlUnlocked: { label: "其余国际配售无禁售机构盘", short: "其余国配", color: "#2d587a", soft: "#edf3f8" },
+    hkpo: { label: "香港公开发售", short: "公开发售", color: "#0d7a5f", soft: "#e8f6f2" },
+  };
+
+  const CONC_TIER_STYLE = {
+    rank1: { label: "第 1 名", short: "第1名", color: "#173049" },
+    rank2_5: { label: "第 2–5 名", short: "第2–5名", color: "#2a5276" },
+    rank6_10: { label: "第 6–10 名", short: "第6–10名", color: "#4b769b" },
+    rank11_25: { label: "第 11–25 名", short: "第11–25名", color: "#82a3be" },
+    rank26_plus: { label: "第 26 名起", short: "26名起", color: "#0d7a5f" },
   };
 
   const RING_CAP_PALETTE = {
@@ -15726,25 +16585,45 @@ function p0RoundFeeTerms(r){
     hkPublic: "#33a384",
   };
 
-  const QUAD_STAGE = { W: 660, H: 332, padL: 50, padR: 20, padT: 22, padB: 38 };
+  const QUAD_STAGE = { W: 660, H: 326, padL: 52, padR: 20, padT: 22, padB: 38 };
+
+  const COHORT_CLEAN_LABELS = {
+    global_industrial_ge30: "国际长线与战投 ≥30%",
+    domestic_inst_ge20: "内地公募与险资 ≥20%",
+    hedge_participated: "国际对冲与多策略 ≥15%",
+    policy_conduit_ge50: "国资·专户·单一载体 ≥50%",
+    confirmed_zero_cs: "无基石配售",
+    intl_sub_ge10: "国际配售 ≥10 倍",
+    intl_sub_2_10: "国际配售 2–10 倍",
+    intl_sub_lt2: "国际配售 <2 倍",
+    placees_gt200: "国配承配 >200 户",
+    placees_121_200: "国配承配 121–200 户",
+    placees_le120: "国配承配 ≤120 户",
+    hkpo_sub_ge100: "公开发售 ≥100 倍",
+    hkpo_sub_15_100: "公开发售 15–100 倍",
+    hkpo_sub_lt15: "公开发售 <15 倍",
+    top25_gt95: "国配前 25 名 >95%",
+    top25_85_95: "国配前 25 名 85%–95%",
+    top25_lt85: "国配前 25 名 <85%",
+  };
 
   // ── Internal Reactive UI State ──
   const uiState = {
     blastDenomByRound: new Map(), // roundId -> "offer" | "free" | "hkdm"
-    mandateScopeByRound: new Map(), // roundId -> "csPlusDisclosedIntl" | "csOnly"
+    mandateScopeByRound: new Map(), // roundId -> "csOnly" | "csPlusCsAddl"
     mandateViewByRound: new Map(), // roundId -> "groups" | "camps"
     mandateGroupFilterByRound: new Map(), // roundId -> "" | groupId
     mandateExpandedByRound: new Set(), // roundId
     feePanelMode: "curve", // "curve" | "quadrant"
-    quadX: "dispersedPct", // "dispersedPct" | "dispersedYi" | "exTop25Pct"
-    quadY: "globalPct", // "globalPct" | "policyPct"
+    quadX: "intlSub", // "intlSub" | "placees" | "hkpoSub"
+    quadY: "day1Ret", // "day1Ret" | "globalCsPct" | "policyCsPct"
     quadIncludeZeroCs: true,
     quadHighlightPillar: "",
-    quadHighlightCohort: "", // cohort key from Idea D
-    cohortSecondaryTab: "concentration", // "concentration" | "dispersedTail"
+    quadHighlightCohort: "",
+    cohortBookTab: "intlSub", // "intlSub" | "placees" | "hkpoSub"
     lastQuadPts: [],
-    lastFeePanelCtx: null, // { panel, all, activeRows, ctx }
-    lastDossierCtxByRound: new Map(), // roundId -> { capProfile, row, dossier, record }
+    lastFeePanelCtx: null,
+    lastDossierCtxByRound: new Map(),
     eventsBound: false,
   };
 
@@ -15821,21 +16700,43 @@ function p0RoundFeeTerms(r){
     return `${n.toFixed(dp)}%`;
   }
 
+  function fmtPctSmart(v) {
+    const n = num(v);
+    if (n === null) return "—";
+    if (n === 0) return "0%";
+    const abs = Math.abs(n);
+    if (abs < 0.01) return "<0.01%";
+    if (abs < 1) return `${n.toFixed(2)}%`;
+    return `${n.toFixed(1)}%`;
+  }
+
   function fmtHkdM(hkd, dp = 1) {
     const n = num(hkd);
     if (n === null) return "—";
     const m = n / 1e6;
-    if (m > 0 && m < 0.05) return "<0.1M";
+    if (m > 0 && m < 0.05) return `${(n / 1e4).toFixed(1)}万`;
     return `${m.toLocaleString("en-HK", { minimumFractionDigits: dp, maximumFractionDigits: dp })}M`;
   }
 
-  function fmtHkdCn(hkd) {
+  function fmtHkdSmart(hkd) {
     const n = num(hkd);
     if (n === null) return "—";
     if (n === 0) return "HK$0";
-    if (Math.abs(n) >= 1e8) return `HK$${(n / 1e8).toFixed(2)}亿`;
-    if (Math.abs(n) >= 1e6) return `HK$${(n / 1e6).toFixed(1)}M`;
-    if (Math.abs(n) >= 1e4) return `HK$${(n / 1e4).toFixed(1)}万`;
+    const abs = Math.abs(n);
+    const sign = n < 0 ? "−" : "";
+    if (abs >= 1e8) return `${sign}HK$${(abs / 1e8).toFixed(2)}亿`;
+    if (abs >= 1e6) return `${sign}HK$${(abs / 1e6).toFixed(1)}M`;
+    if (abs >= 1e4) return `${sign}HK$${(abs / 1e4).toFixed(1)}万`;
+    return `${sign}HK$${Math.round(abs).toLocaleString("en-HK")}`;
+  }
+
+  function fmtHkdTurnoverCompact(hkd) {
+    const n = num(hkd);
+    if (n === null) return "—";
+    if (n >= 1e9) return `HK$${(n / 1e8).toFixed(1)}亿`;
+    if (n >= 1e8) return `HK$${(n / 1e8).toFixed(2)}亿`;
+    if (n >= 1e6) return `HK$${(n / 1e6).toFixed(0)}M`;
+    if (n >= 1e4) return `HK$${(n / 1e4).toFixed(1)}万`;
     return `HK$${Math.round(n).toLocaleString("en-HK")}`;
   }
 
@@ -15848,36 +16749,31 @@ function p0RoundFeeTerms(r){
     return `US$${Math.round(n).toLocaleString("en-HK")}`;
   }
 
-  function fmtSharesCn(shares) {
+  // Sub-100k shares preserve 2 decimals (e.g. 19,500 -> 1.95万股; 780 -> 780 股)
+  function fmtSharesSmart(shares) {
     const n = num(shares);
     if (n === null) return "—";
     if (n === 0) return "0 股";
-    if (n >= 1e8) return `${(n / 1e8).toFixed(2)}亿股`;
-    if (n >= 1e4) return `${(n / 1e4).toLocaleString("en-HK", { maximumFractionDigits: 1 })}万股`;
-    return `${Math.round(n).toLocaleString("en-HK")} 股`;
+    const abs = Math.abs(n);
+    const sign = n < 0 ? "−" : "";
+    if (abs >= 1e8) return `${sign}${(abs / 1e8).toFixed(2)}亿股`;
+    if (abs >= 1e6) return `${sign}${(abs / 1e4).toLocaleString("en-HK", { maximumFractionDigits: 1 })}万股`;
+    if (abs >= 1e4) {
+      const w = abs / 1e4;
+      const formatted = abs < 1e5
+        ? w.toLocaleString("en-HK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : w.toLocaleString("en-HK", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      return `${sign}${formatted}万股`;
+    }
+    return `${sign}${Math.round(abs).toLocaleString("en-HK")} 股`;
   }
 
   function fmtMultiple(v) {
     const n = num(v);
     if (n === null) return "—";
     if (n >= 100) return `${Math.round(n).toLocaleString("en-HK")}倍`;
+    if (n >= 10) return `${n.toFixed(1)}倍`;
     return `${n.toFixed(2)}倍`;
-  }
-
-  function pageLink(baseUrl, page, label) {
-    if (!baseUrl || !/^https?:\/\//i.test(baseUrl)) return "";
-    const p = num(page);
-    const cleanBase = String(baseUrl).split("#")[0];
-    const href = p && p > 0 ? `${cleanBase}#page=${Math.round(p)}` : baseUrl;
-    const text = label || (p && p > 0 ? `原件 p.${Math.round(p)} ↗` : "原件 ↗");
-    return `<a class="ipo-micro-src-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
-  }
-
-  function sourceLinkFromUrl(url, fallbackLabel) {
-    if (!url || !/^https?:\/\//i.test(url)) return "";
-    const m = String(url).match(/#page=(\d+)/);
-    const lbl = m ? `${fallbackLabel || "原件"} p.${m[1]} ↗` : `${fallbackLabel || "原件"} ↗`;
-    return `<a class="ipo-micro-src-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(lbl)}</a>`;
   }
 
   function polar(cx, cy, r, deg) {
@@ -15909,20 +16805,6 @@ function p0RoundFeeTerms(r){
     return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
   }
 
-  const COHORT_CLEAN_LABELS = {
-    global_industrial_ge30: "国际长线与产业战投 ≥30%",
-    domestic_inst_ge20: "内地公募与险资 ≥20%",
-    hedge_participated: "国际对冲与多策略主导/参与",
-    policy_conduit_ge50: "国资平台·场外专户·单一载体 ≥50%",
-    confirmed_zero_cs: "未引入基石 (100% 市场化分销)",
-    top25_gt95: "国配 Top 25 集中度 >95%",
-    top25_85_95: "国配 Top 25 集中度 85%–95%",
-    top25_lt85: "国配 Top 25 集中度 <85%",
-    tail_lt15: "首日离散余量 <15%",
-    tail_15_35: "首日离散余量 15%–35%",
-    tail_gt35: "首日离散余量 >35%",
-  };
-
   function resolveCohortLabel(item) {
     if (!item) return "";
     return COHORT_CLEAN_LABELS[item.key] || String(item.label || "");
@@ -15934,8 +16816,15 @@ function p0RoundFeeTerms(r){
     return n > 0 ? "is-up" : "is-down";
   }
 
+  function hasCornerstones(deal) {
+    if (!deal || !deal.mandate) return false;
+    const csOnly = deal.mandate.csOnly || {};
+    return (num(csOnly.count) || 0) > 0 && (num(csOnly.totalHkd) || 0) > 0;
+  }
+
   // ══════════════════════════════════════════════════════════════════════════
-  // MODULE 1A: Left 3-Ring + Projection Cone + Right Dual-Track Blast-Out
+  // MODULE 1A: Single 3-Ring (only when #captable-float absent) + 6-Slice Global
+  //            Offering Breakdown + 5-Segment 100% Concentration Chart
   // ══════════════════════════════════════════════════════════════════════════
   function buildBlastRingSvg(deal, capProfile) {
     const codeSafe = esc(deal.code || "deal");
@@ -15950,85 +16839,20 @@ function p0RoundFeeTerms(r){
     const csShares = Math.min(totalOffer, Math.max(0, num(bo.slices?.cornerstone?.shares) || 0));
     const unlockedOffer = Math.max(0, totalOffer - csShares);
 
-    // Determine whether we have full post-IPO share count for 3-Ring vs 2-Ring Offering Fallback
-    const hasCapSlices = Boolean(
-      capProfile &&
-      Array.isArray(capProfile.shareholdingSlices) &&
-      capProfile.shareholdingSlices.length &&
-      num(capProfile.postShares) > 0
-    );
-    const postShares = hasCapSlices
+    const postShares = num(capProfile?.postShares) && num(capProfile.postShares) >= totalOffer
       ? num(capProfile.postShares)
       : (num(pr.postShares) && num(pr.postShares) >= totalOffer ? num(pr.postShares) : null);
 
     let ringMode = "post3";
-    let innerSlices = [];
     let pubPct = null;
     let freePct = null;
     let freeHkdM = null;
     let offerSweepDeg = 36;
-    let offerStartDeg = 72;
-    let offerEndDeg = 108;
     let midPaths = "";
     let outerPaths = "";
     let innerPaths = "";
 
-    if (hasCapSlices && postShares > 0) {
-      // Exact 6-slice pre-IPO + offering structure rotated so Global Offering sits dead-center at 90 deg (3 o'clock)
-      const rawSlices = capProfile.shareholdingSlices.map(s => ({
-        key: s.key,
-        label: s.label,
-        shares: Math.max(0, num(s.shares) || 0),
-        isPublic: Boolean(s.isPublic),
-        isFreeFloat: Boolean(s.isFreeFloat),
-        isOffer: s.key === "cornerstone" || s.key === "intlExCornerstone" || s.key === "hkPublic",
-        color: RING_CAP_PALETTE[s.key] || "#64748b",
-      }));
-      const sumAll = rawSlices.reduce((a, b) => a + b.shares, 0) || postShares;
-      const offerSum = rawSlices.filter(s => s.isOffer).reduce((a, b) => a + b.shares, 0);
-      offerSweepDeg = Math.max(8, Math.min(320, (offerSum / sumAll) * 360));
-      offerStartDeg = 90 - offerSweepDeg / 2;
-      offerEndDeg = 90 + offerSweepDeg / 2;
-
-      let cursor = offerEndDeg;
-      const nonOffer = rawSlices.filter(s => !s.isOffer);
-      const offerOnly = rawSlices.filter(s => s.isOffer);
-      const ordered = [...nonOffer, ...offerOnly];
-      const geom = ordered.map(s => {
-        const pct = (s.shares / sumAll) * 100;
-        const sweep = (s.shares / sumAll) * 360;
-        const start = cursor;
-        const end = cursor + sweep;
-        cursor = end;
-        return { ...s, pct, start, end };
-      });
-
-      innerPaths = geom.filter(s => s.shares > 0).map(s => {
-        const gap = (s.end - s.start) > 2.4 ? 0.5 : 0.08;
-        return `<path class="ipo-micro-ring-arc" d="${donutArc(cx, cy, 48, 68, s.start + gap / 2, s.end - gap / 2)}" fill="${s.color}"><title>${esc(s.label)}：${fmtSharesCn(s.shares)}（${s.pct.toFixed(2)}%）</title></path>`;
-      }).join("");
-
-      const nonPub = geom.filter(s => !s.isPublic && s.shares > 0);
-      const pub = geom.filter(s => s.isPublic && s.shares > 0);
-      const lockedPub = geom.filter(s => s.isPublic && !s.isFreeFloat && s.shares > 0);
-      const freeG = geom.filter(s => s.isFreeFloat && s.shares > 0);
-
-      pubPct = num(capProfile.floatSummary?.publicPct) ?? num(fl.officialPublicPct) ?? (sumAll > 0 ? (pub.reduce((a, b) => a + b.shares, 0) / sumAll) * 100 : null);
-      freePct = num(capProfile.floatSummary?.freePct) ?? num(fl.day1FreeFloatPct) ?? (sumAll > 0 ? (freeG.reduce((a, b) => a + b.shares, 0) / sumAll) * 100 : null);
-      freeHkdM = num(capProfile.floatSummary?.freeHkdM) ?? (num(fl.day1FreeFloatHkd) !== null ? num(fl.day1FreeFloatHkd) / 1e6 : null);
-
-      midPaths = [
-        nonPub.length ? `<path d="${donutArc(cx, cy, 73, 84, nonPub[0].start + 0.25, nonPub[nonPub.length - 1].end - 0.25)}" fill="#cbd5e1" opacity="0.65"><title>非公众持股：${(100 - (pubPct || 0)).toFixed(2)}%</title></path>` : "",
-        pub.length ? `<path d="${donutArc(cx, cy, 73, 84, pub[0].start + 0.25, pub[pub.length - 1].end - 0.25)}" fill="#1e40af"><title>港交所公众持股 (LR 8.08)：${fmtPct(pubPct, 2)}</title></path>` : "",
-      ].join("");
-
-      outerPaths = [
-        nonPub.length ? `<path d="${donutArc(cx, cy, 89, 100, nonPub[0].start + 0.25, nonPub[nonPub.length - 1].end - 0.25)}" fill="#f1f5f9"></path>` : "",
-        lockedPub.length ? `<path d="${donutArc(cx, cy, 89, 100, lockedPub[0].start + 0.25, lockedPub[lockedPub.length - 1].end - 0.25)}" fill="url(#${patId})" stroke="#d97706" stroke-width="0.5"><title>受禁售限制公众股（Pre-IPO / 基石）</title></path>` : "",
-        freeG.length ? `<path d="${donutArc(cx, cy, 89, 100, freeG[0].start + 0.25, freeG[freeG.length - 1].end - 0.25)}" fill="#10b981"><title>首日无禁售流通 (LR 8.08A)：${fmtPct(freePct, 2)}</title></path>` : "",
-      ].join("");
-    } else if (postShares && postShares > totalOffer && totalOffer > 0) {
-      // Standard 3-Ring Post-IPO Share & Float SVG for all ~118 listed deals
+    if (postShares && postShares > totalOffer && totalOffer > 0) {
       const preShares = Math.max(0, postShares - totalOffer);
       const offPubShares = num(fl.officialPublicShares);
       const offPubPct = num(fl.officialPublicPct);
@@ -16040,15 +16864,14 @@ function p0RoundFeeTerms(r){
       const preIpoPubShares = estPubShares !== null ? Math.max(0, preShares - nonPubShares) : 0;
 
       const rawSlices = [
-        { key: "nonPublic", label: "存量非公众股（控股/关连/未流通）", shares: nonPubShares, isPublic: false, isFreeFloat: false, isOffer: false, color: "#334155" },
-        { key: "preIpoPublic", label: "存量公众股（上市前禁售）", shares: preIpoPubShares, isPublic: true, isFreeFloat: false, isOffer: false, color: "#2d587a" },
-        { key: "cornerstone", label: "全球发售 · 基石禁售锁仓", shares: csShares, isPublic: true, isFreeFloat: false, isOffer: true, color: "#b45309" },
-        { key: "offerUnlocked", label: "全球发售 · 首日无禁售新股", shares: unlockedOffer, isPublic: true, isFreeFloat: true, isOffer: true, color: "#0d7a5f" },
+        { key: "nonPublic", label: "存量非公众股", shares: nonPubShares, isPublic: false, isFreeFloat: false, isOffer: false, color: RING_CAP_PALETTE.nonPublic },
+        { key: "preIpoPublic", label: "存量公众股（禁售）", shares: preIpoPubShares, isPublic: true, isFreeFloat: false, isOffer: false, color: RING_CAP_PALETTE.preIpoPublic },
+        { key: "cornerstone", label: "基石配售（禁售）", shares: csShares, isPublic: true, isFreeFloat: false, isOffer: true, color: RING_CAP_PALETTE.cornerstone },
+        { key: "offerUnlocked", label: "全球发售首日无禁售", shares: unlockedOffer, isPublic: true, isFreeFloat: true, isOffer: true, color: RING_CAP_PALETTE.offerUnlocked },
       ];
       const sumAll = rawSlices.reduce((a, b) => a + b.shares, 0) || postShares;
       offerSweepDeg = Math.max(8, Math.min(320, (totalOffer / sumAll) * 360));
-      offerStartDeg = 90 - offerSweepDeg / 2;
-      offerEndDeg = 90 + offerSweepDeg / 2;
+      const offerEndDeg = 90 + offerSweepDeg / 2;
 
       let cursor = offerEndDeg;
       const geom = rawSlices.map(s => {
@@ -16062,7 +16885,7 @@ function p0RoundFeeTerms(r){
 
       innerPaths = geom.filter(s => s.shares > 0).map(s => {
         const gap = (s.end - s.start) > 2.4 ? 0.5 : 0.08;
-        return `<path class="ipo-micro-ring-arc" d="${donutArc(cx, cy, 48, 68, s.start + gap / 2, s.end - gap / 2)}" fill="${s.color}"><title>${esc(s.label)}：${fmtSharesCn(s.shares)}（${s.pct.toFixed(2)}%）</title></path>`;
+        return `<path class="ipo-micro-ring-arc" d="${donutArc(cx, cy, 48, 68, s.start + gap / 2, s.end - gap / 2)}" fill="${s.color}"><title>${esc(s.label)}：${fmtSharesSmart(s.shares)}（${s.pct.toFixed(2)}%）</title></path>`;
       }).join("");
 
       const nonPub = geom.filter(s => !s.isPublic && s.shares > 0);
@@ -16078,42 +16901,36 @@ function p0RoundFeeTerms(r){
 
       midPaths = [
         nonPub.length ? `<path d="${donutArc(cx, cy, 73, 84, nonPub[0].start + 0.25, nonPub[nonPub.length - 1].end - 0.25)}" fill="#cbd5e1" opacity="0.65"><title>${estPubShares !== null ? "非公众持股" : "存量非发售股份"}</title></path>` : "",
-        pub.length ? `<path d="${donutArc(cx, cy, 73, 84, pub[0].start + 0.25, pub[pub.length - 1].end - 0.25)}" fill="${estPubShares !== null ? "#1e40af" : "#3b6998"}"><title>${estPubShares !== null ? `港交所公众持股 (LR 8.08)：${fmtPct(pubPct, 2)}` : `全球发售占总股本：${((totalOffer / postShares) * 100).toFixed(2)}%`}</title></path>` : "",
+        pub.length ? `<path d="${donutArc(cx, cy, 73, 84, pub[0].start + 0.25, pub[pub.length - 1].end - 0.25)}" fill="${estPubShares !== null ? "#1e40af" : "#3b6998"}"><title>${estPubShares !== null ? `LR 8.08 公众持股：${fmtPct(pubPct, 2)}` : `全球发售占总股本：${((totalOffer / postShares) * 100).toFixed(2)}%`}</title></path>` : "",
       ].join("");
 
       outerPaths = [
         nonPub.length ? `<path d="${donutArc(cx, cy, 89, 100, nonPub[0].start + 0.25, nonPub[nonPub.length - 1].end - 0.25)}" fill="#f1f5f9"></path>` : "",
-        lockedPub.length ? `<path d="${donutArc(cx, cy, 89, 100, lockedPub[0].start + 0.25, lockedPub[lockedPub.length - 1].end - 0.25)}" fill="url(#${patId})" stroke="#d97706" stroke-width="0.5"><title>禁售公众股（含基石禁售）</title></path>` : "",
-        freeG.length ? `<path d="${donutArc(cx, cy, 89, 100, freeG[0].start + 0.25, freeG[freeG.length - 1].end - 0.25)}" fill="#10b981"><title>首日无禁售流通：${fmtPct(freePct, 2)}</title></path>` : "",
+        lockedPub.length ? `<path d="${donutArc(cx, cy, 89, 100, lockedPub[0].start + 0.25, lockedPub[lockedPub.length - 1].end - 0.25)}" fill="url(#${patId})" stroke="#d97706" stroke-width="0.5"><title>受禁售限制之公众股（存量 / 基石）</title></path>` : "",
+        freeG.length ? `<path d="${donutArc(cx, cy, 89, 100, freeG[0].start + 0.25, freeG[freeG.length - 1].end - 0.25)}" fill="#10b981"><title>LR 8.08A 首日无禁售流通：${fmtPct(freePct, 2)}</title></path>` : "",
       ].join("");
     } else {
-      // Honest 2-Ring Global Offering Donut when postShares is unavailable
       ringMode = "offer2";
-      const hkpoShares = Math.max(0, num(deal.hkpo?.finalShares) || num(bo.slices?.dispersedTail?.hkpoShares) || 0);
+      const hkpoShares = Math.max(0, num(bo.slices?.dispersedTail?.hkpoShares) || num(deal.hkpo?.finalShares) || 0);
       const intlShares = Math.max(0, totalOffer - hkpoShares);
       const denom = Math.max(1, totalOffer);
       offerSweepDeg = 120;
-      offerStartDeg = 30;
-      offerEndDeg = 150;
 
       const csSweep = (csShares / denom) * 360;
-      const freeSweep = 360 - csSweep;
       const intlSweep = (intlShares / denom) * 360;
-      const hkpoSweep = 360 - intlSweep;
 
       innerPaths = [
-        intlShares > 0 ? `<path d="${donutArc(cx, cy, 50, 72, 0, intlSweep - 0.4)}" fill="#2d587a"><title>国际配售：${fmtSharesCn(intlShares)}（${(intlShares / denom * 100).toFixed(1)}%）</title></path>` : "",
-        hkpoShares > 0 ? `<path d="${donutArc(cx, cy, 50, 72, intlSweep + 0.4, 360)}" fill="#33a384"><title>香港公开发售：${fmtSharesCn(hkpoShares)}（${(hkpoShares / denom * 100).toFixed(1)}%）</title></path>` : "",
+        intlShares > 0 ? `<path d="${donutArc(cx, cy, 50, 72, 0, intlSweep - 0.4)}" fill="#2d587a"><title>国际配售：${fmtSharesSmart(intlShares)}（${(intlShares / denom * 100).toFixed(1)}%）</title></path>` : "",
+        hkpoShares > 0 ? `<path d="${donutArc(cx, cy, 50, 72, intlSweep + 0.4, 360)}" fill="#0d7a5f"><title>香港公开发售：${fmtSharesSmart(hkpoShares)}（${(hkpoShares / denom * 100).toFixed(1)}%）</title></path>` : "",
       ].join("");
       outerPaths = [
-        csShares > 0 ? `<path d="${donutArc(cx, cy, 78, 98, 0, csSweep - 0.4)}" fill="url(#${patId})" stroke="#d97706" stroke-width="0.6"><title>基石禁售锁仓：${fmtSharesCn(csShares)}（${(csShares / denom * 100).toFixed(1)}%）</title></path>` : "",
-        unlockedOffer > 0 ? `<path d="${donutArc(cx, cy, 78, 98, csSweep + (csShares > 0 ? 0.4 : 0), 360)}" fill="#10b981"><title>首日无禁售新股：${fmtSharesCn(unlockedOffer)}（${(unlockedOffer / denom * 100).toFixed(1)}%）</title></path>` : "",
+        csShares > 0 ? `<path d="${donutArc(cx, cy, 78, 98, 0, csSweep - 0.4)}" fill="url(#${patId})" stroke="#d97706" stroke-width="0.6"><title>基石配售（禁售）：${fmtSharesSmart(csShares)}（${(csShares / denom * 100).toFixed(1)}%）</title></path>` : "",
+        unlockedOffer > 0 ? `<path d="${donutArc(cx, cy, 78, 98, csSweep + (csShares > 0 ? 0.4 : 0), 360)}" fill="#10b981"><title>首日无禁售新股：${fmtSharesSmart(unlockedOffer)}（${(unlockedOffer / denom * 100).toFixed(1)}%）</title></path>` : "",
       ].join("");
       freePct = (unlockedOffer / denom) * 100;
       freeHkdM = num(fl.offerUnlockedHkd) !== null ? num(fl.offerUnlockedHkd) / 1e6 : (num(bo.offerPriceHkd) ? (unlockedOffer * num(bo.offerPriceHkd)) / 1e6 : null);
     }
 
-    // Visual callout bracket + dashed projection trapezoid shooting seamlessly to right edge (x = 274)
     const visualSpan = Math.max(28, Math.min(132, offerSweepDeg));
     const bStart = 90 - visualSpan / 2;
     const bEnd = 90 + visualSpan / 2;
@@ -16128,7 +16945,7 @@ function p0RoundFeeTerms(r){
 
     const offerOfPostPct = postShares && totalOffer ? (totalOffer / postShares) * 100 : null;
     const centerTopLabel = ringMode === "offer2"
-      ? "全球发售占比"
+      ? "全球发售"
       : (pubPct !== null ? "公众持股 8.08" : "发售占总股本");
     const centerMainVal = ringMode === "offer2"
       ? "100%"
@@ -16136,41 +16953,40 @@ function p0RoundFeeTerms(r){
     const centerSub1 = ringMode === "offer2"
       ? `无禁售 ${fmtPct(freePct, 1)}`
       : (freePct !== null ? `首日流通 ${freePct.toFixed(2)}%` : "首日流通 —");
-    const centerSub2 = freeHkdM !== null ? `HK$${fmtNum(freeHkdM, 0)}M` : (num(pr.totalAllocatedGrossHkd) ? `发售 ${fmtHkdM(pr.totalAllocatedGrossHkd, 0)}` : "");
+    const centerSub2 = freeHkdM !== null ? `HK$${fmtNum(freeHkdM, 0)}M` : (num(pr.totalAllocatedGrossHkd) ? fmtHkdSmart(pr.totalAllocatedGrossHkd) : "");
 
     const keyHtml = ringMode === "offer2"
       ? `<div class="ipo-blast-ring-key">
-          <span><i style="background:#2d587a"></i><b>内环</b> 国配 vs 香港公开发售</span>
-          <span><i style="background:#f59e0b"></i><b>外环斜纹</b> 基石禁售锁仓</span>
+          <span><i style="background:#2d587a"></i><b>内环</b> 国际配售 vs 香港公开发售</span>
+          <span><i style="background:#f59e0b"></i><b>外环斜纹</b> 基石配售（禁售）</span>
           <span><i style="background:#10b981"></i><b>外环实心</b> 首日无禁售新股</span>
         </div>`
       : `<div class="ipo-blast-ring-key">
-          <span><i style="background:#334155"></i><b>内环</b> 存量股份 vs 全球发售 (${offerOfPostPct !== null ? `${offerOfPostPct.toFixed(1)}%` : "—"})</span>
-          <span><i style="background:#1e40af"></i><b>中环</b> ${pubPct !== null ? `LR 8.08 公众持股 (${pubPct.toFixed(1)}%)` : "非发售股 vs 全球发售"}</span>
-          <span><i style="background:#10b981"></i><b>外环</b> 禁售公众股 vs 首日无禁售流通</span>
+          <span><i style="background:#334155"></i><b>内环</b> 股本身份（全球发售 ${offerOfPostPct !== null ? `${offerOfPostPct.toFixed(1)}%` : "—"}）</span>
+          <span><i style="background:#1e40af"></i><b>中环</b> ${pubPct !== null ? `LR 8.08 公众持股 (${pubPct.toFixed(1)}%)` : "存量与发售结构"}</span>
+          <span><i style="background:#10b981"></i><b>外环</b> LR 8.08A 首日无禁售流通 (${freePct !== null ? `${freePct.toFixed(2)}%` : "—"})</span>
         </div>`;
 
     return {
-      svgHtml: `<svg class="ipo-blast-ring-svg" viewBox="0 0 276 248" role="img" aria-label="${esc(deal.issuer)} 发行股本三环及全球发售展开示意图">
+      svgHtml: `<svg class="ipo-blast-ring-svg" viewBox="0 0 276 248" role="img" aria-label="${esc(deal.issuer)} 发行后股本构成与流通口径三环图">
         <defs>
           <pattern id="${patId}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" fill="#fef3c7"></rect>
             <line x1="0" y1="0" x2="0" y2="6" stroke="#d97706" stroke-width="1.8"></line>
           </pattern>
           <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#0f3d5e" stop-opacity="0.11"></stop>
-            <stop offset="100%" stop-color="#0f3d5e" stop-opacity="0.025"></stop>
+            <stop offset="0%" stop-color="#0f3d5e" stop-opacity="0.10"></stop>
+            <stop offset="100%" stop-color="#0f3d5e" stop-opacity="0.02"></stop>
           </linearGradient>
         </defs>
         <g class="ipo-blast-cone-g" aria-hidden="true">
           <polygon points="${conePoly}" fill="url(#${gradId})"></polygon>
-          <path d="${bracketArc}" fill="none" stroke="#0f3d5e" stroke-width="1.6" stroke-linecap="round"></path>
-          <line x1="${bx1.toFixed(1)}" y1="${by1.toFixed(1)}" x2="${coneRightX}" y2="${coneTopY}" stroke="#0f3d5e" stroke-opacity="0.45" stroke-width="1.15" stroke-dasharray="3 3"></line>
-          <line x1="${bx2.toFixed(1)}" y1="${by2.toFixed(1)}" x2="${coneRightX}" y2="${coneBotY}" stroke="#0f3d5e" stroke-opacity="0.45" stroke-width="1.15" stroke-dasharray="3 3"></line>
-          <circle cx="${bx1.toFixed(1)}" cy="${by1.toFixed(1)}" r="2.5" fill="#0f3d5e"></circle>
-          <circle cx="${bx2.toFixed(1)}" cy="${by2.toFixed(1)}" r="2.5" fill="#0f3d5e"></circle>
-          <text x="245" y="121" text-anchor="middle" font-size="9" font-weight="650" fill="#0f3d5e">全球发售</text>
-          <text x="245" y="133" text-anchor="middle" font-size="8.5" font-weight="600" fill="#5b6673">100% 展开 ▸</text>
+          <path d="${bracketArc}" fill="none" stroke="#0f3d5e" stroke-width="1.5" stroke-linecap="round"></path>
+          <line x1="${bx1.toFixed(1)}" y1="${by1.toFixed(1)}" x2="${coneRightX}" y2="${coneTopY}" stroke="#0f3d5e" stroke-opacity="0.42" stroke-width="1.1" stroke-dasharray="3 3"></line>
+          <line x1="${bx2.toFixed(1)}" y1="${by2.toFixed(1)}" x2="${coneRightX}" y2="${coneBotY}" stroke="#0f3d5e" stroke-opacity="0.42" stroke-width="1.1" stroke-dasharray="3 3"></line>
+          <circle cx="${bx1.toFixed(1)}" cy="${by1.toFixed(1)}" r="2.2" fill="#0f3d5e"></circle>
+          <circle cx="${bx2.toFixed(1)}" cy="${by2.toFixed(1)}" r="2.2" fill="#0f3d5e"></circle>
+          <text x="245" y="126" text-anchor="middle" font-size="9" font-weight="650" fill="#0f3d5e">全球发售 ▸</text>
         </g>
         <g class="ipo-blast-ring-core-g">
           ${outerPaths}
@@ -16188,29 +17004,106 @@ function p0RoundFeeTerms(r){
     };
   }
 
-  function renderCornerstoneGroupSubBar(deal) {
-    const csOnly = deal.mandate?.csOnly;
-    if (!csOnly || !(num(csOnly.totalHkd) > 0)) return "";
-    const parts = GROUP_ORDER.map(gid => {
-      const pct = num(csOnly.byGroupPct?.[gid]) || 0;
-      if (pct <= 0.05) return "";
-      const g = GROUP_META[gid];
-      return `<i style="width:${pct.toFixed(2)}%;background:${g.color}" title="${esc(g.label)}：${pct.toFixed(1)}%"></i>`;
-    }).filter(Boolean).join("");
-    return parts ? `<span class="ipo-wf-cs-subbar" aria-hidden="true">${parts}</span>` : "";
+  function buildCleanOfferSlices(deal) {
+    const bo = deal.blastOut || {};
+    const raw = bo.slices || {};
+    const price = num(bo.offerPriceHkd) || num(deal.pricing?.offerPriceHkd) || 0;
+
+    const csShares = Math.max(0, num(raw.cornerstone?.shares) || 0);
+    const csHkd = num(raw.cornerstone?.hkd) ?? csShares * price;
+
+    const csAddlShares = Math.max(0, num(raw.csAddlIntl?.shares) || 0);
+    const csAddlHkd = num(raw.csAddlIntl?.hkd) ?? csAddlShares * price;
+
+    const exShares = Math.max(0, num(raw.existingNonCs?.shares) || 0);
+    const exHkd = num(raw.existingNonCs?.hkd) ?? exShares * price;
+
+    const connShares = Math.max(0, num(raw.connectedNonCs?.shares) || 0);
+    const connHkd = num(raw.connectedNonCs?.hkd) ?? connShares * price;
+
+    const otherTop25Shares = Math.max(0, num(raw.otherTop25Intl?.shares) || 0);
+    const intlTailShares = Math.max(0, num(raw.dispersedTail?.intlTailShares) || 0);
+    const otherIntlShares = otherTop25Shares + intlTailShares;
+    const otherIntlHkd = (num(raw.otherTop25Intl?.hkd) ?? otherTop25Shares * price) +
+      (num(raw.dispersedTail?.intlTailHkd) ?? intlTailShares * price);
+
+    const hkpoShares = Math.max(0, num(raw.dispersedTail?.hkpoShares) ?? num(deal.hkpo?.finalShares) ?? 0);
+    const hkpoHkd = num(raw.dispersedTail?.hkpoHkd) ?? hkpoShares * price;
+
+    const allSlices = [
+      {
+        key: "cornerstone",
+        shares: csShares,
+        hkd: csHkd,
+        optional: false,
+        locked: true,
+        rawSlice: raw.cornerstone || {},
+      },
+      {
+        key: "csAddlIntl",
+        shares: csAddlShares,
+        hkd: csAddlHkd,
+        optional: true,
+        locked: false,
+        rawSlice: raw.csAddlIntl || {},
+      },
+      {
+        key: "existingNonCs",
+        shares: exShares,
+        hkd: exHkd,
+        optional: true,
+        locked: false,
+        rawSlice: raw.existingNonCs || {},
+      },
+      {
+        key: "connectedNonCs",
+        shares: connShares,
+        hkd: connHkd,
+        optional: true,
+        locked: false,
+        rawSlice: raw.connectedNonCs || {},
+      },
+      {
+        key: "otherIntlUnlocked",
+        shares: otherIntlShares,
+        hkd: otherIntlHkd,
+        optional: false,
+        locked: false,
+        otherTop25Shares,
+        intlTailShares,
+        rawSlice: raw.otherTop25Intl || {},
+      },
+      {
+        key: "hkpo",
+        shares: hkpoShares,
+        hkd: hkpoHkd,
+        optional: false,
+        locked: false,
+        poolAShares: num(raw.dispersedTail?.hkpoPoolAShares) ?? num(deal.hkpo?.poolAShares),
+        poolBShares: num(raw.dispersedTail?.hkpoPoolBShares) ?? num(deal.hkpo?.poolBShares),
+        poolAApps: num(deal.hkpo?.poolAApps),
+        poolBApps: num(deal.hkpo?.poolBApps),
+        rawSlice: raw.dispersedTail || {},
+      },
+    ];
+
+    // Omit zero-share optional slices (csAddlIntl / existingNonCs / connectedNonCs) so the table stays clean
+    const visible = allSlices.filter(s => !s.optional || s.shares > 0);
+    return visible.map((s, idx) => ({
+      ...s,
+      numLabel: CIRCLED_NUMS[idx] || `${idx + 1}`,
+      style: OFFER_SLICE_STYLE[s.key],
+    }));
   }
 
-  function renderSliceSubDetails(sliceKey, slice, deal) {
-    const allotUrl = deal.allotmentUrl || "";
-    if (sliceKey === "cornerstone") {
-      if ((num(slice.shares) || 0) <= 0) {
-        return deal.deductions?.cornerstoneStatus === "confirmed_zero"
-          ? `<div class="ipo-blast-row-sub">配发结果确认未引入基石投资者（100% 市场化分销）</div>`
-          : `<div class="ipo-blast-row-sub">无基石获配股数</div>`;
+  function renderOfferSliceSubDetail(sl, deal) {
+    if (sl.key === "cornerstone") {
+      if (sl.shares <= 0) {
+        return `<div class="ipo-blast-row-sub">未设基石配售（100% 市场化分销）</div>`;
       }
       const csOnly = deal.mandate?.csOnly;
-      const count = deal.deductions?.cornerstones?.length || csOnly?.count || 0;
-      const pills = csOnly && num(csOnly.totalHkd) > 0
+      const count = deal.deductions?.cornerstones?.length || num(csOnly?.count) || 0;
+      const pills = csOnly && (num(csOnly.totalHkd) || 0) > 0
         ? GROUP_ORDER.map(gid => {
             const p = num(csOnly.byGroupPct?.[gid]) || 0;
             if (p < 0.1) return "";
@@ -16221,189 +17114,174 @@ function p0RoundFeeTerms(r){
       return `<div class="ipo-blast-row-sub">${count ? `<span>${count} 席基石</span>` : ""}${pills}</div>`;
     }
 
-    if (sliceKey === "existingNonCs") {
-      const items = (deal.deductions?.existingShareholderPlacees || []).filter(x => !x.alsoCornerstone && (num(x.shares) || 0) > 0);
-      if ((num(slice.shares) || 0) <= 0) {
-        return `<div class="ipo-blast-row-sub">未披露额外 Rule 10.04 现有股东非基石获配</div>`;
-      }
+    if (sl.key === "csAddlIntl") {
+      const items = (sl.rawSlice?.items || []).filter(x => (num(x.shares) || 0) > 0);
+      const badge = `<span class="ipo-micro-tag is-cs-addl-pill">首日无禁售 · 基石同主体加仓</span>`;
+      const top = items.slice(0, 3).map(it =>
+        `<span class="ipo-micro-item-chip">${esc(it.name)} <em>${fmtSharesSmart(it.shares)}</em></span>`
+      ).join("");
+      const extra = items.length > 3 ? `<span class="ipo-micro-item-more">等 ${items.length} 席</span>` : "";
+      return `<div class="ipo-blast-row-sub">${badge}${top}${extra}</div>`;
+    }
+
+    if (sl.key === "existingNonCs") {
+      const items = (sl.rawSlice?.items || deal.deductions?.existingShareholderPlacees || [])
+        .filter(x => !x.alsoCornerstone && (num(x.shares) || 0) > 0);
       if (!items.length) {
-        return `<div class="ipo-blast-row-sub">上市规则 10.04 / 附录 F1 第 1C(2) 段豁免获配（已剔除基石重合）</div>`;
+        return `<div class="ipo-blast-row-sub">上市规则 10.04 豁免获配（不含基石部分）</div>`;
       }
-      const top = items.slice(0, 3).map(it => {
-        const src = it.source ? sourceLinkFromUrl(it.source, "") : pageLink(allotUrl, it.page, `p.${it.page}`);
-        return `<span class="ipo-micro-item-chip">${esc(it.name)} <em>${fmtSharesCn(it.shares)}</em> ${src}</span>`;
-      }).join("");
+      const top = items.slice(0, 3).map(it =>
+        `<span class="ipo-micro-item-chip">${esc(it.name)} <em>${fmtSharesSmart(it.shares)}</em></span>`
+      ).join("");
       const extra = items.length > 3 ? `<span class="ipo-micro-item-more">等 ${items.length} 名</span>` : "";
       return `<div class="ipo-blast-row-sub">${top}${extra}</div>`;
     }
 
-    if (sliceKey === "connectedNonCs") {
-      if ((num(slice.shares) || 0) <= 0) {
-        return `<div class="ipo-blast-row-sub">未披露附录 F1 第 1C(1) 段承销商关连客户非基石获配</div>`;
-      }
-      const disc = num(slice.discretionaryShares) || 0;
-      const nonDisc = num(slice.nonDiscretionaryShares) || 0;
+    if (sl.key === "connectedNonCs") {
+      const disc = num(sl.rawSlice?.discretionaryShares) || 0;
+      const nonDisc = num(sl.rawSlice?.nonDiscretionaryShares) || 0;
       const splitTags = [];
-      if (disc > 0) splitTags.push(`<span class="ipo-micro-tag is-disc">全权委托酌情 ${fmtSharesCn(disc)}</span>`);
-      if (nonDisc > 0) splitTags.push(`<span class="ipo-micro-tag is-nondisc">非酌情 / 场外互换专户 ${fmtSharesCn(nonDisc)}</span>`);
-      const items = (slice.items || deal.deductions?.connectedClientPlacees || []).filter(x => !x.alsoCornerstone && (num(x.shares) || 0) > 0);
-      const top = items.slice(0, 2).map(it => {
-        const src = it.source ? sourceLinkFromUrl(it.source, "") : pageLink(allotUrl, it.page, `p.${it.page}`);
-        return `<span class="ipo-micro-item-chip">${esc(it.name)} <em>${fmtSharesCn(it.shares)}</em> ${src}</span>`;
-      }).join("");
+      if (disc > 0) splitTags.push(`<span class="ipo-micro-tag is-disc">全权委托酌情 ${fmtSharesSmart(disc)}</span>`);
+      if (nonDisc > 0) splitTags.push(`<span class="ipo-micro-tag is-nondisc">非酌情 / 场外互换专户 ${fmtSharesSmart(nonDisc)}</span>`);
+      const items = (sl.rawSlice?.items || deal.deductions?.connectedClientPlacees || [])
+        .filter(x => !x.alsoCornerstone && (num(x.shares) || 0) > 0);
+      const top = items.slice(0, 2).map(it =>
+        `<span class="ipo-micro-item-chip">${esc(it.name)} <em>${fmtSharesSmart(it.shares)}</em></span>`
+      ).join("");
       const extra = items.length > 2 ? `<span class="ipo-micro-item-more">等 ${items.length} 笔</span>` : "";
       return `<div class="ipo-blast-row-sub">${splitTags.join("")}${top}${extra}</div>`;
     }
 
-    if (sliceKey === "otherTop25Intl") {
-      const sh = num(slice.shares) || 0;
-      if (sh <= 0) {
-        return deal.concentration?.top25
-          ? `<div class="ipo-blast-row-sub">前 25 大国配席位已由基石及关连获配覆盖，无额外非基石集中增量</div>`
-          : `<div class="ipo-blast-row-sub">FINI 前 25 大集中度明细核入后自动拆出该增量</div>`;
-      }
-      const csRel = num(slice.csAndRelInsideTop25Shares);
-      return `<div class="ipo-blast-row-sub">由 FINI 国配 Top 25 股数扣减落入前 25 之基石及关连方${csRel !== null && csRel > 0 ? `（扣除 ${fmtSharesCn(csRel)}）` : ""}后净增量</div>`;
+    if (sl.key === "otherIntlUnlocked") {
+      const top25Part = sl.otherTop25Shares || 0;
+      const tailPart = sl.intlTailShares || 0;
+      const parts = [];
+      if (top25Part > 0) parts.push(`前 25 名内其余席位 ${fmtSharesSmart(top25Part)}`);
+      if (tailPart > 0) parts.push(`第 26 名起 ${fmtSharesSmart(tailPart)}`);
+      return parts.length
+        ? `<div class="ipo-blast-row-sub">${esc(parts.join(" · "))}</div>`
+        : "";
     }
 
-    if (sliceKey === "dispersedTail") {
-      const intlTail = num(slice.intlTailShares) || 0;
-      const hkpo = num(slice.hkpoShares) || 0;
-      const poolA = num(slice.hkpoPoolAShares);
-      const poolB = num(slice.hkpoPoolBShares);
-      const appsA = num(deal.hkpo?.poolAApps);
-      const appsB = num(deal.hkpo?.poolBApps);
+    if (sl.key === "hkpo") {
       const parts = [];
-      parts.push(`<span class="ipo-micro-tag"><i style="background:#0d7a5f"></i>国配第 26 名起 ${fmtSharesCn(intlTail)}${num(slice.intlTailHkd) !== null ? ` (HK$${fmtHkdM(slice.intlTailHkd, 1)})` : ""}</span>`);
-      parts.push(`<span class="ipo-micro-tag"><i style="background:#33a384"></i>香港公开发售 ${fmtSharesCn(hkpo)}${num(slice.hkpoHkd) !== null ? ` (HK$${fmtHkdM(slice.hkpoHkd, 1)})` : ""}</span>`);
-      if (poolA !== null && poolB !== null && (poolA > 0 || poolB > 0)) {
-        const aTxt = appsA !== null ? `·${fmtInt(appsA)}人` : "";
-        const bTxt = appsB !== null ? `·${fmtInt(appsB)}人` : "";
-        parts.push(`<span class="ipo-micro-tag is-pool">甲组 Pool A ${fmtSharesCn(poolA)}${aTxt} / 乙组 Pool B ${fmtSharesCn(poolB)}${bTxt}</span>`);
+      const hasPoolSplit = sl.poolAShares !== null && sl.poolBShares !== null && (sl.poolAShares > 0 || sl.poolBShares > 0);
+      if (hasPoolSplit) {
+        const aApps = sl.poolAApps !== null ? ` · ${fmtInt(sl.poolAApps)}人` : "";
+        const bApps = sl.poolBApps !== null ? ` · ${fmtInt(sl.poolBApps)}人` : "";
+        parts.push(`<span class="ipo-micro-tag is-pool">甲组（≤500万港元认购）${fmtSharesSmart(sl.poolAShares)}${aApps}</span>`);
+        parts.push(`<span class="ipo-micro-tag is-pool">乙组（&gt;500万港元认购）${fmtSharesSmart(sl.poolBShares)}${bApps}</span>`);
+      } else if (num(deal.hkpo?.validApps) !== null) {
+        parts.push(`<span class="ipo-micro-tag is-pool">有效申请 ${fmtInt(deal.hkpo.validApps)} 份${num(deal.hkpo?.successApps) !== null ? ` · 获配 ${fmtInt(deal.hkpo.successApps)} 人` : ""}</span>`);
       }
-      return `<div class="ipo-blast-row-sub">${parts.join("")}</div>`;
+      return parts.length ? `<div class="ipo-blast-row-sub">${parts.join("")}</div>` : "";
     }
     return "";
   }
 
-  function renderTrack1Waterfall(deal, denomMode) {
+  function renderOfferSlicesTrack(deal, denomMode) {
     const bo = deal.blastOut || {};
-    const slices = bo.slices || {};
-    const allotUrl = deal.allotmentUrl || "";
-    const totalOffer = num(bo.totalAllocatedOfferShares) || 0;
-    const unlockedOffer = num(bo.offerUnlockedShares) || Math.max(0, totalOffer - (num(slices.cornerstone?.shares) || 0));
-    const totalHkd = totalOffer * (num(bo.offerPriceHkd) || num(deal.pricing?.offerPriceHkd) || 0);
-    const unlockedHkd = unlockedOffer * (num(bo.offerPriceHkd) || num(deal.pricing?.offerPriceHkd) || 0);
+    const slices = buildCleanOfferSlices(deal);
+    const totalOffer = num(bo.totalAllocatedOfferShares) || slices.reduce((a, s) => a + s.shares, 0);
+    const csSlice = slices.find(s => s.key === "cornerstone");
+    const csShares = csSlice ? csSlice.shares : 0;
+    const csHkd = csSlice ? csSlice.hkd : 0;
+    const unlockedOffer = Math.max(0, totalOffer - csShares);
+    const price = num(bo.offerPriceHkd) || num(deal.pricing?.offerPriceHkd) || 0;
+    const totalHkd = totalOffer * price;
+    const unlockedHkd = unlockedOffer * price;
 
     const isFree = denomMode === "free";
     const isHkd = denomMode === "hkdm";
     const activeDenomShares = isFree ? Math.max(1, unlockedOffer) : Math.max(1, totalOffer);
 
-    // Build bar segments (strictly summing to 100.00% of active denominator)
-    const barSegs = [];
-    for (const key of BLAST_SLICE_ORDER) {
-      if (isFree && key === "cornerstone") continue;
-      const sl = slices[key];
-      const sh = Math.max(0, num(sl?.shares) || 0);
-      if (sh <= 0) continue;
-      const st = BLAST_SLICE_STYLE[key];
-      const pct = (sh / activeDenomShares) * 100;
-      const valText = isHkd ? `HK$${fmtHkdM(sl.hkd, 0)}` : `${pct.toFixed(1)}%`;
+    // 100% stacked horizontal bar — NO .ipo-wf-cs-subbar!
+    const barSegs = slices.map(sl => {
+      if (isFree && sl.locked) return "";
+      if (sl.shares <= 0) return "";
+      const pct = (sl.shares / activeDenomShares) * 100;
+      const valText = isHkd ? fmtHkdSmart(sl.hkd) : `${pct.toFixed(1)}%`;
+      const showLabel = pct >= 11 ? `<span>${esc(sl.style.short)} ${pct.toFixed(0)}%</span>`
+        : pct >= 6 ? `<span>${pct.toFixed(0)}%</span>` : "";
+      return `<span class="ipo-wf-seg" data-blast-slice="${sl.key}" style="width:${pct.toFixed(3)}%;background:${sl.style.color}" title="${sl.numLabel} ${esc(sl.style.label)}：${fmtSharesSmart(sl.shares)}（${valText}）">${showLabel}</span>`;
+    }).filter(Boolean).join("");
 
-      if (key === "dispersedTail") {
-        const intlTail = Math.max(0, num(sl.intlTailShares) || 0);
-        const hkpo = Math.max(0, num(sl.hkpoShares) || 0);
-        const subDenom = intlTail + hkpo;
-        if (subDenom > 0 && intlTail > 0 && hkpo > 0) {
-          const wIntl = (intlTail / activeDenomShares) * 100;
-          const wHkpo = (hkpo / activeDenomShares) * 100;
-          barSegs.push(`<span class="ipo-wf-seg is-tail-intl" data-blast-slice="dispersedTail" style="width:${wIntl.toFixed(3)}%;background:${st.color}" title="⑤ 离散余量 · 国配第26名以后：${fmtSharesCn(intlTail)}（${wIntl.toFixed(2)}%）">${wIntl >= 11 ? `<span>国配离散 ${wIntl.toFixed(0)}%</span>` : ""}</span>`);
-          barSegs.push(`<span class="ipo-wf-seg is-tail-hkpo" data-blast-slice="dispersedTail" style="width:${wHkpo.toFixed(3)}%;background:${st.hkpoColor}" title="⑤ 离散余量 · 香港公开发售：${fmtSharesCn(hkpo)}（${wHkpo.toFixed(2)}%）">${wHkpo >= 9 ? `<span>公开 ${wHkpo.toFixed(0)}%</span>` : ""}</span>`);
-          continue;
-        }
-      }
-
-      const csSub = key === "cornerstone" ? renderCornerstoneGroupSubBar(deal) : "";
-      barSegs.push(`<span class="ipo-wf-seg" data-blast-slice="${key}" style="width:${pct.toFixed(3)}%;background:${st.color}" title="${st.num} ${esc(st.label)}：${fmtSharesCn(sh)} · HK$${fmtHkdM(sl.hkd, 1)}（${pct.toFixed(2)}%）">${pct >= 10 ? `<span>${st.num} ${valText}</span>` : pct >= 5.5 ? `<span>${st.num}</span>` : ""}${csSub}</span>`);
-    }
-
-    const csLockedStub = isFree && (num(slices.cornerstone?.shares) || 0) > 0
-      ? `<div class="ipo-wf-locked-stub" data-blast-slice="cornerstone" title="基石禁售锁仓不计入首日无禁售流通盘"><span>已剔除 ① 基石禁售锁仓：${fmtSharesCn(slices.cornerstone.shares)}（占总发售 ${fmtPct(slices.cornerstone.pctOffer, 1)} · HK$${fmtHkdM(slices.cornerstone.hkd, 1)}）</span></div>`
+    const csLockedStub = isFree && csShares > 0
+      ? `<div class="ipo-wf-locked-stub" data-blast-slice="cornerstone">已剔除基石禁售 ${fmtSharesSmart(csShares)}（${fmtHkdSmart(csHkd)}），下方按首日无禁售发售新股 100% 拆解</div>`
       : "";
 
-    const exactOk = bo.conservationCheck?.exactMatch === true;
+    const colHeaderLabel = isFree ? "占首日无禁售" : isHkd ? "占全球发售" : "占全球发售";
     const denomCaption = isFree
-      ? `分母：首日无禁售新股 ${fmtSharesCn(unlockedOffer)}（HK$${fmtHkdM(unlockedHkd, 1)}）`
+      ? `首日无禁售发售新股 ${fmtSharesSmart(unlockedOffer)}`
       : isHkd
-        ? `按最终发售价 HK$${fmtNum(bo.offerPriceHkd || deal.pricing?.offerPriceHkd, 2)} 折算 · 总获配 HK$${fmtHkdM(totalHkd, 1)}`
-        : `分母：全球发售总获配 ${fmtSharesCn(totalOffer)}${(num(deal.pricing?.overAllocatedShares) || 0) > 0 ? "（含绿鞋超配）" : ""}`;
+        ? `按最终发售价折算总额 ${fmtHkdSmart(totalHkd)}`
+        : `全球发售总获配 ${fmtSharesSmart(totalOffer)}`;
 
-    const colHeaderLabel = isFree ? "占无禁售流通 %" : isHkd ? "金额 (HK$M)" : "占总发售 %";
+    const rowsHtml = slices.map(sl => {
+      const isExcluded = isFree && sl.locked;
+      const pctOffer = totalOffer > 0 ? (sl.shares / totalOffer) * 100 : 0;
+      const pctFree = unlockedOffer > 0 && !sl.locked ? (sl.shares / unlockedOffer) * 100 : 0;
+      const pctDisp = isFree ? pctFree : pctOffer;
 
-    const rowsHtml = BLAST_SLICE_ORDER.map(key => {
-      const sl = slices[key] || { shares: 0, hkd: 0, pctOffer: 0, pctUnlockedOffer: 0 };
-      const st = BLAST_SLICE_STYLE[key];
-      const sh = num(sl.shares) || 0;
-      const isZero = sh <= 0;
-      const isExcludedCs = isFree && key === "cornerstone";
-      const mainMetric = isExcludedCs
-        ? `<span class="ipo-locked-pill">禁售剔除</span>`
-        : isFree
-          ? `<strong>${fmtPct(sl.pctUnlockedOffer ?? (sh / activeDenomShares * 100), 2)}</strong>`
-          : isHkd
-            ? `<strong>HK$${fmtHkdM(sl.hkd, 1)}</strong><small>${fmtPct(sl.pctOffer, 1)}</small>`
-            : `<strong>${fmtPct(sl.pctOffer ?? (sh / activeDenomShares * 100), 2)}</strong>`;
+      let mainMetric = "—";
+      if (isExcluded) {
+        mainMetric = `<span class="ipo-locked-pill">禁售锁仓</span>`;
+      } else if (sl.shares > 0) {
+        mainMetric = `<strong>${fmtPctSmart(pctDisp)}</strong>`;
+      }
 
-      const pageVal = sl.page || (key === "dispersedTail" ? (sl.intlPage || sl.hkpoPage || deal.intl?.page || deal.hkpo?.page) : key === "otherTop25Intl" ? deal.concentration?.page : null);
-      const srcHtml = pageVal ? pageLink(allotUrl, pageVal, `p.${Math.round(pageVal)} ↗`) : (allotUrl && !isZero ? pageLink(allotUrl, null, "配发 ↗") : `<span class="ipo-micro-dash">—</span>`);
+      const rowCls = [
+        sl.shares === 0 ? "is-zero" : "",
+        isExcluded ? "is-excluded" : "",
+        sl.key === "csAddlIntl" && sl.shares > 0 ? "is-cs-addl" : "",
+      ].filter(Boolean).join(" ");
 
-      return `<tr class="ipo-blast-row${isZero ? " is-zero" : ""}${isExcludedCs ? " is-excluded" : ""}" data-blast-slice="${key}">
+      return `<tr class="${rowCls}" data-blast-slice="${sl.key}">
         <td>
           <div class="ipo-blast-slice-head">
-            <i class="ipo-blast-swatch" style="background:${st.color}"></i>
+            <i class="ipo-blast-swatch" style="background:${sl.style.color}"></i>
             <div class="ipo-blast-slice-text">
-              <div class="ipo-blast-slice-title"><b>${st.num}</b> <strong>${esc(st.label)}</strong> <span class="ipo-blast-slice-subtag">${esc(st.subTag)}</span></div>
-              ${renderSliceSubDetails(key, sl, deal)}
+              <div class="ipo-blast-slice-title">
+                <b>${sl.numLabel}</b>
+                <strong>${esc(sl.style.label)}</strong>
+              </div>
+              ${renderOfferSliceSubDetail(sl, deal)}
             </div>
           </div>
         </td>
-        <td class="col-num" title="${fmtInt(sh)} 股">${fmtSharesCn(sh)}</td>
-        <td class="col-num">${sh > 0 ? `HK$${fmtHkdM(sl.hkd, 1)}` : "—"}</td>
+        <td class="col-num" title="${fmtInt(sl.shares)} 股">${fmtSharesSmart(sl.shares)}</td>
+        <td class="col-num">${sl.shares > 0 ? fmtHkdSmart(sl.hkd) : "—"}</td>
         <td class="col-num ipo-blast-metric-cell">${mainMetric}</td>
-        <td class="col-num ipo-blast-src-cell">${srcHtml}</td>
       </tr>`;
     }).join("");
 
     const totalSharesDisp = isFree ? unlockedOffer : totalOffer;
     const totalHkdDisp = isFree ? unlockedHkd : totalHkd;
-    const totalMetricDisp = isHkd ? `HK$${fmtHkdM(totalHkdDisp, 1)}` : "100.00%";
 
     return `<div class="ipo-blast-track1">
       <div class="ipo-blast-track-head">
-        <h4><span class="ipo-track-badge">轨一</span> 全球发售去向互斥瀑布 <small>${esc(denomCaption)}</small></h4>
-        ${exactOk ? `<span class="ipo-conserve-pill" title="5 切片严格互斥加总等于总获配发售股数（零重复计算）">✓ 100% 守恒 · 零重计</span>` : ""}
+        <h4>全球发售配售结构</h4>
+        <span class="ipo-blast-caption">${esc(denomCaption)}</span>
       </div>
       ${csLockedStub}
-      <div class="ipo-wf-bar" role="img" aria-label="全球发售五切片互斥比例瀑布条">${barSegs.join("")}</div>
+      <div class="ipo-wf-bar" role="img" aria-label="全球发售配售结构 100% 堆叠图">${barSegs}</div>
       <div class="ipo-blast-table-wrap">
         <table class="ipo-blast-table">
           <thead>
             <tr>
-              <th scope="col">发售去向切片（互斥 · 悬停联动）</th>
+              <th scope="col">配售类别</th>
               <th scope="col" class="col-num">获配股数</th>
-              <th scope="col" class="col-num">折合 HK$M</th>
+              <th scope="col" class="col-num">折合金额</th>
               <th scope="col" class="col-num">${esc(colHeaderLabel)}</th>
-              <th scope="col" class="col-num">原件</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
           <tfoot>
             <tr>
               <th scope="row">${isFree ? "合计（首日无禁售发售新股）" : "合计（全球发售总获配）"}</th>
-              <td class="col-num"><strong>${fmtSharesCn(totalSharesDisp)}</strong></td>
-              <td class="col-num"><strong>HK$${fmtHkdM(totalHkdDisp, 1)}</strong></td>
-              <td class="col-num"><strong>${totalMetricDisp}</strong></td>
-              <td class="col-num">${allotUrl ? pageLink(allotUrl, deal.intl?.page || deal.hkpo?.page, "配发 ↗") : "—"}</td>
+              <td class="col-num"><strong>${fmtSharesSmart(totalSharesDisp)}</strong></td>
+              <td class="col-num"><strong>${fmtHkdSmart(totalHkdDisp)}</strong></td>
+              <td class="col-num"><strong>100.0%</strong></td>
             </tr>
           </tfoot>
         </table>
@@ -16411,108 +17289,97 @@ function p0RoundFeeTerms(r){
     </div>`;
   }
 
-  function renderTrack2Concentration(deal) {
+  function renderConcentrationTrack(deal) {
     const conc = deal.concentration || {};
     const intl = deal.intl || {};
     const hkpo = deal.hkpo || {};
-    const bo = deal.blastOut || {};
+    const fl = deal.float || {};
     const am = deal.aftermarket?.day1 || {};
-    const allotUrl = deal.allotmentUrl || "";
 
-    const t1 = conc.top1;
-    const t5 = conc.top5;
-    const t10 = conc.top10;
-    const t25 = conc.top25;
-    const hasConc = Boolean(t25 && num(t25.pctIntl) !== null);
+    const tiers = Array.isArray(conc.marginalTiers) && conc.marginalTiers.length === 5
+      ? conc.marginalTiers
+      : null;
 
-    let rulerHtml = "";
-    if (hasConc) {
-      const allocDenom = num(intl.allocatedTotalShares);
-      const hasOverAllocRatio = Boolean(allocDenom && allocDenom > 0 && num(t25?.shares) !== null);
-      const barPct = obj => {
-        if (!obj) return 0;
-        if (hasOverAllocRatio && num(obj.shares) !== null) {
-          return Math.max(0, Math.min(100, (num(obj.shares) / allocDenom) * 100));
-        }
-        return Math.max(0, Math.min(100, num(obj.pctIntl) || 0));
-      };
-      const isFiniOver100 = Boolean((num(intl.overAllocatedShares) || 0) > 0 && (num(t25?.pctIntl) || 0) > 100.01);
-      const p1 = barPct(t1);
-      const p5 = Math.max(p1, barPct(t5));
-      const p10 = Math.max(p5, barPct(t10));
-      const p25 = Math.max(p10, barPct(t25));
-      const rem = Math.max(0, 100 - p25);
+    let concVizHtml = "";
+    const top25Cum = num(tiers?.[3]?.cumPctIntl) ?? num(conc.top25?.pctIntl);
 
-      const bands = [
-        { key: "top1", w: p1, color: "#1e3246", label: "Top 1", val: p1 },
-        { key: "top5", w: p5 - p1, color: "#2e5578", label: "Top 2–5", val: p5 },
-        { key: "top10", w: p10 - p5, color: "#4f7799", label: "Top 6–10", val: p10 },
-        { key: "top25", w: p25 - p10, color: "#7d9cb5", label: "Top 11–25", val: p25 },
-        { key: "tail", w: rem, color: "#0d7a5f", label: "26名以后", val: rem },
-      ];
+    if (tiers) {
+      const totalPct = tiers.reduce((acc, t) => acc + Math.max(0, num(t.pctIntl) || 0), 0) || 100;
+      const barHtml = tiers.map(t => {
+        const st = CONC_TIER_STYLE[t.key] || { label: t.label, short: t.label, color: "#64748b" };
+        const rawPct = Math.max(0, num(t.pctIntl) || 0);
+        const sh = Math.max(0, num(t.shares) || 0);
+        if (sh <= 0 && rawPct <= 0) return "";
+        const widthPct = (rawPct / totalPct) * 100;
+        const innerTxt = widthPct >= 14
+          ? `<span>${esc(st.short)} ${fmtPctSmart(rawPct)}</span>`
+          : widthPct >= 7
+            ? `<span>${rawPct.toFixed(0)}%</span>`
+            : "";
+        return `<span class="ipo-conc-band" data-conc-tier="${esc(t.key)}" style="width:${widthPct.toFixed(3)}%;background:${st.color}" title="${esc(t.label)}：占国配 ${fmtPctSmart(rawPct)} · ${fmtSharesSmart(sh)} · ${fmtHkdSmart(t.hkd)} · ${fmtInt(t.placees)}户">${innerTxt}</span>`;
+      }).filter(Boolean).join("");
 
-      const barHtml = bands.filter(b => b.w > 0.05).map(b =>
-        `<span class="ipo-conc-band" data-conc-tier="${b.key}" style="width:${b.w.toFixed(3)}%;background:${b.color}" title="${b.label}：${b.key === "tail" ? `占实际国配余量 ${b.val.toFixed(2)}%` : `累计占实际国配 ${b.val.toFixed(2)}%`}">${b.w >= 14 ? `<span>${b.key === "top1" ? `Top1 ${p1.toFixed(0)}%` : b.key === "tail" ? `余量 ${rem.toFixed(0)}%` : ""}</span>` : ""}</span>`
-      ).join("");
-
-      const tiers = [
-        { key: "top1", title: "前 1 大承配人", obj: t1, color: "#1e3246" },
-        { key: "top5", title: "前 5 大承配人", obj: t5, color: "#2e5578" },
-        { key: "top10", title: "前 10 大承配人", obj: t10, color: "#4f7799" },
-        { key: "top25", title: "前 25 大承配人", obj: t25, color: "#7d9cb5" },
-      ];
-      const cardsHtml = tiers.map(t => {
-        const piFini = num(t.obj?.pctIntl);
-        const piAlloc = hasOverAllocRatio && num(t.obj?.shares) !== null ? (num(t.obj.shares) / allocDenom) * 100 : piFini;
-        const po = num(t.obj?.pctOffer);
-        const sh = num(t.obj?.shares);
-        const finiNote = isFiniOver100 && piFini !== null ? `FINI含超配 ${piFini.toFixed(1)}% · ` : "";
-        return `<div class="ipo-conc-card" data-conc-tier="${t.key}" style="border-top-color:${t.color}">
-          <span class="ipo-conc-card-lbl">${t.title}</span>
-          <strong class="col-num">${piAlloc !== null ? `${piAlloc.toFixed(2)}%` : "—"} <small>${isFiniOver100 ? "占实际国配" : "占国配"}</small></strong>
-          <span class="ipo-conc-card-sub col-num" title="${esc(finiNote)}${po !== null ? `占总发售 ${po.toFixed(2)}%` : ""}${sh !== null ? ` · ${fmtInt(sh)} 股` : ""}">${esc(finiNote)}${po !== null ? `总发售 ${po.toFixed(1)}%` : ""}${sh !== null ? ` · ${fmtSharesCn(sh)}` : ""}</span>
+      const stripHtml = tiers.map(t => {
+        const st = CONC_TIER_STYLE[t.key] || { label: t.label, short: t.label, color: "#64748b" };
+        const pct = num(t.pctIntl) ?? 0;
+        const sh = num(t.shares) ?? 0;
+        const hkd = num(t.hkd) ?? 0;
+        const pl = num(t.placees) ?? 0;
+        const avg = num(t.avgSharesPerPlacee) ?? (pl > 0 ? Math.round(sh / pl) : 0);
+        const isZero = sh <= 0 && pl <= 0;
+        const placeeLine = pl > 0
+          ? `${fmtInt(pl)}户${pl > 1 ? ` · 户均 ${fmtSharesSmart(avg)}` : ""}`
+          : "0 户";
+        return `<div class="ipo-conc-tier-cell${isZero ? " is-zero" : ""}" data-conc-tier="${esc(t.key)}" style="border-top-color:${st.color}" title="${esc(t.label)} · 累计占国配 ${fmtPctSmart(t.cumPctIntl)}">
+          <span class="ipo-conc-tier-lbl">${esc(t.label)}</span>
+          <strong class="col-num">${fmtPctSmart(pct)}</strong>
+          <span class="ipo-conc-tier-sub col-num">${fmtSharesSmart(sh)} · ${fmtHkdSmart(hkd)}</span>
+          <span class="ipo-conc-tier-meta col-num">${esc(placeeLine)}</span>
         </div>`;
       }).join("");
 
-      rulerHtml = `<div class="ipo-conc-ruler-wrap">
-        <div class="ipo-conc-bar" role="img" aria-label="FINI 国际配售前 1/5/10/25 大承配人集中度标尺">${barHtml}</div>
-        <div class="ipo-conc-ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>${isFiniOver100 ? "100% 实际国配（含超配）" : "100% 国配"}</span></div>
-        <div class="ipo-conc-ladder-grid">${cardsHtml}</div>
+      concVizHtml = `<div class="ipo-conc-ruler-wrap">
+        <div class="ipo-conc-bar" role="img" aria-label="国际配售承配人 100% 集中度堆叠图">${barHtml}</div>
+        <div class="ipo-conc-tiers-grid">${stripHtml}</div>
       </div>`;
     } else {
-      rulerHtml = `<div class="ipo-conc-pending">本单 FINI 前 1 / 5 / 10 / 25 大承配人集中度表待配发公告明细核入（已基于公告披露完成发售去向与首日交投统计）。</div>`;
+      concVizHtml = `<div class="ipo-conc-pending">本单国际配售前 25 大承配人分层明细暂未披露。</div>`;
     }
 
-    // 4 Crisp Debut Liquidity & Subscription Stat Cells
+    // 4 Bookbuilding & Debut KPI Cells
     const placeesCount = num(intl.placeesCount);
+    const tailTier = tiers?.find(t => t.key === "rank26_plus");
     const placeesSub = placeesCount !== null
-      ? (placeesCount > 25 ? `前 25 名以外 ${fmtInt(placeesCount - 25)} 户${num(conc.exTop25IntlPctIntl) !== null ? ` · 余量占国配 ${fmtPct(conc.exTop25IntlPctIntl, 1)}` : ""}` : "全部获配集中在 25 户以内")
-      : (num(intl.allocatedTotalShares) ? `国配总获配 ${fmtSharesCn(intl.allocatedTotalShares)}` : "见 FINI 配发结果公告");
+      ? (placeesCount > 25
+          ? `第 26 名起 ${fmtInt(placeesCount - 25)} 户${tailTier ? ` · 占国配 ${fmtPctSmart(tailTier.pctIntl)}` : ""}`
+          : "全部承配人落入前 25 名以内")
+      : "—";
 
-    const hkpoSubTxt = fmtMultiple(hkpo.subMultiple);
-    const intlSubTxt = fmtMultiple(intl.subMultiple);
+    const overAlloc = num(intl.overAllocatedShares) || num(deal.pricing?.overAllocatedShares) || 0;
+    const intlAllocShares = num(intl.allocatedTotalShares) || num(intl.finalShares);
+    const intlSubDetail = intlAllocShares !== null
+      ? `最终获配 ${fmtSharesSmart(intlAllocShares)}${overAlloc > 0 ? `（含超配 ${fmtSharesSmart(overAlloc)}）` : ""}`
+      : "—";
+
     const clawTxt = hkpo.clawbackTriggered === true
-      ? `已触发回拨 · 公开最终 ${fmtPct(hkpo.pctOfOffer, 1)}`
+      ? `已触发回拨 · 公开占 ${fmtPctSmart(hkpo.pctOfOffer)}`
       : hkpo.mechanism
-        ? `${hkpo.mechanism} · 公开最终 ${fmtPct(hkpo.pctOfOffer, 1)}`
-        : (num(hkpo.pctOfOffer) !== null ? `未触发回拨 · 公开最终 ${fmtPct(hkpo.pctOfOffer, 1)}` : "按招股书分配机制执行");
+        ? `${hkpo.mechanism} · 公开占 ${fmtPctSmart(hkpo.pctOfOffer)}`
+        : `未触发回拨 / 机制B · 公开占 ${fmtPctSmart(hkpo.pctOfOffer)}`;
 
-    const tailHkd = num(bo.dispersedTailHkd);
-    const tailPctOffer = num(bo.dispersedTailPctOffer);
-    const tailPctFree = num(bo.dispersedTailPctFree);
-
-    const chg = num(am.changePct);
+    const freeHkd = num(fl.day1FreeFloatHkd) ?? num(fl.offerUnlockedHkd);
+    const freePct = num(fl.day1FreeFloatPct);
     const floatTurn = num(am.floatTurnoverPct);
-    const tailTurn = num(am.dispersedTailTurnoverPct);
+    const chg = num(am.changePct);
     const turnoverHkd = num(am.turnoverHkd);
     const chgCls = retToneClass(chg);
 
     return `<div class="ipo-blast-track2">
       <div class="ipo-blast-track-head">
-        <h4><span class="ipo-track-badge is-t2">轨二</span> FINI 国际配售集中度标尺与首日交投</h4>
-        <div class="ipo-micro-src-group">${conc.page ? pageLink(allotUrl, conc.page, `集中度 p.${Math.round(conc.page)} ↗`) : ""}${deal.float?.floatPage ? pageLink(allotUrl, deal.float.floatPage, `流通口径 p.${Math.round(deal.float.floatPage)} ↗`) : ""}</div>
+        <h4>国际配售承配人集中度</h4>
+        <span class="ipo-blast-caption col-num">${placeesCount !== null ? `共 ${fmtInt(placeesCount)} 户` : ""}${top25Cum !== null ? `${placeesCount !== null ? " · " : ""}前 25 名合计 ${fmtPctSmart(top25Cum)}` : ""}</span>
       </div>
-      ${rulerHtml}
+      ${concVizHtml}
       <div class="ipo-debut-strip">
         <div class="ipo-debut-cell">
           <span class="ipo-debut-lbl">国配承配人总户数</span>
@@ -16520,19 +17387,19 @@ function p0RoundFeeTerms(r){
           <small>${esc(placeesSub)}</small>
         </div>
         <div class="ipo-debut-cell">
-          <span class="ipo-debut-lbl">认购倍数（公开 / 国配）</span>
-          <strong class="col-num">${esc(hkpoSubTxt)} / ${esc(intlSubTxt)}</strong>
-          <small>${esc(clawTxt)}</small>
-        </div>
-        <div class="ipo-debut-cell is-accent-tail">
-          <span class="ipo-debut-lbl">首日离散可交易余量</span>
-          <strong class="col-num">${tailHkd !== null ? `HK$${fmtHkdM(tailHkd, 1)}` : "—"} <em class="ipo-debut-pct">${tailPctOffer !== null ? `${tailPctOffer.toFixed(1)}%` : ""}</em></strong>
-          <small>Top25外国配 + 公开发售${tailPctFree !== null ? ` · 占无禁售 ${tailPctFree.toFixed(1)}%` : ""}</small>
+          <span class="ipo-debut-lbl">国际配售认购倍数</span>
+          <strong class="col-num">${esc(fmtMultiple(intl.subMultiple))}</strong>
+          <small>${esc(intlSubDetail)}</small>
         </div>
         <div class="ipo-debut-cell">
-          <span class="ipo-debut-lbl">首日表现与自由流通换手</span>
-          <strong class="col-num"><span class="ipo-ret-inline ${chgCls}">${fmtPct(chg, 1, true)}</span> · 换手 ${floatTurn !== null ? `${floatTurn.toFixed(1)}%` : "—"}</strong>
-          <small>${turnoverHkd !== null ? `首日成交 HK$${fmtHkdM(turnoverHkd, 1)}` : "首日成交待核"}${tailTurn !== null ? ` · 离散余量换手 ${tailTurn.toFixed(1)}%` : ""}</small>
+          <span class="ipo-debut-lbl">香港公开发售超购倍数</span>
+          <strong class="col-num">${esc(fmtMultiple(hkpo.subMultiple))}</strong>
+          <small>${esc(clawTxt)}</small>
+        </div>
+        <div class="ipo-debut-cell is-accent-free">
+          <span class="ipo-debut-lbl">首日无禁售流通盘与换手率</span>
+          <strong class="col-num">${freeHkd !== null ? fmtHkdSmart(freeHkd) : "—"} · 换手 ${floatTurn !== null ? `${floatTurn.toFixed(1)}%` : "—"}</strong>
+          <small><span class="ipo-ret-inline ${chgCls}">首日 ${fmtPct(chg, 1, true)}</span>${turnoverHkd !== null ? ` · 成交 ${fmtHkdSmart(turnoverHkd)}` : ""}${freePct !== null ? ` · 流通 ${freePct.toFixed(1)}%` : ""}</small>
         </div>
       </div>
     </div>`;
@@ -16544,96 +17411,82 @@ function p0RoundFeeTerms(r){
     uiState.lastDossierCtxByRound.set(roundId, ctx);
 
     const denomMode = uiState.blastDenomByRound.get(roundId) || "offer";
-    const ring = buildBlastRingSvg(deal, ctx.capProfile);
-    const allotUrl = deal.allotmentUrl || "";
+    const hasExternalCapRing = ctx.hasExternalCapRing !== undefined
+      ? Boolean(ctx.hasExternalCapRing)
+      : Boolean(
+          ctx.capProfile &&
+          Array.isArray(ctx.capProfile.shareholdingSlices) &&
+          ctx.capProfile.shareholdingSlices.length &&
+          num(ctx.capProfile.postShares) > 0
+        );
+
+    const ring = hasExternalCapRing ? null : buildBlastRingSvg(deal, ctx.capProfile);
     const pr = deal.pricing || {};
     const overAlloc = num(pr.overAllocatedShares) || 0;
     const totalShares = num(deal.blastOut.totalAllocatedOfferShares) || num(pr.totalAllocatedOfferShares) || 0;
     const price = num(deal.blastOut.offerPriceHkd) || num(pr.offerPriceHkd);
 
-    const topSources = [
-      allotUrl ? pageLink(allotUrl, null, "配发结果全文 ↗") : "",
-      deal.concentration?.page ? pageLink(allotUrl, deal.concentration.page, `集中度 p.${Math.round(deal.concentration.page)} ↗`) : "",
-      deal.float?.floatPage ? pageLink(allotUrl, deal.float.floatPage, `自由流通 p.${Math.round(deal.float.floatPage)} ↗`) : "",
-    ].filter(Boolean).join(" ");
-
     const subtitle = [
-      "港交所 FINI 配发结果口径",
-      totalShares > 0 ? `总获配 ${fmtSharesCn(totalShares)}${overAlloc > 0 ? `（含超配 ${fmtSharesCn(overAlloc)}）` : ""}` : "",
+      totalShares > 0 ? `总获配 ${fmtSharesSmart(totalShares)}${overAlloc > 0 ? `（含超配 ${fmtSharesSmart(overAlloc)}）` : ""}` : "",
       price !== null ? `发售价 HK$${fmtNum(price, 2)}` : "",
     ].filter(Boolean).join(" · ");
 
-    return `<section class="deal-section ipo-micro-blast-section" id="placing-blastout" data-micro-round="${esc(roundId)}" aria-label="配售集中度与首日离散余量拆解">
+    return `<section class="deal-section ipo-micro-blast-section" id="placing-blastout" data-micro-round="${esc(roundId)}" aria-label="全球发售配售结构与承配人集中度">
       <div class="ipo-micro-head">
         <div class="ipo-micro-title-block">
-          <h3>配售集中度与首日离散余量</h3>
-          <p>${esc(subtitle)}</p>
+          <h3>全球发售配售结构与承配人集中度</h3>
+          ${subtitle ? `<p>${esc(subtitle)}</p>` : ""}
         </div>
         <div class="ipo-micro-head-right">
-          <div class="segmented-inline ipo-denom-switch" role="group" aria-label="拆解口径切换">
+          <div class="segmented-inline ipo-denom-switch" role="group" aria-label="比例口径切换">
             <button type="button" data-blast-denom="offer" data-blast-round="${esc(roundId)}" aria-pressed="${denomMode === "offer"}">占全球发售 %</button>
-            <button type="button" data-blast-denom="free" data-blast-round="${esc(roundId)}" aria-pressed="${denomMode === "free"}">占首日无禁售流通 %</button>
-            <button type="button" data-blast-denom="hkdm" data-blast-round="${esc(roundId)}" aria-pressed="${denomMode === "hkdm"}">HK$ 百万</button>
+            <button type="button" data-blast-denom="free" data-blast-round="${esc(roundId)}" aria-pressed="${denomMode === "free"}">占首日无禁售 %</button>
+            <button type="button" data-blast-denom="hkdm" data-blast-round="${esc(roundId)}" aria-pressed="${denomMode === "hkdm"}">HK$ 金额</button>
           </div>
-          ${topSources ? `<div class="ipo-micro-src-group">${topSources}</div>` : ""}
         </div>
       </div>
-      <div class="ipo-blast-stage">
-        <div class="ipo-blast-ring-col">
+      <div class="ipo-blast-stage${hasExternalCapRing ? " is-single-col" : ""}">
+        ${ring ? `<div class="ipo-blast-ring-col">
           ${ring.svgHtml}
-          <div class="ipo-blast-mobile-arrow" aria-hidden="true">▼ 全球发售 100% 展开拆解</div>
+          <div class="ipo-blast-mobile-arrow" aria-hidden="true">▼ 全球发售配售拆解</div>
           ${ring.keyHtml}
-        </div>
+        </div>` : ""}
         <div class="ipo-blast-tracks-col">
-          ${renderTrack1Waterfall(deal, denomMode)}
-          ${renderTrack2Concentration(deal)}
+          ${renderOfferSlicesTrack(deal, denomMode)}
+          ${renderConcentrationTrack(deal)}
         </div>
       </div>
     </section>`;
   }
 
   // ══════════════════════════════════════════════════════════════════════════
-  // MODULE 1B: Deal-Level Investor Mandate Look-Through Spectrum Bar
+  // MODULE 1B: Pure Cornerstone Mandate Composition (csOnly default, zero-CS omitted)
   // ══════════════════════════════════════════════════════════════════════════
   function renderDealMandateSpectrumSection(roundId, ctx = {}) {
     const deal = getDeal(roundId);
     if (!deal || !deal.mandate) return "";
+    if (!hasCornerstones(deal)) return "";
     uiState.lastDossierCtxByRound.set(roundId, ctx);
 
     const m = deal.mandate;
-    const csCount = num(m.csOnly?.count) || 0;
-    const allCount = num(m.csPlusDisclosedIntl?.count) || 0;
-    const hasExtraIntl = allCount > csCount;
+    const csOnly = m.csOnly || {};
+    const csCount = num(csOnly.count) || 0;
+    const csPlusCsAddl = m.csPlusCsAddl || null;
+    const csAddlCount = num(csPlusCsAddl?.count) || 0;
+    const hasCsAddl = Boolean(csPlusCsAddl && csAddlCount > csCount);
 
-    const defaultScope = hasExtraIntl ? "csPlusDisclosedIntl" : "csOnly";
-    const scope = uiState.mandateScopeByRound.get(roundId) || defaultScope;
+    // Strictly default to csOnly; only allow csPlusCsAddl when same-entity cornerstone additional intl exists
+    const requestedScope = uiState.mandateScopeByRound.get(roundId) || "csOnly";
+    const scope = (requestedScope === "csPlusCsAddl" && hasCsAddl) ? "csPlusCsAddl" : "csOnly";
     const granularity = uiState.mandateViewByRound.get(roundId) || "groups";
     const activeGroupFilter = uiState.mandateGroupFilterByRound.get(roundId) || "";
     const isExpanded = uiState.mandateExpandedByRound.has(roundId);
 
-    const bucket = scope === "csOnly" ? (m.csOnly || {}) : (m.csPlusDisclosedIntl || m.csOnly || {});
+    const bucket = scope === "csPlusCsAddl" ? csPlusCsAddl : csOnly;
     const totalHkd = num(bucket.totalHkd) || 0;
     const totalUsd = num(bucket.totalUsd) || 0;
-    const allotUrl = deal.allotmentUrl || "";
+    if (totalHkd <= 0) return "";
 
-    // Zero disclosed investors (e.g. confirmed_zero cornerstone deals with no named intl placees)
-    if (!m.hasDisclosedMandate || totalHkd <= 0) {
-      const zeroMsg = m.cohortFlags?.confirmedZeroCs || deal.deductions?.cornerstoneStatus === "confirmed_zero"
-        ? "配发结果确认本单未引入基石投资者（100% 市场化分销），招股书及配发公告亦未单列具名国际配售穿透主体。"
-        : "本单公开文件未单列具名基石或国际配售穿透主体。";
-      return `<section class="deal-section ipo-mandate-section" id="mandate-spectrum" data-micro-round="${esc(roundId)}" aria-label="发行认购资金属性穿透光谱">
-        <div class="ipo-micro-head">
-          <div class="ipo-micro-title-block">
-            <h3>发行认购资金属性穿透光谱</h3>
-            <p>零基石 / 无具名穿透认购披露</p>
-          </div>
-          ${allotUrl ? `<div class="ipo-micro-src-group">${pageLink(allotUrl, null, "配发结果原件 ↗")}</div>` : ""}
-        </div>
-        <div class="ipo-mandate-empty">${esc(zeroMsg)}</div>
-      </section>`;
-    }
-
-    // Build 100% stacked bar (either 4 Mandate Groups or 9 Camps)
     let barSegsHtml = "";
     if (granularity === "camps") {
       barSegsHtml = CAMP_ORDER.map(ck => {
@@ -16641,7 +17494,7 @@ function p0RoundFeeTerms(r){
         const hkd = num(bucket.byCampHkd?.[ck]) || 0;
         if (pct <= 0.05) return "";
         const cm = CAMP_META[ck];
-        return `<span class="ipo-mandate-seg" data-mandate-group="${cm.groupId}" style="width:${pct.toFixed(3)}%;background:${cm.color}" title="${esc(cm.label)}：${pct.toFixed(1)}%（HK$${fmtHkdM(hkd, 1)}）">${pct >= 11 ? `<span>${esc(cm.short)} ${pct.toFixed(0)}%</span>` : pct >= 6 ? `<span>${pct.toFixed(0)}%</span>` : ""}</span>`;
+        return `<span class="ipo-mandate-seg" data-mandate-group="${cm.groupId}" style="width:${pct.toFixed(3)}%;background:${cm.color}" title="${esc(cm.label)}：${pct.toFixed(1)}%（${fmtHkdSmart(hkd)}）">${pct >= 11 ? `<span>${esc(cm.short)} ${pct.toFixed(0)}%</span>` : pct >= 6 ? `<span>${pct.toFixed(0)}%</span>` : ""}</span>`;
       }).filter(Boolean).join("");
     } else {
       barSegsHtml = GROUP_ORDER.map(gid => {
@@ -16650,11 +17503,10 @@ function p0RoundFeeTerms(r){
         if (pct <= 0.05) return "";
         const gm = GROUP_META[gid];
         const hatchCls = gid === "policy_conduit_spv" ? " is-hatched" : "";
-        return `<span class="ipo-mandate-seg${hatchCls}" data-mandate-group="${gid}" style="width:${pct.toFixed(3)}%;background:${gm.color}" title="${esc(gm.label)}：${pct.toFixed(1)}%（HK$${fmtHkdM(hkd, 1)}）">${pct >= 14 ? `<span>${esc(gm.shortLabel)} ${pct.toFixed(0)}%</span>` : pct >= 6.5 ? `<span>${pct.toFixed(0)}%</span>` : ""}</span>`;
+        return `<span class="ipo-mandate-seg${hatchCls}" data-mandate-group="${gid}" style="width:${pct.toFixed(3)}%;background:${gm.color}" title="${esc(gm.label)}：${pct.toFixed(1)}%（${fmtHkdSmart(hkd)}）">${pct >= 14 ? `<span>${esc(gm.shortLabel)} ${pct.toFixed(0)}%</span>` : pct >= 6.5 ? `<span>${pct.toFixed(0)}%</span>` : ""}</span>`;
       }).filter(Boolean).join("");
     }
 
-    // 4-Group Summary Cards (clickable to filter investor chips!)
     const groupCardsHtml = GROUP_ORDER.map(gid => {
       const gm = GROUP_META[gid];
       const pct = num(bucket.byGroupPct?.[gid]) || 0;
@@ -16673,37 +17525,36 @@ function p0RoundFeeTerms(r){
           .map(x => `${CAMP_META[x.ck].short} ${x.p.toFixed(0)}%`);
         subDetail = presentCamps.length ? presentCamps.join(" · ") : "本单无获配";
       }
-      return `<button type="button" class="ipo-mgroup-card${isActive ? " is-active" : ""}${isZero ? " is-zero" : ""}" data-mandate-filter-group="${gid}" data-mandate-round="${esc(roundId)}" aria-pressed="${isActive}" style="border-left-color:${gm.color}" title="点击按「${esc(gm.label)}」筛选下方获配机构名单">
+      return `<button type="button" class="ipo-mgroup-card${isActive ? " is-active" : ""}${isZero ? " is-zero" : ""}" data-mandate-filter-group="${gid}" data-mandate-round="${esc(roundId)}" aria-pressed="${isActive}" style="border-left-color:${gm.color}" title="点击按「${esc(gm.label)}」筛选下方基石机构">
         <div class="ipo-mgroup-top">
           <span class="ipo-mgroup-name">${esc(gm.label)}</span>
           <strong class="col-num">${pct.toFixed(1)}%</strong>
         </div>
-        <div class="ipo-mgroup-mid col-num">${hkd > 0 ? `HK$${fmtHkdM(hkd, 1)}` : "HK$0"}</div>
+        <div class="ipo-mgroup-mid col-num">${hkd > 0 ? fmtHkdSmart(hkd) : "HK$0"}</div>
         <small class="ipo-mgroup-sub">${esc(subDetail)}</small>
       </button>`;
     }).join("");
 
-    // Factual Structure Callout Pill (TRS / Non-Discretionary SMA / Single-Vehicle SPV)
     const trsHkd = num(bucket.trsOrNonDiscHkd) || 0;
     const trsPct = num(bucket.trsOrNonDiscPct) || 0;
     const spvHkd = num(bucket.singleSpvHkd) || 0;
     const spvPct = num(bucket.singleSpvPct) || 0;
     const calloutParts = [];
     if (trsHkd > 0) {
-      calloutParts.push(`其中 <strong>${trsPct.toFixed(1)}%</strong>（HK$${fmtHkdM(trsHkd, 1)}）披露为场外互换（TRS/OTC）或非酌情专户持有经济敞口`);
+      calloutParts.push(`其中 <strong>${trsPct.toFixed(1)}%</strong>（${fmtHkdSmart(trsHkd)}）披露通过场外互换（TRS/OTC）或非酌情专户认购`);
     }
     if (spvHkd > 0) {
-      calloutParts.push(`<strong>${spvPct.toFixed(1)}%</strong>（HK$${fmtHkdM(spvHkd, 1)}）为单一公司 / 自然人载体获配`);
+      calloutParts.push(`<strong>${spvPct.toFixed(1)}%</strong>（${fmtHkdSmart(spvHkd)}）为单一公司 / 自然人载体获配`);
     }
     const calloutHtml = calloutParts.length
       ? `<div class="ipo-mandate-callout" role="note"><span class="ipo-callout-tag">结构披露</span><span>${calloutParts.join("；")}。</span></div>`
       : "";
 
-    // Filterable Clickable Investor Chips jumping to /?view=cornerstones (aliased /?view=investors)
+    // Strictly csOnly or csPlusCsAddl — NEVER pool App. F1 underwriter-connected accounts
     const rawInvestors = Array.isArray(m.investors) ? m.investors : [];
-    const scopedInvestors = scope === "csOnly"
-      ? rawInvestors.filter(inv => !inv.roleKind || inv.roleKind === "cornerstone")
-      : rawInvestors;
+    const scopedInvestors = scope === "csPlusCsAddl"
+      ? rawInvestors.filter(inv => !inv.roleKind || inv.roleKind === "cornerstone" || inv.roleKind === "cs_addl_intl")
+      : rawInvestors.filter(inv => !inv.roleKind || inv.roleKind === "cornerstone");
     const filteredInvestors = activeGroupFilter
       ? scopedInvestors.filter(inv => inv.group === activeGroupFilter)
       : scopedInvestors;
@@ -16715,42 +17566,46 @@ function p0RoundFeeTerms(r){
 
     const chipsHtml = visibleInvestors.map(inv => {
       const cm = CAMP_META[inv.camp] || CAMP_META.opaque_spv;
-      const amtTxt = num(inv.usd) > 0 ? fmtUsdM(inv.usd) : (num(inv.hkd) > 0 ? fmtHkdCn(inv.hkd) : "");
-      const roleTag = inv.roleKind && inv.roleKind !== "cornerstone" ? `<em class="ipo-inv-role">国配</em>` : "";
+      const amtTxt = num(inv.usd) > 0 ? fmtUsdM(inv.usd) : (num(inv.hkd) > 0 ? fmtHkdSmart(inv.hkd) : "");
+      const roleTag = inv.roleKind === "cs_addl_intl" ? `<em class="ipo-inv-role">国配加仓</em>` : "";
       const trsTag = inv.isTrsOrNonDisc ? `<em class="ipo-inv-trs" title="${esc(inv.trsNote || "披露涉及场外互换或非酌情专户安排")}">TRS/专户</em>` : "";
-      const inner = `<i class="ipo-inv-dot" style="background:${cm.color}"></i><span class="ipo-inv-name">${esc(inv.name || inv.label || "披露主体")}</span><span class="ipo-inv-camp">${esc(cm.short)}</span>${roleTag}${trsTag}${amtTxt ? `<strong class="ipo-inv-amt col-num">${esc(amtTxt)}</strong>` : ""}`;
+      const inner = `<i class="ipo-inv-dot" style="background:${cm.color}"></i><span class="ipo-inv-name">${esc(inv.name || inv.label || "基石投资者")}</span><span class="ipo-inv-camp">${esc(cm.short)}</span>${roleTag}${trsTag}${amtTxt ? `<strong class="ipo-inv-amt col-num">${esc(amtTxt)}</strong>` : ""}`;
       if (inv.csId) {
-        return `<button type="button" class="ipo-inv-chip" data-open-cornerstone="${esc(inv.csId)}" title="点击跳转查看「${esc(inv.name)}」跨项目投资人画像">${inner}<span class="ipo-inv-arrow" aria-hidden="true">→</span></button>`;
+        return `<button type="button" class="ipo-inv-chip" data-open-cornerstone="${esc(inv.csId)}" title="查看「${esc(inv.name)}」跨项目投资人画像">${inner}<span class="ipo-inv-arrow" aria-hidden="true">→</span></button>`;
       }
       return `<span class="ipo-inv-chip is-static">${inner}</span>`;
     }).join("");
 
     const filterNoteHtml = activeGroupFilter
-      ? `<span class="ipo-inv-filter-note">当前仅显示：<strong>${esc(GROUP_META[activeGroupFilter]?.label || activeGroupFilter)}</strong> (${sortedInvestors.length} 笔) <button type="button" class="ipo-inv-clear-btn" data-mandate-filter-group="" data-mandate-round="${esc(roundId)}">显示全部 ×</button></span>`
-      : `<span class="ipo-inv-filter-note">共 ${sortedInvestors.length} 笔已穿透获配 · 点击机构直达「基石画像」档案</span>`;
+      ? `<span class="ipo-inv-filter-note">当前筛选：<strong>${esc(GROUP_META[activeGroupFilter]?.label || activeGroupFilter)}</strong> (${sortedInvestors.length} 笔) <button type="button" class="ipo-inv-clear-btn" data-mandate-filter-group="" data-mandate-round="${esc(roundId)}">显示全部 ×</button></span>`
+      : `<span class="ipo-inv-filter-note">共 ${sortedInvestors.length} 笔获配 · 点击机构查看「基石画像」</span>`;
 
     const expandBtnHtml = sortedInvestors.length > LIMIT
-      ? `<button type="button" class="ipo-inv-expand-btn" data-mandate-expand="${esc(roundId)}">${isExpanded ? "收起机构名单 ▴" : `展开其余 ${hiddenCount} 笔机构 ▾`}</button>`
+      ? `<button type="button" class="ipo-inv-expand-btn" data-mandate-expand="${esc(roundId)}">${isExpanded ? "收起名单 ▴" : `展开其余 ${hiddenCount} 笔 ▾`}</button>`
       : "";
 
-    return `<section class="deal-section ipo-mandate-section" id="mandate-spectrum" data-micro-round="${esc(roundId)}" aria-label="发行认购资金属性穿透光谱">
+    const scopeToggleHtml = hasCsAddl
+      ? `<div class="segmented-inline" role="group" aria-label="基石统计范围">
+          <button type="button" data-mandate-scope="csOnly" data-mandate-round="${esc(roundId)}" aria-pressed="${scope === "csOnly"}">基石配售 (${csCount})</button>
+          <button type="button" data-mandate-scope="csPlusCsAddl" data-mandate-round="${esc(roundId)}" aria-pressed="${scope === "csPlusCsAddl"}">含基石同主体国配加仓 (${csAddlCount})</button>
+        </div>`
+      : "";
+
+    return `<section class="deal-section ipo-mandate-section" id="mandate-spectrum" data-micro-round="${esc(roundId)}" aria-label="基石投资者资金构成">
       <div class="ipo-micro-head">
         <div class="ipo-micro-title-block">
-          <h3>发行认购资金属性穿透光谱</h3>
-          <p>已穿透 ${bucket.count || scopedInvestors.length} 笔 · 合计 HK$${fmtHkdM(totalHkd, 1)}（${fmtUsdM(totalUsd)}）${!hasExtraIntl ? " · 本单无额外具名国配" : ""}</p>
+          <h3>基石投资者资金构成</h3>
+          <p>${scope === "csPlusCsAddl" ? `基石及同主体国配加仓共 ${bucket.count || scopedInvestors.length} 笔` : `基石配售 ${csCount} 席`} · 合计 ${fmtHkdSmart(totalHkd)}（${fmtUsdM(totalUsd)}）</p>
         </div>
         <div class="ipo-micro-head-right">
-          <div class="segmented-inline" role="group" aria-label="穿透口径">
-            <button type="button" data-mandate-scope="csOnly" data-mandate-round="${esc(roundId)}" aria-pressed="${scope === "csOnly"}">仅基石 (${csCount})</button>
-            <button type="button" data-mandate-scope="csPlusDisclosedIntl" data-mandate-round="${esc(roundId)}" aria-pressed="${scope === "csPlusDisclosedIntl"}">基石 + 已披露国配 (${allCount})</button>
-          </div>
-          <div class="segmented-inline" role="group" aria-label="光谱颗粒度">
+          ${scopeToggleHtml}
+          <div class="segmented-inline" role="group" aria-label="分类粒度">
             <button type="button" data-mandate-view="groups" data-mandate-round="${esc(roundId)}" aria-pressed="${granularity === "groups"}">四组视图</button>
             <button type="button" data-mandate-view="camps" data-mandate-round="${esc(roundId)}" aria-pressed="${granularity === "camps"}">九大阵营</button>
           </div>
         </div>
       </div>
-      <div class="ipo-mandate-bar" role="img" aria-label="认购资金属性 100% 堆叠光谱条">${barSegsHtml}</div>
+      <div class="ipo-mandate-bar" role="img" aria-label="基石投资者资金构成比例条">${barSegsHtml}</div>
       <div class="ipo-mgroup-grid">${groupCardsHtml}</div>
       ${calloutHtml}
       <div class="ipo-inv-list-head">${filterNoteHtml}</div>
@@ -16763,13 +17618,13 @@ function p0RoundFeeTerms(r){
     const deal = getDeal(roundId);
     if (!deal) return "";
     const parts = [];
-    if (deal.blastOut) parts.push('<a href="#placing-blastout">配售集中与离散余量</a>');
-    if (deal.mandate) parts.push('<a href="#mandate-spectrum">认购资金穿透</a>');
+    if (deal.blastOut) parts.push('<a href="#placing-blastout">配售结构与集中度</a>');
+    if (hasCornerstones(deal)) parts.push('<a href="#mandate-spectrum">基石资金构成</a>');
     return parts.join("");
   }
 
   // ══════════════════════════════════════════════════════════════════════════
-  // MODULE 2: Fees View (#feeScaleCurvePanel) — 2D Quadrant (B) + Cohort Stats (D)
+  // MODULE 2: Fees View (#feeScaleCurvePanel) — Bookbuilding Heat × Cornerstone & Aftermarket
   // ══════════════════════════════════════════════════════════════════════════
   function getFeePanelMode() {
     return uiState.feePanelMode;
@@ -16787,12 +17642,12 @@ function p0RoundFeeTerms(r){
     return `<div class="fee-panel-mode-bar" role="toolbar" aria-label="新股分析面板视角切换">
       <div class="segmented-inline fee-panel-mode-tabs" role="tablist" aria-label="分析模式">
         <button type="button" role="tab" data-fee-panel-mode="curve" aria-selected="${activeMode === "curve"}" aria-pressed="${activeMode === "curve"}">承销费率曲线</button>
-        <button type="button" role="tab" data-fee-panel-mode="quadrant" aria-selected="${activeMode === "quadrant"}" aria-pressed="${activeMode === "quadrant"}">配售分散度 × 投资者结构分布</button>
+        <button type="button" role="tab" data-fee-panel-mode="quadrant" aria-selected="${activeMode === "quadrant"}" aria-pressed="${activeMode === "quadrant"}">簿记热度 × 基石与后市表现</button>
       </div>
       <div class="fee-panel-quick-sorts">
         <span class="fee-panel-qs-lbl">下方列表排序：</span>
-        <button type="button" class="fee-micro-sort-pill${sortKey === "dispersedTail" ? " is-active" : ""}" data-fee-sort="dispersedTail" title="按首日离散可交易余量（HK$M）升/降序排列">离散流通余量${arrow("dispersedTail")}</button>
-        <button type="button" class="fee-micro-sort-pill${sortKey === "globalMandate" ? " is-active" : ""}" data-fee-sort="globalMandate" title="按国际长线与产业战投占已披露资金比例升/降序排列">国际长线与产业占比${arrow("globalMandate")}</button>
+        <button type="button" class="fee-micro-sort-pill${sortKey === "intlSub" ? " is-active" : ""}" data-fee-sort="intlSub" title="按国际配售认购倍数升/降序排列">国配认购倍数${arrow("intlSub")}</button>
+        <button type="button" class="fee-micro-sort-pill${sortKey === "placees" ? " is-active" : ""}" data-fee-sort="placees" title="按国际配售承配人总户数升/降序排列">国配承配户数${arrow("placees")}</button>
       </div>
     </div>`;
   }
@@ -16813,20 +17668,29 @@ function p0RoundFeeTerms(r){
   function dealMatchesCohort(deal, cohortKey) {
     if (!cohortKey || !deal) return true;
     const flags = deal.mandate?.cohortFlags || {};
+    const intlSub = num(deal.intl?.subMultiple);
+    const placees = num(deal.intl?.placeesCount);
+    const hkpoSub = num(deal.hkpo?.subMultiple);
     const top25 = num(deal.concentration?.top25?.pctIntl);
-    const tailPct = num(deal.blastOut?.dispersedTailPctOffer);
+
     switch (cohortKey) {
       case "global_industrial_ge30": return Boolean(flags.globalIndustrialGe30);
       case "domestic_inst_ge20": return Boolean(flags.domesticInstGe20);
       case "hedge_participated": return Boolean(flags.hedgeLed);
       case "policy_conduit_ge50": return Boolean(flags.policyConduitGe50);
-      case "confirmed_zero_cs": return Boolean(flags.confirmedZeroCs || deal.deductions?.cornerstoneStatus === "confirmed_zero");
+      case "confirmed_zero_cs": return !hasCornerstones(deal);
+      case "intl_sub_ge10": return intlSub !== null && intlSub >= 10;
+      case "intl_sub_2_10": return intlSub !== null && intlSub >= 2 && intlSub < 10;
+      case "intl_sub_lt2": return intlSub !== null && intlSub < 2;
+      case "placees_gt200": return placees !== null && placees > 200;
+      case "placees_121_200": return placees !== null && placees >= 121 && placees <= 200;
+      case "placees_le120": return placees !== null && placees <= 120;
+      case "hkpo_sub_ge100": return hkpoSub !== null && hkpoSub >= 100;
+      case "hkpo_sub_15_100": return hkpoSub !== null && hkpoSub >= 15 && hkpoSub < 100;
+      case "hkpo_sub_lt15": return hkpoSub !== null && hkpoSub < 15;
       case "top25_gt95": return top25 !== null && top25 > 95;
       case "top25_85_95": return top25 !== null && top25 >= 85 && top25 <= 95;
       case "top25_lt85": return top25 !== null && top25 < 85;
-      case "tail_lt15": return tailPct !== null && tailPct < 15;
-      case "tail_15_35": return tailPct !== null && tailPct >= 15 && tailPct <= 35;
-      case "tail_gt35": return tailPct !== null && tailPct > 35;
       default: return true;
     }
   }
@@ -16840,22 +17704,24 @@ function p0RoundFeeTerms(r){
       const isAct = activeCohortKey === c.key;
       const isZero = cnt === 0;
       const dRet = num(c.debutMedianRetPct);
-      const dTurn = num(c.debutMedianFloatTurnoverPct);
+      const dBrk = num(c.debutBreakIssueRatePct);
+      const dTurnHkd = num(c.debutMedianTurnoverHkd);
       const lCnt = num(c.lockup6mCount) || 0;
       const lRet = num(c.lockup6mMedianRetPct);
       const lBrk = num(c.lockup6mBreakIssueRatePct);
       const cleanLabel = resolveCohortLabel(c);
-      const cleanRule = String(c.ruleDesc || "");
+      const ruleTip = c.ruleDesc ? `${c.ruleDesc}（点击聚焦左侧散点）` : "点击聚焦左侧散点";
 
+      const debutCell = `<span class="ipo-ret-inline ${retToneClass(dRet)}">${fmtPct(dRet, 1, true)}</span>${dBrk !== null ? `<small class="ipo-cohort-sub">破发 ${Math.round(dBrk)}%</small>` : ""}`;
       const lockupCell = lCnt > 0
-        ? `<span class="ipo-ret-inline ${retToneClass(lRet)}">${fmtPct(lRet, 1, true)}</span><small class="ipo-cohort-sub">破发 ${fmtPct(lBrk, 0)} (n=${lCnt})</small>`
-        : `<span class="ipo-micro-dash">—</span><small class="ipo-cohort-sub">${cnt > 0 ? "未满6M" : "—"}</small>`;
+        ? `<span class="ipo-ret-inline ${retToneClass(lRet)}">${fmtPct(lRet, 1, true)}</span><small class="ipo-cohort-sub">破发 ${Math.round(lBrk ?? 0)}% · n=${lCnt}</small>`
+        : `<span class="ipo-micro-dash">—</span>`;
 
-      return `<tr class="ipo-cohort-row${isAct ? " is-active" : ""}${isZero ? " is-zero" : ""}" data-quad-cohort="${esc(c.key)}" tabindex="${isZero ? "-1" : "0"}" role="button" aria-pressed="${isAct}" title="${esc(cleanRule)}（点击在左侧散点图高亮对应项目）">
-        <th scope="row"><strong>${esc(cleanLabel)}</strong><small>${esc(cleanRule)}</small></th>
+      return `<tr class="ipo-cohort-row${isAct ? " is-active" : ""}${isZero ? " is-zero" : ""}" data-quad-cohort="${esc(c.key)}" tabindex="${isZero ? "-1" : "0"}" role="button" aria-pressed="${isAct}" title="${esc(ruleTip)}">
+        <th scope="row"><strong>${esc(cleanLabel)}</strong></th>
         <td class="col-num"><strong>${cnt}</strong></td>
-        <td class="col-num"><span class="ipo-ret-inline ${retToneClass(dRet)}">${fmtPct(dRet, 1, true)}</span></td>
-        <td class="col-num">${dTurn !== null ? `${dTurn.toFixed(1)}%` : "—"}</td>
+        <td class="col-num">${debutCell}</td>
+        <td class="col-num">${fmtHkdTurnoverCompact(dTurnHkd)}</td>
         <td class="col-num">${lockupCell}</td>
       </tr>`;
     }).join("");
@@ -16872,8 +17738,8 @@ function p0RoundFeeTerms(r){
     const matchedIds = new Set((activeRows || listed).map(r => r.id));
     const hasActiveFilter = Boolean(ctx.hasActiveFilter);
 
-    const xMode = uiState.quadX;
-    const yMode = uiState.quadY;
+    const xMode = ["intlSub", "placees", "hkpoSub"].includes(uiState.quadX) ? uiState.quadX : "intlSub";
+    const yMode = ["day1Ret", "globalCsPct", "policyCsPct"].includes(uiState.quadY) ? uiState.quadY : "day1Ret";
     const includeZero = uiState.quadIncludeZeroCs;
     const hlPillar = uiState.quadHighlightPillar;
     const hlCohort = uiState.quadHighlightCohort;
@@ -16882,37 +17748,32 @@ function p0RoundFeeTerms(r){
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
 
-    // Count zero-cs deals for toggle label
     let zeroCsTotal = 0;
     const rawPts = [];
     for (const r of listed) {
       const deal = dealsMap[r.id];
       if (!deal) continue;
-      const isZeroCs = Boolean(deal.mandate?.cohortFlags?.confirmedZeroCs || deal.deductions?.cornerstoneStatus === "confirmed_zero");
+      const isZeroCs = !hasCornerstones(deal);
       if (isZeroCs) zeroCsTotal += 1;
       if (isZeroCs && !includeZero) continue;
 
-      const bo = deal.blastOut || {};
-      const mBucket = deal.mandate?.csPlusDisclosedIntl || deal.mandate?.csOnly || {};
+      const csOnly = deal.mandate?.csOnly || {};
       const grossHkd = num(deal.pricing?.totalAllocatedGrossHkd) || num(deal.pricing?.initialGrossHkd) || num(r.offered?.gross?.value) || 1e8;
 
       let xVal = null;
-      if (xMode === "dispersedPct") xVal = num(bo.dispersedTailPctOffer);
-      else if (xMode === "dispersedYi") xVal = num(bo.dispersedTailHkd) !== null ? num(bo.dispersedTailHkd) / 1e8 : null;
-      else if (xMode === "exTop25Pct") {
-        const exT25 = num(deal.concentration?.exTop25IntlPctIntl);
-        const t25 = num(deal.concentration?.top25?.pctIntl);
-        xVal = exT25 !== null ? Math.max(0, Math.min(100, exT25)) : (t25 !== null ? Math.max(0, 100 - t25) : null);
-      }
+      if (xMode === "intlSub") xVal = num(deal.intl?.subMultiple);
+      else if (xMode === "placees") xVal = num(deal.intl?.placeesCount);
+      else if (xMode === "hkpoSub") xVal = num(deal.hkpo?.subMultiple);
 
       let yVal = null;
-      if (yMode === "globalPct") yVal = isZeroCs && !deal.mandate?.hasDisclosedMandate ? 0 : (num(mBucket.byGroupPct?.global_industrial) ?? 0);
-      else yVal = isZeroCs && !deal.mandate?.hasDisclosedMandate ? 0 : (num(mBucket.byGroupPct?.policy_conduit_spv) ?? 0);
+      if (yMode === "day1Ret") yVal = num(deal.aftermarket?.day1?.changePct);
+      else if (yMode === "globalCsPct") yVal = isZeroCs ? 0 : (num(csOnly.byGroupPct?.global_industrial) ?? 0);
+      else yVal = isZeroCs ? 0 : (num(csOnly.byGroupPct?.policy_conduit_spv) ?? 0);
 
       if (xVal === null || yVal === null) continue;
       const pillarId = deal.primaryPillarId || "tmt_semi_hw";
       const pillar = PILLAR_META[pillarId] || { id: pillarId, label: "其他", short: "其他", color: "#64748b" };
-      const radius = Math.max(4.4, Math.min(16.5, 3.3 + Math.sqrt(Math.max(0.2, grossHkd / 1e8)) * 1.12));
+      const radius = Math.max(4.4, Math.min(16, 3.4 + Math.sqrt(Math.max(0.2, grossHkd / 1e8)) * 1.1));
 
       rawPts.push({
         id: r.id,
@@ -16930,38 +17791,68 @@ function p0RoundFeeTerms(r){
       });
     }
 
-    // Scales
-    let xToPx, xTicks, xRefVal, xAxisTitle;
-    if (xMode === "dispersedYi") {
-      const minLog = Math.log10(0.15);
-      const maxLog = Math.log10(180);
-      xToPx = v => padL + ((Math.min(maxLog, Math.max(minLog, Math.log10(Math.max(0.15, v)))) - minLog) / (maxLog - minLog)) * plotW;
-      xTicks = [[0.2, "0.2亿"], [0.5, "0.5亿"], [1, "1亿"], [3, "3亿"], [10, "10亿"], [30, "30亿"], [100, "100亿"]];
-      xRefVal = 3;
-      xAxisTitle = "首日离散可交易余量（HK$ 亿 · 对数轴）→";
-    } else if (xMode === "exTop25Pct") {
-      const xMax = Math.max(40, Math.min(100, Math.ceil(Math.max(30, ...rawPts.map(p => p.xVal)) / 10) * 10));
-      xToPx = v => padL + (Math.min(xMax, Math.max(0, v)) / xMax) * plotW;
-      const step = xMax <= 50 ? 10 : 20;
+    // X Scale
+    let xToPx, xTicks, xRefVal, xAxisTitle, xLowLbl, xHighLbl;
+    if (xMode === "placees") {
+      const maxPl = Math.max(300, Math.ceil(Math.max(250, ...rawPts.map(p => p.xVal)) / 100) * 100);
+      xToPx = v => padL + (Math.min(maxPl, Math.max(0, v)) / maxPl) * plotW;
       xTicks = [];
-      for (let t = 0; t <= xMax; t += step) xTicks.push([t, `${t}%`]);
-      xRefVal = 15;
-      xAxisTitle = "国配 Top 25 以外离散占比（100% − Top 25 占比）→";
+      for (let t = 0; t <= maxPl; t += 100) xTicks.push([t, `${t}`]);
+      xRefVal = 120;
+      xAxisTitle = "国配承配人总户数 →";
+      xLowLbl = "承配 ≤120户";
+      xHighLbl = "承配 >120户";
+    } else if (xMode === "hkpoSub") {
+      const minL = Math.log10(0.4);
+      const maxL = Math.log10(20000);
+      xToPx = v => padL + ((Math.min(maxL, Math.max(minL, Math.log10(Math.max(0.4, v)))) - minL) / (maxL - minL)) * plotW;
+      xTicks = [[1, "1倍"], [10, "10倍"], [100, "100倍"], [1000, "1,000倍"], [10000, "10,000倍"]];
+      xRefVal = 100;
+      xAxisTitle = "香港公开发售认购倍数（对数轴）→";
+      xLowLbl = "公开 <100倍";
+      xHighLbl = "公开 ≥100倍";
     } else {
-      xToPx = v => padL + (Math.min(100, Math.max(0, v)) / 100) * plotW;
-      xTicks = [[0, "0%"], [20, "20%"], [40, "40%"], [60, "60%"], [80, "80%"], [100, "100%"]];
-      xRefVal = 25;
-      xAxisTitle = "首日离散可交易余量占全球发售 %（Top 25 外国配 + 香港公开发售）→";
+      const minL = Math.log10(0.8);
+      const maxL = Math.log10(1500);
+      xToPx = v => padL + ((Math.min(maxL, Math.max(minL, Math.log10(Math.max(0.8, v)))) - minL) / (maxL - minL)) * plotW;
+      xTicks = [[1, "1倍"], [2, "2倍"], [5, "5倍"], [10, "10倍"], [25, "25倍"], [100, "100倍"], [500, "500倍"]];
+      xRefVal = 10;
+      xAxisTitle = "国际配售认购倍数（对数轴）→";
+      xLowLbl = "国配 <10倍";
+      xHighLbl = "国配 ≥10倍";
     }
 
-    const yToPx = v => padT + (1 - Math.min(100, Math.max(0, v)) / 100) * plotH;
-    const yTicks = [0, 25, 50, 75, 100];
-    const yRefVal = yMode === "globalPct" ? 30 : 50;
-    const yAxisTitle = yMode === "globalPct"
-      ? "国际长线与产业战投占比 %"
-      : "国资平台·场外专户·单一载体占比 %";
+    // Y Scale
+    let yToPx, yTicks, yRefVal, yAxisTitle, yHighLbl, yLowLbl, underwaterShadeSvg = "", breakLineSvg = "";
+    if (yMode === "day1Ret") {
+      const K = 55;
+      const yMinS = Math.asinh(-65 / K);
+      const yMaxS = Math.asinh(400 / K);
+      yToPx = v => {
+        const s = Math.asinh(Math.max(-65, Math.min(400, v)) / K);
+        return padT + (1 - (s - yMinS) / (yMaxS - yMinS)) * plotH;
+      };
+      yTicks = [[-50, "−50%"], [0, "0%"], [50, "+50%"], [100, "+100%"], [200, "+200%"], [350, "+350%"]];
+      yRefVal = 0;
+      yAxisTitle = "首日涨跌幅 %";
+      yHighLbl = "首日上涨";
+      yLowLbl = "首日破发";
+      const zeroY = yToPx(0);
+      const botY = H - padB;
+      underwaterShadeSvg = `<rect x="${padL}" y="${zeroY.toFixed(1)}" width="${plotW}" height="${Math.max(0, botY - zeroY).toFixed(1)}" fill="rgba(185, 28, 28, 0.045)" pointer-events="none"></rect>`;
+      breakLineSvg = `<g pointer-events="none">
+        <line x1="${padL}" x2="${W - padR}" y1="${zeroY.toFixed(1)}" y2="${zeroY.toFixed(1)}" stroke="#b91c1c" stroke-opacity="0.58" stroke-width="1.25" stroke-dasharray="5 3"></line>
+        <text x="${W - padR - 4}" y="${(zeroY - 4).toFixed(1)}" text-anchor="end" font-size="9" font-weight="650" fill="#991b1b">0% 破发线</text>
+      </g>`;
+    } else {
+      yToPx = v => padT + (1 - Math.min(100, Math.max(0, v)) / 100) * plotH;
+      yTicks = [[0, "0%"], [25, "25%"], [50, "50%"], [75, "75%"], [100, "100%"]];
+      yRefVal = yMode === "globalCsPct" ? 30 : 50;
+      yAxisTitle = yMode === "globalCsPct" ? "基石国际长线与战投占比 %" : "基石国资·专户·单一载体占比 %";
+      yHighLbl = yMode === "globalCsPct" ? "基石长线/战投 ≥30%" : "基石国资/专户 ≥50%";
+      yLowLbl = yMode === "globalCsPct" ? "基石长线/战投 <30%" : "基石国资/专户 <50%";
+    }
 
-    // Compute coordinates & sort largest radius first so smaller bubbles stay selectable on top
     const pts = rawPts
       .map(p => ({ ...p, cx: xToPx(p.xVal), cy: yToPx(p.yVal) }))
       .sort((a, b) => b.radius - a.radius);
@@ -16972,9 +17863,8 @@ function p0RoundFeeTerms(r){
     const litPts = pts.filter(isLit);
     const dimPts = anySpotlight ? pts.filter(p => !isLit(p)) : [];
 
-    // Grid & Quadrant Reference Lines
-    const gridSvg = yTicks.map(t =>
-      `<line class="fee-curve-grid" x1="${padL}" x2="${W - padR}" y1="${yToPx(t).toFixed(1)}" y2="${yToPx(t).toFixed(1)}" /><text class="fee-curve-axis-label" x="${padL - 7}" y="${(yToPx(t) + 3.5).toFixed(1)}" text-anchor="end">${t}%</text>`
+    const gridSvg = yTicks.map(([v, lbl]) =>
+      `<line class="fee-curve-grid" x1="${padL}" x2="${W - padR}" y1="${yToPx(v).toFixed(1)}" y2="${yToPx(v).toFixed(1)}" /><text class="fee-curve-axis-label" x="${padL - 7}" y="${(yToPx(v) + 3.5).toFixed(1)}" text-anchor="end">${lbl}</text>`
     ).join("") + xTicks.map(([v, lbl]) =>
       `<line class="fee-curve-grid is-x" x1="${xToPx(v).toFixed(1)}" x2="${xToPx(v).toFixed(1)}" y1="${padT}" y2="${H - padB}" /><text class="fee-curve-axis-label" x="${xToPx(v).toFixed(1)}" y="${H - 18}" text-anchor="middle">${lbl}</text>`
     ).join("");
@@ -16983,35 +17873,22 @@ function p0RoundFeeTerms(r){
     const refY = yToPx(yRefVal);
     const refLinesSvg = `<g class="ipo-quad-refs" pointer-events="none">
       <line x1="${refX.toFixed(1)}" x2="${refX.toFixed(1)}" y1="${padT}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"></line>
-      <line x1="${padL}" x2="${W - padR}" y1="${refY.toFixed(1)}" y2="${refY.toFixed(1)}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"></line>
-    </g>`;
-
-    const qLabels = yMode === "globalPct"
-      ? {
-          tl: "高集中 · 国际长线与战投 ≥30%",
-          tr: "高分散 · 国际长线与战投 ≥30%",
-          bl: "高集中 · 国际长线与战投 <30%",
-          br: "高分散 · 国际长线与战投 <30%",
-        }
-      : {
-          tl: "高集中 · 国资/专户/SPV ≥50%",
-          tr: "高分散 · 国资/专户/SPV ≥50%",
-          bl: "高集中 · 国资/专户/SPV <50%",
-          br: "高分散 · 国资/专户/SPV <50%",
-        };
+      ${yMode !== "day1Ret" ? `<line x1="${padL}" x2="${W - padR}" y1="${refY.toFixed(1)}" y2="${refY.toFixed(1)}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"></line>` : ""}
+    </g>${breakLineSvg}`;
 
     const cornerLabelsSvg = `<g class="ipo-quad-corner-labels" pointer-events="none">
-      <text x="${padL + 6}" y="${padT + 12}" text-anchor="start">${qLabels.tl}</text>
-      <text x="${W - padR - 6}" y="${padT + 12}" text-anchor="end">${qLabels.tr}</text>
-      <text x="${padL + 6}" y="${H - padB - 6}" text-anchor="start">${qLabels.bl}</text>
-      <text x="${W - padR - 6}" y="${H - padB - 6}" text-anchor="end">${qLabels.br}</text>
+      <text x="${padL + 6}" y="${padT + 12}" text-anchor="start">${esc(xLowLbl)} · ${esc(yHighLbl)}</text>
+      <text x="${W - padR - 6}" y="${padT + 12}" text-anchor="end">${esc(xHighLbl)} · ${esc(yHighLbl)}</text>
+      <text x="${padL + 6}" y="${H - padB - 6}" text-anchor="start">${esc(xLowLbl)} · ${esc(yLowLbl)}</text>
+      <text x="${W - padR - 6}" y="${H - padB - 6}" text-anchor="end">${esc(xHighLbl)} · ${esc(yLowLbl)}</text>
       <text class="ipo-quad-axis-title" x="${(padL + W - padR) / 2}" y="${H - 3}" text-anchor="middle">${esc(xAxisTitle)}</text>
       <text class="ipo-quad-axis-title" x="${padL + 4}" y="12" text-anchor="start">${esc(yAxisTitle)}</text>
     </g>`;
 
     const renderBubble = (p, dimmed) => {
       const cx = p.cx.toFixed(1), cy = p.cy.toFixed(1), r = p.radius.toFixed(1);
-      const aria = `${p.deal.issuer} (${p.deal.code}.HK) · ${p.pillar.short} · X=${p.xVal.toFixed(1)} · Y=${p.yVal.toFixed(1)}%`;
+      const yTxt = yMode === "day1Ret" ? fmtPct(p.yVal, 1, true) : `${p.yVal.toFixed(1)}%`;
+      const aria = `${p.deal.issuer} (${p.deal.code}.HK) · ${p.pillar.short} · ${yTxt}`;
       const cls = `ipo-quad-dot${dimmed ? " is-dimmed" : anySpotlight ? " is-highlighted" : ""}${p.isZeroCs ? " is-zero-cs" : ""}`;
       const fill = p.isZeroCs ? "#ffffff" : p.pillar.color;
       const stroke = p.isZeroCs ? p.pillar.color : (anySpotlight && !dimmed ? "#0f172a" : "#ffffff");
@@ -17022,7 +17899,6 @@ function p0RoundFeeTerms(r){
     const dotsSvg = `<g class="ipo-quad-dots-dim">${dimPts.map(p => renderBubble(p, true)).join("")}</g>`
       + `<g class="ipo-quad-dots-lit">${litPts.map(p => renderBubble(p, false)).join("")}</g>`;
 
-    // 9-Pillar Interactive Legend Strip
     const pillarCounts = new Map();
     for (const p of pts) pillarCounts.set(p.pillarId, (pillarCounts.get(p.pillarId) || 0) + 1);
     const pillarLegendHtml = Object.values(PILLAR_META).map(pm => {
@@ -17034,28 +17910,30 @@ function p0RoundFeeTerms(r){
 
     const activeSpotlightBar = (hlPillar || hlCohort)
       ? `<div class="ipo-quad-spotlight-bar">
-          <span>当前图内聚焦：<strong>${hlPillar ? esc(PILLAR_META[hlPillar]?.label || hlPillar) : ""}${hlPillar && hlCohort ? " + " : ""}${hlCohort ? esc(findCohortLabel(data.aftermarketCohortStats, hlCohort)) : ""}</strong>（点亮 ${litPts.length} / ${pts.length} 宗）</span>
-          <button type="button" class="ipo-inv-clear-btn" data-quad-clear-spotlight>清除聚焦 ×</button>
+          <span>图内聚焦：<strong>${hlPillar ? esc(PILLAR_META[hlPillar]?.label || hlPillar) : ""}${hlPillar && hlCohort ? " + " : ""}${hlCohort ? esc(findCohortLabel(data.aftermarketCohortStats, hlCohort)) : ""}</strong>（${litPts.length} / ${pts.length} 宗）</span>
+          <button type="button" class="ipo-inv-clear-btn" data-quad-clear-spotlight>清除 ×</button>
         </div>`
       : "";
 
-    // Right Column: Idea D Empirical Aftermarket Validation
+    // Right Column: Compact Bookbuilding & Cornerstone Cohort Tables
     const cohortStats = data.aftermarketCohortStats || {};
+    const bookTab = ["intlSub", "placees", "hkpoSub"].includes(uiState.cohortBookTab) ? uiState.cohortBookTab : "intlSub";
+    const bookList = bookTab === "placees"
+      ? (cohortStats.byPlaceesCohort || [])
+      : bookTab === "hkpoSub"
+        ? (cohortStats.byHkpoSubCohort || [])
+        : (cohortStats.byIntlSubCohort || []);
+    const bookRowsHtml = renderCohortTableRows(bookList, hlCohort);
     const mandateRowsHtml = renderCohortTableRows(cohortStats.byMandateCohort || [], hlCohort);
-    const secTab = uiState.cohortSecondaryTab === "dispersedTail" ? "dispersedTail" : "concentration";
-    const secList = secTab === "dispersedTail"
-      ? (cohortStats.byDispersedTailCohort || [])
-      : (cohortStats.byConcentrationCohort || []);
-    const secRowsHtml = renderCohortTableRows(secList, hlCohort);
 
     const summaryMeta = anySpotlight
-      ? `点亮 ${litPts.length} / ${pts.length} 宗（共 ${listed.length} 宗已定价新股）· 点击气泡直达新股档案`
-      : `实证覆盖 ${pts.length} / ${listed.length} 宗已定价新股 · 气泡面积 ∝ 募资规模 · 点击直达档案`;
+      ? `聚焦 ${litPts.length} / ${pts.length} 宗 · 点击圆点直达新股档案`
+      : `共 ${pts.length} 宗已定价新股 · 圆点大小对应募资额 · 点击直达档案`;
 
     panel.hidden = false;
     panel.open = ctx.isOpen !== undefined ? Boolean(ctx.isOpen) : true;
     panel.classList.toggle("is-filtered", anySpotlight);
-    panel.innerHTML = `<summary><span>2026 新股配售分散度 × 投资者结构分布与后验实证</span><small class="col-num">${esc(summaryMeta)}</small></summary>
+    panel.innerHTML = `<summary><span>2026 新股簿记认购热度 × 基石构成与后市表现</span><small class="col-num">${esc(summaryMeta)}</small></summary>
       ${buildFeeModeBarHtml("quadrant")}
       <div class="fee-quad-body">
         <div class="fee-quad-chart-col">
@@ -17063,74 +17941,75 @@ function p0RoundFeeTerms(r){
             <div class="ipo-quad-axis-grp">
               <span class="ipo-quad-ctrl-lbl">横轴 X</span>
               <div class="segmented-inline" role="group" aria-label="横轴指标">
-                <button type="button" data-quad-x="dispersedPct" aria-pressed="${xMode === "dispersedPct"}">离散余量 %</button>
-                <button type="button" data-quad-x="dispersedYi" aria-pressed="${xMode === "dispersedYi"}">离散余量 HK$亿</button>
-                <button type="button" data-quad-x="exTop25Pct" aria-pressed="${xMode === "exTop25Pct"}">国配Top25外 %</button>
+                <button type="button" data-quad-x="intlSub" aria-pressed="${xMode === "intlSub"}">国配认购倍数</button>
+                <button type="button" data-quad-x="placees" aria-pressed="${xMode === "placees"}">国配承配户数</button>
+                <button type="button" data-quad-x="hkpoSub" aria-pressed="${xMode === "hkpoSub"}">公开发售倍数</button>
               </div>
             </div>
             <div class="ipo-quad-axis-grp">
               <span class="ipo-quad-ctrl-lbl">纵轴 Y</span>
               <div class="segmented-inline" role="group" aria-label="纵轴指标">
-                <button type="button" data-quad-y="globalPct" aria-pressed="${yMode === "globalPct"}">国际长线与产业 %</button>
-                <button type="button" data-quad-y="policyPct" aria-pressed="${yMode === "policyPct"}">国资·专户·SPV %</button>
+                <button type="button" data-quad-y="day1Ret" aria-pressed="${yMode === "day1Ret"}">首日涨跌幅 %</button>
+                <button type="button" data-quad-y="globalCsPct" aria-pressed="${yMode === "globalCsPct"}">基石长线与战投 %</button>
+                <button type="button" data-quad-y="policyCsPct" aria-pressed="${yMode === "policyCsPct"}">基石国资·专户 %</button>
               </div>
             </div>
-            <button type="button" class="ipo-quad-zero-toggle${includeZero ? " is-active" : ""}" data-quad-toggle-zero aria-pressed="${includeZero}" title="空心圆表示零基石项目">含零基石 (${zeroCsTotal})</button>
+            <button type="button" class="ipo-quad-zero-toggle${includeZero ? " is-active" : ""}" data-quad-toggle-zero aria-pressed="${includeZero}" title="空心圆代表无基石项目">含无基石 (${zeroCsTotal})</button>
           </div>
           ${activeSpotlightBar}
           <div class="fee-quad-chart-wrap" id="feeQuadChartWrap">
-            ${pts.length ? `<svg class="fee-quad-svg" id="feeQuadSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 港股新股配售分散度与投资者结构二维分布图">${gridSvg}${refLinesSvg}${cornerLabelsSvg}${dotsSvg}</svg>` : `<div class="ipo-quad-empty">当前横轴指标（${xMode === "exTop25Pct" ? "FINI 国配 Top 25 占比" : "离散余量"}）待 FINI 集中度表合并后显示，可先切换至「离散余量 %」查看全量 124 宗。</div>`}
+            ${pts.length ? `<svg class="fee-quad-svg" id="feeQuadSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 港股新股簿记热度、基石构成与后市表现散点图">${underwaterShadeSvg}${gridSvg}${refLinesSvg}${cornerLabelsSvg}${dotsSvg}</svg>` : `<div class="ipo-quad-empty">当前筛选条件下暂无可展示样本。</div>`}
             <div class="fee-dot-popover ipo-quad-popover" id="feeQuadPopover" role="tooltip" hidden></div>
           </div>
           <div class="ipo-quad-legend-bar">
-            <div class="ipo-quad-pillars" aria-label="按九大行业板块着色（点击聚焦）">${pillarLegendHtml}</div>
+            <div class="ipo-quad-pillars" aria-label="按行业板块着色（点击聚焦）">${pillarLegendHtml}</div>
             <div class="ipo-quad-size-key" aria-hidden="true">
-              <span><i class="is-hollow"></i>零基石</span>
-              <span>气泡半径 ∝ √募资额</span>
+              <span><i class="is-hollow"></i>无基石</span>
+              <span>圆点大小对应募资额</span>
             </div>
           </div>
         </div>
         <div class="fee-quad-cohort-col">
           <div class="ipo-cohort-block">
             <div class="ipo-cohort-head">
-              <h4>按认购资金属性分组 · 后验实证</h4>
-              <span>点击行联动左侧散点</span>
+              <h4>按簿记热度与分销广度</h4>
+              <div class="segmented-inline ipo-cohort-mini-tabs" role="group" aria-label="簿记分组切换">
+                <button type="button" data-quad-book-tab="intlSub" aria-pressed="${bookTab === "intlSub"}">国配倍数</button>
+                <button type="button" data-quad-book-tab="placees" aria-pressed="${bookTab === "placees"}">国配户数</button>
+                <button type="button" data-quad-book-tab="hkpoSub" aria-pressed="${bookTab === "hkpoSub"}">公开倍数</button>
+              </div>
             </div>
             <table class="ipo-cohort-table">
               <thead>
                 <tr>
-                  <th scope="col">分组口径</th>
+                  <th scope="col">分组</th>
                   <th scope="col" class="col-num">宗数</th>
-                  <th scope="col" class="col-num">首日中位</th>
-                  <th scope="col" class="col-num">首日换手</th>
+                  <th scope="col" class="col-num">首日中位 / 破发</th>
+                  <th scope="col" class="col-num">首日成交中位</th>
+                  <th scope="col" class="col-num">6M解禁 / 破发</th>
+                </tr>
+              </thead>
+              <tbody>${bookRowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="ipo-cohort-block">
+            <div class="ipo-cohort-head">
+              <h4>按基石资金构成（仅基石）</h4>
+              <span>点击行聚焦左侧散点</span>
+            </div>
+            <table class="ipo-cohort-table">
+              <thead>
+                <tr>
+                  <th scope="col">分组</th>
+                  <th scope="col" class="col-num">宗数</th>
+                  <th scope="col" class="col-num">首日中位 / 破发</th>
+                  <th scope="col" class="col-num">首日成交中位</th>
                   <th scope="col" class="col-num">6M解禁 / 破发</th>
                 </tr>
               </thead>
               <tbody>${mandateRowsHtml}</tbody>
             </table>
           </div>
-          <div class="ipo-cohort-block">
-            <div class="ipo-cohort-head">
-              <h4>按配售集中度分组 · 后验实证</h4>
-              <div class="segmented-inline ipo-cohort-mini-tabs" role="group" aria-label="集中度分组切换">
-                <button type="button" data-quad-sec-tab="concentration" aria-pressed="${secTab === "concentration"}">国配 Top 25</button>
-                <button type="button" data-quad-sec-tab="dispersedTail" aria-pressed="${secTab === "dispersedTail"}">首日离散余量</button>
-              </div>
-            </div>
-            <table class="ipo-cohort-table">
-              <thead>
-                <tr>
-                  <th scope="col">分组口径</th>
-                  <th scope="col" class="col-num">宗数</th>
-                  <th scope="col" class="col-num">首日中位</th>
-                  <th scope="col" class="col-num">首日换手</th>
-                  <th scope="col" class="col-num">6M解禁 / 破发</th>
-                </tr>
-              </thead>
-              <tbody>${secRowsHtml}</tbody>
-            </table>
-          </div>
-          <p class="ipo-cohort-foot">口径：中位数基于公开挂牌行情与 FINI 配发结果统计；首日换手率 = 首日成交股数 ÷ 首日无禁售流通股；6M 解禁仅纳入已满禁售期样本（标示 n）。全部统计均属客观披露汇总。</p>
         </div>
       </div>`;
     return true;
@@ -17140,7 +18019,13 @@ function p0RoundFeeTerms(r){
     if (!key) return "";
     if (COHORT_CLEAN_LABELS[key]) return COHORT_CLEAN_LABELS[key];
     if (!stats) return key;
-    for (const list of [stats.byMandateCohort, stats.byConcentrationCohort, stats.byDispersedTailCohort]) {
+    for (const list of [
+      stats.byMandateCohort,
+      stats.byIntlSubCohort,
+      stats.byPlaceesCohort,
+      stats.byHkpoSubCohort,
+      stats.byConcentrationCohort,
+    ]) {
       const hit = (list || []).find(x => x.key === key);
       if (hit) return hit.label;
     }
@@ -17159,25 +18044,23 @@ function p0RoundFeeTerms(r){
     if (!pt) return;
 
     const d = pt.deal;
-    const bo = d.blastOut || {};
     const conc = d.concentration || {};
-    const mBucket = d.mandate?.csPlusDisclosedIntl || d.mandate?.csOnly || {};
+    const csOnly = d.mandate?.csOnly || {};
     const am1 = d.aftermarket?.day1 || {};
     const am6 = d.aftermarket?.lockup6m || {};
-    const top25Pct = num(conc.top25?.pctIntl);
+    const top25Pct = num(conc.marginalTiers?.[3]?.cumPctIntl) ?? num(conc.top25?.pctIntl);
 
-    // Mini 4-group mandate bar inside tooltip
-    const miniBar = d.mandate?.hasDisclosedMandate
+    const miniBar = hasCornerstones(d)
       ? `<div class="ipo-qpop-mbar">${GROUP_ORDER.map(gid => {
-          const pct = num(mBucket.byGroupPct?.[gid]) || 0;
+          const pct = num(csOnly.byGroupPct?.[gid]) || 0;
           return pct > 0.2 ? `<i style="width:${pct.toFixed(1)}%;background:${GROUP_META[gid].color}"></i>` : "";
         }).join("")}</div>
-        <div class="ipo-qpop-mlegend">长线/战投 ${fmtPct(mBucket.byGroupPct?.global_industrial, 0)} · 公募险资 ${fmtPct(mBucket.byGroupPct?.domestic_inst, 0)} · 对冲 ${fmtPct(mBucket.byGroupPct?.hedge_trading, 0)} · 国资/专户/SPV ${fmtPct(mBucket.byGroupPct?.policy_conduit_spv, 0)}</div>`
-      : `<div class="ipo-qpop-mlegend">配发结果确认零基石（100% 市场化分销）</div>`;
+        <div class="ipo-qpop-mlegend">基石构成：长线/战投 ${fmtPct(csOnly.byGroupPct?.global_industrial, 0)} · 公募险资 ${fmtPct(csOnly.byGroupPct?.domestic_inst, 0)} · 对冲 ${fmtPct(csOnly.byGroupPct?.hedge_trading, 0)} · 国资/专户/SPV ${fmtPct(csOnly.byGroupPct?.policy_conduit_spv, 0)}</div>`
+      : `<div class="ipo-qpop-mlegend">未设基石配售（100% 市场化分销）</div>`;
 
     const lock6Txt = am6.status === "unlocked" && num(am6.returnPct) !== null
       ? `<span class="ipo-ret-inline ${retToneClass(am6.returnPct)}">${fmtPct(am6.returnPct, 1, true)}</span>`
-      : (am6.status === "locked" ? "禁售中" : "—");
+      : (am6.status === "locked" ? `禁售中（${esc(am6.lockupEndDate || "未满6M")}）` : "无基石解禁");
 
     pop.classList.toggle("is-pinned", Boolean(pinned));
     pop.dataset.pinnedRound = pinned ? d.roundId : "";
@@ -17186,14 +18069,14 @@ function p0RoundFeeTerms(r){
         <span class="fdp-badge" style="border-left:3px solid ${pt.pillar.color};padding-left:6px">${esc(pt.pillar.short)} · ${esc(d.listingDate || "")}</span>
       </div>
       <dl class="fdp-grid">
-        <div><dt>发行规模</dt><dd class="col-num">${fmtHkdCn(pt.grossHkd)}</dd></div>
-        <div><dt>首日离散余量</dt><dd class="col-num"><strong>HK$${fmtHkdM(bo.dispersedTailHkd, 1)}</strong> <em>(${fmtPct(bo.dispersedTailPctOffer, 1)})</em></dd></div>
-        <div><dt>国配 Top 25 / 户数</dt><dd class="col-num">${top25Pct !== null ? `${top25Pct.toFixed(1)}%` : "—"}${num(d.intl?.placeesCount) !== null ? ` · ${fmtInt(d.intl.placeesCount)}户` : ""}</dd></div>
-        <div><dt>首日涨跌 / 换手</dt><dd class="col-num"><span class="ipo-ret-inline ${retToneClass(am1.changePct)}">${fmtPct(am1.changePct, 1, true)}</span> · ${num(am1.floatTurnoverPct) !== null ? `${am1.floatTurnoverPct.toFixed(1)}%` : "—"}</dd></div>
+        <div><dt>发行规模</dt><dd class="col-num">${fmtHkdSmart(pt.grossHkd)}</dd></div>
+        <div><dt>国配 / 公开认购</dt><dd class="col-num"><strong>${esc(fmtMultiple(d.intl?.subMultiple))}</strong> / ${esc(fmtMultiple(d.hkpo?.subMultiple))}</dd></div>
+        <div><dt>国配户数 / 前25名</dt><dd class="col-num">${num(d.intl?.placeesCount) !== null ? `${fmtInt(d.intl.placeesCount)}户` : "—"}${top25Pct !== null ? ` · ${top25Pct.toFixed(1)}%` : ""}</dd></div>
+        <div><dt>首日涨跌 / 成交额</dt><dd class="col-num"><span class="ipo-ret-inline ${retToneClass(am1.changePct)}">${fmtPct(am1.changePct, 1, true)}</span> · ${fmtHkdTurnoverCompact(am1.turnoverHkd)}</dd></div>
       </dl>
       ${miniBar}
       <div class="ipo-qpop-subrow"><span>6M 解禁累计回报：${lock6Txt}</span></div>
-      ${pinned ? `<button type="button" class="fdp-open-btn" data-round-id="${esc(d.roundId)}">查看新股完整档案 →</button>` : `<div class="fdp-foot">点击气泡直达新股完整档案 →</div>`}`;
+      ${pinned ? `<button type="button" class="fdp-open-btn" data-round-id="${esc(d.roundId)}">查看新股完整档案 →</button>` : `<div class="fdp-foot">点击圆点直达新股完整档案 →</div>`}`;
     pop.hidden = false;
 
     const wrapRect = wrap.getBoundingClientRect?.();
@@ -17224,32 +18107,27 @@ function p0RoundFeeTerms(r){
   }
 
   // ══════════════════════════════════════════════════════════════════════════
-  // MODULE 2B: Optional Sortable Columns & Sort Values for #feesView Roster
+  // MODULE 2B: Sortable Roster Columns (国配 / 公开认购 & 基石长线/战投)
   // ══════════════════════════════════════════════════════════════════════════
   function getFeeSortValue(row, sortKey) {
     if (!row || row.route !== "listed_offering") return null;
     const deal = getDeal(row.id);
     if (!deal) return null;
-    if (sortKey === "dispersedTail") {
-      return num(deal.blastOut?.dispersedTailHkd);
-    }
-    if (sortKey === "dispersedTailPct") {
-      return num(deal.blastOut?.dispersedTailPctOffer);
-    }
+    if (sortKey === "intlSub") return num(deal.intl?.subMultiple);
+    if (sortKey === "placees") return num(deal.intl?.placeesCount);
+    if (sortKey === "hkpoSub") return num(deal.hkpo?.subMultiple);
     if (sortKey === "globalMandate") {
-      if (!deal.mandate?.hasDisclosedMandate) return null;
-      const b = deal.mandate.csPlusDisclosedIntl || deal.mandate.csOnly;
-      return num(b?.byGroupPct?.global_industrial);
+      if (!hasCornerstones(deal)) return null;
+      return num(deal.mandate.csOnly?.byGroupPct?.global_industrial);
     }
     return null;
   }
 
-  function renderFeeRosterMicroHeaders(sortKey, sortDir) {
+  function renderFeeRosterMicroHeaders() {
     if (!hasData()) return [];
-    const arrow = k => sortKey === k ? (sortDir === "desc" ? " ↓" : " ↑") : "";
     return [
-      ["离散流通余量", "dispersedTail", "", false],
-      ["国际长线/战投", "globalMandate", "", false],
+      ["国配 / 公开认购", "intlSub", "", false],
+      ["基石长线/战投", "globalMandate", "", false],
     ];
   }
 
@@ -17257,32 +18135,29 @@ function p0RoundFeeTerms(r){
     if (!hasData() || !row || row.route !== "listed_offering") return "";
     const deal = getDeal(row.id);
     if (!deal) {
-      return `<td class="col-num fee-micro-col" data-label="离散流通余量"><span class="data-missing">—</span></td><td class="col-num fee-micro-col" data-label="国际长线/战投"><span class="data-missing">—</span></td>`;
+      return `<td class="col-num fee-micro-col" data-label="国配 / 公开认购"><span class="data-missing">—</span></td><td class="col-num fee-micro-col" data-label="基石长线/战投"><span class="data-missing">—</span></td>`;
     }
-    const bo = deal.blastOut || {};
-    const tailHkd = num(bo.dispersedTailHkd);
-    const tailPct = num(bo.dispersedTailPctOffer);
-    const exTop25 = num(deal.concentration?.exTop25IntlPctIntl);
-    const top25Pct = exTop25 !== null ? Math.max(0, Math.min(100, 100 - exTop25)) : num(deal.concentration?.top25?.pctIntl);
 
-    const tailCell = tailHkd !== null
-      ? `<td class="col-num fee-micro-col" data-label="离散流通余量" title="首日离散可交易余量（国配第26名起 + 香港公开发售）"><strong>HK$${fmtHkdM(tailHkd, 0)}</strong><small>${tailPct !== null ? `${tailPct.toFixed(1)}%` : "—"}${top25Pct !== null ? ` · T25 ${top25Pct.toFixed(0)}%` : ""}</small></td>`
-      : `<td class="col-num fee-micro-col" data-label="离散流通余量"><span class="data-missing">—</span></td>`;
+    const intlSub = num(deal.intl?.subMultiple);
+    const hkpoSub = num(deal.hkpo?.subMultiple);
+    const placees = num(deal.intl?.placeesCount);
+    const bookCell = (intlSub !== null || hkpoSub !== null)
+      ? `<td class="col-num fee-micro-col" data-label="国配 / 公开认购" title="国际配售 ${fmtMultiple(intlSub)} · 香港公开发售 ${fmtMultiple(hkpoSub)}${placees !== null ? ` · 国配 ${fmtInt(placees)}户` : ""}"><strong>${esc(fmtMultiple(intlSub))} / ${esc(fmtMultiple(hkpoSub))}</strong><small>${placees !== null ? `${fmtInt(placees)}户` : "—"}</small></td>`
+      : `<td class="col-num fee-micro-col" data-label="国配 / 公开认购"><span class="data-missing">—</span></td>`;
 
-    const m = deal.mandate || {};
-    const b = m.csPlusDisclosedIntl || m.csOnly || {};
     let mandateCell = "";
-    if (!m.hasDisclosedMandate) {
-      mandateCell = `<td class="col-num fee-micro-col" data-label="国际长线/战投"><span class="fee-micro-zero-tag">零基石</span></td>`;
+    if (!hasCornerstones(deal)) {
+      mandateCell = `<td class="col-num fee-micro-col" data-label="基石长线/战投"><span class="fee-micro-zero-tag">无基石</span></td>`;
     } else {
-      const gPct = num(b.byGroupPct?.global_industrial) ?? 0;
+      const csOnly = deal.mandate.csOnly;
+      const gPct = num(csOnly.byGroupPct?.global_industrial) ?? 0;
       const miniSegs = GROUP_ORDER.map(gid => {
-        const p = num(b.byGroupPct?.[gid]) || 0;
+        const p = num(csOnly.byGroupPct?.[gid]) || 0;
         return p > 0.2 ? `<i style="width:${p.toFixed(1)}%;background:${GROUP_META[gid].color}"></i>` : "";
       }).join("");
-      mandateCell = `<td class="col-num fee-micro-col" data-label="国际长线/战投" title="国际长线与产业战投 ${gPct.toFixed(1)}% · 国资/专户/SPV ${fmtPct(b.byGroupPct?.policy_conduit_spv, 1)}"><strong>${gPct.toFixed(0)}%</strong><span class="fee-micro-mbar" aria-hidden="true">${miniSegs}</span></td>`;
+      mandateCell = `<td class="col-num fee-micro-col" data-label="基石长线/战投" title="基石国际长线与战投 ${gPct.toFixed(1)}% · 国资/专户/SPV ${fmtPct(csOnly.byGroupPct?.policy_conduit_spv, 1)}"><strong>${gPct.toFixed(0)}%</strong><span class="fee-micro-mbar" aria-hidden="true">${miniSegs}</span></td>`;
     }
-    return tailCell + mandateCell;
+    return bookCell + mandateCell;
   }
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -17332,12 +18207,10 @@ function p0RoundFeeTerms(r){
     if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
     uiState.eventsBound = true;
 
-    // 1. Click interactions (Dossier denominator/mandate toggles + Fees quadrant mode/axis/cohort/bubble)
     document.addEventListener("click", (e) => {
       const target = e.target;
       if (!target || typeof target.closest !== "function") return;
 
-      // Dossier Blast-Out denominator toggle
       const denomBtn = target.closest("[data-blast-denom]");
       if (denomBtn) {
         const rid = denomBtn.dataset.blastRound;
@@ -17350,7 +18223,6 @@ function p0RoundFeeTerms(r){
         return;
       }
 
-      // Dossier Mandate scope toggle
       const scopeBtn = target.closest("[data-mandate-scope]");
       if (scopeBtn) {
         const rid = scopeBtn.dataset.mandateRound;
@@ -17362,7 +18234,6 @@ function p0RoundFeeTerms(r){
         return;
       }
 
-      // Dossier Mandate granularity toggle (4 groups vs 9 camps)
       const viewBtn = target.closest("[data-mandate-view]");
       if (viewBtn) {
         const rid = viewBtn.dataset.mandateRound;
@@ -17374,7 +18245,6 @@ function p0RoundFeeTerms(r){
         return;
       }
 
-      // Dossier Mandate group card filter
       const grpBtn = target.closest("[data-mandate-filter-group]");
       if (grpBtn) {
         const rid = grpBtn.dataset.mandateRound;
@@ -17387,7 +18257,6 @@ function p0RoundFeeTerms(r){
         return;
       }
 
-      // Dossier Mandate expand/collapse investor chips
       const expBtn = target.closest("[data-mandate-expand]");
       if (expBtn) {
         const rid = expBtn.dataset.mandateExpand;
@@ -17399,7 +18268,6 @@ function p0RoundFeeTerms(r){
         return;
       }
 
-      // Fees panel mode switcher (curve vs quadrant)
       const modeBtn = target.closest("[data-fee-panel-mode]");
       if (modeBtn) {
         e.preventDefault();
@@ -17415,16 +18283,15 @@ function p0RoundFeeTerms(r){
         return;
       }
 
-      // Fees Quadrant X-axis / Y-axis / Zero-CS / Pillar / Cohort / Secondary-Tab controls
       const qx = target.closest("[data-quad-x]");
       if (qx) {
-        uiState.quadX = qx.dataset.quadX || "dispersedPct";
+        uiState.quadX = qx.dataset.quadX || "intlSub";
         rerenderFeePanel();
         return;
       }
       const qy = target.closest("[data-quad-y]");
       if (qy) {
-        uiState.quadY = qy.dataset.quadY || "globalPct";
+        uiState.quadY = qy.dataset.quadY || "day1Ret";
         rerenderFeePanel();
         return;
       }
@@ -17447,10 +18314,13 @@ function p0RoundFeeTerms(r){
         rerenderFeePanel();
         return;
       }
-      const qSecTab = target.closest("[data-quad-sec-tab]");
-      if (qSecTab) {
-        uiState.cohortSecondaryTab = qSecTab.dataset.quadSecTab === "dispersedTail" ? "dispersedTail" : "concentration";
-        rerenderFeePanel();
+      const qBookTab = target.closest("[data-quad-book-tab]");
+      if (qBookTab) {
+        const nextTab = qBookTab.dataset.quadBookTab;
+        if (["intlSub", "placees", "hkpoSub"].includes(nextTab)) {
+          uiState.cohortBookTab = nextTab;
+          rerenderFeePanel();
+        }
         return;
       }
       if (target.closest("[data-quad-clear-spotlight]")) {
@@ -17460,7 +18330,6 @@ function p0RoundFeeTerms(r){
         return;
       }
 
-      // Fees Quadrant bubble click -> openOfferingDossier (with 2-tap touch safety)
       const qDot = target.closest("[data-quad-dot-round]");
       if (qDot?.dataset?.quadDotRound) {
         const pop = document.getElementById("feeQuadPopover");
@@ -17482,7 +18351,7 @@ function p0RoundFeeTerms(r){
       }
     });
 
-    // 2. Delegated <0.1ms cross-highlight for Blast-Out slices & FINI Concentration bands
+    // Delegated cross-highlight for Offering slices & Concentration tiers
     let activeBlastHost = null;
     let activeBlastKey = "";
     let activeConcHost = null;
@@ -17492,7 +18361,6 @@ function p0RoundFeeTerms(r){
       const target = e.target;
       if (!target || typeof target.closest !== "function") return;
 
-      // Blast-Out Track 1 cross-highlight
       const bEl = target.closest("[data-blast-slice]");
       if (!bEl) {
         if (activeBlastHost) {
@@ -17513,7 +18381,6 @@ function p0RoundFeeTerms(r){
         }
       }
 
-      // FINI Concentration Track 2 cross-highlight
       const cEl = target.closest("[data-conc-tier]");
       if (!cEl) {
         if (activeConcHost) {
@@ -17535,7 +18402,6 @@ function p0RoundFeeTerms(r){
       }
     }, { passive: true });
 
-    // 3. Quadrant scatter bubble hover & keyboard accessibility
     document.addEventListener("mouseover", (e) => {
       const qDot = e.target?.closest?.("[data-quad-dot-round]");
       if (qDot) showQuadPopover(qDot, false);
@@ -17573,7 +18439,6 @@ function p0RoundFeeTerms(r){
     });
   }
 
-  // Auto-bind safely when running in a browser DOM
   if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
     bindDelegatedEvents();
   }
@@ -17600,13 +18465,13 @@ function p0RoundFeeTerms(r){
 /* === END YINGSIGHT_FLOAT_MICRO_UI === */
 
 /* ==========================================================================
-   YingSight Market UI Extension — Modules 3 & 4
+   YingSight Market UI Extension v2 — Modules 3 & 4
+   Drop-in replacement for YingSightMarketUI in app.js (lines 17634–19247).
    Module 3: 行业图谱 (/?view=sectors) 5th Mode「认购资金构成」
-             (9-Pillar × 4-Group / 6-Segment Spectrum Matrix + Track Drilldown
-              + Dual Track Distribution Cards)
-   Module 4: 监管节奏 (/?view=pace)「港交所官方受理 vs 公开挂网（隐含密交监测）」
-             Widget inside .pace-intel-strip + Unveiled Confidential Cases Filter
-   Strict SFO Cap. 571 & Neutral Institutional Wording — Zero Value-Judgment Terms
+             - Default scope: csOnly (基石配售) — zero underwriter-connected bias
+             - Secondary scope: csPlusCsAddl (含基石国配加仓)
+   Module 4: 监管节奏 (/?view=pace)「港交所主板新受理与公开挂网对比」
+             - Calm institutional Chinese, zero self-validating text, zero caveman pins
    ========================================================================== */
 (() => {
   "use strict";
@@ -17635,7 +18500,7 @@ function p0RoundFeeTerms(r){
   ];
 
   const mandateState = {
-    scope: "csPlusDisclosedIntl", // "csPlusDisclosedIntl" | "csOnly"
+    scope: "csOnly", // "csOnly" (基石配售, default) | "csPlusCsAddl" (含基石国配加仓)
     window: "all", // "all" | "quarterly" | "rolling3m"
     sort: "totalHkd", // "totalHkd" | "globalIndPct" | "policyConduitPct"
     lbLeftSort: "hkd", // "hkd" | "pct"
@@ -17860,7 +18725,7 @@ function p0RoundFeeTerms(r){
   function renderSpectrumBarHtml(node, compact = false) {
     const segPack = extractSixSegments(node);
     if (!segPack.hasData) {
-      return `<div class="sa-md-bar is-empty${compact ? " is-compact" : ""}"><span>当期暂无已披露机构认购</span></div>`;
+      return `<div class="sa-md-bar is-empty${compact ? " is-compact" : ""}"><span>当期暂无已披露基石认购</span></div>`;
     }
     const segHtml = SPECTRUM_SEGMENTS.map((seg) => {
       const w = segPack.norm[seg.key];
@@ -17870,7 +18735,7 @@ function p0RoundFeeTerms(r){
       const tip = segmentTooltip(seg, node, segPack);
       return `<span class="sa-md-seg ${seg.cls}" style="width:${w.toFixed(2)}%" title="${esc(tip)}">${lbl}</span>`;
     }).join("");
-    return `<div class="sa-md-bar${compact ? " is-compact" : ""}" role="img" aria-label="${esc(node.label || "")} 认购资金构成光谱">${segHtml}</div>`;
+    return `<div class="sa-md-bar${compact ? " is-compact" : ""}" role="img" aria-label="${esc(node.label || "")} 基石资金构成">${segHtml}</div>`;
   }
 
   function renderNineCampMicroStrip(node) {
@@ -17887,11 +18752,15 @@ function p0RoundFeeTerms(r){
     )).join("")}</div>`;
   }
 
+  function resolveMandateScopeKey() {
+    return mandateState.scope === "csPlusCsAddl" ? "csPlusCsAddl" : "csOnly";
+  }
+
   function getActiveMandateFrame(microstructure, atlasUi) {
     const scopes = microstructure?.sectorMandateRollups?.scopes || null;
     if (!scopes) return { frame: null, series: [], frameIdx: 0 };
-    const scopeKey = mandateState.scope === "csOnly" ? "csOnly" : "csPlusDisclosedIntl";
-    const pack = scopes[scopeKey] || scopes.csPlusDisclosedIntl || scopes.csOnly;
+    const scopeKey = resolveMandateScopeKey();
+    const pack = scopes[scopeKey] || scopes.csOnly || scopes.csPlusCsAddl || scopes.csPlusDisclosedIntl;
     if (!pack) return { frame: null, series: [], frameIdx: 0 };
 
     if (mandateState.window === "quarterly") {
@@ -17932,7 +18801,7 @@ function p0RoundFeeTerms(r){
     const shortName = shortDealName(deal, data);
     const pctVal = metricKey === "policyConduitPct" ? safeNum(deal.policyConduitPct) : safeNum(deal.globalIndPct);
     const metricLbl = metricKey === "policyConduitPct" ? "国资/专户/SPV占比" : "国际长线与产业战投占比";
-    const title = `${deal.issuer || shortName}${deal.code ? ` (${deal.code}.HK)` : ""} · 披露认购 ${fmtHkdYi(deal.disclosedHkd)} · ${metricLbl} ${fmtPct(pctVal)} · 打开新股发行档案`;
+    const title = `${deal.issuer || shortName}${deal.code ? ` (${deal.code}.HK)` : ""} · 获配 ${fmtHkdYi(deal.disclosedHkd)} · ${metricLbl} ${fmtPct(pctVal)} · 打开新股发行档案`;
     const pctTag = pctVal > 0 ? `<em>${Math.round(pctVal)}%</em>` : "";
     if (deal.roundId) {
       return `<button type="button" class="sa-md-deal-chip" data-global-round="${esc(deal.roundId)}" title="${esc(title)}">${deal.code ? `<code>${esc(deal.code)}</code>` : ""}<span>${esc(shortName)}</span>${pctTag}</button>`;
@@ -17947,15 +18816,15 @@ function p0RoundFeeTerms(r){
     const activeTrack = atlasUi?.track || "";
 
     if (!microstructure || !microstructure.sectorMandateRollups?.scopes) {
-      return `<div class="sa-syn-body"><div class="sa-loading">正在载入 2026 主板新股认购资金构成明细…</div></div>`;
+      return `<div class="sa-syn-body"><div class="sa-loading">正在载入 2026 主板新股基石资金构成明细…</div></div>`;
     }
 
     const { frame, series, frameIdx } = getActiveMandateFrame(microstructure, atlasUi);
     if (!frame) {
-      return `<div class="sa-syn-body"><div class="sa-loading">当前口径暂无可用认购资金构成样本</div></div>`;
+      return `<div class="sa-syn-body"><div class="sa-loading">当前口径暂无可用资金构成样本</div></div>`;
     }
 
-    const scopeKey = mandateState.scope === "csOnly" ? "csOnly" : "csPlusDisclosedIntl";
+    const scopeKey = resolveMandateScopeKey();
     const winKey = mandateState.window;
     const sortKey = mandateState.sort;
 
@@ -17964,20 +18833,21 @@ function p0RoundFeeTerms(r){
       <div class="sa-md-toolbar">
         <div class="sa-md-ctrl-left">
           <div class="sa-md-ctrl-unit">
-            <span class="sa-md-ctrl-lbl">披露口径</span>
-            <div class="sa-seg-group" role="group" aria-label="认购资金披露口径">
-              <button type="button" class="sa-seg-btn${scopeKey === "csPlusDisclosedIntl" ? " is-active" : ""}" data-sa-mandate-scope="csPlusDisclosedIntl" title="涵盖基石投资者与配发公告已具名披露之国际配售承配人">基石 + 已披露国配</button>
-              <button type="button" class="sa-seg-btn${scopeKey === "csOnly" ? " is-active" : ""}" data-sa-mandate-scope="csOnly" title="仅统计招股书与配发公告披露之基石获配份额">仅基石</button>
+            <span class="sa-md-ctrl-lbl">统计范围</span>
+            <div class="sa-seg-group" role="group" aria-label="基石资金统计范围">
+              <button type="button" class="sa-seg-btn${scopeKey === "csOnly" ? " is-active" : ""}" data-sa-mandate-scope="csOnly" title="仅统计招股章程及配发公告披露之基石配售份额">基石配售</button>
+              <button type="button" class="sa-seg-btn${scopeKey === "csPlusCsAddl" ? " is-active" : ""}" data-sa-mandate-scope="csPlusCsAddl" title="包含基石配售及同一基石投资者另获之国际配售加仓份额">含基石国配加仓</button>
             </div>
           </div>
           <div class="sa-md-ctrl-unit">
             <span class="sa-md-ctrl-lbl">时间窗口</span>
-            <div class="sa-seg-group" role="group" aria-label="认购资金时间窗口">
-              <button type="button" class="sa-seg-btn${winKey === "all" ? " is-active" : ""}" data-sa-mandate-window="all">全周期累计</button>
-              <button type="button" class="sa-seg-btn${winKey === "quarterly" ? " is-active" : ""}" data-sa-mandate-window="quarterly">季度截面</button>
+            <div class="sa-seg-group" role="group" aria-label="时间窗口">
+              <button type="button" class="sa-seg-btn${winKey === "all" ? " is-active" : ""}" data-sa-mandate-window="all">自 2026 年起累计</button>
+              <button type="button" class="sa-seg-btn${winKey === "quarterly" ? " is-active" : ""}" data-sa-mandate-window="quarterly">2026 季度截面</button>
               <button type="button" class="sa-seg-btn${winKey === "rolling3m" ? " is-active" : ""}" data-sa-mandate-window="rolling3m">近3月滚动</button>
             </div>
           </div>
+          <span class="sa-md-scope-note">样本：2026 年起挂牌主板新股</span>
         </div>
         <div class="sa-md-ctrl-right">
           <div class="sa-md-ctrl-unit">
@@ -18008,7 +18878,7 @@ function p0RoundFeeTerms(r){
           ${periodControls}
           <div class="sa-md-scrub-readout">
             <span class="sa-period-pill">${esc(frame.label || frame.key)}</span>
-            <span class="sa-md-scrub-stat col-num">${fmtInt(frame.disclosedDeals)}/${fmtInt(frame.pricedDeals)} 宗披露 · 合计 ${esc(fmtHkdYi(frame.totalDisclosedHkd))}</span>
+            <span class="sa-md-scrub-stat col-num">${fmtInt(frame.disclosedDeals)}/${fmtInt(frame.pricedDeals)} 宗有基石 · 合计 ${esc(fmtHkdYi(frame.totalDisclosedHkd))}</span>
           </div>
         </div>
       `;
@@ -18024,7 +18894,7 @@ function p0RoundFeeTerms(r){
     const kpiHtml = `
       <div class="sa-md-kpis">
         <div class="sa-md-kpi">
-          <span class="sa-md-kpi-lbl">已披露机构认购总额（${esc(scopeKey === "csOnly" ? "仅基石" : "基石+披露国配")}）</span>
+          <span class="sa-md-kpi-lbl">${esc(scopeKey === "csPlusCsAddl" ? "基石及国配加仓总额" : "基石配售总额")}</span>
           <strong class="sa-md-kpi-val col-num">${esc(fmtHkdYi(frame.totalDisclosedHkd))}</strong>
           <span class="sa-md-kpi-sub col-num">${usdTxt ? `${esc(usdTxt)} · ` : ""}覆盖 ${fmtInt(frame.disclosedDeals)}/${fmtInt(frame.pricedDeals)} 宗 2026 定价主板 IPO</span>
         </div>
@@ -18052,11 +18922,11 @@ function p0RoundFeeTerms(r){
         <div class="sa-md-legend-items">
           ${SPECTRUM_SEGMENTS.map((seg) => `<span class="sa-md-key"><i class="sa-md-swatch ${seg.cls}"></i>${esc(seg.label)}</span>`).join("")}
         </div>
-        <span class="sa-md-legend-hint">悬停光谱段查看 9 阵营明细 · 点击板块展开下属赛道并联动对标台</span>
+        <span class="sa-md-legend-hint">悬停分段查看阵营明细 · 点击板块展开细分赛道并筛选下方可比公司</span>
       </div>
     `;
 
-    // 5. Idea A: 9-Pillar 100% Stacked Spectrum Matrix + Inline Track Drilldown
+    // 5. 9-Pillar 100% Stacked Spectrum Matrix + Inline Track Drilldown
     const byPillar = frame.byPillar || {};
     const byTrack = frame.byTrack || {};
     const pillarRows = (data.pillars || []).map((p) => {
@@ -18124,7 +18994,7 @@ function p0RoundFeeTerms(r){
               const tPc = safeNum(tNode.byGroupPct?.policy_conduit_spv);
               const tAct = activeTrack === track.id;
               return `
-                <button type="button" class="sa-md-drill-row${tAct ? " is-active" : ""}" data-sa-track="${esc(track.id)}" title="${esc(track.label)} · 点击筛选下方同业对标台">
+                <button type="button" class="sa-md-drill-row${tAct ? " is-active" : ""}" data-sa-track="${esc(track.id)}" title="${esc(track.label)} · 点击筛选下方可比公司">
                   <span class="sa-md-drill-name">${esc(track.shortLabel || track.label)}</span>
                   <span class="sa-md-drill-vol col-num">${tHas ? esc(fmtHkdYi(tNode.totalDisclosedHkd)) : "—"} <em>${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</em></span>
                   <div class="sa-md-drill-bar">${renderSpectrumBarHtml(tNode, true)}</div>
@@ -18138,7 +19008,7 @@ function p0RoundFeeTerms(r){
           : `<div class="sa-md-drill-empty">该板块在当前窗口暂无已定价细分赛道样本</div>`;
 
         drillHtml = `
-          <div class="sa-md-drill" role="region" aria-label="${esc(pillar.label)} 细分赛道资金光谱">
+          <div class="sa-md-drill" role="region" aria-label="${esc(pillar.label)} 细分赛道资金构成">
             <div class="sa-md-drill-head">
               <div class="sa-md-drill-title">
                 <i class="sa-swatch sa-p-${esc(pid)}"></i>
@@ -18162,7 +19032,7 @@ function p0RoundFeeTerms(r){
             </div>
             <div class="sa-md-row-vol col-num">
               <strong>${hasDiscl ? esc(fmtHkdYi(node.totalDisclosedHkd)) : "—"}</strong>
-              <small>${fmtInt(node.disclosedDeals)}/${fmtInt(node.pricedDeals)} 宗披露</small>
+              <small>${fmtInt(node.disclosedDeals)}/${fmtInt(node.pricedDeals)} 宗有基石</small>
             </div>
             <div class="sa-md-row-bar">${renderSpectrumBarHtml(node, false)}</div>
             <div class="sa-md-row-readout col-num">
@@ -18178,21 +19048,20 @@ function p0RoundFeeTerms(r){
     const matrixHtml = `
       <div class="sa-md-matrix">
         <div class="sa-md-matrix-head">
-          <span>9 大行业板块</span>
-          <span class="col-num">披露规模 / 宗数</span>
-          <span>100% 认购资金构成光谱</span>
+          <span>行业板块</span>
+          <span class="col-num">获配规模 / 宗数</span>
+          <span>基石资金构成分布</span>
           <span class="sa-md-head-right">核心占比对照</span>
         </div>
         <div class="sa-md-matrix-rows">${matrixRowsHtml}</div>
       </div>
     `;
 
-    // 6. Idea C: Dual Track Distribution Cards
+    // 6. Dual Track Distribution Cards
     const allDisclosedTracks = Object.values(byTrack)
       .filter((t) => t && safeNum(t.totalDisclosedHkd) > 0)
       .filter((t) => !mandateState.lbFilterByPillar || !activePillar || t.pillarId === activePillar);
 
-    // Left Card: Global Long-Only & Industrial Strategic Tracks
     const leftCandidates = allDisclosedTracks
       .filter((t) => safeNum(t.byGroupHkd?.global_industrial) > 0)
       .slice()
@@ -18210,7 +19079,6 @@ function p0RoundFeeTerms(r){
     const leftLimit = mandateState.expandLeft ? Math.min(18, leftCandidates.length) : 6;
     const leftShown = leftCandidates.slice(0, leftLimit);
 
-    // Right Card: State Capital / OTC Swaps / Dedicated Accounts & Single Vehicles
     const min2Pool = allDisclosedTracks.filter(
       (t) => safeNum(t.byGroupHkd?.policy_conduit_spv) > 0 && safeNum(t.pricedDeals) >= 2
     );
@@ -18244,7 +19112,7 @@ function p0RoundFeeTerms(r){
             <div class="sa-md-lb-title-wrap">
               <span class="sa-md-rank col-num">${idx + 1}</span>
               <i class="sa-swatch sa-p-${esc(pid)}"></i>
-              <button type="button" class="sa-md-lb-track-btn" data-sa-track="${esc(tNode.id)}" title="${esc(tNode.label)} · 点击联动下方同业对标台">${esc(tNode.shortLabel || tNode.label)}</button>
+              <button type="button" class="sa-md-lb-track-btn" data-sa-track="${esc(tNode.id)}" title="${esc(tNode.label)} · 点击筛选下方可比公司">${esc(tNode.shortLabel || tNode.label)}</button>
               <span class="sa-md-lb-deals-cnt col-num">${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</span>
             </div>
             <div class="sa-md-lb-metric col-num">
@@ -18253,7 +19121,7 @@ function p0RoundFeeTerms(r){
             </div>
           </div>
           <div class="sa-md-mini-split">
-            <div class="sa-md-mini-track" title="主权/长线/PE ${fmtPct(loPePct)} + 产业战投 ${fmtPct(stratPct)} = ${fmtPct(glPct)}">
+            <div class="sa-md-mini-track" title="主权/长线/PE ${fmtPct(loPePct)} · 产业战投 ${fmtPct(stratPct)}（合计 ${fmtPct(glPct)}）">
               <span class="is-seg-global-lo" style="width:${Math.min(100, Math.max(0, loPePct)).toFixed(1)}%"></span>
               <span class="is-seg-strategic" style="width:${Math.min(100 - Math.min(100, Math.max(0, loPePct)), Math.max(0, stratPct)).toFixed(1)}%"></span>
             </div>
@@ -18292,7 +19160,7 @@ function p0RoundFeeTerms(r){
             <div class="sa-md-lb-title-wrap">
               <span class="sa-md-rank col-num">${idx + 1}</span>
               <i class="sa-swatch sa-p-${esc(pid)}"></i>
-              <button type="button" class="sa-md-lb-track-btn" data-sa-track="${esc(tNode.id)}" title="${esc(tNode.label)} · 点击联动下方同业对标台">${esc(tNode.shortLabel || tNode.label)}</button>
+              <button type="button" class="sa-md-lb-track-btn" data-sa-track="${esc(tNode.id)}" title="${esc(tNode.label)} · 点击筛选下方可比公司">${esc(tNode.shortLabel || tNode.label)}</button>
               <span class="sa-md-lb-deals-cnt col-num">${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</span>
             </div>
             <div class="sa-md-lb-metric col-num">
@@ -18301,7 +19169,7 @@ function p0RoundFeeTerms(r){
             </div>
           </div>
           <div class="sa-md-mini-split">
-            <div class="sa-md-mini-track" title="国资平台 ${fmtPct(statePct)} + 场外/专户 ${fmtPct(conduitPct)} + 单一载体 ${fmtPct(spvPct)} = ${fmtPct(pcPct)}">
+            <div class="sa-md-mini-track" title="国资平台 ${fmtPct(statePct)} · 场外/专户 ${fmtPct(conduitPct)} · 单一载体 ${fmtPct(spvPct)}（合计 ${fmtPct(pcPct)}）">
               <span class="is-seg-state" style="width:${barState.toFixed(1)}%"></span>
               <span class="is-seg-conduit" style="width:${barCond.toFixed(1)}%"></span>
               <span class="is-seg-spv" style="width:${barSpv.toFixed(1)}%"></span>
@@ -18310,7 +19178,7 @@ function p0RoundFeeTerms(r){
               <span><i class="sa-md-mini-dot is-seg-state"></i>国资平台 ${fmtPct(statePct)}</span>
               <span><i class="sa-md-mini-dot is-seg-conduit"></i>场外/专户 ${fmtPct(conduitPct)}</span>
               <span><i class="sa-md-mini-dot is-seg-spv"></i>单一载体 ${fmtPct(spvPct)}</span>
-              ${trsPct > 0.05 ? `<span class="sa-md-trs-badge" title="该赛道跨阵营明确披露之场外互换 TRS 或非酌情专户认购占总披露规模比例">含TRS/非酌情 ${fmtPct(trsPct)}</span>` : ""}
+              ${trsPct > 0.05 ? `<span class="sa-md-trs-badge" title="跨阵营披露之场外互换 TRS 或非酌情专户认购占比">含TRS/非酌情 ${fmtPct(trsPct)}</span>` : ""}
             </div>
           </div>
           ${invs.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">主要主体</span><div class="sa-md-chips">${invs.map(renderInvestorChip).join("")}</div></div>` : ""}
@@ -18327,7 +19195,7 @@ function p0RoundFeeTerms(r){
 
     const dualCardsHtml = `
       <div class="sa-md-dual-head">
-        <span>细分赛道认购主体分布对照 · 按披露获配金额与占比客观列示</span>
+        <span>细分赛道获配主体分布</span>
         ${pillarScopeChip}
       </div>
       <div class="sa-md-dual-grid">
@@ -18352,7 +19220,7 @@ function p0RoundFeeTerms(r){
           <header class="sa-md-lb-head">
             <div>
               <h3>国资平台·场外专户与单一载体获配赛道分布</h3>
-              <p>拆解国资政策平台、券商场外/专户及单一公司/个人载体比例${rightFallbackNote ? "（当前窄窗口自动放宽至 ≥1 宗）" : ""}</p>
+              <p>国资政策平台 · 券商场外/专户 · 单一公司/个人载体${rightFallbackNote ? "（当前窗口显示 ≥1 宗）" : ""}</p>
             </div>
             <div class="sa-seg-group" role="group" aria-label="右侧最小宗数阈值">
               <button type="button" class="sa-seg-btn${mandateState.minDeals === 2 ? " is-active" : ""}" data-sa-mandate-mindeals="2">≥2宗</button>
@@ -18360,7 +19228,7 @@ function p0RoundFeeTerms(r){
             </div>
           </header>
           <div class="sa-md-lb-list">
-            ${rightShown.length ? rightShown.map(renderRightCardItem).join("") : `<div class="sa-md-lb-empty">当前筛选窗口暂无国资平台、场外专户或单一载体获配记录</div>`}
+            ${rightShown.length ? rightShown.map(renderRightCardItem).join("") : `<div class="sa-md-lb-empty">当前窗口暂无国资平台、场外专户或单一载体获配记录</div>`}
           </div>
           ${rightCandidates.length > 6 ? `<button type="button" class="sa-md-more-btn" data-sa-mandate-expand="right">${mandateState.expandRight ? "收起部分赛道 ▴" : `展开全部 ${Math.min(18, rightCandidates.length)} 条赛道 ▾`}</button>` : ""}
         </section>
@@ -18368,7 +19236,7 @@ function p0RoundFeeTerms(r){
     `;
 
     const asOfTxt = microstructure.asOf || data.snapshotDate || "2026-11-30";
-    const footnoteTxt = `统计口径：基于 2026 年港交所主板已定价现金 IPO 之招股章程及 FINI 配发结果公告法定披露（截至 ${asOfTxt}），按 9 阵营原色归并至 4 大客观资金组；点击任一机构芯片直达投资者画像，点击标的芯片直达发行档案。`;
+    const footnoteTxt = `基于 2026 年港交所主板已定价现金 IPO 招股章程及配发结果公告披露（截至 ${asOfTxt}），点击机构或标的直达对应档案。`;
 
     return `
       <div class="sa-syn-body sa-md-body">
@@ -18389,7 +19257,7 @@ function p0RoundFeeTerms(r){
 
     const scopeBtn = t.closest("[data-sa-mandate-scope]");
     if (scopeBtn) {
-      const next = scopeBtn.dataset.saMandateScope === "csOnly" ? "csOnly" : "csPlusDisclosedIntl";
+      const next = scopeBtn.dataset.saMandateScope === "csPlusCsAddl" ? "csPlusCsAddl" : "csOnly";
       if (mandateState.scope !== next) {
         mandateState.scope = next;
         hooks.rerender?.();
@@ -18481,8 +19349,9 @@ function p0RoundFeeTerms(r){
     if (!target || target.id !== "saMandateSlider") return false;
     const microstructure = hooks.getMicrostructure?.()
       || (typeof globalThis.__yingsightMicrostructure === "function" ? globalThis.__yingsightMicrostructure() : null);
-    const scopeKey = mandateState.scope === "csOnly" ? "csOnly" : "csPlusDisclosedIntl";
-    const series = microstructure?.sectorMandateRollups?.scopes?.[scopeKey]?.rolling3m || [];
+    const scopeKey = resolveMandateScopeKey();
+    const scopes = microstructure?.sectorMandateRollups?.scopes || {};
+    const series = (scopes[scopeKey] || scopes.csOnly)?.rolling3m || [];
     const idx = Math.max(0, Math.min(series.length - 1, Number(target.value) || 0));
     const frame = series[idx];
     if (atlasUi && frame?.key) {
@@ -18494,8 +19363,30 @@ function p0RoundFeeTerms(r){
   }
 
   /* ========================================================================
-     MODULE 4: Pace View —「港交所官方受理 vs 公开挂网（隐含密交监测）」Widget
+     MODULE 4: Pace View —「港交所主板新受理与公开挂网对比」
      ======================================================================== */
+  function cleanDiscoveryBasis(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "保密递交披露项目";
+    if (/^无(?:当轮|首版)?公开(?:AP|首版A1)直[挂发]PHIP$/i.test(s)) {
+      return "无公开申请版本，直接刊发聆讯后资料集";
+    }
+    if (/^A股公告密交\s*\+\s*无AP直[挂发]PHIP$/i.test(s)) {
+      return "A股公告保密递交 · 直接刊发聆讯后资料集";
+    }
+    if (s === "AP封面披露密交日") {
+      return "申请版本封面披露保密递交日";
+    }
+    if (s === "A股自愿公告密交") {
+      return "A股自愿公告保密递交";
+    }
+    return s
+      .replace(/无(?:当轮)?公开AP直[挂发]PHIP/gi, "无公开申请版本，直接刊发聆讯后资料集")
+      .replace(/无AP直[挂发]PHIP/gi, "直接刊发聆讯后资料集")
+      .replace(/直[挂发]PHIP/gi, "直接刊发聆讯后资料集")
+      .replace(/密交/g, "保密递交");
+  }
+
   function buildMergedUnveiledCases(ct, records, feeRows, recordRegimeMetaFn) {
     const list = [];
     const seenIssuerIds = new Set();
@@ -18561,13 +19452,12 @@ function p0RoundFeeTerms(r){
         confDate: c.confDate || matchedRec?.hkexConfidentialFilingDate || "",
         phipDate: c.phipDate || "",
         listingDate: c.listingDate || matchedRec?.hkexListingDate || "",
-        discoveryBasis: c.discoveryBasis || c.discoveryLabelZh || "保密递交披露样本",
+        discoveryBasis: cleanDiscoveryBasis(c.discoveryBasis || c.discoveryLabelZh),
         evidenceNote: c.evidenceNote || "",
         sourceUrl: c.sourceUrl || matchedRec?.hkexLatestDocumentUrl || "",
       });
     }
 
-    // Backfill from csrc_tracker_public.json confidential records not already listed in unveiledCases
     for (const r of Array.isArray(records) ? records : []) {
       const code = String(r.hkexListingStockCode || "").trim();
       if (seenIssuerIds.has(r.id) || (code && seenCodes.has(code))) continue;
@@ -18618,8 +19508,8 @@ function p0RoundFeeTerms(r){
         phipDate: r.listedSubmissionEvidence?.publicDocumentType === "PHIP" ? (r.listedSubmissionEvidence.date || "") : "",
         listingDate: r.hkexListingDate || "",
         discoveryBasis: r.listedSubmissionEvidence?.kind === "confidential_submission"
-          ? "无公开首版A1直发PHIP"
-          : (r.aShareCode ? "A股公告或备案披露密交" : "备案与公开资料核实密交"),
+          ? "无公开申请版本，直接刊发聆讯后资料集"
+          : (r.aShareCode ? "A股公告或备案披露保密递交" : "公开资料披露保密递交"),
         sourceUrl: r.listedSubmissionEvidence?.url || r.hkexLatestDocumentUrl || "",
       });
     }
@@ -18708,30 +19598,13 @@ function p0RoundFeeTerms(r){
     for (const m of milestones) {
       if (!m?.date || !/^\d{4}-\d{2}/.test(m.date)) continue;
       const ym = m.date.slice(0, 7);
-      if (!isQuarter && ym === key) return m;
+      if (!isQuarter && ym === key && (ym === "2025-05" || ym === "2026-07")) return m;
       if (isQuarter) {
         const q = `${m.date.slice(0, 4)}Q${Math.floor((Number(m.date.slice(5, 7)) - 1) / 3) + 1}`;
-        if (q === key && /2025-05|2026-07/.test(ym)) return m;
+        if (q === key && (ym === "2025-05" || ym === "2026-07")) return m;
       }
     }
     return null;
-  }
-
-  function milestoneShortTag(m) {
-    if (!m) return "";
-    const d = String(m.date || "");
-    if (d.startsWith("2025-05")) return "5/6 科企专线";
-    if (d.startsWith("2026-07")) return "7/24 全员密交";
-    if (d.startsWith("2026-08")) return "8/21 12M豁免";
-    return m.label || d;
-  }
-
-  function periodTypeBadge(type) {
-    if (type === "month") return "单月";
-    if (type === "quarter") return "季度";
-    if (type === "multi_month") return "多月汇总";
-    if (type === "ytd") return "年累计";
-    return "";
   }
 
   function resolveEffectiveChartMode(periods) {
@@ -18757,16 +19630,45 @@ function p0RoundFeeTerms(r){
     const pct = Number.isFinite(Number(p.impliedConfidentialPct))
       ? Number(p.impliedConfidentialPct)
       : (off > 0 ? (imp / off) * 100 : 0);
-    const typeTag = periodTypeBadge(p.periodType);
-    const srcLink = p.sourceUrl
-      ? ` <a class="pace-conf-src-link" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">港交所原件 ↗</a>`
-      : "";
+
+    const parts = [`公开首版申请 <strong>${fmtInt(pub)}</strong> 宗`];
+    if (refile > 0) {
+      parts.push(`逾期重递及其他 <strong>${fmtInt(refile)}</strong> 宗`);
+    }
+    parts.push(`未公开挂网 <strong class="is-amber">${fmtInt(imp)} 宗（${fmtPct(pct)}）</strong>`);
+
     return `
       <span class="pace-conf-detail-main col-num">
-        <strong>${esc(p.label || p.key)}</strong>${typeTag ? ` <em class="pace-conf-type-tag">${esc(typeTag)}</em>` : ""}：官方新受理 <strong>${fmtInt(off)}</strong> 宗 = 公开首版 A1 <strong>${fmtInt(pub)}</strong> 宗${refile > 0 ? ` + 失效>3M重递/转板 <strong>${fmtInt(refile)}</strong> 宗` : ""} + 隐含保密递交/未挂网 <strong class="is-amber">${fmtInt(imp)} 宗 (${fmtPct(pct)})</strong>
+        <strong>${esc(p.label || p.key)}</strong>：主板新受理 <strong>${fmtInt(off)}</strong> 宗，其中${parts.join("、")}
       </span>
-      ${p.footnote ? `<span class="pace-conf-detail-note">${esc(p.footnote)}${srcLink}</span>` : (srcLink ? `<span class="pace-conf-detail-note">${srcLink}</span>` : "")}
     `;
+  }
+
+  function getConfidentialSummaryMeta(options = {}) {
+    const microstructure = options.microstructure
+      || (typeof globalThis.__yingsightMicrostructure === "function" ? globalThis.__yingsightMicrostructure() : null);
+    const ct = microstructure?.confidentialTracker;
+    if (!ct || !ct.headline) return null;
+    const h = ct.headline;
+    const records = Array.isArray(options.records) ? options.records : [];
+    const feeRows = Array.isArray(options.feeRows) ? options.feeRows : [];
+    const recordRegimeMetaFn = options.recordRegimeMeta || (typeof globalThis.recordRegimeMeta === "function" ? globalThis.recordRegimeMeta : null);
+    const unveiledAll = buildMergedUnveiledCases(ct, records, feeRows, recordRegimeMetaFn);
+    const ytdOfficial = safeNum(h.ytdOfficialAccepted);
+    const ytdPublic = safeNum(h.ytdPublicFirstA1);
+    const ytdImplied = safeNum(h.ytdImpliedConfidential);
+    const ytdPct = Number.isFinite(Number(h.ytdImpliedPct))
+      ? Number(h.ytdImpliedPct)
+      : (ytdOfficial > 0 ? (ytdImplied / ytdOfficial) * 100 : 0);
+    return {
+      ytdOfficial,
+      ytdPublic,
+      ytdImplied,
+      ytdPct,
+      unveiledCount: unveiledAll.length,
+      inTrackerCount: unveiledAll.filter((c) => c.inTracker).length,
+      asOf: h.asOf || ct.asOf || "2026-11-30",
+    };
   }
 
   function renderConfidentialFilingWidget(options = {}) {
@@ -18799,7 +19701,6 @@ function p0RoundFeeTerms(r){
     const isFilterOn = Boolean(state.paceConfidentialOnly);
     const drawerOpen = isFilterOn || paceConfState.drawerExpanded;
 
-    // Regime summary counts (prefer reconciled unveiledAll so counts always match clickable pills!)
     const regimeCounts = { "18C": 0, "WVR": 0, "18A": 0, "PN15分拆": 0, "A+H": 0, "19C": 0, other: 0 };
     for (const c of unveiledAll) {
       if (!c.regimes.length) {
@@ -18819,7 +19720,6 @@ function p0RoundFeeTerms(r){
       ["19C", "19C"],
     ].filter(([k]) => regimeCounts[k] > 0);
 
-    // Headline numbers
     const ytdOfficial = safeNum(h.ytdOfficialAccepted);
     const ytdPublic = safeNum(h.ytdPublicFirstA1);
     const ytdRefile = safeNum(h.ytdPublicRefilingOver3m) + safeNum(h.ytdNonA1Routes);
@@ -18841,7 +19741,7 @@ function p0RoundFeeTerms(r){
     const activePub = safeNum(h.activePublicStock);
     const asOfDate = h.asOf || ct.asOf || "2026-11-30";
 
-    // Build Stacked Bar Chart
+    // Stacked Bar Chart — subtle vertical rule + dot for 2025-05 & 2026-07 (zero floating pins)
     const maxTotal = Math.max(1, ...periods.map((p) => safeNum(p.officialAccepted)));
     const barsHtml = periods.map((p, idx) => {
       const off = safeNum(p.officialAccepted);
@@ -18859,14 +19759,20 @@ function p0RoundFeeTerms(r){
       const impH = Math.max(0, 100 - pubH - refileH);
 
       const ms = milestoneForPeriodKey(milestones, p.key, isQuarter);
-      const msPrimary = ms && (String(ms.date || "").startsWith("2025-05") || String(ms.date || "").startsWith("2026-07"));
-      const tip = `${p.label || p.key}：官方主板新受理 ${fmtInt(off)} 宗 · 公开首版 A1 ${fmtInt(pub)} 宗${refile > 0 ? ` · 失效>3M重递/转板 ${fmtInt(refile)} 宗` : ""} · 隐含密交/未挂网 ${fmtInt(imp)} 宗 (${fmtPct(pctImp)})${ms ? `\n政策节点：${ms.date} ${ms.label}` : ""}${p.footnote ? `\n${p.footnote}` : ""}`;
+      const msPrimary = Boolean(ms);
+      const tipParts = [
+        `${p.label || p.key}：主板新受理 ${fmtInt(off)} 宗`,
+        `公开首版申请 ${fmtInt(pub)} 宗`,
+        refile > 0 ? `逾期重递及其他 ${fmtInt(refile)} 宗` : "",
+        `未公开挂网 ${fmtInt(imp)} 宗（${fmtPct(pctImp)}）`,
+      ].filter(Boolean).join("，");
+      const tip = `${tipParts}${ms ? `\n政策节点：${ms.date} ${ms.label}` : ""}`;
       const isCur = idx === selIdx;
       const isLatest = idx === periods.length - 1;
 
       return `
-        <button type="button" class="pace-conf-col${isCur ? " is-selected" : ""}${isLatest ? " is-latest" : ""}${msPrimary ? " has-milestone" : ""}" data-pace-conf-period="${idx}" title="${esc(tip)}" aria-pressed="${isCur}">
-          ${msPrimary ? `<span class="pace-conf-ms-pin">${esc(milestoneShortTag(ms))}</span>` : ""}
+        <button type="button" class="pace-conf-col${isCur ? " is-selected" : ""}${isLatest ? " is-latest" : ""}${msPrimary ? " has-policy-mark" : ""}" data-pace-conf-period="${idx}" title="${esc(tip)}" aria-pressed="${isCur}">
+          ${msPrimary ? `<i class="pace-conf-ms-dot" aria-hidden="true"></i>` : ""}
           <span class="pace-conf-col-top col-num">
             <strong>${fmtInt(off)}</strong>
             ${!isDense ? `<em class="${pctImp >= 30 ? "is-high" : ""}">${Math.round(pctImp)}%</em>` : ""}
@@ -18883,16 +19789,7 @@ function p0RoundFeeTerms(r){
       `;
     }).join("");
 
-    // Calibration Exclusions
-    const calibNotes = Array.isArray(h.calibrationNotes) && h.calibrationNotes.length
-      ? h.calibrationNotes
-      : [
-          "剔除第 20/21 章投资工具（OFC/ETF）及 GEM 申请，对齐纯主板股权口径。",
-          "剔除失效 3 个月内重新递交之延续申请（港交所《进展报告》不计入新受理）。",
-          "单列失效满 3 个月重递及转板/De-SPAC，并注明月末最后 1–2 个交易日受理、次月初挂网之跨月时滞。",
-        ];
-
-    // Unveiled Cases Drawer HTML
+    // Disclosed Confidential Cases Drawer HTML
     let drawerHtml = "";
     if (drawerOpen) {
       const scopedList = unveiledAll.filter((c) => {
@@ -18907,7 +19804,7 @@ function p0RoundFeeTerms(r){
 
       const statusLabelOf = (st) => {
         if (st === "listed") return { txt: "已上市", cls: "is-listed" };
-        if (st === "phip") return { txt: "直挂PHIP", cls: "is-phip" };
+        if (st === "phip") return { txt: "直接刊发聆讯后资料集", cls: "is-phip" };
         if (st === "lapsed") return { txt: "已失效", cls: "is-lapsed" };
         return { txt: "在审/已公告", cls: "is-applying" };
       };
@@ -18918,8 +19815,8 @@ function p0RoundFeeTerms(r){
             const tObj = c.primaryTrackId ? trackById.get(c.primaryTrackId) : null;
             const trackLabel = tObj ? (tObj.shortLabel || tObj.label) : (c.primaryTrackLabel || "");
             const dateParts = [
-              c.confDate ? `密交 ${c.confDate}` : "",
-              c.phipDate ? `PHIP ${c.phipDate}` : "",
+              c.confDate ? `保密递交 ${c.confDate}` : "",
+              c.phipDate ? `聆讯后资料集 ${c.phipDate}` : "",
               c.listingDate ? `挂牌 ${c.listingDate}` : "",
             ].filter(Boolean).join(" · ");
 
@@ -18937,7 +19834,7 @@ function p0RoundFeeTerms(r){
                     ${c.code ? `<code class="pace-conf-code">${esc(c.code)}.HK</code>` : ""}
                     ${c.aShareCode ? `<code class="pace-conf-code">A:${esc(c.aShareCode)}</code>` : ""}
                     <span class="pace-conf-st ${st.cls}">${esc(st.txt)}</span>
-                    ${!c.inTracker ? `<span class="pace-conf-offshore-tag" title="境外/非证监会备案路径或尚无公开A1表内记录">表外补充</span>` : ""}
+                    ${!c.inTracker ? `<span class="pace-conf-offshore-tag" title="无需中国证监会境外上市备案">无需备案</span>` : ""}
                     ${c.regimes.map((rg) => `<span class="pace-conf-rg">${esc(rg)}</span>`).join("")}
                     ${trackLabel ? `<span class="pace-conf-track">${esc(trackLabel)}</span>` : ""}
                   </div>
@@ -18954,18 +19851,18 @@ function p0RoundFeeTerms(r){
               </div>
             `;
           }).join("")
-        : `<div class="pace-conf-drawer-empty">当前筛选组合下暂无已揭晓密交样本</div>`;
+        : `<div class="pace-conf-drawer-empty">当前筛选条件下暂无已公开保密递交项目</div>`;
 
       drawerHtml = `
-        <div class="pace-conf-drawer" role="region" aria-label="已揭晓密交实证样本清单">
+        <div class="pace-conf-drawer" role="region" aria-label="已公开保密递交项目清单">
           <div class="pace-conf-drawer-bar">
-            <div class="pace-conf-drawer-tabs" role="group" aria-label="密交样本归属筛选">
-              <button type="button" class="pace-mini-chip${paceConfState.drawerScope === "all" ? " is-active" : ""}" data-pace-conf-drawer-scope="all">全部实证 ${unveiledAll.length}</button>
-              <button type="button" class="pace-mini-chip${paceConfState.drawerScope === "in_tracker" ? " is-active" : ""}" data-pace-conf-drawer-scope="in_tracker">备案表内 ${inTrackerCases.length}</button>
-              ${offshoreOnlyCases.length > 0 ? `<button type="button" class="pace-mini-chip${paceConfState.drawerScope === "offshore" ? " is-active" : ""}" data-pace-conf-drawer-scope="offshore">表外补充 ${offshoreOnlyCases.length}</button>` : ""}
+            <div class="pace-conf-drawer-tabs" role="group" aria-label="备案适用范围筛选">
+              <button type="button" class="pace-mini-chip${paceConfState.drawerScope === "all" ? " is-active" : ""}" data-pace-conf-drawer-scope="all">全部 ${unveiledAll.length}</button>
+              <button type="button" class="pace-mini-chip${paceConfState.drawerScope === "in_tracker" ? " is-active" : ""}" data-pace-conf-drawer-scope="in_tracker">需证监会备案 ${inTrackerCases.length}</button>
+              ${offshoreOnlyCases.length > 0 ? `<button type="button" class="pace-mini-chip${paceConfState.drawerScope === "offshore" ? " is-active" : ""}" data-pace-conf-drawer-scope="offshore">无需证监会备案 ${offshoreOnlyCases.length}</button>` : ""}
             </div>
             <div class="pace-conf-drawer-right">
-              ${isFilterOn ? `<span class="pace-conf-sync-note">下方列表已同步筛选在库密交项目</span><button type="button" class="pace-mini-chip" data-pace-conf-scroll-table>定位列表 ↓</button>` : ""}
+              ${isFilterOn ? `<span class="pace-conf-sync-note">下方列表已同步筛选需证监会备案项目</span><button type="button" class="pace-mini-chip" data-pace-conf-scroll-table>定位列表 ↓</button>` : ""}
               <button type="button" class="pace-mini-chip" data-pace-conf-drawer-toggle>收起清单 ▴</button>
             </div>
           </div>
@@ -18978,9 +19875,8 @@ function p0RoundFeeTerms(r){
       <div class="pace-intel-card pace-conf-card" data-pace-conf-root>
         <div class="pace-intel-head pace-conf-head">
           <div class="pace-conf-title-wrap">
-            <span>港交所官方受理 vs 公开挂网（隐含密交监测）</span>
-            <small class="col-num">截至 ${esc(asOfDate)} · 纯主板股权口径</small>
-            ${h.sourceUrl ? `<a class="pace-conf-src-link" href="${esc(h.sourceUrl)}" target="_blank" rel="noopener noreferrer">港交所进展报告 ↗</a>` : ""}
+            <span>港交所主板新受理与公开挂网对比</span>
+            <small class="col-num">截至 ${esc(asOfDate)} · 主板股权口径</small>
           </div>
           <div class="pace-conf-head-actions">
             ${hasQuarters ? `
@@ -18996,7 +19892,7 @@ function p0RoundFeeTerms(r){
               </div>
             ` : ""}
             <button type="button" class="pace-conf-filter-btn${isFilterOn ? " is-active" : ""}" data-pace-conf-filter aria-pressed="${isFilterOn}">
-              ${isFilterOn ? `✓ 密交实证筛选中 (${inTrackerCases.length}/${unveiledAll.length} 宗) ×` : `已揭晓密交实证样本 (${unveiledAll.length} 宗) →`}
+              ${isFilterOn ? `筛选已公开保密递交 (${inTrackerCases.length} 宗) ×` : `已公开保密递交 (${unveiledAll.length} 宗) →`}
             </button>
           </div>
         </div>
@@ -19005,56 +19901,52 @@ function p0RoundFeeTerms(r){
           <div class="pace-conf-left">
             <div class="pace-conf-kpis">
               <div class="pace-conf-kpi-cell">
-                <span class="pace-conf-kpi-lbl">2026 YTD 主板新受理</span>
+                <span class="pace-conf-kpi-lbl">2026 年累计主板新受理</span>
                 <strong class="col-num">${fmtInt(ytdOfficial)} 宗</strong>
-                <small class="col-num">公开首版 A1 ${fmtInt(ytdPublic)} 宗${ytdRefile > 0 ? ` · 逾期重递/转板 ${fmtInt(ytdRefile)} 宗` : ""}</small>
+                <small class="col-num">公开首版申请 ${fmtInt(ytdPublic)} 宗${ytdRefile > 0 ? ` · 逾期重递及其他 ${fmtInt(ytdRefile)} 宗` : ""}</small>
               </div>
               <div class="pace-conf-kpi-cell is-gap">
-                <span class="pace-conf-kpi-lbl">隐含保密递交及未挂网差额</span>
-                <strong class="col-num">~${fmtInt(ytdImplied)} 宗 <em>(${fmtPct(ytdPct)})</em></strong>
-                <small class="col-num">在审总池 ${fmtInt(activeOff)} 宗${activeProc || activeAppr ? `（处理中 ${fmtInt(activeProc)} + 待上市 ${fmtInt(activeAppr)}）` : ""} vs 公开挂网 ${fmtInt(activePub)} 宗</small>
+                <span class="pace-conf-kpi-lbl">未公开挂网（保密递交等）</span>
+                <strong class="col-num">${fmtInt(ytdImplied)} 宗 <em>(${fmtPct(ytdPct)})</em></strong>
+                <small class="col-num">在审总计 ${fmtInt(activeOff)} 宗${activeProc || activeAppr ? `（处理中 ${fmtInt(activeProc)} · 待上市 ${fmtInt(activeAppr)}）` : ""} · 公开挂网 ${fmtInt(activePub)} 宗</small>
               </div>
             </div>
 
             <div class="pace-conf-highlight col-num">
               <span class="pace-conf-hl-badge">${esc(latestKey)} 单月</span>
-              <span>官方主板新受理 <strong>${fmtInt(latestOff)} 宗</strong> vs 公开首版 A1 <strong>${fmtInt(latestPub)} 宗</strong>（隐含差额 <strong>${fmtInt(latestImp)} 宗 · ${fmtPct(latestOff > 0 ? (latestImp / latestOff) * 100 : 0)}</strong>）</span>
+              <span>主板新受理 <strong>${fmtInt(latestOff)} 宗</strong>，其中公开首版申请 <strong>${fmtInt(latestPub)} 宗</strong>、未公开挂网 <strong>${fmtInt(latestImp)} 宗（${fmtPct(latestOff > 0 ? (latestImp / latestOff) * 100 : 0)}）</strong></span>
             </div>
 
             ${regimePhases.length ? `
-              <div class="pace-conf-phases col-num" aria-label="港交所保密递交政策阶段演进">
-                ${regimePhases.map((rp) => `<span class="pace-conf-phase-pill" title="${esc(rp.months || "")}：官方 ${fmtInt(rp.officialAccepted)} 宗 vs 公开及非A1 ${fmtInt(safeNum(rp.publicEquityNew) + safeNum(rp.nonA1MainBoardRoutes))} 宗 → 隐含密交 ${fmtInt(rp.impliedConfidential)} 宗 (${fmtPct(rp.impliedConfidentialPct)})">${esc(rp.label.replace(/（.*?）/g, ""))} <strong>${fmtPct(rp.impliedConfidentialPct)}</strong></span>`).join('<span class="pace-conf-phase-arr" aria-hidden="true">→</span>')}
+              <div class="pace-conf-phases col-num" aria-label="保密递交阶段变化">
+                ${regimePhases.map((rp) => `<span class="pace-conf-phase-pill" title="${esc(rp.months || "")}：主板新受理 ${fmtInt(rp.officialAccepted)} 宗，其中未公开挂网 ${fmtInt(rp.impliedConfidential)} 宗（${fmtPct(rp.impliedConfidentialPct)}）">${esc(rp.label.replace(/（.*?）/g, ""))} <strong>${fmtPct(rp.impliedConfidentialPct)}</strong></span>`).join('<span class="pace-conf-phase-arr" aria-hidden="true">→</span>')}
               </div>
             ` : ""}
 
             ${regimePills.length ? `
               <div class="pace-conf-regimes">
-                <span class="pace-conf-rg-lbl">已揭晓密交板块分布</span>
+                <span class="pace-conf-rg-lbl">已公开项目类型分布</span>
                 <button type="button" class="pace-mini-chip${drawerOpen && paceConfState.drawerRegime === "all" ? " is-active" : ""}" data-pace-conf-regime="all">全部 ${unveiledAll.length}</button>
                 ${regimePills.map(([k, lbl]) => `<button type="button" class="pace-mini-chip${drawerOpen && paceConfState.drawerRegime === k ? " is-active" : ""}" data-pace-conf-regime="${esc(k)}">${esc(lbl)} ${regimeCounts[k]}</button>`).join("")}
               </div>
             ` : ""}
-
-            <details class="pace-conf-calib">
-              <summary>口径校准与 3 项防误算剔除说明${milestones.length ? `（含 ${milestones.length} 项港交所政策节点）` : ""} ▾</summary>
-              <ul>
-                ${calibNotes.map((n) => `<li>${esc(n)}</li>`).join("")}
-              </ul>
-              ${milestones.length ? `<div class="pace-conf-ms-links">${milestones.map((m) => `<a href="${esc(m.sourceUrl || "#")}" target="_blank" rel="noopener noreferrer" title="${esc(m.detail || "")}">${esc(m.date)} ${esc(m.label)} ↗</a>`).join("")}</div>` : ""}
-            </details>
           </div>
 
           <div class="pace-conf-right">
             <div class="pace-conf-chart-legend">
               <span><i class="pace-conf-swatch is-public"></i>公开首版主板 A1</span>
-              <span><i class="pace-conf-swatch is-refile"></i>失效&gt;3M重递/转板</span>
-              <span><i class="pace-conf-swatch is-implied"></i>隐含保密递交/未挂网</span>
-              <span class="pace-conf-chart-unit">${isDense ? "柱顶：官方新受理宗数 · 悬停/点击看明细" : "柱顶：受理宗数 · 隐含密交率"}</span>
+              <span><i class="pace-conf-swatch is-refile"></i>逾期重递及其他</span>
+              <span><i class="pace-conf-swatch is-implied"></i>未公开挂网（保密递交等）</span>
+              <span class="pace-conf-chart-unit">${isDense ? "柱顶：新受理宗数" : "柱顶：新受理宗数 · 未公开占比"}</span>
             </div>
             <div class="pace-conf-chart-scroll">
-              <div class="pace-conf-chart${periods.length <= 4 ? " is-few" : ""}${isDense ? " is-dense" : ""}" role="group" aria-label="港交所月度官方受理与公开首版A1对比">
-                ${barsHtml || `<div class="pace-conf-empty">暂无核验期次数据</div>`}
+              <div class="pace-conf-chart${periods.length <= 4 ? " is-few" : ""}${isDense ? " is-dense" : ""}" role="group" aria-label="港交所主板新受理与公开挂网对比">
+                ${barsHtml || `<div class="pace-conf-empty">暂无期次数据</div>`}
               </div>
+            </div>
+            <div class="pace-conf-policy-note">
+              <i class="pace-conf-ms-dot is-inline" aria-hidden="true"></i>
+              <span>政策节点：2025-05 推出 18A/18C 科企专线 · 2026-07 保密递交扩至全部主板新申请人</span>
             </div>
             <div class="pace-conf-detail-bar" data-pace-conf-detail>${formatPeriodDetailHtml(selectedPeriod)}</div>
           </div>
@@ -19198,7 +20090,7 @@ function p0RoundFeeTerms(r){
   }
 
   globalThis.YingSightMarketUI = {
-    version: "2026-12-03-v1",
+    version: "2026-12-03-v2",
     mandateState,
     paceConfState,
     SPECTRUM_SEGMENTS,
@@ -19207,6 +20099,7 @@ function p0RoundFeeTerms(r){
     handleSectorMandateClick,
     handleSectorMandateInput,
     renderConfidentialFilingWidget,
+    getConfidentialSummaryMeta,
     handlePaceConfClick,
     handlePaceConfHover,
     getConfidentialIssuerIds,
@@ -19616,7 +20509,19 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         fallbackCache.feeRows = [...feeJson.rows, ...(Array.isArray(feeJson.paused) ? feeJson.paused : [])];
       }
       if (Array.isArray(feeJson?.bookbuilding)) fallbackCache.bookbuilding = feeJson.bookbuilding;
-      if (atlasJson && Array.isArray(atlasJson.quarterly)) fallbackCache.atlasProceeds = atlasJson;
+      if (atlasJson && Array.isArray(atlasJson.quarterly)) {
+        fallbackCache.atlasProceeds = atlasJson;
+        if (Array.isArray(atlasJson.byIssuer) && !globalThis.YINGSIGHT_ATLAS_PROCEEDS_BY_CODE) {
+          const byCode = {};
+          for (const it of atlasJson.byIssuer) {
+            if (!it || !it.code) continue;
+            const c5 = normalizeStockCode5(it.code);
+            const g = extractGrossHkdFromEntry(it);
+            if (c5 && g != null && byCode[c5] == null) byCode[c5] = g;
+          }
+          globalThis.YINGSIGHT_ATLAS_PROCEEDS_BY_CODE = byCode;
+        }
+      }
       render();
     });
   }
@@ -19668,8 +20573,148 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     return out.slice(0, 2);
   }
 
+  function normalizeStockCode5(raw) {
+    const s = String(raw || "").replace(/\.HK$/i, "").trim();
+    if (!s || !/^\d{1,5}$/.test(s)) return s;
+    return s.padStart(5, "0");
+  }
+
+  function positiveNumOrNull(val) {
+    const n = Number(val);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  }
+
+  function extractGrossHkdFromEntry(entry) {
+    if (entry == null) return null;
+    if (typeof entry === "number" || typeof entry === "string") {
+      return positiveNumOrNull(entry);
+    }
+    if (typeof entry === "object") {
+      const direct = positiveNumOrNull(entry.grossHkd);
+      if (direct != null) return direct;
+      const cents = positiveNumOrNull(entry.grossHkdCents);
+      if (cents != null) return cents / 100;
+      const yi = positiveNumOrNull(entry.proceedsHkdYi);
+      if (yi != null) return yi * 1e8;
+    }
+    return null;
+  }
+
+  function buildAtlasProceedsLookup(atlasProceeds) {
+    const byCode = new Map();
+    const byIssuerId = new Map();
+    for (const d of Array.isArray(atlasProceeds?.byIssuer) ? atlasProceeds.byIssuer : []) {
+      if (!d) continue;
+      const grossHkd = extractGrossHkdFromEntry(d);
+      if (grossHkd == null) continue;
+      const normCode = normalizeStockCode5(d.code);
+      if (normCode && !byCode.has(normCode)) byCode.set(normCode, grossHkd);
+      if (d.issuerId && !byIssuerId.has(d.issuerId)) byIssuerId.set(d.issuerId, grossHkd);
+    }
+    return { byCode, byIssuerId };
+  }
+
+  function resolveSectorIssuerProceedsAndFees({ code, issuerId, feeRow, atlasLookup }) {
+    const normCode = normalizeStockCode5(code);
+    const rawCode = String(code || "").trim();
+
+    // 1. Primary 2026 fee_roster.json listed_offering row
+    let grossHkd = null;
+    if (feeRow && feeRow.route === "listed_offering") {
+      grossHkd =
+        positiveNumOrNull(feeRow.actual?.gross?.value) ??
+        positiveNumOrNull(feeRow.offered?.gross?.value) ??
+        positiveNumOrNull(feeRow.gross?.hkd);
+    }
+    let fixedBps = positiveNumOrNull(feeRow?.fixedBps);
+    let upperBps = positiveNumOrNull(feeRow?.upperBps);
+
+    // 2. Fallback to data/atlas_proceeds.json (byIssuer) and global YINGSIGHT_ATLAS_PROCEEDS_BY_CODE
+    if (grossHkd == null && atlasLookup) {
+      if (issuerId && atlasLookup.byIssuerId.has(issuerId)) {
+        grossHkd = atlasLookup.byIssuerId.get(issuerId);
+      } else if (normCode && atlasLookup.byCode.has(normCode)) {
+        grossHkd = atlasLookup.byCode.get(normCode);
+      }
+    }
+    if (grossHkd == null && globalThis.YINGSIGHT_ATLAS_PROCEEDS_BY_CODE) {
+      const gMap = globalThis.YINGSIGHT_ATLAS_PROCEEDS_BY_CODE;
+      const hit = (normCode && gMap[normCode] != null ? gMap[normCode] : null)
+        ?? (rawCode && gMap[rawCode] != null ? gMap[rawCode] : null);
+      grossHkd = extractGrossHkdFromEntry(hit);
+    }
+
+    // 3. Fallback to global YINGSIGHT_HIST_FEES_BY_CODE (2023–2025 prospectus fees + proceeds)
+    const histMap = globalThis.YINGSIGHT_HIST_FEES_BY_CODE || null;
+    const histFee = histMap
+      ? ((normCode && histMap[normCode]) || (rawCode && histMap[rawCode]) || null)
+      : null;
+    if (histFee && typeof histFee === "object") {
+      if (grossHkd == null) {
+        grossHkd = extractGrossHkdFromEntry(histFee);
+      }
+      if (fixedBps == null) {
+        fixedBps = positiveNumOrNull(histFee.fixedBps);
+      }
+      if (upperBps == null) {
+        const explicitUpper = positiveNumOrNull(histFee.upperBps);
+        const extraBps = positiveNumOrNull(histFee.extraBps);
+        upperBps = explicitUpper ?? (fixedBps != null && extraBps != null ? fixedBps + extraBps : fixedBps);
+      }
+    }
+
+    const proceedsHkdYi = grossHkd != null ? grossHkd / 1e8 : null;
+    return { proceedsHkdYi, fixedBps, upperBps, histFee };
+  }
+
+  function renderSectorRowProceedsCell(item, formatHkdYiFn, formatBpsPctFn, escFn) {
+    let proceedsHkdYi = item.proceedsHkdYi;
+    let fixedBps = item.fixedBps;
+    let upperBps = item.upperBps;
+
+    // Dynamic render-time fallback in case global backfill maps hydrated after buildIndex
+    if (proceedsHkdYi == null || (fixedBps == null && upperBps == null)) {
+      const resolved = resolveSectorIssuerProceedsAndFees({
+        code: item.code,
+        issuerId: item.id,
+        feeRow: item.feeRow,
+        atlasLookup: null,
+      });
+      if (proceedsHkdYi == null && resolved.proceedsHkdYi != null) proceedsHkdYi = resolved.proceedsHkdYi;
+      if (fixedBps == null && resolved.fixedBps != null) fixedBps = resolved.fixedBps;
+      if (upperBps == null && resolved.upperBps != null) upperBps = resolved.upperBps;
+    }
+
+    if (proceedsHkdYi != null || fixedBps != null || upperBps != null) {
+      const feeParts = [];
+      if (fixedBps != null) feeParts.push(`固 ${formatBpsPctFn(fixedBps)}`);
+      if (upperBps != null) feeParts.push(`上限 ${formatBpsPctFn(upperBps)}`);
+      const mainTxt = proceedsHkdYi != null ? formatHkdYiFn(proceedsHkdYi) : "—";
+      return `<span class="sa-cell-main">${mainTxt}</span>${feeParts.length ? `<span class="sa-cell-sub">${feeParts.join(" · ")}</span>` : ""}`;
+    }
+    if (item.isBookbuilding && item.bookRow?.gross?.highHkd) {
+      const hiYi = Number(item.bookRow.gross.highHkd) / 1e8;
+      const loYi = Number(item.bookRow.gross.lowHkd) / 1e8;
+      const rng = Number.isFinite(loYi) && loYi > 0 && loYi !== hiYi
+        ? `HK$${loYi.toFixed(1)}–${hiYi.toFixed(1)}亿`
+        : formatHkdYiFn(hiYi);
+      return `<span class="sa-cell-main">${escFn(rng)}</span><span class="sa-cell-sub">拟募资额</span>`;
+    }
+    if (item.feeRow?.route === "introduction") {
+      return `<span class="sa-cell-sub">介绍上市</span>`;
+    }
+    if (item.feeRow?.route === "transfer") {
+      return `<span class="sa-cell-sub">GEM转主板</span>`;
+    }
+    return "—";
+  }
+
   function buildIndex(ctx) {
     const { records, feeRows, bookbuilding, atlasProceeds, microstructure, taxonomy } = ctx;
+    const histFeesRef = globalThis.YINGSIGHT_HIST_FEES_BY_CODE || null;
+    const histFeesCount = histFeesRef ? Object.keys(histFeesRef).length : 0;
+    const atlasCodeMapRef = globalThis.YINGSIGHT_ATLAS_PROCEEDS_BY_CODE || null;
+    const atlasCodeMapCount = atlasCodeMapRef ? Object.keys(atlasCodeMapRef).length : 0;
     if (
       indexMemo.records === records &&
       indexMemo.feeRows === feeRows &&
@@ -19677,10 +20722,15 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       indexMemo.atlasProceeds === atlasProceeds &&
       indexMemo.microstructure === microstructure &&
       indexMemo.taxonomy === taxonomy &&
+      indexMemo.histFeesRef === histFeesRef &&
+      indexMemo.histFeesCount === histFeesCount &&
+      indexMemo.atlasCodeMapRef === atlasCodeMapRef &&
+      indexMemo.atlasCodeMapCount === atlasCodeMapCount &&
       indexMemo.data
     ) {
       return indexMemo.data;
     }
+    const atlasLookup = buildAtlasProceedsLookup(atlasProceeds);
 
     const pillars = Array.isArray(taxonomy?.pillars)
       ? taxonomy.pillars.slice().sort((a, b) => (a.order || 99) - (b.order || 99))
@@ -19808,10 +20858,13 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       const rawAMcap = Number(r.aShareMarketCapAtA1RmbBn);
       const aShareMcapRmbYi = Number.isFinite(rawAMcap) && rawAMcap > 0 ? rawAMcap * 10 : null;
 
-      const grossRaw = feeGrossHkd(feeRow);
-      const proceedsHkdYi = grossRaw != null ? grossRaw / 1e8 : null;
-      const fixedBps = Number.isFinite(Number(feeRow?.fixedBps)) && Number(feeRow.fixedBps) > 0 ? Number(feeRow.fixedBps) : null;
-      const upperBps = Number.isFinite(Number(feeRow?.upperBps)) && Number(feeRow.upperBps) > 0 ? Number(feeRow.upperBps) : null;
+      const resolvedCode = r.hkexListingStockCode || feeRow?.code || bookRow?.code || "";
+      const { proceedsHkdYi, fixedBps, upperBps } = resolveSectorIssuerProceedsAndFees({
+        code: resolvedCode,
+        issuerId: r.id,
+        feeRow,
+        atlasLookup,
+      });
 
       const rawA1N = r.calendarDaysA1ToNotice;
       const a1ToNoticeDays = rawA1N != null && Number.isFinite(Number(rawA1N)) && Number(rawA1N) >= 0 ? Number(rawA1N) : null;
@@ -19985,7 +21038,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       microstructure: microstructure || null,
     };
 
-    indexMemo = { records, feeRows, bookbuilding, atlasProceeds, microstructure, taxonomy, data };
+    indexMemo = { records, feeRows, bookbuilding, atlasProceeds, microstructure, taxonomy, histFeesRef, histFeesCount, atlasCodeMapRef, atlasCodeMapCount, data };
     return data;
   }
 
@@ -20740,14 +21793,14 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       { id: "proceeds", label: "募资总额 (HKD)", title: "按港交所主板 New Listing Report 2023Q1 起逐宗现金 IPO 总额（含已行使绿鞋归属原挂牌期）观察资金流向" },
       { id: "count", label: "挂牌宗数", title: "按港交所挂牌宗数观察 2023Q1–2026Q4 板块发行节奏" },
       { id: "pipeline", label: "在审储备 vs 已挂牌", title: "对比当前在审储备池占比与历史已挂牌结构，定位未来 6–12 个月供给与费池" },
-      { id: "mandate", label: "认购资金构成", title: "按九大板块与细分赛道对照国际长线与产业战投、内地公募险资、国际对冲及国资平台·场外专户·单一载体获配结构" },
+      { id: "mandate", label: "认购资金构成 (2026起)", title: "按九大板块与细分赛道对照国际长线与产业战投、内地公募险资、国际对冲及国资平台·场外专户·单一载体获配结构" },
     ];
 
     const topbarHtml = `
       <div class="sa-syn-topbar">
         <div class="sa-syn-title-group">
-          <h2>港股 IPO 赛道冷暖与市场风格变迁</h2>
-          <span class="sa-syn-kicker">IPO SECTOR STYLE &amp; REGIME SYNOPTIC FRONT · 9 大板块主赛道 100% 光谱</span>
+          <h2>港股主板行业趋势与资金结构</h2>
+          <span class="sa-syn-kicker">HKEX MAIN BOARD SECTOR TRENDS &amp; CAPITAL STRUCTURE · 9 大行业板块</span>
         </div>
         <div class="sa-syn-controls">
           <div class="sa-seg-group" role="group" aria-label="统计口径切换">
@@ -20853,7 +21906,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       dBot += " Z";
       const fill = PILLAR_COLORS[p.id] || "#5c748a";
       const dimmed = activePillar && activePillar !== p.id ? ' style="opacity:0.24"' : "";
-      return `<path class="sa-syn-band" data-sa-pillar="${esc(p.id)}" data-sa-toggle-pillar="1" d="${dTop}${dBot}" fill="${fill}" stroke="rgba(252,252,250,0.34)" stroke-width="0.55"${dimmed}><title>${esc(p.label)}（点击筛选同业对标台）</title></path>`;
+      return `<path class="sa-syn-band" data-sa-pillar="${esc(p.id)}" data-sa-toggle-pillar="1" d="${dTop}${dBot}" fill="${fill}" stroke="rgba(252,252,250,0.34)" stroke-width="0.55"${dimmed}><title>${esc(p.label)}（点击筛选下方可比公司）</title></path>`;
     }).join("");
 
     const maxVol = Math.max(1, ...series.map((f) => f.totalVal));
@@ -20910,8 +21963,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     const footnoteTxt = ui.metric === "proceeds"
       ? `统计口径：港交所主板 New Listing Report 2023Q1 起逐宗公开及国际发售总额（含实际行使绿鞋按原挂牌日归属；剔除介绍上市、GEM转主板及 De-SPAC；最新统计截至 ${metaThrough}；新股与费用页保持原计费口径）。`
       : ui.metric === "mcap"
-        ? `统计口径：港交所主板 2023Q1 起已挂牌发行人上市首日总市值（不含库存股；A+H 分别按两地收盘价折算港币合计；按主赛道唯一归口防重计；859 家备案与对标名录保持原口径）。`
-        : `统计口径：港交所主板 2023Q1 起已挂牌发行人宗数（含现金 IPO、介绍上市、De-SPAC 及 GEM转主板；按主赛道唯一归口防重计；859 家备案与对标名录保持原口径）。`;
+        ? `统计口径：港交所主板 2023Q1 起已挂牌发行人上市首日总市值（不含库存股；A+H 分别按两地收盘价折算港币合计；按主赛道唯一归口统计；859 家备案与可比公司名录保持原口径）。`
+        : `统计口径：港交所主板 2023Q1 起已挂牌发行人宗数（含现金 IPO、介绍上市、De-SPAC 及 GEM转主板；按主赛道唯一归口统计；859 家备案与可比公司名录保持原口径）。`;
     const winTracksHtml = `<div class="sa-win-tracks" data-sa-win-tracks role="region" aria-label="当期行业明细"></div>
        <p class="sa-syn-footnote" title="${esc(footnoteTxt)}">${esc(footnoteTxt)}</p>`;
 
@@ -21044,7 +22097,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
             <span class="sa-pipe-key"><i class="is-pipe"></i>上条：当前在审储备占比（按主赛道归口）</span>
             <span class="sa-pipe-key"><i class="is-listed"></i>下条：历史已挂牌占比（2023–2026）</span>
           </div>
-          <span>点击任一板块即可联动筛选下方同业对标台</span>
+          <span>点击任一板块即可筛选下方可比公司</span>
         </div>
         <div class="sa-pipe-rows">${rowsHtml}</div>
         <div class="sa-pillar-cards">${cardsHtml}</div>
@@ -21377,7 +22430,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
           ? `A股中位 ${formatCnyYi(bench.medAShareYi)}`
           : "在审储备为主";
     const card2Sub = bench.procCount > 0
-      ? `2026已核 ${bench.procCount} 宗 · 单宗募资中位 ${formatHkdYi(bench.medProceedsYi)} · 上市市值中位 ${formatHkdYi(bench.medMcapYi)}`
+      ? `已核 ${bench.procCount} 宗 · 单宗募资中位 ${formatHkdYi(bench.medProceedsYi)} · 上市市值中位 ${formatHkdYi(bench.medMcapYi)}`
       : bench.mcapCount > 0
         ? `共 ${bench.mcapCount} 家已挂牌市值样本${bench.aShareCount > 0 ? ` · 在审A+H中位 ${formatCnyYi(bench.medAShareYi)}` : ""}`
         : bench.aShareCount > 0
@@ -21389,10 +22442,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       : "—";
     const card3Sub = bench.feeCount > 0
       ? `同赛道 ${bench.feeCount} 宗已核公开发售费率${bench.p25Upper != null && bench.p75Upper != null && bench.feeCount >= 3 ? ` · 上限四分位 ${formatBpsPct(bench.p25Upper)}–${formatBpsPct(bench.p75Upper)}` : ""}`
-      : "2026年暂未有同赛道已核公开发售费率样本";
+      : "暂未有同赛道已核公开发售费率样本";
 
     const benchHtml = `
-      <div class="sa-bench-strip" role="region" aria-label="赛道投行基准卡">
+      <div class="sa-bench-strip" role="region" aria-label="赛道基准概览">
         <div class="sa-bench-card">
           <div class="sa-bench-label"><span>样本构成</span><span class="sa-bench-scope" title="${esc(cohortTitle)}">${esc(cohortTitle)}</span></div>
           <div class="sa-bench-val">共 ${bench.total} 家</div>
@@ -21424,8 +22477,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     host.className = "sa-panel sa-wb-panel";
     host.innerHTML = `
       <div class="sa-wb-head">
-        <h2>9 大板块 × 黄金赛道可比公司对标台</h2>
-        <span class="sa-wb-sub">粗细颗粒度联动 · 支持主/副赛道横向穿透与 AI 细分对标 · 点击公司名直达发行或监管档案</span>
+        <h2>行业板块与细分赛道可比公司</h2>
+        <span class="sa-wb-sub">支持按行业板块、细分赛道与 AI 细分方向筛选 · 点击公司名直达发行或监管档案</span>
       </div>
 
       <div class="sa-pillar-bar">
@@ -21437,7 +22490,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 
       <div class="sa-tracks-wrap">
         <div class="sa-tracks-head">
-          <span>${ui.pillar ? `${esc(data.pillarById.get(ui.pillar)?.label || "")} · 细分赛道 (${candidateTracks.length})` : `热门黄金赛道（共 ${data.tracks.length} 条 · 多赛道公司同步挂接）`}</span>
+          <span>${ui.pillar ? `${esc(data.pillarById.get(ui.pillar)?.label || "")} · 细分赛道 (${candidateTracks.length})` : `细分赛道（共 ${data.tracks.length} 条 · 多赛道公司同步挂接）`}</span>
           ${showExpandBtn ? `<button type="button" class="sa-ghost-btn" data-sa-tracks-expand>${ui.tracksExpanded ? "收起部分赛道 ▴" : `展开全部 ${candidateTracks.length} 条赛道 ▾`}</button>` : ""}
         </div>
         <div class="sa-tracks-pills">${tracksHtml}</div>
@@ -21458,7 +22511,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         <div class="sa-toolbar-right">
           <label class="sa-sort-label">
             <span>排序</span>
-            <select id="saTableSort" class="sa-sort-select" aria-label="同业对标表排序">
+            <select id="saTableSort" class="sa-sort-select" aria-label="可比公司列表排序">
               <option value="default"${ui.sort === "default" ? " selected" : ""}>默认（已上市与市值优先）</option>
               <option value="mcap"${ui.sort === "mcap" ? " selected" : ""}>上市 / A股市值降序</option>
               <option value="proceeds"${ui.sort === "proceeds" ? " selected" : ""}>IPO 募资额降序</option>
@@ -21476,7 +22529,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
           <thead>
             <tr>
               <th scope="col">公司 / 代码</th>
-              <th scope="col">投行细分定位与产业链标签</th>
+              <th scope="col">业务简介与细分赛道</th>
               <th scope="col">阶段状态</th>
               <th scope="col" class="sa-col-num">上市市值 / A股参考市值</th>
               <th scope="col" class="sa-col-num">IPO募资额 &amp; 承销费率</th>
@@ -21554,24 +22607,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     }
 
     // 5. IPO Proceeds & Underwriting Fee Rate
-    let procHtml = "—";
-    if (item.proceedsHkdYi != null) {
-      const feeParts = [];
-      if (item.fixedBps != null) feeParts.push(`固 ${formatBpsPct(item.fixedBps)}`);
-      if (item.upperBps != null) feeParts.push(`上限 ${formatBpsPct(item.upperBps)}`);
-      procHtml = `<span class="sa-cell-main">${formatHkdYi(item.proceedsHkdYi)}</span>${feeParts.length ? `<span class="sa-cell-sub">${feeParts.join(" · ")}</span>` : ""}`;
-    } else if (item.isBookbuilding && item.bookRow?.gross?.highHkd) {
-      const hiYi = Number(item.bookRow.gross.highHkd) / 1e8;
-      const loYi = Number(item.bookRow.gross.lowHkd) / 1e8;
-      const rng = Number.isFinite(loYi) && loYi > 0 && loYi !== hiYi
-        ? `HK$${loYi.toFixed(1)}–${hiYi.toFixed(1)}亿`
-        : formatHkdYi(hiYi);
-      procHtml = `<span class="sa-cell-main">${esc(rng)}</span><span class="sa-cell-sub">拟募资额</span>`;
-    } else if (item.feeRow?.route === "introduction") {
-      procHtml = `<span class="sa-cell-sub">介绍上市</span>`;
-    } else if (item.feeRow?.route === "transfer") {
-      procHtml = `<span class="sa-cell-sub">GEM转主板</span>`;
-    }
+    const procHtml = renderSectorRowProceedsCell(item, formatHkdYi, formatBpsPct, esc);
 
     // 6. A1 -> Notice Duration
     let paceHtml = "—";

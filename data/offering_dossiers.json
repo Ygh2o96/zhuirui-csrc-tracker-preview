@@ -574,13 +574,23 @@
             "relationships": [
               {
                 "name": "SummitVista Capital GD Management Limited",
-                "role": "直接普通合伙人",
+                "role": "直接普通合伙人（持 0.00001%，由 Bernard Anthony Xavier 与熊泉各持 50%）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103002447.pdf#page=247"
               },
               {
-                "name": "Guangdong SummitView Integrated Circuit Equity Investment Partnership Enterprise (Limited Partnership)",
-                "role": "直接有限合伙人",
+                "name": "广东武岳峰集成电路股权投资合伙企业（有限合伙）",
+                "role": "直接有限合伙人（持 99.99999%；本招股书仅披露共十名有限合伙人且单一不达 30%）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103002447.pdf#page=247"
+              },
+              {
+                "name": "广东省半导体及集成电路产业投资基金合伙企业（有限合伙）",
+                "role": "跨项目招股书穿透披露的同一合伙企业有限合伙人（约 29.1%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051800021.pdf#page=244"
+              },
+              {
+                "name": "珠海发展投资基金二期、横琴新区产业投资基金及珠海高科金投产业股权投资有限公司",
+                "role": "跨项目招股书穿透披露的同一合伙企业国有有限合伙人（分别约 13.6%、13.6%、11.7%；连同广东省半导体基金合计 68.0%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051800021.pdf#page=244"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1111/2026111101359.pdf#page=6",
@@ -16807,17 +16817,17 @@
             "relationships": [
               {
                 "name": "All View Management Limited",
-                "role": "基金投资管理人",
+                "role": "基金投资管理人（持香港证监会第4、9类牌照，由 Yang Wei 全资拥有）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=273"
               },
               {
                 "name": "AllRight View Technologies Limited",
-                "role": "基金普通合伙人",
+                "role": "基金普通合伙人（由 Yang Wei 全资拥有）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=273"
               },
               {
                 "name": "Aurora Marine Industry Investment Management Limited",
-                "role": "披露持有该基金至少 30% 合伙权益的有限合伙人",
+                "role": "唯一达 30% 门槛的有限合伙人（由赖鑫华与曹勇各持 50.00%）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf#page=273"
               }
             ],
@@ -32214,12 +32224,27 @@
             "relationships": [
               {
                 "name": "Hong Kong BoYue Capital Management Co., Limited",
-                "role": "投资管理人",
+                "role": "投资管理人（香港博约投贷资本管理有限公司，最终由深圳市人民政府国有资产监督管理委员会控制）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=273"
               },
               {
                 "name": "Shenzhen BoYue International Investment Fund Co., Ltd.",
-                "role": "直接母公司",
+                "role": "直接全资母公司（深圳博约国际投贷基金有限公司；经中国人民银行批准及国家发改委核准设立的人民币国际投贷基金）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=273"
+              },
+              {
+                "name": "Shenzhen BoYue Capital Management Co., Limited",
+                "role": "母公司投资管理人（深圳博约投贷资本管理有限公司，最终由深圳市人民政府国有资产监督管理委员会控制）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=274"
+              },
+              {
+                "name": "深圳市人民政府国有资产监督管理委员会",
+                "role": "香港及深圳两级基金管理人最终控制方",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=274"
+              },
+              {
+                "name": "Infore Group Co., Ltd.（盈峰集团有限公司）",
+                "role": "深圳博约主要披露股东（约 43.69%，由何剑锋最终全资持有；无其他股东达 30%）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=273"
               }
             ],
@@ -32379,7 +32404,17 @@
             "relationships": [
               {
                 "name": "Dingxin Enterprise Management Limited",
-                "role": "直接母公司",
+                "role": "直接全资母公司（鼎鑫企业管理有限公司；获配主体鼎鑫（证券）有限公司持有香港证监会第1、4、9类牌照，以自营身份认购）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=276"
+              },
+              {
+                "name": "唐华翔（Tong Wa Cheung）",
+                "role": "母公司控股股东（持鼎鑫企业管理约 69.59%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=276"
+              },
+              {
+                "name": "张泽坚（Cheung Brian）",
+                "role": "母公司主要股东（持鼎鑫企业管理约 30.41%）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf#page=276"
               }
             ],
@@ -32967,12 +33002,37 @@
             "relationships": [
               {
                 "name": "SummitVista Capital GD Management Limited",
-                "role": "普通合伙人",
+                "role": "普通合伙人（持 0.000001%，由熊泉与 Bernard Anthony Xavier 各持 50%）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051800021.pdf#page=244"
               },
               {
-                "name": "Guangdong SummitView IC M&A Investment Limited Partnership",
-                "role": "有限合伙人",
+                "name": "广东武岳峰集成电路股权投资合伙企业（有限合伙）",
+                "role": "有限合伙人（持 99.999999%，普通合伙人为广东武岳峰集成电路私募基金管理合伙企业（有限合伙））",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051800021.pdf#page=244"
+              },
+              {
+                "name": "广东省半导体及集成电路产业投资基金合伙企业（有限合伙）",
+                "role": "广东武岳峰上层主要国有引导基金有限合伙人（约 29.1%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051800021.pdf#page=244"
+              },
+              {
+                "name": "珠海发展投资基金二期（有限合伙）",
+                "role": "广东武岳峰上层国有有限合伙人（约 13.6%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051800021.pdf#page=244"
+              },
+              {
+                "name": "横琴新区产业投资基金合伙企业（有限合伙）",
+                "role": "广东武岳峰上层国有有限合伙人（约 13.6%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051800021.pdf#page=244"
+              },
+              {
+                "name": "珠海高科金投产业股权投资有限公司",
+                "role": "广东武岳峰上层国有有限合伙人（约 11.7%；上述四家省市国资及引导基金合计持 68.0%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051800021.pdf#page=244"
+              },
+              {
+                "name": "SummitView Electronic Investment GD Fund L.P.",
+                "role": "广东武岳峰有限合伙人（约 15.8%，另有五名有限合伙人各低于 10%）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051800021.pdf#page=244"
               }
             ],
@@ -35803,8 +35863,43 @@
             "relationships": [
               {
                 "name": "Tianjin Kangchengheng No. 2 Management Consulting Partnership Enterprise (Limited Partnership)",
-                "role": "直接母公司",
+                "role": "直接全资母体（天津市康成亨二号管理咨询合伙企业（有限合伙））",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf#page=215"
+              },
+              {
+                "name": "深圳市康成亨资产管理有限公司",
+                "role": "普通合伙人（持天津康成亨二号 0.0038% 及诸暨康成亨升国 6.00%；深圳市康成亨资本管理集团持 93.33%，袁亚康持资本集团 87.00%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf#page=215"
+              },
+              {
+                "name": "诸暨康成亨升国股权投资合伙企业（有限合伙）",
+                "role": "有限合伙人（持天津康成亨二号 99.9962%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf#page=215"
+              },
+              {
+                "name": "诸暨经开创融投资有限公司",
+                "role": "有限合伙人（持诸暨康成亨升国 94.00%，对应穿透出资比例约 93.996%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf#page=215"
+              },
+              {
+                "name": "诸暨市新城投资开发集团有限公司",
+                "role": "全资持有诸暨经开创融投资有限公司",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf#page=215"
+              },
+              {
+                "name": "诸暨市高新产业投资集团有限公司",
+                "role": "全资持有诸暨市新城投资开发集团有限公司（由诸暨市国有资产经营有限公司持 80.00% 及诸暨市文化旅游集团有限公司持 20.00%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf#page=215"
+              },
+              {
+                "name": "诸暨市财政局",
+                "role": "最终实益控制方（持诸暨市国有资产经营有限公司 90.00% 及诸暨市文化旅游集团有限公司 100.00%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf#page=216"
+              },
+              {
+                "name": "浙江省财政厅",
+                "role": "穿透地方国有股东（通过全资持有的浙江省财开集团有限公司持诸暨市国有资产经营有限公司 10.00%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf#page=216"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0508/2026050801854.pdf#page=5",
@@ -44699,22 +44794,32 @@
             "relationships": [
               {
                 "name": "Xiamen Advanced Manufacturing Equity Investment Fund Partnership (Limited Partnership)",
-                "role": "直接母公司",
+                "role": "直接全资母体（厦门先进制造业股权投资基金合伙企业（有限合伙））",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf#page=217"
               },
               {
-                "name": "Xiamen Haiyi Investment Co., Ltd.",
-                "role": "普通合伙人",
+                "name": "厦门海翼投资有限公司",
+                "role": "普通合伙人（持 0.1%，厦门海翼集团全资子公司，由厦门市国资委最终控制）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf#page=217"
               },
               {
-                "name": "Golden Brics (Xiamen) Equity Investment Fund Co., Ltd.",
-                "role": "普通合伙人",
+                "name": "金砖（厦门）股权投资基金有限公司",
+                "role": "普通合伙人（持 0.0125%，由福建省平潭金砖智库投资咨询持 51% 及厦门海翼集团持 49%）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf#page=217"
               },
               {
-                "name": "Xiamen Xinyi Technology Industry Co., Ltd.",
-                "role": "有限合伙人",
+                "name": "厦门新翼科技实业有限公司",
+                "role": "有限合伙人（持 62.50%）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf#page=218"
+              },
+              {
+                "name": "厦门海翼集团有限公司",
+                "role": "有限合伙人（持 24.88%，厦门市国资委控制）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf#page=218"
+              },
+              {
+                "name": "厦门集美产业投资集团、厦门火炬产业股权投资管理及厦门市产业投资有限公司",
+                "role": "其余三名厦门市/区国有有限合伙人（分别持 7.50%、5.00% 及 0.01%；五名有限合伙人合计 99.89%，全由厦门市国资委、厦门市财政局及厦门市集美区财政局全资拥有）",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf#page=218"
               }
             ],
