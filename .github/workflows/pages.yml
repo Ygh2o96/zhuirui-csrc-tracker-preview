@@ -29,6 +29,102 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: YingSight v5 Invariant & Anti-Regression Gate
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, sys
+          from pathlib import Path
+
+          root = Path(".")
+          errors = []
+
+          tracker = json.loads((root / "data/csrc_tracker_public.json").read_text(encoding="utf-8"))
+          sponsors = json.loads((root / "data/sponsor_leaderboard_demo.json").read_text(encoding="utf-8"))
+          roster = json.loads((root / "data/fee_roster.json").read_text(encoding="utf-8"))
+          dossiers = json.loads((root / "data/offering_dossiers.json").read_text(encoding="utf-8"))
+          txs = json.loads((root / "data/transaction_cases.json").read_text(encoding="utf-8"))
+          micro_text = (root / "data/ipo_microstructure.json").read_text(encoding="utf-8")
+          micro = json.loads(micro_text)
+
+          # 1. Floor counts (anti-clobber guard)
+          floors = [
+              ("csrc_tracker_public.records", len(tracker.get("records") or []), 859),
+              ("fee_roster.rows", len(roster.get("rows") or []), 128),
+              ("offering_dossiers.offers", len(dossiers.get("offers") or []), 6),
+              ("offering_dossiers.cornerstoneCoverage", len((dossiers.get("cornerstoneCoverage") or {}).get("offers") or []), 124),
+              ("transaction_cases.cases", len(txs.get("cases") or []), 456),
+              ("ipo_microstructure.deals", len(micro.get("deals") or {}), 124),
+          ]
+          for label, got, minimum in floors:
+              if got < minimum:
+                  errors.append(f"Anti-regression floor violated: {label}={got} < {minimum}")
+
+          # 2. Tracker/Sponsor timestamp parity
+          t_gen = (tracker.get("meta") or {}).get("generatedAt")
+          s_src = (sponsors.get("meta") or {}).get("sourceGeneratedAt")
+          if not t_gen or t_gen != s_src:
+              errors.append(f"Tracker/Sponsor timestamp mismatch: {t_gen!r} vs {s_src!r}")
+
+          # 3. Microstructure conservation, 4-pillar pure mandates & zero legacy keys
+          for legacy in ("global_industrial", "policy_conduit_spv"):
+              if f'"{legacy}"' in micro_text:
+                  errors.append(f"Legacy mandate group key {legacy!r} found in ipo_microstructure.json")
+
+          banned_re = re.compile(r"绝对|龙头|第一|最大|霸主|王牌|果链|黄金赛道|独角兽|围飞|庄股|严肃|活水|正规军|快钱|托底|成色|含金量|100%\s*守恒|后验实证")
+          sanitized = re.sub(r"第一上海|第一拖拉机|第一服务|第一创业|第一太平", "", micro_text)
+          bad_hits = sorted(set(banned_re.findall(sanitized)))
+          if bad_hits:
+              errors.append(f"Banned editorial/hype words in ipo_microstructure.json: {bad_hits}")
+
+          ortho = {"inst_buyers", "strategic_corp", "state_policy", "conduit_spv"}
+          slice_keys = {"cornerstone", "csAddlIntl", "existingNonCs", "connectedNonCs", "otherTop25Intl", "dispersedTail"}
+          for rid, d in (micro.get("deals") or {}).items():
+              code = d.get("code", rid)
+              tot = int((d.get("pricing") or {}).get("totalAllocatedOfferShares") or 0)
+              hkpo = int((d.get("hkpo") or {}).get("finalShares") or 0)
+              intl = int((d.get("intl") or {}).get("allocatedTotalShares") or 0)
+              if hkpo + intl != tot:
+                  errors.append(f"{code}: hkpo({hkpo})+intl({intl}) != total({tot})")
+              bo = d.get("blastOut") or {}
+              sl = bo.get("slices") or {}
+              if set(sl.keys()) != slice_keys or sum(int((sl[k] or {}).get("shares") or 0) for k in slice_keys) != tot or not (bo.get("conservationCheck") or {}).get("exactMatch"):
+                  errors.append(f"{code}: blastOut 6-slice conservation failed")
+              for sk in ("csOnly", "csPlusCsAddl", "csPlusDisclosedIntl"):
+                  b = (d.get("mandate") or {}).get(sk) or {}
+                  gp = b.get("byGroupPct") or {}
+                  if set(gp.keys()) != ortho:
+                      errors.append(f"{code}[{sk}]: invalid mandate group keys {sorted(gp.keys())}")
+                  elif (b.get("totalHkd") or 0) > 0 and abs(sum(float(v) for v in gp.values()) - 100.0) >= 0.15:
+                      errors.append(f"{code}[{sk}]: mandate pct sum={sum(gp.values()):.2f} != 100")
+
+          # Pillar-to-PrimaryTrack conservation
+          for sk, pack in ((micro.get("sectorMandateRollups") or {}).get("scopes") or {}).items():
+              for frame in [pack["all"], *(pack.get("quarterly") or []), *(pack.get("rolling3m") or [])]:
+                  bp, bt = frame.get("byPillar") or {}, frame.get("byTrack") or {}
+                  for pid, pnode in bp.items():
+                      kids = [t for t in bt.values() if t.get("pillarId") == pid]
+                      if sum(t["pricedDeals"] for t in kids) != pnode["pricedDeals"] or abs(sum(t["totalDisclosedHkd"] for t in kids) - pnode["totalDisclosedHkd"]) >= 1.0:
+                          errors.append(f"Pillar conservation failed [{sk}/{frame.get('key')}/{pid}]")
+
+          # 4. Asset ?v=<sha16> hash check on index.html & sponsor_leaderboard_demo.js
+          idx_html = (root / "index.html").read_text(encoding="utf-8")
+          for m in re.finditer(r'(?:src|href)="([\w-]+\.(?:js|css))([^"]*)"', idx_html):
+              asset, suffix = m.group(1), m.group(2)
+              mv = re.fullmatch(r"\?v=([0-9a-f]{16})", suffix)
+              if not mv or mv.group(1) != hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]:
+                  errors.append(f"index.html hash mismatch for {asset}{suffix}")
+          sp_js = (root / "sponsor_leaderboard_demo.js").read_text(encoding="utf-8")
+          m_sp = re.search(r'const BUNDLED_DATA_URL = "data/sponsor_leaderboard_demo_data\.js\?v=([0-9a-f]{16})"', sp_js)
+          exp_sp = hashlib.sha256((root / "data/sponsor_leaderboard_demo_data.js").read_bytes()).hexdigest()[:16]
+          if not m_sp or m_sp.group(1) != exp_sp:
+              errors.append(f"sponsor_leaderboard_demo.js BUNDLED_DATA_URL hash mismatch (expected {exp_sp})")
+
+          if errors:
+              print("v5 CI Gate FAILED:\n  " + "\n  ".join(errors), file=sys.stderr)
+              raise SystemExit(1)
+          print(f"v5 CI Gate PASSED: {len(tracker['records'])} issuers, {len(roster['rows'])} roster, {len(txs['cases'])} tx, {len(micro['deals'])} microstructure deals.")
+          PY
+
       - name: Prepare static artifact
         run: |
           set -euo pipefail
