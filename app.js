@@ -5520,7 +5520,7 @@ const IPO_PILOT_PROFILES = {
     "roundId": "offering:03275:2026-11-23",
     "code": "03275",
     "issuer": "常州微亿智造",
-    "phase": "listed",
+    "phase": "bookbuilding",
     "regimeTag": "主板 8.05(3) 市值/收益测试 · 100% H股全流通 · 已配发（12-04 挂牌）",
     "postShares": 372757356,
     "offerShares": 37275800,

@@ -1,157 +1,8 @@
 {
   "schemaVersion": 3,
   "cohortYear": 2026,
-  "listingCutoff": "2026-12-04",
+  "listingCutoff": "2026-11-24",
   "rows": [
-    {
-      "code": "03275",
-      "id": "offering:03275:2026-11-23",
-      "roundId": "offering:03275:2026-11-23",
-      "priorRoundId": "offering:03275:2026-10-20",
-      "issuerId": "changzhou microintelligence co., ltd",
-      "name": "常州微亿智造",
-      "nameEn": "Changzhou Microintelligence Co., Ltd",
-      "aliases": [
-        "Changzhou Microintelligence Co., Ltd",
-        "常州微億智造科技股份有限公司",
-        "常州微亿智造科技股份有限公司",
-        "微亿智造",
-        "微億智造"
-      ],
-      "route": "listed_offering",
-      "stage": "listed",
-      "prospectusDate": "2026-11-23",
-      "date": "2026-12-04",
-      "fixedBps": 250,
-      "maximumExtraBps": 150,
-      "upperBps": 400,
-      "industryTags": [
-        "高端装备/机器人/智能制造",
-        "制造业"
-      ],
-      "issuerType": "h_share",
-      "isAH": false,
-      "institutions": [
-        {
-          "legalEntityId": "sponsor-legal:96cba9c10be8f62a",
-          "legalName": "Orient Capital (Hong Kong) Limited",
-          "role": "sponsor",
-          "sponsorId": "orient",
-          "displayName": "东方融资"
-        }
-      ],
-      "currencies": [
-        "CNY",
-        "HKD"
-      ],
-      "gross": {
-        "hkd": "449918906.00",
-        "basis": "offered",
-        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=5"
-      },
-      "commissionSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=286",
-      "discretionarySource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=286",
-      "sponsorFee": {
-        "value": "5000000",
-        "currency": "CNY",
-        "scope": "sole_sponsor",
-        "approximate": false,
-        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=434"
-      },
-      "sources": [
-        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=2",
-        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300004_c.pdf#page=2",
-        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300003.pdf",
-        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf",
-        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302228_c.pdf"
-      ],
-      "feeStates": {
-        "fixed": "confirmed",
-        "extra": "confirmed",
-        "upper": "confirmed",
-        "sponsor": "confirmed"
-      },
-      "finalSizeRankEligible": false,
-      "actual": null,
-      "actualStatus": "stabilising",
-      "allotmentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf",
-      "allotmentUrlZh": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302228_c.pdf",
-      "listingDate": "2026-12-04",
-      "marketCapHkdBn": 4.4992,
-      "offered": {
-        "currency": "HKD",
-        "shares": {
-          "value": "37275800",
-          "sources": [
-            {
-              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=5",
-              "page": 5
-            }
-          ]
-        },
-        "price": {
-          "value": "12.07",
-          "sources": [
-            {
-              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=5",
-              "page": 5
-            }
-          ]
-        },
-        "gross": {
-          "value": "449918906.00",
-          "sources": [
-            {
-              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=5",
-              "page": 5
-            }
-          ]
-        },
-        "basis": {
-          "value": "fixed_all",
-          "sources": [
-            {
-              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=286",
-              "page": 286
-            }
-          ]
-        },
-        "rate": {
-          "value": "0.025",
-          "sources": [
-            {
-              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=286",
-              "page": 286
-            }
-          ]
-        },
-        "estimate": {
-          "value": "11247972.65",
-          "sources": [
-            {
-              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=5",
-              "page": 5
-            },
-            {
-              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=286",
-              "page": 286
-            }
-          ]
-        }
-      },
-      "actualSourceKind": "existing_verified",
-      "shoe": {
-        "value": "open",
-        "sources": [
-          {
-            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=5",
-            "page": 5
-          }
-        ]
-      },
-      "conditionalRate": null,
-      "expenseSnapshot": null
-    },
     {
       "code": "01821",
       "name": "中旅港澳文旅控股有限公司",
@@ -29535,6 +29386,164 @@
   ],
   "asOf": "2026-12-04",
   "bookbuilding": [
+    {
+      "code": "03275",
+      "id": "offering:03275:2026-11-23",
+      "roundId": "offering:03275:2026-11-23",
+      "priorRoundId": "offering:03275:2026-10-20",
+      "isRelaunch": true,
+      "issuerId": "changzhou microintelligence co., ltd",
+      "name": "常州微亿智造",
+      "nameEn": "Changzhou Microintelligence Co., Ltd",
+      "aliases": [
+        "Changzhou Microintelligence Co., Ltd",
+        "常州微億智造科技股份有限公司",
+        "常州微亿智造科技股份有限公司",
+        "微亿智造",
+        "微億智造"
+      ],
+      "route": "bookbuilding",
+      "stage": "bookbuilding",
+      "prospectusDate": "2026-11-23",
+      "bookWindow": "11-23 至 12-01",
+      "pricingDate": "2026-12-02",
+      "expectedListingDate": "2026-12-04",
+      "date": "2026-11-23",
+      "statusLabel": "已配发 · 待挂牌",
+      "subStatusLabel": "已定价 HK$12.07 · 预计 12-04 09:00 开始交易（待确认）",
+      "priceRangeText": "12.07–15.69",
+      "downwardFloorPrice": 10.87,
+      "lotShares": 100,
+      "entryFeeHkd": 1584.82,
+      "offerShares": 37275800,
+      "postShares": 372757356,
+      "plannedMcapLowBn": 4.4992,
+      "plannedMcapHighBn": 5.8486,
+      "plannedMcapFloorBn": 4.0519,
+      "mechanism": "机制 B · 无强制回拨（可重分配至15%）",
+      "fixedBps": 250,
+      "maximumExtraBps": 150,
+      "upperBps": 400,
+      "industryTags": [
+        "高端装备/机器人/智能制造",
+        "制造业"
+      ],
+      "issuerType": "h_share",
+      "isAH": false,
+      "institutions": [
+        {
+          "legalEntityId": "sponsor-legal:96cba9c10be8f62a",
+          "legalName": "Orient Capital (Hong Kong) Limited",
+          "role": "sponsor",
+          "sponsorId": "orient",
+          "displayName": "东方融资"
+        }
+      ],
+      "currencies": [
+        "CNY",
+        "HKD"
+      ],
+      "gross": {
+        "basis": "planned",
+        "currency": "HKD",
+        "lowHkd": "449918906.00",
+        "highHkd": "584857302.00",
+        "floorHkd": "405187946.00",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=23"
+      },
+      "commissionSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=286",
+      "discretionarySource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=286",
+      "sponsorFee": {
+        "value": "5000000",
+        "currency": "CNY",
+        "scope": "sole_sponsor",
+        "approximate": false,
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=434"
+      },
+      "sources": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=2",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300004_c.pdf#page=2",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300003.pdf",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302228_c.pdf"
+      ],
+      "feeStates": {
+        "fixed": "confirmed",
+        "extra": "confirmed",
+        "upper": "confirmed",
+        "sponsor": "confirmed"
+      },
+      "publicOfferClosesAt": "2026-12-01T12:00:00+08:00",
+      "finalSizeRankEligible": false,
+      "actual": null,
+      "actualStatus": "not_yet_allocated",
+      "allotmentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf",
+      "allotmentUrlZh": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302228_c.pdf",
+      "offered": {
+        "currency": "HKD",
+        "shares": {
+          "value": "37275800",
+          "sources": [
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=5",
+              "page": 5
+            }
+          ]
+        },
+        "price": {
+          "value": "12.07",
+          "sources": [
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=5",
+              "page": 5
+            }
+          ]
+        },
+        "gross": {
+          "value": "449918906.00",
+          "sources": [
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=5",
+              "page": 5
+            }
+          ]
+        },
+        "basis": {
+          "value": "fixed_all",
+          "sources": [
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=286",
+              "page": 286
+            }
+          ]
+        },
+        "rate": {
+          "value": "0.025",
+          "sources": [
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=286",
+              "page": 286
+            }
+          ]
+        },
+        "estimate": {
+          "value": "11247972.65",
+          "sources": [
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf#page=5",
+              "page": 5
+            },
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf#page=286",
+              "page": 286
+            }
+          ]
+        }
+      },
+      "finalOfferPriceHkd": 12.07,
+      "totalAllocatedOfferShares": 41294900,
+      "overAllocatedShares": 4019100
+    },
     {
       "code": "03364",
       "id": "offering:03364:2026-11-27",
