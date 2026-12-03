@@ -115867,6 +115867,22 @@
       },
       "processEvents": [
         {
+          "date": "2026-12-02",
+          "detail": "与 A／H 股异议股东申报为不同证券、不同程序。",
+          "evidence": {
+            "documentId": "YS-20261202-00576-zhenyang-bond-086",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "cb_elections_reminder",
+          "label": "镇洋转债两类申报期再次公告",
+          "securityCode": "113681",
+          "securityType": "convertible_bond",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
           "date": "2026-12-03",
           "detail": "是目標公司 A 股交易節點，並非浙江滬杭甬 H 股停牌。",
           "evidence": {
@@ -115922,6 +115938,22 @@
           "timeZone": "Asia/Hong_Kong"
         },
         {
+          "date": "2026-12-04",
+          "detail": "交易日申报；浙江省交通投资集团回购对价每张人民币118.36元。",
+          "evidence": {
+            "documentId": "YS-20261202-00576-zhenyang-bond-086",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "cb_buyback_begin",
+          "label": "镇洋转债回购申报开始",
+          "securityCode": "113681",
+          "securityType": "convertible_bond",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
           "date": "2026-12-10",
           "evidence": {
             "documentId": "YS-20261127-00576-put",
@@ -115947,6 +115979,54 @@
           "timeZone": "Asia/Hong_Kong"
         },
         {
+          "date": "2026-12-10",
+          "detail": "交易日申报期最后一日。",
+          "evidence": {
+            "documentId": "YS-20261202-00576-zhenyang-bond-086",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "cb_buyback_end",
+          "label": "镇洋转债回购申报截止",
+          "securityCode": "113681",
+          "securityType": "convertible_bond",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-15",
+          "detail": "公告安排，尚无实际申报量及资金发放结果。",
+          "evidence": {
+            "documentId": "YS-20261127-00576-zhenyang-bond-078",
+            "pages": [
+              5
+            ]
+          },
+          "kind": "cb_buyback_settlement",
+          "label": "镇洋转债回购款预计发放",
+          "securityCode": "113681",
+          "securityType": "convertible_bond",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-17",
+          "detail": "交易日申报；镇洋发展按本金及利息每张人民币100.79元兑付。",
+          "evidence": {
+            "documentId": "YS-20261202-00576-zhenyang-bond-086",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "cb_redemption_begin",
+          "label": "镇洋转债还本付息申报开始",
+          "securityCode": "113681",
+          "securityType": "convertible_bond",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
           "date": "2026-12-21",
           "evidence": {
             "documentId": "YS-20261127-00576-put",
@@ -115956,6 +116036,38 @@
           },
           "kind": "put_exercise_expected",
           "label": "異議 H 股預定行權日",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-23",
+          "detail": "镇洋发展披露将于此申报期结束后申请终止上市，实际日期待定。",
+          "evidence": {
+            "documentId": "YS-20261202-00576-zhenyang-bond-086",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "cb_redemption_end",
+          "label": "镇洋转债还本付息申报截止",
+          "securityCode": "113681",
+          "securityType": "convertible_bond",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-28",
+          "detail": "公告安排，实际申报与兑付结果仍待披露。",
+          "evidence": {
+            "documentId": "YS-20261127-00576-zhenyang-bond-078",
+            "pages": [
+              5
+            ]
+          },
+          "kind": "cb_redemption_settlement",
+          "label": "镇洋转债还本付息款预计发放",
+          "securityCode": "113681",
+          "securityType": "convertible_bond",
           "state": "expected",
           "timeZone": "Asia/Hong_Kong"
         }
@@ -116090,6 +116202,57 @@
           "precision": 2,
           "unit": "per_share",
           "value": 12.96
+        },
+        {
+          "approximate": false,
+          "basis": "提供方为浙江省交通投资集团；为申报安排，不是已支付金额。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261127-00576-zhenyang-bond-078",
+            "pages": [
+              2,
+              4,
+              5
+            ]
+          },
+          "key": "cb_113681_buyback",
+          "label": "镇洋转债回购价（元／张）",
+          "precision": 2,
+          "unit": "money",
+          "value": 118.36
+        },
+        {
+          "approximate": false,
+          "basis": "支付方为镇洋发展，含截至12月23日的利息。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261127-00576-zhenyang-bond-078",
+            "pages": [
+              2,
+              5
+            ]
+          },
+          "key": "cb_113681_redemption",
+          "label": "镇洋转债还本付息（元／张）",
+          "precision": 2,
+          "unit": "money",
+          "value": 100.79
+        },
+        {
+          "approximate": false,
+          "basis": "未申报该两种现金安排的存续转债由吸收合并方承继；新 A 股上市后才可按此价格转换。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261127-00576-zhenyang-bond-078",
+            "pages": [
+              3
+            ]
+          },
+          "key": "cb_113681_successor_conversion",
+          "label": "承继转债换股价（浙江沪杭甬 A 股）",
+          "precision": 2,
+          "unit": "per_share",
+          "value": 10.02
         }
       ]
     },
@@ -139685,6 +139848,13 @@
       "title": "镇洋发展异议A股股东现金选择权实施公告（2026-077，披露全文）",
       "url": "https://www.cfi.net.cn/p20261126001723.html"
     },
+    "YS-20261127-00576-zhenyang-bond-078": {
+      "caseId": "HK-00576-20250819-oceanking-absorption",
+      "date": "2026-11-27",
+      "id": "YS-20261127-00576-zhenyang-bond-078",
+      "title": "镇洋发展：镇洋转债 113681 承继与两种现金安排",
+      "url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-27/603213_20261127_VPZT.pdf"
+    },
     "YS-20261127-00694-airport-services": {
       "caseId": "HK-00694-20261127-airport-services",
       "date": "2026-11-27",
@@ -140674,6 +140844,14 @@
       "id": "YS-20261202-00576-zhenyang-085",
       "title": "镇洋发展A股停止交易及现金选择权提示（2026-085）",
       "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699037.PDF"
+    },
+    "YS-20261202-00576-zhenyang-bond-086": {
+      "caseId": "HK-00576-20250819-oceanking-absorption",
+      "date": "2026-12-02",
+      "documentDate": "2026-12-01",
+      "id": "YS-20261202-00576-zhenyang-bond-086",
+      "title": "镇洋发展：镇洋转债申报期提示公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699048.PDF"
     },
     "YS-20261202-00685-2026120201301": {
       "caseId": "HK-00685-20260903-richmond-property",
