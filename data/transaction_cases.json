@@ -134514,6 +134514,479 @@
           "value": 620500000
         }
       ]
+    },
+    {
+      "aliases": [
+        "华大酒店",
+        "順豪物業",
+        "顺豪物业",
+        "順豪控股",
+        "顺豪控股",
+        "00219",
+        "00253",
+        "Postal Power",
+        "鄭啓文",
+        "Babenna Limited",
+        "大坑道"
+      ],
+      "category": "connected",
+      "code": "00201",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "Babenna Limited",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "鄭啓文",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "已簽買賣協議 · 待聯交所無異議",
+          "title": "交易完成情景"
+        },
+        "annotations": [
+          {
+            "body": "股權約588.1萬、股東貸款約411.8萬港元。",
+            "tag": "①",
+            "title": "交易對價"
+          },
+          {
+            "body": "戴德梁行於2026年6月底採收益法估值4,600萬港元，作為標的淨資產的計算基礎。",
+            "tag": "②",
+            "title": "物業估值"
+          }
+        ],
+        "archetype": "disposal",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "Babenna Limited",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "鄭啓文",
+              "role": "buyer"
+            }
+          ],
+          "title": "部分股權及股東貸款"
+        },
+        "caseArchetypeLabel": "關連交易 · 保留控制權",
+        "caseModalityShortLabel": "現金",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "label": "三公司聯合公告 · 對價、股權及交易條件",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "Babenna Limited",
+            "headline": "205股及相同比例的股東貸款",
+            "id": "sale",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "鄭啓文"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "鄭啓文",
+            "headline": "簽約應付100萬、交割應付899.9萬港元",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "Babenna Limited"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "華大酒店全資附屬",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"36,126,163,127\"><rect x=\"36\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"47\" y=\"134\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"65\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"47\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Babenna Limited</text><text x=\"47\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">華大酒店全資附屬</text></g>",
+              "title": "Babenna Limited",
+              "w": 163,
+              "x": 36,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "最終控股股東",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"444,126,163,127\"><rect x=\"444\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"445\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"455\" y=\"134\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"473\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"455\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">鄭啓文</text><text x=\"455\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">最終控股股東</text></g>",
+              "title": "鄭啓文",
+              "w": 163,
+              "x": 444,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "post",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "Postal Power 維持合併報表",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"post\" data-ddk-bbox=\"729,78,288,75\"><rect x=\"729\" y=\"78\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"79\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"86\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"97.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"122.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">賣方 75% → 54.5%</text><text x=\"740\" y=\"142\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">Postal Power 維持合併報表</text></g>",
+              "title": "賣方 75% → 54.5%",
+              "w": 288,
+              "x": 729,
+              "y": 78
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "buypost",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "待聯交所無異議後交割",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"buypost\" data-ddk-bbox=\"729,217,288,75\"><rect x=\"729\" y=\"217\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"218\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"225\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"236.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"261.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">買方 25% → 45.5%</text><text x=\"740\" y=\"281\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">待聯交所無異議後交割</text></g>",
+              "title": "買方 25% → 45.5%",
+              "w": 288,
+              "x": 729,
+              "y": 217
+            }
+          ],
+          "gateX": 658,
+          "height": 430,
+          "leftPanel": {
+            "h": 402,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "股權及股東貸款出售",
+          "outcomeBadge": "已簽買賣協議 · 待聯交所無異議",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 402,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "完成情景",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "有條件",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "sale",
+              "kind": "shares",
+              "label": "20.5%股權及貸款",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  199,
+                  155
+                ],
+                [
+                  444,
+                  155
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "sale_pill",
+                "kind": "tx",
+                "text": "20.5%股權及貸款",
+                "w": 195,
+                "x": 225,
+                "y": 140
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"sale\"><path d=\"M 199.0 155.0 L 437.0 155.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"199.0\" cy=\"155.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"444.0,155.0 435.5,159.4 435.5,150.6\" fill=\"#1c3d6e\" /><rect x=\"223\" y=\"138\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"140\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"158.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">20.5%股權及貸款</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "總對價999.9萬港元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  444,
+                  220
+                ],
+                [
+                  199,
+                  220
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "總對價999.9萬港元",
+                "w": 195,
+                "x": 225,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 444.0 220.0 L 206.0 220.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"444.0\" cy=\"220.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"199.0,220.0 207.5,215.6 207.5,224.4\" fill=\"#0d654d\" /><rect x=\"223\" y=\"203\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"205\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"223.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">總對價999.9萬港元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公布簽署股權及股東貸款出售協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "consideration",
+      "id": "HK-00201-20261203-postal-power-related-sale",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              2
+            ]
+          },
+          "firm": "Cushman & Wakefield Limited",
+          "role": "Valuer",
+          "service": "property_valuation",
+          "side": "Postal Power 持有的大坑道住宅物業"
+        }
+      ],
+      "mechanism": "華大酒店全資附屬 Babenna 與三家聯合公告公司的最終控股股東鄭啓文簽約，以999.9萬港元出售 Postal Power 20.5%股權及相同比例的股東貸款。完成後賣方仍持54.5%，繼續合併報表；買方持45.5%。交割待聯交所無異議。",
+      "name": "華大酒店：出售 Postal Power 20.5% 股權及相應貸款",
+      "parties": {
+        "標的公司": "Postal Power Company Limited",
+        "直接賣方": "Babenna Limited（華大酒店全資附屬公司）",
+        "聯合公告公司": "華大酒店（00201）、順豪物業（00219）、順豪控股（00253）",
+        "買方": "鄭啓文（William Cheng Kai Man）"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "relatedIssuerCodes": [
+        "00219",
+        "00253"
+      ],
+      "rules": [
+        {
+          "application": "除盈利比率外各適用比率低於25%，且總對價低於1,000萬港元；須通知及公告，豁免通函、獨立財務意見及獨立股東批准。買方於相關董事會決議棄權。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A.76(2)(b)",
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              1,
+              4,
+              5
+            ]
+          },
+          "label": "上市規則 14A.76(2)(b)"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "已簽買賣協議 · 待聯交所無異議",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "股權及股東貸款合計；尚待交割。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "consideration",
+          "label": "買賣協議總對價",
+          "precision": 2,
+          "unit": "money",
+          "value": 9999000
+        },
+        {
+          "approximate": true,
+          "basis": "以公告約數列示。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              2
+            ]
+          },
+          "key": "equity_component",
+          "label": "股權部分對價",
+          "precision": 2,
+          "unit": "money",
+          "value": 5881000
+        },
+        {
+          "approximate": true,
+          "basis": "免息、無抵押、無固定還款期限；以公告約數列示。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              2
+            ]
+          },
+          "key": "debt_component",
+          "label": "股東貸款部分對價",
+          "precision": 2,
+          "unit": "money",
+          "value": 4118000
+        },
+        {
+          "approximate": false,
+          "basis": "205股；按標的已發行股本計。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              2,
+              6
+            ]
+          },
+          "key": "stake_sold",
+          "label": "擬出售標的股權",
+          "precision": 2,
+          "unit": "percent",
+          "value": 20.5
+        },
+        {
+          "approximate": false,
+          "basis": "合同付款安排；未披露已收款。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              2
+            ]
+          },
+          "key": "signing_due",
+          "label": "簽約日合同應付",
+          "precision": 2,
+          "unit": "money",
+          "value": 1000000
+        },
+        {
+          "approximate": false,
+          "basis": "待交割。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              2
+            ]
+          },
+          "key": "completion_due",
+          "label": "交割時應付餘款",
+          "precision": 2,
+          "unit": "money",
+          "value": 8999000
+        },
+        {
+          "approximate": false,
+          "basis": "持續控制並合併報表。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              3
+            ]
+          },
+          "key": "seller_after",
+          "label": "完成後賣方持股",
+          "precision": 2,
+          "unit": "percent",
+          "value": 54.5
+        },
+        {
+          "approximate": false,
+          "basis": "原持25%。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              3
+            ]
+          },
+          "key": "buyer_after",
+          "label": "完成後買方持股",
+          "precision": 2,
+          "unit": "percent",
+          "value": 45.5
+        },
+        {
+          "approximate": false,
+          "basis": "2026年6月30日，由戴德梁行以收益法估值；非股權交易對價。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-00201-2026120301474",
+            "pages": [
+              2
+            ]
+          },
+          "key": "property_market_value",
+          "label": "標的所持住宅估值",
+          "precision": 2,
+          "unit": "money",
+          "value": 46000000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -145911,6 +146384,13 @@
       "publishedAt": "2026-12-03T18:05:00+08:00",
       "title": "兴业控股：须予披露交易－融资租赁（出租人）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301793.pdf"
+    },
+    "YS-20261203-00201-2026120301474": {
+      "caseId": "HK-00201-20261203-postal-power-related-sale",
+      "date": "2026-12-03",
+      "id": "YS-20261203-00201-2026120301474",
+      "title": "華大酒店、順豪物業及順豪控股：出售 Postal Power 部分股權及股東貸款",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301474.pdf"
     },
     "YS-20261203-00840-2026120302349": {
       "caseId": "HK-00840-20261203-receivables-disposal",
