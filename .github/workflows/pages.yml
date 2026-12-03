@@ -44,6 +44,7 @@ jobs:
           cp data/fee_roster.json _site/data/
           cp data/transaction_cases.json _site/data/
           cp data/atlas_proceeds.json _site/data/
+          cp data/ipo_microstructure.json _site/data/
 
       - name: Upload artifact
         id: pages-artifact

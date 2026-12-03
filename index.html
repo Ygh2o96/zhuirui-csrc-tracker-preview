@@ -61,11 +61,15 @@
           ? ["data/transaction_cases.json"]
           : ["sponsors", "sponsorLeaderboard", "sponsorPk"].includes(v)
             ? ["data/sponsor_leaderboard_demo.json", "data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json"]
-            : ["fees", "cornerstones", "dossier", "dossiers"].includes(v)
-              ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/offering_dossiers.json"]
-              : v === "sectors" || v === "sectorAtlas"
-                ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/atlas_proceeds.json"]
-                : ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json"];
+            : ["fees", "dossier", "dossiers"].includes(v)
+              ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/offering_dossiers.json", "data/ipo_microstructure.json"]
+              : ["cornerstones", "investors"].includes(v)
+                ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/offering_dossiers.json"]
+                : v === "sectors" || v === "sectorAtlas"
+                  ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/atlas_proceeds.json", "data/ipo_microstructure.json"]
+                  : v === "pace" || v === "tracker"
+                    ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/ipo_microstructure.json"]
+                    : ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json"];
         const early = {};
         for (const u of urls) {
           const p = fetch(u, { cache: "default" }).then(r => {
@@ -80,7 +84,7 @@
     </script>
     <link rel="stylesheet" href="sponsor_leaderboard_demo.css?v=3fffd36adb7ccc25" />
     <link rel="stylesheet" href="deal_diagram_kit.css?v=10031bd76b969c05" />
-    <link rel="stylesheet" href="styles.css?v=28e9c562626ceb5b" />
+    <link rel="stylesheet" href="styles.css?v=319669b6983927c7" />
   </head>
   <body>
     <a class="skip-link" href="#workspaceMain">跳至主内容</a>
@@ -956,7 +960,7 @@
     </dialog>
 
     <template id="ddkScriptLoader"><script src="deal_diagram_kit.js?v=17706ef75546a0a1"></script></template>
-    <script src="app.js?v=7726cde5d8210ce0"></script>
+    <script src="app.js?v=e200b0a6fbbb3a4c"></script>
     <script src="sponsor_leaderboard_demo.js?v=4be92cde00d1b493"></script>
     <script async src="https://events.vercount.one/js"></script>
   </body>

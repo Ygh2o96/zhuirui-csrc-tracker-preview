@@ -21,6 +21,7 @@ const FEE_ROSTER_URL = "data/fee_roster.json";
 const OFFERING_DOSSIERS_URL = "data/offering_dossiers.json";
 const TRANSACTION_CASES_URL = "data/transaction_cases.json";
 const ATLAS_PROCEEDS_URL = "data/atlas_proceeds.json";
+const IPO_MICROSTRUCTURE_URL = "data/ipo_microstructure.json";
 const PAGE_SIZE = 50;
 
 const defaults = {
@@ -38,6 +39,7 @@ const defaults = {
   cohort: "",
   cohortMetric: "a1ToReceived",
   cohortCollapsed: false,
+  paceConfidentialOnly: false,
   firm: "",
   sponsorMode: "list",
   status: "all",
@@ -122,6 +124,7 @@ const state = {
   dossierData: null,
   transactionData: null,
   atlasProceedsData: null,
+  microstructureData: null,
   ...defaults
 };
 
@@ -213,6 +216,7 @@ const trackedStateKeys = [
   "cohort",
   "cohortMetric",
   "cohortCollapsed",
+  "paceConfidentialOnly",
   "firm",
   "sponsorMode",
   "view",
@@ -4211,6 +4215,7 @@ function filterFeeRoster(rows,c={}) {
   if(c.sort==='upper')return r.upperBps??null;
   if(c.sort==='sponsorFee')return p0DealSponsorFeeHkd(r).hkd;
   if(c.sort==='mcap')return mcapOf(r);
+  if(c.sort==='dispersedTail'||c.sort==='globalMandate')return globalThis.YINGSIGHT_FLOAT_MICRO_UI?.getFeeSortValue?.(r,c.sort)??null;
   return r.route==='paused_offer'?r.noticeDate:r.date;
  };
  return out.sort((a,b)=>{const av=value(a),bv=value(b);if(av===null&&bv!==null)return 1;if(bv===null&&av!==null)return-1;if(av!==null&&bv!==null&&av!==bv)return(typeof av==='number'?av-bv:String(av).localeCompare(String(bv)))*direction;return a.code.localeCompare(b.code);});
@@ -4601,6 +4606,11 @@ function renderFeeScaleCurvePanel(all, rows = null) {
   state.feeDateTo !== ""
  );
  const activeInstName = hasInstFilter ? feeInstitutionLabel(state.feeInstitution, all) : "";
+ const isOpen = feeCurveExpanded ?? (hasActiveFilter || !window.matchMedia?.("(max-width: 767px)").matches);
+ if (globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderFeeQuadrantPanel?.(panel, all, activeRows, { hasActiveFilter, isOpen })) {
+  lastFeeCurvePts = [];
+  return;
+ }
  const W = FEE_CURVE_STAGE.W, H = FEE_CURVE_STAGE.H, padL = 44, padR = 16, padT = 18, padB = 34;
  const minLog = Math.log10(80), maxLog = Math.log10(60000);
  const rawPts = listed.map(r => {
@@ -4762,7 +4772,6 @@ function renderFeeScaleCurvePanel(all, rows = null) {
   ? `点亮 ${litPts.length} / ${pts.length} 宗散点${filterSummaryTags.length ? `（${escapeHtml(filterSummaryTags.join(" · "))}）` : ""}${unplottedMatched ? ` · 另 ${unplottedMatched} 宗未纳入固定费率比较` : ""}`
   : `固定佣金散点 ${pts.length} / ${listed.length} 宗${unplottedMatched ? ` · 另 ${unplottedMatched} 宗未纳入固定费率比较` : ''}`;
 
- const isOpen = feeCurveExpanded ?? (hasActiveFilter || !window.matchMedia?.("(max-width: 767px)").matches);
  panel.hidden = false;
  panel.open = Boolean(isOpen);
  panel.classList.toggle("is-filtered", hasActiveFilter);
@@ -4781,6 +4790,7 @@ function renderFeeScaleCurvePanel(all, rows = null) {
     </table>
    </div>
   </div>`;
+ globalThis.YINGSIGHT_FLOAT_MICRO_UI?.injectFeePanelModeSwitcher?.(panel);
 }
 
 function showFeeDotPopover(dotEl, pinned = false) {
@@ -5019,7 +5029,7 @@ function renderFeeRosterRow(r) {
  const feeTrackChip=feeEcm.primaryTrack
   ? ` · <button type="button" class="ecm-track-chip is-inline${state.feeIndustry===feeEcm.primaryTrack.id?' is-active':''}" data-ecm-track-filter="${escapeHtml(feeEcm.primaryTrack.id)}" data-ecm-track-view="fees" title="点击按同赛道筛选费用：${escapeHtml(feeEcm.primaryTrack.label)}">${escapeHtml(feeEcm.primaryTrack.shortLabel||feeEcm.primaryTrack.label)}</button>`
   : '';
- return `<tr data-fee-round="${escapeHtml(r.id)}" tabindex="0" class="fee-clickable-row${state.feeRoundId===r.id?' is-selected':''}"><th scope="row"><div class="fee-company-choice"><a class="fee-company" href="${escapeHtml(url)}" data-round-id="${escapeHtml(r.id)}">${escapeHtml(r.name)}</a>${p0FeeCompareButton(r)}</div><small class="fee-roster-meta"><span class="mono-code">${r.code}</span> · ${typeLabel}${feeTrackChip}${names?' · ':''}<span class="institution-label">${names}</span></small></th><td class="fee-date" data-label="${isBook?'招股日 / 进度':r.route==='paused_offer'?'公告日':'挂牌日'}"><span class="date-val">${r.noticeDate||r.date}</span>${subDate}</td><td class="col-num fee-gross" data-label="${isBook||r.route==='paused_offer'?'计划发售 (HKD百万)':'规模 (HKD百万)'}" title="${n===null?'':`HKD ${offeringNumber(n,2)}`}">${isNonOffer?'<span class="data-missing">无公开发售</span>':`<span>${feeRosterGross(r)}</span>`}</td>${econTd}<td class="col-num" data-label="固定佣金">${rateCell('fixed')}</td><td class="col-num" data-label="酌情上限">${rateCell('extra')}</td><td class="col-num fee-upper" data-label="合计上限">${rateCell('upper')}</td><td class="col-num fee-sponsor-amount" data-label="保荐费">${spCell}</td>${mcapTd}</tr>`;
+ return `<tr data-fee-round="${escapeHtml(r.id)}" tabindex="0" class="fee-clickable-row${state.feeRoundId===r.id?' is-selected':''}"><th scope="row"><div class="fee-company-choice"><a class="fee-company" href="${escapeHtml(url)}" data-round-id="${escapeHtml(r.id)}">${escapeHtml(r.name)}</a>${p0FeeCompareButton(r)}</div><small class="fee-roster-meta"><span class="mono-code">${r.code}</span> · ${typeLabel}${feeTrackChip}${names?' · ':''}<span class="institution-label">${names}</span></small></th><td class="fee-date" data-label="${isBook?'招股日 / 进度':r.route==='paused_offer'?'公告日':'挂牌日'}"><span class="date-val">${r.noticeDate||r.date}</span>${subDate}</td><td class="col-num fee-gross" data-label="${isBook||r.route==='paused_offer'?'计划发售 (HKD百万)':'规模 (HKD百万)'}" title="${n===null?'':`HKD ${offeringNumber(n,2)}`}">${isNonOffer?'<span class="data-missing">无公开发售</span>':`<span>${feeRosterGross(r)}</span>`}</td>${econTd}<td class="col-num" data-label="固定佣金">${rateCell('fixed')}</td><td class="col-num" data-label="酌情上限">${rateCell('extra')}</td><td class="col-num fee-upper" data-label="合计上限">${rateCell('upper')}</td><td class="col-num fee-sponsor-amount" data-label="保荐费">${spCell}</td>${mcapTd}${state.feePhase==="listed"&&r.route==="listed_offering"?(globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderFeeRosterMicroCells?.(r)||""):""}</tr>`;
 }
 
 function renderFeeRosterSelection(row) {
@@ -5054,6 +5064,8 @@ function renderFeeComparison() {
  p0RenderFeeCompareSelection(all);
  const sortArrow=k=>state.feeSort===k?(state.feeSortDir==='desc'?' ↓':' ↑'):'';
  const econHeadHtml=`<div class="th-econ-dual"><button type="button" data-fee-sort="totalEcon" class="${state.feeSort==='totalEcon'?'is-active':''}">总经济${sortArrow('totalEcon')}</button><span class="th-sep">/</span><button type="button" data-fee-sort="estComm" class="${state.feeSort==='estComm'?'is-active':''}">估佣${sortArrow('estComm')}</button><button type="button" class="th-split-chip" data-fee-split-toggle title="切换整单总计 / 保荐人平分">${state.feeEconSplit==='per_sponsor'?'平分':'总计'}</button></div>`;
+ const hasMicroCols=state.feePhase==='listed'&&Boolean(globalThis.YINGSIGHT_FLOAT_MICRO_UI?.hasData?.());
+ const microHeaders=hasMicroCols?globalThis.YINGSIGHT_FLOAT_MICRO_UI.renderFeeRosterMicroHeaders(state.feeSort,state.feeSortDir):[];
  const headers=[
   ['发行人 / 保荐机构','','',false],
   [isBook?'招股日 / 进度':isPaused?'公告日':'挂牌日','date','',false],
@@ -5063,11 +5075,12 @@ function renderFeeComparison() {
   ['酌情上限','extra','',false],
   ['合计上限','upper','',false],
   ['保荐费 (原币)','sponsorFee','',false],
-  ...(isPaused?[]:[[isBook?'拟上市市值 (HKD 亿)':'上市总市值 (HKD 亿)','mcap','',false]])
+  ...(isPaused?[]:[[isBook?'拟上市市值 (HKD 亿)':'上市总市值 (HKD 亿)','mcap','',false]]),
+  ...microHeaders
  ];
  const relaunchVizHtml=isBook?rows.filter(r=>RELAUNCH_COMPARISONS[r.code]).map(r=>renderRelaunchComparisonPanel(r.code,{context:'fees'})).join(''):'';
  const emptyTotal=isBook?liveBookbuildingOffers().length:all.filter(r=>isPaused?r.route==='paused_offer':state.feePhase==='other'?r.route!=='listed_offering'&&r.route!=='paused_offer':r.route==='listed_offering').length;
- root.innerHTML=rows.length?`<div class="fee-table-wrap"><table class="fee-roster-table"><thead><tr>${headers.map(([label,key,spec,rawHtml],i)=>`<th scope="col" class="${i>1?'col-num':''}${key==='mcap'?' col-mcap-head':''}"${spec?` data-col-spec="${spec}"`:''}>${rawHtml?label:key?`<button type="button" data-fee-sort="${key}" class="${state.feeSort===key?'is-active':''}"${(isPaused||isBook)&&key==='gross'?' aria-label="按计划发售上限排序"':''}>${label}${sortArrow(key)}</button>`:label}</th>`).join('')}</tr></thead><tbody>${rows.slice((state.feePage-1)*FEE_ROSTER_PAGE_SIZE,state.feePage*FEE_ROSTER_PAGE_SIZE).map(renderFeeRosterRow).join('')}</tbody></table></div>${relaunchVizHtml}`:p0EmptyState('fees',emptyTotal);
+ root.innerHTML=rows.length?`<div class="fee-table-wrap"><table class="fee-roster-table${hasMicroCols?' has-micro-cols':''}"><thead><tr>${headers.map(([label,key,spec,rawHtml],i)=>`<th scope="col" class="${i>1?'col-num':''}${key==='mcap'?' col-mcap-head':''}"${spec?` data-col-spec="${spec}"`:''}>${rawHtml?label:key?`<button type="button" data-fee-sort="${key}" class="${state.feeSort===key?'is-active':''}"${(isPaused||isBook)&&key==='gross'?' aria-label="按计划发售上限排序"':''}>${label}${sortArrow(key)}</button>`:label}</th>`).join('')}</tr></thead><tbody>${rows.slice((state.feePage-1)*FEE_ROSTER_PAGE_SIZE,state.feePage*FEE_ROSTER_PAGE_SIZE).map(renderFeeRosterRow).join('')}</tbody></table></div>${relaunchVizHtml}`:p0EmptyState('fees',emptyTotal);
  document.getElementById('feePagination').innerHTML=pages>1?`<button type="button" data-fee-page="${state.feePage-1}"${state.feePage===1?' disabled':''}>上一页</button><span>${state.feePage} / ${pages}</span><button type="button" data-fee-page="${state.feePage+1}"${state.feePage===pages?' disabled':''}>下一页</button>`:'';
 }
 
@@ -6430,10 +6443,13 @@ function renderDossier(d) {
  const capRingHtml=renderIpoCapTableRingModule(capProfile);
  const shoeRetHtml=renderIpoShoeAndReturnsModule(capProfile,{row,dossier:d,record});
  const valLadderHtml=renderIpoValuationLadderModule(capProfile,{defaultOpen:!window.matchMedia?.('(max-width: 767px)').matches});
+ const microBlastHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealBlastOutSection?.(d.roundId,{capProfile,row,dossier:d,record})||"";
+ const microMandateHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealMandateSpectrumSection?.(d.roundId,{capProfile,row,dossier:d,record})||"";
+ const microAnchorsHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDossierNavAnchors?.(d.roundId)||"";
  return `<article class="deal-sheet" data-dossier-round="${escapeHtml(d.roundId)}"><header class="deal-header"><div><p><span class="deal-status-pill is-listed">已上市 ${d.listingDate}</span> · ${d.code}.HK · ${escapeHtml(d.issuerType)}${p0ShoeLabel(row)?' · '+p0ShoeLabel(row):''}</p><h2>${escapeHtml(d.issuer)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLineHtml}</div></div></header>
  <dl class="deal-kpis">${stat('发行规模（绿鞋前 · HKD 百万）',money(o.gross))}${stat('最终发售价（HKD／股）',`${offeringNumber(o.final,2)}<small>${offeringNumber(o.low,2)}–${offeringNumber(o.high,2)} · ${o.final===o.low?'下限定价':o.final===o.high?'上限定价':'区间内定价'}</small>`)}${stat('估计所得净额（HKD 百万）',money(f.netHkd))}${stat('发行价总市值（HKD 百万）',`${money(o.postShares*o.final)}<small>发售比例 ${offeringNumber(o.shares/o.postShares*100,2)}%</small>`)}</dl>
- <nav class="deal-anchors">${capRingHtml?'<a href="#captable-float">股东构成与流通</a>':''}${shoeRetHtml?'<a href="#shoe-returns">绿鞋与回报</a>':''}${valLadderHtml?'<a href="#ipo-valuation-ladder">历轮估值阶梯</a>':''}<a href="#allocation">配售与流通</a><a href="#fees">费用条款</a><a href="#execution">合规与监管</a></nav>
- ${capRingHtml}${shoeRetHtml}${valLadderHtml}
+ <nav class="deal-anchors">${capRingHtml?'<a href="#captable-float">股东构成与流通</a>':''}${microAnchorsHtml}${shoeRetHtml?'<a href="#shoe-returns">绿鞋与回报</a>':''}${valLadderHtml?'<a href="#ipo-valuation-ladder">历轮估值阶梯</a>':''}<a href="#allocation">配售与流通</a><a href="#fees">费用条款</a><a href="#execution">合规与监管</a></nav>
+ ${capRingHtml}${microBlastHtml}${microMandateHtml}${shoeRetHtml}${valLadderHtml}
  <section class="deal-section" id="allocation"><header><h3>配售与上市时流通结构</h3></header><div class="deal-columns"><div><dl class="deal-facts">${stat('香港公开发售',`${offeringNumber(o.publicShares)} 股 · ${offeringNumber(o.publicShares/o.shares*100,2)}%`)}${stat('公开发售认购',`${offeringNumber(o.publicSubscription,2)} 倍`)}${stat('国际配售认购',`${offeringNumber(o.internationalSubscription,2)} 倍`)}${stat('港交所公众持股',`${offeringNumber(fl.officialPublicShares)} 股 · ${offeringNumber(fl.officialPublicRatio,2)}%`)}</dl><h4>基石获配</h4><div class="deal-allocation-list">${d.cornerstones.map((c,i)=>`<div><button type="button" class="cs-inline-jump" data-open-cornerstone="cs:${d.code}-cs-${i}">${escapeHtml(c.name)} <small>画像 →</small></button><strong class="col-num">${offeringNumber(c.shares)} 股</strong></div>`).join('')}</div></div><div>${floatWaterfallHtml}<table class="deal-float-table"><thead><tr><th>流通拆解</th><th class="col-num">百万股</th><th class="col-num">HKD 百万</th></tr></thead><tbody>${exactRow('基础发售',o.shares,o.gross)}${exactRow('− 基石禁售',-o.cornerstoneShares,-o.cornerstoneShares*o.final)}${exactRow('上市时无禁售',fl.unlockedShares,fl.unlockedHkd)}${exactRow('− 现有股东及关联客户',-(fl.unlockedShares-fl.adjustedShares),-(fl.unlockedHkd-fl.adjustedHkd))}${exactRow('追瑞调整后余量',fl.adjustedShares,fl.adjustedHkd)}</tbody></table></div></div>
  <div class="deal-account-list">${fl.accounts.map((a,i)=>`<article id="account-${a.id.replace(':','-')}"><h4>${accountEligibleForCornerstoneProfile(d, a) ? `<button type="button" class="cs-inline-jump" data-open-cornerstone="cs:${d.code}-acct-${i}">${escapeHtml(a.displayName)} · ${escapeHtml(a.structure)} <small>画像 →</small></button>` : `${escapeHtml(a.displayName)} · ${escapeHtml(a.structure)}`}<span>${offeringNumber(a.shares)} 股</span></h4><p>法律获配：${escapeHtml(a.legalHolder)} · ${a.fund?'账户：'+escapeHtml(a.fund):'经济敞口：'+escapeHtml(a.economicParty)}</p><p>${escapeHtml(a.ownershipFact)}${a.fundingFact?' · '+escapeHtml(a.fundingFact):''}${a.rightsFact?' · '+escapeHtml(a.rightsFact):''}</p></article>`).join('')}</div>
  <details class="deal-light-detail"><summary>其他获配及配售条件</summary>${fl.deductions.filter(x=>x.kind==='existing_shareholder_or_close_associate').map(x=>`<p>${escapeHtml(x.name)} · ${offeringNumber(x.shares)} 股</p>`).join('')}<p>上市规则 10.04、附录 F1 第 1C(1) 及 1C(2) 段的豁免或同意。</p></details></section>
@@ -8133,11 +8149,11 @@ const CS_DEFAULT_MACRO_CLOSES = {
   "2026-04": { hsi: 25776.53, hstech: 4871.32, adt: 2533.8, sbNet: 565.4, sbShare: 21.3, days: 19, csi300: 4807.31, sp500: 7209.01, us10y: 4.38 },
   "2026-05": { hsi: 25182.39, hstech: 4884.23, adt: 2927.7, sbNet: -35.5, sbShare: 20.4, days: 19, csi300: 4892.12, sp500: 7580.06, us10y: 4.44 },
   "2026-06": { hsi: 22881.02, hstech: 4472.23, adt: 3189.9, sbNet: 271.1, sbShare: 20.4, days: 21, csi300: 4979.43, sp500: 7499.36, us10y: 4.47 },
-  "2026-07": { hsi: 25884.43, hstech: 4829.22, adt: 3071.6, sbNet: 628.7, sbShare: 21.0, days: 22, csi300: 4588.20, sp500: 7489.72, us10y: 4.74 },
+  "2026-07": { hsi: 25884.43, hstech: 4829.22, adt: 3071.6, sbNet: 628.7, sbShare: 21.0, days: 22, csi300: 4588.20, sp500: 7489.72, us10y: 4.75 },
   "2026-08": { hsi: 25566.99, hstech: 4619.87, adt: 2532.1, sbNet: 103.8, sbShare: 21.2, days: 21, csi300: 4625.09, sp500: 7686.14, us10y: 4.75 },
   "2026-09": { hsi: 24613.27, hstech: 4253.89, adt: 2018.2, sbNet: 607.8, sbShare: 20.0, days: 22, csi300: 4357.62, sp500: 7651.54, us10y: 5.29 },
-  "2026-10": { hsi: 23294.42, hstech: 3754.90, adt: 1805.8, sbNet: -279.5, sbShare: 16.3, days: 20, csi300: 3985.50, sp500: 7580.07, us10y: 4.93 },
-  "2026-11": { hsi: 22902.43, hstech: 3671.79, adt: 2260.8, sbNet: 166.7, sbShare: 19.6, days: 21, csi300: 4114.32, sp500: 7344.73, us10y: 4.96 },
+  "2026-10": { hsi: 23294.42, hstech: 3754.90, adt: 1805.8, sbNet: -279.5, sbShare: 16.3, days: 20, csi300: 3985.50, sp500: 7580.07, us10y: 4.94 },
+  "2026-11": { hsi: 22902.43, hstech: 3671.79, adt: 2260.8, sbNet: 166.7, sbShare: 19.6, days: 21, csi300: 4114.32, sp500: 7344.73, us10y: 4.93 },
 };
 
 const CS_MACRO_METRICS = [
@@ -8161,7 +8177,7 @@ function csShiftYearMonth(ym, deltaMonths) {
 
 function csSynopticGeomForCount(n) {
   const W = Math.max(1120, Math.max(1, n) * 84);
-  return { W, H: 208, padL: 38, padR: 8, barPad: 16, topY: 8, bandH: 158, volTop: 176, volH: 24 };
+  return { W, H: 234, padL: 38, padR: 8, barPad: 16, topY: 34, bandH: 158, volTop: 202, volH: 24 };
 }
 
 function csSynopticXAt(i, n, geom = csSynopticGeomForCount(n)) {
@@ -8666,9 +8682,11 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
     macroPts[mk.key] = pts;
     const poly = pts.filter((_, i) => vals[i] != null).map(p => `${p[0]},${p[1]}`).join(" ");
     const initPt = pts[csThermoState.idx] || ["27.0", "7.5"];
-    return `<div class="cs-macro-cell">
+    const cellTitle = mk.key === "us10y" ? (globalThis.YINGSIGHT_CS_POLICY_EVENTS?.us10yTooltip || "二级市场10年期美债到期收益率月末值（FRED DGS10），区别于美联储政策基准利率") : "";
+    const us10yHint = mk.key === "us10y" ? `<span class="cs-macro-name-hint" aria-hidden="true">i</span>` : "";
+    return `<div class="cs-macro-cell" data-cs-macro-key="${mk.key}"${cellTitle ? ` title="${escapeHtml(cellTitle)}"` : ""}>
       <div class="cs-macro-top">
-        <span class="cs-macro-name">${escapeHtml(mk.name)}${mk.code ? ` <i>${escapeHtml(mk.code)}</i>` : ""}</span>
+        <span class="cs-macro-name">${escapeHtml(mk.name)}${mk.code ? ` <i>${escapeHtml(mk.code)}</i>` : ""}${us10yHint}</span>
         <span class="cs-macro-chg is-flat" data-cs-macro-chg="${mk.key}">—</span>
       </div>
       <div class="cs-macro-bot">
@@ -8717,6 +8735,7 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
             <line x1="${plotLeft}" y1="${volTop + volH}" x2="${plotRight}" y2="${volTop + volH}" stroke="#e6e5df" stroke-width="1" />
             <text x="${padL - 8}" y="${volTop + 17}" text-anchor="end" font-size="10" font-weight="600" fill="#78828f">量能</text>
             ${volBars}
+            ${globalThis.YINGSIGHT_CS_POLICY_EVENTS?.renderSvgLayer?.(synData.months, geom, csSynopticXAt) || ""}
             <g id="csSynopticCursor" class="cs-synoptic-cursor" transform="translate(${initX},0)">
               <line class="cs-synoptic-cursor-line" x1="0" y1="${topY - 2}" x2="0" y2="${volTop + volH}" />
               <circle class="cs-synoptic-cursor-cap" cx="0" cy="${topY}" r="3.8" />
@@ -8724,6 +8743,7 @@ function renderCsSynopticThermometer(thermoEl, coverage, profiles, isHidden) {
             </g>
           </svg>
         </div>
+        ${globalThis.YINGSIGHT_CS_POLICY_EVENTS?.renderLegendBar?.(synData.months) || ""}
       </div>
       <div class="cs-synoptic-scrubber-bar">
         <button type="button" class="cs-synoptic-play-btn${csThermoState.playing ? " is-playing" : ""}" data-cs-thermo-play aria-pressed="${csThermoState.playing}">${csThermoState.playing ? "⏸ 暂停" : "▶ 播放锋面"}</button>
@@ -9857,6 +9877,12 @@ function getBaseFilteredRecords(options) {
   const capMax = parseCap(state.marketCapMax);
 
   return state.data.records.filter((record) => {
+    if (state.paceConfidentialOnly) {
+      const matchConf = typeof globalThis.YingSightMarketUI?.recordMatchesConfidentialFilter === "function"
+        ? globalThis.YingSightMarketUI.recordMatchesConfidentialFilter(record, state.microstructureData, recordRegimeMeta)
+        : recordRegimeMeta(record).isConfidential;
+      if (!matchConf) return false;
+    }
     if (state.status !== "all" && publicStatusKey(record.status) !== publicStatusKey(state.status)) return false;
     if (state.hkexStage !== "all" && hkexListingStage(record) !== state.hkexStage) return false;
     if (state.structure !== "all" && !(typeof recordMatchesRegimeFilter === "function" ? recordMatchesRegimeFilter(record, state.structure) : issuerTypeKey(record) === state.structure)) return false;
@@ -10371,6 +10397,16 @@ function renderMetrics() {
        recMed:reception.median,eligible:reception.eligible,cohortN:reception.total,listN:listVals.length,listMed:p0Quantile(listVals,0.5)};
   });
   const consultActive=state.hkexStage==='applying'&&publicStatusKey(state.status)==='regulator_opinion';
+  const confWidgetHtml=typeof globalThis.YingSightMarketUI?.renderConfidentialFilingWidget==='function'
+   ? globalThis.YingSightMarketUI.renderConfidentialFilingWidget({
+       microstructure: state.microstructureData || null,
+       state,
+       records: state.data?.records || [],
+       feeRows: typeof eligibleFeeRoster === 'function' ? eligibleFeeRoster() : [],
+       taxonomy: globalThis.YINGSIGHT_ECM_TAXONOMY || null,
+       recordRegimeMeta,
+     })
+   : '';
   paceIntelStrip=`<div class="pace-intel-strip">
    <div class="pace-intel-card pace-consult-card">
     <div class="pace-intel-head"><span>部委征询分流对比（在审项目 · 统一自 A1 起算）</span><div class="pace-sub-pills">
@@ -10405,6 +10441,7 @@ function renderMetrics() {
      </div>
     </div>
    </div>
+   ${confWidgetHtml}
   </div>`;
  }
 
@@ -10707,7 +10744,8 @@ function renderRows() {
       ? ` · 已剔除 ${escapeHtml(activeExcludes.map(k => TRACKER_EXCLUDE_OPTIONS.find(o => o.key === k)?.label || k).join("、"))}`
       : "";
     const activeTrackHtml = renderActiveIndustryPillHtml(state.industry, "industry", "tracker");
-    metaStrip.innerHTML = `<span class="meta-strip-lead">当前范围：<strong>${escapeHtml(stageName)}</strong> · 共 <strong>${formatNumber(rows.length, "integer")}</strong> 家发行人${state.cohort ? `（已筛起始月 ${escapeHtml(state.cohort)}）` : ""}${excludeHint}${activeTrackHtml}</span><span class="meta-strip-hint">港交所 A1 / PHIP 与证监会境外备案公开进度</span>`;
+    const confHint = state.paceConfidentialOnly ? " · 已筛已揭晓密交样本" : "";
+    metaStrip.innerHTML = `<span class="meta-strip-lead">当前范围：<strong>${escapeHtml(stageName)}</strong> · 共 <strong>${formatNumber(rows.length, "integer")}</strong> 家发行人${state.cohort ? `（已筛起始月 ${escapeHtml(state.cohort)}）` : ""}${confHint}${excludeHint}${activeTrackHtml}</span><span class="meta-strip-hint">港交所 A1 / PHIP 与证监会境外备案公开进度</span>`;
   }
 
   if (!rows.length) {
@@ -11832,7 +11870,7 @@ function bindCornerstoneControls() {
     updateCsSynopticFrame(idx, syn);
   };
   root.addEventListener("pointerdown", e => {
-    if (e.target.closest("#csSynopticSvg") && !e.target.closest("[data-cs-archetype]")) {
+    if (e.target.closest("#csSynopticSvg") && !e.target.closest("[data-cs-archetype], [data-cs-policy-event]")) {
       isScrubbingSvg = true;
       scrubSvgEvent(e);
     }
@@ -13588,6 +13626,8 @@ function computeViewSig(view) {
     case "tracker":
       return [
         state.data?.records?.length || 0,
+        state.microstructureData ? 1 : 0,
+        state.paceConfidentialOnly ? 1 : 0,
         state.hkexStage,
         state.status,
         state.query,
@@ -13614,6 +13654,7 @@ function computeViewSig(view) {
         state.data ? 1 : 0,
         state.feeData ? 1 : 0,
         state.feeRosterData ? 1 : 0,
+        state.microstructureData ? 1 : 0,
         feeSponsorFirms ? 1 : 0,
         state.feePhase,
         state.shoeBasis,
@@ -13658,6 +13699,7 @@ function computeViewSig(view) {
         state.feeData ? 1 : 0,
         state.feeRosterData ? 1 : 0,
         state.dossierData ? 1 : 0,
+        state.microstructureData ? 1 : 0,
         state.roundId || state.dossierId,
         history.state?.fromUrl || "",
       ].join("|");
@@ -13689,6 +13731,7 @@ function computeViewSig(view) {
       return [
         state.data?.records?.length || 0,
         state.feeRosterData ? 1 : 0,
+        state.microstructureData ? 1 : 0,
         getEcmTaxonomyIndex()?.version || "",
         state.sectorPillar,
         state.sectorTrack,
@@ -13732,7 +13775,7 @@ function renderSingleView(view, force = false) {
 let activeViewNavToken = 0;
 
 function switchView(view, updateLocation=true) {
-  const aliases={ap:"directory",pace:"tracker",sectors:"sectors",atlas:"sectors",paused:"pausedOfferings",offerings:"pausedOfferings",sponsors:"sponsorLeaderboard",dossier:"dossiers",transactions:"precedents"};view=aliases[view]||view;
+  const aliases={ap:"directory",pace:"tracker",sectors:"sectors",atlas:"sectors",paused:"pausedOfferings",offerings:"pausedOfferings",investors:"cornerstones",sponsors:"sponsorLeaderboard",dossier:"dossiers",transactions:"precedents"};view=aliases[view]||view;
   if(["signals","research"].includes(view))view="tracker";
   const previous=window.location.pathname+window.location.search;
   const moved=p0CanonicalLocationView()!==view||(view==='dossiers'&&(new URLSearchParams(location.search).get('roundId')||new URLSearchParams(location.search).get('dossierId'))!==(state.roundId||state.dossierId));
@@ -13828,8 +13871,8 @@ function emptyPayload(message) {
 function applyStateFromUrl() {
   const p=new URLSearchParams(window.location.search);
   for(const k of trackedStateKeys) state[k]=defaults[k];
-  for(const k of trackedStateKeys) if(p.has(k)) state[k]=["page","feePage","dirPage","csPage","transactionPage"].includes(k)?Math.max(1,Math.floor(Number(p.get(k))||1)):k==="cohortCollapsed"?p.get(k)==="true":p.get(k);
-  const alias={ap:"directory",pace:"tracker",sectors:"sectors",atlas:"sectors",paused:"pausedOfferings",offerings:"pausedOfferings",sponsors:"sponsorLeaderboard",dossier:"dossiers",transactions:"precedents"};state.view=alias[state.view]||state.view;
+  for(const k of trackedStateKeys) if(p.has(k)) state[k]=["page","feePage","dirPage","csPage","transactionPage"].includes(k)?Math.max(1,Math.floor(Number(p.get(k))||1)):(k==="cohortCollapsed"||k==="paceConfidentialOnly")?p.get(k)==="true":p.get(k);
+  const alias={ap:"directory",pace:"tracker",sectors:"sectors",atlas:"sectors",paused:"pausedOfferings",offerings:"pausedOfferings",investors:"cornerstones",sponsors:"sponsorLeaderboard",dossier:"dossiers",transactions:"precedents"};state.view=alias[state.view]||state.view;
   if(p.has("group"))state.feePhase={paused:"paused",priced:"listed",other:"other"}[p.get("group")]||state.feePhase;
   state.roundId=p.get("roundId")||p.get("dossierId")||"";state.dossierId=state.roundId;
   if(p.get("structure")==="AH")state.structure="a_h";
@@ -14043,6 +14086,7 @@ const bundleFetchPromises = {
   dossiers: null,
   transactions: null,
   atlasProceeds: null,
+  microstructure: null,
 };
 
 let forceNetworkCache = false;
@@ -14105,12 +14149,14 @@ function ensureTrackerLoaded() {
 }
 if (typeof window !== "undefined") {
   window.__yingsightEnsureTrackerRecords = () => ensureTrackerLoaded().then(d => d?.records || []);
+  window.__yingsightMicrostructure = () => state.microstructureData || null;
   window.__yingsightSectorAtlasContext = () => ({
     records: state.data?.records || [],
     feeRows: typeof eligibleFeeRoster === "function" ? eligibleFeeRoster() : [],
     bookbuilding: typeof liveBookbuildingOffers === "function" ? liveBookbuildingOffers() : [],
     liveBookRows: typeof liveBookbuildingOffers === "function" ? liveBookbuildingOffers() : [],
     atlasProceeds: state.atlasProceedsData || null,
+    microstructure: state.microstructureData || null,
     taxonomy: typeof globalThis !== "undefined" ? (globalThis.YINGSIGHT_ECM_TAXONOMY || null) : null,
     state,
     syncUrl,
@@ -14206,6 +14252,36 @@ function ensureAtlasProceedsLoaded() {
   return bundleFetchPromises.atlasProceeds;
 }
 
+function ensureMicrostructureLoaded() {
+  if (state.microstructureData) return Promise.resolve(state.microstructureData);
+  if (bundleFetchPromises.microstructure) return bundleFetchPromises.microstructure;
+  if (typeof fetch !== "function") return Promise.resolve(null);
+  const read = readJsonUrl;
+  bundleFetchPromises.microstructure = read(IPO_MICROSTRUCTURE_URL)
+    .then(val => {
+      state.microstructureData = val;
+      if (state.view === "sectors" && typeof globalThis.YingSightSectorAtlas?.render === "function") {
+        renderedViewSig.sectors = "";
+        globalThis.YingSightSectorAtlas.render();
+      } else if (state.view === "tracker" && state.data) {
+        renderedViewSig.tracker = "";
+        renderRows();
+      } else if (state.view === "fees" && isOfferingFeesReady()) {
+        renderedViewSig.fees = "";
+        renderFeeComparison();
+      } else if (state.view === "dossiers" && isCornerstonesReady()) {
+        renderedViewSig.dossiers = "";
+        renderDossiers();
+      }
+      return val;
+    })
+    .catch(() => {
+      state.microstructureData = null;
+      return null;
+    });
+  return bundleFetchPromises.microstructure;
+}
+
 function ensureAllCoreDataLoaded() {
   return Promise.all([
     ensureTrackerLoaded(),
@@ -14227,10 +14303,14 @@ async function ensureDataForView(view) {
     return;
   }
   if (view === "sectors") {
-    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureAtlasProceedsLoaded()]);
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureAtlasProceedsLoaded(), ensureMicrostructureLoaded()]);
     return;
   }
-  if (view === "directory" || view === "tracker") {
+  if (view === "tracker") {
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureMicrostructureLoaded()]);
+    return;
+  }
+  if (view === "directory") {
     await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded()]);
     return;
   }
@@ -14239,10 +14319,14 @@ async function ensureDataForView(view) {
     return;
   }
   if (view === "fees") {
-    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded()]);
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded(), ensureMicrostructureLoaded()]);
     return;
   }
-  if (view === "cornerstones" || view === "dossiers") {
+  if (view === "dossiers") {
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded(), ensureMicrostructureLoaded()]);
+    return;
+  }
+  if (view === "cornerstones") {
     await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded()]);
     return;
   }
@@ -14260,6 +14344,7 @@ function scheduleIdleDataWarmup(initialView) {
     if (!state.data) ensureTrackerLoaded();
     if (!state.dossierData) ensureDossiersLoaded();
     if (!state.atlasProceedsData) ensureAtlasProceedsLoaded();
+    if (!state.microstructureData) ensureMicrostructureLoaded();
     if (initialView !== "precedents") {
       runIdle(() => {
         ensureDealDiagramKit();
@@ -14278,11 +14363,13 @@ async function loadData(forceReload = false) {
     state.dossierData = null;
     state.transactionData = null;
     state.atlasProceedsData = null;
+    state.microstructureData = null;
     bundleFetchPromises.tracker = null;
     bundleFetchPromises.feesRoster = null;
     bundleFetchPromises.dossiers = null;
     bundleFetchPromises.transactions = null;
     bundleFetchPromises.atlasProceeds = null;
+    bundleFetchPromises.microstructure = null;
     sharedSponsorPayloadPromise = null;
     resetAllRenderedViewSigs();
   }
@@ -14523,6 +14610,13 @@ document.getElementById("trackerExcludeBar")?.addEventListener("click", (event) 
 });
 
 document.getElementById("metricsGrid").addEventListener("click", (event) => {
+  if (globalThis.YingSightMarketUI?.handlePaceConfClick?.(event, {
+    state,
+    updateTracker,
+    rerenderMetrics: () => renderMetrics(),
+  })) {
+    return;
+  }
   if (event.target.closest("[data-exclude-clear]")) {
     updateTracker({ excludeTypes: "" });
     return;
@@ -14546,6 +14640,9 @@ document.getElementById("metricsGrid").addEventListener("click", (event) => {
   const button = event.target.closest("[data-record-id][data-sort-field]");
   if (!button) return;
   focusRecordInTable(button.dataset.recordId, button.dataset.sortField, button.dataset.sortDir, true, button);
+});
+document.getElementById("metricsGrid")?.addEventListener("pointerover", (event) => {
+  globalThis.YingSightMarketUI?.handlePaceConfHover?.(event, state.microstructureData || null);
 });
 
 document.getElementById("detailBackdrop").addEventListener("click", closeDetail);
@@ -14733,7 +14830,7 @@ function p0HandleFeeCompareClick(el) {
  focus?.focus({preventScroll:true});return true;
 }
 
-function p0CanonicalLocationView(){const v=new URLSearchParams(location.search).get('view')||'directory';return({ap:'directory',directory:'directory',pace:'tracker',sectors:'sectors',atlas:'sectors',paused:'pausedOfferings',cornerstones:'cornerstones',sponsors:'sponsorLeaderboard',dossier:'dossiers',offerings:'pausedOfferings',transactions:'precedents'})[v]||v;}
+function p0CanonicalLocationView(){const v=new URLSearchParams(location.search).get('view')||'directory';return({ap:'directory',directory:'directory',pace:'tracker',sectors:'sectors',atlas:'sectors',paused:'pausedOfferings',cornerstones:'cornerstones',investors:'cornerstones',sponsors:'sponsorLeaderboard',dossier:'dossiers',offerings:'pausedOfferings',transactions:'precedents'})[v]||v;}
 function p0SaveLocation(el=document.activeElement){p0LastTrigger=el?.dataset?.txOpen?('#'+(el.dataset.txOrigin==='comparison'?'transactionComparison':'transactionCards')+' [data-tx-open="'+CSS.escape(el.dataset.txOpen)+'"]'):el?.dataset?.compareTransaction?('#transactionCards [data-compare-transaction="'+CSS.escape(el.dataset.compareTransaction)+'"]'):el?.dataset?.dirRecordId?`#directoryRows [data-dir-record-id="${CSS.escape(el.dataset.dirRecordId)}"]`:el?.dataset?.csId?`#cornerstoneListWrap [data-cs-id="${CSS.escape(el.dataset.csId)}"]`:el?.dataset?.recordId&&el.closest?.('#trackerRows')?`#trackerRows [data-record-id="${CSS.escape(el.dataset.recordId)}"]`:el?.dataset?.roundId?`${el.closest?.('#feeSelection')?'#feeSelection ':el.closest?.('#feeComparison')?'#feeComparison ':''}[data-round-id="${CSS.escape(el.dataset.roundId)}"]`:el?.id?`#${CSS.escape(el.id)}`:el?.dataset?.recordId?`[data-record-id="${CSS.escape(el.dataset.recordId)}"]`:'';history.replaceState({...history.state,scrollY:window.scrollY,triggerSelector:p0LastTrigger},'',location.href);}
 function p0DossierUrl(roundId){const p=new URLSearchParams(location.search);for(const k of trackedStateKeys){p.delete(k);const v=state[k];if(v!==defaults[k]&&v!==''&&v!==null&&v!==undefined)p.set(k,String(v));}for(const k of ['group','focus','compare','from','to'])p.delete(k);p.set('view','dossier');p.set('roundId',roundId);p.delete('dossierId');return location.pathname+'?'+p;}
 function p0FeeAmount(row,basis='offered'){if(row.route==='paused_offer'||row.route==='bookbuilding')return null;const v=row[basis]?.gross?.value;return v==null?null:Number(v);}
@@ -14765,7 +14862,7 @@ function p0EmptyFilterChipText(key, val) {
 }
 function p0EmptyState(view,count){const fields=view==='fees'?['feeQuery','feeIndustry','feeInstitution','feeSponsorRole','feeCurrency','feeMin','feeMax','sizeBand','feeType','feeDateFrom','feeDateTo']:['query','structure','excludeTypes','industry','sponsor','status','dateFrom','dateTo','cohort'];const chips=fields.filter(k=>state[k]!==defaults[k]&&state[k]!==''&&state[k]!=null).map(k=>`<button type="button" data-clear-filter="${k}" data-filter-view="${view}">${escapeHtml(p0EmptyFilterChipText(k,state[k]))} ×</button>`).join('');return `<div class="empty-state-row"><p>未找到匹配当前筛选条件的项目</p><div>${chips}</div><button type="button" data-reset-view="${view}">清除全部筛选，恢复全量${count?` (${count})`:''}</button></div>`;}
 function p0Reset(view){
- const keys=view==='fees'?['feeQuery','feeIndustry','feeInstitution','feeSponsorRole','feeEconMetric','feeEconSplit','feeCurrency','feeMin','feeMax','sizeBand','feeType','feeDateFrom','feeDateTo','feeSort','feeSortDir','feePage']:view==='directory'?['dirQuery','dirStage','dirType','dirIndustry','dirSponsor','dirDocStatus','dirSort','dirSortDir','dirPage']:['query','structure','excludeTypes','industry','sponsor','status','dateFrom','dateTo','dateField','marketCapMin','marketCapMax','cohort','page','sortField','sortDir','daySortField'];
+ const keys=view==='fees'?['feeQuery','feeIndustry','feeInstitution','feeSponsorRole','feeEconMetric','feeEconSplit','feeCurrency','feeMin','feeMax','sizeBand','feeType','feeDateFrom','feeDateTo','feeSort','feeSortDir','feePage']:view==='directory'?['dirQuery','dirStage','dirType','dirIndustry','dirSponsor','dirDocStatus','dirSort','dirSortDir','dirPage']:['query','structure','excludeTypes','industry','sponsor','status','dateFrom','dateTo','dateField','marketCapMin','marketCapMax','cohort','paceConfidentialOnly','page','sortField','sortDir','daySortField'];
  for(const key of keys)state[key]=defaults[key];
  if(view==='fees')renderFeeComparison();
  else if(view==='directory'){populateDirectoryFilters();renderDirectory();}
@@ -15062,9 +15159,12 @@ function p0StandardDossier(row){
  const shoeRetHtml=renderIpoShoeAndReturnsModule(capProfile,{row,dossier,record});
  const valLadderHtml=renderIpoValuationLadderModule(capProfile,{defaultOpen:desktopOpen});
  const pilotExecHtml=(!dossier||!dossier.execution?.length)?renderIpoExecutionModule(capProfile):'';
- const listedAnchors=(capRingHtml||shoeRetHtml||valLadderHtml)?`<nav class="deal-anchors">${capRingHtml?'<a href="#captable-float">股东构成与流通</a>':''}${shoeRetHtml?'<a href="#shoe-returns">绿鞋与回报</a>':''}${valLadderHtml?'<a href="#ipo-valuation-ladder">历轮估值阶梯</a>':''}<a href="#fees">费用合同</a>${dossier?'<a href="#allocation">配售与流通</a>':'<a href="#cornerstone-allocation">基石获配</a>'}${(dossier?.execution?.length||pilotExecHtml)?'<a href="#execution">合规披露</a>':''}<a href="#listed-timeline">监管时间线</a></nav>`:'';
+ const microBlastHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealBlastOutSection?.(row.id,{capProfile,row,dossier,record})||"";
+ const microMandateHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealMandateSpectrumSection?.(row.id,{capProfile,row,dossier,record})||"";
+ const microAnchorsHtml=globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDossierNavAnchors?.(row.id)||"";
+ const listedAnchors=(capRingHtml||microBlastHtml||microMandateHtml||shoeRetHtml||valLadderHtml)?`<nav class="deal-anchors">${capRingHtml?'<a href="#captable-float">股东构成与流通</a>':''}${microAnchorsHtml}${shoeRetHtml?'<a href="#shoe-returns">绿鞋与回报</a>':''}${valLadderHtml?'<a href="#ipo-valuation-ladder">历轮估值阶梯</a>':''}<a href="#fees">费用合同</a>${dossier?'<a href="#allocation">配售与流通</a>':'<a href="#cornerstone-allocation">基石获配</a>'}${(dossier?.execution?.length||pilotExecHtml)?'<a href="#execution">合规披露</a>':''}<a href="#listed-timeline">监管时间线</a></nav>`:'';
  const heading=`<header class="deal-header"><div><p><span class="deal-status-pill is-listed">已上市 ${row.listingDate||row.date}</span> · ${row.code}.HK${p0ShoeLabel(row)?' · '+p0ShoeLabel(row):''}</p><h2>${escapeHtml(row.name)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLinks}</div></div></header>`;
- return `<article class="deal-sheet" data-dossier-round="${escapeHtml(row.id)}">${heading}<dl class="deal-kpis">${stat('发行规模（绿鞋前 · HKD 百万）',row.offered?.gross?.value?feeRosterMillion(row.offered.gross.value):'—')}${stat('最终发售价（HKD／股）',`${row.offered?.price?.value?offeringNumber(row.offered.price.value,2):'—'}${debutHtml}`)}${stat(dossier?'发行价总市值':'上市日总市值',mcapBn!==null?`HKD ${rmbYiFormatter.format(mcapBn*10)}亿`:'—')}${stat('承销合计上限',`${p0FeeRate(row,'upper')}<small>固定 ${p0FeeRate(row,'fixed')} · 酌情 ${p0FeeRate(row,'extra')}</small>`)}</dl>${RELAUNCH_COMPARISONS[row.code]?renderRelaunchComparisonPanel(row.code):''}${listedAnchors}${capRingHtml}${shoeRetHtml}${valLadderHtml}<section class="deal-section" id="fees"><header><h3>费用合同与保荐机构</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">监管与申报档案 →</button></header><p class="deal-sponsors-line">${sponsorLinks}</p>${p0RoundFeeTerms(row)}</section>${dossier?p0DossierDisclosures(dossier):p0CornerstoneCoverageSection(row)}${p0IssuerInternationalPlacing(row.id)}${pilotExecHtml}<section class="deal-section" id="listed-timeline"><header><h3>监管时间线</h3></header>${p0RegulatoryTimeline(row.issuerId)}</section><details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-page-links">${srcItems.join('')}</div></div></details></article>`;
+ return `<article class="deal-sheet" data-dossier-round="${escapeHtml(row.id)}">${heading}<dl class="deal-kpis">${stat('发行规模（绿鞋前 · HKD 百万）',row.offered?.gross?.value?feeRosterMillion(row.offered.gross.value):'—')}${stat('最终发售价（HKD／股）',`${row.offered?.price?.value?offeringNumber(row.offered.price.value,2):'—'}${debutHtml}`)}${stat(dossier?'发行价总市值':'上市日总市值',mcapBn!==null?`HKD ${rmbYiFormatter.format(mcapBn*10)}亿`:'—')}${stat('承销合计上限',`${p0FeeRate(row,'upper')}<small>固定 ${p0FeeRate(row,'fixed')} · 酌情 ${p0FeeRate(row,'extra')}</small>`)}</dl>${RELAUNCH_COMPARISONS[row.code]?renderRelaunchComparisonPanel(row.code):''}${listedAnchors}${capRingHtml}${microBlastHtml}${microMandateHtml}${shoeRetHtml}${valLadderHtml}<section class="deal-section" id="fees"><header><h3>费用合同与保荐机构</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">监管与申报档案 →</button></header><p class="deal-sponsors-line">${sponsorLinks}</p>${p0RoundFeeTerms(row)}</section>${dossier?p0DossierDisclosures(dossier):p0CornerstoneCoverageSection(row)}${p0IssuerInternationalPlacing(row.id)}${pilotExecHtml}<section class="deal-section" id="listed-timeline"><header><h3>监管时间线</h3></header>${p0RegulatoryTimeline(row.issuerId)}</section><details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-page-links">${srcItems.join('')}</div></div></details></article>`;
 }
 let globalSearchVersion = 0;
 function p0GlobalSearch(){
@@ -15317,6 +15417,3803 @@ function p0RoundFeeTerms(r){
   return `<dl class="deal-facts">${field('固定承销佣金',p0FeeRate(r,'fixed'))}${field('额外酌情上限',p0FeeRate(r,'extra'))}${field('承销合计上限',p0FeeRate(r,'upper'))}${field(sp?.scope==='joint_aggregate'?'联席保荐费 · 合计':sp?.scopeLabel?`约定保荐费 · ${sp.scopeLabel}`:'约定保荐费',sp?`<span title="${escapeHtml(spRaw)}">${escapeHtml(formatChineseUnitAmount(sp.value,sp.currency,Boolean(sp.approximate)))}</span>`:p0Missing(r.feeStates?.sponsor))}${settledField}</dl>${suppNote}`;
 }
 
+
+
+/* === BEGIN YINGSIGHT_CS_POLICY_EVENTS === */
+// Staged helper for Cornerstone Synoptic Timeline (#csSynopticSvg):
+// Separates secondary-market 10Y UST yields (CS_DEFAULT_MACRO_CLOSES / FRED DGS10)
+// from discrete Federal Reserve policy rate event markers with official primary sources.
+(() => {
+  "use strict";
+
+  const FED_POLICY_EVENTS = Object.freeze([
+    {
+      id: "fed-2026-08-28-jh",
+      date: "2026-08-28",
+      month: "2026-08",
+      day: 28,
+      daysInMonth: 31,
+      shortLabel: "8/28 Jackson Hole（Warsh）",
+      legendLabel: "8/28 Jackson Hole（Warsh 演讲）",
+      detail: "2026-08-28（8/27–29 Jackson Hole 全球央行年会）：Kevin Warsh 主题演讲（堪萨斯城联储官方页面）",
+      accent: false,
+      estWidth: 158,
+      url: "https://www.kansascityfed.org/research/jackson-hole-economic-symposium/2026/",
+    },
+    {
+      id: "fed-2026-09-16-hike",
+      date: "2026-09-16",
+      month: "2026-09",
+      day: 16,
+      daysInMonth: 30,
+      shortLabel: "9/16 美联储 +25bp",
+      legendLabel: "9/16 美联储 +25bp（3.75%–4.00%）",
+      detail: "2026-09-16 FOMC 声明（9/17 生效）：联邦基金目标利率上调 25bp 至 3.75%–4.00%（美联储官方公告）",
+      accent: true,
+      estWidth: 114,
+      url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+    },
+    {
+      id: "fed-2026-10-28-hold",
+      date: "2026-10-28",
+      month: "2026-10",
+      day: 28,
+      daysInMonth: 31,
+      shortLabel: "10/28 维持不变",
+      legendLabel: "10/28 维持不变（3.75%–4.00%）",
+      detail: "2026-10-28 FOMC 声明：维持联邦基金目标利率区间于 3.75%–4.00% 不变（美联储官方公告）",
+      accent: false,
+      estWidth: 96,
+      url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+    },
+  ]);
+
+  const US10Y_TOOLTIP = "二级市场10年期美债到期收益率月末值（FRED DGS10），区别于美联储政策基准利率";
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function resolvePolicyEvents(months, geom, xAtFn) {
+    if (!Array.isArray(months) || !months.length || !geom || typeof xAtFn !== "function") return [];
+    const n = months.length;
+    const monthIndex = new Map(months.map((m, i) => [m, i]));
+    const plotLeft = geom.padL;
+    const plotRight = geom.W - geom.padR;
+    const step = n > 1 ? (xAtFn(n - 1, n, geom) - xAtFn(0, n, geom)) / (n - 1) : 0;
+
+    const placed = [];
+    for (const ev of FED_POLICY_EVENTS) {
+      const idx = monthIndex.get(ev.month);
+      if (idx == null) continue;
+      // Each month tick sits at month-end close; place day d/D chronologically between idx-1 (prior month-end) and idx (current month-end).
+      const frac = Math.max(0.05, Math.min(1, ev.day / Math.max(28, ev.daysInMonth || 30)));
+      const rawX = idx === 0
+        ? xAtFn(0, n, geom)
+        : xAtFn(idx, n, geom) - (1 - frac) * step;
+      const anchorX = Math.max(plotLeft + 4, Math.min(plotRight - 4, rawX));
+      const w = ev.estWidth || 104;
+      placed.push({
+        ...ev,
+        monthIdx: idx,
+        anchorX,
+        pillW: w,
+        pillX: Math.max(plotLeft + 2, Math.min(plotRight - w - 2, anchorX - w / 2)),
+      });
+    }
+
+    if (!placed.length) return [];
+    placed.sort((a, b) => a.anchorX - b.anchorX);
+
+    // Deterministic 0px-collision pass: keep primary accent pill centered over its date,
+    // push left neighbor left and right neighbor right with >= 12 SVG units clear air.
+    const minGap = 12;
+    const accentIdx = placed.findIndex(p => p.accent);
+    if (accentIdx >= 0) {
+      for (let i = accentIdx - 1; i >= 0; i--) {
+        const rightEdgeLimit = placed[i + 1].pillX - minGap;
+        if (placed[i].pillX + placed[i].pillW > rightEdgeLimit) {
+          placed[i].pillX = Math.max(plotLeft + 2, rightEdgeLimit - placed[i].pillW);
+        }
+      }
+      for (let i = accentIdx + 1; i < placed.length; i++) {
+        const leftEdgeMin = placed[i - 1].pillX + placed[i - 1].pillW + minGap;
+        if (placed[i].pillX < leftEdgeMin) {
+          placed[i].pillX = Math.min(plotRight - placed[i].pillW - 2, leftEdgeMin);
+        }
+      }
+    }
+    // Forward pass clamp
+    for (let i = 1; i < placed.length; i++) {
+      const prevEnd = placed[i - 1].pillX + placed[i - 1].pillW + minGap;
+      if (placed[i].pillX < prevEnd) placed[i].pillX = prevEnd;
+    }
+    // Backward pass clamp against plotRight
+    for (let i = placed.length - 1; i >= 0; i--) {
+      const maxX = i === placed.length - 1
+        ? plotRight - placed[i].pillW - 2
+        : placed[i + 1].pillX - minGap - placed[i].pillW;
+      if (placed[i].pillX > maxX) placed[i].pillX = Math.max(plotLeft + 2, maxX);
+    }
+
+    return placed;
+  }
+
+  function renderPolicyEventSvgLayer(months, geom, xAtFn) {
+    const items = resolvePolicyEvents(months, geom, xAtFn);
+    if (!items.length) return "";
+    const { padL, topY, bandH } = geom;
+    const pillY = 4;
+    const pillH = 19;
+    const pillMidY = pillY + pillH / 2;
+    const bandBottom = topY + bandH;
+    const railLabel = `<text class="cs-policy-rail-label" x="${padL - 8}" y="${(pillMidY + 3.5).toFixed(1)}" text-anchor="end">政策</text>`;
+
+    const pins = items.map(ev => {
+      const ax = ev.anchorX.toFixed(1);
+      const px = ev.pillX.toFixed(1);
+      const pw = ev.pillW.toFixed(1);
+      const textX = (ev.pillX + ev.pillW / 2).toFixed(1);
+      // Connect bottom of pill near anchorX (clamped inside pill width with 8px margin) down to (anchorX, topY)
+      const stemTopX = Math.max(ev.pillX + 10, Math.min(ev.pillX + ev.pillW - 10, ev.anchorX));
+      const needsElbow = Math.abs(stemTopX - ev.anchorX) > 1.5;
+      const connectorPath = needsElbow
+        ? `M ${stemTopX.toFixed(1)} ${(pillY + pillH).toFixed(1)} L ${stemTopX.toFixed(1)} ${(topY - 6).toFixed(1)} L ${ax} ${(topY - 2).toFixed(1)}`
+        : `M ${ax} ${(pillY + pillH).toFixed(1)} L ${ax} ${topY.toFixed(1)}`;
+      const cls = `cs-policy-pin${ev.accent ? " is-accent" : ""}`;
+      return `<g class="${cls}" data-cs-policy-pin="${esc(ev.id)}">
+        <line class="cs-policy-guide-under" x1="${ax}" y1="${topY}" x2="${ax}" y2="${bandBottom}" pointer-events="none" />
+        <line class="cs-policy-guide" x1="${ax}" y1="${topY}" x2="${ax}" y2="${bandBottom}" pointer-events="none" />
+        <path class="cs-policy-stem" d="${connectorPath}" fill="none" pointer-events="none" />
+        <polygon class="cs-policy-diamond" points="${ax},${(topY - 3.6).toFixed(1)} ${(ev.anchorX + 3.6).toFixed(1)},${topY} ${ax},${(topY + 3.6).toFixed(1)} ${(ev.anchorX - 3.6).toFixed(1)},${topY}" pointer-events="none" />
+        <a class="cs-policy-link" href="${esc(ev.url)}" target="_blank" rel="noopener" data-cs-policy-event="${esc(ev.id)}" aria-label="${esc(ev.detail)}">
+          <title>${esc(ev.detail)}（点击查看官方原件）</title>
+          <rect class="cs-policy-pill-bg" x="${px}" y="${pillY}" width="${pw}" height="${pillH}" rx="3.5" />
+          <text class="cs-policy-pill-text" x="${textX}" y="${(pillMidY + 3.3).toFixed(1)}" text-anchor="middle">${esc(ev.shortLabel)}</text>
+        </a>
+      </g>`;
+    }).join("");
+
+    return `<g class="cs-policy-layer" aria-label="美联储政策利率事件节点">${railLabel}${pins}</g>`;
+  }
+
+  function renderPolicyEventLegendBar(months) {
+    if (!Array.isArray(months) || !months.length) return "";
+    const monthSet = new Set(months);
+    const visible = FED_POLICY_EVENTS.filter(ev => monthSet.has(ev.month));
+    if (!visible.length) return "";
+    return `<div class="cs-policy-legend-bar" role="region" aria-label="美联储政策利率事件与官方原件">
+      <span class="cs-policy-legend-kicker" title="时间轴上方标示美联储政策基准利率节点，区别于上方二级市场 10Y 美债到期收益率">政策节点</span>
+      <div class="cs-policy-legend-chips">
+        ${visible.map(ev => `<a class="cs-policy-chip${ev.accent ? " is-accent" : ""}" href="${esc(ev.url)}" target="_blank" rel="noopener" data-cs-policy-event="${esc(ev.id)}" title="${esc(ev.detail)}">${esc(ev.legendLabel)} <span aria-hidden="true">↗</span></a>`).join("")}
+      </div>
+      <span class="cs-policy-legend-note" title="${esc(US10Y_TOOLTIP)}">注：上方 US10Y 为二级市场 10 年期美债收益率月末值</span>
+    </div>`;
+  }
+
+  globalThis.YINGSIGHT_CS_POLICY_EVENTS = Object.freeze({
+    events: FED_POLICY_EVENTS,
+    us10yTooltip: US10Y_TOOLTIP,
+    renderSvgLayer: renderPolicyEventSvgLayer,
+    renderLegendBar: renderPolicyEventLegendBar,
+  });
+})();
+/* === END YINGSIGHT_CS_POLICY_EVENTS === */
+
+/* === BEGIN YINGSIGHT_FLOAT_MICRO_UI === */
+// Single-Deal 3-Ring + Dual-Track Blast-Out Anatomy, Deal Mandate Look-Through Spectrum,
+// and Fees 2D Distribution Quadrant + Empirical Aftermarket Validation Cockpit.
+// Self-contained IIFE exposing globalThis.YINGSIGHT_FLOAT_MICRO_UI (safe under Node VM tests).
+(() => {
+  "use strict";
+
+  // ── Institutional Palettes (harmonized with YingSight Sector Atlas & Cornerstone Views) ──
+  const GROUP_ORDER = [
+    "global_industrial",
+    "domestic_inst",
+    "hedge_trading",
+    "policy_conduit_spv",
+  ];
+
+  const GROUP_META = {
+    global_industrial: {
+      id: "global_industrial",
+      label: "国际长线与产业战投",
+      shortLabel: "国际长线与战投",
+      fullLabel: "主权养老·国际长线·PE与产业战投",
+      color: "#1e4b6e",
+      softBg: "#eef4f9",
+      border: "#bfd4e6",
+      camps: ["sovereign", "international", "fundamental_pe", "strategic"],
+    },
+    domestic_inst: {
+      id: "domestic_inst",
+      label: "内地公募与险资理财",
+      shortLabel: "内地公募险资",
+      fullLabel: "内地公募基金·险资及银行理财",
+      color: "#3b5d99",
+      softBg: "#f0f3fa",
+      border: "#c5d2eb",
+      camps: ["public_fund"],
+    },
+    hedge_trading: {
+      id: "hedge_trading",
+      label: "国际对冲与多策略",
+      shortLabel: "国际对冲多策略",
+      fullLabel: "国际对冲基金·多策略与量化机构",
+      color: "#5c7c89",
+      softBg: "#f1f6f8",
+      border: "#c6d8df",
+      camps: ["hedge_multi"],
+    },
+    policy_conduit_spv: {
+      id: "policy_conduit_spv",
+      label: "国资平台·场外专户·单一载体",
+      shortLabel: "国资/专户/SPV",
+      fullLabel: "国资平台·券商自营/场外专户·单一载体",
+      color: "#b06a3b",
+      softBg: "#fbf4ee",
+      border: "#e6cdb8",
+      camps: ["state_capital", "conduit_spc", "opaque_spv"],
+    },
+  };
+
+  const CAMP_ORDER = [
+    "sovereign",
+    "international",
+    "fundamental_pe",
+    "strategic",
+    "public_fund",
+    "hedge_multi",
+    "state_capital",
+    "conduit_spc",
+    "opaque_spv",
+  ];
+
+  const CAMP_META = {
+    sovereign: { key: "sovereign", label: "主权 / 养老金", short: "主权养老", groupId: "global_industrial", color: "#1e3246" },
+    international: { key: "international", label: "国际长线资管", short: "国际长线", groupId: "global_industrial", color: "#2d587a" },
+    fundamental_pe: { key: "fundamental_pe", label: "PE/VC 与旗舰私募", short: "PE/私募", groupId: "global_industrial", color: "#2f6e6a" },
+    strategic: { key: "strategic", label: "产业战投 / 商业集团", short: "产业战投", groupId: "global_industrial", color: "#4d7c5f" },
+    public_fund: { key: "public_fund", label: "内地公募 / 险资理财", short: "公募险资", groupId: "domestic_inst", color: "#3b5d99" },
+    hedge_multi: { key: "hedge_multi", label: "国际对冲 / 多策略", short: "对冲多策略", groupId: "hedge_trading", color: "#5c7c89" },
+    state_capital: { key: "state_capital", label: "国资平台 / 政策基金", short: "国资政策", groupId: "policy_conduit_spv", color: "#8c5662" },
+    conduit_spc: { key: "conduit_spc", label: "券商自营 / 场外与专户", short: "券商/专户", groupId: "policy_conduit_spv", color: "#b06a3b" },
+    opaque_spv: { key: "opaque_spv", label: "单一公司 / 个人", short: "单一/个人", groupId: "policy_conduit_spv", color: "#9a8b7a" },
+  };
+
+  const PILLAR_META = {
+    tmt_semi_hw: { id: "tmt_semi_hw", label: "半导体与硬科技", short: "半导体硬科", color: "#1d3550" },
+    ai_native: { id: "ai_native", label: "人工智能与大模型", short: "AI大模型", color: "#2e587a" },
+    robotics_auto_mfg: { id: "robotics_auto_mfg", label: "机器人·智驾与制造", short: "智驾制造", color: "#366b6b" },
+    new_energy_materials: { id: "new_energy_materials", label: "新能源与新材料", short: "新能源材料", color: "#527a66" },
+    healthcare_biotech: { id: "healthcare_biotech", label: "医疗健康与生物科技", short: "医疗生物", color: "#78536a" },
+    consumer_retail_media: { id: "consumer_retail_media", label: "消费·零售与文娱", short: "消费零售", color: "#b37e42" },
+    software_ent_cloud: { id: "software_ent_cloud", label: "企业软件与云服务", short: "软件云服务", color: "#5c748a" },
+    fin_logistics_re: { id: "fin_logistics_re", label: "金融·物流与地产", short: "金融物流", color: "#8f6253" },
+    resources_util_infra: { id: "resources_util_infra", label: "资源·公用与基建", short: "资源公用", color: "#787166" },
+  };
+
+  const BLAST_SLICE_ORDER = [
+    "cornerstone",
+    "existingNonCs",
+    "connectedNonCs",
+    "otherTop25Intl",
+    "dispersedTail",
+  ];
+
+  const BLAST_SLICE_STYLE = {
+    cornerstone: { num: "①", label: "基石禁售锁仓", subTag: "6–12M 禁售", color: "#b45309", soft: "#fef3c7" },
+    existingNonCs: { num: "②", label: "现有股东及紧密联系人获配", subTag: "Rule 10.04 · 非基石净额", color: "#7c4d6b", soft: "#f5edf3" },
+    connectedNonCs: { num: "③", label: "承销商关连客户获配", subTag: "附录 F1 · 非基石净额", color: "#a35b4b", soft: "#f9efec" },
+    otherTop25Intl: { num: "④", label: "其余前 25 大国配集中席位", subTag: "FINI Top 25 内无禁售", color: "#475569", soft: "#eef2f6" },
+    dispersedTail: { num: "⑤", label: "首日离散可交易余量", subTag: "国配第 26 名起 + 香港公开发售", color: "#0d7a5f", soft: "#e8f6f2", hkpoColor: "#33a384" },
+  };
+
+  const RING_CAP_PALETTE = {
+    controlling: "#0f2d52",
+    coreConnected: "#475569",
+    preIpoPublic: "#2d587a",
+    nonPublic: "#334155",
+    cornerstone: "#b45309",
+    intlExCornerstone: "#0d7a5f",
+    offerUnlocked: "#0d7a5f",
+    hkPublic: "#33a384",
+  };
+
+  const QUAD_STAGE = { W: 660, H: 332, padL: 50, padR: 20, padT: 22, padB: 38 };
+
+  // ── Internal Reactive UI State ──
+  const uiState = {
+    blastDenomByRound: new Map(), // roundId -> "offer" | "free" | "hkdm"
+    mandateScopeByRound: new Map(), // roundId -> "csPlusDisclosedIntl" | "csOnly"
+    mandateViewByRound: new Map(), // roundId -> "groups" | "camps"
+    mandateGroupFilterByRound: new Map(), // roundId -> "" | groupId
+    mandateExpandedByRound: new Set(), // roundId
+    feePanelMode: "curve", // "curve" | "quadrant"
+    quadX: "dispersedPct", // "dispersedPct" | "dispersedYi" | "exTop25Pct"
+    quadY: "globalPct", // "globalPct" | "policyPct"
+    quadIncludeZeroCs: true,
+    quadHighlightPillar: "",
+    quadHighlightCohort: "", // cohort key from Idea D
+    cohortSecondaryTab: "concentration", // "concentration" | "dispersedTail"
+    lastQuadPts: [],
+    lastFeePanelCtx: null, // { panel, all, activeRows, ctx }
+    lastDossierCtxByRound: new Map(), // roundId -> { capProfile, row, dossier, record }
+    eventsBound: false,
+  };
+
+  // ── Safe Utilities (Zero NaN / undefined / Infinity, Safe under Node VM) ──
+  function getMicroData() {
+    try {
+      if (typeof globalThis !== "undefined") {
+        if (typeof globalThis.__yingsightMicrostructure === "function") {
+          const d = globalThis.__yingsightMicrostructure();
+          if (d && d.deals) return d;
+        }
+        if (globalThis.state && globalThis.state.microstructureData && globalThis.state.microstructureData.deals) {
+          return globalThis.state.microstructureData;
+        }
+      }
+    } catch (_) {
+      return null;
+    }
+    return null;
+  }
+
+  function hasData() {
+    const d = getMicroData();
+    return Boolean(d && d.deals && Object.keys(d.deals).length > 0);
+  }
+
+  function getDeal(roundId) {
+    if (!roundId) return null;
+    const d = getMicroData();
+    return d?.deals?.[roundId] || null;
+  }
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function cssEsc(val) {
+    const s = String(val ?? "");
+    if (typeof CSS !== "undefined" && typeof CSS.escape === "function") return CSS.escape(s);
+    return s.replace(/["\\]/g, "\\$&");
+  }
+
+  function num(v) {
+    if (v === null || v === undefined || v === "") return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function fmtInt(v) {
+    const n = num(v);
+    if (n === null) return "—";
+    return Math.round(n).toLocaleString("en-HK");
+  }
+
+  function fmtNum(v, dp = 1) {
+    const n = num(v);
+    if (n === null) return "—";
+    return n.toLocaleString("en-HK", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+
+  function fmtPct(v, dp = 1, signed = false) {
+    const n = num(v);
+    if (n === null) return "—";
+    if (signed) {
+      if (Math.abs(n) < 0.05) return "0.0%";
+      const sign = n > 0 ? "+" : "−";
+      return `${sign}${Math.abs(n).toFixed(dp)}%`;
+    }
+    return `${n.toFixed(dp)}%`;
+  }
+
+  function fmtHkdM(hkd, dp = 1) {
+    const n = num(hkd);
+    if (n === null) return "—";
+    const m = n / 1e6;
+    if (m > 0 && m < 0.05) return "<0.1M";
+    return `${m.toLocaleString("en-HK", { minimumFractionDigits: dp, maximumFractionDigits: dp })}M`;
+  }
+
+  function fmtHkdCn(hkd) {
+    const n = num(hkd);
+    if (n === null) return "—";
+    if (n === 0) return "HK$0";
+    if (Math.abs(n) >= 1e8) return `HK$${(n / 1e8).toFixed(2)}亿`;
+    if (Math.abs(n) >= 1e6) return `HK$${(n / 1e6).toFixed(1)}M`;
+    if (Math.abs(n) >= 1e4) return `HK$${(n / 1e4).toFixed(1)}万`;
+    return `HK$${Math.round(n).toLocaleString("en-HK")}`;
+  }
+
+  function fmtUsdM(usd) {
+    const n = num(usd);
+    if (n === null) return "—";
+    if (n >= 1e8) return `US$${(n / 1e8).toFixed(2)}亿`;
+    if (n >= 1e6) return `US$${(n / 1e6).toFixed(1)}M`;
+    if (n >= 1e4) return `US$${(n / 1e4).toFixed(1)}万`;
+    return `US$${Math.round(n).toLocaleString("en-HK")}`;
+  }
+
+  function fmtSharesCn(shares) {
+    const n = num(shares);
+    if (n === null) return "—";
+    if (n === 0) return "0 股";
+    if (n >= 1e8) return `${(n / 1e8).toFixed(2)}亿股`;
+    if (n >= 1e4) return `${(n / 1e4).toLocaleString("en-HK", { maximumFractionDigits: 1 })}万股`;
+    return `${Math.round(n).toLocaleString("en-HK")} 股`;
+  }
+
+  function fmtMultiple(v) {
+    const n = num(v);
+    if (n === null) return "—";
+    if (n >= 100) return `${Math.round(n).toLocaleString("en-HK")}倍`;
+    return `${n.toFixed(2)}倍`;
+  }
+
+  function pageLink(baseUrl, page, label) {
+    if (!baseUrl || !/^https?:\/\//i.test(baseUrl)) return "";
+    const p = num(page);
+    const cleanBase = String(baseUrl).split("#")[0];
+    const href = p && p > 0 ? `${cleanBase}#page=${Math.round(p)}` : baseUrl;
+    const text = label || (p && p > 0 ? `原件 p.${Math.round(p)} ↗` : "原件 ↗");
+    return `<a class="ipo-micro-src-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+  }
+
+  function sourceLinkFromUrl(url, fallbackLabel) {
+    if (!url || !/^https?:\/\//i.test(url)) return "";
+    const m = String(url).match(/#page=(\d+)/);
+    const lbl = m ? `${fallbackLabel || "原件"} p.${m[1]} ↗` : `${fallbackLabel || "原件"} ↗`;
+    return `<a class="ipo-micro-src-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(lbl)}</a>`;
+  }
+
+  function polar(cx, cy, r, deg) {
+    const rad = ((deg - 90) * Math.PI) / 180;
+    return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+  }
+
+  function donutArc(cx, cy, rIn, rOut, startDeg, endDeg) {
+    const span = Math.max(0, endDeg - startDeg);
+    if (span <= 0.04) return "";
+    if (span >= 359.9) {
+      const mid = startDeg + 179.95;
+      return `${donutArc(cx, cy, rIn, rOut, startDeg, mid)} ${donutArc(cx, cy, rIn, rOut, mid, startDeg + 359.9)}`;
+    }
+    const [x1, y1] = polar(cx, cy, rOut, startDeg);
+    const [x2, y2] = polar(cx, cy, rOut, endDeg);
+    const [x3, y3] = polar(cx, cy, rIn, endDeg);
+    const [x4, y4] = polar(cx, cy, rIn, startDeg);
+    const large = span > 180 ? 1 : 0;
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 ${large} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+  }
+
+  function openArcPath(cx, cy, r, startDeg, endDeg) {
+    const span = Math.max(0, endDeg - startDeg);
+    if (span <= 0.1) return "";
+    const [x1, y1] = polar(cx, cy, r, startDeg);
+    const [x2, y2] = polar(cx, cy, r, endDeg);
+    const large = span > 180 ? 1 : 0;
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  }
+
+  const COHORT_CLEAN_LABELS = {
+    global_industrial_ge30: "国际长线与产业战投 ≥30%",
+    domestic_inst_ge20: "内地公募与险资 ≥20%",
+    hedge_participated: "国际对冲与多策略主导/参与",
+    policy_conduit_ge50: "国资平台·场外专户·单一载体 ≥50%",
+    confirmed_zero_cs: "未引入基石 (100% 市场化分销)",
+    top25_gt95: "国配 Top 25 集中度 >95%",
+    top25_85_95: "国配 Top 25 集中度 85%–95%",
+    top25_lt85: "国配 Top 25 集中度 <85%",
+    tail_lt15: "首日离散余量 <15%",
+    tail_15_35: "首日离散余量 15%–35%",
+    tail_gt35: "首日离散余量 >35%",
+  };
+
+  function resolveCohortLabel(item) {
+    if (!item) return "";
+    return COHORT_CLEAN_LABELS[item.key] || String(item.label || "");
+  }
+
+  function retToneClass(v) {
+    const n = num(v);
+    if (n === null || Math.abs(n) < 0.05) return "is-flat";
+    return n > 0 ? "is-up" : "is-down";
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // MODULE 1A: Left 3-Ring + Projection Cone + Right Dual-Track Blast-Out
+  // ══════════════════════════════════════════════════════════════════════════
+  function buildBlastRingSvg(deal, capProfile) {
+    const codeSafe = esc(deal.code || "deal");
+    const patId = `ipoBlastHatch-${codeSafe}`;
+    const gradId = `ipoBlastCone-${codeSafe}`;
+    const cx = 114, cy = 124;
+
+    const bo = deal.blastOut || {};
+    const pr = deal.pricing || {};
+    const fl = deal.float || {};
+    const totalOffer = num(bo.totalAllocatedOfferShares) || num(pr.totalAllocatedOfferShares) || num(pr.finalOfferShares) || 0;
+    const csShares = Math.min(totalOffer, Math.max(0, num(bo.slices?.cornerstone?.shares) || 0));
+    const unlockedOffer = Math.max(0, totalOffer - csShares);
+
+    // Determine whether we have full post-IPO share count for 3-Ring vs 2-Ring Offering Fallback
+    const hasCapSlices = Boolean(
+      capProfile &&
+      Array.isArray(capProfile.shareholdingSlices) &&
+      capProfile.shareholdingSlices.length &&
+      num(capProfile.postShares) > 0
+    );
+    const postShares = hasCapSlices
+      ? num(capProfile.postShares)
+      : (num(pr.postShares) && num(pr.postShares) >= totalOffer ? num(pr.postShares) : null);
+
+    let ringMode = "post3";
+    let innerSlices = [];
+    let pubPct = null;
+    let freePct = null;
+    let freeHkdM = null;
+    let offerSweepDeg = 36;
+    let offerStartDeg = 72;
+    let offerEndDeg = 108;
+    let midPaths = "";
+    let outerPaths = "";
+    let innerPaths = "";
+
+    if (hasCapSlices && postShares > 0) {
+      // Exact 6-slice pre-IPO + offering structure rotated so Global Offering sits dead-center at 90 deg (3 o'clock)
+      const rawSlices = capProfile.shareholdingSlices.map(s => ({
+        key: s.key,
+        label: s.label,
+        shares: Math.max(0, num(s.shares) || 0),
+        isPublic: Boolean(s.isPublic),
+        isFreeFloat: Boolean(s.isFreeFloat),
+        isOffer: s.key === "cornerstone" || s.key === "intlExCornerstone" || s.key === "hkPublic",
+        color: RING_CAP_PALETTE[s.key] || "#64748b",
+      }));
+      const sumAll = rawSlices.reduce((a, b) => a + b.shares, 0) || postShares;
+      const offerSum = rawSlices.filter(s => s.isOffer).reduce((a, b) => a + b.shares, 0);
+      offerSweepDeg = Math.max(8, Math.min(320, (offerSum / sumAll) * 360));
+      offerStartDeg = 90 - offerSweepDeg / 2;
+      offerEndDeg = 90 + offerSweepDeg / 2;
+
+      let cursor = offerEndDeg;
+      const nonOffer = rawSlices.filter(s => !s.isOffer);
+      const offerOnly = rawSlices.filter(s => s.isOffer);
+      const ordered = [...nonOffer, ...offerOnly];
+      const geom = ordered.map(s => {
+        const pct = (s.shares / sumAll) * 100;
+        const sweep = (s.shares / sumAll) * 360;
+        const start = cursor;
+        const end = cursor + sweep;
+        cursor = end;
+        return { ...s, pct, start, end };
+      });
+
+      innerPaths = geom.filter(s => s.shares > 0).map(s => {
+        const gap = (s.end - s.start) > 2.4 ? 0.5 : 0.08;
+        return `<path class="ipo-micro-ring-arc" d="${donutArc(cx, cy, 48, 68, s.start + gap / 2, s.end - gap / 2)}" fill="${s.color}"><title>${esc(s.label)}：${fmtSharesCn(s.shares)}（${s.pct.toFixed(2)}%）</title></path>`;
+      }).join("");
+
+      const nonPub = geom.filter(s => !s.isPublic && s.shares > 0);
+      const pub = geom.filter(s => s.isPublic && s.shares > 0);
+      const lockedPub = geom.filter(s => s.isPublic && !s.isFreeFloat && s.shares > 0);
+      const freeG = geom.filter(s => s.isFreeFloat && s.shares > 0);
+
+      pubPct = num(capProfile.floatSummary?.publicPct) ?? num(fl.officialPublicPct) ?? (sumAll > 0 ? (pub.reduce((a, b) => a + b.shares, 0) / sumAll) * 100 : null);
+      freePct = num(capProfile.floatSummary?.freePct) ?? num(fl.day1FreeFloatPct) ?? (sumAll > 0 ? (freeG.reduce((a, b) => a + b.shares, 0) / sumAll) * 100 : null);
+      freeHkdM = num(capProfile.floatSummary?.freeHkdM) ?? (num(fl.day1FreeFloatHkd) !== null ? num(fl.day1FreeFloatHkd) / 1e6 : null);
+
+      midPaths = [
+        nonPub.length ? `<path d="${donutArc(cx, cy, 73, 84, nonPub[0].start + 0.25, nonPub[nonPub.length - 1].end - 0.25)}" fill="#cbd5e1" opacity="0.65"><title>非公众持股：${(100 - (pubPct || 0)).toFixed(2)}%</title></path>` : "",
+        pub.length ? `<path d="${donutArc(cx, cy, 73, 84, pub[0].start + 0.25, pub[pub.length - 1].end - 0.25)}" fill="#1e40af"><title>港交所公众持股 (LR 8.08)：${fmtPct(pubPct, 2)}</title></path>` : "",
+      ].join("");
+
+      outerPaths = [
+        nonPub.length ? `<path d="${donutArc(cx, cy, 89, 100, nonPub[0].start + 0.25, nonPub[nonPub.length - 1].end - 0.25)}" fill="#f1f5f9"></path>` : "",
+        lockedPub.length ? `<path d="${donutArc(cx, cy, 89, 100, lockedPub[0].start + 0.25, lockedPub[lockedPub.length - 1].end - 0.25)}" fill="url(#${patId})" stroke="#d97706" stroke-width="0.5"><title>受禁售限制公众股（Pre-IPO / 基石）</title></path>` : "",
+        freeG.length ? `<path d="${donutArc(cx, cy, 89, 100, freeG[0].start + 0.25, freeG[freeG.length - 1].end - 0.25)}" fill="#10b981"><title>首日无禁售流通 (LR 8.08A)：${fmtPct(freePct, 2)}</title></path>` : "",
+      ].join("");
+    } else if (postShares && postShares > totalOffer && totalOffer > 0) {
+      // Standard 3-Ring Post-IPO Share & Float SVG for all ~118 listed deals
+      const preShares = Math.max(0, postShares - totalOffer);
+      const offPubShares = num(fl.officialPublicShares);
+      const offPubPct = num(fl.officialPublicPct);
+      const estPubShares = (offPubShares !== null && offPubShares > 0 && offPubShares <= postShares)
+        ? offPubShares
+        : (offPubPct !== null && offPubPct > 0 ? Math.min(postShares, Math.round(postShares * offPubPct / 100)) : null);
+
+      const nonPubShares = estPubShares !== null ? Math.max(0, postShares - estPubShares) : preShares;
+      const preIpoPubShares = estPubShares !== null ? Math.max(0, preShares - nonPubShares) : 0;
+
+      const rawSlices = [
+        { key: "nonPublic", label: "存量非公众股（控股/关连/未流通）", shares: nonPubShares, isPublic: false, isFreeFloat: false, isOffer: false, color: "#334155" },
+        { key: "preIpoPublic", label: "存量公众股（上市前禁售）", shares: preIpoPubShares, isPublic: true, isFreeFloat: false, isOffer: false, color: "#2d587a" },
+        { key: "cornerstone", label: "全球发售 · 基石禁售锁仓", shares: csShares, isPublic: true, isFreeFloat: false, isOffer: true, color: "#b45309" },
+        { key: "offerUnlocked", label: "全球发售 · 首日无禁售新股", shares: unlockedOffer, isPublic: true, isFreeFloat: true, isOffer: true, color: "#0d7a5f" },
+      ];
+      const sumAll = rawSlices.reduce((a, b) => a + b.shares, 0) || postShares;
+      offerSweepDeg = Math.max(8, Math.min(320, (totalOffer / sumAll) * 360));
+      offerStartDeg = 90 - offerSweepDeg / 2;
+      offerEndDeg = 90 + offerSweepDeg / 2;
+
+      let cursor = offerEndDeg;
+      const geom = rawSlices.map(s => {
+        const pct = (s.shares / sumAll) * 100;
+        const sweep = (s.shares / sumAll) * 360;
+        const start = cursor;
+        const end = cursor + sweep;
+        cursor = end;
+        return { ...s, pct, start, end };
+      });
+
+      innerPaths = geom.filter(s => s.shares > 0).map(s => {
+        const gap = (s.end - s.start) > 2.4 ? 0.5 : 0.08;
+        return `<path class="ipo-micro-ring-arc" d="${donutArc(cx, cy, 48, 68, s.start + gap / 2, s.end - gap / 2)}" fill="${s.color}"><title>${esc(s.label)}：${fmtSharesCn(s.shares)}（${s.pct.toFixed(2)}%）</title></path>`;
+      }).join("");
+
+      const nonPub = geom.filter(s => !s.isPublic && s.shares > 0);
+      const pub = geom.filter(s => s.isPublic && s.shares > 0);
+      const lockedPub = geom.filter(s => s.isPublic && !s.isFreeFloat && s.shares > 0);
+      const freeG = geom.filter(s => s.isFreeFloat && s.shares > 0);
+
+      pubPct = offPubPct ?? (estPubShares !== null ? (estPubShares / postShares) * 100 : null);
+      freePct = num(fl.day1FreeFloatPct) ?? (postShares > 0 ? (unlockedOffer / postShares) * 100 : null);
+      freeHkdM = num(fl.day1FreeFloatHkd) !== null
+        ? num(fl.day1FreeFloatHkd) / 1e6
+        : (num(fl.offerUnlockedHkd) !== null ? num(fl.offerUnlockedHkd) / 1e6 : null);
+
+      midPaths = [
+        nonPub.length ? `<path d="${donutArc(cx, cy, 73, 84, nonPub[0].start + 0.25, nonPub[nonPub.length - 1].end - 0.25)}" fill="#cbd5e1" opacity="0.65"><title>${estPubShares !== null ? "非公众持股" : "存量非发售股份"}</title></path>` : "",
+        pub.length ? `<path d="${donutArc(cx, cy, 73, 84, pub[0].start + 0.25, pub[pub.length - 1].end - 0.25)}" fill="${estPubShares !== null ? "#1e40af" : "#3b6998"}"><title>${estPubShares !== null ? `港交所公众持股 (LR 8.08)：${fmtPct(pubPct, 2)}` : `全球发售占总股本：${((totalOffer / postShares) * 100).toFixed(2)}%`}</title></path>` : "",
+      ].join("");
+
+      outerPaths = [
+        nonPub.length ? `<path d="${donutArc(cx, cy, 89, 100, nonPub[0].start + 0.25, nonPub[nonPub.length - 1].end - 0.25)}" fill="#f1f5f9"></path>` : "",
+        lockedPub.length ? `<path d="${donutArc(cx, cy, 89, 100, lockedPub[0].start + 0.25, lockedPub[lockedPub.length - 1].end - 0.25)}" fill="url(#${patId})" stroke="#d97706" stroke-width="0.5"><title>禁售公众股（含基石禁售）</title></path>` : "",
+        freeG.length ? `<path d="${donutArc(cx, cy, 89, 100, freeG[0].start + 0.25, freeG[freeG.length - 1].end - 0.25)}" fill="#10b981"><title>首日无禁售流通：${fmtPct(freePct, 2)}</title></path>` : "",
+      ].join("");
+    } else {
+      // Honest 2-Ring Global Offering Donut when postShares is unavailable
+      ringMode = "offer2";
+      const hkpoShares = Math.max(0, num(deal.hkpo?.finalShares) || num(bo.slices?.dispersedTail?.hkpoShares) || 0);
+      const intlShares = Math.max(0, totalOffer - hkpoShares);
+      const denom = Math.max(1, totalOffer);
+      offerSweepDeg = 120;
+      offerStartDeg = 30;
+      offerEndDeg = 150;
+
+      const csSweep = (csShares / denom) * 360;
+      const freeSweep = 360 - csSweep;
+      const intlSweep = (intlShares / denom) * 360;
+      const hkpoSweep = 360 - intlSweep;
+
+      innerPaths = [
+        intlShares > 0 ? `<path d="${donutArc(cx, cy, 50, 72, 0, intlSweep - 0.4)}" fill="#2d587a"><title>国际配售：${fmtSharesCn(intlShares)}（${(intlShares / denom * 100).toFixed(1)}%）</title></path>` : "",
+        hkpoShares > 0 ? `<path d="${donutArc(cx, cy, 50, 72, intlSweep + 0.4, 360)}" fill="#33a384"><title>香港公开发售：${fmtSharesCn(hkpoShares)}（${(hkpoShares / denom * 100).toFixed(1)}%）</title></path>` : "",
+      ].join("");
+      outerPaths = [
+        csShares > 0 ? `<path d="${donutArc(cx, cy, 78, 98, 0, csSweep - 0.4)}" fill="url(#${patId})" stroke="#d97706" stroke-width="0.6"><title>基石禁售锁仓：${fmtSharesCn(csShares)}（${(csShares / denom * 100).toFixed(1)}%）</title></path>` : "",
+        unlockedOffer > 0 ? `<path d="${donutArc(cx, cy, 78, 98, csSweep + (csShares > 0 ? 0.4 : 0), 360)}" fill="#10b981"><title>首日无禁售新股：${fmtSharesCn(unlockedOffer)}（${(unlockedOffer / denom * 100).toFixed(1)}%）</title></path>` : "",
+      ].join("");
+      freePct = (unlockedOffer / denom) * 100;
+      freeHkdM = num(fl.offerUnlockedHkd) !== null ? num(fl.offerUnlockedHkd) / 1e6 : (num(bo.offerPriceHkd) ? (unlockedOffer * num(bo.offerPriceHkd)) / 1e6 : null);
+    }
+
+    // Visual callout bracket + dashed projection trapezoid shooting seamlessly to right edge (x = 274)
+    const visualSpan = Math.max(28, Math.min(132, offerSweepDeg));
+    const bStart = 90 - visualSpan / 2;
+    const bEnd = 90 + visualSpan / 2;
+    const bracketR = 106;
+    const [bx1, by1] = polar(cx, cy, bracketR, bStart);
+    const [bx2, by2] = polar(cx, cy, bracketR, bEnd);
+    const coneRightX = 274;
+    const coneTopY = 14;
+    const coneBotY = 234;
+    const bracketArc = openArcPath(cx, cy, bracketR, bStart, bEnd);
+    const conePoly = `${bx1.toFixed(1)},${by1.toFixed(1)} ${coneRightX},${coneTopY} ${coneRightX},${coneBotY} ${bx2.toFixed(1)},${by2.toFixed(1)}`;
+
+    const offerOfPostPct = postShares && totalOffer ? (totalOffer / postShares) * 100 : null;
+    const centerTopLabel = ringMode === "offer2"
+      ? "全球发售占比"
+      : (pubPct !== null ? "公众持股 8.08" : "发售占总股本");
+    const centerMainVal = ringMode === "offer2"
+      ? "100%"
+      : (pubPct !== null ? `${pubPct.toFixed(1)}%` : (offerOfPostPct !== null ? `${offerOfPostPct.toFixed(1)}%` : "—"));
+    const centerSub1 = ringMode === "offer2"
+      ? `无禁售 ${fmtPct(freePct, 1)}`
+      : (freePct !== null ? `首日流通 ${freePct.toFixed(2)}%` : "首日流通 —");
+    const centerSub2 = freeHkdM !== null ? `HK$${fmtNum(freeHkdM, 0)}M` : (num(pr.totalAllocatedGrossHkd) ? `发售 ${fmtHkdM(pr.totalAllocatedGrossHkd, 0)}` : "");
+
+    const keyHtml = ringMode === "offer2"
+      ? `<div class="ipo-blast-ring-key">
+          <span><i style="background:#2d587a"></i><b>内环</b> 国配 vs 香港公开发售</span>
+          <span><i style="background:#f59e0b"></i><b>外环斜纹</b> 基石禁售锁仓</span>
+          <span><i style="background:#10b981"></i><b>外环实心</b> 首日无禁售新股</span>
+        </div>`
+      : `<div class="ipo-blast-ring-key">
+          <span><i style="background:#334155"></i><b>内环</b> 存量股份 vs 全球发售 (${offerOfPostPct !== null ? `${offerOfPostPct.toFixed(1)}%` : "—"})</span>
+          <span><i style="background:#1e40af"></i><b>中环</b> ${pubPct !== null ? `LR 8.08 公众持股 (${pubPct.toFixed(1)}%)` : "非发售股 vs 全球发售"}</span>
+          <span><i style="background:#10b981"></i><b>外环</b> 禁售公众股 vs 首日无禁售流通</span>
+        </div>`;
+
+    return {
+      svgHtml: `<svg class="ipo-blast-ring-svg" viewBox="0 0 276 248" role="img" aria-label="${esc(deal.issuer)} 发行股本三环及全球发售展开示意图">
+        <defs>
+          <pattern id="${patId}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" fill="#fef3c7"></rect>
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#d97706" stroke-width="1.8"></line>
+          </pattern>
+          <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0f3d5e" stop-opacity="0.11"></stop>
+            <stop offset="100%" stop-color="#0f3d5e" stop-opacity="0.025"></stop>
+          </linearGradient>
+        </defs>
+        <g class="ipo-blast-cone-g" aria-hidden="true">
+          <polygon points="${conePoly}" fill="url(#${gradId})"></polygon>
+          <path d="${bracketArc}" fill="none" stroke="#0f3d5e" stroke-width="1.6" stroke-linecap="round"></path>
+          <line x1="${bx1.toFixed(1)}" y1="${by1.toFixed(1)}" x2="${coneRightX}" y2="${coneTopY}" stroke="#0f3d5e" stroke-opacity="0.45" stroke-width="1.15" stroke-dasharray="3 3"></line>
+          <line x1="${bx2.toFixed(1)}" y1="${by2.toFixed(1)}" x2="${coneRightX}" y2="${coneBotY}" stroke="#0f3d5e" stroke-opacity="0.45" stroke-width="1.15" stroke-dasharray="3 3"></line>
+          <circle cx="${bx1.toFixed(1)}" cy="${by1.toFixed(1)}" r="2.5" fill="#0f3d5e"></circle>
+          <circle cx="${bx2.toFixed(1)}" cy="${by2.toFixed(1)}" r="2.5" fill="#0f3d5e"></circle>
+          <text x="245" y="121" text-anchor="middle" font-size="9" font-weight="650" fill="#0f3d5e">全球发售</text>
+          <text x="245" y="133" text-anchor="middle" font-size="8.5" font-weight="600" fill="#5b6673">100% 展开 ▸</text>
+        </g>
+        <g class="ipo-blast-ring-core-g">
+          ${outerPaths}
+          ${midPaths}
+          ${innerPaths}
+          <circle cx="${cx}" cy="${cy}" r="44" fill="#ffffff"></circle>
+          <text x="${cx}" y="${cy - 15}" text-anchor="middle" font-size="8.8" font-weight="600" fill="#64748b">${esc(centerTopLabel)}</text>
+          <text x="${cx}" y="${cy + 3}" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="800" fill="#0f172a">${esc(centerMainVal)}</text>
+          <line x1="${cx - 26}" y1="${cy + 10}" x2="${cx + 26}" y2="${cy + 10}" stroke="#e2e8f0" stroke-width="1"></line>
+          <text x="${cx}" y="${cy + 22}" text-anchor="middle" font-size="8.6" font-weight="650" fill="#047857">${esc(centerSub1)}</text>
+          ${centerSub2 ? `<text x="${cx}" y="${cy + 33}" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" font-weight="600" fill="#64748b">${esc(centerSub2)}</text>` : ""}
+        </g>
+      </svg>`,
+      keyHtml,
+    };
+  }
+
+  function renderCornerstoneGroupSubBar(deal) {
+    const csOnly = deal.mandate?.csOnly;
+    if (!csOnly || !(num(csOnly.totalHkd) > 0)) return "";
+    const parts = GROUP_ORDER.map(gid => {
+      const pct = num(csOnly.byGroupPct?.[gid]) || 0;
+      if (pct <= 0.05) return "";
+      const g = GROUP_META[gid];
+      return `<i style="width:${pct.toFixed(2)}%;background:${g.color}" title="${esc(g.label)}：${pct.toFixed(1)}%"></i>`;
+    }).filter(Boolean).join("");
+    return parts ? `<span class="ipo-wf-cs-subbar" aria-hidden="true">${parts}</span>` : "";
+  }
+
+  function renderSliceSubDetails(sliceKey, slice, deal) {
+    const allotUrl = deal.allotmentUrl || "";
+    if (sliceKey === "cornerstone") {
+      if ((num(slice.shares) || 0) <= 0) {
+        return deal.deductions?.cornerstoneStatus === "confirmed_zero"
+          ? `<div class="ipo-blast-row-sub">配发结果确认未引入基石投资者（100% 市场化分销）</div>`
+          : `<div class="ipo-blast-row-sub">无基石获配股数</div>`;
+      }
+      const csOnly = deal.mandate?.csOnly;
+      const count = deal.deductions?.cornerstones?.length || csOnly?.count || 0;
+      const pills = csOnly && num(csOnly.totalHkd) > 0
+        ? GROUP_ORDER.map(gid => {
+            const p = num(csOnly.byGroupPct?.[gid]) || 0;
+            if (p < 0.1) return "";
+            const g = GROUP_META[gid];
+            return `<span class="ipo-micro-tag"><i style="background:${g.color}"></i>${esc(g.shortLabel)} ${p.toFixed(0)}%</span>`;
+          }).filter(Boolean).join("")
+        : "";
+      return `<div class="ipo-blast-row-sub">${count ? `<span>${count} 席基石</span>` : ""}${pills}</div>`;
+    }
+
+    if (sliceKey === "existingNonCs") {
+      const items = (deal.deductions?.existingShareholderPlacees || []).filter(x => !x.alsoCornerstone && (num(x.shares) || 0) > 0);
+      if ((num(slice.shares) || 0) <= 0) {
+        return `<div class="ipo-blast-row-sub">未披露额外 Rule 10.04 现有股东非基石获配</div>`;
+      }
+      if (!items.length) {
+        return `<div class="ipo-blast-row-sub">上市规则 10.04 / 附录 F1 第 1C(2) 段豁免获配（已剔除基石重合）</div>`;
+      }
+      const top = items.slice(0, 3).map(it => {
+        const src = it.source ? sourceLinkFromUrl(it.source, "") : pageLink(allotUrl, it.page, `p.${it.page}`);
+        return `<span class="ipo-micro-item-chip">${esc(it.name)} <em>${fmtSharesCn(it.shares)}</em> ${src}</span>`;
+      }).join("");
+      const extra = items.length > 3 ? `<span class="ipo-micro-item-more">等 ${items.length} 名</span>` : "";
+      return `<div class="ipo-blast-row-sub">${top}${extra}</div>`;
+    }
+
+    if (sliceKey === "connectedNonCs") {
+      if ((num(slice.shares) || 0) <= 0) {
+        return `<div class="ipo-blast-row-sub">未披露附录 F1 第 1C(1) 段承销商关连客户非基石获配</div>`;
+      }
+      const disc = num(slice.discretionaryShares) || 0;
+      const nonDisc = num(slice.nonDiscretionaryShares) || 0;
+      const splitTags = [];
+      if (disc > 0) splitTags.push(`<span class="ipo-micro-tag is-disc">全权委托酌情 ${fmtSharesCn(disc)}</span>`);
+      if (nonDisc > 0) splitTags.push(`<span class="ipo-micro-tag is-nondisc">非酌情 / 场外互换专户 ${fmtSharesCn(nonDisc)}</span>`);
+      const items = (slice.items || deal.deductions?.connectedClientPlacees || []).filter(x => !x.alsoCornerstone && (num(x.shares) || 0) > 0);
+      const top = items.slice(0, 2).map(it => {
+        const src = it.source ? sourceLinkFromUrl(it.source, "") : pageLink(allotUrl, it.page, `p.${it.page}`);
+        return `<span class="ipo-micro-item-chip">${esc(it.name)} <em>${fmtSharesCn(it.shares)}</em> ${src}</span>`;
+      }).join("");
+      const extra = items.length > 2 ? `<span class="ipo-micro-item-more">等 ${items.length} 笔</span>` : "";
+      return `<div class="ipo-blast-row-sub">${splitTags.join("")}${top}${extra}</div>`;
+    }
+
+    if (sliceKey === "otherTop25Intl") {
+      const sh = num(slice.shares) || 0;
+      if (sh <= 0) {
+        return deal.concentration?.top25
+          ? `<div class="ipo-blast-row-sub">前 25 大国配席位已由基石及关连获配覆盖，无额外非基石集中增量</div>`
+          : `<div class="ipo-blast-row-sub">FINI 前 25 大集中度明细核入后自动拆出该增量</div>`;
+      }
+      const csRel = num(slice.csAndRelInsideTop25Shares);
+      return `<div class="ipo-blast-row-sub">由 FINI 国配 Top 25 股数扣减落入前 25 之基石及关连方${csRel !== null && csRel > 0 ? `（扣除 ${fmtSharesCn(csRel)}）` : ""}后净增量</div>`;
+    }
+
+    if (sliceKey === "dispersedTail") {
+      const intlTail = num(slice.intlTailShares) || 0;
+      const hkpo = num(slice.hkpoShares) || 0;
+      const poolA = num(slice.hkpoPoolAShares);
+      const poolB = num(slice.hkpoPoolBShares);
+      const appsA = num(deal.hkpo?.poolAApps);
+      const appsB = num(deal.hkpo?.poolBApps);
+      const parts = [];
+      parts.push(`<span class="ipo-micro-tag"><i style="background:#0d7a5f"></i>国配第 26 名起 ${fmtSharesCn(intlTail)}${num(slice.intlTailHkd) !== null ? ` (HK$${fmtHkdM(slice.intlTailHkd, 1)})` : ""}</span>`);
+      parts.push(`<span class="ipo-micro-tag"><i style="background:#33a384"></i>香港公开发售 ${fmtSharesCn(hkpo)}${num(slice.hkpoHkd) !== null ? ` (HK$${fmtHkdM(slice.hkpoHkd, 1)})` : ""}</span>`);
+      if (poolA !== null && poolB !== null && (poolA > 0 || poolB > 0)) {
+        const aTxt = appsA !== null ? `·${fmtInt(appsA)}人` : "";
+        const bTxt = appsB !== null ? `·${fmtInt(appsB)}人` : "";
+        parts.push(`<span class="ipo-micro-tag is-pool">甲组 Pool A ${fmtSharesCn(poolA)}${aTxt} / 乙组 Pool B ${fmtSharesCn(poolB)}${bTxt}</span>`);
+      }
+      return `<div class="ipo-blast-row-sub">${parts.join("")}</div>`;
+    }
+    return "";
+  }
+
+  function renderTrack1Waterfall(deal, denomMode) {
+    const bo = deal.blastOut || {};
+    const slices = bo.slices || {};
+    const allotUrl = deal.allotmentUrl || "";
+    const totalOffer = num(bo.totalAllocatedOfferShares) || 0;
+    const unlockedOffer = num(bo.offerUnlockedShares) || Math.max(0, totalOffer - (num(slices.cornerstone?.shares) || 0));
+    const totalHkd = totalOffer * (num(bo.offerPriceHkd) || num(deal.pricing?.offerPriceHkd) || 0);
+    const unlockedHkd = unlockedOffer * (num(bo.offerPriceHkd) || num(deal.pricing?.offerPriceHkd) || 0);
+
+    const isFree = denomMode === "free";
+    const isHkd = denomMode === "hkdm";
+    const activeDenomShares = isFree ? Math.max(1, unlockedOffer) : Math.max(1, totalOffer);
+
+    // Build bar segments (strictly summing to 100.00% of active denominator)
+    const barSegs = [];
+    for (const key of BLAST_SLICE_ORDER) {
+      if (isFree && key === "cornerstone") continue;
+      const sl = slices[key];
+      const sh = Math.max(0, num(sl?.shares) || 0);
+      if (sh <= 0) continue;
+      const st = BLAST_SLICE_STYLE[key];
+      const pct = (sh / activeDenomShares) * 100;
+      const valText = isHkd ? `HK$${fmtHkdM(sl.hkd, 0)}` : `${pct.toFixed(1)}%`;
+
+      if (key === "dispersedTail") {
+        const intlTail = Math.max(0, num(sl.intlTailShares) || 0);
+        const hkpo = Math.max(0, num(sl.hkpoShares) || 0);
+        const subDenom = intlTail + hkpo;
+        if (subDenom > 0 && intlTail > 0 && hkpo > 0) {
+          const wIntl = (intlTail / activeDenomShares) * 100;
+          const wHkpo = (hkpo / activeDenomShares) * 100;
+          barSegs.push(`<span class="ipo-wf-seg is-tail-intl" data-blast-slice="dispersedTail" style="width:${wIntl.toFixed(3)}%;background:${st.color}" title="⑤ 离散余量 · 国配第26名以后：${fmtSharesCn(intlTail)}（${wIntl.toFixed(2)}%）">${wIntl >= 11 ? `<span>国配离散 ${wIntl.toFixed(0)}%</span>` : ""}</span>`);
+          barSegs.push(`<span class="ipo-wf-seg is-tail-hkpo" data-blast-slice="dispersedTail" style="width:${wHkpo.toFixed(3)}%;background:${st.hkpoColor}" title="⑤ 离散余量 · 香港公开发售：${fmtSharesCn(hkpo)}（${wHkpo.toFixed(2)}%）">${wHkpo >= 9 ? `<span>公开 ${wHkpo.toFixed(0)}%</span>` : ""}</span>`);
+          continue;
+        }
+      }
+
+      const csSub = key === "cornerstone" ? renderCornerstoneGroupSubBar(deal) : "";
+      barSegs.push(`<span class="ipo-wf-seg" data-blast-slice="${key}" style="width:${pct.toFixed(3)}%;background:${st.color}" title="${st.num} ${esc(st.label)}：${fmtSharesCn(sh)} · HK$${fmtHkdM(sl.hkd, 1)}（${pct.toFixed(2)}%）">${pct >= 10 ? `<span>${st.num} ${valText}</span>` : pct >= 5.5 ? `<span>${st.num}</span>` : ""}${csSub}</span>`);
+    }
+
+    const csLockedStub = isFree && (num(slices.cornerstone?.shares) || 0) > 0
+      ? `<div class="ipo-wf-locked-stub" data-blast-slice="cornerstone" title="基石禁售锁仓不计入首日无禁售流通盘"><span>已剔除 ① 基石禁售锁仓：${fmtSharesCn(slices.cornerstone.shares)}（占总发售 ${fmtPct(slices.cornerstone.pctOffer, 1)} · HK$${fmtHkdM(slices.cornerstone.hkd, 1)}）</span></div>`
+      : "";
+
+    const exactOk = bo.conservationCheck?.exactMatch === true;
+    const denomCaption = isFree
+      ? `分母：首日无禁售新股 ${fmtSharesCn(unlockedOffer)}（HK$${fmtHkdM(unlockedHkd, 1)}）`
+      : isHkd
+        ? `按最终发售价 HK$${fmtNum(bo.offerPriceHkd || deal.pricing?.offerPriceHkd, 2)} 折算 · 总获配 HK$${fmtHkdM(totalHkd, 1)}`
+        : `分母：全球发售总获配 ${fmtSharesCn(totalOffer)}${(num(deal.pricing?.overAllocatedShares) || 0) > 0 ? "（含绿鞋超配）" : ""}`;
+
+    const colHeaderLabel = isFree ? "占无禁售流通 %" : isHkd ? "金额 (HK$M)" : "占总发售 %";
+
+    const rowsHtml = BLAST_SLICE_ORDER.map(key => {
+      const sl = slices[key] || { shares: 0, hkd: 0, pctOffer: 0, pctUnlockedOffer: 0 };
+      const st = BLAST_SLICE_STYLE[key];
+      const sh = num(sl.shares) || 0;
+      const isZero = sh <= 0;
+      const isExcludedCs = isFree && key === "cornerstone";
+      const mainMetric = isExcludedCs
+        ? `<span class="ipo-locked-pill">禁售剔除</span>`
+        : isFree
+          ? `<strong>${fmtPct(sl.pctUnlockedOffer ?? (sh / activeDenomShares * 100), 2)}</strong>`
+          : isHkd
+            ? `<strong>HK$${fmtHkdM(sl.hkd, 1)}</strong><small>${fmtPct(sl.pctOffer, 1)}</small>`
+            : `<strong>${fmtPct(sl.pctOffer ?? (sh / activeDenomShares * 100), 2)}</strong>`;
+
+      const pageVal = sl.page || (key === "dispersedTail" ? (sl.intlPage || sl.hkpoPage || deal.intl?.page || deal.hkpo?.page) : key === "otherTop25Intl" ? deal.concentration?.page : null);
+      const srcHtml = pageVal ? pageLink(allotUrl, pageVal, `p.${Math.round(pageVal)} ↗`) : (allotUrl && !isZero ? pageLink(allotUrl, null, "配发 ↗") : `<span class="ipo-micro-dash">—</span>`);
+
+      return `<tr class="ipo-blast-row${isZero ? " is-zero" : ""}${isExcludedCs ? " is-excluded" : ""}" data-blast-slice="${key}">
+        <td>
+          <div class="ipo-blast-slice-head">
+            <i class="ipo-blast-swatch" style="background:${st.color}"></i>
+            <div class="ipo-blast-slice-text">
+              <div class="ipo-blast-slice-title"><b>${st.num}</b> <strong>${esc(st.label)}</strong> <span class="ipo-blast-slice-subtag">${esc(st.subTag)}</span></div>
+              ${renderSliceSubDetails(key, sl, deal)}
+            </div>
+          </div>
+        </td>
+        <td class="col-num" title="${fmtInt(sh)} 股">${fmtSharesCn(sh)}</td>
+        <td class="col-num">${sh > 0 ? `HK$${fmtHkdM(sl.hkd, 1)}` : "—"}</td>
+        <td class="col-num ipo-blast-metric-cell">${mainMetric}</td>
+        <td class="col-num ipo-blast-src-cell">${srcHtml}</td>
+      </tr>`;
+    }).join("");
+
+    const totalSharesDisp = isFree ? unlockedOffer : totalOffer;
+    const totalHkdDisp = isFree ? unlockedHkd : totalHkd;
+    const totalMetricDisp = isHkd ? `HK$${fmtHkdM(totalHkdDisp, 1)}` : "100.00%";
+
+    return `<div class="ipo-blast-track1">
+      <div class="ipo-blast-track-head">
+        <h4><span class="ipo-track-badge">轨一</span> 全球发售去向互斥瀑布 <small>${esc(denomCaption)}</small></h4>
+        ${exactOk ? `<span class="ipo-conserve-pill" title="5 切片严格互斥加总等于总获配发售股数（零重复计算）">✓ 100% 守恒 · 零重计</span>` : ""}
+      </div>
+      ${csLockedStub}
+      <div class="ipo-wf-bar" role="img" aria-label="全球发售五切片互斥比例瀑布条">${barSegs.join("")}</div>
+      <div class="ipo-blast-table-wrap">
+        <table class="ipo-blast-table">
+          <thead>
+            <tr>
+              <th scope="col">发售去向切片（互斥 · 悬停联动）</th>
+              <th scope="col" class="col-num">获配股数</th>
+              <th scope="col" class="col-num">折合 HK$M</th>
+              <th scope="col" class="col-num">${esc(colHeaderLabel)}</th>
+              <th scope="col" class="col-num">原件</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">${isFree ? "合计（首日无禁售发售新股）" : "合计（全球发售总获配）"}</th>
+              <td class="col-num"><strong>${fmtSharesCn(totalSharesDisp)}</strong></td>
+              <td class="col-num"><strong>HK$${fmtHkdM(totalHkdDisp, 1)}</strong></td>
+              <td class="col-num"><strong>${totalMetricDisp}</strong></td>
+              <td class="col-num">${allotUrl ? pageLink(allotUrl, deal.intl?.page || deal.hkpo?.page, "配发 ↗") : "—"}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>`;
+  }
+
+  function renderTrack2Concentration(deal) {
+    const conc = deal.concentration || {};
+    const intl = deal.intl || {};
+    const hkpo = deal.hkpo || {};
+    const bo = deal.blastOut || {};
+    const am = deal.aftermarket?.day1 || {};
+    const allotUrl = deal.allotmentUrl || "";
+
+    const t1 = conc.top1;
+    const t5 = conc.top5;
+    const t10 = conc.top10;
+    const t25 = conc.top25;
+    const hasConc = Boolean(t25 && num(t25.pctIntl) !== null);
+
+    let rulerHtml = "";
+    if (hasConc) {
+      const allocDenom = num(intl.allocatedTotalShares);
+      const hasOverAllocRatio = Boolean(allocDenom && allocDenom > 0 && num(t25?.shares) !== null);
+      const barPct = obj => {
+        if (!obj) return 0;
+        if (hasOverAllocRatio && num(obj.shares) !== null) {
+          return Math.max(0, Math.min(100, (num(obj.shares) / allocDenom) * 100));
+        }
+        return Math.max(0, Math.min(100, num(obj.pctIntl) || 0));
+      };
+      const isFiniOver100 = Boolean((num(intl.overAllocatedShares) || 0) > 0 && (num(t25?.pctIntl) || 0) > 100.01);
+      const p1 = barPct(t1);
+      const p5 = Math.max(p1, barPct(t5));
+      const p10 = Math.max(p5, barPct(t10));
+      const p25 = Math.max(p10, barPct(t25));
+      const rem = Math.max(0, 100 - p25);
+
+      const bands = [
+        { key: "top1", w: p1, color: "#1e3246", label: "Top 1", val: p1 },
+        { key: "top5", w: p5 - p1, color: "#2e5578", label: "Top 2–5", val: p5 },
+        { key: "top10", w: p10 - p5, color: "#4f7799", label: "Top 6–10", val: p10 },
+        { key: "top25", w: p25 - p10, color: "#7d9cb5", label: "Top 11–25", val: p25 },
+        { key: "tail", w: rem, color: "#0d7a5f", label: "26名以后", val: rem },
+      ];
+
+      const barHtml = bands.filter(b => b.w > 0.05).map(b =>
+        `<span class="ipo-conc-band" data-conc-tier="${b.key}" style="width:${b.w.toFixed(3)}%;background:${b.color}" title="${b.label}：${b.key === "tail" ? `占实际国配余量 ${b.val.toFixed(2)}%` : `累计占实际国配 ${b.val.toFixed(2)}%`}">${b.w >= 14 ? `<span>${b.key === "top1" ? `Top1 ${p1.toFixed(0)}%` : b.key === "tail" ? `余量 ${rem.toFixed(0)}%` : ""}</span>` : ""}</span>`
+      ).join("");
+
+      const tiers = [
+        { key: "top1", title: "前 1 大承配人", obj: t1, color: "#1e3246" },
+        { key: "top5", title: "前 5 大承配人", obj: t5, color: "#2e5578" },
+        { key: "top10", title: "前 10 大承配人", obj: t10, color: "#4f7799" },
+        { key: "top25", title: "前 25 大承配人", obj: t25, color: "#7d9cb5" },
+      ];
+      const cardsHtml = tiers.map(t => {
+        const piFini = num(t.obj?.pctIntl);
+        const piAlloc = hasOverAllocRatio && num(t.obj?.shares) !== null ? (num(t.obj.shares) / allocDenom) * 100 : piFini;
+        const po = num(t.obj?.pctOffer);
+        const sh = num(t.obj?.shares);
+        const finiNote = isFiniOver100 && piFini !== null ? `FINI含超配 ${piFini.toFixed(1)}% · ` : "";
+        return `<div class="ipo-conc-card" data-conc-tier="${t.key}" style="border-top-color:${t.color}">
+          <span class="ipo-conc-card-lbl">${t.title}</span>
+          <strong class="col-num">${piAlloc !== null ? `${piAlloc.toFixed(2)}%` : "—"} <small>${isFiniOver100 ? "占实际国配" : "占国配"}</small></strong>
+          <span class="ipo-conc-card-sub col-num" title="${esc(finiNote)}${po !== null ? `占总发售 ${po.toFixed(2)}%` : ""}${sh !== null ? ` · ${fmtInt(sh)} 股` : ""}">${esc(finiNote)}${po !== null ? `总发售 ${po.toFixed(1)}%` : ""}${sh !== null ? ` · ${fmtSharesCn(sh)}` : ""}</span>
+        </div>`;
+      }).join("");
+
+      rulerHtml = `<div class="ipo-conc-ruler-wrap">
+        <div class="ipo-conc-bar" role="img" aria-label="FINI 国际配售前 1/5/10/25 大承配人集中度标尺">${barHtml}</div>
+        <div class="ipo-conc-ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>${isFiniOver100 ? "100% 实际国配（含超配）" : "100% 国配"}</span></div>
+        <div class="ipo-conc-ladder-grid">${cardsHtml}</div>
+      </div>`;
+    } else {
+      rulerHtml = `<div class="ipo-conc-pending">本单 FINI 前 1 / 5 / 10 / 25 大承配人集中度表待配发公告明细核入（已基于公告披露完成发售去向与首日交投统计）。</div>`;
+    }
+
+    // 4 Crisp Debut Liquidity & Subscription Stat Cells
+    const placeesCount = num(intl.placeesCount);
+    const placeesSub = placeesCount !== null
+      ? (placeesCount > 25 ? `前 25 名以外 ${fmtInt(placeesCount - 25)} 户${num(conc.exTop25IntlPctIntl) !== null ? ` · 余量占国配 ${fmtPct(conc.exTop25IntlPctIntl, 1)}` : ""}` : "全部获配集中在 25 户以内")
+      : (num(intl.allocatedTotalShares) ? `国配总获配 ${fmtSharesCn(intl.allocatedTotalShares)}` : "见 FINI 配发结果公告");
+
+    const hkpoSubTxt = fmtMultiple(hkpo.subMultiple);
+    const intlSubTxt = fmtMultiple(intl.subMultiple);
+    const clawTxt = hkpo.clawbackTriggered === true
+      ? `已触发回拨 · 公开最终 ${fmtPct(hkpo.pctOfOffer, 1)}`
+      : hkpo.mechanism
+        ? `${hkpo.mechanism} · 公开最终 ${fmtPct(hkpo.pctOfOffer, 1)}`
+        : (num(hkpo.pctOfOffer) !== null ? `未触发回拨 · 公开最终 ${fmtPct(hkpo.pctOfOffer, 1)}` : "按招股书分配机制执行");
+
+    const tailHkd = num(bo.dispersedTailHkd);
+    const tailPctOffer = num(bo.dispersedTailPctOffer);
+    const tailPctFree = num(bo.dispersedTailPctFree);
+
+    const chg = num(am.changePct);
+    const floatTurn = num(am.floatTurnoverPct);
+    const tailTurn = num(am.dispersedTailTurnoverPct);
+    const turnoverHkd = num(am.turnoverHkd);
+    const chgCls = retToneClass(chg);
+
+    return `<div class="ipo-blast-track2">
+      <div class="ipo-blast-track-head">
+        <h4><span class="ipo-track-badge is-t2">轨二</span> FINI 国际配售集中度标尺与首日交投</h4>
+        <div class="ipo-micro-src-group">${conc.page ? pageLink(allotUrl, conc.page, `集中度 p.${Math.round(conc.page)} ↗`) : ""}${deal.float?.floatPage ? pageLink(allotUrl, deal.float.floatPage, `流通口径 p.${Math.round(deal.float.floatPage)} ↗`) : ""}</div>
+      </div>
+      ${rulerHtml}
+      <div class="ipo-debut-strip">
+        <div class="ipo-debut-cell">
+          <span class="ipo-debut-lbl">国配承配人总户数</span>
+          <strong class="col-num">${placeesCount !== null ? `${fmtInt(placeesCount)} 户` : "—"}</strong>
+          <small>${esc(placeesSub)}</small>
+        </div>
+        <div class="ipo-debut-cell">
+          <span class="ipo-debut-lbl">认购倍数（公开 / 国配）</span>
+          <strong class="col-num">${esc(hkpoSubTxt)} / ${esc(intlSubTxt)}</strong>
+          <small>${esc(clawTxt)}</small>
+        </div>
+        <div class="ipo-debut-cell is-accent-tail">
+          <span class="ipo-debut-lbl">首日离散可交易余量</span>
+          <strong class="col-num">${tailHkd !== null ? `HK$${fmtHkdM(tailHkd, 1)}` : "—"} <em class="ipo-debut-pct">${tailPctOffer !== null ? `${tailPctOffer.toFixed(1)}%` : ""}</em></strong>
+          <small>Top25外国配 + 公开发售${tailPctFree !== null ? ` · 占无禁售 ${tailPctFree.toFixed(1)}%` : ""}</small>
+        </div>
+        <div class="ipo-debut-cell">
+          <span class="ipo-debut-lbl">首日表现与自由流通换手</span>
+          <strong class="col-num"><span class="ipo-ret-inline ${chgCls}">${fmtPct(chg, 1, true)}</span> · 换手 ${floatTurn !== null ? `${floatTurn.toFixed(1)}%` : "—"}</strong>
+          <small>${turnoverHkd !== null ? `首日成交 HK$${fmtHkdM(turnoverHkd, 1)}` : "首日成交待核"}${tailTurn !== null ? ` · 离散余量换手 ${tailTurn.toFixed(1)}%` : ""}</small>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderDealBlastOutSection(roundId, ctx = {}) {
+    const deal = getDeal(roundId);
+    if (!deal || !deal.blastOut) return "";
+    uiState.lastDossierCtxByRound.set(roundId, ctx);
+
+    const denomMode = uiState.blastDenomByRound.get(roundId) || "offer";
+    const ring = buildBlastRingSvg(deal, ctx.capProfile);
+    const allotUrl = deal.allotmentUrl || "";
+    const pr = deal.pricing || {};
+    const overAlloc = num(pr.overAllocatedShares) || 0;
+    const totalShares = num(deal.blastOut.totalAllocatedOfferShares) || num(pr.totalAllocatedOfferShares) || 0;
+    const price = num(deal.blastOut.offerPriceHkd) || num(pr.offerPriceHkd);
+
+    const topSources = [
+      allotUrl ? pageLink(allotUrl, null, "配发结果全文 ↗") : "",
+      deal.concentration?.page ? pageLink(allotUrl, deal.concentration.page, `集中度 p.${Math.round(deal.concentration.page)} ↗`) : "",
+      deal.float?.floatPage ? pageLink(allotUrl, deal.float.floatPage, `自由流通 p.${Math.round(deal.float.floatPage)} ↗`) : "",
+    ].filter(Boolean).join(" ");
+
+    const subtitle = [
+      "港交所 FINI 配发结果口径",
+      totalShares > 0 ? `总获配 ${fmtSharesCn(totalShares)}${overAlloc > 0 ? `（含超配 ${fmtSharesCn(overAlloc)}）` : ""}` : "",
+      price !== null ? `发售价 HK$${fmtNum(price, 2)}` : "",
+    ].filter(Boolean).join(" · ");
+
+    return `<section class="deal-section ipo-micro-blast-section" id="placing-blastout" data-micro-round="${esc(roundId)}" aria-label="配售集中度与首日离散余量拆解">
+      <div class="ipo-micro-head">
+        <div class="ipo-micro-title-block">
+          <h3>配售集中度与首日离散余量</h3>
+          <p>${esc(subtitle)}</p>
+        </div>
+        <div class="ipo-micro-head-right">
+          <div class="segmented-inline ipo-denom-switch" role="group" aria-label="拆解口径切换">
+            <button type="button" data-blast-denom="offer" data-blast-round="${esc(roundId)}" aria-pressed="${denomMode === "offer"}">占全球发售 %</button>
+            <button type="button" data-blast-denom="free" data-blast-round="${esc(roundId)}" aria-pressed="${denomMode === "free"}">占首日无禁售流通 %</button>
+            <button type="button" data-blast-denom="hkdm" data-blast-round="${esc(roundId)}" aria-pressed="${denomMode === "hkdm"}">HK$ 百万</button>
+          </div>
+          ${topSources ? `<div class="ipo-micro-src-group">${topSources}</div>` : ""}
+        </div>
+      </div>
+      <div class="ipo-blast-stage">
+        <div class="ipo-blast-ring-col">
+          ${ring.svgHtml}
+          <div class="ipo-blast-mobile-arrow" aria-hidden="true">▼ 全球发售 100% 展开拆解</div>
+          ${ring.keyHtml}
+        </div>
+        <div class="ipo-blast-tracks-col">
+          ${renderTrack1Waterfall(deal, denomMode)}
+          ${renderTrack2Concentration(deal)}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // MODULE 1B: Deal-Level Investor Mandate Look-Through Spectrum Bar
+  // ══════════════════════════════════════════════════════════════════════════
+  function renderDealMandateSpectrumSection(roundId, ctx = {}) {
+    const deal = getDeal(roundId);
+    if (!deal || !deal.mandate) return "";
+    uiState.lastDossierCtxByRound.set(roundId, ctx);
+
+    const m = deal.mandate;
+    const csCount = num(m.csOnly?.count) || 0;
+    const allCount = num(m.csPlusDisclosedIntl?.count) || 0;
+    const hasExtraIntl = allCount > csCount;
+
+    const defaultScope = hasExtraIntl ? "csPlusDisclosedIntl" : "csOnly";
+    const scope = uiState.mandateScopeByRound.get(roundId) || defaultScope;
+    const granularity = uiState.mandateViewByRound.get(roundId) || "groups";
+    const activeGroupFilter = uiState.mandateGroupFilterByRound.get(roundId) || "";
+    const isExpanded = uiState.mandateExpandedByRound.has(roundId);
+
+    const bucket = scope === "csOnly" ? (m.csOnly || {}) : (m.csPlusDisclosedIntl || m.csOnly || {});
+    const totalHkd = num(bucket.totalHkd) || 0;
+    const totalUsd = num(bucket.totalUsd) || 0;
+    const allotUrl = deal.allotmentUrl || "";
+
+    // Zero disclosed investors (e.g. confirmed_zero cornerstone deals with no named intl placees)
+    if (!m.hasDisclosedMandate || totalHkd <= 0) {
+      const zeroMsg = m.cohortFlags?.confirmedZeroCs || deal.deductions?.cornerstoneStatus === "confirmed_zero"
+        ? "配发结果确认本单未引入基石投资者（100% 市场化分销），招股书及配发公告亦未单列具名国际配售穿透主体。"
+        : "本单公开文件未单列具名基石或国际配售穿透主体。";
+      return `<section class="deal-section ipo-mandate-section" id="mandate-spectrum" data-micro-round="${esc(roundId)}" aria-label="发行认购资金属性穿透光谱">
+        <div class="ipo-micro-head">
+          <div class="ipo-micro-title-block">
+            <h3>发行认购资金属性穿透光谱</h3>
+            <p>零基石 / 无具名穿透认购披露</p>
+          </div>
+          ${allotUrl ? `<div class="ipo-micro-src-group">${pageLink(allotUrl, null, "配发结果原件 ↗")}</div>` : ""}
+        </div>
+        <div class="ipo-mandate-empty">${esc(zeroMsg)}</div>
+      </section>`;
+    }
+
+    // Build 100% stacked bar (either 4 Mandate Groups or 9 Camps)
+    let barSegsHtml = "";
+    if (granularity === "camps") {
+      barSegsHtml = CAMP_ORDER.map(ck => {
+        const pct = num(bucket.byCampPct?.[ck]) || 0;
+        const hkd = num(bucket.byCampHkd?.[ck]) || 0;
+        if (pct <= 0.05) return "";
+        const cm = CAMP_META[ck];
+        return `<span class="ipo-mandate-seg" data-mandate-group="${cm.groupId}" style="width:${pct.toFixed(3)}%;background:${cm.color}" title="${esc(cm.label)}：${pct.toFixed(1)}%（HK$${fmtHkdM(hkd, 1)}）">${pct >= 11 ? `<span>${esc(cm.short)} ${pct.toFixed(0)}%</span>` : pct >= 6 ? `<span>${pct.toFixed(0)}%</span>` : ""}</span>`;
+      }).filter(Boolean).join("");
+    } else {
+      barSegsHtml = GROUP_ORDER.map(gid => {
+        const pct = num(bucket.byGroupPct?.[gid]) || 0;
+        const hkd = num(bucket.byGroupHkd?.[gid]) || 0;
+        if (pct <= 0.05) return "";
+        const gm = GROUP_META[gid];
+        const hatchCls = gid === "policy_conduit_spv" ? " is-hatched" : "";
+        return `<span class="ipo-mandate-seg${hatchCls}" data-mandate-group="${gid}" style="width:${pct.toFixed(3)}%;background:${gm.color}" title="${esc(gm.label)}：${pct.toFixed(1)}%（HK$${fmtHkdM(hkd, 1)}）">${pct >= 14 ? `<span>${esc(gm.shortLabel)} ${pct.toFixed(0)}%</span>` : pct >= 6.5 ? `<span>${pct.toFixed(0)}%</span>` : ""}</span>`;
+      }).filter(Boolean).join("");
+    }
+
+    // 4-Group Summary Cards (clickable to filter investor chips!)
+    const groupCardsHtml = GROUP_ORDER.map(gid => {
+      const gm = GROUP_META[gid];
+      const pct = num(bucket.byGroupPct?.[gid]) || 0;
+      const hkd = num(bucket.byGroupHkd?.[gid]) || 0;
+      const isActive = activeGroupFilter === gid;
+      const isZero = hkd <= 0;
+      let subDetail = "";
+      if (gid === "global_industrial" && hkd > 0) {
+        const loPePct = num(bucket.globalLongOnlyPePct) || 0;
+        const stratPct = num(bucket.strategicPct) || 0;
+        subDetail = `主权/长线/PE ${loPePct.toFixed(1)}% · 产业战投 ${stratPct.toFixed(1)}%`;
+      } else {
+        const presentCamps = gm.camps
+          .map(ck => ({ ck, p: num(bucket.byCampPct?.[ck]) || 0 }))
+          .filter(x => x.p >= 0.1)
+          .map(x => `${CAMP_META[x.ck].short} ${x.p.toFixed(0)}%`);
+        subDetail = presentCamps.length ? presentCamps.join(" · ") : "本单无获配";
+      }
+      return `<button type="button" class="ipo-mgroup-card${isActive ? " is-active" : ""}${isZero ? " is-zero" : ""}" data-mandate-filter-group="${gid}" data-mandate-round="${esc(roundId)}" aria-pressed="${isActive}" style="border-left-color:${gm.color}" title="点击按「${esc(gm.label)}」筛选下方获配机构名单">
+        <div class="ipo-mgroup-top">
+          <span class="ipo-mgroup-name">${esc(gm.label)}</span>
+          <strong class="col-num">${pct.toFixed(1)}%</strong>
+        </div>
+        <div class="ipo-mgroup-mid col-num">${hkd > 0 ? `HK$${fmtHkdM(hkd, 1)}` : "HK$0"}</div>
+        <small class="ipo-mgroup-sub">${esc(subDetail)}</small>
+      </button>`;
+    }).join("");
+
+    // Factual Structure Callout Pill (TRS / Non-Discretionary SMA / Single-Vehicle SPV)
+    const trsHkd = num(bucket.trsOrNonDiscHkd) || 0;
+    const trsPct = num(bucket.trsOrNonDiscPct) || 0;
+    const spvHkd = num(bucket.singleSpvHkd) || 0;
+    const spvPct = num(bucket.singleSpvPct) || 0;
+    const calloutParts = [];
+    if (trsHkd > 0) {
+      calloutParts.push(`其中 <strong>${trsPct.toFixed(1)}%</strong>（HK$${fmtHkdM(trsHkd, 1)}）披露为场外互换（TRS/OTC）或非酌情专户持有经济敞口`);
+    }
+    if (spvHkd > 0) {
+      calloutParts.push(`<strong>${spvPct.toFixed(1)}%</strong>（HK$${fmtHkdM(spvHkd, 1)}）为单一公司 / 自然人载体获配`);
+    }
+    const calloutHtml = calloutParts.length
+      ? `<div class="ipo-mandate-callout" role="note"><span class="ipo-callout-tag">结构披露</span><span>${calloutParts.join("；")}。</span></div>`
+      : "";
+
+    // Filterable Clickable Investor Chips jumping to /?view=cornerstones (aliased /?view=investors)
+    const rawInvestors = Array.isArray(m.investors) ? m.investors : [];
+    const scopedInvestors = scope === "csOnly"
+      ? rawInvestors.filter(inv => !inv.roleKind || inv.roleKind === "cornerstone")
+      : rawInvestors;
+    const filteredInvestors = activeGroupFilter
+      ? scopedInvestors.filter(inv => inv.group === activeGroupFilter)
+      : scopedInvestors;
+    const sortedInvestors = [...filteredInvestors].sort((a, b) => (num(b.hkd) || 0) - (num(a.hkd) || 0));
+
+    const LIMIT = 14;
+    const visibleInvestors = isExpanded ? sortedInvestors : sortedInvestors.slice(0, LIMIT);
+    const hiddenCount = Math.max(0, sortedInvestors.length - visibleInvestors.length);
+
+    const chipsHtml = visibleInvestors.map(inv => {
+      const cm = CAMP_META[inv.camp] || CAMP_META.opaque_spv;
+      const amtTxt = num(inv.usd) > 0 ? fmtUsdM(inv.usd) : (num(inv.hkd) > 0 ? fmtHkdCn(inv.hkd) : "");
+      const roleTag = inv.roleKind && inv.roleKind !== "cornerstone" ? `<em class="ipo-inv-role">国配</em>` : "";
+      const trsTag = inv.isTrsOrNonDisc ? `<em class="ipo-inv-trs" title="${esc(inv.trsNote || "披露涉及场外互换或非酌情专户安排")}">TRS/专户</em>` : "";
+      const inner = `<i class="ipo-inv-dot" style="background:${cm.color}"></i><span class="ipo-inv-name">${esc(inv.name || inv.label || "披露主体")}</span><span class="ipo-inv-camp">${esc(cm.short)}</span>${roleTag}${trsTag}${amtTxt ? `<strong class="ipo-inv-amt col-num">${esc(amtTxt)}</strong>` : ""}`;
+      if (inv.csId) {
+        return `<button type="button" class="ipo-inv-chip" data-open-cornerstone="${esc(inv.csId)}" title="点击跳转查看「${esc(inv.name)}」跨项目投资人画像">${inner}<span class="ipo-inv-arrow" aria-hidden="true">→</span></button>`;
+      }
+      return `<span class="ipo-inv-chip is-static">${inner}</span>`;
+    }).join("");
+
+    const filterNoteHtml = activeGroupFilter
+      ? `<span class="ipo-inv-filter-note">当前仅显示：<strong>${esc(GROUP_META[activeGroupFilter]?.label || activeGroupFilter)}</strong> (${sortedInvestors.length} 笔) <button type="button" class="ipo-inv-clear-btn" data-mandate-filter-group="" data-mandate-round="${esc(roundId)}">显示全部 ×</button></span>`
+      : `<span class="ipo-inv-filter-note">共 ${sortedInvestors.length} 笔已穿透获配 · 点击机构直达「基石画像」档案</span>`;
+
+    const expandBtnHtml = sortedInvestors.length > LIMIT
+      ? `<button type="button" class="ipo-inv-expand-btn" data-mandate-expand="${esc(roundId)}">${isExpanded ? "收起机构名单 ▴" : `展开其余 ${hiddenCount} 笔机构 ▾`}</button>`
+      : "";
+
+    return `<section class="deal-section ipo-mandate-section" id="mandate-spectrum" data-micro-round="${esc(roundId)}" aria-label="发行认购资金属性穿透光谱">
+      <div class="ipo-micro-head">
+        <div class="ipo-micro-title-block">
+          <h3>发行认购资金属性穿透光谱</h3>
+          <p>已穿透 ${bucket.count || scopedInvestors.length} 笔 · 合计 HK$${fmtHkdM(totalHkd, 1)}（${fmtUsdM(totalUsd)}）${!hasExtraIntl ? " · 本单无额外具名国配" : ""}</p>
+        </div>
+        <div class="ipo-micro-head-right">
+          <div class="segmented-inline" role="group" aria-label="穿透口径">
+            <button type="button" data-mandate-scope="csOnly" data-mandate-round="${esc(roundId)}" aria-pressed="${scope === "csOnly"}">仅基石 (${csCount})</button>
+            <button type="button" data-mandate-scope="csPlusDisclosedIntl" data-mandate-round="${esc(roundId)}" aria-pressed="${scope === "csPlusDisclosedIntl"}">基石 + 已披露国配 (${allCount})</button>
+          </div>
+          <div class="segmented-inline" role="group" aria-label="光谱颗粒度">
+            <button type="button" data-mandate-view="groups" data-mandate-round="${esc(roundId)}" aria-pressed="${granularity === "groups"}">四组视图</button>
+            <button type="button" data-mandate-view="camps" data-mandate-round="${esc(roundId)}" aria-pressed="${granularity === "camps"}">九大阵营</button>
+          </div>
+        </div>
+      </div>
+      <div class="ipo-mandate-bar" role="img" aria-label="认购资金属性 100% 堆叠光谱条">${barSegsHtml}</div>
+      <div class="ipo-mgroup-grid">${groupCardsHtml}</div>
+      ${calloutHtml}
+      <div class="ipo-inv-list-head">${filterNoteHtml}</div>
+      <div class="ipo-inv-chips">${chipsHtml || '<span class="ipo-micro-dash">该组别在本单无获配记录</span>'}</div>
+      ${expandBtnHtml}
+    </section>`;
+  }
+
+  function renderDossierNavAnchors(roundId) {
+    const deal = getDeal(roundId);
+    if (!deal) return "";
+    const parts = [];
+    if (deal.blastOut) parts.push('<a href="#placing-blastout">配售集中与离散余量</a>');
+    if (deal.mandate) parts.push('<a href="#mandate-spectrum">认购资金穿透</a>');
+    return parts.join("");
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // MODULE 2: Fees View (#feeScaleCurvePanel) — 2D Quadrant (B) + Cohort Stats (D)
+  // ══════════════════════════════════════════════════════════════════════════
+  function getFeePanelMode() {
+    return uiState.feePanelMode;
+  }
+
+  function setFeePanelMode(mode) {
+    uiState.feePanelMode = mode === "quadrant" ? "quadrant" : "curve";
+  }
+
+  function buildFeeModeBarHtml(activeMode) {
+    const st = typeof state !== "undefined" && state ? state : (typeof globalThis !== "undefined" && globalThis.state ? globalThis.state : {});
+    const sortKey = st.feeSort || "";
+    const sortDir = st.feeSortDir || "desc";
+    const arrow = k => sortKey === k ? (sortDir === "asc" ? " ↑" : " ↓") : " ↓";
+    return `<div class="fee-panel-mode-bar" role="toolbar" aria-label="新股分析面板视角切换">
+      <div class="segmented-inline fee-panel-mode-tabs" role="tablist" aria-label="分析模式">
+        <button type="button" role="tab" data-fee-panel-mode="curve" aria-selected="${activeMode === "curve"}" aria-pressed="${activeMode === "curve"}">承销费率曲线</button>
+        <button type="button" role="tab" data-fee-panel-mode="quadrant" aria-selected="${activeMode === "quadrant"}" aria-pressed="${activeMode === "quadrant"}">配售分散度 × 投资者结构分布</button>
+      </div>
+      <div class="fee-panel-quick-sorts">
+        <span class="fee-panel-qs-lbl">下方列表排序：</span>
+        <button type="button" class="fee-micro-sort-pill${sortKey === "dispersedTail" ? " is-active" : ""}" data-fee-sort="dispersedTail" title="按首日离散可交易余量（HK$M）升/降序排列">离散流通余量${arrow("dispersedTail")}</button>
+        <button type="button" class="fee-micro-sort-pill${sortKey === "globalMandate" ? " is-active" : ""}" data-fee-sort="globalMandate" title="按国际长线与产业战投占已披露资金比例升/降序排列">国际长线与产业占比${arrow("globalMandate")}</button>
+      </div>
+    </div>`;
+  }
+
+  function injectFeePanelModeSwitcher(panel) {
+    if (!panel || !hasData()) return;
+    if (panel.querySelector?.(".fee-panel-mode-bar")) return;
+    const summary = panel.querySelector?.("summary");
+    if (!summary || typeof document === "undefined" || typeof document.createElement !== "function") return;
+    const wrap = document.createElement("div");
+    wrap.innerHTML = buildFeeModeBarHtml("curve");
+    const bar = wrap.firstElementChild;
+    if (bar && summary.parentNode) {
+      summary.parentNode.insertBefore(bar, summary.nextSibling);
+    }
+  }
+
+  function dealMatchesCohort(deal, cohortKey) {
+    if (!cohortKey || !deal) return true;
+    const flags = deal.mandate?.cohortFlags || {};
+    const top25 = num(deal.concentration?.top25?.pctIntl);
+    const tailPct = num(deal.blastOut?.dispersedTailPctOffer);
+    switch (cohortKey) {
+      case "global_industrial_ge30": return Boolean(flags.globalIndustrialGe30);
+      case "domestic_inst_ge20": return Boolean(flags.domesticInstGe20);
+      case "hedge_participated": return Boolean(flags.hedgeLed);
+      case "policy_conduit_ge50": return Boolean(flags.policyConduitGe50);
+      case "confirmed_zero_cs": return Boolean(flags.confirmedZeroCs || deal.deductions?.cornerstoneStatus === "confirmed_zero");
+      case "top25_gt95": return top25 !== null && top25 > 95;
+      case "top25_85_95": return top25 !== null && top25 >= 85 && top25 <= 95;
+      case "top25_lt85": return top25 !== null && top25 < 85;
+      case "tail_lt15": return tailPct !== null && tailPct < 15;
+      case "tail_15_35": return tailPct !== null && tailPct >= 15 && tailPct <= 35;
+      case "tail_gt35": return tailPct !== null && tailPct > 35;
+      default: return true;
+    }
+  }
+
+  function renderCohortTableRows(items, activeCohortKey) {
+    if (!Array.isArray(items) || !items.length) {
+      return `<tr><td colspan="5" class="ipo-cohort-empty">暂无样本</td></tr>`;
+    }
+    return items.map(c => {
+      const cnt = num(c.dealCount) || 0;
+      const isAct = activeCohortKey === c.key;
+      const isZero = cnt === 0;
+      const dRet = num(c.debutMedianRetPct);
+      const dTurn = num(c.debutMedianFloatTurnoverPct);
+      const lCnt = num(c.lockup6mCount) || 0;
+      const lRet = num(c.lockup6mMedianRetPct);
+      const lBrk = num(c.lockup6mBreakIssueRatePct);
+      const cleanLabel = resolveCohortLabel(c);
+      const cleanRule = String(c.ruleDesc || "");
+
+      const lockupCell = lCnt > 0
+        ? `<span class="ipo-ret-inline ${retToneClass(lRet)}">${fmtPct(lRet, 1, true)}</span><small class="ipo-cohort-sub">破发 ${fmtPct(lBrk, 0)} (n=${lCnt})</small>`
+        : `<span class="ipo-micro-dash">—</span><small class="ipo-cohort-sub">${cnt > 0 ? "未满6M" : "—"}</small>`;
+
+      return `<tr class="ipo-cohort-row${isAct ? " is-active" : ""}${isZero ? " is-zero" : ""}" data-quad-cohort="${esc(c.key)}" tabindex="${isZero ? "-1" : "0"}" role="button" aria-pressed="${isAct}" title="${esc(cleanRule)}（点击在左侧散点图高亮对应项目）">
+        <th scope="row"><strong>${esc(cleanLabel)}</strong><small>${esc(cleanRule)}</small></th>
+        <td class="col-num"><strong>${cnt}</strong></td>
+        <td class="col-num"><span class="ipo-ret-inline ${retToneClass(dRet)}">${fmtPct(dRet, 1, true)}</span></td>
+        <td class="col-num">${dTurn !== null ? `${dTurn.toFixed(1)}%` : "—"}</td>
+        <td class="col-num">${lockupCell}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderFeeQuadrantPanel(panel, all, activeRows, ctx = {}) {
+    if (!panel || !hasData()) return false;
+    if (uiState.feePanelMode !== "quadrant") return false;
+
+    uiState.lastFeePanelCtx = { panel, all, activeRows, ctx };
+    const data = getMicroData();
+    const dealsMap = data.deals || {};
+    const listed = (all || []).filter(r => r.route === "listed_offering");
+    const matchedIds = new Set((activeRows || listed).map(r => r.id));
+    const hasActiveFilter = Boolean(ctx.hasActiveFilter);
+
+    const xMode = uiState.quadX;
+    const yMode = uiState.quadY;
+    const includeZero = uiState.quadIncludeZeroCs;
+    const hlPillar = uiState.quadHighlightPillar;
+    const hlCohort = uiState.quadHighlightCohort;
+
+    const { W, H, padL, padR, padT, padB } = QUAD_STAGE;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    // Count zero-cs deals for toggle label
+    let zeroCsTotal = 0;
+    const rawPts = [];
+    for (const r of listed) {
+      const deal = dealsMap[r.id];
+      if (!deal) continue;
+      const isZeroCs = Boolean(deal.mandate?.cohortFlags?.confirmedZeroCs || deal.deductions?.cornerstoneStatus === "confirmed_zero");
+      if (isZeroCs) zeroCsTotal += 1;
+      if (isZeroCs && !includeZero) continue;
+
+      const bo = deal.blastOut || {};
+      const mBucket = deal.mandate?.csPlusDisclosedIntl || deal.mandate?.csOnly || {};
+      const grossHkd = num(deal.pricing?.totalAllocatedGrossHkd) || num(deal.pricing?.initialGrossHkd) || num(r.offered?.gross?.value) || 1e8;
+
+      let xVal = null;
+      if (xMode === "dispersedPct") xVal = num(bo.dispersedTailPctOffer);
+      else if (xMode === "dispersedYi") xVal = num(bo.dispersedTailHkd) !== null ? num(bo.dispersedTailHkd) / 1e8 : null;
+      else if (xMode === "exTop25Pct") {
+        const exT25 = num(deal.concentration?.exTop25IntlPctIntl);
+        const t25 = num(deal.concentration?.top25?.pctIntl);
+        xVal = exT25 !== null ? Math.max(0, Math.min(100, exT25)) : (t25 !== null ? Math.max(0, 100 - t25) : null);
+      }
+
+      let yVal = null;
+      if (yMode === "globalPct") yVal = isZeroCs && !deal.mandate?.hasDisclosedMandate ? 0 : (num(mBucket.byGroupPct?.global_industrial) ?? 0);
+      else yVal = isZeroCs && !deal.mandate?.hasDisclosedMandate ? 0 : (num(mBucket.byGroupPct?.policy_conduit_spv) ?? 0);
+
+      if (xVal === null || yVal === null) continue;
+      const pillarId = deal.primaryPillarId || "tmt_semi_hw";
+      const pillar = PILLAR_META[pillarId] || { id: pillarId, label: "其他", short: "其他", color: "#64748b" };
+      const radius = Math.max(4.4, Math.min(16.5, 3.3 + Math.sqrt(Math.max(0.2, grossHkd / 1e8)) * 1.12));
+
+      rawPts.push({
+        id: r.id,
+        row: r,
+        deal,
+        xVal,
+        yVal,
+        grossHkd,
+        radius,
+        pillarId,
+        pillar,
+        isZeroCs,
+        matchedFilter: matchedIds.has(r.id),
+        matchedSpotlight: (!hlPillar || pillarId === hlPillar) && (!hlCohort || dealMatchesCohort(deal, hlCohort)),
+      });
+    }
+
+    // Scales
+    let xToPx, xTicks, xRefVal, xAxisTitle;
+    if (xMode === "dispersedYi") {
+      const minLog = Math.log10(0.15);
+      const maxLog = Math.log10(180);
+      xToPx = v => padL + ((Math.min(maxLog, Math.max(minLog, Math.log10(Math.max(0.15, v)))) - minLog) / (maxLog - minLog)) * plotW;
+      xTicks = [[0.2, "0.2亿"], [0.5, "0.5亿"], [1, "1亿"], [3, "3亿"], [10, "10亿"], [30, "30亿"], [100, "100亿"]];
+      xRefVal = 3;
+      xAxisTitle = "首日离散可交易余量（HK$ 亿 · 对数轴）→";
+    } else if (xMode === "exTop25Pct") {
+      const xMax = Math.max(40, Math.min(100, Math.ceil(Math.max(30, ...rawPts.map(p => p.xVal)) / 10) * 10));
+      xToPx = v => padL + (Math.min(xMax, Math.max(0, v)) / xMax) * plotW;
+      const step = xMax <= 50 ? 10 : 20;
+      xTicks = [];
+      for (let t = 0; t <= xMax; t += step) xTicks.push([t, `${t}%`]);
+      xRefVal = 15;
+      xAxisTitle = "国配 Top 25 以外离散占比（100% − Top 25 占比）→";
+    } else {
+      xToPx = v => padL + (Math.min(100, Math.max(0, v)) / 100) * plotW;
+      xTicks = [[0, "0%"], [20, "20%"], [40, "40%"], [60, "60%"], [80, "80%"], [100, "100%"]];
+      xRefVal = 25;
+      xAxisTitle = "首日离散可交易余量占全球发售 %（Top 25 外国配 + 香港公开发售）→";
+    }
+
+    const yToPx = v => padT + (1 - Math.min(100, Math.max(0, v)) / 100) * plotH;
+    const yTicks = [0, 25, 50, 75, 100];
+    const yRefVal = yMode === "globalPct" ? 30 : 50;
+    const yAxisTitle = yMode === "globalPct"
+      ? "国际长线与产业战投占比 %"
+      : "国资平台·场外专户·单一载体占比 %";
+
+    // Compute coordinates & sort largest radius first so smaller bubbles stay selectable on top
+    const pts = rawPts
+      .map(p => ({ ...p, cx: xToPx(p.xVal), cy: yToPx(p.yVal) }))
+      .sort((a, b) => b.radius - a.radius);
+    uiState.lastQuadPts = pts;
+
+    const anySpotlight = Boolean(hasActiveFilter || hlPillar || hlCohort);
+    const isLit = p => (!hasActiveFilter || p.matchedFilter) && p.matchedSpotlight;
+    const litPts = pts.filter(isLit);
+    const dimPts = anySpotlight ? pts.filter(p => !isLit(p)) : [];
+
+    // Grid & Quadrant Reference Lines
+    const gridSvg = yTicks.map(t =>
+      `<line class="fee-curve-grid" x1="${padL}" x2="${W - padR}" y1="${yToPx(t).toFixed(1)}" y2="${yToPx(t).toFixed(1)}" /><text class="fee-curve-axis-label" x="${padL - 7}" y="${(yToPx(t) + 3.5).toFixed(1)}" text-anchor="end">${t}%</text>`
+    ).join("") + xTicks.map(([v, lbl]) =>
+      `<line class="fee-curve-grid is-x" x1="${xToPx(v).toFixed(1)}" x2="${xToPx(v).toFixed(1)}" y1="${padT}" y2="${H - padB}" /><text class="fee-curve-axis-label" x="${xToPx(v).toFixed(1)}" y="${H - 18}" text-anchor="middle">${lbl}</text>`
+    ).join("");
+
+    const refX = xToPx(xRefVal);
+    const refY = yToPx(yRefVal);
+    const refLinesSvg = `<g class="ipo-quad-refs" pointer-events="none">
+      <line x1="${refX.toFixed(1)}" x2="${refX.toFixed(1)}" y1="${padT}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"></line>
+      <line x1="${padL}" x2="${W - padR}" y1="${refY.toFixed(1)}" y2="${refY.toFixed(1)}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"></line>
+    </g>`;
+
+    const qLabels = yMode === "globalPct"
+      ? {
+          tl: "高集中 · 国际长线与战投 ≥30%",
+          tr: "高分散 · 国际长线与战投 ≥30%",
+          bl: "高集中 · 国际长线与战投 <30%",
+          br: "高分散 · 国际长线与战投 <30%",
+        }
+      : {
+          tl: "高集中 · 国资/专户/SPV ≥50%",
+          tr: "高分散 · 国资/专户/SPV ≥50%",
+          bl: "高集中 · 国资/专户/SPV <50%",
+          br: "高分散 · 国资/专户/SPV <50%",
+        };
+
+    const cornerLabelsSvg = `<g class="ipo-quad-corner-labels" pointer-events="none">
+      <text x="${padL + 6}" y="${padT + 12}" text-anchor="start">${qLabels.tl}</text>
+      <text x="${W - padR - 6}" y="${padT + 12}" text-anchor="end">${qLabels.tr}</text>
+      <text x="${padL + 6}" y="${H - padB - 6}" text-anchor="start">${qLabels.bl}</text>
+      <text x="${W - padR - 6}" y="${H - padB - 6}" text-anchor="end">${qLabels.br}</text>
+      <text class="ipo-quad-axis-title" x="${(padL + W - padR) / 2}" y="${H - 3}" text-anchor="middle">${esc(xAxisTitle)}</text>
+      <text class="ipo-quad-axis-title" x="${padL + 4}" y="12" text-anchor="start">${esc(yAxisTitle)}</text>
+    </g>`;
+
+    const renderBubble = (p, dimmed) => {
+      const cx = p.cx.toFixed(1), cy = p.cy.toFixed(1), r = p.radius.toFixed(1);
+      const aria = `${p.deal.issuer} (${p.deal.code}.HK) · ${p.pillar.short} · X=${p.xVal.toFixed(1)} · Y=${p.yVal.toFixed(1)}%`;
+      const cls = `ipo-quad-dot${dimmed ? " is-dimmed" : anySpotlight ? " is-highlighted" : ""}${p.isZeroCs ? " is-zero-cs" : ""}`;
+      const fill = p.isZeroCs ? "#ffffff" : p.pillar.color;
+      const stroke = p.isZeroCs ? p.pillar.color : (anySpotlight && !dimmed ? "#0f172a" : "#ffffff");
+      const sw = p.isZeroCs ? 2 : (anySpotlight && !dimmed ? 1.5 : 1.1);
+      return `<circle class="${cls}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" data-quad-dot-round="${esc(p.id)}" tabindex="${dimmed ? "-1" : "0"}" role="button" aria-label="${esc(aria)}"></circle>`;
+    };
+
+    const dotsSvg = `<g class="ipo-quad-dots-dim">${dimPts.map(p => renderBubble(p, true)).join("")}</g>`
+      + `<g class="ipo-quad-dots-lit">${litPts.map(p => renderBubble(p, false)).join("")}</g>`;
+
+    // 9-Pillar Interactive Legend Strip
+    const pillarCounts = new Map();
+    for (const p of pts) pillarCounts.set(p.pillarId, (pillarCounts.get(p.pillarId) || 0) + 1);
+    const pillarLegendHtml = Object.values(PILLAR_META).map(pm => {
+      const cnt = pillarCounts.get(pm.id) || 0;
+      if (!cnt) return "";
+      const isAct = hlPillar === pm.id;
+      return `<button type="button" class="ipo-quad-pillar-chip${isAct ? " is-active" : ""}" data-quad-pillar="${esc(pm.id)}" aria-pressed="${isAct}"><i style="background:${pm.color}"></i><span>${esc(pm.short)}</span><em>${cnt}</em></button>`;
+    }).filter(Boolean).join("");
+
+    const activeSpotlightBar = (hlPillar || hlCohort)
+      ? `<div class="ipo-quad-spotlight-bar">
+          <span>当前图内聚焦：<strong>${hlPillar ? esc(PILLAR_META[hlPillar]?.label || hlPillar) : ""}${hlPillar && hlCohort ? " + " : ""}${hlCohort ? esc(findCohortLabel(data.aftermarketCohortStats, hlCohort)) : ""}</strong>（点亮 ${litPts.length} / ${pts.length} 宗）</span>
+          <button type="button" class="ipo-inv-clear-btn" data-quad-clear-spotlight>清除聚焦 ×</button>
+        </div>`
+      : "";
+
+    // Right Column: Idea D Empirical Aftermarket Validation
+    const cohortStats = data.aftermarketCohortStats || {};
+    const mandateRowsHtml = renderCohortTableRows(cohortStats.byMandateCohort || [], hlCohort);
+    const secTab = uiState.cohortSecondaryTab === "dispersedTail" ? "dispersedTail" : "concentration";
+    const secList = secTab === "dispersedTail"
+      ? (cohortStats.byDispersedTailCohort || [])
+      : (cohortStats.byConcentrationCohort || []);
+    const secRowsHtml = renderCohortTableRows(secList, hlCohort);
+
+    const summaryMeta = anySpotlight
+      ? `点亮 ${litPts.length} / ${pts.length} 宗（共 ${listed.length} 宗已定价新股）· 点击气泡直达新股档案`
+      : `实证覆盖 ${pts.length} / ${listed.length} 宗已定价新股 · 气泡面积 ∝ 募资规模 · 点击直达档案`;
+
+    panel.hidden = false;
+    panel.open = ctx.isOpen !== undefined ? Boolean(ctx.isOpen) : true;
+    panel.classList.toggle("is-filtered", anySpotlight);
+    panel.innerHTML = `<summary><span>2026 新股配售分散度 × 投资者结构分布与后验实证</span><small class="col-num">${esc(summaryMeta)}</small></summary>
+      ${buildFeeModeBarHtml("quadrant")}
+      <div class="fee-quad-body">
+        <div class="fee-quad-chart-col">
+          <div class="ipo-quad-controls">
+            <div class="ipo-quad-axis-grp">
+              <span class="ipo-quad-ctrl-lbl">横轴 X</span>
+              <div class="segmented-inline" role="group" aria-label="横轴指标">
+                <button type="button" data-quad-x="dispersedPct" aria-pressed="${xMode === "dispersedPct"}">离散余量 %</button>
+                <button type="button" data-quad-x="dispersedYi" aria-pressed="${xMode === "dispersedYi"}">离散余量 HK$亿</button>
+                <button type="button" data-quad-x="exTop25Pct" aria-pressed="${xMode === "exTop25Pct"}">国配Top25外 %</button>
+              </div>
+            </div>
+            <div class="ipo-quad-axis-grp">
+              <span class="ipo-quad-ctrl-lbl">纵轴 Y</span>
+              <div class="segmented-inline" role="group" aria-label="纵轴指标">
+                <button type="button" data-quad-y="globalPct" aria-pressed="${yMode === "globalPct"}">国际长线与产业 %</button>
+                <button type="button" data-quad-y="policyPct" aria-pressed="${yMode === "policyPct"}">国资·专户·SPV %</button>
+              </div>
+            </div>
+            <button type="button" class="ipo-quad-zero-toggle${includeZero ? " is-active" : ""}" data-quad-toggle-zero aria-pressed="${includeZero}" title="空心圆表示零基石项目">含零基石 (${zeroCsTotal})</button>
+          </div>
+          ${activeSpotlightBar}
+          <div class="fee-quad-chart-wrap" id="feeQuadChartWrap">
+            ${pts.length ? `<svg class="fee-quad-svg" id="feeQuadSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 港股新股配售分散度与投资者结构二维分布图">${gridSvg}${refLinesSvg}${cornerLabelsSvg}${dotsSvg}</svg>` : `<div class="ipo-quad-empty">当前横轴指标（${xMode === "exTop25Pct" ? "FINI 国配 Top 25 占比" : "离散余量"}）待 FINI 集中度表合并后显示，可先切换至「离散余量 %」查看全量 124 宗。</div>`}
+            <div class="fee-dot-popover ipo-quad-popover" id="feeQuadPopover" role="tooltip" hidden></div>
+          </div>
+          <div class="ipo-quad-legend-bar">
+            <div class="ipo-quad-pillars" aria-label="按九大行业板块着色（点击聚焦）">${pillarLegendHtml}</div>
+            <div class="ipo-quad-size-key" aria-hidden="true">
+              <span><i class="is-hollow"></i>零基石</span>
+              <span>气泡半径 ∝ √募资额</span>
+            </div>
+          </div>
+        </div>
+        <div class="fee-quad-cohort-col">
+          <div class="ipo-cohort-block">
+            <div class="ipo-cohort-head">
+              <h4>按认购资金属性分组 · 后验实证</h4>
+              <span>点击行联动左侧散点</span>
+            </div>
+            <table class="ipo-cohort-table">
+              <thead>
+                <tr>
+                  <th scope="col">分组口径</th>
+                  <th scope="col" class="col-num">宗数</th>
+                  <th scope="col" class="col-num">首日中位</th>
+                  <th scope="col" class="col-num">首日换手</th>
+                  <th scope="col" class="col-num">6M解禁 / 破发</th>
+                </tr>
+              </thead>
+              <tbody>${mandateRowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="ipo-cohort-block">
+            <div class="ipo-cohort-head">
+              <h4>按配售集中度分组 · 后验实证</h4>
+              <div class="segmented-inline ipo-cohort-mini-tabs" role="group" aria-label="集中度分组切换">
+                <button type="button" data-quad-sec-tab="concentration" aria-pressed="${secTab === "concentration"}">国配 Top 25</button>
+                <button type="button" data-quad-sec-tab="dispersedTail" aria-pressed="${secTab === "dispersedTail"}">首日离散余量</button>
+              </div>
+            </div>
+            <table class="ipo-cohort-table">
+              <thead>
+                <tr>
+                  <th scope="col">分组口径</th>
+                  <th scope="col" class="col-num">宗数</th>
+                  <th scope="col" class="col-num">首日中位</th>
+                  <th scope="col" class="col-num">首日换手</th>
+                  <th scope="col" class="col-num">6M解禁 / 破发</th>
+                </tr>
+              </thead>
+              <tbody>${secRowsHtml}</tbody>
+            </table>
+          </div>
+          <p class="ipo-cohort-foot">口径：中位数基于公开挂牌行情与 FINI 配发结果统计；首日换手率 = 首日成交股数 ÷ 首日无禁售流通股；6M 解禁仅纳入已满禁售期样本（标示 n）。全部统计均属客观披露汇总。</p>
+        </div>
+      </div>`;
+    return true;
+  }
+
+  function findCohortLabel(stats, key) {
+    if (!key) return "";
+    if (COHORT_CLEAN_LABELS[key]) return COHORT_CLEAN_LABELS[key];
+    if (!stats) return key;
+    for (const list of [stats.byMandateCohort, stats.byConcentrationCohort, stats.byDispersedTailCohort]) {
+      const hit = (list || []).find(x => x.key === key);
+      if (hit) return hit.label;
+    }
+    return key;
+  }
+
+  function showQuadPopover(dotEl, pinned = false) {
+    if (typeof document === "undefined") return;
+    const pop = document.getElementById("feeQuadPopover");
+    const wrap = document.getElementById("feeQuadChartWrap");
+    const svg = document.getElementById("feeQuadSvg");
+    if (!pop || !wrap || !svg || !dotEl) return;
+
+    const roundId = dotEl.dataset?.quadDotRound || dotEl.getAttribute?.("data-quad-dot-round");
+    const pt = uiState.lastQuadPts.find(p => p.id === roundId);
+    if (!pt) return;
+
+    const d = pt.deal;
+    const bo = d.blastOut || {};
+    const conc = d.concentration || {};
+    const mBucket = d.mandate?.csPlusDisclosedIntl || d.mandate?.csOnly || {};
+    const am1 = d.aftermarket?.day1 || {};
+    const am6 = d.aftermarket?.lockup6m || {};
+    const top25Pct = num(conc.top25?.pctIntl);
+
+    // Mini 4-group mandate bar inside tooltip
+    const miniBar = d.mandate?.hasDisclosedMandate
+      ? `<div class="ipo-qpop-mbar">${GROUP_ORDER.map(gid => {
+          const pct = num(mBucket.byGroupPct?.[gid]) || 0;
+          return pct > 0.2 ? `<i style="width:${pct.toFixed(1)}%;background:${GROUP_META[gid].color}"></i>` : "";
+        }).join("")}</div>
+        <div class="ipo-qpop-mlegend">长线/战投 ${fmtPct(mBucket.byGroupPct?.global_industrial, 0)} · 公募险资 ${fmtPct(mBucket.byGroupPct?.domestic_inst, 0)} · 对冲 ${fmtPct(mBucket.byGroupPct?.hedge_trading, 0)} · 国资/专户/SPV ${fmtPct(mBucket.byGroupPct?.policy_conduit_spv, 0)}</div>`
+      : `<div class="ipo-qpop-mlegend">配发结果确认零基石（100% 市场化分销）</div>`;
+
+    const lock6Txt = am6.status === "unlocked" && num(am6.returnPct) !== null
+      ? `<span class="ipo-ret-inline ${retToneClass(am6.returnPct)}">${fmtPct(am6.returnPct, 1, true)}</span>`
+      : (am6.status === "locked" ? "禁售中" : "—");
+
+    pop.classList.toggle("is-pinned", Boolean(pinned));
+    pop.dataset.pinnedRound = pinned ? d.roundId : "";
+    pop.innerHTML = `<div class="fdp-head">
+        <div><strong>${esc(d.issuer)}</strong> <span class="mono-code">${esc(d.code)}.HK</span></div>
+        <span class="fdp-badge" style="border-left:3px solid ${pt.pillar.color};padding-left:6px">${esc(pt.pillar.short)} · ${esc(d.listingDate || "")}</span>
+      </div>
+      <dl class="fdp-grid">
+        <div><dt>发行规模</dt><dd class="col-num">${fmtHkdCn(pt.grossHkd)}</dd></div>
+        <div><dt>首日离散余量</dt><dd class="col-num"><strong>HK$${fmtHkdM(bo.dispersedTailHkd, 1)}</strong> <em>(${fmtPct(bo.dispersedTailPctOffer, 1)})</em></dd></div>
+        <div><dt>国配 Top 25 / 户数</dt><dd class="col-num">${top25Pct !== null ? `${top25Pct.toFixed(1)}%` : "—"}${num(d.intl?.placeesCount) !== null ? ` · ${fmtInt(d.intl.placeesCount)}户` : ""}</dd></div>
+        <div><dt>首日涨跌 / 换手</dt><dd class="col-num"><span class="ipo-ret-inline ${retToneClass(am1.changePct)}">${fmtPct(am1.changePct, 1, true)}</span> · ${num(am1.floatTurnoverPct) !== null ? `${am1.floatTurnoverPct.toFixed(1)}%` : "—"}</dd></div>
+      </dl>
+      ${miniBar}
+      <div class="ipo-qpop-subrow"><span>6M 解禁累计回报：${lock6Txt}</span></div>
+      ${pinned ? `<button type="button" class="fdp-open-btn" data-round-id="${esc(d.roundId)}">查看新股完整档案 →</button>` : `<div class="fdp-foot">点击气泡直达新股完整档案 →</div>`}`;
+    pop.hidden = false;
+
+    const wrapRect = wrap.getBoundingClientRect?.();
+    const svgRect = svg.getBoundingClientRect?.();
+    if (wrapRect && svgRect && svgRect.width > 0 && svgRect.height > 0) {
+      const pxX = (svgRect.left - wrapRect.left) + (pt.cx / QUAD_STAGE.W) * svgRect.width;
+      const pxY = (svgRect.top - wrapRect.top) + (pt.cy / QUAD_STAGE.H) * svgRect.height;
+      const popW = Math.min(316, Math.max(240, wrapRect.width - 16));
+      pop.style.width = `${popW}px`;
+      const popH = pop.offsetHeight || 200;
+      const placeLeft = pt.cx > QUAD_STAGE.W * 0.52;
+      let left = placeLeft ? pxX - popW - 14 : pxX + 14;
+      left = Math.max(6, Math.min(wrapRect.width - popW - 6, left));
+      let top = pxY > wrapRect.height * 0.54 ? pxY - popH - 10 : pxY - 40;
+      top = Math.max(6, Math.min(Math.max(6, wrapRect.height - popH - 6), top));
+      pop.style.left = `${Math.round(left)}px`;
+      pop.style.top = `${Math.round(top)}px`;
+    }
+  }
+
+  function hideQuadPopover(force = false) {
+    if (typeof document === "undefined") return;
+    const pop = document.getElementById("feeQuadPopover");
+    if (!pop) return;
+    if (!force && pop.classList.contains("is-pinned")) return;
+    pop.hidden = true;
+    pop.classList.remove("is-pinned");
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // MODULE 2B: Optional Sortable Columns & Sort Values for #feesView Roster
+  // ══════════════════════════════════════════════════════════════════════════
+  function getFeeSortValue(row, sortKey) {
+    if (!row || row.route !== "listed_offering") return null;
+    const deal = getDeal(row.id);
+    if (!deal) return null;
+    if (sortKey === "dispersedTail") {
+      return num(deal.blastOut?.dispersedTailHkd);
+    }
+    if (sortKey === "dispersedTailPct") {
+      return num(deal.blastOut?.dispersedTailPctOffer);
+    }
+    if (sortKey === "globalMandate") {
+      if (!deal.mandate?.hasDisclosedMandate) return null;
+      const b = deal.mandate.csPlusDisclosedIntl || deal.mandate.csOnly;
+      return num(b?.byGroupPct?.global_industrial);
+    }
+    return null;
+  }
+
+  function renderFeeRosterMicroHeaders(sortKey, sortDir) {
+    if (!hasData()) return [];
+    const arrow = k => sortKey === k ? (sortDir === "desc" ? " ↓" : " ↑") : "";
+    return [
+      ["离散流通余量", "dispersedTail", "", false],
+      ["国际长线/战投", "globalMandate", "", false],
+    ];
+  }
+
+  function renderFeeRosterMicroCells(row) {
+    if (!hasData() || !row || row.route !== "listed_offering") return "";
+    const deal = getDeal(row.id);
+    if (!deal) {
+      return `<td class="col-num fee-micro-col" data-label="离散流通余量"><span class="data-missing">—</span></td><td class="col-num fee-micro-col" data-label="国际长线/战投"><span class="data-missing">—</span></td>`;
+    }
+    const bo = deal.blastOut || {};
+    const tailHkd = num(bo.dispersedTailHkd);
+    const tailPct = num(bo.dispersedTailPctOffer);
+    const exTop25 = num(deal.concentration?.exTop25IntlPctIntl);
+    const top25Pct = exTop25 !== null ? Math.max(0, Math.min(100, 100 - exTop25)) : num(deal.concentration?.top25?.pctIntl);
+
+    const tailCell = tailHkd !== null
+      ? `<td class="col-num fee-micro-col" data-label="离散流通余量" title="首日离散可交易余量（国配第26名起 + 香港公开发售）"><strong>HK$${fmtHkdM(tailHkd, 0)}</strong><small>${tailPct !== null ? `${tailPct.toFixed(1)}%` : "—"}${top25Pct !== null ? ` · T25 ${top25Pct.toFixed(0)}%` : ""}</small></td>`
+      : `<td class="col-num fee-micro-col" data-label="离散流通余量"><span class="data-missing">—</span></td>`;
+
+    const m = deal.mandate || {};
+    const b = m.csPlusDisclosedIntl || m.csOnly || {};
+    let mandateCell = "";
+    if (!m.hasDisclosedMandate) {
+      mandateCell = `<td class="col-num fee-micro-col" data-label="国际长线/战投"><span class="fee-micro-zero-tag">零基石</span></td>`;
+    } else {
+      const gPct = num(b.byGroupPct?.global_industrial) ?? 0;
+      const miniSegs = GROUP_ORDER.map(gid => {
+        const p = num(b.byGroupPct?.[gid]) || 0;
+        return p > 0.2 ? `<i style="width:${p.toFixed(1)}%;background:${GROUP_META[gid].color}"></i>` : "";
+      }).join("");
+      mandateCell = `<td class="col-num fee-micro-col" data-label="国际长线/战投" title="国际长线与产业战投 ${gPct.toFixed(1)}% · 国资/专户/SPV ${fmtPct(b.byGroupPct?.policy_conduit_spv, 1)}"><strong>${gPct.toFixed(0)}%</strong><span class="fee-micro-mbar" aria-hidden="true">${miniSegs}</span></td>`;
+    }
+    return tailCell + mandateCell;
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // Live In-Place Re-Renders & Delegated Event Handling
+  // ══════════════════════════════════════════════════════════════════════════
+  function rerenderDealBlastOut(roundId) {
+    if (typeof document === "undefined" || !roundId) return;
+    const oldEl = document.querySelector(`.ipo-micro-blast-section[data-micro-round="${cssEsc(roundId)}"]`);
+    if (!oldEl) return;
+    const ctx = uiState.lastDossierCtxByRound.get(roundId) || {};
+    const tmp = document.createElement("div");
+    tmp.innerHTML = renderDealBlastOutSection(roundId, ctx);
+    const nextEl = tmp.firstElementChild;
+    if (nextEl) oldEl.replaceWith(nextEl);
+  }
+
+  function rerenderDealMandate(roundId) {
+    if (typeof document === "undefined" || !roundId) return;
+    const oldEl = document.querySelector(`.ipo-mandate-section[data-micro-round="${cssEsc(roundId)}"]`);
+    if (!oldEl) return;
+    const ctx = uiState.lastDossierCtxByRound.get(roundId) || {};
+    const tmp = document.createElement("div");
+    tmp.innerHTML = renderDealMandateSpectrumSection(roundId, ctx);
+    const nextEl = tmp.firstElementChild;
+    if (nextEl) oldEl.replaceWith(nextEl);
+  }
+
+  function rerenderFeePanel() {
+    if (typeof globalThis !== "undefined" && typeof globalThis.renderFeeScaleCurvePanel === "function" && typeof globalThis.eligibleFeeRoster === "function") {
+      try {
+        const all = globalThis.eligibleFeeRoster();
+        const rows = typeof globalThis.filterFeeRoster === "function" && typeof globalThis.feeRosterCriteria === "function"
+          ? globalThis.filterFeeRoster(all, globalThis.feeRosterCriteria())
+          : all;
+        globalThis.renderFeeScaleCurvePanel(all, rows);
+        return;
+      } catch (_) {}
+    }
+    if (uiState.lastFeePanelCtx) {
+      const { panel, all, activeRows, ctx } = uiState.lastFeePanelCtx;
+      renderFeeQuadrantPanel(panel, all, activeRows, ctx);
+    }
+  }
+
+  function bindDelegatedEvents() {
+    if (uiState.eventsBound) return;
+    if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
+    uiState.eventsBound = true;
+
+    // 1. Click interactions (Dossier denominator/mandate toggles + Fees quadrant mode/axis/cohort/bubble)
+    document.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+
+      // Dossier Blast-Out denominator toggle
+      const denomBtn = target.closest("[data-blast-denom]");
+      if (denomBtn) {
+        const rid = denomBtn.dataset.blastRound;
+        const val = denomBtn.dataset.blastDenom;
+        if (rid && val) {
+          uiState.blastDenomByRound.set(rid, val);
+          rerenderDealBlastOut(rid);
+          document.querySelector(`.ipo-micro-blast-section[data-micro-round="${cssEsc(rid)}"] [data-blast-denom="${cssEsc(val)}"]`)?.focus?.({ preventScroll: true });
+        }
+        return;
+      }
+
+      // Dossier Mandate scope toggle
+      const scopeBtn = target.closest("[data-mandate-scope]");
+      if (scopeBtn) {
+        const rid = scopeBtn.dataset.mandateRound;
+        const val = scopeBtn.dataset.mandateScope;
+        if (rid && val) {
+          uiState.mandateScopeByRound.set(rid, val);
+          rerenderDealMandate(rid);
+        }
+        return;
+      }
+
+      // Dossier Mandate granularity toggle (4 groups vs 9 camps)
+      const viewBtn = target.closest("[data-mandate-view]");
+      if (viewBtn) {
+        const rid = viewBtn.dataset.mandateRound;
+        const val = viewBtn.dataset.mandateView;
+        if (rid && val) {
+          uiState.mandateViewByRound.set(rid, val);
+          rerenderDealMandate(rid);
+        }
+        return;
+      }
+
+      // Dossier Mandate group card filter
+      const grpBtn = target.closest("[data-mandate-filter-group]");
+      if (grpBtn) {
+        const rid = grpBtn.dataset.mandateRound;
+        const gid = grpBtn.dataset.mandateFilterGroup || "";
+        if (rid) {
+          const prev = uiState.mandateGroupFilterByRound.get(rid) || "";
+          uiState.mandateGroupFilterByRound.set(rid, prev === gid ? "" : gid);
+          rerenderDealMandate(rid);
+        }
+        return;
+      }
+
+      // Dossier Mandate expand/collapse investor chips
+      const expBtn = target.closest("[data-mandate-expand]");
+      if (expBtn) {
+        const rid = expBtn.dataset.mandateExpand;
+        if (rid) {
+          if (uiState.mandateExpandedByRound.has(rid)) uiState.mandateExpandedByRound.delete(rid);
+          else uiState.mandateExpandedByRound.add(rid);
+          rerenderDealMandate(rid);
+        }
+        return;
+      }
+
+      // Fees panel mode switcher (curve vs quadrant)
+      const modeBtn = target.closest("[data-fee-panel-mode]");
+      if (modeBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const nextMode = modeBtn.dataset.feePanelMode === "quadrant" ? "quadrant" : "curve";
+        if (uiState.feePanelMode !== nextMode) {
+          uiState.feePanelMode = nextMode;
+          const panel = document.getElementById("feeScaleCurvePanel");
+          if (panel) panel.open = true;
+          rerenderFeePanel();
+          document.querySelector(`#feeScaleCurvePanel [data-fee-panel-mode="${nextMode}"]`)?.focus?.({ preventScroll: true });
+        }
+        return;
+      }
+
+      // Fees Quadrant X-axis / Y-axis / Zero-CS / Pillar / Cohort / Secondary-Tab controls
+      const qx = target.closest("[data-quad-x]");
+      if (qx) {
+        uiState.quadX = qx.dataset.quadX || "dispersedPct";
+        rerenderFeePanel();
+        return;
+      }
+      const qy = target.closest("[data-quad-y]");
+      if (qy) {
+        uiState.quadY = qy.dataset.quadY || "globalPct";
+        rerenderFeePanel();
+        return;
+      }
+      if (target.closest("[data-quad-toggle-zero]")) {
+        uiState.quadIncludeZeroCs = !uiState.quadIncludeZeroCs;
+        rerenderFeePanel();
+        return;
+      }
+      const qPillar = target.closest("[data-quad-pillar]");
+      if (qPillar) {
+        const pid = qPillar.dataset.quadPillar || "";
+        uiState.quadHighlightPillar = uiState.quadHighlightPillar === pid ? "" : pid;
+        rerenderFeePanel();
+        return;
+      }
+      const qCohort = target.closest("[data-quad-cohort]");
+      if (qCohort && !qCohort.classList.contains("is-zero")) {
+        const ck = qCohort.dataset.quadCohort || "";
+        uiState.quadHighlightCohort = uiState.quadHighlightCohort === ck ? "" : ck;
+        rerenderFeePanel();
+        return;
+      }
+      const qSecTab = target.closest("[data-quad-sec-tab]");
+      if (qSecTab) {
+        uiState.cohortSecondaryTab = qSecTab.dataset.quadSecTab === "dispersedTail" ? "dispersedTail" : "concentration";
+        rerenderFeePanel();
+        return;
+      }
+      if (target.closest("[data-quad-clear-spotlight]")) {
+        uiState.quadHighlightPillar = "";
+        uiState.quadHighlightCohort = "";
+        rerenderFeePanel();
+        return;
+      }
+
+      // Fees Quadrant bubble click -> openOfferingDossier (with 2-tap touch safety)
+      const qDot = target.closest("[data-quad-dot-round]");
+      if (qDot?.dataset?.quadDotRound) {
+        const pop = document.getElementById("feeQuadPopover");
+        const isTouchUi = e.pointerType === "touch" || Boolean(typeof window !== "undefined" && window.matchMedia?.("(hover: none), (max-width: 767px)")?.matches);
+        if (isTouchUi && !(pop && !pop.hidden && pop.classList.contains("is-pinned") && pop.dataset.pinnedRound === qDot.dataset.quadDotRound)) {
+          e.preventDefault?.();
+          showQuadPopover(qDot, true);
+          return;
+        }
+        hideQuadPopover(true);
+        if (typeof globalThis.openOfferingDossier === "function") {
+          globalThis.openOfferingDossier(qDot.dataset.quadDotRound);
+        }
+        return;
+      }
+
+      if (!target.closest("#feeQuadPopover")) {
+        hideQuadPopover(true);
+      }
+    });
+
+    // 2. Delegated <0.1ms cross-highlight for Blast-Out slices & FINI Concentration bands
+    let activeBlastHost = null;
+    let activeBlastKey = "";
+    let activeConcHost = null;
+    let activeConcKey = "";
+
+    document.addEventListener("pointerover", (e) => {
+      const target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+
+      // Blast-Out Track 1 cross-highlight
+      const bEl = target.closest("[data-blast-slice]");
+      if (!bEl) {
+        if (activeBlastHost) {
+          activeBlastHost.querySelectorAll(".is-hovered").forEach(el => el.classList.remove("is-hovered"));
+          activeBlastHost = null;
+          activeBlastKey = "";
+        }
+      } else {
+        const host = bEl.closest(".ipo-blast-track1");
+        const key = bEl.dataset.blastSlice || "";
+        if (host !== activeBlastHost || key !== activeBlastKey) {
+          if (activeBlastHost) activeBlastHost.querySelectorAll(".is-hovered").forEach(el => el.classList.remove("is-hovered"));
+          activeBlastHost = host;
+          activeBlastKey = key;
+          if (host && key) {
+            host.querySelectorAll(`[data-blast-slice="${cssEsc(key)}"]`).forEach(el => el.classList.add("is-hovered"));
+          }
+        }
+      }
+
+      // FINI Concentration Track 2 cross-highlight
+      const cEl = target.closest("[data-conc-tier]");
+      if (!cEl) {
+        if (activeConcHost) {
+          activeConcHost.querySelectorAll(".is-hovered").forEach(el => el.classList.remove("is-hovered"));
+          activeConcHost = null;
+          activeConcKey = "";
+        }
+      } else {
+        const host = cEl.closest(".ipo-conc-ruler-wrap");
+        const key = cEl.dataset.concTier || "";
+        if (host !== activeConcHost || key !== activeConcKey) {
+          if (activeConcHost) activeConcHost.querySelectorAll(".is-hovered").forEach(el => el.classList.remove("is-hovered"));
+          activeConcHost = host;
+          activeConcKey = key;
+          if (host && key) {
+            host.querySelectorAll(`[data-conc-tier="${cssEsc(key)}"]`).forEach(el => el.classList.add("is-hovered"));
+          }
+        }
+      }
+    }, { passive: true });
+
+    // 3. Quadrant scatter bubble hover & keyboard accessibility
+    document.addEventListener("mouseover", (e) => {
+      const qDot = e.target?.closest?.("[data-quad-dot-round]");
+      if (qDot) showQuadPopover(qDot, false);
+    });
+    document.addEventListener("mouseout", (e) => {
+      const qDot = e.target?.closest?.("[data-quad-dot-round]");
+      if (qDot && !qDot.contains?.(e.relatedTarget)) hideQuadPopover(false);
+    });
+    document.addEventListener("focusin", (e) => {
+      const qDot = e.target?.closest?.("[data-quad-dot-round]");
+      if (qDot) showQuadPopover(qDot, false);
+    });
+    document.addEventListener("focusout", (e) => {
+      const qDot = e.target?.closest?.("[data-quad-dot-round]");
+      if (qDot) hideQuadPopover(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const qDot = e.target?.closest?.("[data-quad-dot-round]");
+      if (qDot?.dataset?.quadDotRound) {
+        e.preventDefault();
+        hideQuadPopover(true);
+        if (typeof globalThis.openOfferingDossier === "function") {
+          globalThis.openOfferingDossier(qDot.dataset.quadDotRound);
+        }
+        return;
+      }
+      const qCohort = e.target?.closest?.("tr[data-quad-cohort]");
+      if (qCohort && !qCohort.classList.contains("is-zero")) {
+        e.preventDefault();
+        const ck = qCohort.dataset.quadCohort || "";
+        uiState.quadHighlightCohort = uiState.quadHighlightCohort === ck ? "" : ck;
+        rerenderFeePanel();
+      }
+    });
+  }
+
+  // Auto-bind safely when running in a browser DOM
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    bindDelegatedEvents();
+  }
+
+  globalThis.YINGSIGHT_FLOAT_MICRO_UI = Object.freeze({
+    hasData,
+    getDeal,
+    renderDealBlastOutSection,
+    renderDealMandateSpectrumSection,
+    renderDossierNavAnchors,
+    getFeePanelMode,
+    setFeePanelMode,
+    renderFeeQuadrantPanel,
+    injectFeePanelModeSwitcher,
+    getFeeSortValue,
+    renderFeeRosterMicroHeaders,
+    renderFeeRosterMicroCells,
+    bindDelegatedEvents,
+    GROUP_META,
+    CAMP_META,
+    PILLAR_META,
+  });
+})();
+/* === END YINGSIGHT_FLOAT_MICRO_UI === */
+
+/* ==========================================================================
+   YingSight Market UI Extension — Modules 3 & 4
+   Module 3: 行业图谱 (/?view=sectors) 5th Mode「认购资金构成」
+             (9-Pillar × 4-Group / 6-Segment Spectrum Matrix + Track Drilldown
+              + Dual Track Distribution Cards)
+   Module 4: 监管节奏 (/?view=pace)「港交所官方受理 vs 公开挂网（隐含密交监测）」
+             Widget inside .pace-intel-strip + Unveiled Confidential Cases Filter
+   Strict SFO Cap. 571 & Neutral Institutional Wording — Zero Value-Judgment Terms
+   ========================================================================== */
+(() => {
+  "use strict";
+
+  const CAMP_META = [
+    { key: "sovereign", label: "主权 / 养老金", short: "主权养老", groupId: "global_industrial", seg: "sovereign_lo_pe" },
+    { key: "international", label: "国际长线资管", short: "国际长线", groupId: "global_industrial", seg: "sovereign_lo_pe" },
+    { key: "fundamental_pe", label: "PE/VC 与旗舰私募", short: "PE/旗舰私募", groupId: "global_industrial", seg: "sovereign_lo_pe" },
+    { key: "strategic", label: "产业战投 / 商业集团", short: "产业战投", groupId: "global_industrial", seg: "strategic" },
+    { key: "public_fund", label: "内地公募与险资理财", short: "公募险资", groupId: "domestic_inst", seg: "public_fund" },
+    { key: "hedge_multi", label: "国际对冲与多策略", short: "对冲多策略", groupId: "hedge_trading", seg: "hedge_multi" },
+    { key: "state_capital", label: "国资平台 / 政策基金", short: "国资平台", groupId: "policy_conduit_spv", seg: "state_capital" },
+    { key: "conduit_spc", label: "券商自营 / 场外与专户", short: "场外/专户", groupId: "policy_conduit_spv", seg: "conduit_spv" },
+    { key: "opaque_spv", label: "单一公司 / 个人载体", short: "单一载体", groupId: "policy_conduit_spv", seg: "conduit_spv" },
+  ];
+
+  const CAMP_BY_KEY = Object.fromEntries(CAMP_META.map((c) => [c.key, c]));
+
+  const SPECTRUM_SEGMENTS = [
+    { key: "sovereign_lo_pe", label: "主权 / 国际长线 / PE私募", short: "主权/长线/PE", cls: "is-seg-global-lo" },
+    { key: "strategic", label: "产业战投 / 商业集团", short: "产业战投", cls: "is-seg-strategic" },
+    { key: "public_fund", label: "内地公募与险资理财", short: "内地公募险资", cls: "is-seg-domestic" },
+    { key: "hedge_multi", label: "国际对冲与多策略", short: "国际对冲多策略", cls: "is-seg-hedge" },
+    { key: "state_capital", label: "国资平台 / 政策基金", short: "国资政策平台", cls: "is-seg-state" },
+    { key: "conduit_spv", label: "场外TRS / 专户 / 单一载体", short: "场外专户/SPV", cls: "is-seg-conduit" },
+  ];
+
+  const mandateState = {
+    scope: "csPlusDisclosedIntl", // "csPlusDisclosedIntl" | "csOnly"
+    window: "all", // "all" | "quarterly" | "rolling3m"
+    sort: "totalHkd", // "totalHkd" | "globalIndPct" | "policyConduitPct"
+    lbLeftSort: "hkd", // "hkd" | "pct"
+    minDeals: 2, // 2 | 1
+    lbFilterByPillar: false,
+    expandLeft: false,
+    expandRight: false,
+  };
+
+  const paceConfState = {
+    granularity: "month", // "month" | "quarter"
+    chartMode: "auto", // "auto" | "share" | "count"
+    selectedPeriodIdx: -1,
+    drawerExpanded: false,
+    drawerScope: "all", // "all" | "in_tracker" | "offshore"
+    drawerRegime: "all", // "all" | "18A" | "18C" | "A+H" | "WVR" | "PN15分拆" | "19C" | "other"
+    prevHkexStage: "",
+  };
+
+  function esc(val) {
+    return String(val == null ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeNum(v, fallback = 0) {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function fmtInt(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return "—";
+    return Math.round(n).toLocaleString("en-US");
+  }
+
+  function fmtPct(v, digits = 1) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return "—";
+    return `${n.toFixed(digits)}%`;
+  }
+
+  function fmtHkdYi(hkd) {
+    const n = Number(hkd);
+    if (!Number.isFinite(n) || n <= 0) return "—";
+    const yi = n / 1e8;
+    if (yi >= 10000) return `HK$${(yi / 10000).toFixed(2)}万亿`;
+    if (yi >= 100) return `HK$${yi.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}亿`;
+    if (yi >= 10) return `HK$${yi.toFixed(1)}亿`;
+    if (yi >= 0.1) return `HK$${yi.toFixed(2)}亿`;
+    return `HK$${Math.round(n / 1e4).toLocaleString("en-US")}万`;
+  }
+
+  function fmtHkdCompact(hkd) {
+    const n = Number(hkd);
+    if (!Number.isFinite(n) || n <= 0) return "—";
+    const yi = n / 1e8;
+    if (yi >= 100) return `${Math.round(yi).toLocaleString("en-US")}亿`;
+    if (yi >= 1) return `${yi.toFixed(1)}亿`;
+    return `${Math.round(n / 1e4).toLocaleString("en-US")}万`;
+  }
+
+  function fmtUsdYi(usd) {
+    const n = Number(usd);
+    if (!Number.isFinite(n) || n <= 0) return "";
+    const yi = n / 1e8;
+    if (yi >= 10) return `US$${yi.toFixed(1)}亿`;
+    if (yi >= 0.1) return `US$${yi.toFixed(2)}亿`;
+    return `US$${Math.round(n / 1e4).toLocaleString("en-US")}万`;
+  }
+
+  function shortDealName(deal, data) {
+    if (!deal) return "";
+    const roundId = deal.roundId || "";
+    const code = String(deal.code || "").trim();
+    if (data && Array.isArray(data.enriched)) {
+      const hit = data.enriched.find(
+        (x) => (roundId && x.roundId === roundId) || (code && x.code === code)
+      );
+      if (hit && hit.name) {
+        return trimCompanySuffix(hit.name);
+      }
+    }
+    return trimCompanySuffix(deal.issuer || deal.code || "");
+  }
+
+  function trimCompanySuffix(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    const cleaned = s
+      .replace(/\s*[-－—]\s*(?:H\s*股|B\s*[-－—]\s*H\s*股|P\s*[-－—]\s*H\s*股|W\s*[-－—]\s*H\s*股|[BPWS]{1,2})\s*$/iu, "")
+      .replace(/股份有限公司$/u, "")
+      .replace(/集團有限公司$/u, "")
+      .replace(/集团有限公司$/u, "")
+      .replace(/控股有限公司$/u, "")
+      .replace(/有限公司$/u, "")
+      .replace(/股份公司$/u, "")
+      .replace(/公司$/u, "")
+      .trim();
+    return cleaned.length >= 2 ? cleaned : s;
+  }
+
+  function resolveAlignedIdx(series, periodKey) {
+    const n = Array.isArray(series) ? series.length : 0;
+    if (!n) return 0;
+    if (!periodKey) return n - 1;
+    const exact = series.findIndex((f) => f && f.key === periodKey);
+    if (exact >= 0) return exact;
+    if (periodKey < series[0].key) return 0;
+    if (periodKey > series[n - 1].key) return n - 1;
+    for (let i = n - 1; i >= 0; i--) {
+      if (series[i] && series[i].key <= periodKey) return i;
+    }
+    return n - 1;
+  }
+
+  function convertPeriodKey(key, fromGran, toGran) {
+    if (!key || fromGran === toGran) return key || "";
+    if (fromGran === "quarterly" && toGran === "rolling3m") {
+      const m = /^(\d{4})Q([1-4])$/.exec(key);
+      if (!m) return "";
+      return `${m[1]}-${String(Number(m[2]) * 3).padStart(2, "0")}`;
+    }
+    if (fromGran === "rolling3m" && toGran === "quarterly") {
+      const m = /^(\d{4})-(\d{2})$/.exec(key);
+      if (!m) return "";
+      const q = Math.floor((Number(m[2]) - 1) / 3) + 1;
+      return `${m[1]}Q${q}`;
+    }
+    return "";
+  }
+
+  function shortPeriodTick(key, idx, isRolling) {
+    const s = String(key || "");
+    if (!s) return "";
+    if (isRolling && /^\d{4}-\d{2}$/.test(s)) {
+      const mo = Number(s.slice(5, 7));
+      return idx === 0 || mo === 1 || mo === 7 ? `${s.slice(2, 4)}·${s.slice(5, 7)}` : `${mo}月`;
+    }
+    if (/^\d{4}Q[1-4]$/.test(s)) {
+      return `${s.slice(2, 4)}Q${s.slice(5)}`;
+    }
+    return s;
+  }
+
+  /* ========================================================================
+     MODULE 3: Sector Atlas 5th Mode —「认购资金构成」
+     ======================================================================== */
+  function extractSixSegments(node) {
+    if (!node || !(safeNum(node.totalDisclosedHkd) > 0)) {
+      return {
+        hasData: false,
+        raw: { sovereign_lo_pe: 0, strategic: 0, public_fund: 0, hedge_multi: 0, state_capital: 0, conduit_spv: 0 },
+        norm: { sovereign_lo_pe: 0, strategic: 0, public_fund: 0, hedge_multi: 0, state_capital: 0, conduit_spv: 0 },
+        hkd: { sovereign_lo_pe: 0, strategic: 0, public_fund: 0, hedge_multi: 0, state_capital: 0, conduit_spv: 0 },
+      };
+    }
+    const bc = node.byCampPct || {};
+    const bch = node.byCampHkd || {};
+    const bg = node.byGroupPct || {};
+    const bgh = node.byGroupHkd || {};
+
+    const raw = {
+      sovereign_lo_pe: Number.isFinite(Number(node.globalLongOnlyPePct))
+        ? safeNum(node.globalLongOnlyPePct)
+        : safeNum(bc.sovereign) + safeNum(bc.international) + safeNum(bc.fundamental_pe),
+      strategic: Number.isFinite(Number(node.strategicPct))
+        ? safeNum(node.strategicPct)
+        : safeNum(bc.strategic),
+      public_fund: safeNum(bg.domestic_inst ?? bc.public_fund),
+      hedge_multi: safeNum(bg.hedge_trading ?? bc.hedge_multi),
+      state_capital: safeNum(bc.state_capital),
+      conduit_spv: safeNum(bc.conduit_spc) + safeNum(bc.opaque_spv),
+    };
+    const hkd = {
+      sovereign_lo_pe: Number.isFinite(Number(node.globalLongOnlyPeHkd))
+        ? safeNum(node.globalLongOnlyPeHkd)
+        : safeNum(bch.sovereign) + safeNum(bch.international) + safeNum(bch.fundamental_pe),
+      strategic: Number.isFinite(Number(node.strategicHkd))
+        ? safeNum(node.strategicHkd)
+        : safeNum(bch.strategic),
+      public_fund: safeNum(bgh.domestic_inst ?? bch.public_fund),
+      hedge_multi: safeNum(bgh.hedge_trading ?? bch.hedge_multi),
+      state_capital: safeNum(bch.state_capital),
+      conduit_spv: safeNum(bch.conduit_spc) + safeNum(bch.opaque_spv),
+    };
+    const sum = Object.values(raw).reduce((acc, v) => acc + Math.max(0, v), 0);
+    const norm = {};
+    for (const seg of SPECTRUM_SEGMENTS) {
+      norm[seg.key] = sum > 0 ? (Math.max(0, raw[seg.key]) / sum) * 100 : 0;
+    }
+    return { hasData: sum > 0, raw, norm, hkd };
+  }
+
+  function segmentTooltip(seg, node, segPack) {
+    const pct = segPack.raw[seg.key];
+    const amt = fmtHkdYi(segPack.hkd[seg.key]);
+    const bc = node.byCampPct || {};
+    const bch = node.byCampHkd || {};
+    if (seg.key === "sovereign_lo_pe") {
+      const detail = [
+        safeNum(bc.sovereign) > 0 ? `主权/养老金 ${fmtPct(bc.sovereign)} (${fmtHkdCompact(bch.sovereign)})` : "",
+        safeNum(bc.international) > 0 ? `国际长线资管 ${fmtPct(bc.international)} (${fmtHkdCompact(bch.international)})` : "",
+        safeNum(bc.fundamental_pe) > 0 ? `PE/VC及旗舰私募 ${fmtPct(bc.fundamental_pe)} (${fmtHkdCompact(bch.fundamental_pe)})` : "",
+      ].filter(Boolean).join(" · ");
+      return `${seg.label}：${fmtPct(pct)}（${amt}）${detail ? `\n明细：${detail}` : ""}`;
+    }
+    if (seg.key === "conduit_spv") {
+      const detail = [
+        safeNum(bc.conduit_spc) > 0 ? `券商自营/场外与专户 ${fmtPct(bc.conduit_spc)} (${fmtHkdCompact(bch.conduit_spc)})` : "",
+        safeNum(bc.opaque_spv) > 0 ? `单一公司/个人载体 ${fmtPct(bc.opaque_spv)} (${fmtHkdCompact(bch.opaque_spv)})` : "",
+        safeNum(node.trsOrNonDiscPct) > 0 ? `跨阵营TRS/非酌情披露 ${fmtPct(node.trsOrNonDiscPct)} (${fmtHkdCompact(node.trsOrNonDiscHkd)})` : "",
+      ].filter(Boolean).join(" · ");
+      return `${seg.label}：${fmtPct(pct)}（${amt}）${detail ? `\n明细：${detail}` : ""}`;
+    }
+    return `${seg.label}：${fmtPct(pct)}（${amt}）`;
+  }
+
+  function renderSpectrumBarHtml(node, compact = false) {
+    const segPack = extractSixSegments(node);
+    if (!segPack.hasData) {
+      return `<div class="sa-md-bar is-empty${compact ? " is-compact" : ""}"><span>当期暂无已披露机构认购</span></div>`;
+    }
+    const segHtml = SPECTRUM_SEGMENTS.map((seg) => {
+      const w = segPack.norm[seg.key];
+      if (!(w > 0.01)) return "";
+      const rawPct = segPack.raw[seg.key];
+      const lbl = w >= (compact ? 12 : 9.5) ? `${Math.round(rawPct)}%` : "";
+      const tip = segmentTooltip(seg, node, segPack);
+      return `<span class="sa-md-seg ${seg.cls}" style="width:${w.toFixed(2)}%" title="${esc(tip)}">${lbl}</span>`;
+    }).join("");
+    return `<div class="sa-md-bar${compact ? " is-compact" : ""}" role="img" aria-label="${esc(node.label || "")} 认购资金构成光谱">${segHtml}</div>`;
+  }
+
+  function renderNineCampMicroStrip(node) {
+    if (!node || !(safeNum(node.totalDisclosedHkd) > 0)) return "";
+    const bc = node.byCampPct || {};
+    const bch = node.byCampHkd || {};
+    const items = CAMP_META
+      .map((c) => ({ ...c, pct: safeNum(bc[c.key]), hkd: safeNum(bch[c.key]) }))
+      .filter((c) => c.pct > 0.04)
+      .sort((a, b) => b.pct - a.pct);
+    if (!items.length) return "";
+    return `<div class="sa-md-camp-strip" aria-label="9大阵营构成明细">${items.map((c) => (
+      `<span class="sa-md-camp-pill" title="${esc(c.label)}：${fmtPct(c.pct)}（${fmtHkdYi(c.hkd)}）"><i class="sa-md-camp-dot is-${esc(c.key)}"></i>${esc(c.short)} <strong>${fmtPct(c.pct)}</strong></span>`
+    )).join("")}</div>`;
+  }
+
+  function getActiveMandateFrame(microstructure, atlasUi) {
+    const scopes = microstructure?.sectorMandateRollups?.scopes || null;
+    if (!scopes) return { frame: null, series: [], frameIdx: 0 };
+    const scopeKey = mandateState.scope === "csOnly" ? "csOnly" : "csPlusDisclosedIntl";
+    const pack = scopes[scopeKey] || scopes.csPlusDisclosedIntl || scopes.csOnly;
+    if (!pack) return { frame: null, series: [], frameIdx: 0 };
+
+    if (mandateState.window === "quarterly") {
+      const series = Array.isArray(pack.quarterly) ? pack.quarterly : [];
+      if (!series.length) return { frame: pack.all || null, series: [], frameIdx: 0 };
+      const key = /^\d{4}Q[1-4]$/.test(atlasUi?.periodKey || "")
+        ? atlasUi.periodKey
+        : convertPeriodKey(atlasUi?.periodKey || "", "rolling3m", "quarterly");
+      const frameIdx = resolveAlignedIdx(series, key);
+      return { frame: series[frameIdx] || series[series.length - 1], series, frameIdx };
+    }
+    if (mandateState.window === "rolling3m") {
+      const series = Array.isArray(pack.rolling3m) ? pack.rolling3m : [];
+      if (!series.length) return { frame: pack.all || null, series: [], frameIdx: 0 };
+      const key = /^\d{4}-\d{2}$/.test(atlasUi?.periodKey || "")
+        ? atlasUi.periodKey
+        : convertPeriodKey(atlasUi?.periodKey || "", "quarterly", "rolling3m");
+      const frameIdx = resolveAlignedIdx(series, key);
+      return { frame: series[frameIdx] || series[series.length - 1], series, frameIdx };
+    }
+    return { frame: pack.all || null, series: [], frameIdx: 0 };
+  }
+
+  function renderInvestorChip(inv) {
+    if (!inv || !inv.name) return "";
+    const campInfo = CAMP_BY_KEY[inv.camp];
+    const campTxt = campInfo ? campInfo.short : (inv.camp || "");
+    const hkdTxt = fmtHkdCompact(inv.hkd);
+    const title = `${inv.name} · ${campTxt} · ${fmtHkdYi(inv.hkd)}${inv.dealsCount ? `（${inv.dealsCount} 宗）` : ""} · 查看投资人画像`;
+    if (inv.csId) {
+      return `<button type="button" class="sa-md-inv-chip" data-open-cornerstone="${esc(inv.csId)}" title="${esc(title)}"><i class="sa-md-camp-dot is-${esc(inv.camp || "international")}"></i><span class="sa-md-inv-name">${esc(inv.name)}</span><em>${esc(hkdTxt)}</em></button>`;
+    }
+    return `<span class="sa-md-inv-chip is-static" title="${esc(title)}"><i class="sa-md-camp-dot is-${esc(inv.camp || "international")}"></i><span class="sa-md-inv-name">${esc(inv.name)}</span><em>${esc(hkdTxt)}</em></span>`;
+  }
+
+  function renderDealChip(deal, data, metricKey) {
+    if (!deal) return "";
+    const shortName = shortDealName(deal, data);
+    const pctVal = metricKey === "policyConduitPct" ? safeNum(deal.policyConduitPct) : safeNum(deal.globalIndPct);
+    const metricLbl = metricKey === "policyConduitPct" ? "国资/专户/SPV占比" : "国际长线与产业战投占比";
+    const title = `${deal.issuer || shortName}${deal.code ? ` (${deal.code}.HK)` : ""} · 披露认购 ${fmtHkdYi(deal.disclosedHkd)} · ${metricLbl} ${fmtPct(pctVal)} · 打开新股发行档案`;
+    const pctTag = pctVal > 0 ? `<em>${Math.round(pctVal)}%</em>` : "";
+    if (deal.roundId) {
+      return `<button type="button" class="sa-md-deal-chip" data-global-round="${esc(deal.roundId)}" title="${esc(title)}">${deal.code ? `<code>${esc(deal.code)}</code>` : ""}<span>${esc(shortName)}</span>${pctTag}</button>`;
+    }
+    return `<span class="sa-md-deal-chip is-static" title="${esc(title)}">${deal.code ? `<code>${esc(deal.code)}</code>` : ""}<span>${esc(shortName)}</span>${pctTag}</span>`;
+  }
+
+  function renderSectorMandateBody(data, atlasUi, options = {}) {
+    const microstructure = options.microstructure
+      || (typeof globalThis.__yingsightMicrostructure === "function" ? globalThis.__yingsightMicrostructure() : null);
+    const activePillar = options.activePillar != null ? options.activePillar : (atlasUi?.pillar || "");
+    const activeTrack = atlasUi?.track || "";
+
+    if (!microstructure || !microstructure.sectorMandateRollups?.scopes) {
+      return `<div class="sa-syn-body"><div class="sa-loading">正在载入 2026 主板新股认购资金构成明细…</div></div>`;
+    }
+
+    const { frame, series, frameIdx } = getActiveMandateFrame(microstructure, atlasUi);
+    if (!frame) {
+      return `<div class="sa-syn-body"><div class="sa-loading">当前口径暂无可用认购资金构成样本</div></div>`;
+    }
+
+    const scopeKey = mandateState.scope === "csOnly" ? "csOnly" : "csPlusDisclosedIntl";
+    const winKey = mandateState.window;
+    const sortKey = mandateState.sort;
+
+    // 1. Controls toolbar (Scope + Window + Matrix Sort)
+    const toolbarHtml = `
+      <div class="sa-md-toolbar">
+        <div class="sa-md-ctrl-left">
+          <div class="sa-md-ctrl-unit">
+            <span class="sa-md-ctrl-lbl">披露口径</span>
+            <div class="sa-seg-group" role="group" aria-label="认购资金披露口径">
+              <button type="button" class="sa-seg-btn${scopeKey === "csPlusDisclosedIntl" ? " is-active" : ""}" data-sa-mandate-scope="csPlusDisclosedIntl" title="涵盖基石投资者与配发公告已具名披露之国际配售承配人">基石 + 已披露国配</button>
+              <button type="button" class="sa-seg-btn${scopeKey === "csOnly" ? " is-active" : ""}" data-sa-mandate-scope="csOnly" title="仅统计招股书与配发公告披露之基石获配份额">仅基石</button>
+            </div>
+          </div>
+          <div class="sa-md-ctrl-unit">
+            <span class="sa-md-ctrl-lbl">时间窗口</span>
+            <div class="sa-seg-group" role="group" aria-label="认购资金时间窗口">
+              <button type="button" class="sa-seg-btn${winKey === "all" ? " is-active" : ""}" data-sa-mandate-window="all">全周期累计</button>
+              <button type="button" class="sa-seg-btn${winKey === "quarterly" ? " is-active" : ""}" data-sa-mandate-window="quarterly">季度截面</button>
+              <button type="button" class="sa-seg-btn${winKey === "rolling3m" ? " is-active" : ""}" data-sa-mandate-window="rolling3m">近3月滚动</button>
+            </div>
+          </div>
+        </div>
+        <div class="sa-md-ctrl-right">
+          <div class="sa-md-ctrl-unit">
+            <span class="sa-md-ctrl-lbl">板块排序</span>
+            <div class="sa-seg-group" role="group" aria-label="九大板块排序方式">
+              <button type="button" class="sa-seg-btn${sortKey === "totalHkd" ? " is-active" : ""}" data-sa-mandate-sort="totalHkd">资金规模</button>
+              <button type="button" class="sa-seg-btn${sortKey === "globalIndPct" ? " is-active" : ""}" data-sa-mandate-sort="globalIndPct">长线+产业 %</button>
+              <button type="button" class="sa-seg-btn${sortKey === "policyConduitPct" ? " is-active" : ""}" data-sa-mandate-sort="policyConduitPct">国资+专户 %</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // 2. Compact Period Scrubber when quarterly or rolling3m is active
+    let scrubberHtml = "";
+    if (winKey !== "all" && series.length > 0) {
+      const isRolling = winKey === "rolling3m";
+      const periodControls = isRolling
+        ? `<div class="sa-md-slider-box">
+             <input type="range" id="saMandateSlider" class="sa-slider" min="0" max="${Math.max(0, series.length - 1)}" step="1" value="${frameIdx}" aria-label="选择 2026 滚动窗口期" />
+             <div class="sa-md-ticks">${series.map((f, i) => `<button type="button" class="sa-md-tick${i === frameIdx ? " is-current" : ""}" data-sa-mandate-period="${esc(f.key)}" title="${esc(f.label)}">${esc(shortPeriodTick(f.key, i, true))}</button>`).join("")}</div>
+           </div>`
+        : `<div class="sa-md-q-pills" role="group" aria-label="2026 季度截面选择">${series.map((f, i) => `<button type="button" class="sa-md-q-pill${i === frameIdx ? " is-current" : ""}" data-sa-mandate-period="${esc(f.key)}">${esc(f.key)} <em>${fmtInt(f.disclosedDeals)}宗</em></button>`).join("")}</div>`;
+
+      scrubberHtml = `
+        <div class="sa-md-scrubber">
+          ${periodControls}
+          <div class="sa-md-scrub-readout">
+            <span class="sa-period-pill">${esc(frame.label || frame.key)}</span>
+            <span class="sa-md-scrub-stat col-num">${fmtInt(frame.disclosedDeals)}/${fmtInt(frame.pricedDeals)} 宗披露 · 合计 ${esc(fmtHkdYi(frame.totalDisclosedHkd))}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. 4-KPI Summary Strip
+    const bgH = frame.byGroupHkd || {};
+    const bgP = frame.byGroupPct || {};
+    const bcP = frame.byCampPct || {};
+    const globLoPePct = safeNum(bcP.sovereign) + safeNum(bcP.international) + safeNum(bcP.fundamental_pe);
+    const stratPct = safeNum(bcP.strategic);
+    const usdTxt = fmtUsdYi(frame.totalDisclosedUsd);
+    const kpiHtml = `
+      <div class="sa-md-kpis">
+        <div class="sa-md-kpi">
+          <span class="sa-md-kpi-lbl">已披露机构认购总额（${esc(scopeKey === "csOnly" ? "仅基石" : "基石+披露国配")}）</span>
+          <strong class="sa-md-kpi-val col-num">${esc(fmtHkdYi(frame.totalDisclosedHkd))}</strong>
+          <span class="sa-md-kpi-sub col-num">${usdTxt ? `${esc(usdTxt)} · ` : ""}覆盖 ${fmtInt(frame.disclosedDeals)}/${fmtInt(frame.pricedDeals)} 宗 2026 定价主板 IPO</span>
+        </div>
+        <div class="sa-md-kpi is-global">
+          <span class="sa-md-kpi-lbl">国际长线与产业战投</span>
+          <strong class="sa-md-kpi-val col-num">${fmtPct(bgP.global_industrial)} <em>${esc(fmtHkdYi(bgH.global_industrial))}</em></strong>
+          <span class="sa-md-kpi-sub col-num">主权/长线/PE ${fmtPct(globLoPePct)} · 产业战投 ${fmtPct(stratPct)}</span>
+        </div>
+        <div class="sa-md-kpi is-mid">
+          <span class="sa-md-kpi-lbl">内地公募险资 · 国际对冲多策略</span>
+          <strong class="sa-md-kpi-val col-num">公募 ${fmtPct(bgP.domestic_inst)} · 对冲 ${fmtPct(bgP.hedge_trading)}</strong>
+          <span class="sa-md-kpi-sub col-num">内地公募险资 ${esc(fmtHkdYi(bgH.domestic_inst))} · 国际对冲 ${esc(fmtHkdYi(bgH.hedge_trading))}</span>
+        </div>
+        <div class="sa-md-kpi is-policy">
+          <span class="sa-md-kpi-lbl">国资平台·场外专户·单一载体</span>
+          <strong class="sa-md-kpi-val col-num">${fmtPct(bgP.policy_conduit_spv)} <em>${esc(fmtHkdYi(bgH.policy_conduit_spv))}</em></strong>
+          <span class="sa-md-kpi-sub col-num">国资 ${fmtPct(bcP.state_capital)} · 场外专户 ${fmtPct(bcP.conduit_spc)} · 单一载体 ${fmtPct(bcP.opaque_spv)}</span>
+        </div>
+      </div>
+    `;
+
+    // 4. Spectrum Legend Strip
+    const legendHtml = `
+      <div class="sa-md-legend">
+        <div class="sa-md-legend-items">
+          ${SPECTRUM_SEGMENTS.map((seg) => `<span class="sa-md-key"><i class="sa-md-swatch ${seg.cls}"></i>${esc(seg.label)}</span>`).join("")}
+        </div>
+        <span class="sa-md-legend-hint">悬停光谱段查看 9 阵营明细 · 点击板块展开下属赛道并联动对标台</span>
+      </div>
+    `;
+
+    // 5. Idea A: 9-Pillar 100% Stacked Spectrum Matrix + Inline Track Drilldown
+    const byPillar = frame.byPillar || {};
+    const byTrack = frame.byTrack || {};
+    const pillarRows = (data.pillars || []).map((p) => {
+      const node = byPillar[p.id] || {
+        id: p.id,
+        label: p.label,
+        shortLabel: p.shortLabel,
+        pillarId: p.id,
+        pricedDeals: 0,
+        disclosedDeals: 0,
+        totalDisclosedHkd: 0,
+        byGroupPct: { global_industrial: 0, domestic_inst: 0, hedge_trading: 0, policy_conduit_spv: 0 },
+        byGroupHkd: { global_industrial: 0, domestic_inst: 0, hedge_trading: 0, policy_conduit_spv: 0 },
+        byCampPct: {},
+        byCampHkd: {},
+      };
+      return { pillar: p, node };
+    });
+
+    pillarRows.sort((a, b) => {
+      const aHas = safeNum(a.node.totalDisclosedHkd) > 0 ? 1 : 0;
+      const bHas = safeNum(b.node.totalDisclosedHkd) > 0 ? 1 : 0;
+      if (aHas !== bHas) return bHas - aHas;
+      if (sortKey === "globalIndPct") {
+        return safeNum(b.node.byGroupPct?.global_industrial) - safeNum(a.node.byGroupPct?.global_industrial)
+          || safeNum(b.node.totalDisclosedHkd) - safeNum(a.node.totalDisclosedHkd);
+      }
+      if (sortKey === "policyConduitPct") {
+        return safeNum(b.node.byGroupPct?.policy_conduit_spv) - safeNum(a.node.byGroupPct?.policy_conduit_spv)
+          || safeNum(b.node.totalDisclosedHkd) - safeNum(a.node.totalDisclosedHkd);
+      }
+      return safeNum(b.node.totalDisclosedHkd) - safeNum(a.node.totalDisclosedHkd)
+        || safeNum(b.node.pricedDeals) - safeNum(a.node.pricedDeals);
+    });
+
+    const matrixRowsHtml = pillarRows.map(({ pillar, node }) => {
+      const pid = pillar.id;
+      const isAct = activePillar === pid;
+      const hasDiscl = safeNum(node.totalDisclosedHkd) > 0;
+      const glPct = safeNum(node.byGroupPct?.global_industrial);
+      const pcPct = safeNum(node.byGroupPct?.policy_conduit_spv);
+
+      let drillHtml = "";
+      if (isAct) {
+        const pillarTracks = (data.tracksByPillar?.get(pid) || [])
+          .map((t) => ({ track: t, tNode: byTrack[t.id] || null }))
+          .filter((x) => x.tNode && (safeNum(x.tNode.pricedDeals) > 0 || safeNum(x.tNode.totalDisclosedHkd) > 0))
+          .sort((a, b) => {
+            if (sortKey === "globalIndPct") {
+              return safeNum(b.tNode.byGroupPct?.global_industrial) - safeNum(a.tNode.byGroupPct?.global_industrial)
+                || safeNum(b.tNode.totalDisclosedHkd) - safeNum(a.tNode.totalDisclosedHkd);
+            }
+            if (sortKey === "policyConduitPct") {
+              return safeNum(b.tNode.byGroupPct?.policy_conduit_spv) - safeNum(a.tNode.byGroupPct?.policy_conduit_spv)
+                || safeNum(b.tNode.totalDisclosedHkd) - safeNum(a.tNode.totalDisclosedHkd);
+            }
+            return safeNum(b.tNode.totalDisclosedHkd) - safeNum(a.tNode.totalDisclosedHkd)
+              || safeNum(b.tNode.pricedDeals) - safeNum(a.tNode.pricedDeals);
+          });
+
+        const trackRowsHtml = pillarTracks.length
+          ? pillarTracks.map(({ track, tNode }) => {
+              const tHas = safeNum(tNode.totalDisclosedHkd) > 0;
+              const tGl = safeNum(tNode.byGroupPct?.global_industrial);
+              const tPc = safeNum(tNode.byGroupPct?.policy_conduit_spv);
+              const tAct = activeTrack === track.id;
+              return `
+                <button type="button" class="sa-md-drill-row${tAct ? " is-active" : ""}" data-sa-track="${esc(track.id)}" title="${esc(track.label)} · 点击筛选下方同业对标台">
+                  <span class="sa-md-drill-name">${esc(track.shortLabel || track.label)}</span>
+                  <span class="sa-md-drill-vol col-num">${tHas ? esc(fmtHkdYi(tNode.totalDisclosedHkd)) : "—"} <em>${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</em></span>
+                  <div class="sa-md-drill-bar">${renderSpectrumBarHtml(tNode, true)}</div>
+                  <div class="sa-md-row-readout col-num">
+                    <span class="sa-md-stat-gl">长线+产业 <strong>${tHas ? fmtPct(tGl) : "—"}</strong></span>
+                    <span class="sa-md-stat-pc">国资+专户 <strong>${tHas ? fmtPct(tPc) : "—"}</strong></span>
+                  </div>
+                </button>
+              `;
+            }).join("")
+          : `<div class="sa-md-drill-empty">该板块在当前窗口暂无已定价细分赛道样本</div>`;
+
+        drillHtml = `
+          <div class="sa-md-drill" role="region" aria-label="${esc(pillar.label)} 细分赛道资金光谱">
+            <div class="sa-md-drill-head">
+              <div class="sa-md-drill-title">
+                <i class="sa-swatch sa-p-${esc(pid)}"></i>
+                <strong>${esc(pillar.label)} · 细分赛道资金构成 (${pillarTracks.length} 条赛道)</strong>
+              </div>
+              <button type="button" class="sa-ghost-btn" data-sa-pillar="">收起并显示全板块 ×</button>
+            </div>
+            ${renderNineCampMicroStrip(node)}
+            <div class="sa-md-drill-list">${trackRowsHtml}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="sa-md-row-wrap${isAct ? " is-expanded" : ""}">
+          <button type="button" class="sa-md-row${isAct ? " is-active" : ""}" data-sa-pillar="${esc(pid)}" data-sa-toggle-pillar="1" aria-expanded="${isAct}">
+            <div class="sa-md-row-name">
+              <span class="sa-md-chev" aria-hidden="true">${isAct ? "▾" : "▸"}</span>
+              <i class="sa-swatch sa-p-${esc(pid)}"></i>
+              <span title="${esc(pillar.label)}">${esc(pillar.shortLabel || pillar.label)}</span>
+            </div>
+            <div class="sa-md-row-vol col-num">
+              <strong>${hasDiscl ? esc(fmtHkdYi(node.totalDisclosedHkd)) : "—"}</strong>
+              <small>${fmtInt(node.disclosedDeals)}/${fmtInt(node.pricedDeals)} 宗披露</small>
+            </div>
+            <div class="sa-md-row-bar">${renderSpectrumBarHtml(node, false)}</div>
+            <div class="sa-md-row-readout col-num">
+              <span class="sa-md-stat-gl">长线+产业 <strong>${hasDiscl ? fmtPct(glPct) : "—"}</strong></span>
+              <span class="sa-md-stat-pc">国资+专户 <strong>${hasDiscl ? fmtPct(pcPct) : "—"}</strong></span>
+            </div>
+          </button>
+          ${drillHtml}
+        </div>
+      `;
+    }).join("");
+
+    const matrixHtml = `
+      <div class="sa-md-matrix">
+        <div class="sa-md-matrix-head">
+          <span>9 大行业板块</span>
+          <span class="col-num">披露规模 / 宗数</span>
+          <span>100% 认购资金构成光谱</span>
+          <span class="sa-md-head-right">核心占比对照</span>
+        </div>
+        <div class="sa-md-matrix-rows">${matrixRowsHtml}</div>
+      </div>
+    `;
+
+    // 6. Idea C: Dual Track Distribution Cards
+    const allDisclosedTracks = Object.values(byTrack)
+      .filter((t) => t && safeNum(t.totalDisclosedHkd) > 0)
+      .filter((t) => !mandateState.lbFilterByPillar || !activePillar || t.pillarId === activePillar);
+
+    // Left Card: Global Long-Only & Industrial Strategic Tracks
+    const leftCandidates = allDisclosedTracks
+      .filter((t) => safeNum(t.byGroupHkd?.global_industrial) > 0)
+      .slice()
+      .sort((a, b) => {
+        if (mandateState.lbLeftSort === "pct") {
+          const aMin = safeNum(a.disclosedDeals) >= 2 ? 1 : 0;
+          const bMin = safeNum(b.disclosedDeals) >= 2 ? 1 : 0;
+          if (aMin !== bMin) return bMin - aMin;
+          return safeNum(b.byGroupPct?.global_industrial) - safeNum(a.byGroupPct?.global_industrial)
+            || safeNum(b.byGroupHkd?.global_industrial) - safeNum(a.byGroupHkd?.global_industrial);
+        }
+        return safeNum(b.byGroupHkd?.global_industrial) - safeNum(a.byGroupHkd?.global_industrial)
+          || safeNum(b.byGroupPct?.global_industrial) - safeNum(a.byGroupPct?.global_industrial);
+      });
+    const leftLimit = mandateState.expandLeft ? Math.min(18, leftCandidates.length) : 6;
+    const leftShown = leftCandidates.slice(0, leftLimit);
+
+    // Right Card: State Capital / OTC Swaps / Dedicated Accounts & Single Vehicles
+    const min2Pool = allDisclosedTracks.filter(
+      (t) => safeNum(t.byGroupHkd?.policy_conduit_spv) > 0 && safeNum(t.pricedDeals) >= 2
+    );
+    const min1Pool = allDisclosedTracks.filter((t) => safeNum(t.byGroupHkd?.policy_conduit_spv) > 0);
+    const effectiveMinDeals = mandateState.minDeals === 2 && min2Pool.length > 0 ? 2 : 1;
+    const rightFallbackNote = mandateState.minDeals === 2 && min2Pool.length === 0 && min1Pool.length > 0;
+    const rightCandidates = (effectiveMinDeals === 2 ? min2Pool : min1Pool)
+      .slice()
+      .sort((a, b) => safeNum(b.byGroupPct?.policy_conduit_spv) - safeNum(a.byGroupPct?.policy_conduit_spv)
+        || safeNum(b.byGroupHkd?.policy_conduit_spv) - safeNum(a.byGroupHkd?.policy_conduit_spv));
+    const rightLimit = mandateState.expandRight ? Math.min(18, rightCandidates.length) : 6;
+    const rightShown = rightCandidates.slice(0, rightLimit);
+
+    const renderLeftCardItem = (tNode, idx) => {
+      const pid = tNode.pillarId || data.trackById?.get(tNode.id)?.pillarId || "";
+      const isPillarHit = Boolean(activePillar && pid === activePillar);
+      const isTrackAct = activeTrack === tNode.id;
+      const glHkd = safeNum(tNode.byGroupHkd?.global_industrial);
+      const glPct = safeNum(tNode.byGroupPct?.global_industrial);
+      const loPePct = safeNum(tNode.globalLongOnlyPePct);
+      const stratPct = safeNum(tNode.strategicPct);
+      const invs = (Array.isArray(tNode.topGlobalInvestors) ? tNode.topGlobalInvestors : []).slice(0, 4);
+      const deals = (Array.isArray(tNode.deals) ? tNode.deals : [])
+        .slice()
+        .sort((a, b) => safeNum(b.disclosedHkd) - safeNum(a.disclosedHkd))
+        .slice(0, 4);
+
+      return `
+        <article class="sa-md-lb-row${isPillarHit ? " is-pillar-match" : ""}${isTrackAct ? " is-track-active" : ""}">
+          <div class="sa-md-lb-top">
+            <div class="sa-md-lb-title-wrap">
+              <span class="sa-md-rank col-num">${idx + 1}</span>
+              <i class="sa-swatch sa-p-${esc(pid)}"></i>
+              <button type="button" class="sa-md-lb-track-btn" data-sa-track="${esc(tNode.id)}" title="${esc(tNode.label)} · 点击联动下方同业对标台">${esc(tNode.shortLabel || tNode.label)}</button>
+              <span class="sa-md-lb-deals-cnt col-num">${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</span>
+            </div>
+            <div class="sa-md-lb-metric col-num">
+              <strong>${esc(fmtHkdYi(glHkd))}</strong>
+              <span class="sa-md-pct-tag is-global">${fmtPct(glPct)}</span>
+            </div>
+          </div>
+          <div class="sa-md-mini-split">
+            <div class="sa-md-mini-track" title="主权/长线/PE ${fmtPct(loPePct)} + 产业战投 ${fmtPct(stratPct)} = ${fmtPct(glPct)}">
+              <span class="is-seg-global-lo" style="width:${Math.min(100, Math.max(0, loPePct)).toFixed(1)}%"></span>
+              <span class="is-seg-strategic" style="width:${Math.min(100 - Math.min(100, Math.max(0, loPePct)), Math.max(0, stratPct)).toFixed(1)}%"></span>
+            </div>
+            <span class="sa-md-mini-lbl col-num">主权/长线/PE ${fmtPct(loPePct)} · 产业战投 ${fmtPct(stratPct)}</span>
+          </div>
+          ${invs.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">主要机构</span><div class="sa-md-chips">${invs.map(renderInvestorChip).join("")}</div></div>` : ""}
+          ${deals.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">代表标的</span><div class="sa-md-chips">${deals.map((d) => renderDealChip(d, data, "globalIndPct")).join("")}</div></div>` : ""}
+        </article>
+      `;
+    };
+
+    const renderRightCardItem = (tNode, idx) => {
+      const pid = tNode.pillarId || data.trackById?.get(tNode.id)?.pillarId || "";
+      const isPillarHit = Boolean(activePillar && pid === activePillar);
+      const isTrackAct = activeTrack === tNode.id;
+      const pcHkd = safeNum(tNode.byGroupHkd?.policy_conduit_spv);
+      const pcPct = safeNum(tNode.byGroupPct?.policy_conduit_spv);
+      const bcP = tNode.byCampPct || {};
+      const statePct = safeNum(bcP.state_capital);
+      const conduitPct = safeNum(bcP.conduit_spc);
+      const spvPct = safeNum(bcP.opaque_spv);
+      const trsPct = safeNum(tNode.trsOrNonDiscPct);
+      const invs = (Array.isArray(tNode.topPolicyConduitInvestors) ? tNode.topPolicyConduitInvestors : []).slice(0, 3);
+      const deals = (Array.isArray(tNode.deals) ? tNode.deals : [])
+        .slice()
+        .sort((a, b) => safeNum(b.policyConduitPct) - safeNum(a.policyConduitPct) || safeNum(b.disclosedHkd) - safeNum(a.disclosedHkd))
+        .slice(0, 4);
+
+      const barState = Math.min(100, Math.max(0, statePct));
+      const barCond = Math.min(100 - barState, Math.max(0, conduitPct));
+      const barSpv = Math.min(100 - barState - barCond, Math.max(0, spvPct));
+
+      return `
+        <article class="sa-md-lb-row${isPillarHit ? " is-pillar-match" : ""}${isTrackAct ? " is-track-active" : ""}">
+          <div class="sa-md-lb-top">
+            <div class="sa-md-lb-title-wrap">
+              <span class="sa-md-rank col-num">${idx + 1}</span>
+              <i class="sa-swatch sa-p-${esc(pid)}"></i>
+              <button type="button" class="sa-md-lb-track-btn" data-sa-track="${esc(tNode.id)}" title="${esc(tNode.label)} · 点击联动下方同业对标台">${esc(tNode.shortLabel || tNode.label)}</button>
+              <span class="sa-md-lb-deals-cnt col-num">${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</span>
+            </div>
+            <div class="sa-md-lb-metric col-num">
+              <span class="sa-md-pct-tag is-policy">${fmtPct(pcPct)}</span>
+              <strong>${esc(fmtHkdYi(pcHkd))}</strong>
+            </div>
+          </div>
+          <div class="sa-md-mini-split">
+            <div class="sa-md-mini-track" title="国资平台 ${fmtPct(statePct)} + 场外/专户 ${fmtPct(conduitPct)} + 单一载体 ${fmtPct(spvPct)} = ${fmtPct(pcPct)}">
+              <span class="is-seg-state" style="width:${barState.toFixed(1)}%"></span>
+              <span class="is-seg-conduit" style="width:${barCond.toFixed(1)}%"></span>
+              <span class="is-seg-spv" style="width:${barSpv.toFixed(1)}%"></span>
+            </div>
+            <div class="sa-md-sub-pills col-num">
+              <span><i class="sa-md-mini-dot is-seg-state"></i>国资平台 ${fmtPct(statePct)}</span>
+              <span><i class="sa-md-mini-dot is-seg-conduit"></i>场外/专户 ${fmtPct(conduitPct)}</span>
+              <span><i class="sa-md-mini-dot is-seg-spv"></i>单一载体 ${fmtPct(spvPct)}</span>
+              ${trsPct > 0.05 ? `<span class="sa-md-trs-badge" title="该赛道跨阵营明确披露之场外互换 TRS 或非酌情专户认购占总披露规模比例">含TRS/非酌情 ${fmtPct(trsPct)}</span>` : ""}
+            </div>
+          </div>
+          ${invs.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">主要主体</span><div class="sa-md-chips">${invs.map(renderInvestorChip).join("")}</div></div>` : ""}
+          ${deals.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">涉及标的</span><div class="sa-md-chips">${deals.map((d) => renderDealChip(d, data, "policyConduitPct")).join("")}</div></div>` : ""}
+        </article>
+      `;
+    };
+
+    const pillarScopeChip = activePillar
+      ? `<button type="button" class="sa-md-scope-chip${mandateState.lbFilterByPillar ? " is-active" : ""}" data-sa-mandate-lb-pillar-toggle>
+           ${mandateState.lbFilterByPillar ? `仅看 ${esc(data.pillarById?.get(activePillar)?.shortLabel || activePillar)} ×` : `聚焦当前板块 (${esc(data.pillarById?.get(activePillar)?.shortLabel || activePillar)})`}
+         </button>`
+      : "";
+
+    const dualCardsHtml = `
+      <div class="sa-md-dual-head">
+        <span>细分赛道认购主体分布对照 · 按披露获配金额与占比客观列示</span>
+        ${pillarScopeChip}
+      </div>
+      <div class="sa-md-dual-grid">
+        <section class="sa-md-lb-card is-global" aria-label="国际长线与产业战投获配赛道分布">
+          <header class="sa-md-lb-head">
+            <div>
+              <h3>国际长线与产业战投获配赛道分布</h3>
+              <p>主权养老 · 国际长线资管 · PE/旗舰私募 · 产业战投</p>
+            </div>
+            <div class="sa-seg-group" role="group" aria-label="左侧赛道排序">
+              <button type="button" class="sa-seg-btn${mandateState.lbLeftSort === "hkd" ? " is-active" : ""}" data-sa-mandate-lb-sort="hkd">金额</button>
+              <button type="button" class="sa-seg-btn${mandateState.lbLeftSort === "pct" ? " is-active" : ""}" data-sa-mandate-lb-sort="pct">占比</button>
+            </div>
+          </header>
+          <div class="sa-md-lb-list">
+            ${leftShown.length ? leftShown.map(renderLeftCardItem).join("") : `<div class="sa-md-lb-empty">当前窗口暂无国际长线或产业战投获配记录</div>`}
+          </div>
+          ${leftCandidates.length > 6 ? `<button type="button" class="sa-md-more-btn" data-sa-mandate-expand="left">${mandateState.expandLeft ? "收起部分赛道 ▴" : `展开全部 ${Math.min(18, leftCandidates.length)} 条赛道 ▾`}</button>` : ""}
+        </section>
+
+        <section class="sa-md-lb-card is-policy" aria-label="国资平台·场外专户与单一载体获配赛道分布">
+          <header class="sa-md-lb-head">
+            <div>
+              <h3>国资平台·场外专户与单一载体获配赛道分布</h3>
+              <p>拆解国资政策平台、券商场外/专户及单一公司/个人载体比例${rightFallbackNote ? "（当前窄窗口自动放宽至 ≥1 宗）" : ""}</p>
+            </div>
+            <div class="sa-seg-group" role="group" aria-label="右侧最小宗数阈值">
+              <button type="button" class="sa-seg-btn${mandateState.minDeals === 2 ? " is-active" : ""}" data-sa-mandate-mindeals="2">≥2宗</button>
+              <button type="button" class="sa-seg-btn${mandateState.minDeals === 1 ? " is-active" : ""}" data-sa-mandate-mindeals="1">全部</button>
+            </div>
+          </header>
+          <div class="sa-md-lb-list">
+            ${rightShown.length ? rightShown.map(renderRightCardItem).join("") : `<div class="sa-md-lb-empty">当前筛选窗口暂无国资平台、场外专户或单一载体获配记录</div>`}
+          </div>
+          ${rightCandidates.length > 6 ? `<button type="button" class="sa-md-more-btn" data-sa-mandate-expand="right">${mandateState.expandRight ? "收起部分赛道 ▴" : `展开全部 ${Math.min(18, rightCandidates.length)} 条赛道 ▾`}</button>` : ""}
+        </section>
+      </div>
+    `;
+
+    const asOfTxt = microstructure.asOf || data.snapshotDate || "2026-11-30";
+    const footnoteTxt = `统计口径：基于 2026 年港交所主板已定价现金 IPO 之招股章程及 FINI 配发结果公告法定披露（截至 ${asOfTxt}），按 9 阵营原色归并至 4 大客观资金组；点击任一机构芯片直达投资者画像，点击标的芯片直达发行档案。`;
+
+    return `
+      <div class="sa-syn-body sa-md-body">
+        ${toolbarHtml}
+        ${scrubberHtml}
+        ${kpiHtml}
+        ${legendHtml}
+        ${matrixHtml}
+        ${dualCardsHtml}
+        <p class="sa-syn-footnote" title="${esc(footnoteTxt)}">${esc(footnoteTxt)}</p>
+      </div>
+    `;
+  }
+
+  function handleSectorMandateClick(event, atlasUi, hooks = {}) {
+    const t = event?.target;
+    if (!t || typeof t.closest !== "function") return false;
+
+    const scopeBtn = t.closest("[data-sa-mandate-scope]");
+    if (scopeBtn) {
+      const next = scopeBtn.dataset.saMandateScope === "csOnly" ? "csOnly" : "csPlusDisclosedIntl";
+      if (mandateState.scope !== next) {
+        mandateState.scope = next;
+        hooks.rerender?.();
+      }
+      return true;
+    }
+
+    const winBtn = t.closest("[data-sa-mandate-window]");
+    if (winBtn) {
+      const next = ["all", "quarterly", "rolling3m"].includes(winBtn.dataset.saMandateWindow)
+        ? winBtn.dataset.saMandateWindow
+        : "all";
+      const prev = mandateState.window;
+      mandateState.window = next;
+      if (atlasUi && next !== "all") {
+        const fromGran = prev === "rolling3m" ? "rolling3m" : "quarterly";
+        if (atlasUi.periodKey && prev !== "all" && prev !== next) {
+          atlasUi.periodKey = convertPeriodKey(atlasUi.periodKey, fromGran, next);
+        }
+        atlasUi.granularity = next;
+      }
+      hooks.rerender?.();
+      return true;
+    }
+
+    const sortBtn = t.closest("[data-sa-mandate-sort]");
+    if (sortBtn) {
+      const next = ["totalHkd", "globalIndPct", "policyConduitPct"].includes(sortBtn.dataset.saMandateSort)
+        ? sortBtn.dataset.saMandateSort
+        : "totalHkd";
+      if (mandateState.sort !== next) {
+        mandateState.sort = next;
+        hooks.rerender?.();
+      }
+      return true;
+    }
+
+    const periodBtn = t.closest("[data-sa-mandate-period]");
+    if (periodBtn) {
+      const pk = String(periodBtn.dataset.saMandatePeriod || "").trim();
+      if (atlasUi && pk) {
+        atlasUi.periodKey = pk;
+        if (/^\d{4}Q[1-4]$/.test(pk)) atlasUi.granularity = "quarterly";
+        else if (/^\d{4}-\d{2}$/.test(pk)) atlasUi.granularity = "rolling3m";
+      }
+      hooks.rerender?.();
+      return true;
+    }
+
+    const lbSortBtn = t.closest("[data-sa-mandate-lb-sort]");
+    if (lbSortBtn) {
+      const next = lbSortBtn.dataset.saMandateLbSort === "pct" ? "pct" : "hkd";
+      if (mandateState.lbLeftSort !== next) {
+        mandateState.lbLeftSort = next;
+        hooks.rerender?.();
+      }
+      return true;
+    }
+
+    const minDealsBtn = t.closest("[data-sa-mandate-mindeals]");
+    if (minDealsBtn) {
+      const next = Number(minDealsBtn.dataset.saMandateMindeals) === 1 ? 1 : 2;
+      if (mandateState.minDeals !== next) {
+        mandateState.minDeals = next;
+        hooks.rerender?.();
+      }
+      return true;
+    }
+
+    if (t.closest("[data-sa-mandate-lb-pillar-toggle]")) {
+      mandateState.lbFilterByPillar = !mandateState.lbFilterByPillar;
+      hooks.rerender?.();
+      return true;
+    }
+
+    const expandBtn = t.closest("[data-sa-mandate-expand]");
+    if (expandBtn) {
+      if (expandBtn.dataset.saMandateExpand === "left") mandateState.expandLeft = !mandateState.expandLeft;
+      else if (expandBtn.dataset.saMandateExpand === "right") mandateState.expandRight = !mandateState.expandRight;
+      hooks.rerender?.();
+      return true;
+    }
+
+    return false;
+  }
+
+  function handleSectorMandateInput(event, atlasUi, hooks = {}) {
+    const target = event?.target;
+    if (!target || target.id !== "saMandateSlider") return false;
+    const microstructure = hooks.getMicrostructure?.()
+      || (typeof globalThis.__yingsightMicrostructure === "function" ? globalThis.__yingsightMicrostructure() : null);
+    const scopeKey = mandateState.scope === "csOnly" ? "csOnly" : "csPlusDisclosedIntl";
+    const series = microstructure?.sectorMandateRollups?.scopes?.[scopeKey]?.rolling3m || [];
+    const idx = Math.max(0, Math.min(series.length - 1, Number(target.value) || 0));
+    const frame = series[idx];
+    if (atlasUi && frame?.key) {
+      atlasUi.periodKey = frame.key;
+      atlasUi.granularity = "rolling3m";
+    }
+    hooks.rerender?.();
+    return true;
+  }
+
+  /* ========================================================================
+     MODULE 4: Pace View —「港交所官方受理 vs 公开挂网（隐含密交监测）」Widget
+     ======================================================================== */
+  function buildMergedUnveiledCases(ct, records, feeRows, recordRegimeMetaFn) {
+    const list = [];
+    const seenIssuerIds = new Set();
+    const seenCodes = new Set();
+
+    const recordById = new Map((Array.isArray(records) ? records : []).map((r) => [r.id, r]));
+    const recordByCode = new Map();
+    for (const r of Array.isArray(records) ? records : []) {
+      const c = String(r.hkexListingStockCode || "").trim();
+      if (c && !recordByCode.has(c)) recordByCode.set(c, r);
+    }
+    const feeByIssuerId = new Map();
+    const feeByCode = new Map();
+    for (const f of Array.isArray(feeRows) ? feeRows : []) {
+      if (f?.issuerId && !feeByIssuerId.has(f.issuerId)) feeByIssuerId.set(f.issuerId, f);
+      if (f?.code && !feeByCode.has(String(f.code))) feeByCode.set(String(f.code), f);
+    }
+
+    const normalizeRegimes = (raw) => {
+      const arr = Array.isArray(raw) ? raw : [];
+      const out = [];
+      const seen = new Set();
+      for (const item of arr) {
+        const s = String(item || "").trim();
+        const up = s.toUpperCase();
+        const mapped = up === "A+H" || up === "AH" ? "A+H"
+          : up === "18A" ? "18A"
+          : up === "18C" ? "18C"
+          : up === "WVR" || up === "8A" ? "WVR"
+          : up === "19C" || up === "SECONDARY" ? "19C"
+          : /PN15|分拆/i.test(s) ? "PN15分拆"
+          : "";
+        if (mapped && !seen.has(mapped)) {
+          seen.add(mapped);
+          out.push(mapped);
+        }
+      }
+      return out;
+    };
+
+    for (const c of Array.isArray(ct?.unveiledCases) ? ct.unveiledCases : []) {
+      if (!c) continue;
+      const code = String(c.code || "").trim();
+      const matchedRec = (c.issuerId && recordById.get(c.issuerId)) || (code && recordByCode.get(code)) || null;
+      const issuerId = matchedRec?.id || c.issuerId || "";
+      const feeRow = (issuerId && feeByIssuerId.get(issuerId)) || (code && feeByCode.get(code)) || null;
+      if (issuerId) seenIssuerIds.add(issuerId);
+      if (code) seenCodes.add(code);
+
+      list.push({
+        issuerId,
+        inTracker: Boolean(matchedRec),
+        roundId: c.roundId || feeRow?.id || "",
+        nameZh: c.nameZh || matchedRec?.csrcName || matchedRec?.issuerName || c.nameEn || code,
+        nameEn: c.nameEn || matchedRec?.issuerName || "",
+        code,
+        aShareCode: c.aShareCode || matchedRec?.aShareCode || "",
+        status: c.status || (matchedRec?.practicalStage === "listed" ? "listed" : "applying"),
+        primaryPillarId: c.primaryPillarId || "",
+        primaryTrackId: c.primaryTrackId || "",
+        primaryTrackLabel: c.primaryTrackLabel || "",
+        regimes: normalizeRegimes(c.regimes),
+        confDate: c.confDate || matchedRec?.hkexConfidentialFilingDate || "",
+        phipDate: c.phipDate || "",
+        listingDate: c.listingDate || matchedRec?.hkexListingDate || "",
+        discoveryBasis: c.discoveryBasis || c.discoveryLabelZh || "保密递交披露样本",
+        evidenceNote: c.evidenceNote || "",
+        sourceUrl: c.sourceUrl || matchedRec?.hkexLatestDocumentUrl || "",
+      });
+    }
+
+    // Backfill from csrc_tracker_public.json confidential records not already listed in unveiledCases
+    for (const r of Array.isArray(records) ? records : []) {
+      const code = String(r.hkexListingStockCode || "").trim();
+      if (seenIssuerIds.has(r.id) || (code && seenCodes.has(code))) continue;
+      const isConf = typeof recordRegimeMetaFn === "function"
+        ? Boolean(recordRegimeMetaFn(r)?.isConfidential)
+        : Boolean(
+            r.hkexConfidentialFilingDate
+            || r.confidentialRouteSuspected
+            || (r.statusTags || []).includes("密交")
+            || (r.timelineFlags || []).includes("confidential_route_suspected")
+            || r.listedSubmissionEvidence?.kind === "confidential_submission"
+          );
+      if (!isConf) continue;
+
+      const regMeta = typeof recordRegimeMetaFn === "function" ? recordRegimeMetaFn(r) : null;
+      const namePool = `${r.csrcName || ""} ${r.issuerName || ""} ${r.hkexListingCompanyName || ""}`;
+      const tagPool = [...(r.industryTags || []), ...(r.statusTags || []), r.specialListingRoute || ""].join(" ");
+      const regimes = [];
+      if (r.isAH || r.aShareCode) regimes.push("A+H");
+      if (regMeta ? regMeta.is18A : (/[-－—]\s*B(?:\s|$|[-－—])/i.test(namePool) || /\b18A\b/i.test(tagPool))) regimes.push("18A");
+      if (regMeta ? regMeta.is18C : (/[-－—]\s*P(?:C)?(?:\s|$|[-－—])/i.test(namePool) || /\b18C\b/i.test(tagPool))) regimes.push("18C");
+      if (regMeta ? regMeta.isWvr : (/[-－—]\s*(?:W|SW)(?:\s|$|[-－—])/i.test(namePool) || /\b(?:WVR|8A)\b/i.test(tagPool))) regimes.push("WVR");
+      if (regMeta ? regMeta.isSecondary : (/[-－—]\s*(?:S|SW)(?:\s|$|[-－—])/i.test(namePool) || /\b19C\b/i.test(tagPool))) regimes.push("19C");
+
+      const feeRow = feeByIssuerId.get(r.id) || (code ? feeByCode.get(code) : null) || null;
+      const ecmEntry = globalThis.YINGSIGHT_ECM_TAXONOMY?.byIssuerId?.[r.id] || null;
+      const primaryTrackId = ecmEntry?.tracks?.[0] || "";
+      const trackObj = primaryTrackId
+        ? (globalThis.YINGSIGHT_ECM_TAXONOMY?.tracks || []).find((t) => t.id === primaryTrackId)
+        : null;
+
+      seenIssuerIds.add(r.id);
+      if (code) seenCodes.add(code);
+
+      list.push({
+        issuerId: r.id,
+        inTracker: true,
+        roundId: feeRow?.id || "",
+        nameZh: r.csrcName || r.issuerName || r.id,
+        nameEn: r.csrcName ? (r.issuerName || "") : "",
+        code,
+        aShareCode: r.aShareCode || "",
+        status: r.practicalStage === "listed" || r.hkexListingDate ? "listed" : "applying",
+        primaryPillarId: trackObj?.pillarId || "",
+        primaryTrackId,
+        regimes,
+        confDate: r.hkexConfidentialFilingDate || "",
+        phipDate: r.listedSubmissionEvidence?.publicDocumentType === "PHIP" ? (r.listedSubmissionEvidence.date || "") : "",
+        listingDate: r.hkexListingDate || "",
+        discoveryBasis: r.listedSubmissionEvidence?.kind === "confidential_submission"
+          ? "无公开首版A1直发PHIP"
+          : (r.aShareCode ? "A股公告或备案披露密交" : "备案与公开资料核实密交"),
+        sourceUrl: r.listedSubmissionEvidence?.url || r.hkexLatestDocumentUrl || "",
+      });
+    }
+
+    list.sort((a, b) => {
+      const dA = a.listingDate || a.phipDate || a.confDate || "";
+      const dB = b.listingDate || b.phipDate || b.confDate || "";
+      return dB.localeCompare(dA) || String(a.nameZh).localeCompare(String(b.nameZh), "zh-Hans");
+    });
+
+    return list;
+  }
+
+  function getConfidentialIssuerIds(microstructure) {
+    const out = new Set();
+    const cases = microstructure?.confidentialTracker?.unveiledCases;
+    if (Array.isArray(cases)) {
+      for (const c of cases) {
+        if (c?.issuerId) out.add(String(c.issuerId));
+      }
+    }
+    return out;
+  }
+
+  function getConfidentialStockCodes(microstructure) {
+    const out = new Set();
+    const cases = microstructure?.confidentialTracker?.unveiledCases;
+    if (Array.isArray(cases)) {
+      for (const c of cases) {
+        const code = String(c?.code || "").trim();
+        if (code) out.add(code);
+      }
+    }
+    return out;
+  }
+
+  function recordMatchesConfidentialFilter(record, microstructure, recordRegimeMetaFn) {
+    if (!record) return false;
+    const ids = getConfidentialIssuerIds(microstructure);
+    if (ids.has(record.id)) return true;
+    const code = String(record.hkexListingStockCode || "").trim();
+    if (code && getConfidentialStockCodes(microstructure).has(code)) return true;
+    if (typeof recordRegimeMetaFn === "function" && recordRegimeMetaFn(record)?.isConfidential) return true;
+    return Boolean(
+      record.hkexConfidentialFilingDate
+      || record.confidentialRouteSuspected
+      || (record.statusTags || []).includes("密交")
+      || (record.timelineFlags || []).includes("confidential_route_suspected")
+      || record.listedSubmissionEvidence?.kind === "confidential_submission"
+    );
+  }
+
+  function shortConfPeriodLabel(p, dense = false) {
+    if (p.shortLabel) return p.shortLabel;
+    const k = String(p.key || "");
+    if (/^\d{4}-\d{2}$/.test(k)) {
+      const mo = Number(k.slice(5));
+      if (dense) return mo === 1 ? `${k.slice(2, 4)}·1` : `${mo}`;
+      return `${k.slice(2, 4)}·${k.slice(5)}`;
+    }
+    if (/^\d{4}Q[1-4]$/.test(k)) return `${k.slice(2, 4)}Q${k.slice(5)}`;
+    if (k.includes("..")) {
+      const [a, b] = k.split("..");
+      if (/^\d{4}-\d{2}$/.test(a) && /^\d{4}-\d{2}$/.test(b)) {
+        return a.slice(0, 4) === b.slice(0, 4)
+          ? `${a.slice(2, 4)}·${Number(a.slice(5))}–${Number(b.slice(5))}月`
+          : `${a.slice(2, 4)}·${a.slice(5)}–${b.slice(2, 4)}·${b.slice(5)}`;
+      }
+    }
+    return p.label || k;
+  }
+
+  function getActiveConfPeriods(ct) {
+    const hasQuarters = Array.isArray(ct?.quarters) && ct.quarters.length > 0;
+    const useQ = paceConfState.granularity === "quarter" && hasQuarters;
+    const raw = useQ ? ct.quarters : (Array.isArray(ct?.periods) ? ct.periods : []);
+    return {
+      periods: raw.filter((p) => p && safeNum(p.officialAccepted) > 0),
+      hasQuarters,
+      isQuarter: useQ,
+    };
+  }
+
+  function milestoneForPeriodKey(milestones, key, isQuarter) {
+    if (!Array.isArray(milestones) || !key) return null;
+    for (const m of milestones) {
+      if (!m?.date || !/^\d{4}-\d{2}/.test(m.date)) continue;
+      const ym = m.date.slice(0, 7);
+      if (!isQuarter && ym === key) return m;
+      if (isQuarter) {
+        const q = `${m.date.slice(0, 4)}Q${Math.floor((Number(m.date.slice(5, 7)) - 1) / 3) + 1}`;
+        if (q === key && /2025-05|2026-07/.test(ym)) return m;
+      }
+    }
+    return null;
+  }
+
+  function milestoneShortTag(m) {
+    if (!m) return "";
+    const d = String(m.date || "");
+    if (d.startsWith("2025-05")) return "5/6 科企专线";
+    if (d.startsWith("2026-07")) return "7/24 全员密交";
+    if (d.startsWith("2026-08")) return "8/21 12M豁免";
+    return m.label || d;
+  }
+
+  function periodTypeBadge(type) {
+    if (type === "month") return "单月";
+    if (type === "quarter") return "季度";
+    if (type === "multi_month") return "多月汇总";
+    if (type === "ytd") return "年累计";
+    return "";
+  }
+
+  function resolveEffectiveChartMode(periods) {
+    if (paceConfState.chartMode === "share" || paceConfState.chartMode === "count") {
+      return paceConfState.chartMode;
+    }
+    if (!Array.isArray(periods) || periods.length <= 1) return "share";
+    const types = new Set(periods.map((p) => p.periodType || "month"));
+    if (types.size > 1) return "share";
+    const totals = periods.map((p) => Math.max(0, safeNum(p.officialAccepted))).filter((n) => n > 0);
+    if (!totals.length) return "share";
+    const maxV = Math.max(...totals);
+    const minV = Math.min(...totals);
+    return maxV / Math.max(1, minV) <= 8 ? "count" : "share";
+  }
+
+  function formatPeriodDetailHtml(p) {
+    if (!p) return "";
+    const off = safeNum(p.officialAccepted);
+    const pub = safeNum(p.publicFirstEquityA1);
+    const refile = safeNum(p.publicRefilingOver3m) + safeNum(p.nonA1MainBoardRoutes);
+    const imp = safeNum(p.impliedConfidential);
+    const pct = Number.isFinite(Number(p.impliedConfidentialPct))
+      ? Number(p.impliedConfidentialPct)
+      : (off > 0 ? (imp / off) * 100 : 0);
+    const typeTag = periodTypeBadge(p.periodType);
+    const srcLink = p.sourceUrl
+      ? ` <a class="pace-conf-src-link" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">港交所原件 ↗</a>`
+      : "";
+    return `
+      <span class="pace-conf-detail-main col-num">
+        <strong>${esc(p.label || p.key)}</strong>${typeTag ? ` <em class="pace-conf-type-tag">${esc(typeTag)}</em>` : ""}：官方新受理 <strong>${fmtInt(off)}</strong> 宗 = 公开首版 A1 <strong>${fmtInt(pub)}</strong> 宗${refile > 0 ? ` + 失效>3M重递/转板 <strong>${fmtInt(refile)}</strong> 宗` : ""} + 隐含保密递交/未挂网 <strong class="is-amber">${fmtInt(imp)} 宗 (${fmtPct(pct)})</strong>
+      </span>
+      ${p.footnote ? `<span class="pace-conf-detail-note">${esc(p.footnote)}${srcLink}</span>` : (srcLink ? `<span class="pace-conf-detail-note">${srcLink}</span>` : "")}
+    `;
+  }
+
+  function renderConfidentialFilingWidget(options = {}) {
+    const microstructure = options.microstructure
+      || (typeof globalThis.__yingsightMicrostructure === "function" ? globalThis.__yingsightMicrostructure() : null);
+    const ct = microstructure?.confidentialTracker;
+    if (!ct || !ct.headline) return "";
+
+    const h = ct.headline;
+    const state = options.state || {};
+    const records = Array.isArray(options.records) ? options.records : [];
+    const feeRows = Array.isArray(options.feeRows) ? options.feeRows : [];
+    const taxonomy = options.taxonomy || globalThis.YINGSIGHT_ECM_TAXONOMY || null;
+    const trackById = new Map((taxonomy?.tracks || []).map((t) => [t.id, t]));
+    const recordRegimeMetaFn = options.recordRegimeMeta || (typeof globalThis.recordRegimeMeta === "function" ? globalThis.recordRegimeMeta : null);
+
+    const { periods, hasQuarters, isQuarter } = getActiveConfPeriods(ct);
+    const isDense = periods.length > 12;
+    const selIdx = paceConfState.selectedPeriodIdx >= 0 && paceConfState.selectedPeriodIdx < periods.length
+      ? paceConfState.selectedPeriodIdx
+      : Math.max(0, periods.length - 1);
+    const selectedPeriod = periods[selIdx] || null;
+    const effMode = resolveEffectiveChartMode(periods);
+    const milestones = Array.isArray(ct.policyMilestones) ? ct.policyMilestones : [];
+    const regimePhases = Array.isArray(ct.regimePhases) ? ct.regimePhases : [];
+
+    const unveiledAll = buildMergedUnveiledCases(ct, records, feeRows, recordRegimeMetaFn);
+    const inTrackerCases = unveiledAll.filter((c) => c.inTracker);
+    const offshoreOnlyCases = unveiledAll.filter((c) => !c.inTracker);
+    const isFilterOn = Boolean(state.paceConfidentialOnly);
+    const drawerOpen = isFilterOn || paceConfState.drawerExpanded;
+
+    // Regime summary counts (prefer reconciled unveiledAll so counts always match clickable pills!)
+    const regimeCounts = { "18C": 0, "WVR": 0, "18A": 0, "PN15分拆": 0, "A+H": 0, "19C": 0, other: 0 };
+    for (const c of unveiledAll) {
+      if (!c.regimes.length) {
+        regimeCounts.other += 1;
+      } else {
+        for (const rg of c.regimes) {
+          if (rg in regimeCounts) regimeCounts[rg] += 1;
+        }
+      }
+    }
+    const regimePills = [
+      ["18C", "18C"],
+      ["WVR", "WVR"],
+      ["18A", "18A"],
+      ["PN15分拆", "PN15分拆"],
+      ["A+H", "A+H"],
+      ["19C", "19C"],
+    ].filter(([k]) => regimeCounts[k] > 0);
+
+    // Headline numbers
+    const ytdOfficial = safeNum(h.ytdOfficialAccepted);
+    const ytdPublic = safeNum(h.ytdPublicFirstA1);
+    const ytdRefile = safeNum(h.ytdPublicRefilingOver3m) + safeNum(h.ytdNonA1Routes);
+    const ytdImplied = safeNum(h.ytdImpliedConfidential);
+    const ytdPct = Number.isFinite(Number(h.ytdImpliedPct))
+      ? Number(h.ytdImpliedPct)
+      : (ytdOfficial > 0 ? (ytdImplied / ytdOfficial) * 100 : 0);
+
+    const latestKey = h.latestMonthKey || "2026-11";
+    const latestOff = safeNum(h.latestMonthOfficial);
+    const latestPub = safeNum(h.latestMonthPublicFirstA1);
+    const latestImp = Number.isFinite(Number(h.latestMonthImplied))
+      ? Number(h.latestMonthImplied)
+      : Math.max(0, latestOff - latestPub);
+
+    const activeOff = safeNum(h.activeOfficialStock);
+    const activeProc = safeNum(h.activeProcessing);
+    const activeAppr = safeNum(h.activeApprovedPending);
+    const activePub = safeNum(h.activePublicStock);
+    const asOfDate = h.asOf || ct.asOf || "2026-11-30";
+
+    // Build Stacked Bar Chart
+    const maxTotal = Math.max(1, ...periods.map((p) => safeNum(p.officialAccepted)));
+    const barsHtml = periods.map((p, idx) => {
+      const off = safeNum(p.officialAccepted);
+      const pub = Math.max(0, safeNum(p.publicFirstEquityA1));
+      const refile = Math.max(0, safeNum(p.publicRefilingOver3m) + safeNum(p.nonA1MainBoardRoutes));
+      const imp = Math.max(0, safeNum(p.impliedConfidential));
+      const denom = Math.max(1, off, pub + refile + imp);
+      const pctImp = Number.isFinite(Number(p.impliedConfidentialPct))
+        ? Number(p.impliedConfidentialPct)
+        : (off > 0 ? (imp / off) * 100 : 0);
+
+      const barHeightPct = effMode === "count" ? Math.max(14, (off / maxTotal) * 100) : 100;
+      const pubH = (pub / denom) * 100;
+      const refileH = (refile / denom) * 100;
+      const impH = Math.max(0, 100 - pubH - refileH);
+
+      const ms = milestoneForPeriodKey(milestones, p.key, isQuarter);
+      const msPrimary = ms && (String(ms.date || "").startsWith("2025-05") || String(ms.date || "").startsWith("2026-07"));
+      const tip = `${p.label || p.key}：官方主板新受理 ${fmtInt(off)} 宗 · 公开首版 A1 ${fmtInt(pub)} 宗${refile > 0 ? ` · 失效>3M重递/转板 ${fmtInt(refile)} 宗` : ""} · 隐含密交/未挂网 ${fmtInt(imp)} 宗 (${fmtPct(pctImp)})${ms ? `\n政策节点：${ms.date} ${ms.label}` : ""}${p.footnote ? `\n${p.footnote}` : ""}`;
+      const isCur = idx === selIdx;
+      const isLatest = idx === periods.length - 1;
+
+      return `
+        <button type="button" class="pace-conf-col${isCur ? " is-selected" : ""}${isLatest ? " is-latest" : ""}${msPrimary ? " has-milestone" : ""}" data-pace-conf-period="${idx}" title="${esc(tip)}" aria-pressed="${isCur}">
+          ${msPrimary ? `<span class="pace-conf-ms-pin">${esc(milestoneShortTag(ms))}</span>` : ""}
+          <span class="pace-conf-col-top col-num">
+            <strong>${fmtInt(off)}</strong>
+            ${!isDense ? `<em class="${pctImp >= 30 ? "is-high" : ""}">${Math.round(pctImp)}%</em>` : ""}
+          </span>
+          <span class="pace-conf-col-well">
+            <span class="pace-conf-stack" style="height:${barHeightPct.toFixed(1)}%">
+              ${impH > 0.2 ? `<i class="pace-conf-seg is-implied" style="height:${impH.toFixed(2)}%"></i>` : ""}
+              ${refileH > 0.2 ? `<i class="pace-conf-seg is-refile" style="height:${refileH.toFixed(2)}%"></i>` : ""}
+              ${pubH > 0.2 ? `<i class="pace-conf-seg is-public" style="height:${pubH.toFixed(2)}%"></i>` : ""}
+            </span>
+          </span>
+          <span class="pace-conf-col-lbl">${esc(shortConfPeriodLabel(p, isDense))}</span>
+        </button>
+      `;
+    }).join("");
+
+    // Calibration Exclusions
+    const calibNotes = Array.isArray(h.calibrationNotes) && h.calibrationNotes.length
+      ? h.calibrationNotes
+      : [
+          "剔除第 20/21 章投资工具（OFC/ETF）及 GEM 申请，对齐纯主板股权口径。",
+          "剔除失效 3 个月内重新递交之延续申请（港交所《进展报告》不计入新受理）。",
+          "单列失效满 3 个月重递及转板/De-SPAC，并注明月末最后 1–2 个交易日受理、次月初挂网之跨月时滞。",
+        ];
+
+    // Unveiled Cases Drawer HTML
+    let drawerHtml = "";
+    if (drawerOpen) {
+      const scopedList = unveiledAll.filter((c) => {
+        if (paceConfState.drawerScope === "in_tracker" && !c.inTracker) return false;
+        if (paceConfState.drawerScope === "offshore" && c.inTracker) return false;
+        if (paceConfState.drawerRegime !== "all") {
+          if (paceConfState.drawerRegime === "other") return c.regimes.length === 0;
+          if (!c.regimes.includes(paceConfState.drawerRegime)) return false;
+        }
+        return true;
+      });
+
+      const statusLabelOf = (st) => {
+        if (st === "listed") return { txt: "已上市", cls: "is-listed" };
+        if (st === "phip") return { txt: "直挂PHIP", cls: "is-phip" };
+        if (st === "lapsed") return { txt: "已失效", cls: "is-lapsed" };
+        return { txt: "在审/已公告", cls: "is-applying" };
+      };
+
+      const rowsHtml = scopedList.length
+        ? scopedList.map((c) => {
+            const st = statusLabelOf(c.status);
+            const tObj = c.primaryTrackId ? trackById.get(c.primaryTrackId) : null;
+            const trackLabel = tObj ? (tObj.shortLabel || tObj.label) : (c.primaryTrackLabel || "");
+            const dateParts = [
+              c.confDate ? `密交 ${c.confDate}` : "",
+              c.phipDate ? `PHIP ${c.phipDate}` : "",
+              c.listingDate ? `挂牌 ${c.listingDate}` : "",
+            ].filter(Boolean).join(" · ");
+
+            const nameBtn = c.roundId
+              ? `<button type="button" class="pace-conf-case-name" data-global-round="${esc(c.roundId)}" title="打开发行档案">${esc(c.nameZh)} ↗</button>`
+              : c.inTracker && c.issuerId
+                ? `<button type="button" class="pace-conf-case-name" data-global-issuer="${esc(c.issuerId)}" title="打开监管档案">${esc(c.nameZh)} ↗</button>`
+                : `<span class="pace-conf-case-name is-plain">${esc(c.nameZh)}</span>`;
+
+            return `
+              <div class="pace-conf-case-item${c.inTracker ? "" : " is-offshore"}"${c.evidenceNote ? ` title="${esc(c.evidenceNote)}"` : ""}>
+                <div class="pace-conf-case-main">
+                  <div class="pace-conf-case-head">
+                    ${nameBtn}
+                    ${c.code ? `<code class="pace-conf-code">${esc(c.code)}.HK</code>` : ""}
+                    ${c.aShareCode ? `<code class="pace-conf-code">A:${esc(c.aShareCode)}</code>` : ""}
+                    <span class="pace-conf-st ${st.cls}">${esc(st.txt)}</span>
+                    ${!c.inTracker ? `<span class="pace-conf-offshore-tag" title="境外/非证监会备案路径或尚无公开A1表内记录">表外补充</span>` : ""}
+                    ${c.regimes.map((rg) => `<span class="pace-conf-rg">${esc(rg)}</span>`).join("")}
+                    ${trackLabel ? `<span class="pace-conf-track">${esc(trackLabel)}</span>` : ""}
+                  </div>
+                  <div class="pace-conf-case-sub">
+                    <span>${esc(c.discoveryBasis)}</span>
+                    ${dateParts ? `<span class="col-num">· ${esc(dateParts)}</span>` : ""}
+                  </div>
+                </div>
+                <div class="pace-conf-case-actions">
+                  ${c.inTracker && c.issuerId ? `<button type="button" class="pace-conf-act-link" data-global-issuer="${esc(c.issuerId)}">监管档案</button>` : ""}
+                  ${c.roundId ? `<button type="button" class="pace-conf-act-link" data-global-round="${esc(c.roundId)}">发行档案</button>` : ""}
+                  ${c.sourceUrl ? `<a class="pace-conf-act-link" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener noreferrer">原件 ↗</a>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="pace-conf-drawer-empty">当前筛选组合下暂无已揭晓密交样本</div>`;
+
+      drawerHtml = `
+        <div class="pace-conf-drawer" role="region" aria-label="已揭晓密交实证样本清单">
+          <div class="pace-conf-drawer-bar">
+            <div class="pace-conf-drawer-tabs" role="group" aria-label="密交样本归属筛选">
+              <button type="button" class="pace-mini-chip${paceConfState.drawerScope === "all" ? " is-active" : ""}" data-pace-conf-drawer-scope="all">全部实证 ${unveiledAll.length}</button>
+              <button type="button" class="pace-mini-chip${paceConfState.drawerScope === "in_tracker" ? " is-active" : ""}" data-pace-conf-drawer-scope="in_tracker">备案表内 ${inTrackerCases.length}</button>
+              ${offshoreOnlyCases.length > 0 ? `<button type="button" class="pace-mini-chip${paceConfState.drawerScope === "offshore" ? " is-active" : ""}" data-pace-conf-drawer-scope="offshore">表外补充 ${offshoreOnlyCases.length}</button>` : ""}
+            </div>
+            <div class="pace-conf-drawer-right">
+              ${isFilterOn ? `<span class="pace-conf-sync-note">下方列表已同步筛选在库密交项目</span><button type="button" class="pace-mini-chip" data-pace-conf-scroll-table>定位列表 ↓</button>` : ""}
+              <button type="button" class="pace-mini-chip" data-pace-conf-drawer-toggle>收起清单 ▴</button>
+            </div>
+          </div>
+          <div class="pace-conf-case-list">${rowsHtml}</div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="pace-intel-card pace-conf-card" data-pace-conf-root>
+        <div class="pace-intel-head pace-conf-head">
+          <div class="pace-conf-title-wrap">
+            <span>港交所官方受理 vs 公开挂网（隐含密交监测）</span>
+            <small class="col-num">截至 ${esc(asOfDate)} · 纯主板股权口径</small>
+            ${h.sourceUrl ? `<a class="pace-conf-src-link" href="${esc(h.sourceUrl)}" target="_blank" rel="noopener noreferrer">港交所进展报告 ↗</a>` : ""}
+          </div>
+          <div class="pace-conf-head-actions">
+            ${hasQuarters ? `
+              <div class="pace-conf-mode-grp" role="group" aria-label="时间粒度切换">
+                <button type="button" class="pace-mini-chip${!isQuarter ? " is-active" : ""}" data-pace-conf-gran="month">月度</button>
+                <button type="button" class="pace-mini-chip${isQuarter ? " is-active" : ""}" data-pace-conf-gran="quarter">季度</button>
+              </div>
+            ` : ""}
+            ${periods.length > 1 ? `
+              <div class="pace-conf-mode-grp" role="group" aria-label="图表纵轴口径">
+                <button type="button" class="pace-mini-chip${effMode === "count" ? " is-active" : ""}" data-pace-conf-chart-mode="count">宗数</button>
+                <button type="button" class="pace-mini-chip${effMode === "share" ? " is-active" : ""}" data-pace-conf-chart-mode="share">占比 %</button>
+              </div>
+            ` : ""}
+            <button type="button" class="pace-conf-filter-btn${isFilterOn ? " is-active" : ""}" data-pace-conf-filter aria-pressed="${isFilterOn}">
+              ${isFilterOn ? `✓ 密交实证筛选中 (${inTrackerCases.length}/${unveiledAll.length} 宗) ×` : `已揭晓密交实证样本 (${unveiledAll.length} 宗) →`}
+            </button>
+          </div>
+        </div>
+
+        <div class="pace-conf-grid">
+          <div class="pace-conf-left">
+            <div class="pace-conf-kpis">
+              <div class="pace-conf-kpi-cell">
+                <span class="pace-conf-kpi-lbl">2026 YTD 主板新受理</span>
+                <strong class="col-num">${fmtInt(ytdOfficial)} 宗</strong>
+                <small class="col-num">公开首版 A1 ${fmtInt(ytdPublic)} 宗${ytdRefile > 0 ? ` · 逾期重递/转板 ${fmtInt(ytdRefile)} 宗` : ""}</small>
+              </div>
+              <div class="pace-conf-kpi-cell is-gap">
+                <span class="pace-conf-kpi-lbl">隐含保密递交及未挂网差额</span>
+                <strong class="col-num">~${fmtInt(ytdImplied)} 宗 <em>(${fmtPct(ytdPct)})</em></strong>
+                <small class="col-num">在审总池 ${fmtInt(activeOff)} 宗${activeProc || activeAppr ? `（处理中 ${fmtInt(activeProc)} + 待上市 ${fmtInt(activeAppr)}）` : ""} vs 公开挂网 ${fmtInt(activePub)} 宗</small>
+              </div>
+            </div>
+
+            <div class="pace-conf-highlight col-num">
+              <span class="pace-conf-hl-badge">${esc(latestKey)} 单月</span>
+              <span>官方主板新受理 <strong>${fmtInt(latestOff)} 宗</strong> vs 公开首版 A1 <strong>${fmtInt(latestPub)} 宗</strong>（隐含差额 <strong>${fmtInt(latestImp)} 宗 · ${fmtPct(latestOff > 0 ? (latestImp / latestOff) * 100 : 0)}</strong>）</span>
+            </div>
+
+            ${regimePhases.length ? `
+              <div class="pace-conf-phases col-num" aria-label="港交所保密递交政策阶段演进">
+                ${regimePhases.map((rp) => `<span class="pace-conf-phase-pill" title="${esc(rp.months || "")}：官方 ${fmtInt(rp.officialAccepted)} 宗 vs 公开及非A1 ${fmtInt(safeNum(rp.publicEquityNew) + safeNum(rp.nonA1MainBoardRoutes))} 宗 → 隐含密交 ${fmtInt(rp.impliedConfidential)} 宗 (${fmtPct(rp.impliedConfidentialPct)})">${esc(rp.label.replace(/（.*?）/g, ""))} <strong>${fmtPct(rp.impliedConfidentialPct)}</strong></span>`).join('<span class="pace-conf-phase-arr" aria-hidden="true">→</span>')}
+              </div>
+            ` : ""}
+
+            ${regimePills.length ? `
+              <div class="pace-conf-regimes">
+                <span class="pace-conf-rg-lbl">已揭晓密交板块分布</span>
+                <button type="button" class="pace-mini-chip${drawerOpen && paceConfState.drawerRegime === "all" ? " is-active" : ""}" data-pace-conf-regime="all">全部 ${unveiledAll.length}</button>
+                ${regimePills.map(([k, lbl]) => `<button type="button" class="pace-mini-chip${drawerOpen && paceConfState.drawerRegime === k ? " is-active" : ""}" data-pace-conf-regime="${esc(k)}">${esc(lbl)} ${regimeCounts[k]}</button>`).join("")}
+              </div>
+            ` : ""}
+
+            <details class="pace-conf-calib">
+              <summary>口径校准与 3 项防误算剔除说明${milestones.length ? `（含 ${milestones.length} 项港交所政策节点）` : ""} ▾</summary>
+              <ul>
+                ${calibNotes.map((n) => `<li>${esc(n)}</li>`).join("")}
+              </ul>
+              ${milestones.length ? `<div class="pace-conf-ms-links">${milestones.map((m) => `<a href="${esc(m.sourceUrl || "#")}" target="_blank" rel="noopener noreferrer" title="${esc(m.detail || "")}">${esc(m.date)} ${esc(m.label)} ↗</a>`).join("")}</div>` : ""}
+            </details>
+          </div>
+
+          <div class="pace-conf-right">
+            <div class="pace-conf-chart-legend">
+              <span><i class="pace-conf-swatch is-public"></i>公开首版主板 A1</span>
+              <span><i class="pace-conf-swatch is-refile"></i>失效&gt;3M重递/转板</span>
+              <span><i class="pace-conf-swatch is-implied"></i>隐含保密递交/未挂网</span>
+              <span class="pace-conf-chart-unit">${isDense ? "柱顶：官方新受理宗数 · 悬停/点击看明细" : "柱顶：受理宗数 · 隐含密交率"}</span>
+            </div>
+            <div class="pace-conf-chart-scroll">
+              <div class="pace-conf-chart${periods.length <= 4 ? " is-few" : ""}${isDense ? " is-dense" : ""}" role="group" aria-label="港交所月度官方受理与公开首版A1对比">
+                ${barsHtml || `<div class="pace-conf-empty">暂无核验期次数据</div>`}
+              </div>
+            </div>
+            <div class="pace-conf-detail-bar" data-pace-conf-detail>${formatPeriodDetailHtml(selectedPeriod)}</div>
+          </div>
+        </div>
+
+        ${drawerHtml}
+      </div>
+    `;
+  }
+
+  function handlePaceConfClick(event, hooks = {}) {
+    const t = event?.target;
+    if (!t || typeof t.closest !== "function") return false;
+    if (t.closest("[data-global-round], [data-global-issuer], [data-global-firm], [data-open-cornerstone], a")) {
+      return false;
+    }
+
+    const filterBtn = t.closest("[data-pace-conf-filter]");
+    if (filterBtn) {
+      const state = hooks.state;
+      if (!state) return false;
+      const nextOn = !state.paceConfidentialOnly;
+      const patch = { paceConfidentialOnly: nextOn };
+      if (nextOn) {
+        paceConfState.prevHkexStage = state.hkexStage || "applying";
+        paceConfState.drawerExpanded = true;
+        patch.hkexStage = "all";
+        patch.status = "all";
+        if (state.excludeTypes) {
+          const filteredEx = String(state.excludeTypes)
+            .split(",")
+            .map((s) => s.trim())
+            .filter((k) => k && k !== "confidential");
+          patch.excludeTypes = filteredEx.join(",");
+        }
+      } else {
+        paceConfState.drawerExpanded = false;
+        paceConfState.drawerRegime = "all";
+        if (paceConfState.prevHkexStage) {
+          patch.hkexStage = paceConfState.prevHkexStage;
+          paceConfState.prevHkexStage = "";
+        }
+      }
+      hooks.updateTracker?.(patch);
+      return true;
+    }
+
+    const regimeBtn = t.closest("[data-pace-conf-regime]");
+    if (regimeBtn) {
+      const rg = regimeBtn.dataset.paceConfRegime || "all";
+      const same = paceConfState.drawerExpanded && paceConfState.drawerRegime === rg;
+      if (same && !hooks.state?.paceConfidentialOnly) {
+        paceConfState.drawerExpanded = false;
+        paceConfState.drawerRegime = "all";
+      } else {
+        paceConfState.drawerExpanded = true;
+        paceConfState.drawerRegime = rg;
+      }
+      hooks.rerenderMetrics?.();
+      return true;
+    }
+
+    const granBtn = t.closest("[data-pace-conf-gran]");
+    if (granBtn) {
+      const next = granBtn.dataset.paceConfGran === "quarter" ? "quarter" : "month";
+      if (paceConfState.granularity !== next) {
+        paceConfState.granularity = next;
+        paceConfState.selectedPeriodIdx = -1;
+        hooks.rerenderMetrics?.();
+      }
+      return true;
+    }
+
+    const modeBtn = t.closest("[data-pace-conf-chart-mode]");
+    if (modeBtn) {
+      const next = modeBtn.dataset.paceConfChartMode === "count" ? "count" : "share";
+      paceConfState.chartMode = next;
+      hooks.rerenderMetrics?.();
+      return true;
+    }
+
+    const periodBtn = t.closest("[data-pace-conf-period]");
+    if (periodBtn) {
+      const idx = Number(periodBtn.dataset.paceConfPeriod);
+      if (Number.isInteger(idx) && idx >= 0) {
+        paceConfState.selectedPeriodIdx = idx;
+        hooks.rerenderMetrics?.();
+      }
+      return true;
+    }
+
+    if (t.closest("[data-pace-conf-drawer-toggle]")) {
+      paceConfState.drawerExpanded = !paceConfState.drawerExpanded;
+      if (!paceConfState.drawerExpanded && hooks.state?.paceConfidentialOnly) {
+        const patch = { paceConfidentialOnly: false };
+        if (paceConfState.prevHkexStage) {
+          patch.hkexStage = paceConfState.prevHkexStage;
+          paceConfState.prevHkexStage = "";
+        }
+        hooks.updateTracker?.(patch);
+      } else {
+        hooks.rerenderMetrics?.();
+      }
+      return true;
+    }
+
+    const scopeBtn = t.closest("[data-pace-conf-drawer-scope]");
+    if (scopeBtn) {
+      const next = ["all", "in_tracker", "offshore"].includes(scopeBtn.dataset.paceConfDrawerScope)
+        ? scopeBtn.dataset.paceConfDrawerScope
+        : "all";
+      paceConfState.drawerScope = next;
+      hooks.rerenderMetrics?.();
+      return true;
+    }
+
+    if (t.closest("[data-pace-conf-scroll-table]")) {
+      if (typeof document !== "undefined") {
+        document.getElementById("trackerRows")?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+      }
+      return true;
+    }
+
+    return false;
+  }
+
+  function handlePaceConfHover(event, microstructure) {
+    const t = event?.target;
+    if (!t || typeof t.closest !== "function") return;
+    const col = t.closest("[data-pace-conf-period]");
+    if (!col) return;
+    const root = col.closest("[data-pace-conf-root]");
+    const detailEl = root?.querySelector("[data-pace-conf-detail]");
+    if (!detailEl) return;
+    const { periods } = getActiveConfPeriods(microstructure?.confidentialTracker);
+    const idx = Number(col.dataset.paceConfPeriod);
+    const p = periods[idx];
+    if (p) {
+      detailEl.innerHTML = formatPeriodDetailHtml(p);
+    }
+  }
+
+  globalThis.YingSightMarketUI = {
+    version: "2026-12-03-v1",
+    mandateState,
+    paceConfState,
+    SPECTRUM_SEGMENTS,
+    CAMP_META,
+    renderSectorMandateBody,
+    handleSectorMandateClick,
+    handleSectorMandateInput,
+    renderConfidentialFilingWidget,
+    handlePaceConfClick,
+    handlePaceConfHover,
+    getConfidentialIssuerIds,
+    recordMatchesConfidentialFilter,
+  };
+})();
+
 // Hydrate deep-link intent once, before yielding to any user input or fetch.
 bindDirectoryControls();
 bindCornerstoneControls();
@@ -15504,6 +19401,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     feeRows: null,
     bookbuilding: null,
     atlasProceeds: null,
+    microstructure: null,
     taxonomy: null,
     data: null,
   };
@@ -15686,12 +19584,14 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         ? ctx.state.feeRosterData.bookbuilding
         : fallbackCache.bookbuilding;
     const atlasProceeds = ctx?.atlasProceeds || ctx?.state?.atlasProceedsData || fallbackCache.atlasProceeds || null;
+    const microstructure = ctx?.microstructure || ctx?.state?.microstructureData || (typeof globalThis.__yingsightMicrostructure === "function" ? globalThis.__yingsightMicrostructure() : null) || null;
     const taxonomy = ctx?.taxonomy || globalThis.YINGSIGHT_ECM_TAXONOMY || null;
     return {
       records,
       feeRows,
       bookbuilding,
       atlasProceeds,
+      microstructure,
       taxonomy,
       extState: ctx?.state || null,
     };
@@ -15769,12 +19669,13 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   }
 
   function buildIndex(ctx) {
-    const { records, feeRows, bookbuilding, atlasProceeds, taxonomy } = ctx;
+    const { records, feeRows, bookbuilding, atlasProceeds, microstructure, taxonomy } = ctx;
     if (
       indexMemo.records === records &&
       indexMemo.feeRows === feeRows &&
       indexMemo.bookbuilding === bookbuilding &&
       indexMemo.atlasProceeds === atlasProceeds &&
+      indexMemo.microstructure === microstructure &&
       indexMemo.taxonomy === taxonomy &&
       indexMemo.data
     ) {
@@ -16081,9 +19982,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         cashOfferings: atlasProceeds.cashOfferings || 372,
         listingRecords: atlasProceeds.listingRecords || 387,
       } : null,
+      microstructure: microstructure || null,
     };
 
-    indexMemo = { records, feeRows, bookbuilding, atlasProceeds, taxonomy, data };
+    indexMemo = { records, feeRows, bookbuilding, atlasProceeds, microstructure, taxonomy, data };
     return data;
   }
 
@@ -16507,6 +20409,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   }
 
   function startPlay(data) {
+    if (!["mcap", "proceeds", "count"].includes(ui.metric)) return;
     const series = getActiveSeries(data);
     if (series.length < 2) return;
     ui.playing = true;
@@ -16546,7 +20449,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   }
 
   function getActiveSeries(data) {
-    if (!data || ui.metric === "pipeline") return [];
+    if (!data || !["mcap", "proceeds", "count"].includes(ui.metric)) return [];
     const pack = data.synoptic[ui.metric];
     if (!pack) return [];
     return currentGranularity() === "rolling3m" ? pack.rolling3m : pack.quarterly;
@@ -16798,9 +20701,11 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   function renderSynopticSection(host, data) {
     if (!host) return;
     const isPipeline = ui.metric === "pipeline";
-    const series = isPipeline ? [] : getActiveSeries(data);
+    const isMandate = ui.metric === "mandate";
+    const isStream = !isPipeline && !isMandate;
+    const series = isStream ? getActiveSeries(data) : [];
     const n = series.length;
-    if (!isPipeline && n > 0) {
+    if (isStream && n > 0) {
       if (ui.periodKey) {
         ui.frameIdx = resolveAlignedFrameIndex(series, ui.periodKey);
       } else if (ui.frameIdx < 0 || ui.frameIdx >= n) {
@@ -16813,6 +20718,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       data.enriched.length,
       data.pillars.length,
       data.atlasProceedsMeta ? data.atlasProceedsMeta.cashOfferings : 0,
+      data.microstructure ? 1 : 0,
       ui.metric,
       gran,
       ui.synCollapsed ? 1 : 0,
@@ -16821,12 +20727,12 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       n,
     ].join("|");
 
-    if (!isPipeline && sig === ui.lastSynSig && synDomRefs?.root === host && host.children.length > 0) {
+    if (isStream && sig === ui.lastSynSig && synDomRefs?.root === host && host.children.length > 0) {
       updateSynopticFrame(ui.frameIdx, data);
       return;
     }
     ui.lastSynSig = sig;
-    if (isPipeline || ui.synCollapsed) stopPlay();
+    if (!isStream || ui.synCollapsed) stopPlay();
 
     const activePillar = ui.pillar;
     const metricTabs = [
@@ -16834,6 +20740,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       { id: "proceeds", label: "募资总额 (HKD)", title: "按港交所主板 New Listing Report 2023Q1 起逐宗现金 IPO 总额（含已行使绿鞋归属原挂牌期）观察资金流向" },
       { id: "count", label: "挂牌宗数", title: "按港交所挂牌宗数观察 2023Q1–2026Q4 板块发行节奏" },
       { id: "pipeline", label: "在审储备 vs 已挂牌", title: "对比当前在审储备池占比与历史已挂牌结构，定位未来 6–12 个月供给与费池" },
+      { id: "mandate", label: "认购资金构成", title: "按九大板块与细分赛道对照国际长线与产业战投、内地公募险资、国际对冲及国资平台·场外专户·单一载体获配结构" },
     ];
 
     const topbarHtml = `
@@ -16846,7 +20753,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
           <div class="sa-seg-group" role="group" aria-label="统计口径切换">
             ${metricTabs.map((t) => `<button type="button" class="sa-seg-btn${ui.metric === t.id ? " is-active" : ""}" data-sa-metric="${t.id}" title="${esc(t.title)}">${esc(t.label)}</button>`).join("")}
           </div>
-          ${!isPipeline ? `
+          ${isStream ? `
             <div class="sa-seg-group" role="group" aria-label="时间粒度切换">
               <button type="button" class="sa-seg-btn${gran === "quarterly" ? " is-active" : ""}" data-sa-granularity="quarterly">季度截面</button>
               <button type="button" class="sa-seg-btn${gran === "rolling3m" ? " is-active" : ""}" data-sa-granularity="rolling3m">近3月滚动</button>
@@ -16861,6 +20768,12 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     if (isPipeline) {
       synDomRefs = null;
       bodyHtml = renderPipelineBody(data, activePillar);
+    } else if (isMandate) {
+      synDomRefs = null;
+      bodyHtml = globalThis.YingSightMarketUI?.renderSectorMandateBody?.(data, ui, {
+        activePillar,
+        microstructure: data.microstructure || null,
+      }) || `<div class="sa-syn-body"><div class="sa-loading">正在载入认购资金构成数据…</div></div>`;
     } else if (!n) {
       synDomRefs = null;
       bodyHtml = `<div class="sa-syn-body"><div class="sa-loading">当前口径暂无可用时间序列样本</div></div>`;
@@ -16871,7 +20784,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     host.className = `sa-panel sa-syn-panel${ui.synCollapsed ? " is-collapsed" : ""}`;
     host.innerHTML = `${topbarHtml}${bodyHtml}`;
 
-    if (!isPipeline && n > 0) {
+    if (isStream && n > 0) {
       const scrollWrap = host.querySelector("[data-sa-syn-scroll]");
       if (scrollWrap && scrollWrap.scrollWidth > scrollWrap.clientWidth) {
         const initRatio = n > 1 ? ui.frameIdx / (n - 1) : 1;
@@ -17741,7 +21654,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 
     ui.lastSynced = { pillar: rawPillar, track: rawTrack, aiFacet: rawFacet, metric: rawMetric };
 
-    if (["mcap", "proceeds", "count", "pipeline"].includes(rawMetric) && rawMetric !== prev.metric) {
+    if (["mcap", "proceeds", "count", "pipeline", "mandate"].includes(rawMetric) && rawMetric !== prev.metric) {
       ui.metric = rawMetric;
       ui.frameIdx = -1;
     }
@@ -17865,6 +21778,12 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     });
 
     root.addEventListener("input", (e) => {
+      if (globalThis.YingSightMarketUI?.handleSectorMandateInput?.(e, ui, {
+        getMicrostructure: () => getContext().microstructure,
+        rerender: () => render(),
+      })) {
+        return;
+      }
       if (e.target.id === "saSynSlider") {
         stopPlay();
         const data = buildIndex(getContext());
@@ -17906,7 +21825,12 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 
     root.addEventListener("click", (e) => {
       // Allow global click handler in app.js to handle cross-view links
-      if (e.target.closest("[data-global-round], [data-global-issuer], [data-global-firm]")) {
+      if (e.target.closest("[data-global-round], [data-global-issuer], [data-global-firm], [data-open-cornerstone]")) {
+        return;
+      }
+      if (globalThis.YingSightMarketUI?.handleSectorMandateClick?.(e, ui, {
+        rerender: () => render(),
+      })) {
         return;
       }
 
@@ -18068,7 +21992,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   }
 
   function setMetric(metric) {
-    const valid = ["mcap", "proceeds", "count", "pipeline"];
+    const valid = ["mcap", "proceeds", "count", "pipeline", "mandate"];
     const next = valid.includes(metric) ? metric : "mcap";
     stopPlay();
     ui.metric = next;
