@@ -122574,6 +122574,386 @@
           "value": 80
         }
       ]
+    },
+    {
+      "aliases": [
+        "新疆天业节水",
+        "Jinfu State-owned Capital",
+        "KYSIN"
+      ],
+      "category": "disclosable_disposal",
+      "code": "00840",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "a",
+              "name": "合同项下应收账款",
+              "role": "target"
+            },
+            {
+              "id": "pay",
+              "name": "现金按约支付",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "待生效 · 未披露付款",
+          "title": "协议生效后"
+        },
+        "annotations": [
+          {
+            "body": "账面净额约人民币678.9万元；现金对价合计人民币1,228.8万元。",
+            "tag": "①",
+            "title": "账面净额与对价"
+          }
+        ],
+        "archetype": "disposal",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "天业节水及五家子公司",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "锦富国资",
+              "role": "buyer"
+            }
+          ],
+          "title": "已签债权转让协议"
+        },
+        "caseArchetypeLabel": "应收款无追索转让",
+        "caseModalityShortLabel": "拟现金支付",
+        "compactSummary": "六份协议 · 人民币1,228.8万 · 待付款",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-00840-2026120302349",
+            "label": "条款及原件",
+            "pages": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "天业节水及五家子公司",
+            "headline": "应收账款债权",
+            "id": "ar",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "锦富国资"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "锦富国资",
+            "headline": "拟付款人民币12,288,468.67元",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "天业节水及五家子公司"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "转让方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"36,142,181,109\"><rect x=\"36\" y=\"142\" width=\"181\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"47\" y=\"150\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"65\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"47\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">天业节水及五家子公司</text><text x=\"47\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">转让方</text></g>",
+              "title": "天业节水及五家子公司",
+              "w": 181,
+              "x": 36,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 109,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "受让方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"429,142,188,109\"><rect x=\"429\" y=\"142\" width=\"188\" height=\"109\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"430\" y=\"143\" width=\"3.5\" height=\"107\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"440\" y=\"150\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"458\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"440\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">石河子锦富国资</text><text x=\"440\" y=\"240\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">受让方</text></g>",
+              "title": "石河子锦富国资",
+              "w": 188,
+              "x": 429,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "a",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "无追索转让",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"a\" data-ddk-bbox=\"745,72,250,75\"><rect x=\"745\" y=\"72\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"73\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"80\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"91.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">应收账款债权</text><text x=\"756\" y=\"136\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">无追索转让</text></g>",
+              "title": "应收账款债权",
+              "w": 250,
+              "x": 745,
+              "y": 72
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "pay",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "各协议生效后五个工作日内",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"pay\" data-ddk-bbox=\"745,241,250,75\"><rect x=\"745\" y=\"241\" width=\"250\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"242\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"249\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"260.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"285.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">现金对价</text><text x=\"756\" y=\"305\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">各协议生效后五个工作日内</text></g>",
+              "title": "现金对价",
+              "w": 250,
+              "x": 745,
+              "y": 241
+            }
+          ],
+          "gateX": 658,
+          "height": 392,
+          "leftPanel": {
+            "h": 364,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "已签债权转让协议",
+          "outcomeBadge": "待生效 · 未披露付款",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 364,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "协议生效后",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "依协议生效",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "ar",
+              "kind": "asset",
+              "label": "拟转让应收款",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  217,
+                  167
+                ],
+                [
+                  429,
+                  167
+                ]
+              ],
+              "pillRect": {
+                "h": 39,
+                "id": "ar_pill",
+                "kind": "tx",
+                "text": "拟转让应收款 无追索",
+                "w": 158,
+                "x": 244,
+                "y": 147
+              },
+              "step": "",
+              "sublabel": "无追索",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"ar\"><path d=\"M 217.0 167.0 L 422.0 167.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"217.0\" cy=\"167.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"429.0,167.0 420.5,171.4 420.5,162.6\" fill=\"#8a541a\" /><rect x=\"242\" y=\"145\" width=\"162\" height=\"43\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"244\" y=\"147\" width=\"158\" height=\"39\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"323\" y=\"165.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#8a541a\">拟转让应收款</text><text x=\"323\" y=\"182\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.8\" font-weight=\"500\" fill=\"#475569\">无追索</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "拟付人民币1,228.8万",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  429,
+                  221
+                ],
+                [
+                  217,
+                  221
+                ]
+              ],
+              "pillRect": {
+                "h": 33,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "拟付人民币1,228.8万",
+                "w": 184,
+                "x": 231,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 429.0 221.0 L 224.0 221.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"429.0\" cy=\"221.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"217.0,221.0 225.5,216.6 225.5,225.4\" fill=\"#0d654d\" /><rect x=\"229\" y=\"203\" width=\"188\" height=\"37\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"231\" y=\"205\" width=\"184\" height=\"33\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323\" y=\"225.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">拟付人民币1,228.8万</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-00840-2026120302349",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "签订六份应收款转让协议",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "consideration",
+      "id": "HK-00840-20261203-receivables-disposal",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261203-00840-2026120302349",
+            "pages": [
+              3,
+              4,
+              12,
+              13
+            ]
+          },
+          "firm": "Beijing KYSIN Assets Appraisal Co., Ltd.",
+          "role": "Valuer",
+          "service": "receivables_valuation",
+          "side": "独立估值机构"
+        }
+      ],
+      "mechanism": "天业节水及五家全资子公司签订六份附条件协议，拟向锦富国资无追索转让应收款，合计现金对价人民币12,288,468.67元。各协议生效后五个工作日内支付，尚无交割或收款披露。",
+      "name": "天业节水：无追索出售应收款",
+      "parties": {
+        "上市公司及转让方": "新疆天业节水灌溉股份有限公司",
+        "共同转让方": "北京天业、南疆节水、甘肃天业、辽宁天业、阿克苏天业",
+        "受让方": "石河子市锦富国有资本投资运营有限公司",
+        "标的": "项目应收账款债权"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "有适用百分比率超过5%但低于25%，六份处置协议合计为须予披露交易。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-20261203-00840-2026120302349",
+            "pages": [
+              1,
+              10
+            ]
+          },
+          "label": "上市规则第14章"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "协议已签 · 待生效及付款",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "总对价；协议生效后五个工作日内付款。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00840-2026120302349",
+            "pages": [
+              1,
+              3,
+              4
+            ]
+          },
+          "key": "consideration",
+          "label": "现金转让对价",
+          "precision": 2,
+          "unit": "money",
+          "value": 12288468.67
+        },
+        {
+          "approximate": true,
+          "basis": "计提坏账准备前的合计账面余额。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00840-2026120302349",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "key": "gross_balance",
+          "label": "评估基准日应收账面余额",
+          "precision": 2,
+          "unit": "money",
+          "value": 28743747.2
+        },
+        {
+          "approximate": true,
+          "basis": "合计准备金额。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00840-2026120302349",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "key": "bad_debt_provision",
+          "label": "评估基准日坏账准备",
+          "precision": 2,
+          "unit": "money",
+          "value": 21954775.84
+        },
+        {
+          "approximate": true,
+          "basis": "总余额减坏账准备，非受让价。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-00840-2026120302349",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "key": "net_carrying_amount",
+          "label": "评估基准日应收款账面净额",
+          "precision": 2,
+          "unit": "money",
+          "value": 6788971.36
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -133649,6 +134029,13 @@
       "id": "YS-20261202-03858-2026120202449",
       "title": "佳鑫国际资源：有关巴库塔工程合同的股东大会通告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202449.pdf"
+    },
+    "YS-20261203-00840-2026120302349": {
+      "caseId": "HK-00840-20261203-receivables-disposal",
+      "date": "2026-12-03",
+      "id": "YS-20261203-00840-2026120302349",
+      "title": "须予披露交易：出售应收账款",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302349.pdf"
     },
     "YS-20261203-01122-2026120302209": {
       "caseId": "HK-01122-20261016-qingling-moulds",
