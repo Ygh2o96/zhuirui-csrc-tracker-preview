@@ -12434,9 +12434,10 @@ function getPaceFullSampleBaseline() {
 }
 
 const paceFoldState = {
-  consultQuarter: true,
-  hkexConf: false,
+  quarterChain: true,
   cohortMonths: true,
+  consultSplit: true,
+  hkexConf: false,
 };
 
 function renderPaceConsultStrip(ctx) {
@@ -12453,6 +12454,7 @@ function renderPaceConsultStrip(ctx) {
     consultActive,
     activeStatus,
     isApplyingStage,
+    basisText,
   } = ctx;
 
   const totalPending = consultRecs.length + suppN + recvN + waitN0;
@@ -12474,7 +12476,7 @@ function renderPaceConsultStrip(ctx) {
         .map((seg) => {
           const pct = (seg.count / totalPending) * 100;
           const isAct = isApplyingStage && activeStatus === seg.key;
-          const showLbl = pct >= 12 ? `${seg.count}` : "";
+          const showLbl = pct >= 12 ? `${Math.round(pct)}%` : "";
           return `<button type="button" class="pace-st-seg ${seg.cls}${isAct ? " is-active" : ""}" data-pace-filter-status="${seg.key}" style="width:${pct.toFixed(2)}%" title="${seg.label} ${seg.count} 宗（占在审 ${pct.toFixed(1)}%）">${showLbl}</button>`;
         })
         .join("")
@@ -12492,7 +12494,7 @@ function renderPaceConsultStrip(ctx) {
   const renderWaitRow = ({ cls, filterStatus, isActive, label, count, a1Med, recvMed }) => {
     const a1W = wPct(a1Med);
     const recvW = Math.min(a1W, wPct(recvMed));
-    const tip = `${label}（${count} 宗）：自 A1 起中位已等 ${a1Med != null ? formatDayValue(a1Med) + " 天" : "—"}，其中接收后中位已等 ${recvMed != null ? formatDayValue(recvMed) + " 天" : "—"}`;
+    const tip = `${label}（${count} 宗 · ${basisText}）：自 A1 起中位已等 ${a1Med != null ? formatDayValue(a1Med) + " 天" : "—"}，其中接收后中位已等 ${recvMed != null ? formatDayValue(recvMed) + " 天" : "—"}`;
     return `<button type="button" class="pace-wait-row ${cls}${isActive ? " is-active" : ""}" data-pace-filter-status="${filterStatus}" title="${escapeHtml(tip)}">
       <span class="pace-wait-lbl">${escapeHtml(label)} <em class="col-num">(${count}宗)</em></span>
       <span class="pace-wait-track" aria-hidden="true">
@@ -12503,42 +12505,54 @@ function renderPaceConsultStrip(ctx) {
     </button>`;
   };
 
-  return `<div class="pace-pane pace-pane-consult">
-    <div class="pace-pane-head">
-      <span class="pace-pane-title">在审状态与分流耗时</span>
+  return `<div class="pace-consult-split">
+    <div class="pace-pane pace-consult-left">
+      <div class="pace-pane-head">
+        <span class="pace-pane-title">在审状态占比</span>
+        <span class="pace-pane-sub col-num">在审共 ${totalPending} 宗 · 点击筛选</span>
+      </div>
       <div class="pace-st-chips" role="group" aria-label="在审状态筛选">${chipsHtml}</div>
+      <div class="pace-status-bar" role="group" aria-label="在审状态占比分布">${stackedSegsHtml}</div>
     </div>
-    <div class="pace-status-bar" role="group" aria-label="在审状态占比分布">${stackedSegsHtml}</div>
-    <div class="pace-wait-bars">
-      ${renderWaitRow({
-        cls: "is-consult",
-        filterStatus: "regulator_opinion",
-        isActive: consultActive,
-        label: "征询意见",
-        count: consultRecs.length,
-        a1Med: cA1Med,
-        recvMed: cRecvMed,
-      })}
-      ${renderWaitRow({
-        cls: "is-other",
-        filterStatus: "all",
-        isActive: false,
-        label: "其他在审",
-        count: otherPendingRecs.length,
-        a1Med: oA1Med,
-        recvMed: oRecvMed,
-      })}
+    <div class="pace-pane pace-consult-right">
+      <div class="pace-pane-head">
+        <span class="pace-pane-title">征询分流中位等待</span>
+        <span class="pace-pane-sub">${escapeHtml(basisText)} · 浅色自 A1 / 深色自接收</span>
+      </div>
+      <div class="pace-wait-bars">
+        ${renderWaitRow({
+          cls: "is-consult",
+          filterStatus: "regulator_opinion",
+          isActive: consultActive,
+          label: "征询意见",
+          count: consultRecs.length,
+          a1Med: cA1Med,
+          recvMed: cRecvMed,
+        })}
+        ${renderWaitRow({
+          cls: "is-other",
+          filterStatus: "all",
+          isActive: false,
+          label: "常规在审",
+          count: otherPendingRecs.length,
+          a1Med: oA1Med,
+          recvMed: oRecvMed,
+        })}
+      </div>
     </div>
   </div>`;
 }
 
-function renderPaceQuarterlySvgCharts(qStats, paceYear) {
+function renderPaceQuarterlySvgCharts(qStats, paceYear, activeMetric = "a1ToReceived") {
   const qs = Array.isArray(qStats) ? qStats : [];
+  const normMetric = activeMetric === "receivedToNotice" ? "a1ToNotice" : activeMetric;
   const lastRecIdx = qs.reduce((acc, s, idx) => (s.rec90 != null ? idx : acc), -1);
+  const maxNoticeMed = Math.max(240, ...qs.map((s) => Number(s.noticeMed) || 0));
+  const lastNoticeIdx = qs.reduce((acc, s, idx) => (s.noticeMed != null && s.noticeN > 0 ? idx : acc), -1);
   const maxListMed = Math.max(400, ...qs.map((s) => Number(s.listMed) || 0));
   const lastListedIdx = qs.reduce((acc, s, idx) => (s.listMed != null && s.listN > 0 ? idx : acc), -1);
 
-  const leftRowsHtml = qs.map((s, i) => {
+  const recRowsHtml = qs.map((s, i) => {
     const hasRate = s.rec90 != null;
     const tip = hasRate
       ? `${paceYear} ${s.q}：90日接收率 ${s.rec90}%（满90日 ${s.eligible}/${s.cohortN} 宗），已接收中位 ${s.recMed != null ? formatDayValue(s.recMed) + "d" : "—"}`
@@ -12564,7 +12578,22 @@ function renderPaceQuarterlySvgCharts(qStats, paceYear) {
     </div>`;
   }).join("");
 
-  const rightRowsHtml = qs.map((s, i) => {
+  const noticeRowsHtml = qs.map((s, i) => {
+    const hasVal = s.noticeMed != null && s.noticeN > 0;
+    const fillW = hasVal ? Math.max(3, Math.min(100, (s.noticeMed / maxNoticeMed) * 100)) : 0;
+    const fillCls = i === lastNoticeIdx ? "is-notice-latest" : "is-notice";
+    const tip = hasVal
+      ? `${paceYear} ${s.q} 获发备案：共 ${s.noticeN} 宗，自 A1 至备案中位耗时 ${formatDayValue(s.noticeMed)} 天`
+      : `${paceYear} ${s.q}：暂无备案完成样本`;
+
+    return `<div class="pace-q-row${hasVal ? "" : " is-empty"}" role="listitem" title="${escapeHtml(tip)}">
+      <span class="pace-q-lbl">${escapeHtml(s.q)}</span>
+      <span class="pace-q-track" aria-hidden="true">${hasVal ? `<i class="pace-q-fill ${fillCls}" style="width:${fillW.toFixed(1)}%"></i>` : ""}</span>
+      <span class="pace-q-val col-num">${hasVal ? `<strong>${formatDayValue(s.noticeMed)}d</strong><em> · ${s.noticeN}宗</em>` : `<span class="is-muted">—</span>`}</span>
+    </div>`;
+  }).join("");
+
+  const listRowsHtml = qs.map((s, i) => {
     const hasVal = s.listMed != null && s.listN > 0;
     const fillW = hasVal ? Math.max(3, Math.min(100, (s.listMed / maxListMed) * 100)) : 0;
     const fillCls = i === lastListedIdx ? "is-list-latest" : "is-list";
@@ -12579,20 +12608,46 @@ function renderPaceQuarterlySvgCharts(qStats, paceYear) {
     </div>`;
   }).join("");
 
+  const stageCards = [
+    {
+      metric: "a1ToReceived",
+      cls: "is-rec-box",
+      title: "A1 → 接收",
+      sub: "90日接收率 · 已接收中位",
+      aria: `${paceYear} 季度 A1 至接收 90 日接收率与已接收中位耗时`,
+      rowsHtml: recRowsHtml,
+    },
+    {
+      metric: "a1ToNotice",
+      cls: "is-notice-box",
+      title: "A1 → 备案",
+      sub: "中位耗时 · 获批宗数",
+      aria: `${paceYear} 季度 A1 至备案完成中位耗时与获批宗数`,
+      rowsHtml: noticeRowsHtml,
+    },
+    {
+      metric: "a1ToListing",
+      cls: "is-list-box",
+      title: "A1 → 挂牌",
+      sub: "中位耗时 · 挂牌宗数",
+      aria: `${paceYear} 季度 A1 至挂牌中位耗时与挂牌宗数`,
+      rowsHtml: listRowsHtml,
+    },
+  ];
+
+  const cardsHtml = stageCards.map((c) => {
+    const isAct = normMetric === c.metric;
+    return `<div class="pace-q-box ${c.cls}${isAct ? " is-active-stage" : ""}" data-cohort-metric="${c.metric}" role="button" tabindex="0" aria-pressed="${isAct}" title="点击切换主视图至 ${c.title}">
+      <div class="pace-q-box-head">
+        <span class="pace-q-stage-title">${c.title}${isAct ? `<em class="pace-q-active-pill">当前阶段</em>` : ""}</span>
+        <small>${c.sub}</small>
+      </div>
+      <div class="pace-q-rows" role="list" aria-label="${escapeHtml(c.aria)}">${c.rowsHtml}</div>
+    </div>`;
+  }).join("");
+
   return `<div class="pace-pane pace-pane-quarter">
-    <div class="pace-pane-head">
-      <span class="pace-pane-title">${escapeHtml(paceYear)} 季度节奏</span>
-    </div>
-    <div class="pace-q-charts">
-      <div class="pace-q-box is-rec-box">
-        <div class="pace-q-box-head"><span>A1 → 接收</span><small>90日接收率 · 已接收中位</small></div>
-        <div class="pace-q-rows" role="list" aria-label="${escapeHtml(paceYear)} 季度 A1 至接收 90 日接收率与已接收中位耗时">${leftRowsHtml}</div>
-      </div>
-      <div class="pace-q-box is-list-box">
-        <div class="pace-q-box-head"><span>A1 → 挂牌</span><small>中位耗时 · 挂牌宗数</small></div>
-        <div class="pace-q-rows" role="list" aria-label="${escapeHtml(paceYear)} 季度 A1 至挂牌中位耗时与挂牌宗数">${rightRowsHtml}</div>
-      </div>
-    </div>
+    <div class="pace-q-charts is-three-col">${cardsHtml}</div>
   </div>`;
 }
 
@@ -12632,9 +12687,7 @@ function renderMetrics() {
     state.marketCapMin !== "" ||
     state.marketCapMax !== ""
   );
-  const labels = (state.hkexStage === "applying" || state.hkexStage === "other")
-    ? { a1ToReceived: "A1 至接收", a1ToNotice: "A1 至备案完成" }
-    : { a1ToReceived: "A1 至接收", a1ToNotice: "A1 至备案完成", a1ToListing: "A1 至上市" };
+  const labels = { a1ToReceived: "A1 至接收", a1ToNotice: "A1 至备案完成", a1ToListing: "A1 至上市" };
   const allLabels = {
     a1ToReceived: "A1 至接收",
     a1ToNotice: "A1 至备案完成",
@@ -12731,8 +12784,9 @@ function renderMetrics() {
     ${extremeCell("最长办结", slowest, "desc")}
   </div>`;
 
-  // Fold 1 (Consult & Quarterly Pace) + Fold 2 (HKEX Accepted vs Public Filings)
-  let consultQuarterFoldHtml = "";
+  // Fold 1 (3-Stage Quarterly Chain), Fold 3 (Consult & Status Split), Fold 4 (HKEX Accepted vs Public Filings)
+  let quarterChainFoldHtml = "";
+  let consultSplitFoldHtml = "";
   let hkexConfFoldHtml = "";
   if (state.data?.records?.length) {
     const allRecs = state.data.records.filter(
@@ -12743,8 +12797,8 @@ function renderMetrics() {
     const applyingRecs = allRecs.filter((r) => hkexListingStage(r) === "applying");
     const consultRecs = applyingRecs.filter((r) => r.status === "regulator_opinion");
     const otherPendingRecs = applyingRecs.filter((r) => ["waiting_received", "csrc_received", "supplement_requested"].includes(r.status));
-    const waitRecvDays = (list) => list.map((r) => p0Elapsed(r.csrcCurrentReceivedDate || r.csrcFirstReceivedDate || r.csrcReceivedDate, "calendar")).filter((x) => typeof x === "number" && x >= 0);
-    const waitA1Days = (list) => list.map((r) => p0Elapsed(r.currentA1Date || r.a1Date, "calendar")).filter((x) => typeof x === "number" && x >= 0);
+    const waitRecvDays = (list) => list.map((r) => p0Elapsed(r.csrcCurrentReceivedDate || r.csrcFirstReceivedDate || r.csrcReceivedDate, state.dayCountMode)).filter((x) => typeof x === "number" && x >= 0);
+    const waitA1Days = (list) => list.map((r) => p0Elapsed(r.currentA1Date || r.a1Date, state.dayCountMode)).filter((x) => typeof x === "number" && x >= 0);
     const cRecvMed = p0Quantile(waitRecvDays(consultRecs), 0.5);
     const cA1Med = p0Quantile(waitA1Days(consultRecs), 0.5);
     const oRecvMed = p0Quantile(waitRecvDays(otherPendingRecs), 0.5);
@@ -12756,9 +12810,26 @@ function renderMetrics() {
     const paceAsOf = state.data.meta.generatedAt.slice(0, 10);
     const paceYear = paceAsOf.slice(0, 4);
     const lastQ = Math.ceil(Number(paceAsOf.slice(5, 7)) / 3);
+    const noticeMetricField = dayMetricField("a1ToNotice");
+    const listMetricField = dayMetricField("a1ToListing");
+    const currentA1ToRecField = dayMetricField("currentA1ToReceived");
+    const regimeEffDate = state.data?.meta?.csrcRegimeEffectiveDate;
     const qStats = Array.from({ length: lastQ }, (_, i) => {
       const q = i + 1;
       const reception = paceQuarterReception(allRecs, paceAsOf, q);
+      const noticeQ = allRecs.filter(
+        (r) =>
+          r.csrcFilingApplicability !== "not_required" &&
+          r.status !== "not_required" &&
+          typeof r.noticeDate === "string" &&
+          !r.noticeSupersededByCurrentFiling &&
+          r.noticeDate.slice(0, 4) === paceYear &&
+          Math.ceil(Number(r.noticeDate.slice(5, 7)) / 3) === q &&
+          r.noticeDate <= paceAsOf
+      );
+      const noticeVals = noticeQ
+        .map((r) => timingSample(r, "a1ToNotice", noticeMetricField, currentA1ToRecField, r.practicalStage || (r.hkexListingDate ? "listed" : "applying"), r.hkexListingDate, regimeEffDate))
+        .filter((x) => typeof x === "number");
       const listedQ = allRecs.filter(
         (r) =>
           hkexListingStage(r) === "listed" &&
@@ -12767,7 +12838,7 @@ function renderMetrics() {
           r.hkexListingDate <= paceAsOf
       );
       const listVals = listedQ
-        .map((r) => timingSample(r, "a1ToListing", "calendarDaysA1ToListing", "calendarDaysCurrentA1ToReceived", "listed", r.hkexListingDate, state.data?.meta?.csrcRegimeEffectiveDate))
+        .map((r) => timingSample(r, "a1ToListing", listMetricField, currentA1ToRecField, "listed", r.hkexListingDate, regimeEffDate))
         .filter((x) => typeof x === "number");
       return {
         q: "Q" + q,
@@ -12775,6 +12846,8 @@ function renderMetrics() {
         recMed: reception.median,
         eligible: reception.eligible,
         cohortN: reception.total,
+        noticeN: noticeVals.length,
+        noticeMed: p0Quantile(noticeVals, 0.5),
         listN: listVals.length,
         listMed: p0Quantile(listVals, 0.5),
       };
@@ -12783,6 +12856,15 @@ function renderMetrics() {
     const activeStatus = publicStatusKey(state.status);
     const isApplyingStage = state.hkexStage === "applying";
     const consultActive = isApplyingStage && activeStatus === "regulator_opinion";
+
+    const quarterPaneHtml = renderPaceQuarterlySvgCharts(qStats, paceYear, state.cohortMetric);
+    quarterChainFoldHtml = `<details class="pace-fold-block" data-pace-fold="quarterChain"${paceFoldState.quarterChain ? " open" : ""}>
+      <summary class="pace-fold-summary">
+        <span class="pace-fold-title"><i class="pace-fold-chev" aria-hidden="true">▸</i>${escapeHtml(paceYear)} 全链路季度节奏（A1 → 接收 · A1 → 备案 · A1 → 挂牌）</span>
+        <span class="pace-fold-meta">全口径按季统计 · 点击卡片切换阶段</span>
+      </summary>
+      <div class="pace-fold-body pace-fold-quarter-body">${quarterPaneHtml}</div>
+    </details>`;
 
     const consultPaneHtml = renderPaceConsultStrip({
       consultRecs,
@@ -12797,19 +12879,15 @@ function renderMetrics() {
       consultActive,
       activeStatus,
       isApplyingStage,
+      basisText,
     });
-    const quarterPaneHtml = renderPaceQuarterlySvgCharts(qStats, paceYear);
-    const fold1SummaryMeta = `征询意见 ${consultRecs.length} 宗 (${cA1Med != null ? formatDayValue(cA1Med) + "d" : "—"}) · 其他在审 ${otherPendingRecs.length} 宗 (${oA1Med != null ? formatDayValue(oA1Med) + "d" : "—"})`;
-
-    consultQuarterFoldHtml = `<details class="pace-fold-block" data-pace-fold="consultQuarter"${paceFoldState.consultQuarter ? " open" : ""}>
+    const consultMeta = `征询意见 ${consultRecs.length} 宗 (${cA1Med != null ? formatDayValue(cA1Med) + "d" : "—"}) · 常规在审 ${otherPendingRecs.length} 宗 (${oA1Med != null ? formatDayValue(oA1Med) + "d" : "—"})`;
+    consultSplitFoldHtml = `<details class="pace-fold-block" data-pace-fold="consultSplit"${paceFoldState.consultSplit ? " open" : ""}>
       <summary class="pace-fold-summary">
-        <span class="pace-fold-title"><i class="pace-fold-chev" aria-hidden="true">▸</i>在审分流与 ${escapeHtml(paceYear)} 季度审查节奏</span>
-        <span class="pace-fold-meta col-num">${escapeHtml(fold1SummaryMeta)}</span>
+        <span class="pace-fold-title"><i class="pace-fold-chev" aria-hidden="true">▸</i>在审项目状态分布与征询分流耗时</span>
+        <span class="pace-fold-meta col-num">${escapeHtml(consultMeta)}</span>
       </summary>
-      <div class="pace-fold-body pace-fold-split">
-        ${consultPaneHtml}
-        ${quarterPaneHtml}
-      </div>
+      <div class="pace-fold-body pace-fold-consult-body">${consultPaneHtml}</div>
     </details>`;
 
     const feeRows = typeof eligibleFeeRoster === "function" ? eligibleFeeRoster() : [];
@@ -12922,22 +13000,23 @@ function renderMetrics() {
     ? `<div class="cohort-month cohort-total-row${isFiltered ? " has-watermark" : ""}" title="${isFiltered ? "当前筛选合计" : "全样本总计"}：办结 ${doneN}/${totalN}${doneN ? `；中位 ${formatDayValue(allMid)}d` : ""}${isFiltered && baseTotal?.mid != null ? `（全样本中位 ${formatDayValue(baseTotal.mid)}d，办结 ${baseTotal.doneN}/${baseTotal.totalN}）` : ""}"><time>${isFiltered ? "当前筛选合计" : "全样本总计"}</time><span class="cohort-track">${trackContent(doneN, allP25, allP75, allMid, done, baseTotal, "")}</span><span class="cohort-done-col col-num"><span>办结 ${doneN}/${totalN}</span>${totalDoneWatermark}</span><span class="cohort-wait-col col-num">${waitN ? `在途 ${waitN} · ≥${formatDayValue(allWait)}d` : "全部办结"}</span></div>`
     : "";
 
-  const cohortBodyHtml = `<div class="cohort-labels"><span>A1 递表月</span><span class="cohort-track cohort-axis-track" aria-hidden="true">${[0, step, step * 2, step * 3].map((t) => `<i class="axis-tick" style="left:${pos(t)}%">${t ? t + "d" : "0"}</i>`).join("")}</span><span class="col-num">已办结</span><span class="col-num">在途进度</span></div>${totalTrack}<div class="cohort-months">${groups.length ? groups.map((g) => {
+  const activeStageLabel = allLabels[state.cohortMetric] || "当前阶段";
+  const cohortBodyHtml = `<div class="cohort-labels"><span class="cohort-lbl-month">A1 递表月<small class="cohort-lbl-stage">（${escapeHtml(activeStageLabel)}）</small></span><span class="cohort-track cohort-axis-track" aria-hidden="true">${[0, step, step * 2, step * 3].map((t) => `<i class="axis-tick" style="left:${pos(t)}%">${t ? t + "d" : "0"}</i>`).join("")}</span><span class="col-num">已办结</span><span class="col-num">在途进度</span></div>${totalTrack}<div class="cohort-months">${groups.length ? groups.map((g) => {
     const bRef = baseline.byMonth.get(g.month);
     const wmCol = isFiltered && bRef && bRef.N !== g.N ? `<small class="cohort-wm-col">全样本 ${bRef.n}/${bRef.N}</small>` : "";
     return `<button type="button" class="cohort-month${state.cohort === g.month ? " is-active" : ""}${isFiltered ? " has-watermark" : ""}" data-cohort-month="${g.month}" title="${g.month}：当前办结 ${g.n}/${g.N}${g.n ? `，中位 ${formatDayValue(g.mid)}d，P25–P75 ${formatDayValue(g.p25)}–${formatDayValue(g.p75)}d` : "（尚无办结）"}${isFiltered && bRef ? ` ｜ 全样本办结 ${bRef.n}/${bRef.N}${bRef.mid != null ? `，中位 ${formatDayValue(bRef.mid)}d` : ""}` : ""}${g.wait !== null ? `；在途 ${g.pending} 家，中位已等 ${formatDayValue(g.wait)} 天` : ""}"><time>${g.month}</time><span class="cohort-track">${trackContent(g.n, g.p25, g.p75, g.mid, g.pts, bRef, g.month)}</span><span class="cohort-done-col col-num"><span>办结 ${g.n}/${g.N}</span>${wmCol}</span><span class="cohort-wait-col col-num">${g.pending ? `在途 ${g.pending} · ≥${formatDayValue(g.wait)}d` : "全部办结"}</span></button>`;
   }).join("") : '<span class="cohort-empty-msg">当前筛选暂无有效月度样本</span>'}</div><p class="cohort-key"><span><i class="legend-swatch is-solid"></i>已办结四分位与中位 (n≥5)　<i class="legend-swatch is-dot"></i>小样本单点 (1≤n&lt;5)${isFiltered ? '　<i class="legend-swatch is-ghost"></i>浅印水印：同批全样本基准' : ""}　右列单列在途与已等下限</span><span>${state.cohort ? `<button type="button" class="cohort-clear-btn" data-cohort-month="">显示全部月份 (${state.cohort} ×)</button>` : ""}<time>截至 ${state.data.meta.generatedAt.slice(0, 10)}</time></span></p>`;
 
-  const cohortFoldMeta = `${groups.length} 个递表月份 · ${allLabels[state.cohortMetric] || "中位"} ${doneN ? formatDayValue(allMid) + "d" : "—"}${state.cohort ? ` · 已筛 ${state.cohort}` : ""}`;
+  const cohortFoldMeta = `${groups.length} 个递表月份 · ${activeStageLabel} ${doneN ? formatDayValue(allMid) + "d" : "—"}${state.cohort ? ` · 已筛 ${state.cohort}` : ""}`;
   const cohortFoldHtml = `<details class="pace-fold-block" data-pace-fold="cohortMonths"${paceFoldState.cohortMonths ? " open" : ""}>
     <summary class="pace-fold-summary">
-      <span class="pace-fold-title"><i class="pace-fold-chev" aria-hidden="true">▸</i>按 A1 递表月份队列分布</span>
+      <span class="pace-fold-title"><i class="pace-fold-chev" aria-hidden="true">▸</i>按 A1 递表月份队列分布 · ${escapeHtml(activeStageLabel)}</span>
       <span class="pace-fold-meta col-num">${escapeHtml(cohortFoldMeta)}</span>
     </summary>
     <div class="pace-fold-body pace-fold-cohort-body">${cohortBodyHtml}</div>
   </details>`;
 
-  root.innerHTML = `<section class="cohort-panel"><header><div class="cohort-header-left"><nav aria-label="监管阶段">${Object.entries(labels).map(([k, label]) => `<button type="button" data-cohort-metric="${k}" aria-pressed="${state.cohortMetric === k}">${label}</button>`).join("")}</nav></div><button type="button" class="cohort-toggle-btn" data-cohort-collapse aria-label="收起统计看板" aria-expanded="true">收起统计看板 ↑</button></header>${overallStrip}${excludeCompareStrip}${scopeContextNote}<div class="pace-folds-stack">${consultQuarterFoldHtml}${hkexConfFoldHtml}${cohortFoldHtml}</div></section>`;
+  root.innerHTML = `<section class="cohort-panel"><header><div class="cohort-header-left"><nav aria-label="监管阶段">${Object.entries(labels).map(([k, label]) => `<button type="button" data-cohort-metric="${k}" aria-pressed="${state.cohortMetric === k}">${label}</button>`).join("")}</nav></div><button type="button" class="cohort-toggle-btn" data-cohort-collapse aria-label="收起统计看板" aria-expanded="true">收起统计看板 ↑</button></header>${overallStrip}${excludeCompareStrip}${scopeContextNote}<div class="pace-folds-stack">${quarterChainFoldHtml}${cohortFoldHtml}${consultSplitFoldHtml}${hkexConfFoldHtml}</div></section>`;
 }
 
 // Row-level reading stays separate from cohort eligibility: an HKEX application
@@ -17793,8 +17872,29 @@ function p0BindInteractions(){
  const openSearch=()=>{searchTrigger=document.activeElement;dialog.showModal();input.focus();};
  const closeSearch=()=>{if(dialog.open)dialog.close();searchTrigger?.focus({preventScroll:true});};
  document.getElementById('globalSearchOpen').addEventListener('click',openSearch);document.getElementById('globalSearchClose').addEventListener('click',closeSearch);dialog.addEventListener('close',()=>searchTrigger?.focus({preventScroll:true}));input.addEventListener('input',p0GlobalSearch);
- document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}else if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();document.getElementById(state.view==='directory'?'dirSearch':state.view==='fees'?'feeSearch':state.view==='pausedOfferings'?'offeringSearch':state.view==='cornerstones'?'csSearch':state.view==='precedents'?'transactionSearch':state.view==='sponsorLeaderboard'?'slSearchInput':'issuerSearch')?.focus();}});
- document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!el)return;
+ const activateCohortMetric=(metric,preferCard=false)=>{
+  if(!metric)return;
+  state.cohortMetric=metric;
+  if(metric==='a1ToListing'&&(state.hkexStage==='applying'||state.hkexStage==='other'))state.hkexStage='all';
+  state.cohort='';
+  state.daySortField=dayMetricField(state.cohortMetric);
+  state.sortField=state.daySortField;
+  state.page=1;
+  syncControls();
+  renderRows();
+  syncUrl();
+  const focusSel=preferCard?`.pace-q-box[data-cohort-metric="${state.cohortMetric}"]`:`button[data-cohort-metric="${state.cohortMetric}"]`;
+  (document.querySelector(focusSel)||document.querySelector(`[data-cohort-metric="${state.cohortMetric}"]`))?.focus({preventScroll:true});
+ };
+ document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();return;}
+  if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();document.getElementById(state.view==='directory'?'dirSearch':state.view==='fees'?'feeSearch':state.view==='pausedOfferings'?'offeringSearch':state.view==='cornerstones'?'csSearch':state.view==='precedents'?'transactionSearch':state.view==='sponsorLeaderboard'?'slSearchInput':'issuerSearch')?.focus();return;}
+  if((e.key==='Enter'||e.key===' ')&&e.target?.closest){
+   const metricEl=e.target.closest('.pace-q-box[data-cohort-metric]');
+   if(metricEl){e.preventDefault();activateCohortMetric(metricEl.dataset.cohortMetric,true);}
+  }
+ });
+ document.addEventListener('click',e=>{const el=e.target.closest('button,a,[data-cohort-metric]');if(!el)return;
  if(el.dataset.globalTx){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();closeSearch();closeDetail(false);openTransaction(el.dataset.globalTx,searchTrigger||document.getElementById('globalSearchOpen'));}
  if(el.dataset.globalRound){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();closeSearch();openOfferingDossier(el.dataset.globalRound);}
  if(el.dataset.globalIssuer){closeSearch();if(state.view!=='directory'&&state.view!=='tracker'&&state.view!=='sectors')switchView('directory');openDetail(el.dataset.globalIssuer);}
@@ -17896,7 +17996,7 @@ function p0BindInteractions(){
  if(el.dataset.openCornerstone){e.stopPropagation();closeSearch();closeDetail(false);openCornerstoneProfile(el.dataset.openCornerstone,el);}
  if(el.dataset.sameSize){if(p0HasFeeOrigin()){history.back();return;}state.feePhase='listed';state.feeQuery='';state.feeIndustry='all';state.feeInstitution='all';state.feeSponsorRole='all';state.feeCurrency='all';state.feeType='all';state.feeDateFrom='';state.feeDateTo='';state.feeMin='';state.feeMax='';state.sizeBand='600_900';state.shoeBasis='offered';state.feeRoundId=el.dataset.sameSize;state.feePage=1;switchView('fees');}
  if(el.dataset.openRegulatory){switchView('tracker');openDetail(el.dataset.openRegulatory);}
- if(el.dataset.cohortMetric){state.cohortMetric=el.dataset.cohortMetric;state.cohort='';state.daySortField=dayMetricField(state.cohortMetric);state.sortField=state.daySortField;state.page=1;syncControls();renderRows();syncUrl();document.querySelector(`[data-cohort-metric="${state.cohortMetric}"]`)?.focus({preventScroll:true});}
+ if(el.dataset.cohortMetric){activateCohortMetric(el.dataset.cohortMetric,el.classList.contains('pace-q-box'));}
  if(el.hasAttribute('data-cohort-month')){state.cohort=state.cohort===el.dataset.cohortMonth?'':el.dataset.cohortMonth;state.page=1;renderRows();syncUrl();document.querySelector('.tracker-table thead')?.focus({preventScroll:true});}
  if(el.hasAttribute('data-cohort-collapse')){state.cohortCollapsed=!state.cohortCollapsed;renderRows();syncUrl();const target=state.cohortCollapsed?document.querySelector('.tracker-table thead'):document.querySelector('[data-cohort-collapse]');target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'});}
  if(el.dataset.sponsorWorkbench)switchView(el.dataset.sponsorWorkbench==='compare'?'sponsorPk':'sponsorLeaderboard');
@@ -18160,7 +18260,7 @@ function p0RoundFeeTerms(r){
     hkPublic: "#33a384",
   };
 
-  const QUAD_STAGE = { W: 660, H: 326, padL: 52, padR: 20, padT: 22, padB: 38 };
+  const QUAD_STAGE = { W: 680, H: 368, padL: 50, padR: 16, padT: 8, padB: 42 };
 
   const COHORT_CLEAN_LABELS = {
     inst_buyers_ge50: "财务买方机构 ≥50%",
@@ -19456,6 +19556,14 @@ function p0RoundFeeTerms(r){
     const { W, H, padL, padR, padT, padB } = QUAD_STAGE;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
+    const laneTop = padT + 26;
+    const laneBot = H - padB - 26;
+    const innerX0 = padL + 18;
+    const innerX1 = W - padR - 18;
+    const innerW = innerX1 - innerX0;
+    const innerY0 = laneTop + 13;
+    const innerY1 = laneBot - 13;
+    const innerH = innerY1 - innerY0;
 
     let zeroCsTotal = 0;
     const rawPts = [];
@@ -19484,7 +19592,9 @@ function p0RoundFeeTerms(r){
       if (xVal === null || yVal === null) continue;
       const pillarId = deal.primaryPillarId || "tmt_semi_hw";
       const pillar = PILLAR_META[pillarId] || PILLAR_META.robotics_auto_mfg;
-      const radius = Math.max(4.4, Math.min(16, 3.4 + Math.sqrt(Math.max(0.2, grossHkd / 1e8)) * 1.1));
+      const radius = isZeroCs
+        ? Math.max(3.3, Math.min(5.8, 2.75 + Math.sqrt(Math.max(0.15, grossHkd / 1e8)) * 0.36))
+        : Math.max(3.4, Math.min(8.8, 2.85 + Math.sqrt(Math.max(0.15, grossHkd / 1e8)) * 0.58));
 
       rawPts.push({
         id: r.id,
@@ -19502,72 +19612,77 @@ function p0RoundFeeTerms(r){
       });
     }
 
-    // X Scale
-    let xToPx, xTicks, xRefVal, xAxisTitle, xLowLbl, xHighLbl;
+    // X Scale (strictly mapped into inset inner domain [innerX0, innerX1])
+    let xToPx, xTicks, xRefVal, xRefStrictGt = false, xAxisTitle, xLowLbl, xHighLbl, xRefNote;
     if (xMode === "placees") {
       const maxPl = Math.max(300, Math.ceil(Math.max(250, ...rawPts.map(p => p.xVal)) / 100) * 100);
-      xToPx = v => padL + (Math.min(maxPl, Math.max(0, v)) / maxPl) * plotW;
+      xToPx = v => innerX0 + (Math.min(maxPl, Math.max(0, v)) / maxPl) * innerW;
       xTicks = [];
       for (let t = 0; t <= maxPl; t += 100) xTicks.push([t, `${t}`]);
       xRefVal = 120;
+      xRefStrictGt = true;
       xAxisTitle = "国配承配人总户数 →";
       xLowLbl = "承配 ≤120户";
       xHighLbl = "承配 >120户";
+      xRefNote = "承配 120户";
     } else if (xMode === "hkpoSub") {
       const minL = Math.log10(0.4);
       const maxL = Math.log10(20000);
-      xToPx = v => padL + ((Math.min(maxL, Math.max(minL, Math.log10(Math.max(0.4, v)))) - minL) / (maxL - minL)) * plotW;
+      xToPx = v => innerX0 + ((Math.min(maxL, Math.max(minL, Math.log10(Math.max(0.4, v)))) - minL) / (maxL - minL)) * innerW;
       xTicks = [[1, "1倍"], [10, "10倍"], [100, "100倍"], [1000, "1,000倍"], [10000, "10,000倍"]];
       xRefVal = 100;
       xAxisTitle = "香港公开发售认购倍数（对数轴）→";
       xLowLbl = "公开 <100倍";
       xHighLbl = "公开 ≥100倍";
+      xRefNote = "公开 100倍";
     } else {
       const minL = Math.log10(0.8);
       const maxL = Math.log10(1500);
-      xToPx = v => padL + ((Math.min(maxL, Math.max(minL, Math.log10(Math.max(0.8, v)))) - minL) / (maxL - minL)) * plotW;
+      xToPx = v => innerX0 + ((Math.min(maxL, Math.max(minL, Math.log10(Math.max(0.8, v)))) - minL) / (maxL - minL)) * innerW;
       xTicks = [[1, "1倍"], [2, "2倍"], [5, "5倍"], [10, "10倍"], [25, "25倍"], [100, "100倍"], [500, "500倍"]];
       xRefVal = 10;
       xAxisTitle = "国际配售认购倍数（对数轴）→";
       xLowLbl = "国配 <10倍";
       xHighLbl = "国配 ≥10倍";
+      xRefNote = "国配 10倍";
     }
 
-    // Y Scale
-    let yToPx, yTicks, yRefVal, yAxisTitle, yHighLbl, yLowLbl, underwaterShadeSvg = "", breakLineSvg = "";
+    // Y Scale (strictly mapped into inset inner domain [innerY0=47, innerY1=287], 240px travel)
+    let yToPx, yTicks, yRefVal, yAxisTitle, yHighLbl, yLowLbl, yRefNote, underwaterShadeSvg = "", breakLineSvg = "";
     if (yMode === "day1Ret") {
       const K = 55;
       const yMinS = Math.asinh(-65 / K);
       const yMaxS = Math.asinh(400 / K);
       yToPx = v => {
         const s = Math.asinh(Math.max(-65, Math.min(400, v)) / K);
-        return padT + (1 - (s - yMinS) / (yMaxS - yMinS)) * plotH;
+        return innerY0 + (1 - (s - yMinS) / (yMaxS - yMinS)) * innerH;
       };
       yTicks = [[-50, "−50%"], [0, "0%"], [50, "+50%"], [100, "+100%"], [200, "+200%"], [350, "+350%"]];
       yRefVal = 0;
       yAxisTitle = "首日涨跌幅 %";
       yHighLbl = "首日上涨";
       yLowLbl = "首日破发";
+      yRefNote = "0% 破发线";
       const zeroY = yToPx(0);
-      const botY = H - padB;
-      underwaterShadeSvg = `<rect x="${padL}" y="${zeroY.toFixed(1)}" width="${plotW}" height="${Math.max(0, botY - zeroY).toFixed(1)}" fill="rgba(185, 28, 28, 0.045)" pointer-events="none"></rect>`;
+      underwaterShadeSvg = `<rect x="${padL}" y="${zeroY.toFixed(1)}" width="${plotW}" height="${Math.max(0, laneBot - zeroY).toFixed(1)}" fill="rgba(185, 28, 28, 0.045)" pointer-events="none"></rect>`;
       breakLineSvg = `<g pointer-events="none">
         <line x1="${padL}" x2="${W - padR}" y1="${zeroY.toFixed(1)}" y2="${zeroY.toFixed(1)}" stroke="#b91c1c" stroke-opacity="0.58" stroke-width="1.25" stroke-dasharray="5 3"></line>
-        <text x="${W - padR - 4}" y="${(zeroY - 4).toFixed(1)}" text-anchor="end" font-size="9" font-weight="650" fill="#991b1b">0% 破发线</text>
+        <text class="ipo-quad-break-label" x="${W - padR - 6}" y="${(zeroY - 5).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="650" fill="#991b1b" paint-order="stroke" stroke="#fcfcfa" stroke-width="4" stroke-linejoin="round">0% 破发线</text>
       </g>`;
     } else {
-      yToPx = v => padT + (1 - Math.min(100, Math.max(0, v)) / 100) * plotH;
+      yToPx = v => innerY0 + (1 - Math.min(100, Math.max(0, v)) / 100) * innerH;
       yTicks = [[0, "0%"], [25, "25%"], [50, "50%"], [75, "75%"], [100, "100%"]];
       const yCfg = {
-        instBuyersPct: { ref: 50, title: "基石财务买方机构占比 %", hi: "财务买方 ≥50%", lo: "财务买方 <50%" },
-        strategicPct: { ref: 30, title: "基石产业与商业资本占比 %", hi: "产业资本 ≥30%", lo: "产业资本 <30%" },
-        statePolicyPct: { ref: 30, title: "基石国资与政策产投占比 %", hi: "国资产投 ≥30%", lo: "国资产投 <30%" },
-        conduitSpvPct: { ref: 30, title: "基石场外专户与单一载体占比 %", hi: "专户/SPV ≥30%", lo: "专户/SPV <30%" },
-      }[yMode] || { ref: 50, title: "基石财务买方机构占比 %", hi: "财务买方 ≥50%", lo: "财务买方 <50%" };
+        instBuyersPct: { ref: 50, title: "基石财务买方机构占比 %", hi: "财务买方 ≥50%", lo: "财务买方 <50%", refNote: "财务买方 50%" },
+        strategicPct: { ref: 30, title: "基石产业与商业资本占比 %", hi: "产业资本 ≥30%", lo: "产业资本 <30%", refNote: "产业资本 30%" },
+        statePolicyPct: { ref: 30, title: "基石国资与政策产投占比 %", hi: "国资产投 ≥30%", lo: "国资产投 <30%", refNote: "国资产投 30%" },
+        conduitSpvPct: { ref: 30, title: "基石场外专户与单一载体占比 %", hi: "专户/SPV ≥30%", lo: "专户/SPV <30%", refNote: "专户/SPV 30%" },
+      }[yMode] || { ref: 50, title: "基石财务买方机构占比 %", hi: "财务买方 ≥50%", lo: "财务买方 <50%", refNote: "财务买方 50%" };
       yRefVal = yCfg.ref;
       yAxisTitle = yCfg.title;
       yHighLbl = yCfg.hi;
       yLowLbl = yCfg.lo;
+      yRefNote = yCfg.refNote;
     }
 
     const pts = rawPts
@@ -19580,26 +19695,41 @@ function p0RoundFeeTerms(r){
     const litPts = pts.filter(isLit);
     const dimPts = anySpotlight ? pts.filter(p => !isLit(p)) : [];
 
+    let qTL = 0, qTR = 0, qBL = 0, qBR = 0;
+    for (const p of litPts) {
+      const hiX = xRefStrictGt ? p.xVal > xRefVal : p.xVal >= xRefVal;
+      const hiY = p.yVal >= yRefVal;
+      if (!hiX && hiY) qTL += 1;
+      else if (hiX && hiY) qTR += 1;
+      else if (!hiX && !hiY) qBL += 1;
+      else qBR += 1;
+    }
+
+    const frameRectSvg = `<rect class="ipo-quad-frame" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" rx="4" fill="#fcfcfa" stroke="#e5e4dc" stroke-width="1" pointer-events="none" />`;
+    const laneLinesSvg = `<g class="ipo-quad-lane-lines" pointer-events="none">
+      <line x1="${padL}" x2="${W - padR}" y1="${laneTop}" y2="${laneTop}" stroke="#ecebe4" stroke-width="1" />
+      <line x1="${padL}" x2="${W - padR}" y1="${laneBot}" y2="${laneBot}" stroke="#ecebe4" stroke-width="1" />
+    </g>`;
+
     const gridSvg = yTicks.map(([v, lbl]) =>
       `<line class="fee-curve-grid" x1="${padL}" x2="${W - padR}" y1="${yToPx(v).toFixed(1)}" y2="${yToPx(v).toFixed(1)}" /><text class="fee-curve-axis-label" x="${padL - 7}" y="${(yToPx(v) + 3.5).toFixed(1)}" text-anchor="end">${lbl}</text>`
     ).join("") + xTicks.map(([v, lbl]) =>
-      `<line class="fee-curve-grid is-x" x1="${xToPx(v).toFixed(1)}" x2="${xToPx(v).toFixed(1)}" y1="${padT}" y2="${H - padB}" /><text class="fee-curve-axis-label" x="${xToPx(v).toFixed(1)}" y="${H - 18}" text-anchor="middle">${lbl}</text>`
+      `<line class="fee-curve-grid is-x" x1="${xToPx(v).toFixed(1)}" x2="${xToPx(v).toFixed(1)}" y1="${laneTop}" y2="${laneBot}" /><text class="fee-curve-axis-label" x="${xToPx(v).toFixed(1)}" y="${H - 25}" text-anchor="middle">${lbl}</text>`
     ).join("");
 
     const refX = xToPx(xRefVal);
     const refY = yToPx(yRefVal);
     const refLinesSvg = `<g class="ipo-quad-refs" pointer-events="none">
-      <line x1="${refX.toFixed(1)}" x2="${refX.toFixed(1)}" y1="${padT}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"></line>
+      <line x1="${refX.toFixed(1)}" x2="${refX.toFixed(1)}" y1="${laneTop}" y2="${laneBot}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"></line>
       ${yMode !== "day1Ret" ? `<line x1="${padL}" x2="${W - padR}" y1="${refY.toFixed(1)}" y2="${refY.toFixed(1)}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"></line>` : ""}
     </g>${breakLineSvg}`;
 
     const cornerLabelsSvg = `<g class="ipo-quad-corner-labels" pointer-events="none">
-      <text x="${padL + 6}" y="${padT + 12}" text-anchor="start">${esc(xLowLbl)} · ${esc(yHighLbl)}</text>
-      <text x="${W - padR - 6}" y="${padT + 12}" text-anchor="end">${esc(xHighLbl)} · ${esc(yHighLbl)}</text>
-      <text x="${padL + 6}" y="${H - padB - 6}" text-anchor="start">${esc(xLowLbl)} · ${esc(yLowLbl)}</text>
-      <text x="${W - padR - 6}" y="${H - padB - 6}" text-anchor="end">${esc(xHighLbl)} · ${esc(yLowLbl)}</text>
-      <text class="ipo-quad-axis-title" x="${(padL + W - padR) / 2}" y="${H - 3}" text-anchor="middle">${esc(xAxisTitle)}</text>
-      <text class="ipo-quad-axis-title" x="${padL + 4}" y="12" text-anchor="start">${esc(yAxisTitle)}</text>
+      <text x="${padL + 10}" y="${padT + 17}" text-anchor="start">${esc(xLowLbl)} · ${esc(yHighLbl)}（${qTL}宗）</text>
+      <text x="${W - padR - 10}" y="${padT + 17}" text-anchor="end">${esc(xHighLbl)} · ${esc(yHighLbl)}（${qTR}宗）</text>
+      <text x="${padL + 10}" y="${H - padB - 9}" text-anchor="start">${esc(xLowLbl)} · ${esc(yLowLbl)}（${qBL}宗）</text>
+      <text x="${W - padR - 10}" y="${H - padB - 9}" text-anchor="end">${esc(xHighLbl)} · ${esc(yLowLbl)}（${qBR}宗）</text>
+      <text class="ipo-quad-axis-title" x="${(padL + W - padR) / 2}" y="${H - 5}" text-anchor="middle">${esc(xAxisTitle)}</text>
     </g>`;
 
     const renderBubble = (p, dimmed) => {
@@ -19609,7 +19739,7 @@ function p0RoundFeeTerms(r){
       const cls = `ipo-quad-dot${dimmed ? " is-dimmed" : anySpotlight ? " is-highlighted" : ""}${p.isZeroCs ? " is-zero-cs" : ""}`;
       const fill = p.isZeroCs ? "#ffffff" : p.pillar.color;
       const stroke = p.isZeroCs ? p.pillar.color : (anySpotlight && !dimmed ? "#0f172a" : "#ffffff");
-      const sw = p.isZeroCs ? 2 : (anySpotlight && !dimmed ? 1.5 : 1.1);
+      const sw = p.isZeroCs ? 1.5 : (anySpotlight && !dimmed ? 1.45 : 0.95);
       return `<circle class="${cls}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" data-quad-dot-round="${esc(p.id)}" tabindex="${dimmed ? "-1" : "0"}" role="button" aria-label="${esc(aria)}"></circle>`;
     };
 
@@ -19655,15 +19785,16 @@ function p0RoundFeeTerms(r){
       <div class="fee-quad-body">
         <div class="fee-quad-chart-col">
           <div class="ipo-quad-controls">
-            <div class="ipo-quad-axis-grp">
+            <div class="ipo-quad-ctrl-row">
               <span class="ipo-quad-ctrl-lbl">横轴 X</span>
               <div class="segmented-inline" role="group" aria-label="横轴指标">
                 <button type="button" data-quad-x="intlSub" aria-pressed="${xMode === "intlSub"}">国配认购倍数</button>
                 <button type="button" data-quad-x="placees" aria-pressed="${xMode === "placees"}">国配承配户数</button>
                 <button type="button" data-quad-x="hkpoSub" aria-pressed="${xMode === "hkpoSub"}">公开发售倍数</button>
               </div>
+              <button type="button" class="ipo-quad-zero-toggle${includeZero ? " is-active" : ""}" data-quad-toggle-zero aria-pressed="${includeZero}" title="空心圆代表无基石项目">含无基石 (${zeroCsTotal})</button>
             </div>
-            <div class="ipo-quad-axis-grp">
+            <div class="ipo-quad-ctrl-row">
               <span class="ipo-quad-ctrl-lbl">纵轴 Y</span>
               <div class="segmented-inline" role="group" aria-label="纵轴指标">
                 <button type="button" data-quad-y="day1Ret" aria-pressed="${yMode === "day1Ret"}">首日涨跌幅 %</button>
@@ -19673,18 +19804,21 @@ function p0RoundFeeTerms(r){
                 <button type="button" data-quad-y="conduitSpvPct" aria-pressed="${yMode === "conduitSpvPct"}">专户/SPV %</button>
               </div>
             </div>
-            <button type="button" class="ipo-quad-zero-toggle${includeZero ? " is-active" : ""}" data-quad-toggle-zero aria-pressed="${includeZero}" title="空心圆代表无基石项目">含无基石 (${zeroCsTotal})</button>
           </div>
           ${activeSpotlightBar}
+          <div class="ipo-quad-canvas-head">
+            <span class="ipo-quad-y-title">↑ ${esc(yAxisTitle)}</span>
+            <span class="ipo-quad-ref-note">分界虚线：${esc(xRefNote)} · ${esc(yRefNote)}</span>
+          </div>
           <div class="fee-quad-chart-wrap" id="feeQuadChartWrap">
-            ${pts.length ? `<svg class="fee-quad-svg" id="feeQuadSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 港股新股簿记热度、基石构成与后市表现散点图">${underwaterShadeSvg}${gridSvg}${refLinesSvg}${cornerLabelsSvg}${dotsSvg}</svg>` : `<div class="ipo-quad-empty">当前筛选条件下暂无可展示样本。</div>`}
+            ${pts.length ? `<svg class="fee-quad-svg" id="feeQuadSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 港股新股簿记热度、基石构成与后市表现散点图">${frameRectSvg}${underwaterShadeSvg}${gridSvg}${laneLinesSvg}${refLinesSvg}${cornerLabelsSvg}${dotsSvg}</svg>` : `<div class="ipo-quad-empty">当前筛选条件下暂无可展示样本。</div>`}
             <div class="fee-dot-popover ipo-quad-popover" id="feeQuadPopover" role="tooltip" hidden></div>
           </div>
           <div class="ipo-quad-legend-bar">
             <div class="ipo-quad-pillars" aria-label="按行业板块着色（点击聚焦）">${pillarLegendHtml}</div>
             <div class="ipo-quad-size-key" aria-hidden="true">
+              <span class="ipo-quad-size-scale"><i class="is-sz-sm"></i>1亿 · <i class="is-sz-md"></i>10亿 · <i class="is-sz-lg"></i>50亿+</span>
               <span><i class="is-hollow"></i>无基石</span>
-              <span>圆点大小对应募资额</span>
             </div>
           </div>
         </div>

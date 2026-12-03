@@ -16251,7 +16251,7 @@ button.ipo-inv-chip:hover {
 
 .fee-quad-body {
   display: grid;
-  grid-template-columns: minmax(0, 1.24fr) minmax(370px, 1fr);
+  grid-template-columns: minmax(0, 1.32fr) minmax(360px, 0.96fr);
   gap: 1px;
   background: var(--line);
 }
@@ -16265,23 +16265,25 @@ button.ipo-inv-chip:hover {
 
 .ipo-quad-controls {
   display: flex;
-  align-items: center;
-  gap: 8px 12px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
 }
 
-.ipo-quad-axis-grp {
-  display: inline-flex;
+.ipo-quad-ctrl-row {
+  display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .ipo-quad-ctrl-lbl {
+  flex: 0 0 44px;
+  width: 44px;
   font-size: 10.5px;
   font-weight: 700;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .ipo-quad-zero-toggle {
@@ -16293,6 +16295,7 @@ button.ipo-inv-chip:hover {
   font-size: 11px;
   font-weight: 600;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .ipo-quad-zero-toggle.is-active {
@@ -16315,6 +16318,29 @@ button.ipo-inv-chip:hover {
   color: var(--st-info-fg);
 }
 
+.ipo-quad-canvas-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin: 2px 0 4px;
+  padding: 0 2px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.ipo-quad-y-title {
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.ipo-quad-ref-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+
 .fee-quad-chart-wrap {
   position: relative;
   width: 100%;
@@ -16323,7 +16349,7 @@ button.ipo-inv-chip:hover {
 .fee-quad-svg {
   width: 100%;
   height: auto;
-  max-height: 356px;
+  max-height: none;
   display: block;
   overflow: visible;
 }
@@ -16332,6 +16358,7 @@ button.ipo-inv-chip:hover {
   fill: var(--subtle);
   font-size: 9.5px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .ipo-quad-corner-labels text.ipo-quad-axis-title {
@@ -16340,15 +16367,22 @@ button.ipo-inv-chip:hover {
   font-weight: 650;
 }
 
+.ipo-quad-break-label {
+  paint-order: stroke;
+  stroke: #fcfcfa;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
 .ipo-quad-dot {
   cursor: pointer;
-  fill-opacity: 0.78;
+  fill-opacity: 0.82;
   outline: none;
   transition: fill-opacity 100ms ease, stroke-width 100ms ease;
 }
 
 .ipo-quad-dot.is-zero-cs {
-  fill-opacity: 0.92;
+  fill-opacity: 0.96;
 }
 
 .ipo-quad-dot.is-dimmed {
@@ -16357,14 +16391,14 @@ button.ipo-inv-chip:hover {
 }
 
 .ipo-quad-dot.is-highlighted {
-  fill-opacity: 0.92;
+  fill-opacity: 0.94;
 }
 
 .ipo-quad-dot:hover,
 .ipo-quad-dot:focus-visible {
   fill-opacity: 1;
   stroke: #0f172a;
-  stroke-width: 2.2;
+  stroke-width: 2;
 }
 
 .ipo-quad-empty {
@@ -16437,6 +16471,38 @@ button.ipo-inv-chip:hover {
   font-size: 10px;
   color: var(--muted);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ipo-quad-size-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ipo-quad-size-scale i {
+  display: inline-block;
+  border-radius: 50%;
+  background: #94a3b8;
+  opacity: 0.78;
+  flex: none;
+}
+
+.ipo-quad-size-scale i.is-sz-sm {
+  width: 6px;
+  height: 6px;
+}
+
+.ipo-quad-size-scale i.is-sz-md {
+  width: 9px;
+  height: 9px;
+  margin-left: 2px;
+}
+
+.ipo-quad-size-scale i.is-sz-lg {
+  width: 13px;
+  height: 13px;
+  margin-left: 2px;
 }
 
 .ipo-quad-size-key i.is-hollow {
@@ -16444,7 +16510,7 @@ button.ipo-inv-chip:hover {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1.8px solid #1d3550;
+  border: 1.5px solid #1d3550;
   background: #ffffff;
   vertical-align: -1px;
   margin-right: 4px;
@@ -19764,10 +19830,11 @@ button.ipo-inv-chip:hover {
   line-height: 1.35;
 }
 
-/* ── 3. Fold 1: Readable Institutional Dual Pane (HTML/CSS Bars, Zero Scaled SVG) ── */
-.pace-fold-split {
+/* ── 3. Fold 1 (3-Stage Quarterly Bridge) & Fold 3 (Dedicated Consult Split) ── */
+.pace-fold-split,
+.pace-consult-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 1px;
   background: var(--line);
 }
@@ -19782,19 +19849,29 @@ button.ipo-inv-chip:hover {
   min-width: 0;
 }
 
+.pace-pane-quarter {
+  padding: 10px 12px;
+}
+
 .pace-pane-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px 8px;
   flex-wrap: wrap;
-  min-height: 22px;
+  min-height: 20px;
 }
 
 .pace-pane-title {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 660;
   color: var(--ink);
+  white-space: nowrap;
+}
+
+.pace-pane-sub {
+  font-size: 11px;
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -20020,12 +20097,16 @@ button.ipo-inv-chip:hover {
   color: var(--muted);
 }
 
-/* Fold 1 Right Half: 100%-Width Native HTML/CSS 4-Row Quarterly Bar Cards */
+/* Fold 1: Full-Width 3-Stage Interactive Quarterly Cards */
 .pace-q-charts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   align-items: stretch;
+}
+
+.pace-q-charts.is-three-col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .pace-q-box {
@@ -20037,6 +20118,24 @@ button.ipo-inv-chip:hover {
   border: 1px solid var(--soft-line);
   border-radius: var(--radius-sm);
   min-width: 0;
+  cursor: pointer;
+  transition: border-color 110ms ease, background-color 110ms ease, box-shadow 110ms ease;
+}
+
+.pace-q-box:hover {
+  border-color: var(--accent-border);
+  background: #f5f7fa;
+}
+
+.pace-q-box:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.pace-q-box.is-active-stage {
+  border-color: #1d3550;
+  background: #f4f7fb;
+  box-shadow: inset 0 2px 0 0 #1d3550;
 }
 
 .pace-q-box-head {
@@ -20047,15 +20146,33 @@ button.ipo-inv-chip:hover {
   line-height: 1.25;
 }
 
-.pace-q-box-head > span {
+.pace-q-box-head > span,
+.pace-q-stage-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 12.5px;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
 }
 
+.pace-q-active-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  height: 16px;
+  border-radius: 3px;
+  background: #1d3550;
+  color: #ffffff;
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
 .pace-q-box-head > small {
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -20078,6 +20195,7 @@ button.ipo-inv-chip:hover {
   grid-template-columns: 28px minmax(0, 1fr) 92px;
 }
 
+.pace-q-box.is-notice-box .pace-q-row,
 .pace-q-box.is-list-box .pace-q-row {
   grid-template-columns: 28px minmax(0, 1fr) 82px;
 }
@@ -20119,6 +20237,14 @@ button.ipo-inv-chip:hover {
 
 .pace-q-fill.is-rec-latest {
   background: #2e587a;
+}
+
+.pace-q-fill.is-notice {
+  background: #476582;
+}
+
+.pace-q-fill.is-notice-latest {
+  background: #1d3550;
 }
 
 .pace-q-fill.is-list {
@@ -20174,6 +20300,24 @@ button.ipo-inv-chip:hover {
 .pace-fold-cohort-body .cohort-labels {
   margin-top: 0;
   border-top: 0;
+  grid-template-columns: 94px minmax(0, 1fr) 88px 124px;
+}
+
+.pace-fold-cohort-body .cohort-month {
+  grid-template-columns: 94px minmax(0, 1fr) 88px 124px;
+}
+
+.cohort-lbl-month {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.cohort-lbl-stage {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--subtle);
+  white-space: nowrap;
 }
 
 .pace-conf-chart {
@@ -20279,8 +20423,15 @@ button.ipo-inv-chip:hover {
 }
 
 /* ── 6. Responsive Breakpoints (Tablet & 390px Mobile) ── */
-@media (max-width: 1180px) {
-  .pace-fold-split {
+@media (max-width: 900px) {
+  .pace-fold-split,
+  .pace-consult-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .pace-q-charts.is-three-col {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -20288,6 +20439,15 @@ button.ipo-inv-chip:hover {
 @media (max-width: 680px) {
   .pace-q-charts {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pace-fold-cohort-body .cohort-labels,
+  .pace-fold-cohort-body .cohort-month {
+    grid-template-columns: 56px minmax(0, 1fr) 74px;
+  }
+
+  .cohort-lbl-stage {
+    display: none;
   }
 
   .pace-wait-row {
