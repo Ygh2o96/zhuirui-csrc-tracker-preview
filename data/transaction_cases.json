@@ -131424,6 +131424,860 @@
           "value": 1
         }
       ]
+    },
+    {
+      "aliases": [
+        "美兰空港",
+        "海南机场控股",
+        "海南空港开发",
+        "瑞港物流",
+        "Meilan Airport",
+        "Octal Capital"
+      ],
+      "category": "connected",
+      "code": "00357",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "海南瑞港物流",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "海南空港開發",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "獨立股東批准 · 待股權交割及付款",
+          "title": "股東批准與對價"
+        },
+        "annotations": [
+          {
+            "body": "贊成票91.08% · 11月27日",
+            "tag": "①",
+            "title": "獨立股東已批准"
+          },
+          {
+            "body": "協議生效後30個營業日內支付",
+            "tag": "②",
+            "title": "待付款及登記"
+          }
+        ],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "海南瑞港物流",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "海南空港開發",
+              "role": "target"
+            }
+          ],
+          "title": "海南空港控股6%股權"
+        },
+        "caseArchetypeLabel": "14A關連股權出售",
+        "caseModalityShortLabel": "人民幣",
+        "compactSummary": "人民幣約1.09億元 · 待付款及登記",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261105-00357-airport-disposal",
+            "label": "原件：主要條款及規則",
+            "pages": [
+              1,
+              5,
+              6,
+              8,
+              9
+            ]
+          },
+          {
+            "documentId": "YS-20261127-00357-airport-vote",
+            "label": "原件：股東表決",
+            "pages": [
+              2
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "海南瑞港物流",
+            "headline": "擬轉讓海南空港控股6%股權",
+            "id": "asset",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "海南空港開發"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "海南空港開發",
+            "headline": "人民幣約1.09億元",
+            "id": "fund",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "海南瑞港物流"
+          }
+        ],
+        "modality": "cash",
+        "status": "approved",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 146,
+              "id": "l",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "美蘭空港全資附屬",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"l\" data-ddk-bbox=\"43,100,149,146\"><rect x=\"43\" y=\"100\" width=\"149\" height=\"146\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"46.5\" y=\"103.5\" width=\"142\" height=\"139\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"54\" y=\"108\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"81\" y=\"119.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"54\" y=\"144.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">海南瑞港物流</text><text x=\"54\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">美蘭空港全資附屬</text></g>",
+              "title": "海南瑞港物流",
+              "w": 149,
+              "x": 43,
+              "y": 100
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 146,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "控股股東體系 · 買方",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"r\" data-ddk-bbox=\"448,100,157,146\"><rect x=\"448\" y=\"100\" width=\"157\" height=\"146\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"449\" y=\"101\" width=\"3.5\" height=\"144\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"459\" y=\"108\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"486\" y=\"119.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"459\" y=\"144.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">海南空港開發</text><text x=\"459\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">控股股東體系 · 買方</text></g>",
+              "title": "海南空港開發",
+              "w": 157,
+              "x": 448,
+              "y": 100
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "a",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "贊成票91.08% · 11月27日",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"a\" data-ddk-bbox=\"726,84,300,76\"><rect x=\"726\" y=\"84\" width=\"300\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"727\" y=\"85\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"737\" y=\"92\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"764\" y=\"103.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"737\" y=\"128.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">獨立股東已批准</text><text x=\"737\" y=\"149\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">贊成票91.08% · 11月27日</text></g>",
+              "title": "獨立股東已批准",
+              "w": 300,
+              "x": 726,
+              "y": 84
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 77,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "public",
+              "subtitle": "協議生效後30個營業日內支付",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"b\" data-ddk-bbox=\"726,210,300,77\"><rect x=\"726\" y=\"210\" width=\"300\" height=\"77\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"727\" y=\"211\" width=\"3.5\" height=\"75\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"737\" y=\"218\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"764\" y=\"229.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"737\" y=\"254.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">待付款及登記</text><text x=\"737\" y=\"276\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">協議生效後30個營業日內支付</text></g>",
+              "title": "待付款及登記",
+              "w": 300,
+              "x": 726,
+              "y": 210
+            }
+          ],
+          "gateX": 658,
+          "height": 372,
+          "leftPanel": {
+            "h": 344,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "海南空港控股6%股權",
+          "outcomeBadge": "獨立股東批准 · 待股權交割及付款",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 344,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "股東批准與對價",
+          "status": "approved",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "待付款及登記",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "asset",
+              "kind": "shares",
+              "label": "擬轉讓海南空港控股6%股權",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  192,
+                  137
+                ],
+                [
+                  448,
+                  137
+                ]
+              ],
+              "pillRect": {
+                "h": 34,
+                "id": "asset_pill",
+                "kind": "tx",
+                "text": "擬轉讓海南空港控股6%股權",
+                "w": 208,
+                "x": 216,
+                "y": 120
+              },
+              "step": "①",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"asset\"><path d=\"M 192.0 137.0 L 441.0 137.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"192.0\" cy=\"137.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"448.0,137.0 439.5,141.4 439.5,132.6\" fill=\"#1c3d6e\" /><rect x=\"214\" y=\"118\" width=\"212\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"216\" y=\"120\" width=\"208\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><circle cx=\"229\" cy=\"137\" r=\"7.5\" fill=\"#1c3d6e\" /><text x=\"229\" y=\"140.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"241\" y=\"140.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1c3d6e\">擬轉讓海南空港控股6%股權</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "fund",
+              "kind": "cash",
+              "label": "人民幣約1.09億元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  448,
+                  208
+                ],
+                [
+                  192,
+                  208
+                ]
+              ],
+              "pillRect": {
+                "h": 34,
+                "id": "fund_pill",
+                "kind": "tx",
+                "text": "人民幣約1.09億元",
+                "w": 208,
+                "x": 216,
+                "y": 191
+              },
+              "step": "②",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"fund\"><path d=\"M 448.0 208.0 L 199.0 208.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"448.0\" cy=\"208.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"192.0,208.0 200.5,203.6 200.5,212.4\" fill=\"#0d654d\" /><rect x=\"214\" y=\"189\" width=\"212\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"216\" y=\"191\" width=\"208\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><circle cx=\"229\" cy=\"208\" r=\"7.5\" fill=\"#0d654d\" /><text x=\"229\" y=\"211.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">2</text><text x=\"241\" y=\"211.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#0d654d\">人民幣約1.09億元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-08-21",
+          "detail": "附屬與海南空港開發訂立股權轉讓協議。",
+          "evidence": {
+            "documentId": "YS-20260821-00357-airport-first",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公布股權轉讓協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-05",
+          "detail": "載獨立財務顧問意見及股東會通知。",
+          "evidence": {
+            "documentId": "YS-20261105-00357-airport-disposal",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "circular",
+          "label": "刊發通函",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-27",
+          "detail": "贊成65,243,857票，反對6,386,000票，贊成佔已投票91.08%；有權投票的獨立股東共持178,030,413股。",
+          "evidence": {
+            "documentId": "YS-20261127-00357-airport-vote",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "kind": "vote",
+          "label": "獨立股東批准 · 待股權交割及付款",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "deal_value",
+      "id": "HK-00357-20260821-6pct-airport-holdings",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261105-00357-airport-disposal",
+            "pages": [
+              5,
+              28,
+              56
+            ]
+          },
+          "firm": "Octal Capital Limited",
+          "role": "IFA",
+          "service": "就6%股權關連出售提供獨立財務意見",
+          "side": "獨立董事委員會及獨立股東"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261105-00357-airport-disposal",
+            "pages": [
+              57,
+              61,
+              139
+            ]
+          },
+          "firm": "Beijing YaChao Assets Appraisal Co., Ltd.",
+          "firmZh": "北京亞超資產評估有限公司",
+          "role": "Valuer",
+          "service": "equity_valuation",
+          "side": "賣方委託 · 標的6%股權"
+        }
+      ],
+      "mechanism": "美蘭空港全資附屬瑞港物流擬以人民幣109,064,207.28元向海南空港開發出售海南空港控股6%股權；11月27日獲獨立股東批准。",
+      "name": "美蘭空港：瑞港物流出售海南空港控股6%股權",
+      "parties": {
+        "上市發行人": "海南美蘭國際空港股份有限公司（00357）",
+        "標的": "海南空港控股運營管理有限公司6%股權",
+        "買方": "海南空港開發產業集團有限公司",
+        "賣方": "海南瑞港物流有限公司"
+      },
+      "processEvents": [
+        {
+          "date": "2026-11-02",
+          "detail": "截至最後可行日期，協議第(ii)、(iii)項已達成；估值備案、權屬登記及支付未確認。",
+          "evidence": {
+            "documentId": "YS-20261105-00357-airport-disposal",
+            "pages": [
+              8,
+              9,
+              10
+            ]
+          },
+          "kind": "conditions_update",
+          "label": "截至11月2日兩項先決條件已達成",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-11-27",
+      "rules": [
+        {
+          "application": "最高適用比率超過5%且低於25%，須予披露。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-20260821-00357-airport-first",
+            "pages": [
+              2
+            ]
+          },
+          "label": "上市規則 14"
+        },
+        {
+          "application": "買方為發行人控股股東體系內公司，所需獨立股東批准已獲得。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20260821-00357-airport-first",
+            "pages": [
+              2
+            ]
+          },
+          "label": "上市規則 14A"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-27",
+        "eventKind": "vote",
+        "label": "獨立股東批准 · 待股權交割及付款",
+        "status": "approved"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "協議生效後30個營業日內一次付清，不以工商變更登記為支付前提。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261105-00357-airport-disposal",
+            "pages": [
+              9
+            ]
+          },
+          "key": "deal_value",
+          "label": "6%股權出售對價",
+          "precision": 2,
+          "unit": "money",
+          "value": 109064207.28
+        },
+        {
+          "approximate": false,
+          "basis": "以標的海南空港控股全部股權為分母。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261105-00357-airport-disposal",
+            "pages": [
+              6,
+              8
+            ]
+          },
+          "key": "stake",
+          "label": "擬出售股權比例",
+          "precision": 2,
+          "unit": "percent",
+          "value": 6
+        },
+        {
+          "approximate": false,
+          "basis": "交割前瑞港物流持海南空港控股。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261105-00357-airport-disposal",
+            "pages": [
+              10
+            ]
+          },
+          "key": "seller_stake_before",
+          "label": "瑞港物流原持股",
+          "precision": 1,
+          "unit": "percent",
+          "value": 24.5
+        },
+        {
+          "approximate": false,
+          "basis": "合約完成後持股；未確認已變更。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261105-00357-airport-disposal",
+            "pages": [
+              10
+            ]
+          },
+          "key": "seller_stake_after",
+          "label": "瑞港物流交割後持股",
+          "precision": 1,
+          "unit": "percent",
+          "value": 18.5
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "首都信息发展",
+        "Capinfo",
+        "數字認證",
+        "北京數字認證",
+        "Beijing Certificate Authority",
+        "BJCA",
+        "300579"
+      ],
+      "category": "major_disposal",
+      "code": "01075",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "首都信息",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "二級市場買方",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "出售授權獲股東批准 · 待執行",
+          "title": "批准與授權範圍"
+        },
+        "annotations": [
+          {
+            "body": "授權期自通過起六個月",
+            "tag": "①",
+            "title": "股東已批准授權"
+          },
+          {
+            "body": "數量上限為標的總股本2%",
+            "tag": "②",
+            "title": "本輪成交待披露"
+          }
+        ],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "l",
+              "name": "首都信息",
+              "role": "listed"
+            },
+            {
+              "id": "r",
+              "name": "二級市場買方",
+              "role": "target"
+            }
+          ],
+          "title": "數字認證股份出售授權"
+        },
+        "caseArchetypeLabel": "上市證券出售授權",
+        "caseModalityShortLabel": "人民幣",
+        "compactSummary": "通函估算約人民幣1.24億元 · 本輪成交待披露",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261109-01075-bjca-circular",
+            "label": "原件：主要條款及規則",
+            "pages": [
+              1,
+              4,
+              7,
+              9
+            ]
+          },
+          {
+            "documentId": "YS-20261127-01075-bjca-vote",
+            "label": "原件：股東表決",
+            "pages": [
+              2
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "首都信息",
+            "headline": "最多540萬股既有股份",
+            "id": "asset",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "二級市場買方"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "二級市場買方",
+            "headline": "通函估算約人民幣1.24億元",
+            "id": "fund",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "首都信息"
+          }
+        ],
+        "modality": "cash",
+        "status": "approved",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 146,
+              "id": "l",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "出售方",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"l\" data-ddk-bbox=\"43,100,149,146\"><rect x=\"43\" y=\"100\" width=\"149\" height=\"146\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"46.5\" y=\"103.5\" width=\"142\" height=\"139\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"54\" y=\"108\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"81\" y=\"119.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"54\" y=\"144.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">首都信息</text><text x=\"54\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">出售方</text></g>",
+              "title": "首都信息",
+              "w": 149,
+              "x": 43,
+              "y": 100
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 146,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "按實際成交確定",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"r\" data-ddk-bbox=\"448,100,157,146\"><rect x=\"448\" y=\"100\" width=\"157\" height=\"146\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"449\" y=\"101\" width=\"3.5\" height=\"144\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"459\" y=\"108\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"486\" y=\"119.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"459\" y=\"144.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">二級市場買方</text><text x=\"459\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">按實際成交確定</text></g>",
+              "title": "二級市場買方",
+              "w": 157,
+              "x": 448,
+              "y": 100
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "a",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "授權期自通過起六個月",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"a\" data-ddk-bbox=\"726,84,300,76\"><rect x=\"726\" y=\"84\" width=\"300\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"727\" y=\"85\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"737\" y=\"92\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"764\" y=\"103.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"737\" y=\"128.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">股東已批准授權</text><text x=\"737\" y=\"149\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">授權期自通過起六個月</text></g>",
+              "title": "股東已批准授權",
+              "w": 300,
+              "x": 726,
+              "y": 84
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 77,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "public",
+              "subtitle": "數量上限為標的總股本2%",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"b\" data-ddk-bbox=\"726,210,300,77\"><rect x=\"726\" y=\"210\" width=\"300\" height=\"77\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"727\" y=\"211\" width=\"3.5\" height=\"75\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"737\" y=\"218\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"764\" y=\"229.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"737\" y=\"254.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">本輪成交待披露</text><text x=\"737\" y=\"276\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">數量上限為標的總股本2%</text></g>",
+              "title": "本輪成交待披露",
+              "w": 300,
+              "x": 726,
+              "y": 210
+            }
+          ],
+          "gateX": 658,
+          "height": 372,
+          "leftPanel": {
+            "h": 344,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "數字認證股份出售授權",
+          "outcomeBadge": "出售授權獲股東批准 · 待執行",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 344,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "批准與授權範圍",
+          "status": "approved",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "本輪成交待披露",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "asset",
+              "kind": "shares",
+              "label": "最多540萬股既有股份",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  192,
+                  137
+                ],
+                [
+                  448,
+                  137
+                ]
+              ],
+              "pillRect": {
+                "h": 34,
+                "id": "asset_pill",
+                "kind": "tx",
+                "text": "最多540萬股既有股份",
+                "w": 208,
+                "x": 216,
+                "y": 120
+              },
+              "step": "①",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"asset\"><path d=\"M 192.0 137.0 L 441.0 137.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"192.0\" cy=\"137.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"448.0,137.0 439.5,141.4 439.5,132.6\" fill=\"#1c3d6e\" /><rect x=\"214\" y=\"118\" width=\"212\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"216\" y=\"120\" width=\"208\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><circle cx=\"229\" cy=\"137\" r=\"7.5\" fill=\"#1c3d6e\" /><text x=\"229\" y=\"140.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"241\" y=\"140.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1c3d6e\">最多540萬股既有股份</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "fund",
+              "kind": "cash",
+              "label": "通函估算約人民幣1.24億元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  448,
+                  208
+                ],
+                [
+                  192,
+                  208
+                ]
+              ],
+              "pillRect": {
+                "h": 34,
+                "id": "fund_pill",
+                "kind": "tx",
+                "text": "通函估算約人民幣1.24億元",
+                "w": 208,
+                "x": 216,
+                "y": 191
+              },
+              "step": "②",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"fund\"><path d=\"M 448.0 208.0 L 199.0 208.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"448.0\" cy=\"208.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"192.0,208.0 200.5,203.6 200.5,212.4\" fill=\"#0d654d\" /><rect x=\"214\" y=\"189\" width=\"212\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"216\" y=\"191\" width=\"208\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><circle cx=\"229\" cy=\"208\" r=\"7.5\" fill=\"#0d654d\" /><text x=\"229\" y=\"211.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">2</text><text x=\"241\" y=\"211.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#0d654d\">通函估算約人民幣1.24億元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-09-15",
+          "detail": "擬提出出售授權。",
+          "evidence": {
+            "documentId": "YS-20260915-01075-bjca-first",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公布可能出售上市股份",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-09",
+          "detail": "通函署期11月10日。",
+          "evidence": {
+            "documentId": "YS-20261109-01075-bjca-circular",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "circular",
+          "label": "刊發出售授權通函",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-27",
+          "detail": "106,354,433股有權投票。實投29,012,662股，全數贊成；授權期自通過起六個月。",
+          "evidence": {
+            "documentId": "YS-20261127-01075-bjca-vote",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "vote",
+          "label": "出售授權獲股東批准 · 待執行",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "estimated_proceeds",
+      "id": "HK-01075-20260915-bjca-disposal-mandate",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "首都信息獲股東批准，在授權期內分批以集中競價及／或大宗交易出售最多540萬股數字認證股份，佔標的總股本最多2%；本輪實際成交待披露。",
+      "name": "首都信息：數字認證股份出售授權",
+      "parties": {
+        "出售方": "首都信息發展股份有限公司（01075）",
+        "標的": "北京數字認證股份有限公司（300579.SZ）既有股份",
+        "買方": "按市場交易實際買方"
+      },
+      "processEvents": [],
+      "progressDate": "2026-11-27",
+      "rules": [
+        {
+          "application": "股東已批准可能主要交易的出售授權。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-20261109-01075-bjca-circular",
+            "pages": [
+              1,
+              7
+            ]
+          },
+          "label": "上市規則 14"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-27",
+        "eventKind": "vote",
+        "label": "出售授權獲股東批准 · 待執行",
+        "status": "approved"
+      },
+      "terms": [
+        {
+          "approximate": true,
+          "basis": "按披露參考市場價估算，非成交金額，實際取決於市場成交。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261109-01075-bjca-circular",
+            "pages": [
+              4,
+              7
+            ]
+          },
+          "key": "estimated_proceeds",
+          "label": "通函估算出售所得",
+          "precision": 2,
+          "unit": "money",
+          "value": 123980000
+        },
+        {
+          "approximate": false,
+          "basis": "分批市場交易。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261109-01075-bjca-circular",
+            "pages": [
+              4,
+              7
+            ]
+          },
+          "key": "shares_max",
+          "label": "授權出售股份上限",
+          "precision": 2,
+          "unit": "shares",
+          "value": 5400000
+        },
+        {
+          "approximate": false,
+          "basis": "總股本分母為數字認證。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261109-01075-bjca-circular",
+            "pages": [
+              4,
+              7
+            ]
+          },
+          "key": "stake_max",
+          "label": "標的股本比例上限",
+          "precision": 2,
+          "unit": "percent",
+          "value": 2
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -135896,6 +136750,13 @@
       "title": "港交所按上市规则取消上市地位",
       "url": "https://www.hkex.com.hk/News/Regulatory-Announcements/2026/260820news?sc_lang=en"
     },
+    "YS-20260821-00357-airport-first": {
+      "caseId": "HK-00357-20260821-6pct-airport-holdings",
+      "date": "2026-08-21",
+      "id": "YS-20260821-00357-airport-first",
+      "title": "美蘭空港：出售股權首公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0821/2026082102265.pdf"
+    },
     "YS-20260821-00730-2026082101486": {
       "caseId": "HK-00730-20260714-rights-issue",
       "date": "2026-08-21",
@@ -136629,6 +137490,13 @@
       "id": "YS-20260915-01057-vote",
       "title": "臨時股東會與A/H類別股東會決議",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0915/2026091501337_c.pdf"
+    },
+    "YS-20260915-01075-bjca-first": {
+      "caseId": "HK-01075-20260915-bjca-disposal-mandate",
+      "date": "2026-09-15",
+      "id": "YS-20260915-01075-bjca-first",
+      "title": "首都信息：可能出售上市證券首公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0915/2026091501175.pdf"
     },
     "YS-20260915-c9f0e53cbce2": {
       "caseId": "HK-02381-20260731-control-mgo",
@@ -139026,6 +139894,13 @@
       "title": "可换股债认购、特别授权及股东特别大会通函",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1104/2026110400973.pdf"
     },
+    "YS-20261105-00357-airport-disposal": {
+      "caseId": "HK-00357-20260821-6pct-airport-holdings",
+      "date": "2026-11-05",
+      "id": "YS-20261105-00357-airport-disposal",
+      "title": "美蘭空港：出售股權通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500864.pdf"
+    },
     "YS-20261105-00730-2026110500828": {
       "caseId": "HK-00730-20260714-rights-issue",
       "date": "2026-11-05",
@@ -139352,6 +140227,13 @@
       "id": "YS-20261106-fcd20ae5f44e",
       "title": "购方于11月5–6日出售股份及公众持股恢复",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110601434.pdf"
+    },
+    "YS-20261109-01075-bjca-circular": {
+      "caseId": "HK-01075-20260915-bjca-disposal-mandate",
+      "date": "2026-11-09",
+      "id": "YS-20261109-01075-bjca-circular",
+      "title": "首都信息：建議出售數字認證股份及授權通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110900346.pdf"
     },
     "YS-20261109-01138-dalian-shipbuilding": {
       "caseId": "HK-01138-20261109-dalian-4-vlcc",
@@ -141606,6 +142488,13 @@
       "title": "翌日披露報表：股份十合一生效",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700878.pdf"
     },
+    "YS-20261127-00357-airport-vote": {
+      "caseId": "HK-00357-20260821-6pct-airport-holdings",
+      "date": "2026-11-27",
+      "id": "YS-20261127-00357-airport-vote",
+      "title": "美蘭空港：股東特別大會表決",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700844.pdf"
+    },
     "YS-20261127-00379-tei": {
       "caseId": "HK-00379-20261127-tei-framework",
       "date": "2026-11-27",
@@ -141733,6 +142622,13 @@
       "id": "YS-20261127-01059-china-star",
       "title": "看通集團：出售中國星股份的須予披露交易",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700068_c.pdf"
+    },
+    "YS-20261127-01075-bjca-vote": {
+      "caseId": "HK-01075-20260915-bjca-disposal-mandate",
+      "date": "2026-11-27",
+      "id": "YS-20261127-01075-bjca-vote",
+      "title": "首都信息：股東特別大會表決",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112701257.pdf"
     },
     "YS-20261127-01088-h-placing": {
       "caseId": "HK-01088-20261127-shenhua-h-share-placing",
