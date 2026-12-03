@@ -1676,6 +1676,11 @@
                 "name": "OCBC Bank Limited (OCBC China)",
                 "role": "跨境掉期中介",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102000017.pdf#page=290"
+              },
+              {
+                "name": "江苏永钢集团",
+                "role": "权益披露：承担 Aurora SF 所持 13,562,000 股的全部损益",
+                "source": "https://di.hkex.com.hk/di/NSForm2.aspx?ed=05%2F11%2F2026&fn=CS20261104E00396&lang=EN&sa1=cl&sa2=an&sc=02384&sced=05%2F11%2F2026&scsd=05%2F11%2F2025&sd=05%2F11%2F2025&sid=562654&src=Main&tk=ds"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102701391.pdf#page=7",
@@ -1714,6 +1719,21 @@
                 "name": "Everrising Holdings Co., Ltd.（永卓控股）",
                 "role": "招股書披露擁有永聯投資；另持江蘇永鋼約33.68%",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102000017.pdf#page=290"
+              },
+              {
+                "name": "香港永联国际集团有限公司",
+                "role": "上市日权益披露：持有香港永联投资发展 100%",
+                "source": "https://di.hkex.com.hk/di/NSForm2.aspx?ed=11%2F11%2F2026&fn=CS20261111E00162&lang=EN&sa1=cl&sa2=ns&sc=02384&sced=11%2F11%2F2026&scsd=11%2F11%2F2025&sd=11%2F11%2F2025&sid=562654&src=Main&tk=ds"
+              },
+              {
+                "name": "江苏永钢集团",
+                "role": "上市日权益披露：持有香港永联国际集团 100%",
+                "source": "https://di.hkex.com.hk/di/NSForm2.aspx?cid=2&cn=1&corpn=Suzhou+Dongshan+Precision+Manufacturing+Co.%2C+Ltd.++-+H+Shares&ed=20%2F11%2F2026&fn=CS20261111E00163&lang=EN&sa1=cl&sa2=ns&sced=20%2F11%2F2026&scsd=20%2F11%2F2025&sd=20%2F11%2F2025&sid=562654&src=Main&srchCorpName=Suzhou+Dongshan+Precision+Manufacturing+Co.%2C+Ltd.+-+H+Shares"
+              },
+              {
+                "name": "香港永联投资发展有限公司",
+                "role": "上市日权益披露：13,467,300 股含基石 3,366,700 股及额外国配 10,100,600 股",
+                "source": "https://di.hkex.com.hk/di/NSForm2.aspx?cid=2&cn=1&corpn=Suzhou+Dongshan+Precision+Manufacturing+Co.%2C+Ltd.++-+H+Shares&ed=20%2F11%2F2026&fn=CS20261111E00163&lang=EN&sa1=cl&sa2=ns&sced=20%2F11%2F2026&scsd=20%2F11%2F2025&sd=20%2F11%2F2025&sid=562654&src=Main&srchCorpName=Suzhou+Dongshan+Precision+Manufacturing+Co.%2C+Ltd.+-+H+Shares"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102701391.pdf#page=7",
