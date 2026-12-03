@@ -136511,6 +136511,456 @@
           "value": 1.5
         }
       ]
+    },
+    {
+      "aliases": [
+        "竣球控股",
+        "Smart Globe",
+        "Yaw Kai",
+        "Astrum",
+        "新股配售"
+      ],
+      "category": "placing",
+      "code": "01481",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "竣球控股",
+              "role": "listed"
+            },
+            {
+              "id": "b",
+              "name": "擬承配人",
+              "role": "public"
+            }
+          ],
+          "outcomeBadge": "已簽配售協議 · 待上市批准等條件",
+          "title": "悉數配售情景"
+        },
+        "annotations": [
+          {
+            "body": "Yaw Kai Financial Group Limited、Astrum Capital Management Limited按盡力基準安排，不包銷。",
+            "tag": "①",
+            "title": "聯席配售代理"
+          },
+          {
+            "body": "待上市批准等條件，協議原訂12月24日為最後期限。",
+            "tag": "②",
+            "title": "完成條件"
+          }
+        ],
+        "archetype": "topup_placing",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "竣球控股",
+              "role": "listed"
+            },
+            {
+              "id": "b",
+              "name": "擬承配人",
+              "role": "public"
+            }
+          ],
+          "title": "一般授權新股配售"
+        },
+        "caseArchetypeLabel": "新股配售",
+        "caseModalityShortLabel": "現金認購",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "label": "配售公告 · 經濟條款、代理與完成條件",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "竣球控股",
+            "headline": "配發最多4,500萬股新股",
+            "id": "sale",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "擬承配人"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "擬承配人",
+            "headline": "每股1.30港元，總額上限5,850萬港元",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "竣球控股"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "發行最多4,500萬股新股",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"s\" data-ddk-bbox=\"36,126,163,127\"><rect x=\"36\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"39.5\" y=\"129.5\" width=\"156\" height=\"120\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"47\" y=\"134\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"74\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"47\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">竣球控股（01481）</text><text x=\"47\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">發行最多4,500萬股新股</text></g>",
+              "title": "竣球控股（01481）",
+              "w": 163,
+              "x": 36,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "public",
+              "subtitle": "不少於六名獨立第三方",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"b\" data-ddk-bbox=\"444,126,163,127\"><rect x=\"444\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"445\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"455\" y=\"134\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"482\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"455\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">擬承配人</text><text x=\"455\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">不少於六名獨立第三方</text></g>",
+              "title": "擬承配人",
+              "w": 163,
+              "x": 444,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "post",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "假設悉數配售及無其他變動",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"post\" data-ddk-bbox=\"729,78,288,75\"><rect x=\"729\" y=\"78\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"79\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"86\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"97.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"122.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">配售新股佔擴大股本約4.23%</text><text x=\"740\" y=\"142\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">假設悉數配售及無其他變動</text></g>",
+              "title": "配售新股佔擴大股本約4.23%",
+              "w": 288,
+              "x": 729,
+              "y": 78
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "net",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "資本開支及／或一般營運資金",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"net\" data-ddk-bbox=\"729,217,288,75\"><rect x=\"729\" y=\"217\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"218\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"225\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"236.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"261.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">估計淨募資約5,780萬港元</text><text x=\"740\" y=\"281\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">資本開支及／或一般營運資金</text></g>",
+              "title": "估計淨募資約5,780萬港元",
+              "w": 288,
+              "x": 729,
+              "y": 217
+            }
+          ],
+          "gateX": 658,
+          "height": 430,
+          "leftPanel": {
+            "h": 402,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "一般授權新股配售",
+          "outcomeBadge": "已簽配售協議 · 待上市批准等條件",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 402,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "悉數配售情景",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "有條件配售",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "sale",
+              "kind": "shares",
+              "label": "最多4,500萬股新股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  199,
+                  155
+                ],
+                [
+                  444,
+                  155
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "sale_pill",
+                "kind": "tx",
+                "text": "最多4,500萬股新股",
+                "w": 195,
+                "x": 225,
+                "y": 140
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"sale\"><path d=\"M 199.0 155.0 L 437.0 155.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"199.0\" cy=\"155.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"444.0,155.0 435.5,159.4 435.5,150.6\" fill=\"#1c3d6e\" /><rect x=\"223\" y=\"138\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"140\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"158.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">最多4,500萬股新股</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "每股1.30港元 · 上限5,850萬",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  444,
+                  220
+                ],
+                [
+                  199,
+                  220
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "每股1.30港元 · 上限5,850萬",
+                "w": 195,
+                "x": 225,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 444.0 220.0 L 206.0 220.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"444.0\" cy=\"220.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"199.0,220.0 207.5,215.6 207.5,224.4\" fill=\"#0d654d\" /><rect x=\"223\" y=\"203\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"205\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"223.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">每股1.30港元 · 上限5,850萬</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露簽署一般授權新股配售協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "gross",
+      "id": "HK-01481-20261203-new-share-placing",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              2,
+              3,
+              9
+            ]
+          },
+          "firm": "Yaw Kai Financial Group Limited",
+          "role": "PlacingAgent",
+          "service": "placing_bookrunning",
+          "side": "發行人；聯席配售代理"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              2,
+              3,
+              9
+            ]
+          },
+          "firm": "Astrum Capital Management Limited",
+          "role": "PlacingAgent",
+          "service": "placing_bookrunning",
+          "side": "發行人；聯席配售代理"
+        }
+      ],
+      "mechanism": "竣球控股簽約按每股1.30港元配售最多4,500萬股新股；悉數配售募資總額上限5,850萬港元，估計淨額約5,780萬港元。兩家聯席代理按盡力基準安排不少於六名獨立承配人，不包銷。淨款擬用於供應鏈管理業務資本開支及／或一般營運資金。",
+      "name": "竣球控股：一般授權配售最多4,500萬股新股",
+      "parties": {
+        "承配人": "擬向不少於六名獨立承配人配售，公告未具名",
+        "發行人": "竣球控股有限公司",
+        "聯席配售代理": "Yaw Kai Financial Group Limited；Astrum Capital Management Limited"
+      },
+      "processEvents": [
+        {
+          "date": "2026-12-24",
+          "detail": "經書面協議可改期，非配售完成日。",
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              5,
+              9
+            ]
+          },
+          "kind": "long_stop",
+          "label": "原訂配售條件最後期限",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "使用股東週年大會所授一般授權，不須另行股東批准；新股上市批准及其他完成條件仍須達成。",
+          "classificationStatus": "applied",
+          "code": "HKEX:13.36(2)(b)",
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              4,
+              6
+            ]
+          },
+          "label": "一般授權配售"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "已簽配售協議 · 待上市批准等條件",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "4,500萬股 × 每股1.30港元，非實際募資。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              1,
+              6
+            ]
+          },
+          "key": "gross",
+          "label": "悉數配售募資總額上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 58500000
+        },
+        {
+          "approximate": true,
+          "basis": "已考慮配售佣金及相關開支；按公告約數。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              1,
+              6
+            ]
+          },
+          "key": "net_estimate",
+          "label": "悉數配售估計淨額",
+          "precision": 2,
+          "unit": "money",
+          "value": 57800000
+        },
+        {
+          "approximate": false,
+          "basis": "一般授權發行，不含舊股。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "key": "new_shares",
+          "label": "擬配售新股上限",
+          "precision": 0,
+          "unit": "shares",
+          "value": 45000000
+        },
+        {
+          "approximate": false,
+          "basis": "聯席代理盡力安排，不包銷。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "key": "placing_price",
+          "label": "每股配售價",
+          "precision": 2,
+          "unit": "price",
+          "value": 1.3
+        },
+        {
+          "approximate": true,
+          "basis": "假設全額配售且配發前股本無其他變動。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              1,
+              7
+            ]
+          },
+          "key": "dilution",
+          "label": "佔擴大股本",
+          "precision": 2,
+          "unit": "percent",
+          "value": 4.23
+        },
+        {
+          "approximate": false,
+          "basis": "公告列為實際配售總值的1.25%與每家固定8萬港元孰高；發行人可酌情另付費用。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-01481-2026120302401",
+            "pages": [
+              3
+            ]
+          },
+          "key": "placing_commission",
+          "label": "合約按比例佣金",
+          "precision": 2,
+          "unit": "percent",
+          "value": 1.25
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -148010,6 +148460,13 @@
       "id": "YS-20261203-01269-2026120301843",
       "title": "中國首控：高等法院准許召開債權人會議",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301843.pdf"
+    },
+    "YS-20261203-01481-2026120302401": {
+      "caseId": "HK-01481-20261203-new-share-placing",
+      "date": "2026-12-03",
+      "id": "YS-20261203-01481-2026120302401",
+      "title": "竣球控股：根據一般授權配售新股",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302401.pdf"
     },
     "YS-20261203-01705-2026120202265": {
       "caseId": "HK-01705-20261029-time-innovation",
