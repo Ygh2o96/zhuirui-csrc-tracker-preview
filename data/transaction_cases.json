@@ -121152,6 +121152,971 @@
           "value": 30711000
         }
       ]
+    },
+    {
+      "aliases": [
+        "Liuliumei",
+        "安徽爱开食",
+        "安徽聚润"
+      ],
+      "category": "connected",
+      "code": "06658",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "ra",
+              "name": "溜溜梅",
+              "role": "buyer"
+            },
+            {
+              "id": "rb",
+              "name": "安徽聚润",
+              "role": "buyer"
+            },
+            {
+              "id": "rt",
+              "name": "安徽爱开食",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "拟由51%增至60%",
+          "title": "完成增资后"
+        },
+        "annotations": [
+          {
+            "body": "双方拟合计出资人民币2,500万元，注册资本拟增至人民币3,000万元。",
+            "tag": "①",
+            "title": "拟增资后持股"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "a",
+              "name": "溜溜梅",
+              "role": "buyer"
+            },
+            {
+              "id": "b",
+              "name": "安徽聚润",
+              "role": "buyer"
+            },
+            {
+              "id": "t",
+              "name": "安徽爱开食",
+              "role": "target"
+            }
+          ],
+          "title": "签约资金安排"
+        },
+        "caseArchetypeLabel": "关连增资",
+        "caseModalityShortLabel": "拟现金出资",
+        "compactSummary": "签约：拟增资人民币2,500万",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-06658-2026120302299",
+            "label": "条款及原件",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "溜溜梅",
+            "headline": "人民币1,545万",
+            "id": "a_cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "安徽爱开食"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "安徽聚润",
+            "headline": "人民币955万",
+            "id": "b_cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "安徽爱开食"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "a",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "上市公司",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"a\" data-ddk-bbox=\"37,66,191,76\"><rect x=\"37\" y=\"66\" width=\"191\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"38\" y=\"67\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"48\" y=\"74\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"66\" y=\"85.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"48\" y=\"110.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">溜溜梅</text><text x=\"48\" y=\"131\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">上市公司</text></g>",
+              "title": "溜溜梅",
+              "w": 191,
+              "x": 37,
+              "y": 66
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "控股股东",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"37,230,191,76\"><rect x=\"37\" y=\"230\" width=\"191\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"38\" y=\"231\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"48\" y=\"238\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"66\" y=\"249.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"48\" y=\"274.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">安徽聚润</text><text x=\"48\" y=\"295\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">控股股东</text></g>",
+              "title": "安徽聚润",
+              "w": 191,
+              "x": 37,
+              "y": 230
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "t",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "现有非全资附属公司",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"t\" data-ddk-bbox=\"445,151,173,76\"><rect x=\"445\" y=\"151\" width=\"173\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"446\" y=\"152\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"456\" y=\"159\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"483\" y=\"170.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"456\" y=\"195.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">安徽爱开食</text><text x=\"456\" y=\"216\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">现有非全资附属公司</text></g>",
+              "title": "安徽爱开食",
+              "w": 173,
+              "x": 445,
+              "y": 151
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "ra",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "buyer",
+              "subtitle": "",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"ra\" data-ddk-bbox=\"708,67,151,76\"><rect x=\"708\" y=\"67\" width=\"151\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"709\" y=\"68\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"719\" y=\"75\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"737\" y=\"86.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"719\" y=\"111.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">溜溜梅</text></g>",
+              "title": "溜溜梅",
+              "w": 151,
+              "x": 708,
+              "y": 67
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "rb",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "buyer",
+              "subtitle": "",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"rb\" data-ddk-bbox=\"890,67,151,76\"><rect x=\"890\" y=\"67\" width=\"151\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"891\" y=\"68\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"901\" y=\"75\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"919\" y=\"86.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"901\" y=\"111.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">安徽聚润</text></g>",
+              "title": "安徽聚润",
+              "w": 151,
+              "x": 890,
+              "y": 67
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "rt",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "仍纳入合并报表",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"rt\" data-ddk-bbox=\"740,250,269,76\"><rect x=\"740\" y=\"250\" width=\"269\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"741\" y=\"251\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"751\" y=\"258\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"778\" y=\"269.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"751\" y=\"294.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">安徽爱开食</text><text x=\"751\" y=\"315\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">仍纳入合并报表</text></g>",
+              "title": "安徽爱开食",
+              "w": 269,
+              "x": 740,
+              "y": 250
+            }
+          ],
+          "gateX": 658,
+          "height": 402,
+          "leftPanel": {
+            "h": 374,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "签约资金安排",
+          "outcomeBadge": "拟由51%增至60%",
+          "ownershipEdges": [
+            {
+              "dashed": false,
+              "from": "ra",
+              "id": "ra_rt",
+              "panel": "right",
+              "pathPoints": [
+                [
+                  783,
+                  143
+                ],
+                [
+                  783,
+                  250
+                ]
+              ],
+              "pctLabel": "60%",
+              "pillRect": {
+                "h": 22,
+                "id": "ra_rt_pill",
+                "kind": "ownership",
+                "text": "60%",
+                "w": 66,
+                "x": 750,
+                "y": 182
+              },
+              "svg": "<g class=\"ddk-svg-edge\" data-ddk-edge=\"ra_rt\"><path d=\"M 783.0 143.0 L 783.0 244.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><polygon points=\"783.0,250.0 779.4,243.0 786.6,243.0\" fill=\"#1c3d6e\" /><rect x=\"750\" y=\"182\" width=\"66\" height=\"22\" rx=\"11\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1\" /><text x=\"783\" y=\"196.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"650\" fill=\"#1c3d6e\">60%</text></g>",
+              "to": "rt"
+            },
+            {
+              "dashed": false,
+              "from": "rb",
+              "id": "rb_rt",
+              "panel": "right",
+              "pathPoints": [
+                [
+                  965,
+                  143
+                ],
+                [
+                  965,
+                  250
+                ]
+              ],
+              "pctLabel": "40%",
+              "pillRect": {
+                "h": 22,
+                "id": "rb_rt_pill",
+                "kind": "ownership",
+                "text": "40%",
+                "w": 66,
+                "x": 932,
+                "y": 182
+              },
+              "svg": "<g class=\"ddk-svg-edge\" data-ddk-edge=\"rb_rt\"><path d=\"M 965.0 143.0 L 965.0 244.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><polygon points=\"965.0,250.0 961.4,243.0 968.6,243.0\" fill=\"#1c3d6e\" /><rect x=\"932\" y=\"182\" width=\"66\" height=\"22\" rx=\"11\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1\" /><text x=\"965\" y=\"196.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"650\" fill=\"#1c3d6e\">40%</text></g>",
+              "to": "rt"
+            }
+          ],
+          "rightPanel": {
+            "h": 374,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "完成增资后",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "待缴资",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "a_cash",
+              "kind": "cash",
+              "label": "人民币1,545万",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  228,
+                  104
+                ],
+                [
+                  401,
+                  104
+                ],
+                [
+                  401,
+                  168
+                ],
+                [
+                  445,
+                  168
+                ]
+              ],
+              "pillRect": {
+                "h": 39,
+                "id": "a_cash_pill",
+                "kind": "tx",
+                "text": "人民币1,545万 拟出资",
+                "w": 137,
+                "x": 243,
+                "y": 85
+              },
+              "step": "",
+              "sublabel": "拟出资",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"a_cash\"><path d=\"M 228.0 104.0 L 391.0 104.0 Q 401.0 104.0 401.0 114.0 L 401.0 158.0 Q 401.0 168.0 411.0 168.0 L 438.0 168.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"228.0\" cy=\"104.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"445.0,168.0 436.5,172.4 436.5,163.6\" fill=\"#0d654d\" /><rect x=\"241\" y=\"83\" width=\"141\" height=\"43\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"243\" y=\"85\" width=\"137\" height=\"39\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"311.5\" y=\"103.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#0d654d\">人民币1,545万</text><text x=\"311.5\" y=\"120\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.8\" font-weight=\"500\" fill=\"#475569\">拟出资</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "b_cash",
+              "kind": "cash",
+              "label": "人民币955万",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  228,
+                  268
+                ],
+                [
+                  401,
+                  268
+                ],
+                [
+                  401,
+                  210
+                ],
+                [
+                  445,
+                  210
+                ]
+              ],
+              "pillRect": {
+                "h": 39,
+                "id": "b_cash_pill",
+                "kind": "tx",
+                "text": "人民币955万 拟出资",
+                "w": 137,
+                "x": 243,
+                "y": 249
+              },
+              "step": "",
+              "sublabel": "拟出资",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"b_cash\"><path d=\"M 228.0 268.0 L 391.0 268.0 Q 401.0 268.0 401.0 258.0 L 401.0 220.0 Q 401.0 210.0 411.0 210.0 L 438.0 210.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"228.0\" cy=\"268.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"445.0,210.0 436.5,214.4 436.5,205.6\" fill=\"#0d654d\" /><rect x=\"241\" y=\"247\" width=\"141\" height=\"43\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"243\" y=\"249\" width=\"137\" height=\"39\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"311.5\" y=\"267.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#0d654d\">人民币955万</text><text x=\"311.5\" y=\"284\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.8\" font-weight=\"500\" fill=\"#475569\">拟出资</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-06658-2026120302299",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "issuer_contribution",
+      "id": "HK-06658-20261203-aikaishi-capital-increase",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "溜溜梅与控股股东安徽聚润分别拟向爱开食注资人民币1,545万元和955万元。完成后溜溜梅持股由51%升至60%，爱开食仍纳入合并报表。",
+      "name": "溜溜梅：爱开食增资",
+      "parties": {
+        "上市公司及认购方": "溜溜梅股份有限公司",
+        "受资公司": "安徽爱开食品牌管理有限公司",
+        "控股股东及认购方": "安徽聚润投资有限公司"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "上市公司出资最高适用百分比率超过0.1%但低于5%，须申报及公告，获豁免独立股东批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261203-06658-2026120302299",
+            "pages": [
+              3
+            ]
+          },
+          "label": "上市规则第14A章"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "增资协议已签 · 待出资",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "发行人拟以内部资金缴付。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-06658-2026120302299",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "issuer_contribution",
+          "label": "溜溜梅拟出资",
+          "unit": "money",
+          "value": 15450000
+        },
+        {
+          "approximate": false,
+          "basis": "控股股东拟缴付。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-06658-2026120302299",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "controller_contribution",
+          "label": "安徽聚润拟出资",
+          "unit": "money",
+          "value": 9550000
+        },
+        {
+          "approximate": false,
+          "basis": "由双方缴付。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-06658-2026120302299",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "total_contribution",
+          "label": "拟增资总额",
+          "unit": "money",
+          "value": 25000000
+        },
+        {
+          "approximate": false,
+          "basis": "由人民币500万元增至3000万元。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-06658-2026120302299",
+            "pages": [
+              2
+            ]
+          },
+          "key": "post_registered_capital",
+          "label": "拟增资后注册资本",
+          "unit": "money",
+          "value": 30000000
+        },
+        {
+          "approximate": false,
+          "basis": "现有注册资本口径。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-06658-2026120302299",
+            "pages": [
+              2
+            ]
+          },
+          "key": "current_holding",
+          "label": "上市公司增资前持股",
+          "unit": "percent",
+          "value": 51
+        },
+        {
+          "approximate": false,
+          "basis": "双方完成缴付时。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-06658-2026120302299",
+            "pages": [
+              2
+            ]
+          },
+          "key": "post_holding",
+          "label": "上市公司拟增资后持股",
+          "unit": "percent",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "Chuanglian",
+        "瑞联星辰",
+        "橘视厅"
+      ],
+      "category": "disclosable",
+      "code": "02371",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "ra",
+              "name": "深圳瑞联星辰",
+              "role": "buyer"
+            },
+            {
+              "id": "rb",
+              "name": "北京橘视厅",
+              "role": "buyer"
+            },
+            {
+              "id": "rt",
+              "name": "拟设合资公司",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "双方各持50%",
+          "title": "合资公司成立后"
+        },
+        "annotations": [
+          {
+            "body": "瑞联星辰提名单一董事，橘视厅提名经理。",
+            "tag": "①",
+            "title": "董事及经理安排"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "a",
+              "name": "深圳瑞联星辰",
+              "role": "buyer"
+            },
+            {
+              "id": "b",
+              "name": "北京橘视厅",
+              "role": "buyer"
+            },
+            {
+              "id": "t",
+              "name": "拟设合资公司",
+              "role": "target"
+            }
+          ],
+          "title": "签约资金安排"
+        },
+        "caseArchetypeLabel": "成立合资公司",
+        "caseModalityShortLabel": "拟现金出资",
+        "compactSummary": "签约：双方拟各出资人民币1,000万",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-02371-2026120302249",
+            "label": "条款及原件",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "深圳瑞联星辰",
+            "headline": "人民币1,000万",
+            "id": "a_cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "拟设合资公司"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "北京橘视厅",
+            "headline": "人民币1,000万",
+            "id": "b_cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "拟设合资公司"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "a",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "集团出资方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"a\" data-ddk-bbox=\"37,66,191,76\"><rect x=\"37\" y=\"66\" width=\"191\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"38\" y=\"67\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"48\" y=\"74\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"66\" y=\"85.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"48\" y=\"110.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">深圳瑞联星辰</text><text x=\"48\" y=\"131\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">集团出资方</text></g>",
+              "title": "深圳瑞联星辰",
+              "w": 191,
+              "x": 37,
+              "y": 66
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "共同出资方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"37,230,191,76\"><rect x=\"37\" y=\"230\" width=\"191\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"38\" y=\"231\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"48\" y=\"238\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"66\" y=\"249.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"48\" y=\"274.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">北京橘视厅</text><text x=\"48\" y=\"295\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">共同出资方</text></g>",
+              "title": "北京橘视厅",
+              "w": 191,
+              "x": 37,
+              "y": 230
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "t",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "拟在北京注册",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"t\" data-ddk-bbox=\"445,151,173,76\"><rect x=\"445\" y=\"151\" width=\"173\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"446\" y=\"152\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"456\" y=\"159\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"483\" y=\"170.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"456\" y=\"195.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">拟设合资公司</text><text x=\"456\" y=\"216\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">拟在北京注册</text></g>",
+              "title": "拟设合资公司",
+              "w": 173,
+              "x": 445,
+              "y": 151
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "ra",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "buyer",
+              "subtitle": "",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"ra\" data-ddk-bbox=\"708,67,151,76\"><rect x=\"708\" y=\"67\" width=\"151\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"709\" y=\"68\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"719\" y=\"75\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"737\" y=\"86.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"719\" y=\"111.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">深圳瑞联星辰</text></g>",
+              "title": "深圳瑞联星辰",
+              "w": 151,
+              "x": 708,
+              "y": 67
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "rb",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "buyer",
+              "subtitle": "",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"rb\" data-ddk-bbox=\"890,67,151,76\"><rect x=\"890\" y=\"67\" width=\"151\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"891\" y=\"68\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"901\" y=\"75\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"919\" y=\"86.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"901\" y=\"111.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">北京橘视厅</text></g>",
+              "title": "北京橘视厅",
+              "w": 151,
+              "x": 890,
+              "y": 67
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "rt",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "名称待核准",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"rt\" data-ddk-bbox=\"740,250,269,76\"><rect x=\"740\" y=\"250\" width=\"269\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"741\" y=\"251\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"751\" y=\"258\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"778\" y=\"269.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"751\" y=\"294.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">拟设合资公司</text><text x=\"751\" y=\"315\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">名称待核准</text></g>",
+              "title": "拟设合资公司",
+              "w": 269,
+              "x": 740,
+              "y": 250
+            }
+          ],
+          "gateX": 658,
+          "height": 402,
+          "leftPanel": {
+            "h": 374,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "签约资金安排",
+          "outcomeBadge": "双方各持50%",
+          "ownershipEdges": [
+            {
+              "dashed": false,
+              "from": "ra",
+              "id": "ra_rt",
+              "panel": "right",
+              "pathPoints": [
+                [
+                  783,
+                  143
+                ],
+                [
+                  783,
+                  250
+                ]
+              ],
+              "pctLabel": "50%",
+              "pillRect": {
+                "h": 22,
+                "id": "ra_rt_pill",
+                "kind": "ownership",
+                "text": "50%",
+                "w": 66,
+                "x": 750,
+                "y": 182
+              },
+              "svg": "<g class=\"ddk-svg-edge\" data-ddk-edge=\"ra_rt\"><path d=\"M 783.0 143.0 L 783.0 244.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><polygon points=\"783.0,250.0 779.4,243.0 786.6,243.0\" fill=\"#1c3d6e\" /><rect x=\"750\" y=\"182\" width=\"66\" height=\"22\" rx=\"11\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1\" /><text x=\"783\" y=\"196.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"650\" fill=\"#1c3d6e\">50%</text></g>",
+              "to": "rt"
+            },
+            {
+              "dashed": false,
+              "from": "rb",
+              "id": "rb_rt",
+              "panel": "right",
+              "pathPoints": [
+                [
+                  965,
+                  143
+                ],
+                [
+                  965,
+                  250
+                ]
+              ],
+              "pctLabel": "50%",
+              "pillRect": {
+                "h": 22,
+                "id": "rb_rt_pill",
+                "kind": "ownership",
+                "text": "50%",
+                "w": 66,
+                "x": 932,
+                "y": 182
+              },
+              "svg": "<g class=\"ddk-svg-edge\" data-ddk-edge=\"rb_rt\"><path d=\"M 965.0 143.0 L 965.0 244.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><polygon points=\"965.0,250.0 961.4,243.0 968.6,243.0\" fill=\"#1c3d6e\" /><rect x=\"932\" y=\"182\" width=\"66\" height=\"22\" rx=\"11\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1\" /><text x=\"965\" y=\"196.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"650\" fill=\"#1c3d6e\">50%</text></g>",
+              "to": "rt"
+            }
+          ],
+          "rightPanel": {
+            "h": 374,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "合资公司成立后",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "待注册",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "a_cash",
+              "kind": "cash",
+              "label": "人民币1,000万",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  228,
+                  104
+                ],
+                [
+                  401,
+                  104
+                ],
+                [
+                  401,
+                  168
+                ],
+                [
+                  445,
+                  168
+                ]
+              ],
+              "pillRect": {
+                "h": 39,
+                "id": "a_cash_pill",
+                "kind": "tx",
+                "text": "人民币1,000万 拟出资",
+                "w": 137,
+                "x": 243,
+                "y": 85
+              },
+              "step": "",
+              "sublabel": "拟出资",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"a_cash\"><path d=\"M 228.0 104.0 L 391.0 104.0 Q 401.0 104.0 401.0 114.0 L 401.0 158.0 Q 401.0 168.0 411.0 168.0 L 438.0 168.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"228.0\" cy=\"104.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"445.0,168.0 436.5,172.4 436.5,163.6\" fill=\"#0d654d\" /><rect x=\"241\" y=\"83\" width=\"141\" height=\"43\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"243\" y=\"85\" width=\"137\" height=\"39\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"311.5\" y=\"103.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#0d654d\">人民币1,000万</text><text x=\"311.5\" y=\"120\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.8\" font-weight=\"500\" fill=\"#475569\">拟出资</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "b_cash",
+              "kind": "cash",
+              "label": "人民币1,000万",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  228,
+                  268
+                ],
+                [
+                  401,
+                  268
+                ],
+                [
+                  401,
+                  210
+                ],
+                [
+                  445,
+                  210
+                ]
+              ],
+              "pillRect": {
+                "h": 39,
+                "id": "b_cash_pill",
+                "kind": "tx",
+                "text": "人民币1,000万 拟出资",
+                "w": 137,
+                "x": 243,
+                "y": 249
+              },
+              "step": "",
+              "sublabel": "拟出资",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"b_cash\"><path d=\"M 228.0 268.0 L 391.0 268.0 Q 401.0 268.0 401.0 258.0 L 401.0 220.0 Q 401.0 210.0 411.0 210.0 L 438.0 210.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"228.0\" cy=\"268.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"445.0,210.0 436.5,214.4 436.5,205.6\" fill=\"#0d654d\" /><rect x=\"241\" y=\"247\" width=\"141\" height=\"43\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"243\" y=\"249\" width=\"137\" height=\"39\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"311.5\" y=\"267.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"11.2\" font-weight=\"700\" fill=\"#0d654d\">人民币1,000万</text><text x=\"311.5\" y=\"284\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.8\" font-weight=\"500\" fill=\"#475569\">拟出资</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-02371-2026120302249",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "group_contribution",
+      "id": "HK-02371-20261203-ruilian-jushiting-jv",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "深圳瑞联星辰及北京橘视厅拟各出资人民币1,000万元、各持50%。瑞联星辰提名单一董事，橘视厅提名经理；按公告，成立后合资公司为创联控股非全资附属公司。",
+      "name": "创联控股：成立人工智能合资公司",
+      "parties": {
+        "上市公司": "创联控股有限公司",
+        "另一出资方": "北京橘视厅科技有限公司",
+        "合资公司": "拟在北京注册，名称待核准",
+        "集团出资方": "深圳瑞联星辰科技有限公司"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "至少一个适用百分比率超过5%但低于25%，成立合资公司属须予披露交易。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-20261203-02371-2026120302249",
+            "pages": [
+              5
+            ]
+          },
+          "label": "上市规则第14章"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "合资协议已签 · 待注册",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "现金出资。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02371-2026120302249",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "group_contribution",
+          "label": "瑞联星辰拟出资",
+          "unit": "money",
+          "value": 10000000
+        },
+        {
+          "approximate": false,
+          "basis": "现金出资。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02371-2026120302249",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "other_contribution",
+          "label": "橘视厅拟出资",
+          "unit": "money",
+          "value": 10000000
+        },
+        {
+          "approximate": false,
+          "basis": "双方各占50%。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02371-2026120302249",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "registered_capital",
+          "label": "拟注册资本",
+          "unit": "money",
+          "value": 20000000
+        },
+        {
+          "approximate": false,
+          "basis": "注册资本和利润分配比例相同。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-02371-2026120302249",
+            "pages": [
+              2
+            ]
+          },
+          "key": "group_jv_interest",
+          "label": "瑞联星辰拟持权益",
+          "unit": "percent",
+          "value": 50
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -132220,6 +133185,20 @@
       "id": "YS-20261203-01122-2026120302209",
       "title": "庆铃模具减资通函及股东大会通知（封面日期 12 月 4 日）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302209.pdf"
+    },
+    "YS-20261203-02371-2026120302249": {
+      "caseId": "HK-02371-20261203-ruilian-jushiting-jv",
+      "date": "2026-12-03",
+      "id": "YS-20261203-02371-2026120302249",
+      "title": "创联控股：成立人工智能合资公司",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302249.pdf"
+    },
+    "YS-20261203-06658-2026120302299": {
+      "caseId": "HK-06658-20261203-aikaishi-capital-increase",
+      "date": "2026-12-03",
+      "id": "YS-20261203-06658-2026120302299",
+      "title": "溜溜梅：爱开食增资",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302299.pdf"
     }
   },
   "issuerLinks": [
