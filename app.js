@@ -8985,10 +8985,12 @@ function updateCsSynopticFrame(nextIdx, synData = csSynopticMemo.data) {
 
   if (refs.pillEl) refs.pillEl.textContent = frame.label;
   if (refs.statEl) {
-    const coolShare = CS_SYNOPTIC_CAMPS.filter(c => c.zone === "cool").reduce((s, c) => s + (pctMap[c.key] || 0), 0).toFixed(1);
-    const warmShare = CS_SYNOPTIC_CAMPS.filter(c => c.zone === "warm").reduce((s, c) => s + (pctMap[c.key] || 0), 0).toFixed(1);
+    const instShare = ((pctMap.sovereign || 0) + (pctMap.international || 0) + (pctMap.fundamental_pe || 0) + (pctMap.public_fund || 0) + (pctMap.hedge_multi || 0)).toFixed(1);
+    const stratShare = (pctMap.strategic || 0).toFixed(1);
+    const stateShare = (pctMap.state_capital || 0).toFixed(1);
+    const condShare = ((pctMap.conduit_spc || 0) + (pctMap.opaque_spv || 0)).toFixed(1);
     const ancHint = csThermoState.includeAnchors && frame.anchorUsd > 0 ? `（含锚定国配 ${formatCsUsd(frame.anchorUsd)}）` : "";
-    refs.statEl.textContent = `${frame.csOffers} 宗项目 · ${formatCsUsd(frame.totalUsd)}${ancHint} · 国际与独立买方 ${coolShare}% vs 境内/产业/国资/券商及单一主体 ${warmShare}%`;
+    refs.statEl.textContent = `${frame.csOffers} 宗项目 · ${formatCsUsd(frame.totalUsd)}${ancHint} · 财务买方 ${instShare}% · 产业 ${stratShare}% · 国资 ${stateShare}% · 专户/SPV ${condShare}%`;
   }
 
   const winSuffix = csThermoState.mode === "rolling3m" ? "3M" : "1M";
@@ -16409,54 +16411,54 @@ function p0RoundFeeTerms(r){
 (() => {
   "use strict";
 
-  // ── Institutional Palettes (harmonized with YingSight Sector Atlas & Cornerstone Views) ──
+  // ── 4 Orthogonal Pure Mandate Groups (harmonized across Dossier, Fees & Sector Atlas) ──
   const GROUP_ORDER = [
-    "global_industrial",
-    "domestic_inst",
-    "hedge_trading",
-    "policy_conduit_spv",
+    "inst_buyers",
+    "strategic_corp",
+    "state_policy",
+    "conduit_spv",
   ];
 
   const GROUP_META = {
-    global_industrial: {
-      id: "global_industrial",
-      label: "国际长线与产业战投",
-      shortLabel: "国际长线与战投",
-      fullLabel: "主权养老·国际长线·PE与产业战投",
-      color: "#1e4b6e",
-      softBg: "#eef4f9",
-      border: "#bfd4e6",
-      camps: ["sovereign", "international", "fundamental_pe", "strategic"],
+    inst_buyers: {
+      id: "inst_buyers",
+      label: "财务买方机构",
+      shortLabel: "财务买方",
+      fullLabel: "主权养老 · 国际长线 · 旗舰PE · 公募险资 · 多策略对冲",
+      color: "#1d3550",
+      softBg: "#eef3f8",
+      border: "#bdd0e2",
+      camps: ["sovereign", "international", "fundamental_pe", "public_fund", "hedge_multi"],
     },
-    domestic_inst: {
-      id: "domestic_inst",
-      label: "内地公募与险资理财",
-      shortLabel: "内地公募险资",
-      fullLabel: "内地公募基金·险资及银行理财",
-      color: "#3b5d99",
-      softBg: "#f0f3fa",
-      border: "#c5d2eb",
-      camps: ["public_fund"],
+    strategic_corp: {
+      id: "strategic_corp",
+      label: "产业与商业资本",
+      shortLabel: "产业资本",
+      fullLabel: "产业链上下游战投 · 实业商业集团",
+      color: "#2a6f5b",
+      softBg: "#edf6f2",
+      border: "#bad9cd",
+      camps: ["strategic"],
     },
-    hedge_trading: {
-      id: "hedge_trading",
-      label: "国际对冲与多策略",
-      shortLabel: "国际对冲多策略",
-      fullLabel: "国际对冲基金·多策略与量化机构",
-      color: "#5c7c89",
-      softBg: "#f1f6f8",
-      border: "#c6d8df",
-      camps: ["hedge_multi"],
+    state_policy: {
+      id: "state_policy",
+      label: "国资与政策产投",
+      shortLabel: "国资产投",
+      fullLabel: "央国企 · 省市政府引导与地方招商平台",
+      color: "#9a5238",
+      softBg: "#faf1ed",
+      border: "#e2c3b7",
+      camps: ["state_capital"],
     },
-    policy_conduit_spv: {
-      id: "policy_conduit_spv",
-      label: "国资平台·场外专户·单一载体",
-      shortLabel: "国资/专户/SPV",
-      fullLabel: "国资平台·券商自营/场外专户·单一载体",
-      color: "#b06a3b",
-      softBg: "#fbf4ee",
-      border: "#e6cdb8",
-      camps: ["state_capital", "conduit_spc", "opaque_spv"],
+    conduit_spv: {
+      id: "conduit_spv",
+      label: "场外专户与单一载体",
+      shortLabel: "专户/SPV",
+      fullLabel: "券商场外TRS/专户 · 单一公司/个人载体",
+      color: "#b5842f",
+      softBg: "#fbf5e9",
+      border: "#e6d2aa",
+      camps: ["conduit_spc", "opaque_spv"],
     },
   };
 
@@ -16464,24 +16466,24 @@ function p0RoundFeeTerms(r){
     "sovereign",
     "international",
     "fundamental_pe",
-    "strategic",
     "public_fund",
     "hedge_multi",
+    "strategic",
     "state_capital",
     "conduit_spc",
     "opaque_spv",
   ];
 
   const CAMP_META = {
-    sovereign: { key: "sovereign", label: "主权 / 养老金", short: "主权养老", groupId: "global_industrial", color: "#1e3246" },
-    international: { key: "international", label: "国际长线资管", short: "国际长线", groupId: "global_industrial", color: "#2d587a" },
-    fundamental_pe: { key: "fundamental_pe", label: "PE/VC 与旗舰私募", short: "PE/私募", groupId: "global_industrial", color: "#2f6e6a" },
-    strategic: { key: "strategic", label: "产业战投 / 商业集团", short: "产业战投", groupId: "global_industrial", color: "#4d7c5f" },
-    public_fund: { key: "public_fund", label: "内地公募 / 险资理财", short: "公募险资", groupId: "domestic_inst", color: "#3b5d99" },
-    hedge_multi: { key: "hedge_multi", label: "国际对冲 / 多策略", short: "对冲多策略", groupId: "hedge_trading", color: "#5c7c89" },
-    state_capital: { key: "state_capital", label: "国资平台 / 政策基金", short: "国资政策", groupId: "policy_conduit_spv", color: "#8c5662" },
-    conduit_spc: { key: "conduit_spc", label: "券商自营 / 场外与专户", short: "券商/专户", groupId: "policy_conduit_spv", color: "#b06a3b" },
-    opaque_spv: { key: "opaque_spv", label: "单一公司 / 个人", short: "单一/个人", groupId: "policy_conduit_spv", color: "#9a8b7a" },
+    sovereign: { key: "sovereign", label: "主权 / 养老金", short: "主权养老", groupId: "inst_buyers", color: "#152940" },
+    international: { key: "international", label: "国际长线资管", short: "国际长线", groupId: "inst_buyers", color: "#1d3550" },
+    fundamental_pe: { key: "fundamental_pe", label: "PE/VC 与旗舰私募", short: "PE/私募", groupId: "inst_buyers", color: "#2c4e72" },
+    public_fund: { key: "public_fund", label: "内地公募 / 险资理财", short: "公募险资", groupId: "inst_buyers", color: "#3b5b82" },
+    hedge_multi: { key: "hedge_multi", label: "国际对冲 / 多策略", short: "对冲多策略", groupId: "inst_buyers", color: "#6482a3" },
+    strategic: { key: "strategic", label: "产业战投 / 商业集团", short: "产业战投", groupId: "strategic_corp", color: "#2a6f5b" },
+    state_capital: { key: "state_capital", label: "国资平台 / 政策基金", short: "国资政策", groupId: "state_policy", color: "#9a5238" },
+    conduit_spc: { key: "conduit_spc", label: "券商自营 / 场外与专户", short: "券商/专户", groupId: "conduit_spv", color: "#b5842f" },
+    opaque_spv: { key: "opaque_spv", label: "单一公司 / 个人", short: "单一/个人", groupId: "conduit_spv", color: "#8c7b65" },
   };
 
   const PILLAR_META = {
@@ -16529,10 +16531,10 @@ function p0RoundFeeTerms(r){
   const QUAD_STAGE = { W: 660, H: 326, padL: 52, padR: 20, padT: 22, padB: 38 };
 
   const COHORT_CLEAN_LABELS = {
-    global_industrial_ge30: "国际长线与战投 ≥30%",
-    domestic_inst_ge20: "内地公募与险资 ≥20%",
-    hedge_participated: "国际对冲与多策略 ≥15%",
-    policy_conduit_ge50: "国资·专户·单一载体 ≥50%",
+    inst_buyers_ge50: "财务买方机构 ≥50%",
+    strategic_ge30: "产业与商业资本 ≥30%",
+    state_policy_ge30: "国资与政策产投 ≥30%",
+    conduit_spv_ge30: "场外专户与单一载体 ≥30%",
     confirmed_zero_cs: "无基石配售",
     intl_sub_ge10: "国际配售 ≥10 倍",
     intl_sub_2_10: "国际配售 2–10 倍",
@@ -16557,7 +16559,7 @@ function p0RoundFeeTerms(r){
     mandateExpandedByRound: new Set(), // roundId
     feePanelMode: "curve", // "curve" | "quadrant"
     quadX: "intlSub", // "intlSub" | "placees" | "hkpoSub"
-    quadY: "day1Ret", // "day1Ret" | "globalCsPct" | "policyCsPct"
+    quadY: "day1Ret", // "day1Ret" | "instBuyersPct" | "strategicPct" | "statePolicyPct" | "conduitSpvPct"
     quadIncludeZeroCs: true,
     quadHighlightPillar: "",
     quadHighlightCohort: "",
@@ -17271,7 +17273,7 @@ function p0RoundFeeTerms(r){
         ? `全部<span class="ipo-conc-xtick-sep"> </span><br class="ipo-conc-xtick-br" />${fmtInt(placeesCount)}户`
         : "全部承配人";
       const pts = [
-        { xPct: 0, pct: 0, label: "0 户", key: "", tier: null },
+        { xPct: 0, pct: 0, label: "0", key: "", tier: null },
         { xPct: 20, pct: cumVals[0], label: "前 1 名", key: tiers[0].key, tier: tiers[0] },
         { xPct: 40, pct: cumVals[1], label: "前 5 名", key: tiers[1].key, tier: tiers[1] },
         { xPct: 60, pct: cumVals[2], label: "前 10 名", key: tiers[2].key, tier: tiers[2] },
@@ -17345,9 +17347,13 @@ function p0RoundFeeTerms(r){
           ? "100%"
           : (pt.pct >= 99.9 && pt.pct < 100 ? `${pt.pct.toFixed(2)}%` : fmtPctSmart(pt.pct));
         const t = pt.tier || {};
+        const pl = num(t.placees) ?? 0;
+        const sh = num(t.shares) ?? 0;
+        const avg = num(t.avgSharesPerPlacee) ?? (pl > 0 ? Math.round(sh / pl) : 0);
+        const avgPart = pl > 1 ? ` · 户均 ${fmtSharesSmart(avg)}` : "";
         const tip = isEnd
-          ? `${pt.label}：累计 100%（第 26 名起新增 ${fmtPctSmart(t.pctIntl)} · ${fmtSharesSmart(t.shares)}）`
-          : `${pt.label}累计占国配 ${badgeTxt}（分段新增 ${fmtPctSmart(t.pctIntl)} · ${fmtSharesSmart(t.shares)} · ${fmtHkdSmart(t.hkd)}）`;
+          ? `${pt.label}：累计 100%（${t.label || "第 26 名起"}新增 ${fmtPctSmart(t.pctIntl)} · ${fmtSharesSmart(sh)} · ${fmtHkdSmart(t.hkd)} · ${fmtInt(pl)}户${avgPart}）`
+          : `${pt.label}累计占国配 ${badgeTxt}（${t.label || ""}新增 ${fmtPctSmart(t.pctIntl)} · ${fmtSharesSmart(sh)} · ${fmtHkdSmart(t.hkd)} · ${fmtInt(pl)}户${avgPart}）`;
         return `<div class="ipo-conc-pt is-${pos}${isEnd ? " is-end" : ""}" data-conc-tier="${esc(pt.key)}" style="left:${pt.xPct}%;bottom:${pt.pct.toFixed(2)}%" title="${esc(tip)}">
           <span class="ipo-conc-pt-badge col-num">${esc(badgeTxt)}</span>
           <i class="ipo-conc-pt-dot" aria-hidden="true"></i>
@@ -17357,73 +17363,52 @@ function p0RoundFeeTerms(r){
       const xAxisTicksHtml = pts.map((pt, i) => {
         const alignCls = i === 0 ? " is-start" : i === pts.length - 1 ? " is-end" : "";
         const tierAttr = pt.key ? ` data-conc-tier="${esc(pt.key)}"` : "";
-        return `<span class="ipo-conc-xtick${alignCls}"${tierAttr} style="left:${pt.xPct}%">${pt.html || esc(pt.label)}</span>`;
+        const t = pt.tier || {};
+        const xTip = t.label
+          ? `${pt.label}（${t.label}新增 ${fmtPctSmart(t.pctIntl)} · ${fmtSharesSmart(t.shares)} · ${fmtHkdSmart(t.hkd)}）`
+          : pt.label;
+        return `<span class="ipo-conc-xtick${alignCls}"${tierAttr} style="left:${pt.xPct}%" title="${esc(xTip)}">${pt.html || esc(pt.label)}</span>`;
       }).join("");
 
-      const stripHtml = tiers.map(t => {
-        const st = CONC_TIER_STYLE[t.key] || { label: t.label, short: t.label, color: "#64748b" };
-        const pct = num(t.pctIntl) ?? 0;
-        const sh = num(t.shares) ?? 0;
-        const hkd = num(t.hkd) ?? 0;
-        const pl = num(t.placees) ?? 0;
-        const avg = num(t.avgSharesPerPlacee) ?? (pl > 0 ? Math.round(sh / pl) : 0);
-        const isZero = sh <= 0 && pl <= 0;
-        const placeeLine = pl > 0
-          ? `${fmtInt(pl)}户${pl > 1 ? ` · 户均 ${fmtSharesSmart(avg)}` : ""}`
-          : "0 户";
-        return `<div class="ipo-conc-tier-cell${isZero ? " is-zero" : ""}" data-conc-tier="${esc(t.key)}" style="border-top-color:${st.color}" title="${esc(t.label)} · 累计占国配 ${fmtPctSmart(t.cumPctIntl)}">
-          <span class="ipo-conc-tier-lbl">${esc(t.label)}</span>
-          <strong class="col-num">${fmtPctSmart(pct)}</strong>
-          <span class="ipo-conc-tier-sub col-num">${fmtSharesSmart(sh)} · ${fmtHkdSmart(hkd)}</span>
-          <span class="ipo-conc-tier-meta col-num">${esc(placeeLine)}</span>
-        </div>`;
-      }).join("");
-
-      concVizHtml = `<div class="ipo-conc-ruler-wrap">
-        <div class="ipo-conc-curve-card" role="group" aria-label="国际配售承配人 0% 至 100% 累计集中度曲线">
-          <div class="ipo-conc-curve-main">
-            <div class="ipo-conc-yaxis col-num" aria-hidden="true">
-              <span>100%</span>
-              <span>50%</span>
-              <span>0%</span>
-            </div>
-            <div class="ipo-conc-plot-col">
-              <div class="ipo-conc-plot-pad">
-                <div class="ipo-conc-plot-inner">
-                  <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="ipo-conc-curve-svg" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="${esc(gradId)}" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.14" />
-                        <stop offset="100%" stop-color="#1e3a5f" stop-opacity="0.015" />
-                      </linearGradient>
-                    </defs>
-                    <line x1="0" y1="0" x2="${W}" y2="0" class="ipo-conc-grid-top" vector-effect="non-scaling-stroke" />
-                    <line x1="0" y1="30" x2="${W}" y2="30" class="ipo-conc-grid-h" vector-effect="non-scaling-stroke" />
-                    <line x1="0" y1="60" x2="${W}" y2="60" class="ipo-conc-grid-h" vector-effect="non-scaling-stroke" />
-                    <line x1="0" y1="90" x2="${W}" y2="90" class="ipo-conc-grid-h" vector-effect="non-scaling-stroke" />
-                    <line x1="0" y1="${H}" x2="${W}" y2="${H}" class="ipo-conc-grid-base" vector-effect="non-scaling-stroke" />
-                    <line x1="200" y1="0" x2="200" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
-                    <line x1="400" y1="0" x2="400" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
-                    <line x1="600" y1="0" x2="600" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
-                    <line x1="800" y1="0" x2="800" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
-                    <line x1="0" y1="${H}" x2="${W}" y2="0" class="ipo-conc-diag" vector-effect="non-scaling-stroke" />
-                    <path d="${areaD}" fill="url(#${esc(gradId)})" />
-                    <path d="${lineD}" fill="none" class="ipo-conc-line" vector-effect="non-scaling-stroke" />
-                  </svg>
-                  ${pointOverlaysHtml}
-                </div>
+      concVizHtml = `<div class="ipo-conc-curve-card" role="group" aria-label="国际配售承配人 0% 至 100% 累计集中度曲线">
+        <div class="ipo-conc-curve-main">
+          <div class="ipo-conc-yaxis col-num" aria-hidden="true">
+            <span>100%</span>
+            <span>50%</span>
+            <span>0%</span>
+          </div>
+          <div class="ipo-conc-plot-col">
+            <div class="ipo-conc-plot-pad">
+              <div class="ipo-conc-plot-inner">
+                <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="ipo-conc-curve-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="${esc(gradId)}" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1d3550" stop-opacity="0.07" />
+                      <stop offset="100%" stop-color="#1d3550" stop-opacity="0.01" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="0" y1="0" x2="${W}" y2="0" class="ipo-conc-grid-top" vector-effect="non-scaling-stroke" />
+                  <line x1="0" y1="60" x2="${W}" y2="60" class="ipo-conc-grid-h" vector-effect="non-scaling-stroke" />
+                  <line x1="0" y1="${H}" x2="${W}" y2="${H}" class="ipo-conc-grid-base" vector-effect="non-scaling-stroke" />
+                  <line x1="200" y1="0" x2="200" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
+                  <line x1="400" y1="0" x2="400" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
+                  <line x1="600" y1="0" x2="600" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
+                  <line x1="800" y1="0" x2="800" y2="${H}" class="ipo-conc-grid-v" vector-effect="non-scaling-stroke" />
+                  <path d="${areaD}" fill="url(#${esc(gradId)})" />
+                  <path d="${lineD}" fill="none" class="ipo-conc-line" vector-effect="non-scaling-stroke" />
+                </svg>
+                ${pointOverlaysHtml}
               </div>
-              <div class="ipo-conc-xaxis">${xAxisTicksHtml}</div>
             </div>
+            <div class="ipo-conc-xaxis">${xAxisTicksHtml}</div>
           </div>
         </div>
-        <div class="ipo-conc-tiers-grid">${stripHtml}</div>
       </div>`;
     } else {
       concVizHtml = `<div class="ipo-conc-pending">本单国际配售前 25 大承配人分层明细暂未披露。</div>`;
     }
 
-    // 4 Bookbuilding & Debut KPI Cells
+    // 4 Bookbuilding & Debut KPI Cells (paired 2x2 alongside refined curve)
     const tailTier = tiers?.find(t => t.key === "rank26_plus");
     const placeesSub = placeesCount !== null
       ? (placeesCount > 25
@@ -17455,27 +17440,29 @@ function p0RoundFeeTerms(r){
         <h4>国际配售承配人集中度</h4>
         <span class="ipo-blast-caption col-num">${placeesCount !== null ? `共 ${fmtInt(placeesCount)} 户` : ""}${top25Cum !== null ? `${placeesCount !== null ? " · " : ""}前 25 名合计 ${fmtCumPct(top25Cum)}` : ""}</span>
       </div>
-      ${concVizHtml}
-      <div class="ipo-debut-strip">
-        <div class="ipo-debut-cell">
-          <span class="ipo-debut-lbl">国配承配人总户数</span>
-          <strong class="col-num">${placeesCount !== null ? `${fmtInt(placeesCount)} 户` : "—"}</strong>
-          <small>${esc(placeesSub)}</small>
-        </div>
-        <div class="ipo-debut-cell">
-          <span class="ipo-debut-lbl">国际配售认购倍数</span>
-          <strong class="col-num">${esc(fmtMultiple(intl.subMultiple))}</strong>
-          <small>${esc(intlSubDetail)}</small>
-        </div>
-        <div class="ipo-debut-cell">
-          <span class="ipo-debut-lbl">香港公开发售超购倍数</span>
-          <strong class="col-num">${esc(fmtMultiple(hkpo.subMultiple))}</strong>
-          <small>${esc(clawTxt)}</small>
-        </div>
-        <div class="ipo-debut-cell is-accent-free">
-          <span class="ipo-debut-lbl">首日无禁售流通盘与换手率</span>
-          <strong class="col-num">${freeHkd !== null ? fmtHkdSmart(freeHkd) : "—"} · 换手 ${floatTurn !== null ? `${floatTurn.toFixed(1)}%` : "—"}</strong>
-          <small><span class="ipo-ret-inline ${chgCls}">首日 ${fmtPct(chg, 1, true)}</span>${turnoverHkd !== null ? ` · 成交 ${fmtHkdSmart(turnoverHkd)}` : ""}${freePct !== null ? ` · 流通 ${freePct.toFixed(1)}%` : ""}</small>
+      <div class="ipo-conc-ruler-wrap ipo-conc-split">
+        ${concVizHtml}
+        <div class="ipo-debut-strip is-quad2x2">
+          <div class="ipo-debut-cell">
+            <span class="ipo-debut-lbl">国配承配人总户数</span>
+            <strong class="col-num">${placeesCount !== null ? `${fmtInt(placeesCount)} 户` : "—"}</strong>
+            <small>${esc(placeesSub)}</small>
+          </div>
+          <div class="ipo-debut-cell">
+            <span class="ipo-debut-lbl">国际配售认购倍数</span>
+            <strong class="col-num">${esc(fmtMultiple(intl.subMultiple))}</strong>
+            <small>${esc(intlSubDetail)}</small>
+          </div>
+          <div class="ipo-debut-cell">
+            <span class="ipo-debut-lbl">香港公开发售超购倍数</span>
+            <strong class="col-num">${esc(fmtMultiple(hkpo.subMultiple))}</strong>
+            <small>${esc(clawTxt)}</small>
+          </div>
+          <div class="ipo-debut-cell is-accent-free">
+            <span class="ipo-debut-lbl">首日无禁售流通盘与换手率</span>
+            <strong class="col-num">${freeHkd !== null ? fmtHkdSmart(freeHkd) : "—"} · 换手 ${floatTurn !== null ? `${floatTurn.toFixed(1)}%` : "—"}</strong>
+            <small><span class="ipo-ret-inline ${chgCls}">首日 ${fmtPct(chg, 1, true)}</span>${turnoverHkd !== null ? ` · 成交 ${fmtHkdSmart(turnoverHkd)}` : ""}${freePct !== null ? ` · 流通 ${freePct.toFixed(1)}%` : ""}</small>
+          </div>
         </div>
       </div>
     </div>`;
@@ -17578,7 +17565,7 @@ function p0RoundFeeTerms(r){
         const hkd = num(bucket.byGroupHkd?.[gid]) || 0;
         if (pct <= 0.05) return "";
         const gm = GROUP_META[gid];
-        const hatchCls = gid === "policy_conduit_spv" ? " is-hatched" : "";
+        const hatchCls = gid === "conduit_spv" ? " is-hatched" : "";
         return `<span class="ipo-mandate-seg${hatchCls}" data-mandate-group="${gid}" style="width:${pct.toFixed(3)}%;background:${gm.color}" title="${esc(gm.label)}：${pct.toFixed(1)}%（${fmtHkdSmart(hkd)}）">${pct >= 14 ? `<span>${esc(gm.shortLabel)} ${pct.toFixed(0)}%</span>` : pct >= 6.5 ? `<span>${pct.toFixed(0)}%</span>` : ""}</span>`;
       }).filter(Boolean).join("");
     }
@@ -17590,16 +17577,28 @@ function p0RoundFeeTerms(r){
       const isActive = activeGroupFilter === gid;
       const isZero = hkd <= 0;
       let subDetail = "";
-      if (gid === "global_industrial" && hkd > 0) {
-        const loPePct = num(bucket.globalLongOnlyPePct) || 0;
-        const stratPct = num(bucket.strategicPct) || 0;
-        subDetail = `主权/长线/PE ${loPePct.toFixed(1)}% · 产业战投 ${stratPct.toFixed(1)}%`;
-      } else {
-        const presentCamps = gm.camps
-          .map(ck => ({ ck, p: num(bucket.byCampPct?.[ck]) || 0 }))
-          .filter(x => x.p >= 0.1)
-          .map(x => `${CAMP_META[x.ck].short} ${x.p.toFixed(0)}%`);
-        subDetail = presentCamps.length ? presentCamps.join(" · ") : "本单无获配";
+      if (isZero) {
+        subDetail = "本单无获配";
+      } else if (gid === "inst_buyers") {
+        const loPePct = num(bucket.globalLongOnlyPePct) ?? ((num(bucket.byCampPct?.sovereign) || 0) + (num(bucket.byCampPct?.international) || 0) + (num(bucket.byCampPct?.fundamental_pe) || 0));
+        const pubPct = num(bucket.publicFundPct) ?? (num(bucket.byCampPct?.public_fund) || 0);
+        const hedgePct = num(bucket.hedgeMultiPct) ?? (num(bucket.byCampPct?.hedge_multi) || 0);
+        const parts = [];
+        if (loPePct >= 0.1) parts.push(`长线/PE ${loPePct.toFixed(1)}%`);
+        if (pubPct >= 0.1) parts.push(`公募险资 ${pubPct.toFixed(1)}%`);
+        if (hedgePct >= 0.1) parts.push(`对冲 ${hedgePct.toFixed(1)}%`);
+        subDetail = parts.length ? parts.join(" · ") : "长线/PE · 公募险资 · 对冲多策略";
+      } else if (gid === "strategic_corp") {
+        subDetail = "产业链战投 · 实业商业集团";
+      } else if (gid === "state_policy") {
+        subDetail = "央国企 · 省市政府引导与招商平台";
+      } else if (gid === "conduit_spv") {
+        const condPct = num(bucket.conduitSpcPct) ?? (num(bucket.byCampPct?.conduit_spc) || 0);
+        const spvPct = num(bucket.singleSpvPct) ?? (num(bucket.byCampPct?.opaque_spv) || 0);
+        const parts = [];
+        if (condPct >= 0.1) parts.push(`场外专户 ${condPct.toFixed(1)}%`);
+        if (spvPct >= 0.1) parts.push(`单一载体 ${spvPct.toFixed(1)}%`);
+        subDetail = parts.length ? parts.join(" · ") : "券商场外TRS/专户 · 单一载体";
       }
       return `<button type="button" class="ipo-mgroup-card${isActive ? " is-active" : ""}${isZero ? " is-zero" : ""}" data-mandate-filter-group="${gid}" data-mandate-round="${esc(roundId)}" aria-pressed="${isActive}" style="border-left-color:${gm.color}" title="点击按「${esc(gm.label)}」筛选下方基石机构">
         <div class="ipo-mgroup-top">
@@ -17750,11 +17749,11 @@ function p0RoundFeeTerms(r){
     const top25 = num(deal.concentration?.top25?.pctIntl);
 
     switch (cohortKey) {
-      case "global_industrial_ge30": return Boolean(flags.globalIndustrialGe30);
-      case "domestic_inst_ge20": return Boolean(flags.domesticInstGe20);
-      case "hedge_participated": return Boolean(flags.hedgeLed);
-      case "policy_conduit_ge50": return Boolean(flags.policyConduitGe50);
-      case "confirmed_zero_cs": return !hasCornerstones(deal);
+      case "inst_buyers_ge50": return Boolean(flags.instBuyersGe50);
+      case "strategic_ge30": return Boolean(flags.strategicGe30);
+      case "state_policy_ge30": return Boolean(flags.statePolicyGe30);
+      case "conduit_spv_ge30": return Boolean(flags.conduitSpvGe30);
+      case "confirmed_zero_cs": return Boolean(flags.confirmedZeroCs) || !hasCornerstones(deal);
       case "intl_sub_ge10": return intlSub !== null && intlSub >= 10;
       case "intl_sub_2_10": return intlSub !== null && intlSub >= 2 && intlSub < 10;
       case "intl_sub_lt2": return intlSub !== null && intlSub < 2;
@@ -17815,7 +17814,9 @@ function p0RoundFeeTerms(r){
     const hasActiveFilter = Boolean(ctx.hasActiveFilter);
 
     const xMode = ["intlSub", "placees", "hkpoSub"].includes(uiState.quadX) ? uiState.quadX : "intlSub";
-    const yMode = ["day1Ret", "globalCsPct", "policyCsPct"].includes(uiState.quadY) ? uiState.quadY : "day1Ret";
+    const yMode = ["day1Ret", "instBuyersPct", "strategicPct", "statePolicyPct", "conduitSpvPct"].includes(uiState.quadY)
+      ? uiState.quadY
+      : "day1Ret";
     const includeZero = uiState.quadIncludeZeroCs;
     const hlPillar = uiState.quadHighlightPillar;
     const hlCohort = uiState.quadHighlightCohort;
@@ -17843,8 +17844,10 @@ function p0RoundFeeTerms(r){
 
       let yVal = null;
       if (yMode === "day1Ret") yVal = num(deal.aftermarket?.day1?.changePct);
-      else if (yMode === "globalCsPct") yVal = isZeroCs ? 0 : (num(csOnly.byGroupPct?.global_industrial) ?? 0);
-      else yVal = isZeroCs ? 0 : (num(csOnly.byGroupPct?.policy_conduit_spv) ?? 0);
+      else if (yMode === "instBuyersPct") yVal = isZeroCs ? 0 : (num(csOnly.byGroupPct?.inst_buyers) ?? 0);
+      else if (yMode === "strategicPct") yVal = isZeroCs ? 0 : (num(csOnly.byGroupPct?.strategic_corp) ?? 0);
+      else if (yMode === "statePolicyPct") yVal = isZeroCs ? 0 : (num(csOnly.byGroupPct?.state_policy) ?? 0);
+      else yVal = isZeroCs ? 0 : (num(csOnly.byGroupPct?.conduit_spv) ?? 0);
 
       if (xVal === null || yVal === null) continue;
       const pillarId = deal.primaryPillarId || "tmt_semi_hw";
@@ -17923,10 +17926,16 @@ function p0RoundFeeTerms(r){
     } else {
       yToPx = v => padT + (1 - Math.min(100, Math.max(0, v)) / 100) * plotH;
       yTicks = [[0, "0%"], [25, "25%"], [50, "50%"], [75, "75%"], [100, "100%"]];
-      yRefVal = yMode === "globalCsPct" ? 30 : 50;
-      yAxisTitle = yMode === "globalCsPct" ? "基石国际长线与战投占比 %" : "基石国资·专户·单一载体占比 %";
-      yHighLbl = yMode === "globalCsPct" ? "基石长线/战投 ≥30%" : "基石国资/专户 ≥50%";
-      yLowLbl = yMode === "globalCsPct" ? "基石长线/战投 <30%" : "基石国资/专户 <50%";
+      const yCfg = {
+        instBuyersPct: { ref: 50, title: "基石财务买方机构占比 %", hi: "财务买方 ≥50%", lo: "财务买方 <50%" },
+        strategicPct: { ref: 30, title: "基石产业与商业资本占比 %", hi: "产业资本 ≥30%", lo: "产业资本 <30%" },
+        statePolicyPct: { ref: 30, title: "基石国资与政策产投占比 %", hi: "国资产投 ≥30%", lo: "国资产投 <30%" },
+        conduitSpvPct: { ref: 30, title: "基石场外专户与单一载体占比 %", hi: "专户/SPV ≥30%", lo: "专户/SPV <30%" },
+      }[yMode] || { ref: 50, title: "基石财务买方机构占比 %", hi: "财务买方 ≥50%", lo: "财务买方 <50%" };
+      yRefVal = yCfg.ref;
+      yAxisTitle = yCfg.title;
+      yHighLbl = yCfg.hi;
+      yLowLbl = yCfg.lo;
     }
 
     const pts = rawPts
@@ -18026,8 +18035,10 @@ function p0RoundFeeTerms(r){
               <span class="ipo-quad-ctrl-lbl">纵轴 Y</span>
               <div class="segmented-inline" role="group" aria-label="纵轴指标">
                 <button type="button" data-quad-y="day1Ret" aria-pressed="${yMode === "day1Ret"}">首日涨跌幅 %</button>
-                <button type="button" data-quad-y="globalCsPct" aria-pressed="${yMode === "globalCsPct"}">基石长线与战投 %</button>
-                <button type="button" data-quad-y="policyCsPct" aria-pressed="${yMode === "policyCsPct"}">基石国资·专户 %</button>
+                <button type="button" data-quad-y="instBuyersPct" aria-pressed="${yMode === "instBuyersPct"}">财务买方 %</button>
+                <button type="button" data-quad-y="strategicPct" aria-pressed="${yMode === "strategicPct"}">产业资本 %</button>
+                <button type="button" data-quad-y="statePolicyPct" aria-pressed="${yMode === "statePolicyPct"}">国资产投 %</button>
+                <button type="button" data-quad-y="conduitSpvPct" aria-pressed="${yMode === "conduitSpvPct"}">专户/SPV %</button>
               </div>
             </div>
             <button type="button" class="ipo-quad-zero-toggle${includeZero ? " is-active" : ""}" data-quad-toggle-zero aria-pressed="${includeZero}" title="空心圆代表无基石项目">含无基石 (${zeroCsTotal})</button>
@@ -18131,7 +18142,7 @@ function p0RoundFeeTerms(r){
           const pct = num(csOnly.byGroupPct?.[gid]) || 0;
           return pct > 0.2 ? `<i style="width:${pct.toFixed(1)}%;background:${GROUP_META[gid].color}"></i>` : "";
         }).join("")}</div>
-        <div class="ipo-qpop-mlegend">基石构成：长线/战投 ${fmtPct(csOnly.byGroupPct?.global_industrial, 0)} · 公募险资 ${fmtPct(csOnly.byGroupPct?.domestic_inst, 0)} · 对冲 ${fmtPct(csOnly.byGroupPct?.hedge_trading, 0)} · 国资/专户/SPV ${fmtPct(csOnly.byGroupPct?.policy_conduit_spv, 0)}</div>`
+        <div class="ipo-qpop-mlegend">基石构成：财务买方 ${fmtPct(csOnly.byGroupPct?.inst_buyers, 0)} · 产业资本 ${fmtPct(csOnly.byGroupPct?.strategic_corp, 0)} · 国资产投 ${fmtPct(csOnly.byGroupPct?.state_policy, 0)} · 专户/SPV ${fmtPct(csOnly.byGroupPct?.conduit_spv, 0)}</div>`
       : `<div class="ipo-qpop-mlegend">未设基石配售（100% 市场化分销）</div>`;
 
     const lock6Txt = am6.status === "unlocked" && num(am6.returnPct) !== null
@@ -18183,7 +18194,7 @@ function p0RoundFeeTerms(r){
   }
 
   // ══════════════════════════════════════════════════════════════════════════
-  // MODULE 2B: Sortable Roster Columns (国配 / 公开认购 & 基石长线/战投)
+  // MODULE 2B: Sortable Roster Columns (国配 / 公开认购 & 基石财务买方)
   // ══════════════════════════════════════════════════════════════════════════
   function getFeeSortValue(row, sortKey) {
     if (!row || row.route !== "listed_offering") return null;
@@ -18194,7 +18205,7 @@ function p0RoundFeeTerms(r){
     if (sortKey === "hkpoSub") return num(deal.hkpo?.subMultiple);
     if (sortKey === "globalMandate") {
       if (!hasCornerstones(deal)) return null;
-      return num(deal.mandate.csOnly?.byGroupPct?.global_industrial);
+      return num(deal.mandate.csOnly?.byGroupPct?.inst_buyers);
     }
     return null;
   }
@@ -18203,7 +18214,7 @@ function p0RoundFeeTerms(r){
     if (!hasData()) return [];
     return [
       ["国配 / 公开认购", "intlSub", "", false],
-      ["基石长线/战投", "globalMandate", "", false],
+      ["基石财务买方", "globalMandate", "", false],
     ];
   }
 
@@ -18211,7 +18222,7 @@ function p0RoundFeeTerms(r){
     if (!hasData() || !row || row.route !== "listed_offering") return "";
     const deal = getDeal(row.id);
     if (!deal) {
-      return `<td class="col-num fee-micro-col" data-label="国配 / 公开认购"><span class="data-missing">—</span></td><td class="col-num fee-micro-col" data-label="基石长线/战投"><span class="data-missing">—</span></td>`;
+      return `<td class="col-num fee-micro-col" data-label="国配 / 公开认购"><span class="data-missing">—</span></td><td class="col-num fee-micro-col" data-label="基石财务买方"><span class="data-missing">—</span></td>`;
     }
 
     const intlSub = num(deal.intl?.subMultiple);
@@ -18223,15 +18234,16 @@ function p0RoundFeeTerms(r){
 
     let mandateCell = "";
     if (!hasCornerstones(deal)) {
-      mandateCell = `<td class="col-num fee-micro-col" data-label="基石长线/战投"><span class="fee-micro-zero-tag">无基石</span></td>`;
+      mandateCell = `<td class="col-num fee-micro-col" data-label="基石财务买方"><span class="fee-micro-zero-tag">无基石</span></td>`;
     } else {
       const csOnly = deal.mandate.csOnly;
-      const gPct = num(csOnly.byGroupPct?.global_industrial) ?? 0;
+      const gPct = num(csOnly.byGroupPct?.inst_buyers) ?? 0;
       const miniSegs = GROUP_ORDER.map(gid => {
         const p = num(csOnly.byGroupPct?.[gid]) || 0;
         return p > 0.2 ? `<i style="width:${p.toFixed(1)}%;background:${GROUP_META[gid].color}"></i>` : "";
       }).join("");
-      mandateCell = `<td class="col-num fee-micro-col" data-label="基石长线/战投" title="基石国际长线与战投 ${gPct.toFixed(1)}% · 国资/专户/SPV ${fmtPct(csOnly.byGroupPct?.policy_conduit_spv, 1)}"><strong>${gPct.toFixed(0)}%</strong><span class="fee-micro-mbar" aria-hidden="true">${miniSegs}</span></td>`;
+      const tip = `财务买方 ${fmtPct(csOnly.byGroupPct?.inst_buyers, 1)} · 产业资本 ${fmtPct(csOnly.byGroupPct?.strategic_corp, 1)} · 国资产投 ${fmtPct(csOnly.byGroupPct?.state_policy, 1)} · 专户/SPV ${fmtPct(csOnly.byGroupPct?.conduit_spv, 1)}`;
+      mandateCell = `<td class="col-num fee-micro-col" data-label="基石财务买方" title="${esc(tip)}"><strong>${gPct.toFixed(0)}%</strong><span class="fee-micro-mbar" aria-hidden="true">${miniSegs}</span></td>`;
     }
     return bookCell + mandateCell;
   }
@@ -18553,33 +18565,75 @@ function p0RoundFeeTerms(r){
   "use strict";
 
   const CAMP_META = [
-    { key: "sovereign", label: "主权 / 养老金", short: "主权养老", groupId: "global_industrial", seg: "sovereign_lo_pe" },
-    { key: "international", label: "国际长线资管", short: "国际长线", groupId: "global_industrial", seg: "sovereign_lo_pe" },
-    { key: "fundamental_pe", label: "PE/VC 与旗舰私募", short: "PE/旗舰私募", groupId: "global_industrial", seg: "sovereign_lo_pe" },
-    { key: "strategic", label: "产业战投 / 商业集团", short: "产业战投", groupId: "global_industrial", seg: "strategic" },
-    { key: "public_fund", label: "内地公募与险资理财", short: "公募险资", groupId: "domestic_inst", seg: "public_fund" },
-    { key: "hedge_multi", label: "国际对冲与多策略", short: "对冲多策略", groupId: "hedge_trading", seg: "hedge_multi" },
-    { key: "state_capital", label: "国资平台 / 政策基金", short: "国资平台", groupId: "policy_conduit_spv", seg: "state_capital" },
-    { key: "conduit_spc", label: "券商自营 / 场外与专户", short: "场外/专户", groupId: "policy_conduit_spv", seg: "conduit_spv" },
-    { key: "opaque_spv", label: "单一公司 / 个人载体", short: "单一载体", groupId: "policy_conduit_spv", seg: "conduit_spv" },
+    { key: "sovereign", label: "主权 / 养老金", short: "主权养老", groupId: "inst_buyers", seg: "sovereign_lo_pe" },
+    { key: "international", label: "国际长线资管", short: "国际长线", groupId: "inst_buyers", seg: "sovereign_lo_pe" },
+    { key: "fundamental_pe", label: "PE/VC 与旗舰私募", short: "PE/旗舰私募", groupId: "inst_buyers", seg: "sovereign_lo_pe" },
+    { key: "public_fund", label: "内地公募与险资理财", short: "公募险资", groupId: "inst_buyers", seg: "public_fund" },
+    { key: "hedge_multi", label: "国际对冲与多策略", short: "对冲多策略", groupId: "inst_buyers", seg: "hedge_multi" },
+    { key: "strategic", label: "产业与商业资本", short: "产业战投", groupId: "strategic_corp", seg: "strategic" },
+    { key: "state_capital", label: "国资与政策产投", short: "国资平台", groupId: "state_policy", seg: "state_capital" },
+    { key: "conduit_spc", label: "券商场外TRS/专户", short: "场外/专户", groupId: "conduit_spv", seg: "conduit_spc" },
+    { key: "opaque_spv", label: "单一公司/个人载体", short: "单一载体", groupId: "conduit_spv", seg: "opaque_spv" },
   ];
 
   const CAMP_BY_KEY = Object.fromEntries(CAMP_META.map((c) => [c.key, c]));
 
   const SPECTRUM_SEGMENTS = [
-    { key: "sovereign_lo_pe", label: "主权 / 国际长线 / PE私募", short: "主权/长线/PE", cls: "is-seg-global-lo" },
-    { key: "strategic", label: "产业战投 / 商业集团", short: "产业战投", cls: "is-seg-strategic" },
-    { key: "public_fund", label: "内地公募与险资理财", short: "内地公募险资", cls: "is-seg-domestic" },
-    { key: "hedge_multi", label: "国际对冲与多策略", short: "国际对冲多策略", cls: "is-seg-hedge" },
-    { key: "state_capital", label: "国资平台 / 政策基金", short: "国资政策平台", cls: "is-seg-state" },
-    { key: "conduit_spv", label: "场外TRS / 专户 / 单一载体", short: "场外专户/SPV", cls: "is-seg-conduit" },
+    { key: "sovereign_lo_pe", label: "主权/国际长线/旗舰PE", short: "主权/长线/PE", cls: "is-seg-global-lo" },
+    { key: "public_fund", label: "内地公募与险资理财", short: "公募险资", cls: "is-seg-domestic" },
+    { key: "hedge_multi", label: "国际对冲与多策略", short: "对冲多策略", cls: "is-seg-hedge" },
+    { key: "strategic", label: "产业与商业资本", short: "产业资本", cls: "is-seg-strategic" },
+    { key: "state_capital", label: "国资与政策产投", short: "国资产投", cls: "is-seg-state" },
+    { key: "conduit_spc", label: "券商场外TRS/专户", short: "场外专户", cls: "is-seg-conduit" },
+    { key: "opaque_spv", label: "单一公司/个人载体", short: "单一载体", cls: "is-seg-spv" },
   ];
+
+  const RIGHT_TAB_CONFIG = {
+    state_policy: {
+      id: "state_policy",
+      tabLabel: "国资与政策产投",
+      cardTitle: "国资与政策产投获配赛道分布",
+      subDesc: "央国企 · 省市政府引导与地方招商平台",
+      invField: "topStatePolicyInvestors",
+      dealMetric: "statePolicyPct",
+      dealMetricLbl: "国资与政策产投占比",
+      cardCls: "is-state",
+      tagCls: "is-state",
+      emptyText: "当前窗口暂无国资与政策产投获配记录",
+    },
+    strategic_corp: {
+      id: "strategic_corp",
+      tabLabel: "产业与商业资本",
+      cardTitle: "产业与商业资本获配赛道分布",
+      subDesc: "产业链上下游战投 · 实业商业集团",
+      invField: "topStrategicInvestors",
+      dealMetric: "strategicPct",
+      dealMetricLbl: "产业与商业资本占比",
+      cardCls: "is-strat",
+      tagCls: "is-strat",
+      emptyText: "当前窗口暂无产业与商业资本获配记录",
+    },
+    conduit_spv: {
+      id: "conduit_spv",
+      tabLabel: "场外专户与单一载体",
+      cardTitle: "场外专户与单一载体获配赛道分布",
+      subDesc: "券商场外TRS/专户 · 单一公司/个人载体",
+      invField: "topConduitSpvInvestors",
+      dealMetric: "conduitSpvPct",
+      dealMetricLbl: "场外专户与单一载体占比",
+      cardCls: "is-cond",
+      tagCls: "is-cond",
+      emptyText: "当前窗口暂无场外专户或单一载体获配记录",
+    },
+  };
 
   const mandateState = {
     scope: "csOnly", // "csOnly" (基石配售, default) | "csPlusCsAddl" (含基石国配加仓)
     window: "all", // "all" | "quarterly" | "rolling3m"
-    sort: "totalHkd", // "totalHkd" | "globalIndPct" | "policyConduitPct"
+    sort: "totalHkd", // "totalHkd" | "instBuyersPct" | "strategicPct" | "statePolicyPct" | "conduitSpvPct"
     lbLeftSort: "hkd", // "hkd" | "pct"
+    rightGroup: "state_policy", // "state_policy" | "strategic_corp" | "conduit_spv"
+    rightGroupTouched: false,
     minDeals: 2, // 2 | 1
     lbFilterByPillar: false,
     expandLeft: false,
@@ -18728,43 +18782,39 @@ function p0RoundFeeTerms(r){
   /* ========================================================================
      MODULE 3: Sector Atlas 5th Mode —「认购资金构成」
      ======================================================================== */
-  function extractSixSegments(node) {
+  function extractSevenSegments(node) {
     if (!node || !(safeNum(node.totalDisclosedHkd) > 0)) {
       return {
         hasData: false,
-        raw: { sovereign_lo_pe: 0, strategic: 0, public_fund: 0, hedge_multi: 0, state_capital: 0, conduit_spv: 0 },
-        norm: { sovereign_lo_pe: 0, strategic: 0, public_fund: 0, hedge_multi: 0, state_capital: 0, conduit_spv: 0 },
-        hkd: { sovereign_lo_pe: 0, strategic: 0, public_fund: 0, hedge_multi: 0, state_capital: 0, conduit_spv: 0 },
+        raw: { sovereign_lo_pe: 0, public_fund: 0, hedge_multi: 0, strategic: 0, state_capital: 0, conduit_spc: 0, opaque_spv: 0 },
+        norm: { sovereign_lo_pe: 0, public_fund: 0, hedge_multi: 0, strategic: 0, state_capital: 0, conduit_spc: 0, opaque_spv: 0 },
+        hkd: { sovereign_lo_pe: 0, public_fund: 0, hedge_multi: 0, strategic: 0, state_capital: 0, conduit_spc: 0, opaque_spv: 0 },
       };
     }
     const bc = node.byCampPct || {};
     const bch = node.byCampHkd || {};
-    const bg = node.byGroupPct || {};
-    const bgh = node.byGroupHkd || {};
 
     const raw = {
       sovereign_lo_pe: Number.isFinite(Number(node.globalLongOnlyPePct))
         ? safeNum(node.globalLongOnlyPePct)
         : safeNum(bc.sovereign) + safeNum(bc.international) + safeNum(bc.fundamental_pe),
-      strategic: Number.isFinite(Number(node.strategicPct))
-        ? safeNum(node.strategicPct)
-        : safeNum(bc.strategic),
-      public_fund: safeNum(bg.domestic_inst ?? bc.public_fund),
-      hedge_multi: safeNum(bg.hedge_trading ?? bc.hedge_multi),
-      state_capital: safeNum(bc.state_capital),
-      conduit_spv: safeNum(bc.conduit_spc) + safeNum(bc.opaque_spv),
+      public_fund: Number.isFinite(Number(node.publicFundPct)) ? safeNum(node.publicFundPct) : safeNum(bc.public_fund),
+      hedge_multi: Number.isFinite(Number(node.hedgeMultiPct)) ? safeNum(node.hedgeMultiPct) : safeNum(bc.hedge_multi),
+      strategic: Number.isFinite(Number(node.strategicPct)) ? safeNum(node.strategicPct) : safeNum(bc.strategic),
+      state_capital: Number.isFinite(Number(node.stateCapitalPct)) ? safeNum(node.stateCapitalPct) : safeNum(bc.state_capital),
+      conduit_spc: Number.isFinite(Number(node.conduitSpcPct)) ? safeNum(node.conduitSpcPct) : safeNum(bc.conduit_spc),
+      opaque_spv: Number.isFinite(Number(node.singleSpvPct)) ? safeNum(node.singleSpvPct) : safeNum(bc.opaque_spv),
     };
     const hkd = {
       sovereign_lo_pe: Number.isFinite(Number(node.globalLongOnlyPeHkd))
         ? safeNum(node.globalLongOnlyPeHkd)
         : safeNum(bch.sovereign) + safeNum(bch.international) + safeNum(bch.fundamental_pe),
-      strategic: Number.isFinite(Number(node.strategicHkd))
-        ? safeNum(node.strategicHkd)
-        : safeNum(bch.strategic),
-      public_fund: safeNum(bgh.domestic_inst ?? bch.public_fund),
-      hedge_multi: safeNum(bgh.hedge_trading ?? bch.hedge_multi),
-      state_capital: safeNum(bch.state_capital),
-      conduit_spv: safeNum(bch.conduit_spc) + safeNum(bch.opaque_spv),
+      public_fund: Number.isFinite(Number(node.publicFundHkd)) ? safeNum(node.publicFundHkd) : safeNum(bch.public_fund),
+      hedge_multi: Number.isFinite(Number(node.hedgeMultiHkd)) ? safeNum(node.hedgeMultiHkd) : safeNum(bch.hedge_multi),
+      strategic: Number.isFinite(Number(node.strategicHkd)) ? safeNum(node.strategicHkd) : safeNum(bch.strategic),
+      state_capital: Number.isFinite(Number(node.stateCapitalHkd)) ? safeNum(node.stateCapitalHkd) : safeNum(bch.state_capital),
+      conduit_spc: Number.isFinite(Number(node.conduitSpcHkd)) ? safeNum(node.conduitSpcHkd) : safeNum(bch.conduit_spc),
+      opaque_spv: Number.isFinite(Number(node.singleSpvHkd)) ? safeNum(node.singleSpvHkd) : safeNum(bch.opaque_spv),
     };
     const sum = Object.values(raw).reduce((acc, v) => acc + Math.max(0, v), 0);
     const norm = {};
@@ -18787,21 +18837,17 @@ function p0RoundFeeTerms(r){
       ].filter(Boolean).join(" · ");
       return `${seg.label}：${fmtPct(pct)}（${amt}）${detail ? `\n明细：${detail}` : ""}`;
     }
-    if (seg.key === "conduit_spv") {
-      const detail = [
-        safeNum(bc.conduit_spc) > 0 ? `券商自营/场外与专户 ${fmtPct(bc.conduit_spc)} (${fmtHkdCompact(bch.conduit_spc)})` : "",
-        safeNum(bc.opaque_spv) > 0 ? `单一公司/个人载体 ${fmtPct(bc.opaque_spv)} (${fmtHkdCompact(bch.opaque_spv)})` : "",
-        safeNum(node.trsOrNonDiscPct) > 0 ? `跨阵营TRS/非酌情披露 ${fmtPct(node.trsOrNonDiscPct)} (${fmtHkdCompact(node.trsOrNonDiscHkd)})` : "",
-      ].filter(Boolean).join(" · ");
-      return `${seg.label}：${fmtPct(pct)}（${amt}）${detail ? `\n明细：${detail}` : ""}`;
+    if (seg.key === "conduit_spc" && safeNum(node.trsOrNonDiscPct) > 0) {
+      return `${seg.label}：${fmtPct(pct)}（${amt}）\n跨阵营TRS/非酌情披露：${fmtPct(node.trsOrNonDiscPct)} (${fmtHkdCompact(node.trsOrNonDiscHkd)})`;
     }
     return `${seg.label}：${fmtPct(pct)}（${amt}）`;
   }
 
-  function renderSpectrumBarHtml(node, compact = false) {
-    const segPack = extractSixSegments(node);
+  function renderSpectrumBarHtml(node, compact = false, emptyHint = "") {
+    const segPack = extractSevenSegments(node);
     if (!segPack.hasData) {
-      return `<div class="sa-md-bar is-empty${compact ? " is-compact" : ""}"><span>当期暂无已披露基石认购</span></div>`;
+      const msg = emptyHint || "当期暂无已披露基石认购";
+      return `<div class="sa-md-bar is-empty${compact ? " is-compact" : ""}"><span>${esc(msg)}</span></div>`;
     }
     const segHtml = SPECTRUM_SEGMENTS.map((seg) => {
       const w = segPack.norm[seg.key];
@@ -18812,6 +18858,37 @@ function p0RoundFeeTerms(r){
       return `<span class="sa-md-seg ${seg.cls}" style="width:${w.toFixed(2)}%" title="${esc(tip)}">${lbl}</span>`;
     }).join("");
     return `<div class="sa-md-bar${compact ? " is-compact" : ""}" role="img" aria-label="${esc(node.label || "")} 基石资金构成">${segHtml}</div>`;
+  }
+
+  function fmtQuadSlotPct(v) {
+    const n = safeNum(v);
+    if (n < 0.05) return "0%";
+    if (n >= 99.95) return "100%";
+    if (n < 10) return `${n.toFixed(1)}%`;
+    return `${Math.round(n)}%`;
+  }
+
+  function renderFourDimReadout(node) {
+    const hasDiscl = safeNum(node?.totalDisclosedHkd) > 0;
+    if (!hasDiscl) {
+      return `<div class="sa-md-row-readout is-quad col-num">
+        <span class="sa-md-qslot is-zero"><i>买方</i><strong>—</strong></span>
+        <span class="sa-md-qslot is-zero"><i>产业</i><strong>—</strong></span>
+        <span class="sa-md-qslot is-zero"><i>国资</i><strong>—</strong></span>
+        <span class="sa-md-qslot is-zero"><i>专户/SPV</i><strong>—</strong></span>
+      </div>`;
+    }
+    const bg = node.byGroupPct || {};
+    const inst = safeNum(bg.inst_buyers);
+    const strat = safeNum(bg.strategic_corp);
+    const state = safeNum(bg.state_policy);
+    const cond = safeNum(bg.conduit_spv);
+    return `<div class="sa-md-row-readout is-quad col-num">
+      <span class="sa-md-qslot is-inst${inst < 0.05 ? " is-zero" : ""}" title="财务买方机构 ${fmtPct(inst)}"><i>买方</i><strong>${fmtQuadSlotPct(inst)}</strong></span>
+      <span class="sa-md-qslot is-strat${strat < 0.05 ? " is-zero" : ""}" title="产业与商业资本 ${fmtPct(strat)}"><i>产业</i><strong>${fmtQuadSlotPct(strat)}</strong></span>
+      <span class="sa-md-qslot is-state${state < 0.05 ? " is-zero" : ""}" title="国资与政策产投 ${fmtPct(state)}"><i>国资</i><strong>${fmtQuadSlotPct(state)}</strong></span>
+      <span class="sa-md-qslot is-cond${cond < 0.05 ? " is-zero" : ""}" title="场外专户与单一载体 ${fmtPct(cond)}"><i>专户/SPV</i><strong>${fmtQuadSlotPct(cond)}</strong></span>
+    </div>`;
   }
 
   function renderNineCampMicroStrip(node) {
@@ -18875,10 +18952,15 @@ function p0RoundFeeTerms(r){
   function renderDealChip(deal, data, metricKey) {
     if (!deal) return "";
     const shortName = shortDealName(deal, data);
-    const pctVal = metricKey === "policyConduitPct" ? safeNum(deal.policyConduitPct) : safeNum(deal.globalIndPct);
-    const metricLbl = metricKey === "policyConduitPct" ? "国资/专户/SPV占比" : "国际长线与产业战投占比";
-    const title = `${deal.issuer || shortName}${deal.code ? ` (${deal.code}.HK)` : ""} · 获配 ${fmtHkdYi(deal.disclosedHkd)} · ${metricLbl} ${fmtPct(pctVal)} · 打开新股发行档案`;
-    const pctTag = pctVal > 0 ? `<em>${Math.round(pctVal)}%</em>` : "";
+    const metricMap = {
+      instBuyersPct: { val: safeNum(deal.instBuyersPct), lbl: "财务买方机构占比" },
+      strategicPct: { val: safeNum(deal.strategicPct), lbl: "产业与商业资本占比" },
+      statePolicyPct: { val: safeNum(deal.statePolicyPct), lbl: "国资与政策产投占比" },
+      conduitSpvPct: { val: safeNum(deal.conduitSpvPct), lbl: "场外专户与单一载体占比" },
+    };
+    const m = metricMap[metricKey] || metricMap.instBuyersPct;
+    const title = `${deal.issuer || shortName}${deal.code ? ` (${deal.code}.HK)` : ""} · 获配 ${fmtHkdYi(deal.disclosedHkd)} · ${m.lbl} ${fmtPct(m.val)} · 打开新股发行档案`;
+    const pctTag = m.val > 0 ? `<em>${Math.round(m.val)}%</em>` : "";
     if (deal.roundId) {
       return `<button type="button" class="sa-md-deal-chip" data-global-round="${esc(deal.roundId)}" title="${esc(title)}">${deal.code ? `<code>${esc(deal.code)}</code>` : ""}<span>${esc(shortName)}</span>${pctTag}</button>`;
     }
@@ -18930,8 +19012,10 @@ function p0RoundFeeTerms(r){
             <span class="sa-md-ctrl-lbl">板块排序</span>
             <div class="sa-seg-group" role="group" aria-label="九大板块排序方式">
               <button type="button" class="sa-seg-btn${sortKey === "totalHkd" ? " is-active" : ""}" data-sa-mandate-sort="totalHkd">资金规模</button>
-              <button type="button" class="sa-seg-btn${sortKey === "globalIndPct" ? " is-active" : ""}" data-sa-mandate-sort="globalIndPct">长线+产业 %</button>
-              <button type="button" class="sa-seg-btn${sortKey === "policyConduitPct" ? " is-active" : ""}" data-sa-mandate-sort="policyConduitPct">国资+专户 %</button>
+              <button type="button" class="sa-seg-btn${sortKey === "instBuyersPct" ? " is-active" : ""}" data-sa-mandate-sort="instBuyersPct">财务买方 %</button>
+              <button type="button" class="sa-seg-btn${sortKey === "strategicPct" ? " is-active" : ""}" data-sa-mandate-sort="strategicPct">产业资本 %</button>
+              <button type="button" class="sa-seg-btn${sortKey === "statePolicyPct" ? " is-active" : ""}" data-sa-mandate-sort="statePolicyPct">国资产投 %</button>
+              <button type="button" class="sa-seg-btn${sortKey === "conduitSpvPct" ? " is-active" : ""}" data-sa-mandate-sort="conduitSpvPct">专户/SPV %</button>
             </div>
           </div>
         </div>
@@ -18960,34 +19044,44 @@ function p0RoundFeeTerms(r){
       `;
     }
 
-    // 3. 4-KPI Summary Strip
+    // 3. 5-KPI Summary Strip (Total + 4 Orthogonal Pure Mandate Groups)
     const bgH = frame.byGroupHkd || {};
     const bgP = frame.byGroupPct || {};
     const bcP = frame.byCampPct || {};
-    const globLoPePct = safeNum(bcP.sovereign) + safeNum(bcP.international) + safeNum(bcP.fundamental_pe);
-    const stratPct = safeNum(bcP.strategic);
+    const globLoPePct = Number.isFinite(Number(frame.globalLongOnlyPePct))
+      ? safeNum(frame.globalLongOnlyPePct)
+      : safeNum(bcP.sovereign) + safeNum(bcP.international) + safeNum(bcP.fundamental_pe);
+    const pubPct = Number.isFinite(Number(frame.publicFundPct)) ? safeNum(frame.publicFundPct) : safeNum(bcP.public_fund);
+    const hedgePct = Number.isFinite(Number(frame.hedgeMultiPct)) ? safeNum(frame.hedgeMultiPct) : safeNum(bcP.hedge_multi);
+    const condSpcPct = Number.isFinite(Number(frame.conduitSpcPct)) ? safeNum(frame.conduitSpcPct) : safeNum(bcP.conduit_spc);
+    const spvPct = Number.isFinite(Number(frame.singleSpvPct)) ? safeNum(frame.singleSpvPct) : safeNum(bcP.opaque_spv);
     const usdTxt = fmtUsdYi(frame.totalDisclosedUsd);
     const kpiHtml = `
-      <div class="sa-md-kpis">
-        <div class="sa-md-kpi">
+      <div class="sa-md-kpis is-five">
+        <div class="sa-md-kpi is-total">
           <span class="sa-md-kpi-lbl">${esc(scopeKey === "csPlusCsAddl" ? "基石及国配加仓总额" : "基石配售总额")}</span>
           <strong class="sa-md-kpi-val col-num">${esc(fmtHkdYi(frame.totalDisclosedHkd))}</strong>
-          <span class="sa-md-kpi-sub col-num">${usdTxt ? `${esc(usdTxt)} · ` : ""}覆盖 ${fmtInt(frame.disclosedDeals)}/${fmtInt(frame.pricedDeals)} 宗 2026 定价主板 IPO</span>
+          <span class="sa-md-kpi-sub col-num">${usdTxt ? `${esc(usdTxt)} · ` : ""}覆盖 ${fmtInt(frame.disclosedDeals)}/${fmtInt(frame.pricedDeals)} 宗有基石</span>
         </div>
-        <div class="sa-md-kpi is-global">
-          <span class="sa-md-kpi-lbl">国际长线与产业战投</span>
-          <strong class="sa-md-kpi-val col-num">${fmtPct(bgP.global_industrial)} <em>${esc(fmtHkdYi(bgH.global_industrial))}</em></strong>
-          <span class="sa-md-kpi-sub col-num">主权/长线/PE ${fmtPct(globLoPePct)} · 产业战投 ${fmtPct(stratPct)}</span>
+        <div class="sa-md-kpi is-inst">
+          <span class="sa-md-kpi-lbl">财务买方机构</span>
+          <strong class="sa-md-kpi-val col-num">${fmtPct(bgP.inst_buyers)} <em>${esc(fmtHkdYi(bgH.inst_buyers))}</em></strong>
+          <span class="sa-md-kpi-sub col-num">长线/PE ${fmtPct(globLoPePct)} · 公募 ${fmtPct(pubPct)} · 对冲 ${fmtPct(hedgePct)}</span>
         </div>
-        <div class="sa-md-kpi is-mid">
-          <span class="sa-md-kpi-lbl">内地公募险资 · 国际对冲多策略</span>
-          <strong class="sa-md-kpi-val col-num">公募 ${fmtPct(bgP.domestic_inst)} · 对冲 ${fmtPct(bgP.hedge_trading)}</strong>
-          <span class="sa-md-kpi-sub col-num">内地公募险资 ${esc(fmtHkdYi(bgH.domestic_inst))} · 国际对冲 ${esc(fmtHkdYi(bgH.hedge_trading))}</span>
+        <div class="sa-md-kpi is-strat">
+          <span class="sa-md-kpi-lbl">产业与商业资本</span>
+          <strong class="sa-md-kpi-val col-num">${fmtPct(bgP.strategic_corp)} <em>${esc(fmtHkdYi(bgH.strategic_corp))}</em></strong>
+          <span class="sa-md-kpi-sub">产业链战投与商业集团</span>
         </div>
-        <div class="sa-md-kpi is-policy">
-          <span class="sa-md-kpi-lbl">国资平台·场外专户·单一载体</span>
-          <strong class="sa-md-kpi-val col-num">${fmtPct(bgP.policy_conduit_spv)} <em>${esc(fmtHkdYi(bgH.policy_conduit_spv))}</em></strong>
-          <span class="sa-md-kpi-sub col-num">国资 ${fmtPct(bcP.state_capital)} · 场外专户 ${fmtPct(bcP.conduit_spc)} · 单一载体 ${fmtPct(bcP.opaque_spv)}</span>
+        <div class="sa-md-kpi is-state">
+          <span class="sa-md-kpi-lbl">国资与政策产投</span>
+          <strong class="sa-md-kpi-val col-num">${fmtPct(bgP.state_policy)} <em>${esc(fmtHkdYi(bgH.state_policy))}</em></strong>
+          <span class="sa-md-kpi-sub">央国企与地方政府产投</span>
+        </div>
+        <div class="sa-md-kpi is-cond">
+          <span class="sa-md-kpi-lbl">场外专户与单一载体</span>
+          <strong class="sa-md-kpi-val col-num">${fmtPct(bgP.conduit_spv)} <em>${esc(fmtHkdYi(bgH.conduit_spv))}</em></strong>
+          <span class="sa-md-kpi-sub col-num">场外专户 ${fmtPct(condSpcPct)} · 单一载体 ${fmtPct(spvPct)}</span>
         </div>
       </div>
     `;
@@ -18998,11 +19092,11 @@ function p0RoundFeeTerms(r){
         <div class="sa-md-legend-items">
           ${SPECTRUM_SEGMENTS.map((seg) => `<span class="sa-md-key"><i class="sa-md-swatch ${seg.cls}"></i>${esc(seg.label)}</span>`).join("")}
         </div>
-        <span class="sa-md-legend-hint">悬停分段查看阵营明细 · 点击板块展开细分赛道并筛选下方可比公司</span>
+        <span class="sa-md-legend-hint">悬停分段查看阵营明细 · 点击板块展开细分赛道及公司列表</span>
       </div>
     `;
 
-    // 5. 9-Pillar 100% Stacked Spectrum Matrix + Inline Track Drilldown
+    // 5. 9-Pillar 100% Stacked Spectrum Matrix + Inline Track & Company Drilldown
     const byPillar = frame.byPillar || {};
     const byTrack = frame.byTrack || {};
     const pillarRows = (data.pillars || []).map((p) => {
@@ -19014,60 +19108,55 @@ function p0RoundFeeTerms(r){
         pricedDeals: 0,
         disclosedDeals: 0,
         totalDisclosedHkd: 0,
-        byGroupPct: { global_industrial: 0, domestic_inst: 0, hedge_trading: 0, policy_conduit_spv: 0 },
-        byGroupHkd: { global_industrial: 0, domestic_inst: 0, hedge_trading: 0, policy_conduit_spv: 0 },
+        byGroupPct: { inst_buyers: 0, strategic_corp: 0, state_policy: 0, conduit_spv: 0 },
+        byGroupHkd: { inst_buyers: 0, strategic_corp: 0, state_policy: 0, conduit_spv: 0 },
         byCampPct: {},
         byCampHkd: {},
       };
       return { pillar: p, node };
     });
 
-    pillarRows.sort((a, b) => {
-      const aHas = safeNum(a.node.totalDisclosedHkd) > 0 ? 1 : 0;
-      const bHas = safeNum(b.node.totalDisclosedHkd) > 0 ? 1 : 0;
-      if (aHas !== bHas) return bHas - aHas;
-      if (sortKey === "globalIndPct") {
-        return safeNum(b.node.byGroupPct?.global_industrial) - safeNum(a.node.byGroupPct?.global_industrial)
-          || safeNum(b.node.totalDisclosedHkd) - safeNum(a.node.totalDisclosedHkd);
+    const sortGroupKeyBySort = {
+      instBuyersPct: "inst_buyers",
+      strategicPct: "strategic_corp",
+      statePolicyPct: "state_policy",
+      conduitSpvPct: "conduit_spv",
+    };
+    const activeSortGroupKey = sortGroupKeyBySort[sortKey] || "";
+
+    const compareNodes = (aNode, bNode) => {
+      const aTier = safeNum(aNode.totalDisclosedHkd) > 0 ? 2 : (safeNum(aNode.pricedDeals) > 0 ? 1 : 0);
+      const bTier = safeNum(bNode.totalDisclosedHkd) > 0 ? 2 : (safeNum(bNode.pricedDeals) > 0 ? 1 : 0);
+      if (aTier !== bTier) return bTier - aTier;
+      if (activeSortGroupKey) {
+        return safeNum(bNode.byGroupPct?.[activeSortGroupKey]) - safeNum(aNode.byGroupPct?.[activeSortGroupKey])
+          || safeNum(bNode.totalDisclosedHkd) - safeNum(aNode.totalDisclosedHkd)
+          || safeNum(bNode.pricedDeals) - safeNum(aNode.pricedDeals);
       }
-      if (sortKey === "policyConduitPct") {
-        return safeNum(b.node.byGroupPct?.policy_conduit_spv) - safeNum(a.node.byGroupPct?.policy_conduit_spv)
-          || safeNum(b.node.totalDisclosedHkd) - safeNum(a.node.totalDisclosedHkd);
-      }
-      return safeNum(b.node.totalDisclosedHkd) - safeNum(a.node.totalDisclosedHkd)
-        || safeNum(b.node.pricedDeals) - safeNum(a.node.pricedDeals);
-    });
+      return safeNum(bNode.totalDisclosedHkd) - safeNum(aNode.totalDisclosedHkd)
+        || safeNum(bNode.pricedDeals) - safeNum(aNode.pricedDeals);
+    };
+
+    pillarRows.sort((a, b) => compareNodes(a.node, b.node));
 
     const matrixRowsHtml = pillarRows.map(({ pillar, node }) => {
       const pid = pillar.id;
       const isAct = activePillar === pid;
       const hasDiscl = safeNum(node.totalDisclosedHkd) > 0;
-      const glPct = safeNum(node.byGroupPct?.global_industrial);
-      const pcPct = safeNum(node.byGroupPct?.policy_conduit_spv);
+      const pricedN = safeNum(node.pricedDeals);
+      const hasAnyDeals = pricedN > 0 || hasDiscl;
 
       let drillHtml = "";
       if (isAct) {
         const pillarTracks = (data.tracksByPillar?.get(pid) || [])
           .map((t) => ({ track: t, tNode: byTrack[t.id] || null }))
           .filter((x) => x.tNode && (safeNum(x.tNode.pricedDeals) > 0 || safeNum(x.tNode.totalDisclosedHkd) > 0))
-          .sort((a, b) => {
-            if (sortKey === "globalIndPct") {
-              return safeNum(b.tNode.byGroupPct?.global_industrial) - safeNum(a.tNode.byGroupPct?.global_industrial)
-                || safeNum(b.tNode.totalDisclosedHkd) - safeNum(a.tNode.totalDisclosedHkd);
-            }
-            if (sortKey === "policyConduitPct") {
-              return safeNum(b.tNode.byGroupPct?.policy_conduit_spv) - safeNum(a.tNode.byGroupPct?.policy_conduit_spv)
-                || safeNum(b.tNode.totalDisclosedHkd) - safeNum(a.tNode.totalDisclosedHkd);
-            }
-            return safeNum(b.tNode.totalDisclosedHkd) - safeNum(a.tNode.totalDisclosedHkd)
-              || safeNum(b.tNode.pricedDeals) - safeNum(a.tNode.pricedDeals);
-          });
+          .sort((a, b) => compareNodes(a.tNode, b.tNode));
 
         const trackRowsHtml = pillarTracks.length
           ? pillarTracks.map(({ track, tNode }) => {
               const tHas = safeNum(tNode.totalDisclosedHkd) > 0;
-              const tGl = safeNum(tNode.byGroupPct?.global_industrial);
-              const tPc = safeNum(tNode.byGroupPct?.policy_conduit_spv);
+              const tPriced = safeNum(tNode.pricedDeals);
               const tAct = activeTrack === track.id;
               const trackDeals = Array.isArray(tNode.deals) ? tNode.deals : [];
               const dealsHtml = trackDeals.length
@@ -19088,16 +19177,14 @@ function p0RoundFeeTerms(r){
                     }).join("")}
                   </div>`
                 : "";
+              const trackEmptyHint = !tHas && tPriced > 0 ? `当期 ${fmtInt(tPriced)} 宗均未设基石` : "";
               return `
                 <div class="sa-md-drill-track${tAct ? " is-active" : ""}">
                   <button type="button" class="sa-md-drill-row${tAct ? " is-active" : ""}" data-sa-track="${esc(track.id)}" title="${esc(track.label)} · 点击筛选下方可比公司">
                     <span class="sa-md-drill-name">${esc(track.shortLabel || track.label)}</span>
                     <span class="sa-md-drill-vol col-num">${tHas ? esc(fmtHkdYi(tNode.totalDisclosedHkd)) : "—"} <em>${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</em></span>
-                    <div class="sa-md-drill-bar">${renderSpectrumBarHtml(tNode, true)}</div>
-                    <div class="sa-md-row-readout col-num">
-                      <span class="sa-md-stat-gl">长线+产业 <strong>${tHas ? fmtPct(tGl) : "—"}</strong></span>
-                      <span class="sa-md-stat-pc">国资+专户 <strong>${tHas ? fmtPct(tPc) : "—"}</strong></span>
-                    </div>
+                    <div class="sa-md-drill-bar">${renderSpectrumBarHtml(tNode, true, trackEmptyHint)}</div>
+                    ${renderFourDimReadout(tNode)}
                   </button>
                   ${dealsHtml}
                 </div>
@@ -19120,9 +19207,13 @@ function p0RoundFeeTerms(r){
         `;
       }
 
+      const emptyBarHint = !hasDiscl && pricedN > 0
+        ? `当期 ${fmtInt(pricedN)} 宗均未设基石（点击展开查看公司）`
+        : "当期暂无已定价主板 IPO";
+
       return `
         <div class="sa-md-row-wrap${isAct ? " is-expanded" : ""}">
-          <button type="button" class="sa-md-row${isAct ? " is-active" : ""}" data-sa-pillar="${esc(pid)}" data-sa-toggle-pillar="1" aria-expanded="${isAct}">
+          <button type="button" class="sa-md-row${isAct ? " is-active" : ""}${!hasAnyDeals ? " is-no-deals" : ""}" data-sa-pillar="${esc(pid)}" data-sa-toggle-pillar="1" aria-expanded="${isAct}" title="${esc(pillar.label)}${!hasDiscl && pricedN > 0 ? ` · 点击展开查看当期 ${fmtInt(pricedN)} 宗无基石挂牌公司` : " · 点击展开细分赛道及公司明细"}">
             <div class="sa-md-row-name">
               <span class="sa-md-chev" aria-hidden="true">${isAct ? "▾" : "▸"}</span>
               <i class="sa-swatch sa-p-${esc(pid)}"></i>
@@ -19132,11 +19223,8 @@ function p0RoundFeeTerms(r){
               <strong>${hasDiscl ? esc(fmtHkdYi(node.totalDisclosedHkd)) : "—"}</strong>
               <small>${fmtInt(node.disclosedDeals)}/${fmtInt(node.pricedDeals)} 宗有基石</small>
             </div>
-            <div class="sa-md-row-bar">${renderSpectrumBarHtml(node, false)}</div>
-            <div class="sa-md-row-readout col-num">
-              <span class="sa-md-stat-gl">长线+产业 <strong>${hasDiscl ? fmtPct(glPct) : "—"}</strong></span>
-              <span class="sa-md-stat-pc">国资+专户 <strong>${hasDiscl ? fmtPct(pcPct) : "—"}</strong></span>
-            </div>
+            <div class="sa-md-row-bar">${renderSpectrumBarHtml(node, false, emptyBarHint)}</div>
+            ${renderFourDimReadout(node)}
           </button>
           ${drillHtml}
         </div>
@@ -19149,44 +19237,56 @@ function p0RoundFeeTerms(r){
           <span>行业板块</span>
           <span class="col-num">获配规模 / 宗数</span>
           <span>基石资金构成分布</span>
-          <span class="sa-md-head-right">核心占比对照</span>
+          <span class="sa-md-head-right">四大维度占比</span>
         </div>
         <div class="sa-md-matrix-rows">${matrixRowsHtml}</div>
       </div>
     `;
 
-    // 6. Dual Track Distribution Cards
+    // 6. Dual Track Distribution Cards (Left: 财务买方机构; Right: 3-Tab Dimension Card)
     const allDisclosedTracks = Object.values(byTrack)
       .filter((t) => t && safeNum(t.totalDisclosedHkd) > 0)
       .filter((t) => !mandateState.lbFilterByPillar || !activePillar || t.pillarId === activePillar);
 
     const leftCandidates = allDisclosedTracks
-      .filter((t) => safeNum(t.byGroupHkd?.global_industrial) > 0)
+      .filter((t) => safeNum(t.byGroupHkd?.inst_buyers) > 0)
       .slice()
       .sort((a, b) => {
         if (mandateState.lbLeftSort === "pct") {
           const aMin = safeNum(a.disclosedDeals) >= 2 ? 1 : 0;
           const bMin = safeNum(b.disclosedDeals) >= 2 ? 1 : 0;
           if (aMin !== bMin) return bMin - aMin;
-          return safeNum(b.byGroupPct?.global_industrial) - safeNum(a.byGroupPct?.global_industrial)
-            || safeNum(b.byGroupHkd?.global_industrial) - safeNum(a.byGroupHkd?.global_industrial);
+          return safeNum(b.byGroupPct?.inst_buyers) - safeNum(a.byGroupPct?.inst_buyers)
+            || safeNum(b.byGroupHkd?.inst_buyers) - safeNum(a.byGroupHkd?.inst_buyers);
         }
-        return safeNum(b.byGroupHkd?.global_industrial) - safeNum(a.byGroupHkd?.global_industrial)
-          || safeNum(b.byGroupPct?.global_industrial) - safeNum(a.byGroupPct?.global_industrial);
+        return safeNum(b.byGroupHkd?.inst_buyers) - safeNum(a.byGroupHkd?.inst_buyers)
+          || safeNum(b.byGroupPct?.inst_buyers) - safeNum(a.byGroupPct?.inst_buyers);
       });
     const leftLimit = mandateState.expandLeft ? Math.min(18, leftCandidates.length) : 6;
     const leftShown = leftCandidates.slice(0, leftLimit);
 
+    // Resolve active right tab (auto-fallback to first non-empty group if user hasn't clicked a tab yet)
+    const rightGroupOrder = ["state_policy", "strategic_corp", "conduit_spv"];
+    let activeRightGroup = rightGroupOrder.includes(mandateState.rightGroup) ? mandateState.rightGroup : "state_policy";
+    if (!mandateState.rightGroupTouched) {
+      const hasCurr = allDisclosedTracks.some((t) => safeNum(t.byGroupHkd?.[activeRightGroup]) > 0);
+      if (!hasCurr) {
+        const firstNonEmpty = rightGroupOrder.find((gid) => allDisclosedTracks.some((t) => safeNum(t.byGroupHkd?.[gid]) > 0));
+        if (firstNonEmpty) activeRightGroup = firstNonEmpty;
+      }
+    }
+    const rightCfg = RIGHT_TAB_CONFIG[activeRightGroup] || RIGHT_TAB_CONFIG.state_policy;
+
     const min2Pool = allDisclosedTracks.filter(
-      (t) => safeNum(t.byGroupHkd?.policy_conduit_spv) > 0 && safeNum(t.pricedDeals) >= 2
+      (t) => safeNum(t.byGroupHkd?.[activeRightGroup]) > 0 && safeNum(t.pricedDeals) >= 2
     );
-    const min1Pool = allDisclosedTracks.filter((t) => safeNum(t.byGroupHkd?.policy_conduit_spv) > 0);
+    const min1Pool = allDisclosedTracks.filter((t) => safeNum(t.byGroupHkd?.[activeRightGroup]) > 0);
     const effectiveMinDeals = mandateState.minDeals === 2 && min2Pool.length > 0 ? 2 : 1;
     const rightFallbackNote = mandateState.minDeals === 2 && min2Pool.length === 0 && min1Pool.length > 0;
     const rightCandidates = (effectiveMinDeals === 2 ? min2Pool : min1Pool)
       .slice()
-      .sort((a, b) => safeNum(b.byGroupPct?.policy_conduit_spv) - safeNum(a.byGroupPct?.policy_conduit_spv)
-        || safeNum(b.byGroupHkd?.policy_conduit_spv) - safeNum(a.byGroupHkd?.policy_conduit_spv));
+      .sort((a, b) => safeNum(b.byGroupPct?.[activeRightGroup]) - safeNum(a.byGroupPct?.[activeRightGroup])
+        || safeNum(b.byGroupHkd?.[activeRightGroup]) - safeNum(a.byGroupHkd?.[activeRightGroup]));
     const rightLimit = mandateState.expandRight ? Math.min(18, rightCandidates.length) : 6;
     const rightShown = rightCandidates.slice(0, rightLimit);
 
@@ -19194,16 +19294,24 @@ function p0RoundFeeTerms(r){
       const pid = tNode.pillarId || data.trackById?.get(tNode.id)?.pillarId || "";
       const isPillarHit = Boolean(activePillar && pid === activePillar);
       const isTrackAct = activeTrack === tNode.id;
-      const glHkd = safeNum(tNode.byGroupHkd?.global_industrial);
-      const glPct = safeNum(tNode.byGroupPct?.global_industrial);
-      const loPePct = safeNum(tNode.globalLongOnlyPePct);
-      const stratPct = safeNum(tNode.strategicPct);
-      const invs = (Array.isArray(tNode.topGlobalInvestors) ? tNode.topGlobalInvestors : []).slice(0, 4);
+      const instHkd = safeNum(tNode.byGroupHkd?.inst_buyers);
+      const instPct = safeNum(tNode.byGroupPct?.inst_buyers);
+      const bcP = tNode.byCampPct || {};
+      const loPePct = Number.isFinite(Number(tNode.globalLongOnlyPePct))
+        ? safeNum(tNode.globalLongOnlyPePct)
+        : safeNum(bcP.sovereign) + safeNum(bcP.international) + safeNum(bcP.fundamental_pe);
+      const pubPct = Number.isFinite(Number(tNode.publicFundPct)) ? safeNum(tNode.publicFundPct) : safeNum(bcP.public_fund);
+      const hedgePct = Number.isFinite(Number(tNode.hedgeMultiPct)) ? safeNum(tNode.hedgeMultiPct) : safeNum(bcP.hedge_multi);
+      const invs = (Array.isArray(tNode.topInstBuyers) ? tNode.topInstBuyers : []).slice(0, 4);
       const deals = (Array.isArray(tNode.deals) ? tNode.deals : [])
-        .filter((d) => safeNum(d.disclosedHkd) > 0)
+        .filter((d) => safeNum(d.instBuyersPct) > 0 && safeNum(d.disclosedHkd) > 0)
         .slice()
         .sort((a, b) => safeNum(b.disclosedHkd) - safeNum(a.disclosedHkd))
         .slice(0, 4);
+
+      const barLo = Math.min(100, Math.max(0, loPePct));
+      const barPub = Math.min(100 - barLo, Math.max(0, pubPct));
+      const barHedge = Math.min(100 - barLo - barPub, Math.max(0, hedgePct));
 
       return `
         <article class="sa-md-lb-row${isPillarHit ? " is-pillar-match" : ""}${isTrackAct ? " is-track-active" : ""}">
@@ -19215,19 +19323,20 @@ function p0RoundFeeTerms(r){
               <span class="sa-md-lb-deals-cnt col-num">${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</span>
             </div>
             <div class="sa-md-lb-metric col-num">
-              <strong>${esc(fmtHkdYi(glHkd))}</strong>
-              <span class="sa-md-pct-tag is-global">${fmtPct(glPct)}</span>
+              <strong>${esc(fmtHkdYi(instHkd))}</strong>
+              <span class="sa-md-pct-tag is-inst">${fmtPct(instPct)}</span>
             </div>
           </div>
           <div class="sa-md-mini-split">
-            <div class="sa-md-mini-track" title="主权/长线/PE ${fmtPct(loPePct)} · 产业战投 ${fmtPct(stratPct)}（合计 ${fmtPct(glPct)}）">
-              <span class="is-seg-global-lo" style="width:${Math.min(100, Math.max(0, loPePct)).toFixed(1)}%"></span>
-              <span class="is-seg-strategic" style="width:${Math.min(100 - Math.min(100, Math.max(0, loPePct)), Math.max(0, stratPct)).toFixed(1)}%"></span>
+            <div class="sa-md-mini-track" title="长线/PE ${fmtPct(loPePct)} · 公募险资 ${fmtPct(pubPct)} · 对冲 ${fmtPct(hedgePct)}（合计 ${fmtPct(instPct)}）">
+              <span class="is-seg-global-lo" style="width:${barLo.toFixed(1)}%"></span>
+              <span class="is-seg-domestic" style="width:${barPub.toFixed(1)}%"></span>
+              <span class="is-seg-hedge" style="width:${barHedge.toFixed(1)}%"></span>
             </div>
-            <span class="sa-md-mini-lbl col-num">主权/长线/PE ${fmtPct(loPePct)} · 产业战投 ${fmtPct(stratPct)}</span>
+            <span class="sa-md-mini-lbl col-num">长线/PE ${fmtPct(loPePct)} · 公募险资 ${fmtPct(pubPct)} · 对冲 ${fmtPct(hedgePct)}</span>
           </div>
           ${invs.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">主要机构</span><div class="sa-md-chips">${invs.map(renderInvestorChip).join("")}</div></div>` : ""}
-          ${deals.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">代表标的</span><div class="sa-md-chips">${deals.map((d) => renderDealChip(d, data, "globalIndPct")).join("")}</div></div>` : ""}
+          ${deals.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">代表标的</span><div class="sa-md-chips">${deals.map((d) => renderDealChip(d, data, "instBuyersPct")).join("")}</div></div>` : ""}
         </article>
       `;
     };
@@ -19236,23 +19345,48 @@ function p0RoundFeeTerms(r){
       const pid = tNode.pillarId || data.trackById?.get(tNode.id)?.pillarId || "";
       const isPillarHit = Boolean(activePillar && pid === activePillar);
       const isTrackAct = activeTrack === tNode.id;
-      const pcHkd = safeNum(tNode.byGroupHkd?.policy_conduit_spv);
-      const pcPct = safeNum(tNode.byGroupPct?.policy_conduit_spv);
+      const gHkd = safeNum(tNode.byGroupHkd?.[activeRightGroup]);
+      const gPct = safeNum(tNode.byGroupPct?.[activeRightGroup]);
       const bcP = tNode.byCampPct || {};
-      const statePct = safeNum(bcP.state_capital);
-      const conduitPct = safeNum(bcP.conduit_spc);
-      const spvPct = safeNum(bcP.opaque_spv);
       const trsPct = safeNum(tNode.trsOrNonDiscPct);
-      const invs = (Array.isArray(tNode.topPolicyConduitInvestors) ? tNode.topPolicyConduitInvestors : []).slice(0, 3);
+      const invs = (Array.isArray(tNode[rightCfg.invField]) ? tNode[rightCfg.invField] : []).slice(0, 4);
       const deals = (Array.isArray(tNode.deals) ? tNode.deals : [])
-        .filter((d) => safeNum(d.policyConduitPct) > 0)
+        .filter((d) => safeNum(d[rightCfg.dealMetric]) > 0)
         .slice()
-        .sort((a, b) => safeNum(b.policyConduitPct) - safeNum(a.policyConduitPct) || safeNum(b.disclosedHkd) - safeNum(a.disclosedHkd))
+        .sort((a, b) => safeNum(b[rightCfg.dealMetric]) - safeNum(a[rightCfg.dealMetric]) || safeNum(b.disclosedHkd) - safeNum(a.disclosedHkd))
         .slice(0, 4);
 
-      const barState = Math.min(100, Math.max(0, statePct));
-      const barCond = Math.min(100 - barState, Math.max(0, conduitPct));
-      const barSpv = Math.min(100 - barState - barCond, Math.max(0, spvPct));
+      let splitBarHtml = "";
+      if (activeRightGroup === "conduit_spv") {
+        const conduitPct = Number.isFinite(Number(tNode.conduitSpcPct)) ? safeNum(tNode.conduitSpcPct) : safeNum(bcP.conduit_spc);
+        const spvPctVal = Number.isFinite(Number(tNode.singleSpvPct)) ? safeNum(tNode.singleSpvPct) : safeNum(bcP.opaque_spv);
+        const barCond = Math.min(100, Math.max(0, conduitPct));
+        const barSpv = Math.min(100 - barCond, Math.max(0, spvPctVal));
+        splitBarHtml = `
+          <div class="sa-md-mini-split">
+            <div class="sa-md-mini-track" title="场外/专户 ${fmtPct(conduitPct)} · 单一载体 ${fmtPct(spvPctVal)}（合计 ${fmtPct(gPct)}）">
+              <span class="is-seg-conduit" style="width:${barCond.toFixed(1)}%"></span>
+              <span class="is-seg-spv" style="width:${barSpv.toFixed(1)}%"></span>
+            </div>
+            <div class="sa-md-sub-pills col-num">
+              <span><i class="sa-md-mini-dot is-seg-conduit"></i>场外/专户 ${fmtPct(conduitPct)}</span>
+              <span><i class="sa-md-mini-dot is-seg-spv"></i>单一载体 ${fmtPct(spvPctVal)}</span>
+              ${trsPct > 0.05 ? `<span class="sa-md-trs-badge" title="跨阵营披露之场外互换 TRS 或非酌情专户认购占比">含TRS/非酌情 ${fmtPct(trsPct)}</span>` : ""}
+            </div>
+          </div>
+        `;
+      } else {
+        const segCls = activeRightGroup === "strategic_corp" ? "is-seg-strategic" : "is-seg-state";
+        const barW = Math.min(100, Math.max(0, gPct));
+        splitBarHtml = `
+          <div class="sa-md-mini-split">
+            <div class="sa-md-mini-track" title="${esc(rightCfg.tabLabel)} ${fmtPct(gPct)}（${esc(fmtHkdYi(gHkd))}）">
+              <span class="${segCls}" style="width:${barW.toFixed(1)}%"></span>
+            </div>
+            <span class="sa-md-mini-lbl col-num">${esc(rightCfg.tabLabel)}占该赛道基石总额 ${fmtPct(gPct)}</span>
+          </div>
+        `;
+      }
 
       return `
         <article class="sa-md-lb-row${isPillarHit ? " is-pillar-match" : ""}${isTrackAct ? " is-track-active" : ""}">
@@ -19264,25 +19398,13 @@ function p0RoundFeeTerms(r){
               <span class="sa-md-lb-deals-cnt col-num">${fmtInt(tNode.disclosedDeals)}/${fmtInt(tNode.pricedDeals)}宗</span>
             </div>
             <div class="sa-md-lb-metric col-num">
-              <span class="sa-md-pct-tag is-policy">${fmtPct(pcPct)}</span>
-              <strong>${esc(fmtHkdYi(pcHkd))}</strong>
+              <span class="sa-md-pct-tag ${rightCfg.tagCls}">${fmtPct(gPct)}</span>
+              <strong>${esc(fmtHkdYi(gHkd))}</strong>
             </div>
           </div>
-          <div class="sa-md-mini-split">
-            <div class="sa-md-mini-track" title="国资平台 ${fmtPct(statePct)} · 场外/专户 ${fmtPct(conduitPct)} · 单一载体 ${fmtPct(spvPct)}（合计 ${fmtPct(pcPct)}）">
-              <span class="is-seg-state" style="width:${barState.toFixed(1)}%"></span>
-              <span class="is-seg-conduit" style="width:${barCond.toFixed(1)}%"></span>
-              <span class="is-seg-spv" style="width:${barSpv.toFixed(1)}%"></span>
-            </div>
-            <div class="sa-md-sub-pills col-num">
-              <span><i class="sa-md-mini-dot is-seg-state"></i>国资平台 ${fmtPct(statePct)}</span>
-              <span><i class="sa-md-mini-dot is-seg-conduit"></i>场外/专户 ${fmtPct(conduitPct)}</span>
-              <span><i class="sa-md-mini-dot is-seg-spv"></i>单一载体 ${fmtPct(spvPct)}</span>
-              ${trsPct > 0.05 ? `<span class="sa-md-trs-badge" title="跨阵营披露之场外互换 TRS 或非酌情专户认购占比">含TRS/非酌情 ${fmtPct(trsPct)}</span>` : ""}
-            </div>
-          </div>
+          ${splitBarHtml}
           ${invs.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">主要主体</span><div class="sa-md-chips">${invs.map(renderInvestorChip).join("")}</div></div>` : ""}
-          ${deals.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">涉及标的</span><div class="sa-md-chips">${deals.map((d) => renderDealChip(d, data, "policyConduitPct")).join("")}</div></div>` : ""}
+          ${deals.length ? `<div class="sa-md-chip-line"><span class="sa-md-chip-kicker">涉及标的</span><div class="sa-md-chips">${deals.map((d) => renderDealChip(d, data, rightCfg.dealMetric)).join("")}</div></div>` : ""}
         </article>
       `;
     };
@@ -19293,17 +19415,24 @@ function p0RoundFeeTerms(r){
          </button>`
       : "";
 
+    const rightTabsHtml = rightGroupOrder.map((gid) => {
+      const cfg = RIGHT_TAB_CONFIG[gid];
+      const cnt = allDisclosedTracks.filter((t) => safeNum(t.byGroupHkd?.[gid]) > 0).length;
+      const isAct = activeRightGroup === gid;
+      return `<button type="button" class="sa-seg-btn${isAct ? " is-active" : ""}" data-sa-mandate-right-group="${gid}" aria-pressed="${isAct}">${esc(cfg.tabLabel)} <em class="col-num">${cnt}</em></button>`;
+    }).join("");
+
     const dualCardsHtml = `
       <div class="sa-md-dual-head">
         <span>细分赛道获配主体分布</span>
         ${pillarScopeChip}
       </div>
       <div class="sa-md-dual-grid">
-        <section class="sa-md-lb-card is-global" aria-label="国际长线与产业战投获配赛道分布">
+        <section class="sa-md-lb-card is-inst" aria-label="财务买方机构获配赛道分布">
           <header class="sa-md-lb-head">
             <div>
-              <h3>国际长线与产业战投获配赛道分布</h3>
-              <p>主权养老 · 国际长线资管 · PE/旗舰私募 · 产业战投</p>
+              <h3>财务买方机构获配赛道分布</h3>
+              <p>主权养老 · 国际长线 · 旗舰PE · 公募险资 · 多策略对冲</p>
             </div>
             <div class="sa-seg-group" role="group" aria-label="左侧赛道排序">
               <button type="button" class="sa-seg-btn${mandateState.lbLeftSort === "hkd" ? " is-active" : ""}" data-sa-mandate-lb-sort="hkd">金额</button>
@@ -19311,24 +19440,24 @@ function p0RoundFeeTerms(r){
             </div>
           </header>
           <div class="sa-md-lb-list">
-            ${leftShown.length ? leftShown.map(renderLeftCardItem).join("") : `<div class="sa-md-lb-empty">当前窗口暂无国际长线或产业战投获配记录</div>`}
+            ${leftShown.length ? leftShown.map(renderLeftCardItem).join("") : `<div class="sa-md-lb-empty">当前窗口暂无财务买方机构获配记录</div>`}
           </div>
           ${leftCandidates.length > 6 ? `<button type="button" class="sa-md-more-btn" data-sa-mandate-expand="left">${mandateState.expandLeft ? "收起部分赛道 ▴" : `展开全部 ${Math.min(18, leftCandidates.length)} 条赛道 ▾`}</button>` : ""}
         </section>
 
-        <section class="sa-md-lb-card is-policy" aria-label="国资平台·场外专户与单一载体获配赛道分布">
-          <header class="sa-md-lb-head">
-            <div>
-              <h3>国资平台·场外专户与单一载体获配赛道分布</h3>
-              <p>国资政策平台 · 券商场外/专户 · 单一公司/个人载体${rightFallbackNote ? "（当前窗口显示 ≥1 宗）" : ""}</p>
+        <section class="sa-md-lb-card ${rightCfg.cardCls}" aria-label="${esc(rightCfg.cardTitle)}">
+          <header class="sa-md-lb-head is-tabbed">
+            <div class="sa-md-right-tabbar" role="tablist" aria-label="右侧资金维度切换">
+              <div class="sa-seg-group">${rightTabsHtml}</div>
+              <div class="sa-seg-group" role="group" aria-label="右侧最小宗数阈值">
+                <button type="button" class="sa-seg-btn${mandateState.minDeals === 2 ? " is-active" : ""}" data-sa-mandate-mindeals="2">≥2宗</button>
+                <button type="button" class="sa-seg-btn${mandateState.minDeals === 1 ? " is-active" : ""}" data-sa-mandate-mindeals="1">全部</button>
+              </div>
             </div>
-            <div class="sa-seg-group" role="group" aria-label="右侧最小宗数阈值">
-              <button type="button" class="sa-seg-btn${mandateState.minDeals === 2 ? " is-active" : ""}" data-sa-mandate-mindeals="2">≥2宗</button>
-              <button type="button" class="sa-seg-btn${mandateState.minDeals === 1 ? " is-active" : ""}" data-sa-mandate-mindeals="1">全部</button>
-            </div>
+            <p class="sa-md-lb-subline">${esc(rightCfg.subDesc)}${rightFallbackNote ? "（当前窗口显示 ≥1 宗）" : ""}</p>
           </header>
           <div class="sa-md-lb-list">
-            ${rightShown.length ? rightShown.map(renderRightCardItem).join("") : `<div class="sa-md-lb-empty">当前窗口暂无国资平台、场外专户或单一载体获配记录</div>`}
+            ${rightShown.length ? rightShown.map(renderRightCardItem).join("") : `<div class="sa-md-lb-empty">${esc(rightCfg.emptyText)}</div>`}
           </div>
           ${rightCandidates.length > 6 ? `<button type="button" class="sa-md-more-btn" data-sa-mandate-expand="right">${mandateState.expandRight ? "收起部分赛道 ▴" : `展开全部 ${Math.min(18, rightCandidates.length)} 条赛道 ▾`}</button>` : ""}
         </section>
@@ -19385,11 +19514,25 @@ function p0RoundFeeTerms(r){
 
     const sortBtn = t.closest("[data-sa-mandate-sort]");
     if (sortBtn) {
-      const next = ["totalHkd", "globalIndPct", "policyConduitPct"].includes(sortBtn.dataset.saMandateSort)
+      const next = ["totalHkd", "instBuyersPct", "strategicPct", "statePolicyPct", "conduitSpvPct"].includes(sortBtn.dataset.saMandateSort)
         ? sortBtn.dataset.saMandateSort
         : "totalHkd";
       if (mandateState.sort !== next) {
         mandateState.sort = next;
+        hooks.rerender?.();
+      }
+      return true;
+    }
+
+    const rightGrpBtn = t.closest("[data-sa-mandate-right-group]");
+    if (rightGrpBtn) {
+      const next = ["state_policy", "strategic_corp", "conduit_spv"].includes(rightGrpBtn.dataset.saMandateRightGroup)
+        ? rightGrpBtn.dataset.saMandateRightGroup
+        : "state_policy";
+      mandateState.rightGroupTouched = true;
+      if (mandateState.rightGroup !== next) {
+        mandateState.rightGroup = next;
+        mandateState.expandRight = false;
         hooks.rerender?.();
       }
       return true;
@@ -21893,7 +22036,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       { id: "proceeds", label: "募资总额 (HKD)", title: "按港交所主板 New Listing Report 2023Q1 起逐宗现金 IPO 总额（含已行使绿鞋归属原挂牌期）观察资金流向" },
       { id: "count", label: "挂牌宗数", title: "按港交所挂牌宗数观察 2023Q1–2026Q4 板块发行节奏" },
       { id: "pipeline", label: "在审储备 vs 已挂牌", title: "对比当前在审储备池占比与历史已挂牌结构，定位未来 6–12 个月供给与费池" },
-      { id: "mandate", label: "认购资金构成 (2026起)", title: "按九大板块与细分赛道对照国际长线与产业战投、内地公募险资、国际对冲及国资平台·场外专户·单一载体获配结构" },
+      { id: "mandate", label: "认购资金构成 (2026起)", title: "按九大板块与细分赛道对照财务买方机构、产业与商业资本、国资与政策产投及场外专户与单一载体获配结构" },
     ];
 
     const topbarHtml = `
