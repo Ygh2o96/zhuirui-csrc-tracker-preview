@@ -137819,6 +137819,425 @@
           "value": 2.5
         }
       ]
+    },
+    {
+      "aliases": [
+        "快狗打车",
+        "快狗打車",
+        "GOGOX",
+        "GGEx Holdings",
+        "Crestpoint"
+      ],
+      "category": "major_disposal",
+      "code": "02246",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "快狗打车",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "Crestpoint",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "GGEx 全部股权已交割",
+          "title": "交割后"
+        },
+        "annotations": [
+          {
+            "body": "GGEx 透过境内子公司及合约安排经营内地业务；交割后不再并表，内地业务由标的继续。",
+            "tag": "①",
+            "title": "标的及会计结果"
+          },
+          {
+            "body": "人民币1元是合同对价；通函列的约247.6万元是标的历史净负债。",
+            "tag": "②",
+            "title": "名义对价"
+          }
+        ],
+        "archetype": "disposal",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "快狗打车",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "Crestpoint",
+              "role": "buyer"
+            }
+          ],
+          "title": "出售协议"
+        },
+        "caseArchetypeLabel": "主要交易 · 出售附属公司",
+        "caseModalityShortLabel": "名义现金对价",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261106-02246-2026110600388",
+            "label": "通函：对价、标的与规则",
+            "pages": [
+              11,
+              13,
+              14,
+              16,
+              19
+            ]
+          },
+          {
+            "documentId": "YS-20261204-02246-2026120400017",
+            "label": "交割公告",
+            "pages": [
+              1
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "快狗打车",
+            "headline": "GGEx 全部已发行股本已交割",
+            "id": "sale",
+            "kind": "shares",
+            "proposedOrTerminated": false,
+            "toLabel": "Crestpoint"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "Crestpoint",
+            "headline": "合同对价人民币 1 元",
+            "id": "price",
+            "kind": "cash",
+            "proposedOrTerminated": false,
+            "toLabel": "快狗打车"
+          }
+        ],
+        "modality": "cash",
+        "status": "closed",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "seller",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "出售非上市附属公司",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"seller\" data-ddk-bbox=\"36,120,163,127\"><rect x=\"36\" y=\"120\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"121\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"47\" y=\"128\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"65\" y=\"139.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"47\" y=\"164.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">快狗打车（02246）</text><text x=\"47\" y=\"236\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">出售非上市附属公司</text></g>",
+              "title": "快狗打车（02246）",
+              "w": 163,
+              "x": 36,
+              "y": 120
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "buyer",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "独立第三方买方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"buyer\" data-ddk-bbox=\"444,120,163,127\"><rect x=\"444\" y=\"120\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"445\" y=\"121\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"455\" y=\"128\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"473\" y=\"139.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"455\" y=\"164.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Crestpoint</text><text x=\"455\" y=\"236\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">独立第三方买方</text></g>",
+              "title": "Crestpoint",
+              "w": 163,
+              "x": 444,
+              "y": 120
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "target",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "全部股权已转让",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"target\" data-ddk-bbox=\"729,80,288,75\"><rect x=\"729\" y=\"80\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"81\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"88\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"99.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"124.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">GGEx 脱离上市集团</text><text x=\"740\" y=\"144\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">全部股权已转让</text></g>",
+              "title": "GGEx 脱离上市集团",
+              "w": 288,
+              "x": 729,
+              "y": 80
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "prc",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "上市集团不再合并财务结果",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"prc\" data-ddk-bbox=\"729,217,288,75\"><rect x=\"729\" y=\"217\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"218\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"225\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"236.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"261.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">内地业务继续营运</text><text x=\"740\" y=\"281\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">上市集团不再合并财务结果</text></g>",
+              "title": "内地业务继续营运",
+              "w": 288,
+              "x": 729,
+              "y": 217
+            }
+          ],
+          "gateX": 658,
+          "height": 406,
+          "leftPanel": {
+            "h": 378,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "出售 GGEx 的合同安排",
+          "outcomeBadge": "GGEx 全部股权已交割",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 378,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "12 月 3 日交割后",
+          "status": "closed",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "全部股权交割",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "sale",
+              "kind": "shares",
+              "label": "GGEx 全部股权",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  199,
+                  155
+                ],
+                [
+                  444,
+                  155
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "sale_pill",
+                "kind": "tx",
+                "text": "GGEx 全部股权",
+                "w": 195,
+                "x": 225,
+                "y": 140
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"sale\"><path d=\"M 199.0 155.0 L 437.0 155.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"199.0\" cy=\"155.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"444.0,155.0 435.5,159.4 435.5,150.6\" fill=\"#1c3d6e\" /><rect x=\"223\" y=\"138\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"140\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"158.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">GGEx 全部股权</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "price",
+              "kind": "cash",
+              "label": "合同对价人民币 1 元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  444,
+                  215
+                ],
+                [
+                  199,
+                  215
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "price_pill",
+                "kind": "tx",
+                "text": "合同对价人民币 1 元",
+                "w": 195,
+                "x": 225,
+                "y": 200
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"price\"><path d=\"M 444.0 215.0 L 206.0 215.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"444.0\" cy=\"215.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"199.0,215.0 207.5,210.6 207.5,219.4\" fill=\"#0d654d\" /><rect x=\"223\" y=\"198\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"200\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"218.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">合同对价人民币 1 元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-10-16",
+          "detail": "交易所公告；出售 100% 标的股权。",
+          "evidence": {
+            "documentId": "YS-20261016-02246-2026101601496",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "签署出售 GGEx 买卖协议",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-06",
+          "detail": "披露支付条款、先决条件及目标业务结构。",
+          "evidence": {
+            "documentId": "YS-20261106-02246-2026110600388",
+            "pages": [
+              1,
+              11,
+              13
+            ]
+          },
+          "kind": "dispatch",
+          "label": "刊发主要交易通函",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-30",
+          "detail": "股东批准买卖协议；中文更名另有生效条件。",
+          "evidence": {
+            "documentId": "YS-20261130-02246-2026113001636",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "vote",
+          "label": "股东批准出售",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "detail": "所有先决条件已达成。12 月 4 日正式公告，不以公告日代替交割日。",
+          "evidence": {
+            "documentId": "YS-20261204-02246-2026120400017",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "completion",
+          "label": "GGEx 全部股权已交割",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "consideration",
+      "id": "HK-02246-20261016-ggex-disposal",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "快狗打车向独立第三方 Crestpoint Investment 出售 GGEx Holdings 全部股权，合同总代价人民币 1 元；12 月 3 日已交割，12 月 4 日公告。GGEx 持有内地业务，交割后不再并表；原内地品牌由买方旗下标的继续营运。人民币约 247.6 万元为通函披露的标的净负债，不是售价。中文名变更仍需按注册程序生效。",
+      "name": "快狗打车：出售 GGEx 全部股权",
+      "parties": {
+        "买方": "Crestpoint Investment Limited（Ng Chi Fung 全资持有）",
+        "卖方": "GOGOX Holdings Limited（快狗打车）",
+        "标的": "GGEx Holdings Limited 全部已发行股本"
+      },
+      "processEvents": [
+        {
+          "date": "2026-10-20",
+          "detail": "快狗打车内地业务由标的继续营运，上市集团集中境外市场。",
+          "evidence": {
+            "documentId": "YS-20261020-02246-2026102000372",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "supplement",
+          "label": "澄清内地业务继续营运",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-12-04",
+      "rules": [
+        {
+          "application": "适用百分比率超过 25% 而低于 75%；须公告、通函及股东批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14.06(3)",
+          "evidence": {
+            "documentId": "YS-20261106-02246-2026110600388",
+            "pages": [
+              19
+            ]
+          },
+          "label": "上市规则第14章主要交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "completion",
+        "label": "GGEx 全部股权已交割",
+        "status": "closed"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "股权合同对价，非净负债及未单列的实收金额。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261106-02246-2026110600388",
+            "pages": [
+              10,
+              11
+            ]
+          },
+          "key": "consideration",
+          "label": "合同名义总对价",
+          "precision": 2,
+          "unit": "money",
+          "value": 1
+        },
+        {
+          "approximate": false,
+          "basis": "GGEx 全部股权；不指上市公司股份。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261106-02246-2026110600388",
+            "pages": [
+              10,
+              13
+            ]
+          },
+          "key": "sale_stake",
+          "label": "转让标的股权",
+          "precision": 0,
+          "unit": "percent",
+          "value": 100
+        },
+        {
+          "approximate": true,
+          "basis": "截至 2026 年 6 月 30 日，非对价、现金负担或估值。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261106-02246-2026110600388",
+            "pages": [
+              11,
+              16
+            ]
+          },
+          "key": "target_net_liabilities",
+          "label": "标的未经审核净负债",
+          "precision": 2,
+          "unit": "money",
+          "value": 2476000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -144198,6 +144617,13 @@
       "title": "要约文件实际寄发",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1015/2026101501156.pdf"
     },
+    "YS-20261016-02246-2026101601496": {
+      "caseId": "HK-02246-20261016-ggex-disposal",
+      "date": "2026-10-16",
+      "id": "YS-20261016-02246-2026101601496",
+      "title": "出售 GGEx 首次公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1016/2026101601496.pdf"
+    },
     "YS-20261016-02369-2026101601510": {
       "caseId": "HK-02369-20261016-coolpad-rights",
       "date": "2026-10-16",
@@ -144265,6 +144691,13 @@
       "id": "YS-20261020-01481-2026102001298",
       "title": "供应链管理服务框架首公告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102001298.pdf"
+    },
+    "YS-20261020-02246-2026102000372": {
+      "caseId": "HK-02246-20261016-ggex-disposal",
+      "date": "2026-10-20",
+      "id": "YS-20261020-02246-2026102000372",
+      "title": "业务出售与中文名称澄清",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102000372.pdf"
     },
     "YS-20261020-46fc03ee1176": {
       "caseId": "HK-01582-20261020-zhejiang-environment-sale",
@@ -145608,6 +146041,13 @@
       "id": "YS-20261106-00921-financial-services",
       "title": "海信家電：持續關連交易框架",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110601168.pdf"
+    },
+    "YS-20261106-02246-2026110600388": {
+      "caseId": "HK-02246-20261016-ggex-disposal",
+      "date": "2026-11-06",
+      "id": "YS-20261106-02246-2026110600388",
+      "title": "出售附属公司通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110600388.pdf"
     },
     "YS-20261106-02611-seller-undertaking": {
       "caseId": "HK-01905-20261023-sig-partial",
@@ -148767,6 +149207,13 @@
       "title": "乔丽集团及电商垫款关连交易公告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113002134.pdf"
     },
+    "YS-20261130-02246-2026113001636": {
+      "caseId": "HK-02246-20261016-ggex-disposal",
+      "date": "2026-11-30",
+      "id": "YS-20261130-02246-2026113001636",
+      "title": "股东特别大会表决结果",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001636.pdf"
+    },
     "YS-20261130-02866-2026113000656": {
       "caseId": "HK-02866-20261111-third-cssc-vlcc",
       "date": "2026-11-30",
@@ -149484,6 +149931,13 @@
       "id": "YS-2026120302339",
       "title": "零跑汽車：補充披露經銷及泰國採購定價",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302339.pdf"
+    },
+    "YS-20261204-02246-2026120400017": {
+      "caseId": "HK-02246-20261016-ggex-disposal",
+      "date": "2026-12-04",
+      "id": "YS-20261204-02246-2026120400017",
+      "title": "出售附属公司完成公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400017.pdf"
     },
     "YS-20261204-02663-composite-dispatch": {
       "caseId": "HK-02663-20261020-dax",
