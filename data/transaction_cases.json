@@ -128664,6 +128664,873 @@
           "value": 2500000000
         }
       ]
+    },
+    {
+      "aliases": [
+        "天津港股份",
+        "中国神华",
+        "国能港务",
+        "Guoneng Phase II"
+      ],
+      "category": "disclosable",
+      "code": "03382",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "a",
+              "name": "天津港股份",
+              "role": "listed"
+            },
+            {
+              "id": "b",
+              "name": "中国神华",
+              "role": "buyer"
+            },
+            {
+              "id": "t",
+              "name": "国能港务",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "增资协议已签 · 待生效条件",
+          "title": "拟增资后比例"
+        },
+        "annotations": [
+          {
+            "body": "中交第一航务工程勘察设计院出具可研报告；出资金额同时参考预计外部融资。",
+            "tag": "①",
+            "title": "可行性研究"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "a",
+              "name": "天津港股份",
+              "role": "listed"
+            },
+            {
+              "id": "b",
+              "name": "中国神华",
+              "role": "buyer"
+            },
+            {
+              "id": "t",
+              "name": "国能港务",
+              "role": "target"
+            }
+          ],
+          "title": "当前股权"
+        },
+        "caseArchetypeLabel": "同比例现金增资",
+        "caseModalityShortLabel": "两份出资上限",
+        "compactSummary": "最高注资13.9445亿元 · 45%／55%不变",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261130-03382-2026113000762",
+            "label": "协议、出资、股权和先决条件",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "天津港股份",
+            "headline": "上限人民币6.275025亿元",
+            "id": "a",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "国能港务"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "中国神华",
+            "headline": "上限人民币7.669475亿元",
+            "id": "b",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "国能港务"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 92,
+              "id": "a",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "45% · 原股东",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"a\" data-ddk-bbox=\"38,72,165,92\"><rect x=\"38\" y=\"72\" width=\"165\" height=\"92\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"41.5\" y=\"75.5\" width=\"158\" height=\"85\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"49\" y=\"80\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"76\" y=\"91.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"49\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">天津港股份</text><text x=\"49\" y=\"153\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">45% · 原股东</text></g>",
+              "title": "天津港股份",
+              "w": 165,
+              "x": 38,
+              "y": 72
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 92,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "55% · 原股东",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"38,226,165,92\"><rect x=\"38\" y=\"226\" width=\"165\" height=\"92\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"39\" y=\"227\" width=\"3.5\" height=\"90\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"49\" y=\"234\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"67\" y=\"245.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"49\" y=\"270.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">中国神华</text><text x=\"49\" y=\"307\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">55% · 原股东</text></g>",
+              "title": "中国神华",
+              "w": 165,
+              "x": 38,
+              "y": 226
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 112,
+              "id": "t",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "两方合计上限13.9445亿元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"t\" data-ddk-bbox=\"444,132,175,112\"><rect x=\"444\" y=\"132\" width=\"175\" height=\"112\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"445\" y=\"133\" width=\"3.5\" height=\"110\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"455\" y=\"140\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"482\" y=\"151.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"455\" y=\"176.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">国能港务</text><text x=\"455\" y=\"233\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">两方合计上限13.9445亿元</text></g>",
+              "title": "国能港务",
+              "w": 175,
+              "x": 444,
+              "y": 132
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "x",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "天津港股份45%／中国神华55%",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"x\" data-ddk-bbox=\"745,67,264,76\"><rect x=\"745\" y=\"67\" width=\"264\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"68\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"75\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"86.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"111.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">原比例不变</text><text x=\"756\" y=\"132\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">天津港股份45%／中国神华55%</text></g>",
+              "title": "原比例不变",
+              "w": 264,
+              "x": 745,
+              "y": 67
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 76,
+              "id": "y",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "按建设进度与实际资金需求",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"y\" data-ddk-bbox=\"745,237,264,76\"><rect x=\"745\" y=\"237\" width=\"264\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"746\" y=\"238\" width=\"3.5\" height=\"74\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"756\" y=\"245\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"783\" y=\"256.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"756\" y=\"281.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">分期出资</text><text x=\"756\" y=\"302\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">按建设进度与实际资金需求</text></g>",
+              "title": "分期出资",
+              "w": 264,
+              "x": 745,
+              "y": 237
+            }
+          ],
+          "gateX": 658,
+          "height": 403,
+          "leftPanel": {
+            "h": 375,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "两方按原比例出资",
+          "outcomeBadge": "增资协议已签 · 待生效条件",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 375,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "国能港务二期",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "条件增资",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "a",
+              "kind": "cash",
+              "label": "上限6.275025亿元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  203,
+                  116
+                ],
+                [
+                  397,
+                  116
+                ],
+                [
+                  397,
+                  157
+                ],
+                [
+                  444,
+                  157
+                ]
+              ],
+              "pillRect": {
+                "h": 36,
+                "id": "a_pill",
+                "kind": "tx",
+                "text": "上限6.275025亿元",
+                "w": 178,
+                "x": 213,
+                "y": 98
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"a\"><path d=\"M 203.0 116.0 L 387.0 116.0 Q 397.0 116.0 397.0 126.0 L 397.0 147.0 Q 397.0 157.0 407.0 157.0 L 437.0 157.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"203.0\" cy=\"116.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"444.0,157.0 435.5,161.4 435.5,152.6\" fill=\"#0d654d\" /><rect x=\"211\" y=\"96\" width=\"182\" height=\"40\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"213\" y=\"98\" width=\"178\" height=\"36\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"302\" y=\"119.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">上限6.275025亿元</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "b",
+              "kind": "cash",
+              "label": "上限7.669475亿元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  203,
+                  273
+                ],
+                [
+                  397,
+                  273
+                ],
+                [
+                  397,
+                  214
+                ],
+                [
+                  444,
+                  214
+                ]
+              ],
+              "pillRect": {
+                "h": 36,
+                "id": "b_pill",
+                "kind": "tx",
+                "text": "上限7.669475亿元",
+                "w": 178,
+                "x": 213,
+                "y": 255
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"b\"><path d=\"M 203.0 273.0 L 387.0 273.0 Q 397.0 273.0 397.0 263.0 L 397.0 224.0 Q 397.0 214.0 407.0 214.0 L 437.0 214.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"203.0\" cy=\"273.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"444.0,214.0 435.5,218.4 435.5,209.6\" fill=\"#0d654d\" /><rect x=\"211\" y=\"253\" width=\"182\" height=\"40\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"213\" y=\"255\" width=\"178\" height=\"36\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"302\" y=\"276.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">上限7.669475亿元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-11-30",
+          "evidence": {
+            "documentId": "YS-20261130-03382-2026113000762",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露签订国能港务二期增资协议",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "tpc",
+      "id": "HK-03382-20261130-guoneng-phase2-capital",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "天津港股份和中国神华拟按45%及55%的持股比例为国能港务二期注资。天津港股份出资上限为人民币6.275025亿元，中国神华为7.669475亿元，合计上限13.9445亿元。持股比例不变。协议生效待国能港务股东会和适用国资审批；出资按建设进度及资金需求分期。",
+      "name": "天津港发展：国能港务二期按持股比例增资",
+      "parties": {
+        "上市公司": "天津港发展控股有限公司",
+        "共同出资方": "中国神华能源股份有限公司（01088／601088）",
+        "出资方": "天津港股份有限公司（600717，天津港发展间接持股约56.81%）",
+        "增资对象": "国能（天津）港务有限责任公司"
+      },
+      "processEvents": [],
+      "progressDate": "2026-11-30",
+      "rules": [
+        {
+          "application": "按天津港股份拟出资额，适用百分比率有一项或多项超过5%，均低于25%，须通知及公告。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-20261130-03382-2026113000762",
+            "pages": [
+              1,
+              5
+            ]
+          },
+          "label": "上市规则第14章 · 须予披露交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-30",
+        "eventKind": "first_announcement",
+        "label": "增资协议已签 · 待生效条件",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "本案5%至25%百分比率按此出资计算。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261130-03382-2026113000762",
+            "pages": [
+              2,
+              5
+            ]
+          },
+          "key": "tpc",
+          "label": "天津港股份出资上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 627502500
+        },
+        {
+          "approximate": false,
+          "basis": "共同出资方承担的现金上限。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261130-03382-2026113000762",
+            "pages": [
+              2
+            ]
+          },
+          "key": "shenhua",
+          "label": "中国神华出资上限",
+          "precision": 0,
+          "unit": "money",
+          "value": 766947500
+        },
+        {
+          "approximate": false,
+          "basis": "项目两方合计上限，按工程进度及资金需求分期。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261130-03382-2026113000762",
+            "pages": [
+              2,
+              4
+            ]
+          },
+          "key": "combined",
+          "label": "两方出资上限合计",
+          "precision": 0,
+          "unit": "money",
+          "value": 1394450000
+        },
+        {
+          "approximate": false,
+          "basis": "签约日披露。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261130-03382-2026113000762",
+            "pages": [
+              4
+            ]
+          },
+          "key": "capital_before",
+          "label": "增资前注册资本",
+          "precision": 0,
+          "unit": "money",
+          "value": 1524988500
+        },
+        {
+          "approximate": false,
+          "basis": "按上限全额注资后的条件口径。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261130-03382-2026113000762",
+            "pages": [
+              4
+            ]
+          },
+          "key": "capital_after",
+          "label": "按全额注资后的注册资本",
+          "precision": 0,
+          "unit": "money",
+          "value": 2919438500
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "Crocodile Garments",
+        "中山沙溪",
+        "中山中邦",
+        "Vincorn"
+      ],
+      "category": "major_disposal",
+      "code": "00122",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "鳄鱼恤（中山）",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "中山中邦",
+              "role": "buyer"
+            },
+            {
+              "id": "x",
+              "name": "中山沙溪工业物业",
+              "role": "target"
+            }
+          ],
+          "outcomeBadge": "实物已交付 · 产权待登记",
+          "title": "交付与权属"
+        },
+        "annotations": [
+          {
+            "body": "订金1,616万元及首期808万元同时应付，余款5,656万元拟由买方按揭及补足。",
+            "tag": "①",
+            "title": "款项安排"
+          }
+        ],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "鳄鱼恤（中山）",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "中山中邦",
+              "role": "buyer"
+            },
+            {
+              "id": "x",
+              "name": "中山沙溪工业物业",
+              "role": "target"
+            }
+          ],
+          "title": "买卖双方"
+        },
+        "caseArchetypeLabel": "主要交易 · 工业物业出售",
+        "caseModalityShortLabel": "现金对价",
+        "compactSummary": "实物已交付 · 产权待登记",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "label": "协议对价、书面批准、实物交付与估值",
+            "pages": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              8
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "鳄鱼恤（中山）",
+            "headline": "实物已交付",
+            "id": "asset",
+            "kind": "asset",
+            "toLabel": "中山中邦"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "中山中邦",
+            "headline": "协议对价人民币8,080万元，按期应付",
+            "id": "price",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "鳄鱼恤（中山）"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 104,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "出售方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"36,142,181,104\"><rect x=\"36\" y=\"142\" width=\"181\" height=\"104\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"143\" width=\"3.5\" height=\"102\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"47\" y=\"150\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"65\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"47\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">鳄鱼恤（中山）</text><text x=\"47\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">出售方</text></g>",
+              "title": "鳄鱼恤（中山）",
+              "w": 181,
+              "x": 36,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 104,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "购买方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"429,142,188,104\"><rect x=\"429\" y=\"142\" width=\"188\" height=\"104\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"430\" y=\"143\" width=\"3.5\" height=\"102\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"440\" y=\"150\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"458\" y=\"161.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"440\" y=\"186.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">中山中邦</text><text x=\"440\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">购买方</text></g>",
+              "title": "中山中邦",
+              "w": 188,
+              "x": 429,
+              "y": 142
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 72,
+              "id": "x",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "签约日终止原租约",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"x\" data-ddk-bbox=\"743,78,267,72\"><rect x=\"743\" y=\"78\" width=\"267\" height=\"72\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"744\" y=\"79\" width=\"3.5\" height=\"70\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"754\" y=\"86\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"781\" y=\"97.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"754\" y=\"118.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">实物已交付</text><text x=\"754\" y=\"139\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">签约日终止原租约</text></g>",
+              "title": "实物已交付",
+              "w": 267,
+              "x": 743,
+              "y": 78
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 80,
+              "id": "y",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "余款拟以按揭及买方补足",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"y\" data-ddk-bbox=\"743,218,267,80\"><rect x=\"743\" y=\"218\" width=\"267\" height=\"80\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"744\" y=\"219\" width=\"3.5\" height=\"78\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"754\" y=\"226\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"781\" y=\"237.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"754\" y=\"262.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">待产权登记</text><text x=\"754\" y=\"287\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">余款拟以按揭及买方补足</text></g>",
+              "title": "待产权登记",
+              "w": 267,
+              "x": 743,
+              "y": 218
+            }
+          ],
+          "gateX": 658,
+          "height": 400,
+          "leftPanel": {
+            "h": 372,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "中山物业出售",
+          "outcomeBadge": "实物已交付 · 产权待登记",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 372,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "已发生与待完成",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "协议签订",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "asset",
+              "kind": "asset",
+              "label": "物业实物已交付",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  217,
+                  166
+                ],
+                [
+                  429,
+                  166
+                ]
+              ],
+              "pillRect": {
+                "h": 31,
+                "id": "asset_pill",
+                "kind": "tx",
+                "text": "物业实物已交付",
+                "w": 163,
+                "x": 242,
+                "y": 151
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"asset\"><path d=\"M 217.0 166.0 L 422.0 166.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"217.0\" cy=\"166.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"429.0,166.0 420.5,170.4 420.5,161.6\" fill=\"#8a541a\" /><rect x=\"240\" y=\"149\" width=\"167\" height=\"35\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"242\" y=\"151\" width=\"163\" height=\"31\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"170.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">物业实物已交付</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "price",
+              "kind": "cash",
+              "label": "协议对价8,080万元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  429,
+                  220
+                ],
+                [
+                  217,
+                  220
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "price_pill",
+                "kind": "tx",
+                "text": "协议对价8,080万元",
+                "w": 181,
+                "x": 233,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"price\"><path d=\"M 429.0 220.0 L 224.0 220.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"429.0\" cy=\"220.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"217.0,220.0 225.5,215.6 225.5,224.4\" fill=\"#0d654d\" /><rect x=\"231\" y=\"203\" width=\"185\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"233\" y=\"205\" width=\"181\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"223.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">协议对价8,080万元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-11-30",
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露签署物业转让协议",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-30",
+          "detail": "产权登记仍待完成。",
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              5
+            ]
+          },
+          "kind": "possession",
+          "label": "终止原租约并交付实物",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "price",
+      "id": "HK-00122-20261130-zhongshan-property-sale",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              5
+            ]
+          },
+          "firm": "Vincorn Consulting and Appraisal Limited",
+          "role": "Valuer",
+          "service": "property_valuation",
+          "side": "卖方 · 中山工业物业初步估值"
+        }
+      ],
+      "mechanism": "鳄鱼恤全资附属公司以协议价人民币8,080万元出售中山沙溪工业用地使用权及地上建筑。原租约在签约日终止，物业实物已交付；产权转移登记完成时才完成交易。持股约51.32%的股东已书面批准，毋须召开股东会。",
+      "name": "鳄鱼恤：出售中山工业物业",
+      "parties": {
+        "上市公司": "鳄鱼恤有限公司",
+        "书面批准股东": "Rich Promise Limited",
+        "买方": "中山市中邦企业管理有限公司",
+        "卖方": "鳄鱼恤（中山）有限公司"
+      },
+      "processEvents": [
+        {
+          "date": "2026-11-30",
+          "detail": "持股约51.32%；按第14.44条替代股东大会批准。",
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              2,
+              8
+            ]
+          },
+          "kind": "written_approval",
+          "label": "取得控股股东书面批准",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-11-30",
+      "rules": [
+        {
+          "application": "最高适用比率超过25%，所有比率低于75%；须公告、申报、通函及股东批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14.07",
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              1
+            ]
+          },
+          "label": "上市规则第14章 · 主要交易"
+        },
+        {
+          "application": "无股东须按规则弃权，约51.32%股东已给予书面批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14.44",
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              1,
+              2,
+              8
+            ]
+          },
+          "label": "上市规则14.44 · 替代股东大会的书面批准"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-30",
+        "eventKind": "possession",
+        "label": "实物已交付 · 产权待登记",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "原币人民币。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "key": "price",
+          "label": "协议对价",
+          "precision": 0,
+          "unit": "money",
+          "value": 80800000
+        },
+        {
+          "approximate": false,
+          "basis": "签约后5个工作日内，与首期款一起支付。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              3
+            ]
+          },
+          "key": "deposit",
+          "label": "订金",
+          "precision": 0,
+          "unit": "money",
+          "value": 16160000
+        },
+        {
+          "approximate": false,
+          "basis": "与订金同时应付。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              3
+            ]
+          },
+          "key": "first",
+          "label": "首期款",
+          "precision": 0,
+          "unit": "money",
+          "value": 8080000
+        },
+        {
+          "approximate": false,
+          "basis": "买方拟以按揭筹措，不足由买方补足；公告未确认支付。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              3,
+              4
+            ]
+          },
+          "key": "remaining",
+          "label": "余款",
+          "precision": 0,
+          "unit": "money",
+          "value": 56560000
+        },
+        {
+          "approximate": false,
+          "basis": "Vincorn 以市场法估算截至2026年10月31日的市值。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261130-00122-2026113002214",
+            "pages": [
+              5
+            ]
+          },
+          "key": "preliminary",
+          "label": "物业初步估值",
+          "precision": 0,
+          "unit": "money",
+          "value": 85000000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -139272,6 +140139,14 @@
       "title": "弘海高新资源：认购结果及补偿配售股数",
       "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001287.pdf"
     },
+    "YS-20261130-00122-2026113002214": {
+      "caseId": "HK-00122-20261130-zhongshan-property-sale",
+      "date": "2026-11-30",
+      "documentDate": "2026-11-30",
+      "id": "YS-20261130-00122-2026113002214",
+      "title": "鳄鱼恤：出售中山物业（主要交易）",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113002214.pdf"
+    },
     "YS-20261130-00381-2026113002132": {
       "caseId": "HK-00381-20260626-fujian-laojiu",
       "date": "2026-11-30",
@@ -139422,6 +140297,14 @@
       "publishedAt": "2026-11-30T22:59:00+08:00",
       "title": "再度延迟寄发交易通函",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113002246.pdf"
+    },
+    "YS-20261130-03382-2026113000762": {
+      "caseId": "HK-03382-20261130-guoneng-phase2-capital",
+      "date": "2026-11-30",
+      "documentDate": "2026-11-30",
+      "id": "YS-20261130-03382-2026113000762",
+      "title": "天津港发展：国能港务注资须予披露交易",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000762.pdf"
     },
     "YS-20261130-03858-2026113001481": {
       "caseId": "HK-03858-20260824-boguty-tailings-expansion",
