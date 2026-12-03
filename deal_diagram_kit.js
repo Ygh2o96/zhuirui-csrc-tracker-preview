@@ -10686,6 +10686,21 @@
   }
 
   function getSpecForCase(txCase, documents) {
+    const dec03OfferRoute = txCase?.id === "HK-01037-20260727-foxconn-control"
+      ? ["control_completion", "YS-20261203-01037-2026120301470", "/2026120301470.pdf", "post_control_shares", 285730141]
+      : txCase?.id === "HK-01705-20261029-time-innovation"
+      ? ["dispatch", "YS-20261203-01705-2026120202265", "/2026120202265.pdf", "offer_cash_cap", 96340000]
+      : null;
+    if (dec03OfferRoute && txCase.stage?.status === "active" && txCase.stage.date === "2026-12-03") {
+      const [event, source, suffix, term, value] = dec03OfferRoute;
+      if (txCase.stage.eventKind !== event || documents?.[source]?.caseId !== txCase.id ||
+          !documents[source].url.endsWith(suffix) ||
+          !txCase.events?.some(e => e.kind === event && e.date === "2026-12-03" && e.state === "actual" && e.evidence?.documentId === source) ||
+          !txCase.terms?.some(t => t.key === term && t.value === value) ||
+          !txCase.diagramSpec?.topology || txCase.diagramSpec.stageDate !== txCase.stage.date ||
+          txCase.diagramSpec.stageLabel !== txCase.stage.label) return null;
+      return validateDiagramSpec({id:txCase.id,caseId:txCase.id,code:txCase.code,name:txCase.name,mechanism:txCase.mechanism,...cloneDeep(txCase.diagramSpec)});
+    }
     if(txCase?.id==="HK-01652-20260618-henan-fusen")return buildFusenRetainedControl(txCase,documents);
     if (txCase?.id==="HK-00854-20260623-willas-yct-supply-caps") {const x=buildWillasSupply(txCase,documents); return x&&validateDiagramSpec(x);}
     if (txCase?.id==="HK-00019-20261123-swire-cathay-secondary") { const x=buildVerifiedSwireSale(txCase,documents); return x&&validateDiagramSpec(x); }

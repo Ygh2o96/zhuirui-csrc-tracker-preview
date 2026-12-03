@@ -64012,6 +64012,257 @@
       "code": "01705",
       "comparables": {},
       "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "ACAC、CCST、SCSC",
+              "role": "seller"
+            },
+            {
+              "id": "p",
+              "name": "Time Innovation 及 EJO",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "綜合文件已寄發 · 無條件要約已開始",
+          "title": "餘股要約進度"
+        },
+        "annotations": [
+          {
+            "body": "Time Innovation 交割取得72%，EJO 取得3%。",
+            "tag": "①",
+            "title": "股份買賣"
+          },
+          {
+            "body": "12月3日已寄發綜合文件並開放接受，最高覆蓋餘下1億股。",
+            "tag": "②",
+            "title": "餘股要約"
+          }
+        ],
+        "archetype": "offer",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "ACAC、CCST、SCSC",
+              "role": "seller"
+            },
+            {
+              "id": "p",
+              "name": "Time Innovation 及 EJO",
+              "role": "buyer"
+            }
+          ],
+          "title": "已交割舊股及現金對價"
+        },
+        "caseArchetypeLabel": "股份買賣及強制現金要約",
+        "caseModalityShortLabel": "現金",
+        "compactSummary": "綜合文件已寄發 · 無條件要約已開始",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261126-c5578ba97b8a",
+            "label": "先前的股份交割及首期實付",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          {
+            "documentId": "YS-20261203-01705-2026120202265",
+            "label": "寄發及要約時間表",
+            "pages": [
+              2,
+              3
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "ACAC、CCST、SCSC",
+            "headline": "已交割 3 億股",
+            "id": "block_shares",
+            "kind": "shares",
+            "toLabel": "Time Innovation 及 EJO"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "Time Innovation 及 EJO",
+            "headline": "首期實付 1.672 億港元",
+            "id": "block_cash",
+            "kind": "cash",
+            "toLabel": "ACAC、CCST、SCSC"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "Time Innovation",
+            "headline": "無條件要約已開始；Time Innovation 單獨提出",
+            "id": "offer",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "餘股股東"
+          }
+        ],
+        "modality": "cash",
+        "stageDate": "2026-12-03",
+        "stageLabel": "綜合文件已寄發 · 無條件要約已開始",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 137,
+              "id": "l",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "協議賣方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"l\" data-ddk-bbox=\"38,110,158,137\"><rect x=\"38\" y=\"110\" width=\"158\" height=\"137\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"39\" y=\"111\" width=\"3.5\" height=\"135\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"49\" y=\"118\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"67\" y=\"129.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"49\" y=\"154.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">ACAC、CCST、SCSC</text><text x=\"49\" y=\"236\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">協議賣方</text></g>",
+              "title": "ACAC、CCST、SCSC",
+              "w": 158,
+              "x": 38,
+              "y": 110
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 137,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "股份買方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"r\" data-ddk-bbox=\"444,110,161,137\"><rect x=\"444\" y=\"110\" width=\"161\" height=\"137\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"445\" y=\"111\" width=\"3.5\" height=\"135\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"455\" y=\"118\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"473\" y=\"129.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"455\" y=\"148.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Time Innovation 及</text><text x=\"455\" y=\"163.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">EJO</text><text x=\"455\" y=\"236\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">股份買方</text></g>",
+              "title": "Time Innovation 及 EJO",
+              "w": 161,
+              "x": 444,
+              "y": 110
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 74,
+              "id": "p",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "餘股要約上限 9,634 萬港元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"p\" data-ddk-bbox=\"727,78,290,74\"><rect x=\"727\" y=\"78\" width=\"290\" height=\"74\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"728\" y=\"79\" width=\"3.5\" height=\"72\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"738\" y=\"86\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"765\" y=\"97.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"738\" y=\"122.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">每股 0.9634 港元</text><text x=\"738\" y=\"141\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">餘股要約上限 9,634 萬港元</text></g>",
+              "title": "每股 0.9634 港元",
+              "w": 290,
+              "x": 727,
+              "y": 78
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 78,
+              "id": "q",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "public",
+              "subtitle": "原定 12 月 24 日 16:00 截止",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"q\" data-ddk-bbox=\"727,204,290,78\"><rect x=\"727\" y=\"204\" width=\"290\" height=\"78\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"728\" y=\"205\" width=\"3.5\" height=\"76\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"738\" y=\"212\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"765\" y=\"223.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"738\" y=\"248.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">無條件要約已開始</text><text x=\"738\" y=\"271\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">原定 12 月 24 日 16:00 截止</text></g>",
+              "title": "無條件要約已開始",
+              "w": 290,
+              "x": 727,
+              "y": 204
+            }
+          ],
+          "gateX": 658,
+          "height": 390,
+          "leftPanel": {
+            "h": 362,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "已交割舊股及現金對價",
+          "outcomeBadge": "綜合文件已寄發 · 無條件要約已開始",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 362,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "餘股要約進度",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "要約另計",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "block_shares",
+              "kind": "shares",
+              "label": "已交割 3 億股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  196,
+                  147
+                ],
+                [
+                  444,
+                  147
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "block_shares_pill",
+                "kind": "tx",
+                "text": "已交割 3 億股",
+                "w": 190,
+                "x": 225,
+                "y": 132
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"block_shares\"><path d=\"M 196.0 147.0 L 437.0 147.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"196.0\" cy=\"147.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"444.0,147.0 435.5,151.4 435.5,142.6\" fill=\"#1c3d6e\" /><rect x=\"223\" y=\"130\" width=\"194\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"132\" width=\"190\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"320\" y=\"150.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">已交割 3 億股</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "block_cash",
+              "kind": "cash",
+              "label": "首期實付 1.672 億港元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  444,
+                  214
+                ],
+                [
+                  196,
+                  214
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "block_cash_pill",
+                "kind": "tx",
+                "text": "首期實付 1.672 億港元",
+                "w": 190,
+                "x": 225,
+                "y": 199
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"block_cash\"><path d=\"M 444.0 214.0 L 203.0 214.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"444.0\" cy=\"214.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"196.0,214.0 204.5,209.6 204.5,218.4\" fill=\"#0d654d\" /><rect x=\"223\" y=\"197\" width=\"194\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"199\" width=\"190\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"320\" y=\"217.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">首期實付 1.672 億港元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
       "events": [
         {
           "date": "2026-10-29",
@@ -64039,11 +64290,43 @@
           "kind": "control_completion",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "detail": "同日開放接受無條件強制現金要約。",
+          "evidence": {
+            "documentId": "YS-20261203-01705-2026120202265",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "kind": "dispatch",
+          "label": "寄發綜合文件",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-24",
+          "detail": "香港時間。若延期或修訂，以之後公告為準。",
+          "evidence": {
+            "documentId": "YS-20261203-01705-2026120202265",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "kind": "offer_close",
+          "label": "要約原定12月24日16:00截止",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
       "headlineKey": "proposed_at_close_cap",
       "id": "HK-01705-20261029-time-innovation",
-      "intervals": {},
+      "intervals": {
+        "announcementToDispatch": 35
+      },
       "mandates": [
         {
           "evidence": {
@@ -64080,9 +64363,31 @@
           "role": "IFA",
           "service": "offer_ifa_appointment",
           "side": "受要约方独立董事委员会"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261203-01705-quam-signed",
+            "pages": [
+              1,
+              32
+            ]
+          },
+          "firm": "Quam Capital Limited",
+          "role": "IFA",
+          "service": "offer_ifa_opinion",
+          "side": "受要約方獨立董事委員會及要約股東",
+          "signatories": [
+            "Steven Chiu"
+          ],
+          "signatureEvidence": {
+            "documentId": "YS-20261203-01705-quam-signed",
+            "pages": [
+              32
+            ]
+          }
         }
       ],
-      "mechanism": "11月26日，Time Innovation 完成交割取得2.88億股（72%），EJO 取得1,200萬股（3%），合計75%。交割實付1.672億港元，扣留款及或有對價按原協議支付。Time Innovation 單獨向餘下1億股提出每股0.9634港元的無條件強制現金要約；綜合文件最遲12月3日寄發。",
+      "mechanism": "控股股份已於11月26日交割：Time Innovation 取得72%，EJO 取得3%，交割實付首期1.672億港元。12月3日寄發綜合文件，Time Innovation 單獨提出的無條件現金要約同日開始接受，餘下最多1億股，每股0.9634港元；原定12月24日16:00截止。",
       "name": "宾仕国际",
       "parties": {
         "卖方": "ACAC Investment Limited、CCST Investment Limited、SCSC Holdings Limited（各售1亿股）",
@@ -64116,22 +64421,9 @@
           "kind": "dispatch_extension",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
-        },
-        {
-          "date": "2026-12-03",
-          "detail": "公告列明綜合文件最遲寄發日期。",
-          "evidence": {
-            "documentId": "YS-20261126-c5578ba97b8a",
-            "pages": [
-              4
-            ]
-          },
-          "kind": "dispatch",
-          "state": "expected",
-          "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "progressDate": "2026-11-26",
+      "progressDate": "2026-12-03",
       "rules": [
         {
           "application": "刊发可能要约的联合公告",
@@ -64183,9 +64475,9 @@
         }
       ],
       "stage": {
-        "date": "2026-11-26",
-        "eventKind": "control_completion",
-        "label": "75%股份買賣已交割 · 強制要約待寄發綜合文件",
+        "date": "2026-12-03",
+        "eventKind": "dispatch",
+        "label": "綜合文件已寄發 · 無條件要約已開始",
         "status": "active"
       },
       "terms": [
@@ -64255,6 +64547,14 @@
           "value": 75
         },
         {
+          "additionalEvidence": [
+            {
+              "documentId": "YS-20261203-01705-quam-signed",
+              "pages": [
+                4
+              ]
+            }
+          ],
           "approximate": false,
           "basis": "交割已觸發規則26.1；綜合文件待寄。",
           "currency": "HKD",
@@ -68103,6 +68403,249 @@
       "code": "01037",
       "comparables": {},
       "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "FSK 及 FDG Fund",
+              "role": "seller"
+            },
+            {
+              "id": "p",
+              "name": "Foxconn (Far East)",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "股份買賣已交割 · 有條件要約待寄發",
+          "title": "餘股要約進度"
+        },
+        "annotations": [
+          {
+            "body": "有效接納與已持及應收購股份合計須超過50%投票權。",
+            "tag": "①",
+            "title": "有條件股份要約"
+          },
+          {
+            "body": "股份要約成為或被宣佈為無條件後方能生效。",
+            "tag": "②",
+            "title": "購股權要約"
+          }
+        ],
+        "archetype": "offer",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "FSK 及 FDG Fund",
+              "role": "seller"
+            },
+            {
+              "id": "p",
+              "name": "Foxconn (Far East)",
+              "role": "buyer"
+            }
+          ],
+          "title": "已交割舊股及現金對價"
+        },
+        "caseArchetypeLabel": "股份買賣及強制現金要約",
+        "caseModalityShortLabel": "現金",
+        "compactSummary": "股份買賣已交割 · 有條件要約待寄發",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-01037-2026120301470",
+            "label": "已交割股份、對價及要約條件",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "FSK 及 FDG Fund",
+            "headline": "已交割 239,050,141 股",
+            "id": "block_shares",
+            "kind": "shares",
+            "toLabel": "Foxconn (Far East)"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "Foxconn (Far East)",
+            "headline": "現金對價 1.524 億港元",
+            "id": "block_cash",
+            "kind": "cash",
+            "toLabel": "FSK 及 FDG Fund"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "Foxconn (Far East)",
+            "headline": "股份要約須達逾50%投票權",
+            "id": "offer",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "餘股股東"
+          }
+        ],
+        "modality": "cash",
+        "stageDate": "2026-12-03",
+        "stageLabel": "股份買賣已交割 · 有條件要約待寄發",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 137,
+              "id": "l",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "協議賣方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"l\" data-ddk-bbox=\"38,110,158,137\"><rect x=\"38\" y=\"110\" width=\"158\" height=\"137\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"39\" y=\"111\" width=\"3.5\" height=\"135\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"49\" y=\"118\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"67\" y=\"129.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"49\" y=\"154.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">FSK 及 FDG Fund</text><text x=\"49\" y=\"236\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">協議賣方</text></g>",
+              "title": "FSK 及 FDG Fund",
+              "w": 158,
+              "x": 38,
+              "y": 110
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 137,
+              "id": "r",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "股份買方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"r\" data-ddk-bbox=\"444,110,161,137\"><rect x=\"444\" y=\"110\" width=\"161\" height=\"137\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"445\" y=\"111\" width=\"3.5\" height=\"135\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"455\" y=\"118\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"473\" y=\"129.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"455\" y=\"154.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Foxconn (Far East)</text><text x=\"455\" y=\"236\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">股份買方</text></g>",
+              "title": "Foxconn (Far East)",
+              "w": 161,
+              "x": 444,
+              "y": 110
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 74,
+              "id": "p",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "持有 285,730,141 股",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"p\" data-ddk-bbox=\"727,78,290,74\"><rect x=\"727\" y=\"78\" width=\"290\" height=\"74\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"728\" y=\"79\" width=\"3.5\" height=\"72\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"738\" y=\"86\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"765\" y=\"97.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"738\" y=\"122.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">交割後持股 40.46%</text><text x=\"738\" y=\"141\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">持有 285,730,141 股</text></g>",
+              "title": "交割後持股 40.46%",
+              "w": 290,
+              "x": 727,
+              "y": 78
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 78,
+              "id": "q",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "public",
+              "subtitle": "綜合文件預計 12 月 10 日或之前寄發",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"q\" data-ddk-bbox=\"727,204,290,78\"><rect x=\"727\" y=\"204\" width=\"290\" height=\"78\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"728\" y=\"205\" width=\"3.5\" height=\"76\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"738\" y=\"212\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"765\" y=\"223.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"738\" y=\"248.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">股份要約仍附條件</text><text x=\"738\" y=\"271\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">綜合文件預計 12 月 10 日或之前寄發</text></g>",
+              "title": "股份要約仍附條件",
+              "w": 290,
+              "x": 727,
+              "y": 204
+            }
+          ],
+          "gateX": 658,
+          "height": 390,
+          "leftPanel": {
+            "h": 362,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "已交割舊股及現金對價",
+          "outcomeBadge": "股份買賣已交割 · 有條件要約待寄發",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 362,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "餘股要約進度",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "要約另計",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "block_shares",
+              "kind": "shares",
+              "label": "已交割 239,050,141 股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  196,
+                  147
+                ],
+                [
+                  444,
+                  147
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "block_shares_pill",
+                "kind": "tx",
+                "text": "已交割 239,050,141 股",
+                "w": 190,
+                "x": 225,
+                "y": 132
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"block_shares\"><path d=\"M 196.0 147.0 L 437.0 147.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"196.0\" cy=\"147.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"444.0,147.0 435.5,151.4 435.5,142.6\" fill=\"#1c3d6e\" /><rect x=\"223\" y=\"130\" width=\"194\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"132\" width=\"190\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"320\" y=\"150.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">已交割 239,050,141 股</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "block_cash",
+              "kind": "cash",
+              "label": "現金對價 1.524 億港元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  444,
+                  214
+                ],
+                [
+                  196,
+                  214
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "block_cash_pill",
+                "kind": "tx",
+                "text": "現金對價 1.524 億港元",
+                "w": 190,
+                "x": 225,
+                "y": 199
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"block_cash\"><path d=\"M 444.0 214.0 L 203.0 214.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"444.0\" cy=\"214.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"196.0,214.0 204.5,209.6 204.5,218.4\" fill=\"#0d654d\" /><rect x=\"223\" y=\"197\" width=\"194\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"199\" width=\"190\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"320\" y=\"217.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">現金對價 1.524 億港元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
       "events": [
         {
           "date": "2026-07-27",
@@ -68145,6 +68688,20 @@
           "label": "越南反壟斷已獲批准 · 待其餘交割條件",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "detail": "現金對價152,370,559港元；交割後 Foxconn 持285,730,141股（約40.46%）。",
+          "evidence": {
+            "documentId": "YS-20261203-01037-2026120301470",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "control_completion",
+          "label": "交割239,050,141股（約33.85%）",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
       "headlineKey": "control_cash",
@@ -68165,7 +68722,7 @@
           "side": "要约方财务顾问、要约代理及资金充足确认"
         }
       ],
-      "mechanism": "SPA 交割方触发强制有条件股份及期权要约；拟保留上市",
+      "mechanism": "12月3日，Foxconn (Far East) 以約1.52億港元現金對價收購約2.39億股，交割後持股40.46%。強制股份要約須獲足夠接納，使要約方及一致行動人士合計投票權超過50%；購股權要約以股份要約成為無條件為前提。",
       "name": "云智汇科技",
       "parties": {
         "卖方": "FSK及FDG Fund",
@@ -68226,21 +68783,21 @@
           "timeZone": "Asia/Hong_Kong"
         },
         {
-          "date": "2026-12-03",
-          "detail": "交割後才觸發余股及購股權要約。",
+          "date": "2026-12-10",
+          "detail": "股份要約仍附條件；購股權要約以股份要約成為無條件為前提。",
           "evidence": {
-            "documentId": "YS-20261127-01037-vietnam-clearance",
+            "documentId": "YS-20261203-01037-2026120301470",
             "pages": [
               2
             ]
           },
-          "kind": "completion",
-          "label": "預期交割（餘下條件達成後）",
+          "kind": "dispatch",
+          "label": "綜合文件預計於12月10日或之前寄發",
           "state": "expected",
           "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "progressDate": "2026-11-27",
+      "progressDate": "2026-12-03",
       "rules": [
         {
           "application": "SPA交割方触发；如发起股份要约仍须一致行动集团超过50%表决权",
@@ -68281,15 +68838,23 @@
         }
       ],
       "stage": {
-        "date": "2026-11-27",
-        "eventKind": "supplement",
-        "label": "越南反壟斷已獲批准 · 待其餘交割條件",
+        "date": "2026-12-03",
+        "eventKind": "control_completion",
+        "label": "股份買賣已交割 · 有條件要約待寄發",
         "status": "active"
       },
       "terms": [
         {
+          "additionalEvidence": [
+            {
+              "documentId": "YS-20261203-01037-2026120301470",
+              "pages": [
+                2
+              ]
+            }
+          ],
           "approximate": false,
-          "basis": "两卖方股份现金总额，未交割，不含余股或期权要约",
+          "basis": "公告所列本次股份買賣的現金對價，不含餘股及購股權要約。",
           "currency": "HKD",
           "evidence": {
             "documentId": "YS-20260727-98e48e98a0dc",
@@ -68299,14 +68864,22 @@
             ]
           },
           "key": "control_cash",
-          "label": "控股股权协议对价",
+          "label": "已交割股份現金對價",
           "precision": 2,
           "unit": "money",
           "value": 152370559
         },
         {
+          "additionalEvidence": [
+            {
+              "documentId": "YS-20261203-01037-2026120301470",
+              "pages": [
+                2
+              ]
+            }
+          ],
           "approximate": false,
-          "basis": "这是原有一致行动方股份以外的新增协议股数",
+          "basis": "從協議賣方收購的既有股份。",
           "currency": null,
           "evidence": {
             "documentId": "YS-20260727-98e48e98a0dc",
@@ -68316,14 +68889,22 @@
             ]
           },
           "key": "block_shares",
-          "label": "控股协议拟买股数",
+          "label": "實際交割股份",
           "precision": 0,
           "unit": "shares",
           "value": 239050141
         },
         {
+          "additionalEvidence": [
+            {
+              "documentId": "YS-20261203-01037-2026120301470",
+              "pages": [
+                2
+              ]
+            }
+          ],
           "approximate": true,
-          "basis": "公告口径约数，是本次协议股数占已发行股份比率，不是合计40.46%",
+          "basis": "以公告日期已發行股份為分母。",
           "currency": null,
           "evidence": {
             "documentId": "YS-20260727-98e48e98a0dc",
@@ -68333,7 +68914,7 @@
             ]
           },
           "key": "block_pct",
-          "label": "控股协议所涉股本比例",
+          "label": "交割股份佔已發行股份",
           "precision": 2,
           "unit": "percent",
           "value": 33.85
@@ -68437,6 +69018,38 @@
           "precision": 2,
           "unit": "money",
           "value": 272337631.88
+        },
+        {
+          "approximate": false,
+          "basis": "包含原持股，於要約接納前。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-01037-2026120301470",
+            "pages": [
+              2
+            ]
+          },
+          "key": "post_control_shares",
+          "label": "要約方交割後持有股數",
+          "precision": 0,
+          "unit": "shares",
+          "value": 285730141
+        },
+        {
+          "approximate": true,
+          "basis": "以公告日期已發行股份為分母。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261203-01037-2026120301470",
+            "pages": [
+              2
+            ]
+          },
+          "key": "post_control_pct",
+          "label": "要約方交割後持股",
+          "precision": 2,
+          "unit": "percent",
+          "value": 40.46
         }
       ]
     },
@@ -144726,12 +145339,33 @@
       "title": "华能国际：关连交易通函、独立财务意见及股东大会通知",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302453.pdf"
     },
+    "YS-20261203-01037-2026120301470": {
+      "caseId": "HK-01037-20260727-foxconn-control",
+      "date": "2026-12-03",
+      "id": "YS-20261203-01037-2026120301470",
+      "title": "雲智匯科技：股份買賣交割及強制有條件要約",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301470.pdf"
+    },
     "YS-20261203-01122-2026120302209": {
       "caseId": "HK-01122-20261016-qingling-moulds",
       "date": "2026-12-03",
       "id": "YS-20261203-01122-2026120302209",
       "title": "庆铃模具减资通函及股东大会通知（封面日期 12 月 4 日）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302209.pdf"
+    },
+    "YS-20261203-01705-2026120202265": {
+      "caseId": "HK-01705-20261029-time-innovation",
+      "date": "2026-12-03",
+      "id": "YS-20261203-01705-2026120202265",
+      "title": "賓仕國際：寄發綜合文件及無條件要約時間表",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202265.pdf"
+    },
+    "YS-20261203-01705-quam-signed": {
+      "caseId": "HK-01705-20261029-time-innovation",
+      "date": "2026-12-03",
+      "id": "YS-20261203-01705-quam-signed",
+      "title": "賓仕國際：Quam Capital 獨立財務意見",
+      "url": "https://www.sfc.hk/sfc/services/dod/DIDoc?DocRef=0d67c56f9db647b2984ce03b2a6bf8ba"
     },
     "YS-20261203-02205-value-added-services": {
       "caseId": "HK-02205-20261102-value-added-services",
