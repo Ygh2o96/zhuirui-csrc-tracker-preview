@@ -51781,6 +51781,151 @@
         ],
         "issuer": "愛芯元智半導體股份有限公司 - H股",
         "issuerId": "listed:00600",
+        "issuerInternationalPlacements": [
+          {
+            "amountHkd": "116967960.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "WILL semiconductor Limited（OmniVision HK）",
+            "dualTrancheEvidence": {
+              "cornerstoneAllocationId": "offering:00600:2026-01-30:cornerstone:1",
+              "cornerstoneShares": 9678300,
+              "cornerstoneSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
+              "ordinaryShares": 4147800,
+              "ordinarySource": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+            },
+            "id": "placing:00600:2026-01-30:omnivision",
+            "shares": 4147800,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+          },
+          {
+            "amountHkd": "194946600.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "Xin Ma Apparel International Limited",
+            "dualTrancheEvidence": {
+              "cornerstoneAllocationId": "offering:00600:2026-01-30:cornerstone:2",
+              "cornerstoneShares": 9678300,
+              "cornerstoneSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
+              "ordinaryShares": 6913000,
+              "ordinarySource": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+            },
+            "id": "placing:00600:2026-01-30:xin-ma",
+            "shares": 6913000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+          },
+          {
+            "amountHkd": "31189200.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "Desay SV Automotive Singapore Pte. Ltd.",
+            "dualTrancheEvidence": {
+              "cornerstoneAllocationId": "offering:00600:2026-01-30:cornerstone:5",
+              "cornerstoneShares": 2765200,
+              "cornerstoneSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
+              "ordinaryShares": 1106000,
+              "ordinarySource": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+            },
+            "id": "placing:00600:2026-01-30:desay",
+            "shares": 1106000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+          },
+          {
+            "amountHkd": "15594600.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "Alphahill Capital Limited",
+            "dualTrancheEvidence": {
+              "cornerstoneAllocationId": "offering:00600:2026-01-30:cornerstone:9",
+              "cornerstoneShares": 1382600,
+              "cornerstoneSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
+              "ordinaryShares": 553000,
+              "ordinarySource": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+            },
+            "id": "placing:00600:2026-01-30:alphahill",
+            "shares": 553000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+          },
+          {
+            "amountHkd": "15594600.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "Jupiter Global Master Fund Ltd.",
+            "dualTrancheEvidence": {
+              "cornerstoneAllocationId": "offering:00600:2026-01-30:cornerstone:11",
+              "cornerstoneShares": 1382600,
+              "cornerstoneSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
+              "ordinaryShares": 553000,
+              "ordinarySource": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+            },
+            "id": "placing:00600:2026-01-30:jupiter",
+            "shares": 553000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+          },
+          {
+            "amountHkd": "15594600.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "GRANITE ASIA IX VCC (for the account of and on behalf of GX ACCESS)",
+            "dualTrancheEvidence": {
+              "cornerstoneAllocationId": "offering:00600:2026-01-30:cornerstone:12",
+              "cornerstoneShares": 1382600,
+              "cornerstoneSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
+              "ordinaryShares": 553000,
+              "ordinarySource": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+            },
+            "id": "placing:00600:2026-01-30:granite-gx",
+            "shares": 553000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+          },
+          {
+            "amountHkd": "15594600.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "Longhorn（经中金 CICC FT 掉期）",
+            "dualTrancheEvidence": {
+              "cornerstoneAllocationId": "offering:00600:2026-01-30:cornerstone:13",
+              "cornerstoneShares": 1382600,
+              "cornerstoneSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
+              "ordinaryShares": 553000,
+              "ordinarySource": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+            },
+            "id": "placing:00600:2026-01-30:longhorn-cicc",
+            "shares": 553000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+          },
+          {
+            "amountHkd": "18908100.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "NonaVerse (Hong Kong) Limited",
+            "dualTrancheEvidence": {
+              "cornerstoneAllocationId": "offering:00600:2026-01-30:cornerstone:14",
+              "cornerstoneShares": 1382600,
+              "cornerstoneSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
+              "ordinaryShares": 670500,
+              "ordinarySource": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+            },
+            "id": "placing:00600:2026-01-30:nonaverse",
+            "shares": 670500,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+          },
+          {
+            "amountHkd": "7783200.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosedAssociateOf": "offering:00600:2026-01-30:cornerstone:15",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "青岛观澜（经广发全球资本掉期）",
+            "id": "placing:00600:2026-01-30:guanlan-gfgc",
+            "relationshipNotes": "普通国配的法律持有人为广发全球资本；同一经济客户的基石获配由国泰君安投资（香港）持有。",
+            "shares": 276000,
+            "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8",
+            "sources": [
+              "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8",
+              "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=9"
+            ]
+          }
+        ],
         "listingDate": "2026-02-10",
         "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=15",
         "lockupEndDate": "2026-08-10",
