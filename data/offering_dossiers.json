@@ -49666,6 +49666,17 @@
       {
         "allocations": [
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "194933270.00",
+                "basis": "separate_international_placing",
+                "displayName": "HHLRA",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 9703000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "194933270.00",
             "id": "offering:09981:2026-02-05:cornerstone:1",
             "label": "HHLR Advisors, Ltd.",
@@ -49690,10 +49701,22 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7"
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "62339270.00",
+                "basis": "separate_international_placing",
+                "displayName": "Shanghai Greenwoods and Huatai Capital (Greenwoods OTC Swaps)",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 3103000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "140348740.00",
             "id": "offering:09981:2026-02-05:cornerstone:2",
             "label": "Shanghai Greenwoods and HTCI (Greenwoods OTC Swaps)",
@@ -49713,10 +49736,22 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7"
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "23388778.00",
+                "basis": "separate_international_placing",
+                "displayName": "Jump Trading",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 1164200,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "23388778.00",
             "id": "offering:09981:2026-02-05:cornerstone:3",
             "label": "Jump Trading Pacific Pte. Ltd.",
@@ -49736,10 +49771,22 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7"
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "22231594.00",
+                "basis": "separate_international_placing",
+                "displayName": "Huizhou Huilian",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 1106600,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "200112472.00",
             "id": "offering:09981:2026-02-05:cornerstone:4",
             "label": "Huizhou Huilian Investment Partnership (Limited Partnership)",
@@ -49769,10 +49816,22 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7"
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "18683700.00",
+                "basis": "separate_international_placing",
+                "displayName": "JCC and Guotai Junan Investments (JCC OTC Swaps)",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 930000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "23388778.00",
             "id": "offering:09981:2026-02-05:cornerstone:5",
             "label": "JCC and Guotai Junan Investments (Hong Kong) Limited (JCC OTC Swaps)",
@@ -49792,10 +49851,22 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7"
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "48015100.00",
+                "basis": "separate_international_placing",
+                "displayName": "Shen Zhen New World",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 2390000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "59996776.00",
             "id": "offering:09981:2026-02-05:cornerstone:6",
             "label": "Shen Zhen New World Investment (H.K) Limited",
@@ -49820,10 +49891,22 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7"
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "27442940.00",
+                "basis": "separate_international_placing",
+                "displayName": "BEST CHEER",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 1366000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "33996298.00",
             "id": "offering:09981:2026-02-05:cornerstone:7",
             "label": "BEST CHEER DEVELOPMENT LIMITED",
@@ -49843,10 +49926,22 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7"
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "6243972.00",
+                "basis": "separate_international_placing",
+                "displayName": "RIME",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 310800,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "7999838.00",
             "id": "offering:09981:2026-02-05:cornerstone:8",
             "label": "RIME Capital Limited",
@@ -49876,7 +49971,8 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7"
             ]
           },
           {
@@ -49941,6 +50037,17 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "15593858.00",
+                "basis": "separate_international_placing",
+                "displayName": "Guohui HK",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 776200,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "39046924.00",
             "id": "offering:09981:2026-02-05:cornerstone:11",
             "label": "Guohui (HK) Holdings Co., Limited",
@@ -49960,10 +50067,22 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8"
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "24911600.00",
+                "basis": "separate_international_placing",
+                "displayName": "Pu Xin and Guotai Junan Investments (Pu Xin GTHT OTC Swaps)",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 1240000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "38998708.00",
             "id": "offering:09981:2026-02-05:cornerstone:12",
             "label": "Pu Xin and Guotai Junan Investments (Hong Kong) Limited (Pu Xin OTC Swaps)",
@@ -49983,7 +50102,8 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8"
             ]
           },
           {
@@ -50010,6 +50130,17 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "31139500.00",
+                "basis": "separate_international_placing",
+                "displayName": "EIP",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 1550000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "38986654.00",
             "id": "offering:09981:2026-02-05:cornerstone:14",
             "label": "Enhanced Investment Products Limited",
@@ -50029,10 +50160,22 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8"
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "12455800.00",
+                "basis": "separate_international_placing",
+                "displayName": "Factorial",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 620000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "15593858.00",
             "id": "offering:09981:2026-02-05:cornerstone:15",
             "label": "Factorial Master Fund",
@@ -50052,10 +50195,22 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8"
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "31139500.00",
+                "basis": "separate_international_placing",
+                "displayName": "Qianhai Starlight",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 1550000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8",
+                "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+              }
+            ],
             "amountHkd": "46781574.00",
             "id": "offering:09981:2026-02-05:cornerstone:16",
             "label": "Qianhai Starlight Capital SPC",
@@ -50075,7 +50230,8 @@
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8"
             ]
           }
         ],
@@ -50235,6 +50391,38 @@
         ],
         "issuer": "深圳市沃爾核材股份有限公司 - H股",
         "issuerId": "listed:09981",
+        "issuerInternationalPlacements": [
+          {
+            "amountHkd": "15593858.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "Greenwoods Asset Management Hong Kong Limited",
+            "id": "placing:09981:2026-02-05:art18-3",
+            "legalName": "Greenwoods Asset Management Hong Kong Limited",
+            "relationship": "cornerstone_close_associate",
+            "shares": 776200,
+            "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+            "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+          },
+          {
+            "amountHkd": "27017032.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "paragraph_18_additional_placing",
+            "displayName": "Doo Financial HK Limited",
+            "id": "placing:09981:2026-02-05:art18-10",
+            "legalName": "Doo Financial HK Limited",
+            "relationship": "cornerstone_close_associate",
+            "shares": 1344800,
+            "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+            "supportingSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+          }
+        ],
+        "issuerPlacementEvidence": [
+          {
+            "note": "第7至8頁的第4.15章另配表只列國際配售，不含同名基石認購。深圳新世界按第10.04條另列的5,376,400股，等於其基石2,986,400股與另配2,390,000股合計。",
+            "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9"
+          }
+        ],
         "listingDate": "2026-02-13",
         "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=9",
         "lockupEndDate": "2026-08-13",
@@ -50246,7 +50434,9 @@
         "roundId": "offering:09981:2026-02-05",
         "sources": [
           "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=5",
-          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6"
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=6",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=7",
+          "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf#page=8"
         ],
         "status": "known",
         "unit": "share"
