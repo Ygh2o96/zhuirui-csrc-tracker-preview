@@ -50204,12 +50204,259 @@
         "华侨城（亚洲）",
         "OCT Asia",
         "Changshu Industry",
-        "常熟实业"
+        "常熟实业",
+        "Changshu Meili Industrial Park Investment Development Co., Ltd.",
+        "常熟梅李镇",
+        "梅李镇人民政府"
       ],
       "category": "vsd",
       "code": "03366",
       "comparables": {},
       "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "Regal China Enterprises Limited",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "Changshu Meili Industrial Park Investment Development Co., Ltd.",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "已确定中标人 · 待签交易协议",
+          "title": "挂牌结果及后续手续"
+        },
+        "annotations": [
+          {
+            "body": "预计自12月3日起三个工作日内签署；转让登记预计在第四季度前后办理。",
+            "tag": "①",
+            "title": "签约安排"
+          },
+          {
+            "body": "挂牌底价人民币2.1189亿元；标的持有物业的估值人民币9,280万元，单独列示。",
+            "tag": "②",
+            "title": "底价与估值"
+          }
+        ],
+        "archetype": "disposal",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "Regal China Enterprises Limited",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "Changshu Meili Industrial Park Investment Development Co., Ltd.",
+              "role": "buyer"
+            }
+          ],
+          "title": "常熟实业100%股权挂牌"
+        },
+        "caseArchetypeLabel": "非常重大出售 · 公开挂牌",
+        "caseModalityShortLabel": "现金",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-03366-2026120301767",
+            "label": "挂牌结果 · 买家、对价及主管审批",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          {
+            "documentId": "YS-20261016-4557173afdca",
+            "label": "通函 · 底价及第一太平戴维斯估值",
+            "pages": [
+              9,
+              10,
+              53,
+              54,
+              55
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "Regal China",
+            "headline": "常熟实业100%股权",
+            "id": "sale",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "常熟梅李产业园投资"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "常熟梅李产业园投资",
+            "headline": "中标对价人民币2.1239亿元",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "Regal China"
+          }
+        ],
+        "modality": "cash",
+        "status": "approved",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "出售上市集团所持股权",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"36,126,163,127\"><rect x=\"36\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"47\" y=\"134\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"65\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"47\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Regal China</text><text x=\"47\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">出售上市集团所持股权</text></g>",
+              "title": "Regal China",
+              "w": 163,
+              "x": 36,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "梅李镇人民政府间接全资",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"444,126,163,127\"><rect x=\"444\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"445\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"455\" y=\"134\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"473\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"455\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">常熟梅李产业园投资</text><text x=\"455\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">梅李镇人民政府间接全资</text></g>",
+              "title": "常熟梅李产业园投资",
+              "w": 163,
+              "x": 444,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "res",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "较挂牌底价高50万元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"res\" data-ddk-bbox=\"729,78,288,75\"><rect x=\"729\" y=\"78\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"79\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"86\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"97.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"122.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">中标价人民币2.1239亿元</text><text x=\"740\" y=\"142\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">较挂牌底价高50万元</text></g>",
+              "title": "中标价人民币2.1239亿元",
+              "w": 288,
+              "x": 729,
+              "y": 78
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "next",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "待签协议及办理转让登记",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"next\" data-ddk-bbox=\"729,217,288,75\"><rect x=\"729\" y=\"217\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"218\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"225\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"236.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"261.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">主管审批及股东批准已取得</text><text x=\"740\" y=\"281\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">待签协议及办理转让登记</text></g>",
+              "title": "主管审批及股东批准已取得",
+              "w": 288,
+              "x": 729,
+              "y": 217
+            }
+          ],
+          "gateX": 658,
+          "height": 430,
+          "leftPanel": {
+            "h": 402,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "常熟实业100%股权挂牌",
+          "outcomeBadge": "已确定中标人 · 待签交易协议",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 402,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "中标及后续手续",
+          "status": "approved",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "挂牌结果已确定",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "sale",
+              "kind": "shares",
+              "label": "常熟实业100%股权",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  199,
+                  155
+                ],
+                [
+                  444,
+                  155
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "sale_pill",
+                "kind": "tx",
+                "text": "常熟实业100%股权",
+                "w": 195,
+                "x": 225,
+                "y": 140
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"sale\"><path d=\"M 199.0 155.0 L 437.0 155.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"199.0\" cy=\"155.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"444.0,155.0 435.5,159.4 435.5,150.6\" fill=\"#1c3d6e\" /><rect x=\"223\" y=\"138\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"140\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"158.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">常熟实业100%股权</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "中标对价人民币2.1239亿",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  444,
+                  220
+                ],
+                [
+                  199,
+                  220
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "中标对价人民币2.1239亿",
+                "w": 195,
+                "x": 225,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 444.0 220.0 L 206.0 220.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"444.0\" cy=\"220.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"199.0,220.0 207.5,215.6 207.5,224.4\" fill=\"#0d654d\" /><rect x=\"223\" y=\"203\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"205\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"223.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">中标对价人民币2.1239亿</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
       "events": [
         {
           "date": "2026-09-07",
@@ -50253,7 +50500,7 @@
           "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "headlineKey": "minimum_price",
+      "headlineKey": "final_tender_consideration",
       "id": "HK-03366-20260907-changshu-industry",
       "intervals": {
         "announcementToDispatch": 39,
@@ -50283,9 +50530,10 @@
           }
         }
       ],
-      "mechanism": "拟通过公开挂牌出售华侨城（常熟）实业发展有限公司 100% 股权；确定买家及最终对价以挂牌竞价结果为准。",
-      "name": "华侨城（亚洲）：拟挂牌出售常熟实业",
+      "mechanism": "常熟梅李产业园投资发展公司中标常熟实业100%股权，最终对价人民币2.1239亿元，较挂牌底价高50万元。股东批准及所需主管审批已取得。公告预计自12月3日起三个工作日内签约，约在第四季度办妥股权转让登记。",
+      "name": "华侨城（亚洲）：常熟实业挂牌结果",
       "parties": {
+        "买方": "Changshu Meili Industrial Park Investment Development Co., Ltd.（梅李镇人民政府间接全资持有；公告列为独立第三方）",
         "卖方": "Regal China Enterprises Limited",
         "标的": "华侨城（常熟）实业发展有限公司"
       },
@@ -50302,9 +50550,23 @@
           "label": "披露拟出售方案及挂牌底价下限",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-03366-2026120301767",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "supplement",
+          "label": "确定买家及最终挂牌对价；所需主管审批已取得",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "progressDate": "2026-11-02",
+      "progressDate": "2026-12-03",
       "rules": [
         {
           "application": "非常重大出售，召开股东大会。",
@@ -50320,9 +50582,9 @@
         }
       ],
       "stage": {
-        "date": "2026-11-02",
-        "eventKind": "vote",
-        "label": "股东已批准 · 待挂牌结果",
+        "date": "2026-12-03",
+        "eventKind": "supplement",
+        "label": "已确定中标人 · 待签交易协议",
         "status": "approved"
       },
       "terms": [
@@ -50359,6 +50621,22 @@
           "precision": 2,
           "unit": "money",
           "value": 92800000
+        },
+        {
+          "approximate": false,
+          "basis": "公开挂牌中标价；签约、收款及转让登记尚待证实。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-03366-2026120301767",
+            "pages": [
+              1
+            ]
+          },
+          "key": "final_tender_consideration",
+          "label": "挂牌成交对价",
+          "precision": 2,
+          "unit": "money",
+          "value": 212390000
         }
       ]
     },
@@ -147370,6 +147648,13 @@
       "publishedAt": "2026-12-03T21:54:00+08:00",
       "title": "牧原食品：2026年第三次临时股东会通知",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302395.pdf"
+    },
+    "YS-20261203-03366-2026120301767": {
+      "caseId": "HK-03366-20260907-changshu-industry",
+      "date": "2026-12-03",
+      "id": "YS-20261203-03366-2026120301767",
+      "title": "華僑城（亞洲）：常熟實業公開掛牌結果",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301767.pdf"
     },
     "YS-20261203-06658-2026120302299": {
       "caseId": "HK-06658-20261203-aikaishi-capital-increase",
