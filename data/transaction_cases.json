@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-04",
   "cases": [
     {
       "aliases": [
@@ -63842,6 +63842,21 @@
           "kind": "control_completion",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-04",
+          "detail": "金利丰证券代表 Dax Energy 开放余股现金要约。",
+          "evidence": {
+            "documentId": "YS-20261204-02663-composite-dispatch",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "kind": "dispatch",
+          "label": "综合文件已寄发",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
       "headlineKey": "control_block",
@@ -63887,6 +63902,20 @@
           "role": "OfferAgent",
           "service": "offer_execution",
           "side": "代表要约人提出要约，并提供融资"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261204-02663-composite-document",
+            "pages": [
+              8,
+              30,
+              59
+            ]
+          },
+          "firm": "Asian Capital Limited",
+          "role": "IFA",
+          "service": "independent_offer_advice",
+          "side": "受要约公司独立董事委员会；建议接受要约"
         }
       ],
       "mechanism": "Dax Energy 10月30日完成两笔现股收购：主协议71.32%，两名联名持有人另售1.58%，合计72.90%。余股现金要约另行处理。",
@@ -63939,9 +63968,38 @@
           "label": "申请延至12月7日寄发",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-28",
+          "detail": "香港时间下午 4 时截止接纳，同日晚 7 时前公布结果或修订；以实际公告或延长为准。",
+          "evidence": {
+            "documentId": "YS-20261204-02663-composite-dispatch",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "kind": "offer_close",
+          "label": "预计余股要约截止",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2027-01-07",
+          "detail": "并非已经付款，按实际有效接纳遵守付款时限。",
+          "evidence": {
+            "documentId": "YS-20261204-02663-composite-dispatch",
+            "pages": [
+              3
+            ]
+          },
+          "kind": "supplement",
+          "label": "预计寄发有效接纳款项的最后日期",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "progressDate": "2026-11-25",
+      "progressDate": "2026-12-04",
       "rules": [
         {
           "application": "首次公告可能交易及要约期",
@@ -63980,12 +64038,25 @@
             ]
           },
           "label": "收购守则 2.1"
+        },
+        {
+          "application": "综合文件及接纳表格已寄发；余股要约开放接纳，不等于要约结束。",
+          "classificationStatus": "applied",
+          "code": "TC:8.2",
+          "evidence": {
+            "documentId": "YS-20261204-02663-composite-dispatch",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "label": "收购守则 8.2"
         }
       ],
       "stage": {
-        "date": "2026-11-25",
-        "eventKind": "dispatch_extension",
-        "label": "控股权已交割 · 申请延寄综合文件",
+        "date": "2026-12-04",
+        "eventKind": "dispatch",
+        "label": "综合文件已寄发 · 余股要约开放",
         "status": "active"
       },
       "terms": [
@@ -149413,6 +149484,20 @@
       "id": "YS-2026120302339",
       "title": "零跑汽車：補充披露經銷及泰國採購定價",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302339.pdf"
+    },
+    "YS-20261204-02663-composite-dispatch": {
+      "caseId": "HK-02663-20261020-dax",
+      "date": "2026-12-04",
+      "id": "YS-20261204-02663-composite-dispatch",
+      "title": "应力控股：联合公告寄发综合文件",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400029.pdf"
+    },
+    "YS-20261204-02663-composite-document": {
+      "caseId": "HK-02663-20261020-dax",
+      "date": "2026-12-04",
+      "id": "YS-20261204-02663-composite-document",
+      "title": "应力控股：强制无条件现金要约综合文件",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400001.pdf"
     }
   },
   "issuerLinks": [

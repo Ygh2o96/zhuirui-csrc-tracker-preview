@@ -6969,11 +6969,17 @@
 
   function buildVerifiedDaxOffer(c, docs) {
     const id="HK-02663-20261020-dax", cl="YS-20261104-366816c5caba", delay="YS-20261125-d1b7ab1b9fc0";
-    if(c.id!==id||c.stage?.date!=="2026-11-25"||c.stage?.status!=="active"||!c.events?.some(x=>x.kind==="control_completion"&&x.state==="actual"&&x.date==="2026-10-30"&&x.evidence?.documentId===cl)||
+    const sent="YS-20261204-02663-composite-dispatch", comp="YS-20261204-02663-composite-document", didSend=c.stage?.date==="2026-12-04";
+    if(didSend&&(c.stage.eventKind!=="dispatch"||docs?.[sent]?.caseId!==id||docs[sent].url!=="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400029.pdf"||
+      docs?.[comp]?.caseId!==id||docs[comp].url!=="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400001.pdf"||
+      !c.events?.some(e=>e.kind==="dispatch"&&e.state==="actual"&&e.date==="2026-12-04"&&e.evidence?.documentId===sent)||
+      !c.processEvents?.some(e=>e.kind==="offer_close"&&e.state==="scheduled_at_filing"&&e.date==="2026-12-28"&&e.evidence?.documentId===sent)||
+      [...(c.events??[]),...(c.processEvents??[])].some(e=>e.state==="actual"&&["offer_close","final_closing","close_of_offer","termination"].includes(e.kind))))return null;
+    if(c.id!==id||(!didSend&&c.stage?.date!=="2026-11-25")||c.stage?.status!=="active"||!c.events?.some(x=>x.kind==="control_completion"&&x.state==="actual"&&x.date==="2026-10-30"&&x.evidence?.documentId===cl)||
       !c.processEvents?.some(x=>x.kind==="dispatch_extension"&&x.date==="2026-11-25"&&x.evidence?.documentId===delay)||docs?.[cl]?.caseId!==id||docs?.[delay]?.caseId!==id)return null;
     const t=(k,v)=>c.terms?.some(o=>o.key===k&&o.value===v&&o.evidence?.documentId===cl);
     if(!t("completed_block_shares",406010000)||!t("completed_block_pct",72.9)||!t("control_block",218717587)||!t("offer_residual_shares",150920000)||!t("offer_cash_cap",81300604)||!t("offer_price",0.5387))return null;
-    const name="应力控股",buyer="Dax Energy",sellers="控股权卖方",holders="余股股东",badge="控股权已交割 · 综合文件尚未寄发";
+    const name="应力控股",buyer="Dax Energy",sellers="控股权卖方",holders="余股股东",badge=didSend?"综合文件已寄发 · 余股要约开放":"控股权已交割 · 综合文件尚未寄发";
     const box=(id,panel,x,y,w,h,role,title,subtitle)=>({id,panel,x,y,w,h,role,title,subtitle});
     const topology=finalizeLayout(createDiagramCanvas({width:MASTER_W,height:365,status:"active",leftTitle:"10 月 30 日 · 控股权已交割",rightTitle:"余股现金要约",transitionLabel:"触发要约",outcomeBadge:badge}),[
       box("L_s","left",43,103,152,151,"seller",sellers,"两笔股权转让"),
@@ -6991,8 +6997,8 @@
         {id:"cash",kind:"cash",direction:"rtl",fromLabel:buyer,toLabel:sellers,headline:"218,717,587 港元",proposedOrTerminated:false},
         {id:"offer",kind:"cash",direction:"ltr",fromLabel:buyer,toLabel:holders,headline:"每股 0.5387 港元 · 以实际接纳为准",proposedOrTerminated:true}],
       annotations:[{tag:"①",title:"已完成的收购",body:"主协议 397,190,000 股与联名卖方另外 8,820,000 股于 10 月 30 日交割，合计约 72.90%。"},
-        {tag:"②",title:"余股及文件",body:"余下 150,920,000 股，如全部接纳最高支付 81,300,604 港元。11 月 25 日申请将综合文件寄发期限延至最迟 12 月 7 日；执行人员表示倾向同意。"}],
-      evidenceLinks:[{documentId:cl,pages:[2,3,10],label:"联合公告：交割及余股要约"},{documentId:delay,pages:[2],label:"公告：申请延寄"}],compactSummary:"应力控股 · 72.90% 已交割 · 余股按接纳",topology};
+        {tag:"②",title:"余股及文件",body:didSend?"余股要约已开放，预计 12 月 28 日下午 4 时截止；最高 81,300,604 港元为全数接纳上限，并非已付。":"余下 150,920,000 股，如全部接纳最高支付 81,300,604 港元。11 月 25 日申请将综合文件寄发期限延至最迟 12 月 7 日；执行人员表示倾向同意。"}],
+      evidenceLinks:[{documentId:cl,pages:[2,3,10],label:"联合公告：交割及余股要约"},...(didSend?[{documentId:sent,pages:[2,3],label:"联合公告：寄发及接纳时间"},{documentId:comp,pages:[15,16,59],label:"综合文件：余股条款与独立意见"}]:[{documentId:delay,pages:[2],label:"公告：申请延寄"}])],compactSummary:"应力控股 · 72.90% 已交割 · 余股按接纳",topology};
   }
 
   function buildVerifiedWingFungOrLotus(c,docs){
