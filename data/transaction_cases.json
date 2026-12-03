@@ -129694,6 +129694,915 @@
           "value": 85000000
         }
       ]
+    },
+    {
+      "aliases": [
+        "德祥新云算力",
+        "德祥地產",
+        "ITC Neocloud",
+        "ITC Properties",
+        "盈立證券"
+      ],
+      "category": "placing",
+      "code": "00199",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "issuer",
+              "name": "德祥新雲算力",
+              "role": "listed"
+            },
+            {
+              "id": "placees",
+              "name": "獨立承配人",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "配售已完成 · 實際發行3,101.3萬股",
+          "title": "最終配發與募資"
+        },
+        "annotations": [
+          {
+            "body": "盈立證券獲委任，佣金按實際配售總額1%計。",
+            "tag": "①",
+            "title": "配售代理"
+          }
+        ],
+        "archetype": "topup_placing",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "issuer",
+              "name": "德祥新雲算力",
+              "role": "listed"
+            },
+            {
+              "id": "placees",
+              "name": "獨立承配人",
+              "role": "buyer"
+            }
+          ],
+          "title": "配售條款"
+        },
+        "caseArchetypeLabel": "一般授權配售",
+        "caseModalityShortLabel": "港元",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261101-00199-placing",
+            "label": "原件：配售協議條款",
+            "pages": [
+              1,
+              2,
+              3,
+              15
+            ]
+          },
+          {
+            "documentId": "YS-20261125-00199-complete",
+            "label": "原件：完成及股本",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          {
+            "documentId": "YS-20261125-00199-nextday",
+            "label": "原件：新股發行",
+            "pages": [
+              1
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "德祥新雲算力",
+            "headline": "實配3,101.3萬股 · 每股0.65港元",
+            "id": "shares",
+            "kind": "shares",
+            "toLabel": "獨立承配人"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "獨立承配人",
+            "headline": "按實配計算總額2,015.845萬港元",
+            "id": "cash",
+            "kind": "cash",
+            "toLabel": "德祥新雲算力"
+          }
+        ],
+        "modality": "cash",
+        "status": "closed",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 146,
+              "id": "issuer",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "發行人 · 00199",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"issuer\" data-ddk-bbox=\"43,100,149,146\"><rect x=\"43\" y=\"100\" width=\"149\" height=\"146\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"46.5\" y=\"103.5\" width=\"142\" height=\"139\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"54\" y=\"108\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"81\" y=\"119.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"54\" y=\"144.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">德祥新雲算力</text><text x=\"54\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">發行人 · 00199</text></g>",
+              "title": "德祥新雲算力",
+              "w": 149,
+              "x": 43,
+              "y": 100
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 146,
+              "id": "placees",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "不少於六名",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"placees\" data-ddk-bbox=\"448,100,157,146\"><rect x=\"448\" y=\"100\" width=\"157\" height=\"146\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"449\" y=\"101\" width=\"3.5\" height=\"144\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"459\" y=\"108\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"477\" y=\"119.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"459\" y=\"144.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">獨立承配人</text><text x=\"459\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">不少於六名</text></g>",
+              "title": "獨立承配人",
+              "w": 157,
+              "x": 448,
+              "y": 100
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 72,
+              "id": "plan",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "配售總額上限約5,000萬港元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"plan\" data-ddk-bbox=\"726,76,300,72\"><rect x=\"726\" y=\"76\" width=\"300\" height=\"72\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"727\" y=\"77\" width=\"3.5\" height=\"70\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"737\" y=\"84\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"764\" y=\"95.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"737\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">原擬最多7,692.3萬股</text><text x=\"737\" y=\"137\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">配售總額上限約5,000萬港元</text></g>",
+              "title": "原擬最多7,692.3萬股",
+              "w": 300,
+              "x": 726,
+              "y": 76
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 72,
+              "id": "actual",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "public",
+              "subtitle": "佔擴大股本約2.77%",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"actual\" data-ddk-bbox=\"726,171,300,72\"><rect x=\"726\" y=\"171\" width=\"300\" height=\"72\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"727\" y=\"172\" width=\"3.5\" height=\"70\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"737\" y=\"179\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"764\" y=\"190.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"737\" y=\"211.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">最終發行3,101.3萬股</text><text x=\"737\" y=\"232\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">佔擴大股本約2.77%</text></g>",
+              "title": "最終發行3,101.3萬股",
+              "w": 300,
+              "x": 726,
+              "y": 171
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 72,
+              "id": "net",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "public",
+              "subtitle": "擬全數用作一般營運資金",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"net\" data-ddk-bbox=\"726,266,300,72\"><rect x=\"726\" y=\"266\" width=\"300\" height=\"72\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"727\" y=\"267\" width=\"3.5\" height=\"70\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"737\" y=\"274\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"764\" y=\"285.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"737\" y=\"306.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">所得款淨額約1,957萬港元</text><text x=\"737\" y=\"327\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">擬全數用作一般營運資金</text></g>",
+              "title": "所得款淨額約1,957萬港元",
+              "w": 300,
+              "x": 726,
+              "y": 266
+            }
+          ],
+          "gateX": 658,
+          "height": 422,
+          "leftPanel": {
+            "h": 394,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "一般授權配售",
+          "outcomeBadge": "配售已完成 · 實際發行3,101.3萬股",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 394,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "原計劃與最終配發",
+          "status": "closed",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "11月25日完成",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "shares",
+              "kind": "shares",
+              "label": "實際發行3,101.3萬股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  192,
+                  138
+                ],
+                [
+                  448,
+                  138
+                ]
+              ],
+              "pillRect": {
+                "h": 34,
+                "id": "shares_pill",
+                "kind": "tx",
+                "text": "實際發行3,101.3萬股",
+                "w": 207,
+                "x": 218,
+                "y": 121
+              },
+              "step": "①",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"shares\"><path d=\"M 192.0 138.0 L 441.0 138.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"192.0\" cy=\"138.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"448.0,138.0 439.5,142.4 439.5,133.6\" fill=\"#1c3d6e\" /><rect x=\"216\" y=\"119\" width=\"211\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"218\" y=\"121\" width=\"207\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><circle cx=\"231\" cy=\"138\" r=\"7.5\" fill=\"#1c3d6e\" /><text x=\"231\" y=\"141.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"243\" y=\"141.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1c3d6e\">實際發行3,101.3萬股</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "配售總額2,015.8萬港元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  448,
+                  208
+                ],
+                [
+                  192,
+                  208
+                ]
+              ],
+              "pillRect": {
+                "h": 34,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "配售總額2,015.8萬港元",
+                "w": 207,
+                "x": 218,
+                "y": 191
+              },
+              "step": "②",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 448.0 208.0 L 199.0 208.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"448.0\" cy=\"208.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"192.0,208.0 200.5,203.6 200.5,212.4\" fill=\"#0d654d\" /><rect x=\"216\" y=\"189\" width=\"211\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"218\" y=\"191\" width=\"207\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><circle cx=\"231\" cy=\"208\" r=\"7.5\" fill=\"#0d654d\" /><text x=\"231\" y=\"211.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">2</text><text x=\"243\" y=\"211.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#0d654d\">配售總額2,015.8萬港元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-11-01",
+          "detail": "2026年10月30日交易時段後簽約。",
+          "evidence": {
+            "documentId": "YS-20261101-00199-placing",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公告披露一般授權配售",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-25",
+          "evidence": {
+            "documentId": "YS-20261125-00199-complete",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "completion",
+          "label": "配售已完成 · 實際發行3,101.3萬股",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "consideration",
+      "id": "HK-00199-20261101-itc-neocloud-placing",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261101-00199-placing",
+            "pages": [
+              3,
+              15
+            ]
+          },
+          "firm": "uSmart Securities Limited",
+          "firmZh": "盈立證券有限公司",
+          "role": "PlacingAgent",
+          "service": "placing_bookrunning",
+          "side": "發行人"
+        }
+      ],
+      "mechanism": "原擬最多配售7,692.3萬股，11月25日實際按每股0.65港元配售3,101.3萬股，佔擴大股本約2.77%；所得款淨額約1,957萬港元。",
+      "name": "德祥新雲算力：一般授權配售新股",
+      "parties": {
+        "承配人": "不少於六名獨立承配人",
+        "發行人": "德祥新雲算力集團有限公司（00199）",
+        "配售代理": "uSmart Securities Limited（盈立證券有限公司）"
+      },
+      "processEvents": [],
+      "progressDate": "2026-11-25",
+      "rules": [
+        {
+          "application": "一般授權配發的新股已在翌日披露報表列示。",
+          "classificationStatus": "applied",
+          "code": "HKEX:13.25A",
+          "evidence": {
+            "documentId": "YS-20261125-00199-nextday",
+            "pages": [
+              1
+            ]
+          },
+          "label": "上市規則第13.25A條"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-25",
+        "eventKind": "completion",
+        "label": "配售已完成 · 實際發行3,101.3萬股",
+        "status": "closed"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "實際發行股數乘每股配售價。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261125-00199-nextday",
+            "pages": [
+              1
+            ]
+          },
+          "key": "consideration",
+          "label": "實際配售總額",
+          "precision": 2,
+          "unit": "money",
+          "value": 20158450
+        },
+        {
+          "approximate": false,
+          "basis": "已發行新普通股。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261125-00199-nextday",
+            "pages": [
+              1
+            ]
+          },
+          "key": "shares_issued",
+          "label": "實際發行股數",
+          "precision": 2,
+          "unit": "shares",
+          "value": 31013000
+        },
+        {
+          "approximate": false,
+          "basis": "完成公告確認配售價。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261125-00199-complete",
+            "pages": [
+              1
+            ]
+          },
+          "key": "price_per_share",
+          "label": "每股配售價",
+          "precision": 2,
+          "unit": "per_share",
+          "value": 0.65
+        },
+        {
+          "approximate": true,
+          "basis": "完成時已發行1,119,651,092股。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261125-00199-complete",
+            "pages": [
+              2
+            ]
+          },
+          "key": "post_issue_pct",
+          "label": "實配佔擴大股本",
+          "precision": 2,
+          "unit": "percent",
+          "value": 2.77
+        },
+        {
+          "approximate": true,
+          "basis": "公告約數，擬全部用作一般營運資金。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261125-00199-complete",
+            "pages": [
+              2
+            ]
+          },
+          "key": "net_proceeds",
+          "label": "披露所得款淨額",
+          "precision": 2,
+          "unit": "money",
+          "value": 19570000
+        },
+        {
+          "approximate": false,
+          "basis": "按盡力基準，與實配分列。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261101-00199-placing",
+            "pages": [
+              1
+            ]
+          },
+          "key": "planned_shares",
+          "label": "原計劃配售股數上限",
+          "precision": 2,
+          "unit": "shares",
+          "value": 76923076
+        },
+        {
+          "approximate": true,
+          "basis": "原公告約數。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261101-00199-placing",
+            "pages": [
+              2
+            ]
+          },
+          "key": "planned_gross",
+          "label": "原計劃配售總額上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 50000000
+        },
+        {
+          "approximate": false,
+          "basis": "按實際配售所得款總額計。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261101-00199-placing",
+            "pages": [
+              3
+            ]
+          },
+          "key": "placing_commission_pct",
+          "label": "配售佣金率",
+          "precision": 2,
+          "unit": "percent",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "aliases": [
+        "渤海银行",
+        "Bohai Bank",
+        "泰达控股",
+        "TEDA Holding",
+        "盛達街"
+      ],
+      "category": "connected",
+      "code": "09668",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "seller",
+              "name": "渤海銀行",
+              "role": "seller"
+            },
+            {
+              "id": "buyer",
+              "name": "泰達控股",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "已簽買賣合約 · 待付款及交付",
+          "title": "款項與交付安排"
+        },
+        "annotations": [
+          {
+            "body": "泰達控股直接及間接持渤海銀行約20.61%。公告披露獲豁免通函及股東批准。",
+            "tag": "①",
+            "title": "關連交易"
+          },
+          {
+            "body": "交易平台發出國有資產交易憑證後，才將價款轉予賣方。",
+            "tag": "②",
+            "title": "結算"
+          }
+        ],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "seller",
+              "name": "渤海銀行",
+              "role": "seller"
+            },
+            {
+              "id": "buyer",
+              "name": "泰達控股",
+              "role": "buyer"
+            }
+          ],
+          "title": "公開掛牌成交"
+        },
+        "caseArchetypeLabel": "關連物業出售",
+        "caseModalityShortLabel": "現金",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261127-09668-property",
+            "label": "原件：交易、付款及上市規則",
+            "pages": [
+              1,
+              2,
+              8
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "渤海銀行",
+            "headline": "天津物業四個單元",
+            "id": "asset",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "泰達控股"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "泰達控股",
+            "headline": "人民幣2,341萬元，經天津交易集團結算",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "渤海銀行"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 146,
+              "id": "seller",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "賣方 · 09668",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"seller\" data-ddk-bbox=\"43,100,149,146\"><rect x=\"43\" y=\"100\" width=\"149\" height=\"146\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"44\" y=\"101\" width=\"3.5\" height=\"144\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"54\" y=\"108\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"72\" y=\"119.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"54\" y=\"144.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">渤海銀行</text><text x=\"54\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">賣方 · 09668</text></g>",
+              "title": "渤海銀行",
+              "w": 149,
+              "x": 43,
+              "y": 100
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 146,
+              "id": "buyer",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "買方 · 持銀行20.61%",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"buyer\" data-ddk-bbox=\"448,100,157,146\"><rect x=\"448\" y=\"100\" width=\"157\" height=\"146\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"449\" y=\"101\" width=\"3.5\" height=\"144\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"459\" y=\"108\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"477\" y=\"119.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"459\" y=\"144.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">泰達控股</text><text x=\"459\" y=\"235\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">買方 · 持銀行20.61%</text></g>",
+              "title": "泰達控股",
+              "w": 157,
+              "x": 448,
+              "y": 100
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 72,
+              "id": "deposit",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "10月12日向天津交易集團繳付",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"deposit\" data-ddk-bbox=\"726,76,300,72\"><rect x=\"726\" y=\"76\" width=\"300\" height=\"72\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"727\" y=\"77\" width=\"3.5\" height=\"70\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"737\" y=\"84\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"764\" y=\"95.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"737\" y=\"116.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">保證金人民幣700萬元</text><text x=\"737\" y=\"137\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">10月12日向天津交易集團繳付</text></g>",
+              "title": "保證金人民幣700萬元",
+              "w": 300,
+              "x": 726,
+              "y": 76
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 72,
+              "id": "balance",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "public",
+              "subtitle": "簽約次日起五個工作日內匯付",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"balance\" data-ddk-bbox=\"726,171,300,72\"><rect x=\"726\" y=\"171\" width=\"300\" height=\"72\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"727\" y=\"172\" width=\"3.5\" height=\"70\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"737\" y=\"179\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"764\" y=\"190.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"737\" y=\"211.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">餘款人民幣1,641萬元</text><text x=\"737\" y=\"232\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">簽約次日起五個工作日內匯付</text></g>",
+              "title": "餘款人民幣1,641萬元",
+              "w": 300,
+              "x": 726,
+              "y": 171
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 72,
+              "id": "handover",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "public",
+              "subtitle": "依合約各自期限辦理",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"handover\" data-ddk-bbox=\"726,266,300,72\"><rect x=\"726\" y=\"266\" width=\"300\" height=\"72\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"727\" y=\"267\" width=\"3.5\" height=\"70\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"737\" y=\"274\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"764\" y=\"285.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"737\" y=\"306.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">物業交付及權屬變更</text><text x=\"737\" y=\"327\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">依合約各自期限辦理</text></g>",
+              "title": "物業交付及權屬變更",
+              "w": 300,
+              "x": 726,
+              "y": 266
+            }
+          ],
+          "gateX": 658,
+          "height": 421,
+          "leftPanel": {
+            "h": 393,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "天津物業公開掛牌出售",
+          "outcomeBadge": "已簽買賣合約 · 待付款及交付",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 393,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "成交價與交付安排",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "11月27日簽約",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "asset",
+              "kind": "asset",
+              "label": "盛達街四個物業單元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  192,
+                  138
+                ],
+                [
+                  448,
+                  138
+                ]
+              ],
+              "pillRect": {
+                "h": 34,
+                "id": "asset_pill",
+                "kind": "tx",
+                "text": "盛達街四個物業單元",
+                "w": 207,
+                "x": 218,
+                "y": 121
+              },
+              "step": "①",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"asset\"><path d=\"M 192.0 138.0 L 441.0 138.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"192.0\" cy=\"138.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"448.0,138.0 439.5,142.4 439.5,133.6\" fill=\"#8a541a\" /><rect x=\"216\" y=\"119\" width=\"211\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"218\" y=\"121\" width=\"207\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><circle cx=\"231\" cy=\"138\" r=\"7.5\" fill=\"#8a541a\" /><text x=\"231\" y=\"141.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">1</text><text x=\"243\" y=\"141.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#8a541a\">盛達街四個物業單元</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "現金總價人民幣2,341萬元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  448,
+                  208
+                ],
+                [
+                  192,
+                  208
+                ]
+              ],
+              "pillRect": {
+                "h": 34,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "現金總價人民幣2,341萬元",
+                "w": 207,
+                "x": 218,
+                "y": 191
+              },
+              "step": "②",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 448.0 208.0 L 199.0 208.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"448.0\" cy=\"208.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"192.0,208.0 200.5,203.6 200.5,212.4\" fill=\"#0d654d\" /><rect x=\"216\" y=\"189\" width=\"211\" height=\"38\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"218\" y=\"191\" width=\"207\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><circle cx=\"231\" cy=\"208\" r=\"7.5\" fill=\"#0d654d\" /><text x=\"231\" y=\"211.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9\" font-weight=\"700\" fill=\"#ffffff\">2</text><text x=\"243\" y=\"211.8\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.8\" font-weight=\"700\" fill=\"#0d654d\">現金總價人民幣2,341萬元</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-11-27",
+          "evidence": {
+            "documentId": "YS-20261127-09668-property",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公告披露公開掛牌結果及簽約",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "consideration",
+      "id": "HK-09668-20261127-teda-property-disposal",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261127-09668-property",
+            "pages": [
+              2,
+              4,
+              7
+            ]
+          },
+          "firm": "Shenzhen Pengxin Asset Appraisal Land and Real Estate Appraisal Co., Ltd.",
+          "firmZh": "深圳市鵬信資產評估土地房地產估價有限公司",
+          "role": "Valuer",
+          "service": "property_valuation",
+          "side": "標的物業"
+        }
+      ],
+      "mechanism": "渤海銀行經公開掛牌，以人民幣2,341萬元向主要股東泰達控股出售天津盛達街四個物業單元；已簽約，餘款依約匯入天津交易集團結算賬戶。",
+      "name": "渤海銀行：向泰達控股出售天津物業",
+      "parties": {
+        "交易平台": "天津交易集團有限公司",
+        "標的": "天津經濟技術開發區盛達街9號201、202、302及402室，總建築面積2,824.09平方米",
+        "買方": "天津泰達投資控股（集團）有限公司",
+        "賣方": "渤海銀行股份有限公司（09668）"
+      },
+      "processEvents": [],
+      "progressDate": "2026-11-27",
+      "rules": [
+        {
+          "application": "買方直接及間接持渤海銀行約20.61%；最高適用比率超過0.1%且低於5%，須申報及公告，獲豁免通函、獨立財務意見及股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261127-09668-property",
+            "pages": [
+              1,
+              8
+            ]
+          },
+          "label": "上市規則第14A章"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-27",
+        "eventKind": "first_announcement",
+        "label": "已簽買賣合約 · 待付款及交付",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "公開掛牌成交價，包含已繳保證金。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261127-09668-property",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "consideration",
+          "label": "約定現金總對價",
+          "precision": 2,
+          "unit": "money",
+          "value": 23410000
+        },
+        {
+          "approximate": false,
+          "basis": "買方於2026年10月12日向天津交易集團繳付。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261127-09668-property",
+            "pages": [
+              2
+            ]
+          },
+          "key": "deposit",
+          "label": "已繳予交易平台的保證金",
+          "precision": 2,
+          "unit": "money",
+          "value": 7000000
+        },
+        {
+          "approximate": false,
+          "basis": "成交價扣除保證金；由簽約次日起計五個工作日內匯入指定結算賬戶。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261127-09668-property",
+            "pages": [
+              2
+            ]
+          },
+          "key": "cash_balance",
+          "label": "合約餘款",
+          "precision": 2,
+          "unit": "money",
+          "value": 16410000
+        },
+        {
+          "approximate": false,
+          "basis": "估值基準日為2025年11月30日。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261127-09668-property",
+            "pages": [
+              2,
+              7
+            ]
+          },
+          "key": "valuation",
+          "label": "物業市場法估值",
+          "precision": 2,
+          "unit": "money",
+          "value": 23403200
+        },
+        {
+          "approximate": false,
+          "basis": "截至2026年10月30日。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261127-09668-property",
+            "pages": [
+              7
+            ]
+          },
+          "key": "book_value",
+          "label": "物業最新披露賬面淨值",
+          "precision": 2,
+          "unit": "money",
+          "value": 2014400
+        },
+        {
+          "approximate": true,
+          "basis": "按最新披露賬面淨值及稅費計算。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261127-09668-property",
+            "pages": [
+              7
+            ]
+          },
+          "key": "estimated_gain",
+          "label": "估計處置淨收益",
+          "precision": 2,
+          "unit": "money",
+          "value": 21253000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -136990,6 +137899,13 @@
       "title": "一般授權新股配售",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103002729.pdf"
     },
+    "YS-20261101-00199-placing": {
+      "caseId": "HK-00199-20261101-itc-neocloud-placing",
+      "date": "2026-11-01",
+      "id": "YS-20261101-00199-placing",
+      "title": "德祥新雲算力：根據一般授權配售新股",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1101/2026110100015.pdf"
+    },
     "YS-20261101-79f2464bdf67": {
       "caseId": "HK-01196-20261101-realord-top-up",
       "date": "2026-11-01",
@@ -139246,6 +140162,20 @@
       "title": "配售完成",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112401157.pdf"
     },
+    "YS-20261125-00199-complete": {
+      "caseId": "HK-00199-20261101-itc-neocloud-placing",
+      "date": "2026-11-25",
+      "id": "YS-20261125-00199-complete",
+      "title": "德祥新雲算力：完成配售",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112501337.pdf"
+    },
+    "YS-20261125-00199-nextday": {
+      "caseId": "HK-00199-20261101-itc-neocloud-placing",
+      "date": "2026-11-25",
+      "id": "YS-20261125-00199-nextday",
+      "title": "德祥新雲算力：翌日披露報表",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112501443.pdf"
+    },
     "YS-20261125-00978-2026112501207": {
       "caseId": "HK-00978-20261119-jiajingwan-550-parking",
       "date": "2026-11-25",
@@ -140287,6 +141217,13 @@
       "id": "YS-20261127-06655-holcim",
       "title": "補充協議：買方替換及首批交割",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112701028.pdf"
+    },
+    "YS-20261127-09668-property": {
+      "caseId": "HK-09668-20261127-teda-property-disposal",
+      "date": "2026-11-27",
+      "id": "YS-20261127-09668-property",
+      "title": "渤海銀行：關連交易 物業處置",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112701435.pdf"
     },
     "YS-20261127-2026112700384": {
       "caseId": "HK-01726-20260929-true-victor-wonder-time",
