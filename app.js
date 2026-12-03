@@ -824,22 +824,61 @@ function getEcmTaxonomyIndex() {
   return ecmTaxonomyIndexCache;
 }
 
-function resolveEcmMetaByIssuerId(issuerId) {
-  const idx = getEcmTaxonomyIndex();
-  if (!idx || !issuerId) {
-    return { ecmTracks: [], primaryTrack: null, pillar: null, niche: "", ecmAliases: [], aiFacets: [] };
+const CANONICAL_PILLAR_KEYWORDS = [
+  { id: "healthcare_biotech", re: /医药|生物科技|生物制药|创新药|制药|药品|制剂|医疗|器械|手术|临床|疫苗|抗体|细胞|基因|诊断|ivd|cdmo|crdmo|医院|诊所|慢病|肿瘤|健康|生命科学|药业|动保|兽药|\b18a\b|-b\b/i },
+  { id: "ai_native", re: /大模型|人工智能|aigc|生成式ai|智能体|多模态|语音交互|数字人|ai应用|ai营销|ai制药|ai医疗|智算云|算法|\bllm\b/i },
+  { id: "tmt_semi_hw", re: /半导体|芯片|集成电路|光模块|光通信|光芯片|算力|\bgpu\b|\basic\b|\bsoc\b|碳化硅|氮化镓|功率器件|封装测试|晶圆|靶材|\bpcb\b|覆铜板|存储|传感器|消费电子|声学|光学|显示|服务器|网络设备|电子元件|电子制造/i },
+  { id: "new_energy_materials", re: /新能源|动力电池|锂电|储能|光伏|风电|氢能|电力设备|特高压|电网|导电银浆|电池材料|负极|正极|隔膜|电解液|氟化工|新材料|化工材料|精细化工|特种材料/i },
+  { id: "robotics_auto_mfg", re: /机器人|具身智能|智能驾驶|自动驾驶|激光雷达|智能汽车|汽车|整车|车载|座舱|两轮车|高端装备|智能制造|工业自动化|数控机床|激光设备|航空航天|卫星|低空|无人机|工程机械|精密制造|工业母机|装备|机械|制造业/i },
+  { id: "software_ent_cloud", re: /\bsaas\b|云计算|云服务|企业软件|工业软件|网络安全|数据服务|数字营销|信息传输|信息技术|软件开发|互联网服务|教育科技|人力资源服务|商务服务/i },
+  { id: "fin_logistics_re", re: /金融|银行|保险|证券|支付|信贷|私募|基金|资产管理|虚拟资产|物流|快递|供应链|航运|海事|航空运输|仓储|交通|房地产|物业|建筑|工程施工|基建|不动产/i },
+  { id: "resources_util_infra", re: /矿业|采矿|有色金属|黄金|铜矿|铝业|锂矿|钢铁|煤炭|石油|天然气|油气|电力生产|燃气|水务|环保|公用事业|水利|固废|资源/i },
+  { id: "consumer_retail_media", re: /消费|餐饮|茶饮|现制饮品|食品|饮料|白酒|乳业|零售|电商|潮玩|文娱|游戏|影视|传媒|美妆|护肤|日化|珠宝|服饰|家电|酒店|旅游|文旅|宠物|母婴|零食|超市|农林牧渔|养殖/i },
+];
+
+function inferCanonicalPillarIdFromText(rawText) {
+  const txt = String(rawText || "");
+  for (const rule of CANONICAL_PILLAR_KEYWORDS) {
+    if (rule.re.test(txt)) return rule.id;
   }
-  const entry = idx.byIssuerId[issuerId];
+  return "robotics_auto_mfg";
+}
+
+function resolveCanonicalPillar(pillarId, fallbackText = "") {
+  const idx = getEcmTaxonomyIndex();
+  if (!idx) return null;
+  if (pillarId && idx.pillarById.has(pillarId)) return idx.pillarById.get(pillarId);
+  const inferred = inferCanonicalPillarIdFromText(fallbackText);
+  return idx.pillarById.get(inferred) || idx.pillars[0] || null;
+}
+
+function resolveEcmMetaByIssuerId(issuerId, fallbackText = "") {
+  const idx = getEcmTaxonomyIndex();
+  if (!idx) {
+    return { ecmTracks: [], primaryTrack: null, pillar: null, primaryPillar: null, pillarIds: [], niche: "", ecmAliases: [], aiFacets: [] };
+  }
+  const entry = issuerId ? idx.byIssuerId[issuerId] : null;
   if (!entry) {
-    return { ecmTracks: [], primaryTrack: null, pillar: null, niche: "", ecmAliases: [], aiFacets: [] };
+    const primaryPillar = resolveCanonicalPillar("", fallbackText);
+    return {
+      ecmTracks: [],
+      primaryTrack: null,
+      pillar: primaryPillar,
+      primaryPillar,
+      pillarIds: primaryPillar ? [primaryPillar.id] : [],
+      niche: "",
+      ecmAliases: [],
+      aiFacets: [],
+    };
   }
   const ecmTracks = (entry.tracks || []).map((tid) => idx.trackById.get(tid)).filter(Boolean);
   const primaryTrack = ecmTracks[0] || null;
-  const pillar = primaryTrack ? (idx.pillarById.get(primaryTrack.pillarId) || null) : null;
+  const primaryPillar = resolveCanonicalPillar(primaryTrack?.pillarId || entry.pillarId, `${entry.niche || ""} ${fallbackText}`);
+  const pillarIds = [...new Set([primaryPillar?.id, ...ecmTracks.map((t) => t.pillarId)].filter(Boolean))];
   const niche = String(entry.niche || "").trim();
   const ecmAliases = Array.isArray(entry.aliases) ? entry.aliases.filter(Boolean) : [];
   const aiFacets = (entry.aiFacets || []).map((fid) => idx.aiFacetById.get(fid)).filter(Boolean);
-  return { ecmTracks, primaryTrack, pillar, niche, ecmAliases, aiFacets };
+  return { ecmTracks, primaryTrack, pillar: primaryPillar, primaryPillar, pillarIds, niche, ecmAliases, aiFacets };
 }
 
 function effectiveIndustryMeta(record) {
@@ -847,10 +886,17 @@ function effectiveIndustryMeta(record) {
   const csrcCats = (record?.csrcIndustryTags?.length ? record.csrcIndustryTags : ov?.csrcCats) || [];
   const rawBiz = (record?.industryTags?.length ? record.industryTags : ov?.bizTags) || [];
   const bizTags = rawBiz.filter(t => !csrcCats.includes(t));
-  const rawFallback = record?.industryDisplayLabel && !/Undetermined|未确定/i.test(record.industryDisplayLabel)
-    ? record.industryDisplayLabel
-    : "综合 / 待招股书披露";
-  const ecm = resolveEcmMetaByIssuerId(record?.id);
+  const fallbackText = [
+    record?.csrcName,
+    record?.issuerName,
+    record?.hkexListingCompanyName,
+    ...rawBiz,
+    ...csrcCats,
+    record?.industryDisplayLabel,
+    record?.industryTagEn,
+  ].filter(Boolean).join(" ");
+  const ecm = resolveEcmMetaByIssuerId(record?.id, fallbackText);
+  const rawFallback = ecm.primaryPillar?.shortLabel || "机器人/智驾/装备";
   return {
     ...ecm,
     csrcCats,
@@ -865,7 +911,19 @@ function ecmIndustryFilterLabel(filterVal) {
   if (!idx) return String(filterVal);
   if (filterVal.startsWith("pillar:")) {
     const p = idx.pillarById.get(filterVal.slice(7));
-    return p ? `全部 · ${p.shortLabel || p.label}` : filterVal;
+    return p ? (p.shortLabel || p.label) : filterVal;
+  }
+  if (idx.pillarById.has(filterVal)) {
+    const p = idx.pillarById.get(filterVal);
+    return p.shortLabel || p.label;
+  }
+  if (filterVal.startsWith("track:")) {
+    const t = idx.trackById.get(filterVal.slice(6));
+    return t ? t.label : filterVal;
+  }
+  if (filterVal.startsWith("ecm:")) {
+    const t = idx.trackById.get(filterVal.slice(4));
+    return t ? t.label : filterVal;
   }
   if (filterVal.startsWith("ai_facet:")) {
     const f = idx.aiFacetById.get(filterVal.slice(9));
@@ -877,9 +935,21 @@ function ecmIndustryFilterLabel(filterVal) {
 
 function ecmFilterMatchesMeta(meta, filterVal, rawFallbackTags = []) {
   if (!filterVal || filterVal === "all") return true;
+  const idx = getEcmTaxonomyIndex();
   if (filterVal.startsWith("pillar:")) {
     const pid = filterVal.slice(7);
-    return (meta.ecmTracks || []).some((t) => t.pillarId === pid);
+    return meta.primaryPillar?.id === pid
+      || (meta.pillarIds || []).includes(pid)
+      || (meta.ecmTracks || []).some((t) => t.pillarId === pid);
+  }
+  if (idx?.pillarById.has(filterVal)) {
+    return meta.primaryPillar?.id === filterVal
+      || (meta.pillarIds || []).includes(filterVal)
+      || (meta.ecmTracks || []).some((t) => t.pillarId === filterVal);
+  }
+  if (filterVal.startsWith("track:") || filterVal.startsWith("ecm:")) {
+    const tid = filterVal.includes(":") ? filterVal.slice(filterVal.indexOf(":") + 1) : filterVal;
+    return (meta.ecmTracks || []).some((t) => t.id === tid);
   }
   if (filterVal.startsWith("ai_facet:")) {
     const fid = filterVal.slice(9);
@@ -898,11 +968,16 @@ function recordMatchesIndustryFilter(record, filterVal) {
   return ecmFilterMatchesMeta(effectiveIndustryMeta(record), filterVal);
 }
 
+function recordMatchesEcmIndustryFilter(record, filterVal) {
+  return recordMatchesIndustryFilter(record, filterVal);
+}
+
 function feeRowEcmMeta(row) {
   const rec = state.data?.records?.find((x) => x.id === row?.issuerId);
   if (rec) return effectiveIndustryMeta(rec);
-  const ecm = resolveEcmMetaByIssuerId(row?.issuerId);
-  return { ...ecm, csrcCats: [], bizTags: row?.industryTags || [], fallbackLabel: "" };
+  const fallbackText = [row?.name, row?.nameEn, row?.issuerId, ...(row?.industryTags || [])].filter(Boolean).join(" ");
+  const ecm = resolveEcmMetaByIssuerId(row?.issuerId, fallbackText);
+  return { ...ecm, csrcCats: [], bizTags: row?.industryTags || [], fallbackLabel: ecm.primaryPillar?.shortLabel || "" };
 }
 
 function feeRowMatchesIndustryFilter(row, filterVal) {
@@ -913,7 +988,7 @@ function feeRowMatchesIndustryFilter(row, filterVal) {
 function isAiDrilldownFilterActive(filterVal) {
   const idx = getEcmTaxonomyIndex();
   if (!idx || !filterVal || filterVal === "all" || !idx.aiFacets.length) return false;
-  if (filterVal === "pillar:ai_native" || filterVal.startsWith("ai_facet:")) return true;
+  if (filterVal === "pillar:ai_native" || filterVal === "ai_native" || filterVal.startsWith("ai_facet:")) return true;
   if (idx.aiTrackIds.has(filterVal)) return true;
   return filterVal === "ai_compute_chips";
 }
@@ -921,54 +996,40 @@ function isAiDrilldownFilterActive(filterVal) {
 function buildEcmIndustryOptionsHtml(items, getMetaFn, currentValue, allLabel, opts = {}) {
   const idx = getEcmTaxonomyIndex();
   if (!idx) return null;
-  const hideZero = Boolean(opts.hideZero);
-  const trackCounts = new Map();
   const pillarSets = new Map();
-  const facetCounts = new Map();
   for (let i = 0; i < items.length; i++) {
     const meta = getMetaFn(items[i]);
-    for (const t of (meta.ecmTracks || [])) {
-      trackCounts.set(t.id, (trackCounts.get(t.id) || 0) + 1);
-      if (!pillarSets.has(t.pillarId)) pillarSets.set(t.pillarId, new Set());
-      pillarSets.get(t.pillarId).add(i);
-    }
-    for (const f of (meta.aiFacets || [])) {
-      facetCounts.set(f.id, (facetCounts.get(f.id) || 0) + 1);
+    const pids = meta.pillarIds?.length
+      ? meta.pillarIds
+      : (meta.primaryPillar?.id ? [meta.primaryPillar.id] : []);
+    for (const pid of pids) {
+      if (!pillarSets.has(pid)) pillarSets.set(pid, new Set());
+      pillarSets.get(pid).add(i);
     }
   }
+  const normalizedCurr = idx.pillarById.has(currentValue) ? `pillar:${currentValue}` : currentValue;
   const validValues = new Set(["all"]);
-  const parts = [`<option value="all"${currentValue === "all" ? " selected" : ""}>${escapeHtml(allLabel)}（${items.length}）</option>`];
+  const parts = [`<option value="all"${normalizedCurr === "all" ? " selected" : ""}>${escapeHtml(allLabel)}（${items.length}）</option>`];
   for (const pillar of idx.pillars) {
     const pCount = pillarSets.get(pillar.id)?.size || 0;
     const pVal = `pillar:${pillar.id}`;
-    const pTracks = idx.tracks.filter((t) => t.pillarId === pillar.id && (!hideZero || (trackCounts.get(t.id) || 0) > 0 || t.id === currentValue));
-    if (hideZero && pCount === 0 && currentValue !== pVal && !pTracks.length) continue;
     validValues.add(pVal);
-    parts.push(`<optgroup label="${escapeHtml(pillar.label)}">`);
-    parts.push(`<option value="${escapeHtml(pVal)}"${currentValue === pVal ? " selected" : ""}>全部 · ${escapeHtml(pillar.shortLabel || pillar.label)} (${pCount})</option>`);
-    for (const t of pTracks) {
-      const cnt = trackCounts.get(t.id) || 0;
-      validValues.add(t.id);
-      parts.push(`<option value="${escapeHtml(t.id)}"${currentValue === t.id ? " selected" : ""}>${escapeHtml(t.label)} (${cnt})</option>`);
-    }
-    parts.push(`</optgroup>`);
+    parts.push(`<option value="${escapeHtml(pVal)}"${normalizedCurr === pVal ? " selected" : ""}>${escapeHtml(pillar.shortLabel || pillar.label)} (${pCount})</option>`);
   }
-  if (currentValue && currentValue.startsWith("ai_facet:")) {
-    const fid = currentValue.slice(9);
-    const fObj = idx.aiFacetById.get(fid);
-    if (fObj) {
-      validValues.add(currentValue);
-      parts.push(`<optgroup label="AI 细分颗粒度"><option value="${escapeHtml(currentValue)}" selected>AI细分 · ${escapeHtml(fObj.shortLabel || fObj.label)} (${facetCounts.get(fid) || 0})</option></optgroup>`);
+  let selectValue = validValues.has(normalizedCurr) ? normalizedCurr : "all";
+  let deepLinkValid = false;
+  if (currentValue && currentValue !== "all" && !validValues.has(normalizedCurr)) {
+    const rawTid = currentValue.startsWith("track:") ? currentValue.slice(6) : currentValue.startsWith("ecm:") ? currentValue.slice(4) : currentValue;
+    if (idx.trackById.has(rawTid)) {
+      deepLinkValid = true;
+      const t = idx.trackById.get(rawTid);
+      if (t?.pillarId && validValues.has(`pillar:${t.pillarId}`)) selectValue = `pillar:${t.pillarId}`;
+    } else if (currentValue.startsWith("ai_facet:") && idx.aiFacetById.has(currentValue.slice(9))) {
+      deepLinkValid = true;
+      if (validValues.has("pillar:ai_native")) selectValue = "pillar:ai_native";
     }
   }
-  if (currentValue && currentValue !== "all" && !validValues.has(currentValue)) {
-    const hasLegacyMatch = items.some((item) => ecmFilterMatchesMeta(getMetaFn(item), currentValue));
-    if (hasLegacyMatch) {
-      validValues.add(currentValue);
-      parts.push(`<optgroup label="其他筛选"><option value="${escapeHtml(currentValue)}" selected>${escapeHtml(currentValue)}</option></optgroup>`);
-    }
-  }
-  return { html: parts.join(""), validValues };
+  return { html: parts.join(""), validValues, selectValue, deepLinkValid };
 }
 
 function populateEcmIndustrySelect(id, items, getMetaFn, currentValue, allLabel, stateKey, fallbackGetter) {
@@ -980,8 +1041,11 @@ function populateEcmIndustrySelect(id, items, getMetaFn, currentValue, allLabel,
     return;
   }
   select.innerHTML = built.html;
-  const valid = built.validValues.has(currentValue);
-  select.value = valid ? currentValue : "all";
+  const idx = getEcmTaxonomyIndex();
+  const normalizedCurr = idx?.pillarById.has(currentValue) ? `pillar:${currentValue}` : currentValue;
+  const valid = built.validValues.has(normalizedCurr) || built.deepLinkValid;
+  if (idx?.pillarById.has(currentValue) && stateKey) state[stateKey] = normalizedCurr;
+  select.value = valid ? built.selectValue : "all";
   if (!valid && stateKey && state[stateKey] !== "all") state[stateKey] = "all";
 }
 
@@ -1040,28 +1104,40 @@ function renderActiveIndustryPillHtml(filterVal, stateKey, viewName) {
   const label = ecmIndustryFilterLabel(filterVal);
   const idx = getEcmTaxonomyIndex();
   let atlasBtn = "";
+  let prefix = "行业";
   if (idx) {
     if (filterVal.startsWith("pillar:")) {
       atlasBtn = `<button type="button" class="meta-atlas-link" data-jump-sector-pillar="${escapeHtml(filterVal.slice(7))}">行业图谱对标 →</button>`;
+    } else if (idx.pillarById.has(filterVal)) {
+      atlasBtn = `<button type="button" class="meta-atlas-link" data-jump-sector-pillar="${escapeHtml(filterVal)}">行业图谱对标 →</button>`;
     } else if (filterVal.startsWith("ai_facet:")) {
+      prefix = "细分";
       atlasBtn = `<button type="button" class="meta-atlas-link" data-jump-sector-facet="${escapeHtml(filterVal.slice(9))}">行业图谱对标 →</button>`;
-    } else if (idx.trackById.has(filterVal)) {
-      atlasBtn = `<button type="button" class="meta-atlas-link" data-jump-sector-track="${escapeHtml(filterVal)}">行业图谱对标 →</button>`;
+    } else {
+      const rawTid = filterVal.startsWith("track:") ? filterVal.slice(6) : filterVal.startsWith("ecm:") ? filterVal.slice(4) : filterVal;
+      if (idx.trackById.has(rawTid)) {
+        prefix = "细分";
+        atlasBtn = `<button type="button" class="meta-atlas-link" data-jump-sector-track="${escapeHtml(rawTid)}">行业图谱对标 →</button>`;
+      }
     }
   }
-  return `<span class="active-track-banner"><button type="button" class="active-track-clear" data-clear-filter="${escapeHtml(stateKey)}" data-filter-view="${escapeHtml(viewName)}" title="清除赛道筛选">赛道：${escapeHtml(label)} ×</button>${atlasBtn}</span>`;
+  return `<span class="active-track-banner"><button type="button" class="active-track-clear" data-clear-filter="${escapeHtml(stateKey)}" data-filter-view="${escapeHtml(viewName)}" title="清除行业筛选">${prefix}：${escapeHtml(label)} ×</button>${atlasBtn}</span>`;
 }
 
 function renderEcmTrackCellHtml(effInd, viewName, activeFilter, maxChips = 3) {
-  if (!effInd?.ecmTracks?.length) return "";
-  const chips = effInd.ecmTracks.slice(0, maxChips).map((t, idx) => {
-    const active = activeFilter === t.id;
-    return `<button type="button" class="ecm-track-chip${idx === 0 ? " is-primary" : ""}${active ? " is-active" : ""}" data-ecm-track-filter="${escapeHtml(t.id)}" data-ecm-track-view="${escapeHtml(viewName)}" title="点击筛选可比赛道：${escapeHtml(t.label)}（${escapeHtml(t.pillarLabel)}）">${escapeHtml(t.shortLabel || t.label)}</button>`;
-  }).join("");
-  const nicheHtml = effInd.niche
-    ? `<div class="ecm-niche-sub" title="${escapeHtml(effInd.niche)}">${escapeHtml(effInd.niche)}</div>`
+  const pillar = effInd?.primaryPillar || effInd?.pillar;
+  if (!pillar) return "";
+  const pVal = `pillar:${pillar.id}`;
+  const active = activeFilter === pVal || activeFilter === pillar.id;
+  const subTrack = effInd?.primaryTrack?.shortLabel || effInd?.primaryTrack?.label || "";
+  const nicheText = String(effInd?.niche || "").trim();
+  const subLine = nicheText || subTrack;
+  const tipParts = [pillar.shortLabel || pillar.label, subTrack ? `细分：${subTrack}` : "", nicheText].filter(Boolean);
+  const primaryChip = `<button type="button" class="ecm-track-chip is-primary${active ? " is-active" : ""}" data-ecm-track-filter="${escapeHtml(pVal)}" data-ecm-track-view="${escapeHtml(viewName)}" title="${escapeHtml(tipParts.join(" · "))}">${escapeHtml(pillar.shortLabel || pillar.label)}</button>`;
+  const nicheHtml = subLine
+    ? `<div class="ecm-niche-sub" title="${escapeHtml(tipParts.join(" · "))}">${escapeHtml(subLine)}</div>`
     : "";
-  return `<div class="tag-list ecm-track-list">${chips}</div>${nicheHtml}`;
+  return `<div class="tag-list ecm-track-list">${primaryChip}</div>${nicheHtml}`;
 }
 
 function renderIssuerType(record) {
@@ -4310,10 +4386,10 @@ function renderFeeRosterControls(all) {
   ? `<div class="fee-sponsor-bar"><div class="fee-sponsor-bar-left"><label class="fee-inst-picker${activeInstLabel?' is-active':''}"><span>保荐机构</span><select data-fee-state="feeInstitution" aria-label="按保荐机构筛选">${feeRosterOptions(firms,state.feeInstitution,`全部机构（${activePhaseFirmCount}家）`)}</select></label>${activeInstActions}${quickFirmsHtml}</div><div class="fee-role-tabs" role="group" aria-label="保荐角色筛选">${roleTabs}</div></div>`
   : '';
  const select=(name,label,items,current)=>`<label>${label}<select data-fee-state="${name}">${feeRosterOptions(items,current,'全部')}</select></label>`;
- const feeIndBuilt=buildEcmIndustryOptionsHtml(combinedForMeta,feeRowEcmMeta,state.feeIndustry,'全部行业',{hideZero:true});
+ const feeIndBuilt=buildEcmIndustryOptionsHtml(combinedForMeta,feeRowEcmMeta,state.feeIndustry,'全部行业',{hideZero:false});
  const feeIndustrySelectHtml=feeIndBuilt
-  ? `<label>行业赛道<select id="feeIndustry" data-fee-state="feeIndustry" aria-label="按行业赛道筛选">${feeIndBuilt.html}</select></label>`
-  : `<label>行业<select id="feeIndustry" data-fee-state="feeIndustry" aria-label="按行业筛选">${feeRosterOptions(industries,state.feeIndustry,'全部')}</select></label>`;
+  ? `<label>行业<select id="feeIndustry" data-fee-state="feeIndustry" aria-label="按行业筛选">${feeIndBuilt.html}</select></label>`
+  : `<label>行业<select id="feeIndustry" data-fee-state="feeIndustry" aria-label="按行业筛选">${feeRosterOptions(industries,state.feeIndustry,'全部行业')}</select></label>`;
  const feeAiDrillHtml=renderAiFacetStripHtml(combinedForMeta,feeRowEcmMeta,state.feeIndustry,'fees');
  const feeActiveIndPill=state.feeIndustry!=='all'&&!feeAiDrillHtml?`<div class="fee-active-track-row">${renderActiveIndustryPillHtml(state.feeIndustry,'feeIndustry','fees')}</div>`:'';
  const pendingActualCount=state.feePhase==='listed'&&state.shoeBasis==='actual'?all.filter(r=>r.route==='listed_offering'&&!r.actual?.gross).length:0;
@@ -5030,8 +5106,11 @@ function renderFeeRosterRow(r) {
    ? `<span class="paused-state-tag">${escapeHtml(r.statusLabel)}</span>${pausedRelaunchBadge}`
    : `<small>${p0ShoeLabel(r)}</small>`;
  const feeEcm=feeRowEcmMeta(r);
- const feeTrackChip=feeEcm.primaryTrack
-  ? ` · <button type="button" class="ecm-track-chip is-inline${state.feeIndustry===feeEcm.primaryTrack.id?' is-active':''}" data-ecm-track-filter="${escapeHtml(feeEcm.primaryTrack.id)}" data-ecm-track-view="fees" title="点击按同赛道筛选费用：${escapeHtml(feeEcm.primaryTrack.label)}">${escapeHtml(feeEcm.primaryTrack.shortLabel||feeEcm.primaryTrack.label)}</button>`
+ const feePillar=feeEcm.primaryPillar||feeEcm.pillar;
+ const feePillarVal=feePillar?`pillar:${feePillar.id}`:'';
+ const feeTrackTip=feePillar?[feePillar.shortLabel||feePillar.label,feeEcm.primaryTrack?.shortLabel?`细分：${feeEcm.primaryTrack.shortLabel}`:'',feeEcm.niche||''].filter(Boolean).join(' · '):'';
+ const feeTrackChip=feePillar
+  ? ` · <button type="button" class="ecm-track-chip is-inline${state.feeIndustry===feePillarVal||state.feeIndustry===feePillar.id?' is-active':''}" data-ecm-track-filter="${escapeHtml(feePillarVal)}" data-ecm-track-view="fees" title="点击按「${escapeHtml(feePillar.shortLabel||feePillar.label)}」筛选 · ${escapeHtml(feeTrackTip)}">${escapeHtml(feePillar.shortLabel||feePillar.label)}</button>`
   : '';
  return `<tr data-fee-round="${escapeHtml(r.id)}" tabindex="0" class="fee-clickable-row${state.feeRoundId===r.id?' is-selected':''}"><th scope="row"><div class="fee-company-choice"><a class="fee-company" href="${escapeHtml(url)}" data-round-id="${escapeHtml(r.id)}">${escapeHtml(r.name)}</a>${p0FeeCompareButton(r)}</div><small class="fee-roster-meta"><span class="mono-code">${r.code}</span> · ${typeLabel}${feeTrackChip}${names?' · ':''}<span class="institution-label">${names}</span></small></th><td class="fee-date" data-label="${isBook?'招股日 / 进度':r.route==='paused_offer'?'公告日':'挂牌日'}"><span class="date-val">${r.noticeDate||r.date}</span>${subDate}</td><td class="col-num fee-gross" data-label="${isBook||r.route==='paused_offer'?'计划发售 (HKD百万)':'规模 (HKD百万)'}" title="${n===null?'':`HKD ${offeringNumber(n,2)}`}">${isNonOffer?'<span class="data-missing">无公开发售</span>':`<span>${feeRosterGross(r)}</span>`}</td>${econTd}<td class="col-num" data-label="固定佣金">${rateCell('fixed')}</td><td class="col-num" data-label="酌情上限">${rateCell('extra')}</td><td class="col-num fee-upper" data-label="合计上限">${rateCell('upper')}</td><td class="col-num fee-sponsor-amount" data-label="保荐费">${spCell}</td>${mcapTd}${state.feePhase==="listed"&&r.route==="listed_offering"?(globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderFeeRosterMicroCells?.(r)||""):""}</tr>`;
 }
@@ -5225,716 +5304,1938 @@ const IPO_SLICE_PALETTE = {
 
 const IPO_PILOT_PROFILES = {
   "offering:00054:2026-10-30": {
-    roundId: "offering:00054:2026-10-30",
-    code: "00054",
-    issuer: "和美药业",
-    phase: "paused",
-    regimeTag: "18A 生物科技 · H股全流通",
-    postShares: 452056576,
-    offerShares: 55210000,
-    refPriceHkd: 17.30,
-    refPriceLabel: "招股书采用价 HK$17.30（区间 HK$15.50–18.90 · 下调底价 HK$14.00）",
-    fxHkdPerRmb: 1.09,
-    prospectusUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000029.pdf",
-    capTablePages: [134, 135, 248, 250],
-    shareholdingSlices: [
-      { key: "controlling", label: "控股股东一致行动组", sub: "张和胜博士及郭女士（赣州和胜 / 香港和美 / 赣州和毅 · 含未上市及H股）", shares: 184571695, isPublic: false, isFreeFloat: false, lockup: "6+6个月 / 法定12个月" },
-      { key: "coreConnected", label: "主要股东及未转H内资股", sub: "真灼投资 (5,001.2万股) 及高地/兴陇/东方翌睿等未全流通内资股 (2,558.5万股)", shares: 75597426, isPublic: false, isFreeFloat: false, lockup: "法定12个月" },
-      { key: "preIpoPublic", label: "Pre-IPO 公众H股股东", sub: "Truman / 上海鸿富 / 千骥 / 泰格等 16 名独立股东全流通H股", shares: 136677455, isPublic: true, isFreeFloat: false, lockup: "法定12个月禁售" },
-      { key: "cornerstone", label: "基石投资者（按采用价计）", sub: "广发 / 汇添富 / 富国 / 易方达（4组7席 · US$2,900万，占发售 23.83%）", shares: 13155200, isPublic: true, isFreeFloat: false, lockup: "6个月禁售" },
-      { key: "intlExCornerstone", label: "国际配售无禁售机构盘", sub: "国际配售扣减基石后净额（机制B · 初始90%）", shares: 36533800, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
-      { key: "hkPublic", label: "香港公开发售", sub: "初始 10.00%（可酌情重分配至最高 15%）", shares: 5521000, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
+    "roundId": "offering:00054:2026-10-30",
+    "code": "00054",
+    "issuer": "和美药业",
+    "phase": "paused",
+    "regimeTag": "18A 生物科技 · H股全流通",
+    "postShares": 452056576,
+    "offerShares": 55210000,
+    "refPriceHkd": 17.3,
+    "refPriceLabel": "招股书采用价 HK$17.30（区间 HK$15.50–18.90 · 下调底价 HK$14.00）",
+    "fxHkdPerRmb": 1.168,
+    "prospectusUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000029.pdf",
+    "capTablePages": [
+      134,
+      135,
+      248,
+      250
     ],
-    floatSummary: {
-      publicShares: 191887455,
-      publicPct: 42.45,
-      publicRuleNote: "LR 19A.13A 门槛 ≥15% 或市值 ≥HK$15亿（达标：HK$29.7亿@低端）",
-      freeShares: 42054800,
-      freePct: 9.30,
-      freeHkdM: 727.5,
-      freeRuleNote: "LR 19A.13C 门槛市值 ≥HK$6.0亿（HK$6.28亿@15.50；HK$6.00亿@下调底价14.00）",
-      lockupNote: "控股及全部存量股东法定12个月 · 基石6个月",
+    "shareholdingSlices": [
+      {
+        "key": "controlling",
+        "label": "控股股东一致行动组",
+        "sub": "张和胜博士及郭女士（赣州和胜 / 香港和美 / 赣州和毅 · 含未上市及H股）",
+        "shares": 184571695,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "6+6个月 / 法定12个月"
+      },
+      {
+        "key": "coreConnected",
+        "label": "主要股东及未转H内资股",
+        "sub": "真灼投资 (5,001.2万股) 及高地/兴陇/东方翌睿等未全流通内资股 (2,558.5万股)",
+        "shares": 75597426,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "法定12个月"
+      },
+      {
+        "key": "preIpoPublic",
+        "label": "Pre-IPO 公众H股股东",
+        "sub": "Truman / 上海鸿富 / 千骥 / 泰格等 16 名独立股东全流通H股",
+        "shares": 136677455,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "法定12个月禁售"
+      },
+      {
+        "key": "cornerstone",
+        "label": "基石投资者（按采用价计）",
+        "sub": "广发 / 汇添富 / 富国 / 易方达（4组7席 · US$2,900万，占发售 23.83%）",
+        "shares": 13155200,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "6个月禁售"
+      },
+      {
+        "key": "intlExCornerstone",
+        "label": "国际配售无禁售机构盘",
+        "sub": "国际配售扣减基石后净额（机制B · 初始90%）",
+        "shares": 36533800,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      },
+      {
+        "key": "hkPublic",
+        "label": "香港公开发售",
+        "sub": "初始 10.00%（可酌情重分配至最高 15%）",
+        "shares": 5521000,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      }
+    ],
+    "floatSummary": {
+      "publicShares": 191887455,
+      "publicPct": 42.45,
+      "publicRuleNote": "LR 19A.13A 门槛 ≥15% 或市值 ≥HK$15亿（达标：HK$29.7亿@低端）",
+      "freeShares": 42054800,
+      "freePct": 9.3,
+      "freeHkdM": 727.5,
+      "freeRuleNote": "LR 19A.13C 门槛市值 ≥HK$6.0亿（HK$6.28亿@15.50；HK$6.00亿@下调底价14.00）",
+      "lockupNote": "控股及全部存量股东法定12个月 · 基石6个月"
     },
-    greenShoe: {
-      status: "paused_unexercised",
-      label: "延期搁置 · 未进入稳市期",
-      maxShares: 8281500,
-      pctOfOffer: 15.0,
-      stabilizingManager: "国投证券（香港）有限公司",
-      note: "原授予最多 8,281,500 股（15%）超额配股权并通过延迟交付安排借股；因 2026-11-04 宣布发售延期并退回申请款，绿鞋未生效。",
-      sourcePage: 294,
+    "greenShoe": {
+      "status": "paused_unexercised",
+      "label": "延期搁置 · 未进入稳市期",
+      "maxShares": 8281500,
+      "pctOfOffer": 15,
+      "stabilizingManager": "国投证券（香港）有限公司",
+      "note": "原授予最多 8,281,500 股（15%）超额配股权并通过延迟交付安排借股；因 2026-11-04 宣布发售延期并退回申请款，绿鞋未生效。",
+      "sourcePage": 294
     },
-    preIpo: {
-      roundsCount: "6 轮股权 + 1 笔可转债",
-      earliestLabel: "A轮（投后 RMB 2.0亿）",
-      earliestCostHkd: 0.56,
-      lastLabel: "E轮（投后 RMB 39.0亿 · 较采用价折让 ~33.4%）",
-      lastCostHkd: 10.08,
-      lockup: "上市起 12 个月（中国《公司法》第160条）",
-      note: "按采用价 HK$17.30（对应估值 RMB 66.96亿）计，末轮 E 轮账面约 1.72x (+71.7%)；峡江工业园 RMB 6,000万可转债同步转股。",
-      sourcePages: [124, 127],
-    },
-    cornerstoneSummary: {
-      countLabel: "4 组公募 · US$2,900万",
-      lockupMonths: 6,
-      amountHkdM: 227.6,
-      note: "广发 ($1,000万)、汇添富 ($900万)、富国 ($700万)、易方达 ($300万)；因延期上市协议未交割。",
-      sourcePage: 250,
-    },
-    valuationLadder: {
-      prospectusPages: [124, 127],
-      summaryText: "A 轮 RMB 2.0 亿 → E 轮 39.0 亿 → 拟发行 66.96 亿（较末轮 +71.7%）",
-      proposedLabel: "拟发行估值（空心点 · 招股书 p.124 / p.127）",
-      points: [
-        { label: "A轮", val: 2.0, note: "" },
-        { label: "B轮", val: 12.0, note: "" },
-        { label: "C轮", val: 25.0, note: "" },
-        { label: "D轮", val: 33.0, note: "年化 13.4%" },
-        { label: "D+轮", val: 35.0, note: "年化 14.1%" },
-        { label: "E轮", val: 39.0, note: "年化 24.4%" },
-        { label: "拟发行", val: 66.96, note: "较末轮 +71.7%", proposed: true },
+    "preIpo": {
+      "roundsCount": "6 轮股权（A轮至 E轮）+ 1 笔可转债",
+      "earliestLabel": "A轮 2014-09 境外原始入股（RMB 0.90/股 · 折让 93.92%）",
+      "earliestDate": "2014-09",
+      "earliestCostHkd": 1.05,
+      "lastLabel": "E轮 2024-12（RMB 9.87/股 · 折让 33.37%）",
+      "lastDate": "2024-12",
+      "lastCostHkd": 11.53,
+      "lockup": "上市起 12 个月（中国《公司法》第160条）",
+      "sourcePages": [
+        127
       ],
+      "note": "A轮/B轮为 2014-09 / 2019-07 境外控股层面原始入股并分别于 2022-04 / 2022-03 下翻缴足；2026-11-04 宣布发售延期并退回申请款。"
     },
-    executionItems: [
-      { id: "hemei-si-hpf", title: "社保及住房公积金历史欠缴与整改", fact: "2024 年及 2025 年公司及附属公司峡江和美未按实际工资基数足额缴纳社保（估算差额约 RMB 100 万元、RMB 120 万元）及住房公积金（差额约 RMB 20 万元、RMB 30 万元），2026 年前 4 个月差额为零。", action: "截至最后实际可行日期已为全员足额缴纳；当地人社、医保及公积金主管部门出具无处罚及不追缴书面确认，控股股东张和胜博士出具全额弥偿承诺。", pages: [219, 226] },
-      { id: "hemei-guardhouse-title", title: "附属设施未取得房屋所有权证", fact: "江西峡江水边工业园内收发室及门卫室未取得房屋所有权证；其余 2 宗土地及 17 栋建筑物均已取得权属证书。", action: "自然资源主管部门访谈确认不属于重大违法、不要求拆除且不予行政处罚；控股股东承诺无条件承担因该房产证照缺失引致的全部损失。", pages: [217, 218] },
-      { id: "hemei-hazchem-permits", title: "易制爆危险化学品备案证明及高企证书续期", fact: "日常质检使用少量高锰酸钾、高氯酸等列入易制爆危险化学品目录试剂；天津和美高新技术企业证书有效期至 2026 年 12 月 7 日。", action: "公司及峡江和美均已取得公安机关核发的《易制爆危险化学品从业单位备案证明》，并拟于天津和美高企证书到期前按规申请续期。", pages: [219, 221] },
+    "cornerstoneSummary": {
+      "countLabel": "4 组公募 · US$2,900万",
+      "lockupMonths": 6,
+      "amountHkdM": 227.6,
+      "note": "广发 ($1,000万)、汇添富 ($900万)、富国 ($700万)、易方达 ($300万)；因延期上市协议未交割。",
+      "sourcePage": 250
+    },
+    "valuationLadder": {
+      "unit": "RMB",
+      "prospectusPages": [
+        127
+      ],
+      "summaryText": "A轮 RMB 2.00 亿 → D轮 33.00 亿 → E轮 39.00 亿 → 拟发行 66.96 亿（+71.7%）",
+      "proposedLabel": "拟发行（采用价 HK$17.30 · 招股书 p.127）",
+      "points": [
+        {
+          "label": "A轮",
+          "val": 2.0,
+          "date": "2014-09",
+          "costHkd": 1.05,
+          "note": "境外 2014-09 入股 · 2022-04 下翻"
+        },
+        {
+          "label": "B轮",
+          "val": 12.0,
+          "date": "2019-07",
+          "costHkd": 5.1,
+          "note": "境外 2019-07 入股 · 2022-03 下翻"
+        },
+        {
+          "label": "C轮",
+          "val": 25.0,
+          "date": "2022-01",
+          "costHkd": 8.64,
+          "note": "2022-01"
+        },
+        {
+          "label": "D轮",
+          "val": 33.0,
+          "date": "2023-01",
+          "costHkd": 10.71,
+          "note": "2023-01"
+        },
+        {
+          "label": "D+轮",
+          "val": 35.0,
+          "date": "2023-03",
+          "costHkd": 10.71,
+          "note": "2023-03"
+        },
+        {
+          "label": "E轮",
+          "val": 39.0,
+          "date": "2024-12",
+          "costHkd": 11.53,
+          "note": "2024-12"
+        },
+        {
+          "label": "拟发行",
+          "val": 66.96,
+          "date": "2026-10",
+          "costHkd": 17.3,
+          "note": "较末轮 +71.7%",
+          "proposed": true
+        }
+      ]
+    },
+    "executionItems": [
+      {
+        "id": "hemei-si-hpf",
+        "title": "社保及住房公积金历史欠缴与整改",
+        "fact": "2024 年及 2025 年公司及附属公司峡江和美未按实际工资基数足额缴纳社保（估算差额约 RMB 100 万元、RMB 120 万元）及住房公积金（差额约 RMB 20 万元、RMB 30 万元），2026 年前 4 个月差额为零。",
+        "action": "截至最后实际可行日期已为全员足额缴纳；当地人社、医保及公积金主管部门出具无处罚及不追缴书面确认，控股股东张和胜博士出具全额弥偿承诺。",
+        "pages": [
+          219,
+          226
+        ]
+      },
+      {
+        "id": "hemei-guardhouse-title",
+        "title": "附属设施未取得房屋所有权证",
+        "fact": "江西峡江水边工业园内收发室及门卫室未取得房屋所有权证；其余 2 宗土地及 17 栋建筑物均已取得权属证书。",
+        "action": "自然资源主管部门访谈确认不属于重大违法、不要求拆除且不予行政处罚；控股股东承诺无条件承担因该房产证照缺失引致的全部损失。",
+        "pages": [
+          217,
+          218
+        ]
+      },
+      {
+        "id": "hemei-hazchem-permits",
+        "title": "易制爆危险化学品备案证明及高企证书续期",
+        "fact": "日常质检使用少量高锰酸钾、高氯酸等列入易制爆危险化学品目录试剂；天津和美高新技术企业证书有效期至 2026 年 12 月 7 日。",
+        "action": "公司及峡江和美均已取得公安机关核发的《易制爆危险化学品从业单位备案证明》，并拟于天津和美高企证书到期前按规申请续期。",
+        "pages": [
+          219,
+          221
+        ]
+      }
     ],
+    "fxSource": "招股书 p.75（HK$1.00 = RMB 0.85619）"
   },
-
   "offering:03275:2026-11-23": {
-    roundId: "offering:03275:2026-11-23",
-    code: "03275",
-    issuer: "常州微亿智造",
-    phase: "bookbuilding",
-    regimeTag: "主板 8.05(3) 市值/收益测试 · 100% H股全流通",
-    postShares: 372757356,
-    offerShares: 37275800,
-    refPriceHkd: 13.88,
-    refPriceLabel: "指示区间中位 HK$13.88（HK$12.07–15.69 · 下调底价 HK$10.87）",
-    fxHkdPerRmb: 1.1684,
-    prospectusUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf",
-    capTablePages: [137, 141, 142, 292],
-    shareholdingSlices: [
-      { key: "controlling", label: "单一最大股东一致行动组", sub: "张志琦 / 潘正颐 / 常州阿思菲思 / 上海微涌 / 上海志策（3年一致行动协议）", shares: 106612833, isPublic: false, isFreeFloat: false, lockup: "首6个月+法定12个月" },
-      { key: "coreConnected", label: "核心关连股东（上海捷勃特）", sub: "非执行董事贺岩持有普通合伙人 50% 权益，全数不计入公众股", shares: 12846189, isPublic: false, isFreeFloat: false, lockup: "法定12个月" },
-      { key: "preIpoPublic", label: "Pre-IPO 公众H股股东", sub: "工业母机基金 / 百度在线 / 深创投 / 洪泰 / 普华等独立股东全流通H股", shares: 216022534, isPublic: true, isFreeFloat: false, lockup: "法定12个月禁售" },
-      { key: "cornerstone", label: "基石投资者（重启轮未设）", sub: "11-23 重启版未设基石投资者（首轮曾披露易北莱茵 US$200万）", shares: 0, isPublic: true, isFreeFloat: false, lockup: "无基石锁仓" },
-      { key: "intlExCornerstone", label: "国际配售无禁售机构盘", sub: "初始 90% 市场化配售（机制 B）", shares: 33548200, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
-      { key: "hkPublic", label: "香港公开发售", sub: "初始 10.00%（机制 B 无强制回拨）", shares: 3727600, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
+    "roundId": "offering:03275:2026-11-23",
+    "code": "03275",
+    "issuer": "常州微亿智造",
+    "phase": "bookbuilding",
+    "regimeTag": "主板 8.05(3) 市值/收益测试 · 100% H股全流通",
+    "postShares": 372757356,
+    "offerShares": 37275800,
+    "refPriceHkd": 13.88,
+    "refPriceLabel": "指示区间中位 HK$13.88（HK$12.07–15.69 · 下调底价 HK$10.87）",
+    "fxHkdPerRmb": 1.1682,
+    "prospectusUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300008_c.pdf",
+    "capTablePages": [
+      137,
+      141,
+      142,
+      292
     ],
-    floatSummary: {
-      publicShares: 253298334,
-      publicPct: 67.95,
-      publicRuleNote: "LR 19A.13A 门槛 ≥25%（市值 ≤60亿港元档 · 高出 +42.95pct）",
-      freeShares: 37275800,
-      freePct: 10.00,
-      freeHkdM: 517.4,
-      freeRuleNote: "LR 19A.13C(i) 门槛 ≥10% 且 ≥HK$5,000万（HK$4.05亿@底价10.87）",
-      lockupNote: "全部存量股东全流通H股受12个月法定禁售 · 零基石锁仓",
+    "shareholdingSlices": [
+      {
+        "key": "controlling",
+        "label": "单一最大股东一致行动组",
+        "sub": "张志琦 / 潘正颐 / 常州阿思菲思 / 上海微涌 / 上海志策（3年一致行动协议）",
+        "shares": 106612833,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "首6个月+法定12个月"
+      },
+      {
+        "key": "coreConnected",
+        "label": "核心关连股东（上海捷勃特）",
+        "sub": "非执行董事贺岩持有普通合伙人 50% 权益，全数不计入公众股",
+        "shares": 12846189,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "法定12个月"
+      },
+      {
+        "key": "preIpoPublic",
+        "label": "Pre-IPO 公众H股股东",
+        "sub": "工业母机基金 / 百度在线 / 深创投 / 洪泰 / 普华等独立股东全流通H股",
+        "shares": 216022534,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "法定12个月禁售"
+      },
+      {
+        "key": "cornerstone",
+        "label": "基石投资者（重启轮未设）",
+        "sub": "11-23 重启版未设基石投资者（首轮曾披露易北莱茵 US$200万）",
+        "shares": 0,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "无基石锁仓"
+      },
+      {
+        "key": "intlExCornerstone",
+        "label": "国际配售无禁售机构盘",
+        "sub": "初始 90% 市场化配售（机制 B）",
+        "shares": 33548200,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      },
+      {
+        "key": "hkPublic",
+        "label": "香港公开发售",
+        "sub": "初始 10.00%（机制 B 无强制回拨）",
+        "shares": 3727600,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      }
+    ],
+    "floatSummary": {
+      "publicShares": 253298334,
+      "publicPct": 67.95,
+      "publicRuleNote": "LR 19A.13A 门槛 ≥25%（市值 ≤60亿港元档 · 高出 +42.95pct）",
+      "freeShares": 37275800,
+      "freePct": 10,
+      "freeHkdM": 517.4,
+      "freeRuleNote": "LR 19A.13C(i) 门槛 ≥10% 且 ≥HK$5,000万（HK$4.05亿@底价10.87）",
+      "lockupNote": "全部存量股东全流通H股受12个月法定禁售 · 零基石锁仓"
     },
-    greenShoe: {
-      status: "option_granted",
-      label: "授予 15% 超额配股权",
-      maxShares: 5591300,
-      pctOfOffer: 15.0,
-      stabilizingManager: "东方证券（香港）有限公司",
-      note: "可要求按发售价额外发行最多 5,591,300 股（占初始发售 15.00% / 扩大后约 1.48%），稳定期预计至 2026-12-31。",
-      sourcePage: 292,
+    "greenShoe": {
+      "status": "option_granted",
+      "label": "授予 15% 超额配股权",
+      "maxShares": 5591300,
+      "pctOfOffer": 15,
+      "stabilizingManager": "东方证券（香港）有限公司",
+      "note": "可要求按发售价额外发行最多 5,591,300 股（占初始发售 15.00% / 扩大后约 1.48%），稳定期预计至 2026-12-31。",
+      "sourcePage": 292
     },
-    preIpo: {
-      roundsCount: "A轮至2025并购增资共 9 批次",
-      earliestLabel: "A轮 百度在线（RMB 1.66/股）",
-      earliestCostHkd: 1.94,
-      lastLabel: "2024–2025末轮 工业母机/深创投/捷勃特（RMB 8.09/股 · 折让 31.91%）",
-      lastCostHkd: 9.45,
-      lockup: "上市起 12 个月法定禁售",
-      note: "按中位价 HK$13.88 计末轮账面约 1.47x (+46.9%)；按最低下调价 HK$10.87 计末轮约 1.15x (+15.0%)。",
-      sourcePages: [128, 129],
-    },
-    cornerstoneSummary: {
-      countLabel: "0 家（重启轮未设基石）",
-      lockupMonths: 0,
-      amountHkdM: 0,
-      note: "首轮（10-20）曾披露易北莱茵 US$200万（占发售约 2.2%）；11-23 重启版未设基石投资者。",
-      sourcePage: 142,
-    },
-    valuationLadder: {
-      prospectusPages: [123, 128, 129],
-      summaryText: "A 轮 RMB 2.3 亿 → 工业母机轮 21.7 亿 → 捷勃特换股 27.1 亿 → 拟发行 44.28 亿（+63.1%）",
-      proposedLabel: "拟发行估值（中位价 HK$13.88 · 招股书 p.128）",
-      points: [
-        { label: "A轮", val: 2.3, note: "2019-10" },
-        { label: "B轮", val: 5.0, note: "2019-12" },
-        { label: "21年转让", val: 10.0, note: "RMB 6.75/股" },
-        { label: "22年转让", val: 12.0, note: "RMB 8.10/股" },
-        { label: "24年增资", val: 18.2, note: "常州产投等" },
-        { label: "工业母机轮", val: 21.7, note: "2025-07" },
-        { label: "捷勃特换股", val: 27.1, note: "2025-11" },
-        { label: "拟发行", val: 44.28, note: "较末轮 +63.1%", proposed: true },
+    "preIpo": {
+      "roundsCount": "A轮至 2025-11 捷勃特换股等共 8 批次核心股权融资",
+      "earliestLabel": "A轮 2019-10 百度在线（RMB 1.66/股 · 折让 86.03%）",
+      "earliestDate": "2019-10",
+      "earliestCostHkd": 1.94,
+      "lastLabel": "2024–2025末轮 工业母机/深创投/捷勃特（RMB 8.09/股 · 折让 31.91%）",
+      "lastDate": "2025-11",
+      "lastCostHkd": 9.45,
+      "lockup": "上市起 12 个月法定禁售",
+      "sourcePages": [
+        128,
+        129,
+        130
       ],
+      "note": "11-23 调价重启招股区间 HK$12.07–15.69（可下调 10% 至 HK$10.87）；全部存量股东全流通 H 股受 12 个月法定禁售。"
     },
-    executionItems: [
-      { id: "03275-si-hpf", title: "社保及住房公积金未足额缴纳与第三方代缴", fact: "2023 年、2024 年、2025 年及截至 2026 年 5 月止五个月，社保及住房公积金供款差额分别为 RMB 330 万元、RMB 370 万元、RMB 410 万元及 RMB 90 万元，期内曾聘用第三方代理为部分雇员代缴供款。", action: "自 2026 年 7 月起已按规足额缴纳；常州钟楼区社保及市公积金分中心访谈表示无投诉不主动追缴，单一最大股东出具全额弥偿承诺。", pages: [208, 214, 215] },
-      { id: "03275-leased-prop", title: "九处境内租赁物业未备案及一处研发物业缺权属证明", fact: "截至最后实际可行日期，境内 13 处租赁物业中有 9 处尚未向主管部门办妥租赁备案登记（逾期未改每份最高罚款 RMB 1 万元），另有 1 处租赁研发物业业主未提供完整有效房产权证。", action: "中国法律顾问确认未备案不影响租约效力，截至披露日未收到责令登记或行政处罚通知，周边可替代物业充足。", pages: [213, 215, 216] },
-      { id: "03275-iso-special-rights", title: "数据安全认证、内控体系及上市前特别权利清理", fact: "已取得 ISO/IEC 27001 信息安全管理体系认证；历史融资曾由公司及单一最大股东成员授予赎回权、反摊薄及清算优先权。", action: "公司承担的特别权利已于 2025-06-30 不可撤销终止；股东个人承担的赎回权于首次递表前终止（附未上市恢复条件），公司无担保且不计负债。", pages: [130, 213, 216] },
+    "cornerstoneSummary": {
+      "countLabel": "0 家（重启轮未设基石）",
+      "lockupMonths": 0,
+      "amountHkdM": 0,
+      "note": "首轮（10-20）曾披露易北莱茵 US$200万（占发售约 2.2%）；11-23 重启版未设基石投资者。",
+      "sourcePage": 142
+    },
+    "valuationLadder": {
+      "unit": "RMB",
+      "prospectusPages": [
+        128,
+        129,
+        130
+      ],
+      "summaryText": "A轮 RMB 2.30 亿 → 24年增资 18.20 亿 → 捷勃特换股 27.14 亿 → 拟发行 44.29 亿（+63.2%）",
+      "proposedLabel": "拟发行（中位价 HK$13.88 · 招股书 p.128–130）",
+      "points": [
+        {
+          "label": "A轮",
+          "val": 2.3,
+          "date": "2019-10",
+          "costHkd": 1.94,
+          "note": "2019-10 百度在线"
+        },
+        {
+          "label": "B轮",
+          "val": 5.0,
+          "date": "2019-12",
+          "costHkd": 3.97,
+          "note": "2019-12 江苏拓邦"
+        },
+        {
+          "label": "21年转让",
+          "val": 10.0,
+          "date": "2021-12",
+          "costHkd": 7.89,
+          "note": "2021-12"
+        },
+        {
+          "label": "22年转让",
+          "val": 12.0,
+          "date": "2022-07",
+          "costHkd": 9.46,
+          "note": "2022-07"
+        },
+        {
+          "label": "24年增资",
+          "val": 18.2,
+          "date": "2025-05",
+          "costHkd": 9.45,
+          "note": "2025-05 缴足"
+        },
+        {
+          "label": "工业母机轮",
+          "val": 21.7,
+          "date": "2025-07",
+          "costHkd": 9.45,
+          "note": "2025-07 缴足"
+        },
+        {
+          "label": "25年4月融资",
+          "val": 24.27,
+          "date": "2025-08",
+          "costHkd": 9.45,
+          "note": "2025-08 缴足"
+        },
+        {
+          "label": "捷勃特换股",
+          "val": 27.14,
+          "date": "2025-11",
+          "costHkd": 9.45,
+          "note": "2025-11"
+        },
+        {
+          "label": "拟发行",
+          "val": 44.29,
+          "date": "2026-11",
+          "costHkd": 13.88,
+          "note": "较末轮 +63.2%",
+          "proposed": true
+        }
+      ]
+    },
+    "executionItems": [
+      {
+        "id": "03275-si-hpf",
+        "title": "社保及住房公积金未足额缴纳与第三方代缴",
+        "fact": "2023 年、2024 年、2025 年及截至 2026 年 5 月止五个月，社保及住房公积金供款差额分别为 RMB 330 万元、RMB 370 万元、RMB 410 万元及 RMB 90 万元，期内曾聘用第三方代理为部分雇员代缴供款。",
+        "action": "自 2026 年 7 月起已按规足额缴纳；常州钟楼区社保及市公积金分中心访谈表示无投诉不主动追缴，单一最大股东出具全额弥偿承诺。",
+        "pages": [
+          208,
+          214,
+          215
+        ]
+      },
+      {
+        "id": "03275-leased-prop",
+        "title": "九处境内租赁物业未备案及一处研发物业缺权属证明",
+        "fact": "截至最后实际可行日期，境内 13 处租赁物业中有 9 处尚未向主管部门办妥租赁备案登记（逾期未改每份最高罚款 RMB 1 万元），另有 1 处租赁研发物业业主未提供完整有效房产权证。",
+        "action": "中国法律顾问确认未备案不影响租约效力，截至披露日未收到责令登记或行政处罚通知，周边可替代物业充足。",
+        "pages": [
+          213,
+          215,
+          216
+        ]
+      },
+      {
+        "id": "03275-iso-special-rights",
+        "title": "数据安全认证、内控体系及上市前特别权利清理",
+        "fact": "已取得 ISO/IEC 27001 信息安全管理体系认证；历史融资曾由公司及单一最大股东成员授予赎回权、反摊薄及清算优先权。",
+        "action": "公司承担的特别权利已于 2025-06-30 不可撤销终止；股东个人承担的赎回权于首次递表前终止（附未上市恢复条件），公司无担保且不计负债。",
+        "pages": [
+          130,
+          213,
+          216
+        ]
+      }
     ],
+    "fxSource": "招股章程 p.74（HK$1.00 = RMB 0.85604）"
   },
-
   "offering:03364:2026-11-27": {
-    roundId: "offering:03364:2026-11-27",
-    code: "03364",
-    issuer: "袁记食品",
-    phase: "bookbuilding",
-    regimeTag: "主板 8.05(1) 盈利测试 · H股部分全流通",
-    postShares: 133706890,
-    offerShares: 16312300,
-    refPriceHkd: 25.50,
-    refPriceLabel: "指示区间中位 HK$25.50（HK$23.00–28.00）",
-    fxHkdPerRmb: 1.0804,
-    prospectusUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700017.pdf",
-    capTablePages: [119, 120, 121, 217],
-    shareholdingSlices: [
-      { key: "controlling", label: "控股股东集团（袁亮宏及员工平台）", sub: "袁记投资（3,521.8万未上市内资股+1,068.7万H股）、袁亮宏及4家佛山员工平台", shares: 96900000, isPublic: false, isFreeFloat: false, lockup: "6+6个月 / 法定12个月" },
-      { key: "coreConnected", label: "其他核心关连非公众股", sub: "其余存量股东均属独立第三方且 100% 转为 H 股", shares: 0, isPublic: false, isFreeFloat: false, lockup: "—" },
-      { key: "preIpoPublic", label: "Pre-IPO 公众H股股东", sub: "黑蚁资本 BA (5.33%) / 星翰创飨 (3.69%) / 佛山渝自己 / 厦门建发 / 益海嘉里等", shares: 20494590, isPublic: true, isFreeFloat: false, lockup: "法定12个月禁售" },
-      { key: "cornerstone", label: "基石投资者（按中位价计）", sub: "Brightness Ocean (US$500万) + 全顺香港 Richfirm (RMB 2,360万) · 合计 HK$6,681万", shares: 2620000, isPublic: true, isFreeFloat: false, lockup: "6个月禁售" },
-      { key: "intlExCornerstone", label: "国际配售无禁售机构盘", sub: "国际配售 1,468.1万股扣减基石后净额", shares: 12061000, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
-      { key: "hkPublic", label: "香港公开发售", sub: "初始 10.00%（1,631,300 股 · 可重新分配）", shares: 1631300, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
+    "roundId": "offering:03364:2026-11-27",
+    "code": "03364",
+    "issuer": "袁记食品",
+    "phase": "bookbuilding",
+    "regimeTag": "主板 8.05(1) 盈利测试 · H股部分全流通",
+    "postShares": 133706890,
+    "offerShares": 16312300,
+    "refPriceHkd": 25.5,
+    "refPriceLabel": "指示区间中位 HK$25.50（HK$23.00–28.00）",
+    "fxHkdPerRmb": 1.1687,
+    "prospectusUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf",
+    "capTablePages": [
+      119,
+      120,
+      121,
+      217
     ],
-    floatSummary: {
-      publicShares: 36806890,
-      publicPct: 27.53,
-      publicRuleNote: "LR 19A.13A(1) 门槛 ≥25%（市值 ≤60亿港元档 · 高出 +2.53pct）",
-      freeShares: 13692300,
-      freePct: 10.24,
-      freeHkdM: 349.15,
-      freeRuleNote: "LR 19A.13C(1) 门槛 ≥10% 且 ≥HK$5,000万（低端 HK$23.00 对应 10.03% / HK$3.08亿）",
-      lockupNote: "控股股东保留 3,521.8万未上市内资股 · 存量H股锁12个月 · 基石锁6个月",
+    "shareholdingSlices": [
+      {
+        "key": "controlling",
+        "label": "控股股东集团（袁亮宏及员工平台）",
+        "sub": "袁记投资（3,521.8万未上市内资股+1,068.7万H股）、袁亮宏及4家佛山员工平台",
+        "shares": 96900000,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "6+6个月 / 法定12个月"
+      },
+      {
+        "key": "coreConnected",
+        "label": "其他核心关连非公众股",
+        "sub": "其余存量股东均属独立第三方且 100% 转为 H 股",
+        "shares": 0,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "—"
+      },
+      {
+        "key": "preIpoPublic",
+        "label": "Pre-IPO 公众H股股东",
+        "sub": "黑蚁资本 BA (5.33%) / 星翰创飨 (3.69%) / 佛山渝自己 / 厦门建发 / 益海嘉里等",
+        "shares": 20494590,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "法定12个月禁售"
+      },
+      {
+        "key": "cornerstone",
+        "label": "基石投资者（按中位价计）",
+        "sub": "Brightness Ocean (US$500万) + 全顺香港 Richfirm (RMB 2,360万) · 合计 HK$6,681万",
+        "shares": 2620000,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "6个月禁售"
+      },
+      {
+        "key": "intlExCornerstone",
+        "label": "国际配售无禁售机构盘",
+        "sub": "国际配售 1,468.1万股扣减基石后净额",
+        "shares": 12061000,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      },
+      {
+        "key": "hkPublic",
+        "label": "香港公开发售",
+        "sub": "初始 10.00%（1,631,300 股 · 可重新分配）",
+        "shares": 1631300,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      }
+    ],
+    "floatSummary": {
+      "publicShares": 36806890,
+      "publicPct": 27.53,
+      "publicRuleNote": "LR 19A.13A(1) 门槛 ≥25%（市值 ≤60亿港元档 · 高出 +2.53pct）",
+      "freeShares": 13692300,
+      "freePct": 10.24,
+      "freeHkdM": 349.15,
+      "freeRuleNote": "LR 19A.13C(1) 门槛 ≥10% 且 ≥HK$5,000万（低端 HK$23.00 对应 10.03% / HK$3.08亿）",
+      "lockupNote": "控股股东保留 3,521.8万未上市内资股 · 存量H股锁12个月 · 基石锁6个月"
     },
-    greenShoe: {
-      status: "no_option",
-      label: "不设绿鞋 · 无稳市商",
-      maxShares: 0,
-      pctOfOffer: 0,
-      stabilizingManager: "未委任（No Stabilizing Manager）",
-      note: "招股章程明确披露不设超额配股权、不委任稳定价格经办人，亦无基石延迟交付安排。",
-      sourcePage: 271,
+    "greenShoe": {
+      "status": "no_option",
+      "label": "不设绿鞋 · 无稳市商",
+      "maxShares": 0,
+      "pctOfOffer": 0,
+      "stabilizingManager": "未委任（No Stabilizing Manager）",
+      "note": "招股章程明确披露不设超额配股权、不委任稳定价格经办人，亦无基石延迟交付安排。",
+      "sourcePage": 271
     },
-    preIpo: {
-      roundsCount: "A轮 / B轮 / B+轮 共 3 轮（募资 RMB 4.60亿）",
-      earliestLabel: "A轮 2023-06（RMB 19.70/股 · 折让 9.71%）",
-      earliestCostHkd: 23.02,
-      lastLabel: "B+轮 2025-12（RMB 29.81/股 · 较中位价溢价成本 [36.63]%）",
-      lastCostHkd: 34.84,
-      lockup: "上市起 12 个月法定禁售",
-      note: "2025-12 末轮 B+（星翰/黑蚁/建发/益海嘉里等）每股成本折合约 HK$34.84，按招股价中位 HK$25.50 计账面约 0.73x (−26.8%)。",
-      sourcePages: [113, 116],
+    "preIpo": {
+      "roundsCount": "A轮 / B轮 / B+轮 共 3 轮（募资 RMB 4.60亿）",
+      "earliestLabel": "A轮 2023-06（RMB 19.70/股 · 折让 9.71%）",
+      "earliestDate": "2023-06",
+      "earliestCostHkd": 23.02,
+      "lastLabel": "B+轮 2025-12（RMB 29.81/股 · 较中位价溢价 36.63%）",
+      "lastDate": "2025-12",
+      "lastCostHkd": 34.84,
+      "lockup": "上市起 12 个月法定禁售",
+      "sourcePages": [
+        113
+      ]
     },
-    cornerstoneSummary: {
-      countLabel: "2 家基石 · HK$6,681万",
-      lockupMonths: 6,
-      amountHkdM: 66.81,
-      note: "Brightness Ocean（星翰创飨紧密联系人，US$500万）+ 全顺香港 Richfirm（RMB 2,360万），占发售股份 14.6%–17.8%。",
-      sourcePage: 217,
+    "cornerstoneSummary": {
+      "countLabel": "2 家基石 · HK$6,681万",
+      "lockupMonths": 6,
+      "amountHkdM": 66.81,
+      "note": "Brightness Ocean（星翰创飨紧密联系人，US$500万）+ 全顺香港 Richfirm（RMB 2,360万），占发售股份 14.6%–17.8%。",
+      "sourcePage": 217
     },
-    valuationLadder: {
-      prospectusPages: [110, 112, 113],
-      summaryText: "A 轮 RMB 20.0 亿 → B 轮 25.0 亿 → B+ 轮 35.0 亿 → 拟发行 31.56 亿（较末轮 −9.8%）",
-      proposedLabel: "拟发行估值（中位价 HK$25.50 · 招股书 p.113）",
-      points: [
-        { label: "A轮", val: 20.0, note: "2023-06" },
-        { label: "B轮", val: 25.0, note: "2025-09" },
-        { label: "B+轮", val: 35.0, note: "2025-12" },
-        { label: "拟发行", val: 31.56, note: "较末轮 −9.8%", proposed: true },
+    "valuationLadder": {
+      "unit": "RMB",
+      "prospectusPages": [
+        113
       ],
+      "summaryText": "A轮 RMB 20.00 亿 → B轮 25.00 亿 → B+轮 35.00 亿 → 拟发行 29.17 亿（−16.7%）",
+      "proposedLabel": "拟发行（中位价 HK$25.50 · 招股书 p.113）",
+      "points": [
+        {
+          "label": "A轮",
+          "val": 20.0,
+          "date": "2023-06",
+          "costHkd": 23.02,
+          "note": "2023-06"
+        },
+        {
+          "label": "B轮",
+          "val": 25.0,
+          "date": "2025-09",
+          "costHkd": 27.06,
+          "note": "2025-09"
+        },
+        {
+          "label": "B+轮",
+          "val": 35.0,
+          "date": "2025-12",
+          "costHkd": 34.84,
+          "note": "2025-12 末轮"
+        },
+        {
+          "label": "拟发行",
+          "val": 29.17,
+          "date": "2026-11",
+          "costHkd": 25.5,
+          "note": "较末轮 −16.7%",
+          "proposed": true
+        }
+      ]
     },
-    executionItems: [
-      { id: "03364-si-hpf", title: "社保及住房公积金历史供款差额", fact: "2023 年、2024 年、2025 年及截至 2026 年 5 月止五个月，员工社保及住房公积金未足额供款差额分别为 RMB 4,160 万元、RMB 3,600 万元、RMB 3,160 万元及 RMB 1,140 万元。", action: "已取得地方社保及公积金主管部门出具的无行政处罚证明，期内未收到集中追缴通知或重大劳动投诉，未计提拨备并已修订人力资源合规制度。", pages: [184, 185] },
-      { id: "03364-leased-usage", title: "租赁物业未办理备案及五处自营店证载用途不一致", fact: "部分租赁物业尚未完成房屋租赁登记备案（逾期未改每份最高罚款 RMB 1 万元）；截至 2026-05-31，5 处自营门店租赁物业（合计 328.52 平方米）产权证载用途为住宅或办公。", action: "中国法律顾问指出用途不一致可对出租人处以每份最高 RMB 3 万元罚款；相关门店面积及收入占比微小且具备同条件替代房源。", pages: [182, 183] },
-      { id: "03364-food-prepaid-ic", title: "食品经营许可证、单用途预付卡备案及内控稽核", fact: "主营业务须持有《食品经营许可证》并办理单用途商业预付卡备案；内控体系涵盖约 200 项管理制度并设稽核部与匿名 OA 反舞弊通道。", action: "截至最后实际可行日期各项重大业务牌照均有效存续；历史上市前投资者赎回权中公司义务于股改基准日自始终止、实控人义务于递表前终止。", pages: [114, 183, 184] },
+    "executionItems": [
+      {
+        "id": "03364-si-hpf",
+        "title": "社保及住房公积金历史供款差额",
+        "fact": "2023 年、2024 年、2025 年及截至 2026 年 5 月止五个月，员工社保及住房公积金未足额供款差额分别为 RMB 4,160 万元、RMB 3,600 万元、RMB 3,160 万元及 RMB 1,140 万元。",
+        "action": "已取得地方社保及公积金主管部门出具的无行政处罚证明，期内未收到集中追缴通知或重大劳动投诉，未计提拨备并已修订人力资源合规制度。",
+        "pages": [
+          184,
+          185
+        ]
+      },
+      {
+        "id": "03364-leased-usage",
+        "title": "租赁物业未办理备案及五处自营店证载用途不一致",
+        "fact": "部分租赁物业尚未完成房屋租赁登记备案（逾期未改每份最高罚款 RMB 1 万元）；截至 2026-05-31，5 处自营门店租赁物业（合计 328.52 平方米）产权证载用途为住宅或办公。",
+        "action": "中国法律顾问指出用途不一致可对出租人处以每份最高 RMB 3 万元罚款；相关门店面积及收入占比微小且具备同条件替代房源。",
+        "pages": [
+          182,
+          183
+        ]
+      },
+      {
+        "id": "03364-food-prepaid-ic",
+        "title": "食品经营许可证、单用途预付卡备案及内控稽核",
+        "fact": "主营业务须持有《食品经营许可证》并办理单用途商业预付卡备案；内控体系涵盖约 200 项管理制度并设稽核部与匿名 OA 反舞弊通道。",
+        "action": "截至最后实际可行日期各项重大业务牌照均有效存续；历史上市前投资者赎回权中公司义务于股改基准日自始终止、实控人义务于递表前终止。",
+        "pages": [
+          114,
+          183,
+          184
+        ]
+      }
     ],
+    "fxSource": "招股书 p.76（HK$1.00 = RMB 0.85562）"
   },
-
   "offering:03707:2026-11-27": {
-    roundId: "offering:03707:2026-11-27",
-    code: "03707",
-    issuer: "镇江贝斯特",
-    phase: "bookbuilding",
-    regimeTag: "主板 8.05(1) · 含视同库存股核减口径",
-    postShares: 399990780,
-    offerShares: 39999000,
-    refPriceHkd: 6.50,
-    refPriceLabel: "指示区间中位 HK$6.50（HK$6.00–7.00）",
-    fxHkdPerRmb: 1.09,
-    prospectusUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700015.pdf",
-    capTablePages: [122, 130, 131, 218],
-    shareholdingSlices: [
-      { key: "controlling", label: "控股股东（正心德蓄）", sub: "实控人控股载体全流通H股，不计入公众股", shares: 135776570, isPublic: false, isFreeFloat: false, lockup: "6+6个月 / 法定12个月" },
-      { key: "coreConnected", label: "董事、员工平台及未转H国资股", sub: "郭明波 / 李成斌 / 镇江德茂 / 上海德茂（180万股视同库存股）+ 镇江产发未上市股 (223.6万股)", shares: 46906890, isPublic: false, isFreeFloat: false, lockup: "法定12个月" },
-      { key: "preIpoPublic", label: "Pre-IPO 公众H股股东", sub: "河床明珠 / 牧屿 / 中芯聚源疌芯 / 小米长江 / 丹禾等独立股东全流通H股", shares: 177308320, isPublic: true, isFreeFloat: false, lockup: "法定12个月禁售" },
-      { key: "cornerstone", label: "基石投资者", sub: "未设基石投资者（100% 市场化配售）", shares: 0, isPublic: true, isFreeFloat: false, lockup: "无基石" },
-      { key: "intlExCornerstone", label: "国际配售无禁售机构盘", sub: "初始 90.00%（35,999,000 股 · 可重新分配）", shares: 35999000, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
-      { key: "hkPublic", label: "香港公开发售", sub: "初始 10.00%（4,000,000 股 · 可重新分配）", shares: 4000000, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
+    "roundId": "offering:03707:2026-11-27",
+    "code": "03707",
+    "issuer": "镇江贝斯特",
+    "phase": "bookbuilding",
+    "regimeTag": "主板 8.05(1) · 含视同库存股核减口径",
+    "postShares": 399990780,
+    "offerShares": 39999000,
+    "refPriceHkd": 6.5,
+    "refPriceLabel": "指示区间中位 HK$6.50（HK$6.00–7.00）",
+    "fxHkdPerRmb": 1.1688,
+    "prospectusUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700021.pdf",
+    "capTablePages": [
+      122,
+      130,
+      131,
+      218
     ],
-    floatSummary: {
-      publicShares: 217307320,
-      publicPct: 54.57,
-      publicRuleNote: "LR 19A.13A(1) 门槛 ≥25%（按剔除 1,799,960 股视同库存股后分母 398,190,820 股计）",
-      freeShares: 39999000,
-      freePct: 10.05,
-      freeHkdM: 260.0,
-      freeRuleNote: "LR 19A.13C(1)(a) 门槛 ≥10% 且 ≥HK$5,000万（除库存股后占 10.05%，市值 HK$2.40–2.80亿）",
-      lockupNote: "全部存量股东锁12个月 · 上海德茂 180万股视同库存股 · 无基石锁仓",
+    "shareholdingSlices": [
+      {
+        "key": "controlling",
+        "label": "控股股东（正心德蓄）",
+        "sub": "实控人控股载体全流通H股，不计入公众股",
+        "shares": 135776570,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "6+6个月 / 法定12个月"
+      },
+      {
+        "key": "coreConnected",
+        "label": "董事、员工平台及未转H国资股",
+        "sub": "郭明波 / 李成斌 / 镇江德茂 / 上海德茂（180万股视同库存股）+ 镇江产发未上市股 (223.6万股)",
+        "shares": 46906890,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "法定12个月"
+      },
+      {
+        "key": "preIpoPublic",
+        "label": "Pre-IPO 公众H股股东",
+        "sub": "河床明珠 / 牧屿 / 中芯聚源疌芯 / 小米长江 / 丹禾等独立股东全流通H股",
+        "shares": 177308320,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "法定12个月禁售"
+      },
+      {
+        "key": "cornerstone",
+        "label": "基石投资者",
+        "sub": "未设基石投资者（100% 市场化配售）",
+        "shares": 0,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "无基石"
+      },
+      {
+        "key": "intlExCornerstone",
+        "label": "国际配售无禁售机构盘",
+        "sub": "初始 90.00%（35,999,000 股 · 可重新分配）",
+        "shares": 35999000,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      },
+      {
+        "key": "hkPublic",
+        "label": "香港公开发售",
+        "sub": "初始 10.00%（4,000,000 股 · 可重新分配）",
+        "shares": 4000000,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      }
+    ],
+    "floatSummary": {
+      "publicShares": 217307320,
+      "publicPct": 54.57,
+      "publicRuleNote": "LR 19A.13A(1) 门槛 ≥25%（按剔除 1,799,960 股视同库存股后分母 398,190,820 股计）",
+      "freeShares": 39999000,
+      "freePct": 10.05,
+      "freeHkdM": 260,
+      "freeRuleNote": "LR 19A.13C(1)(a) 门槛 ≥10% 且 ≥HK$5,000万（除库存股后占 10.05%，市值 HK$2.40–2.80亿）",
+      "lockupNote": "全部存量股东锁12个月 · 上海德茂 180万股视同库存股 · 无基石锁仓"
     },
-    greenShoe: {
-      status: "no_option",
-      label: "不设绿鞋 · 无稳市安排",
-      maxShares: 0,
-      pctOfOffer: 0,
-      stabilizingManager: "未设超额配股权",
-      note: "全球发售固定 39,999,000 股 H 股，未设超额配股权或稳定价格行动。",
-      sourcePage: 286,
+    "greenShoe": {
+      "status": "no_option",
+      "label": "不设绿鞋 · 无稳市安排",
+      "maxShares": 0,
+      "pctOfOffer": 0,
+      "stabilizingManager": "未设超额配股权",
+      "note": "全球发售固定 39,999,000 股 H 股，未设超额配股权或稳定价格行动。",
+      "sourcePage": 286
     },
-    preIpo: {
-      roundsCount: "2020–2025 多轮增资及老股转让",
-      earliestLabel: "2020-09 增资 疌芯/牧屿等（RMB 3.04/股 · 折让 45.34%）",
-      earliestCostHkd: 3.55,
-      lastLabel: "2025 老股转让（RMB 4.27/股 · 折让 23.22%）",
-      lastCostHkd: 4.99,
-      lockup: "上市起 12 个月法定禁售",
-      note: "全程未向 Pre-IPO 投资者授予赎回权；按中位价 HK$6.50 计，首轮账面约 1.83x (+83.0%)，末轮约 1.30x (+30.2%)。",
-      sourcePages: [123, 124, 125],
+    "preIpo": {
+      "roundsCount": "2020–2025 增资及老股转让共 5 批次",
+      "earliestLabel": "2020-09/2021-01 增资 疌芯/牧屿等（RMB 3.04/股 · 折让 45.34%）",
+      "earliestDate": "2021-01",
+      "earliestCostHkd": 3.55,
+      "lastLabel": "2025-12 老股转让（RMB 4.27/股 · 折让 23.22%）",
+      "lastDate": "2025-12",
+      "lastCostHkd": 4.99,
+      "lockup": "上市起 12 个月法定禁售",
+      "sourcePages": [
+        123,
+        124,
+        125
+      ]
     },
-    cornerstoneSummary: {
-      countLabel: "0 家（无基石配售）",
-      lockupMonths: 0,
-      amountHkdM: 0,
-      note: "全部 39,999,000 股发售股份计入首日无禁售自由流通盘（除视同库存股后占 10.05%）。",
-      sourcePage: 131,
+    "cornerstoneSummary": {
+      "countLabel": "0 家（无基石配售）",
+      "lockupMonths": 0,
+      "amountHkdM": 0,
+      "note": "全部 39,999,000 股发售股份计入首日无禁售自由流通盘（除视同库存股后占 10.05%）。",
+      "sourcePage": 131
     },
-    valuationLadder: {
-      prospectusPages: [123, 124],
-      summaryText: "2020 增资 RMB 10.3 亿 → 2021 增资 18.36 亿 → 2025 转让 14.77 亿 → 拟发行 23.85 亿（+61.5%）",
-      proposedLabel: "拟发行估值（中位价 HK$6.50 · 招股书 p.123–124）",
-      points: [
-        { label: "20年增资", val: 10.3, note: "RMB 3.04/股" },
-        { label: "21年初转让", val: 15.0, note: "小米长江等" },
-        { label: "21年5月转让", val: 18.0, note: "RMB 5.31/股" },
-        { label: "21年11月增资", val: 18.36, note: "九州舜创" },
-        { label: "25年老股转让", val: 14.77, note: "RMB 4.27/股" },
-        { label: "拟发行", val: 23.85, note: "较25年 +61.5%", proposed: true },
+    "valuationLadder": {
+      "unit": "RMB",
+      "prospectusPages": [
+        123,
+        124,
+        125
       ],
+      "summaryText": "20年增资 RMB 10.30 亿 → 21年5月转让 18.00 亿 → 25年老股转让 14.77 亿 → 拟发行 22.25 亿（+50.6%）",
+      "proposedLabel": "拟发行（中位价 HK$6.50 · 招股书 p.123–125）",
+      "points": [
+        {
+          "label": "20年增资",
+          "val": 10.3,
+          "date": "2021-01",
+          "costHkd": 3.55,
+          "note": "2021-01 缴足"
+        },
+        {
+          "label": "21年初转让",
+          "val": 15.0,
+          "date": "2021-02",
+          "costHkd": 5.18,
+          "note": "2021-02 小米长江等"
+        },
+        {
+          "label": "21年5月转让",
+          "val": 18.0,
+          "date": "2021-05",
+          "costHkd": 6.21,
+          "note": "2021-05"
+        },
+        {
+          "label": "21年11月增资",
+          "val": 18.36,
+          "date": "2021-11",
+          "costHkd": 6.21,
+          "note": "2021-11 九州舜创"
+        },
+        {
+          "label": "25年老股转让",
+          "val": 14.77,
+          "date": "2025-12",
+          "costHkd": 4.99,
+          "note": "2025-12 缴足"
+        },
+        {
+          "label": "拟发行",
+          "val": 22.25,
+          "date": "2026-11",
+          "costHkd": 6.5,
+          "note": "较末轮 +50.6%",
+          "proposed": true
+        }
+      ]
     },
-    executionItems: [
-      { id: "03707-si-hpf", title: "社保及住房公积金差额与上市后窗口期分阶段整改", fact: "2023 年、2024 年、2025 年及截至 2026 年 9 月止九个月，社保及公积金供款差额分别约 RMB 90 万元、RMB 120 万元、RMB 300 万元及 RMB 240 万元（中国法律顾问测算最高潜在罚款上限约 RMB 1,450 万元）。", action: "部分员工倾向在户籍地缴存或维持较低基数而无法于上市前全员调增；公司计划于上市后一年内当地基数调整窗口分阶段上调，并已取得主要附属公司所在地主管部门无处罚证明。", pages: [189, 190] },
-      { id: "03707-leased-filing", title: "37 处境内租赁物业未办理房屋租赁登记备案", fact: "境内共租赁 38 处生产及办公物业（总建面约 20,929 平方米），其中 37 处（约 12,859 平方米）因出租人未配合提交材料而尚未办理房屋租赁备案。", action: "中国法律顾问确认未备案不影响租约法律效力，逾期未整改的最高潜在行政罚款合计约 RMB 40 万元（每份最高 RMB 1 万元）。", pages: [191] },
-      { id: "03707-ic-silver-sze", title: "银粉原材料锁价内控、独立内控审查及前次深交所辅导", fact: "针对光伏导电银浆主要原料银粉价格波动实施上下游同步锁价及白银期货经济对冲（未采用套期会计）；2021–2022 年曾完成深交所创业板辅导验收但未正式递表。", action: "已聘请独立内控顾问就主要业务流程完成上市内控审查及整改复核；董事及独家保荐人确认前次创业板辅导无遗留监管问询或中介分歧。", pages: [123, 200, 202] },
+    "executionItems": [
+      {
+        "id": "03707-si-hpf",
+        "title": "社保及住房公积金差额与上市后窗口期分阶段整改",
+        "fact": "2023 年、2024 年、2025 年及截至 2026 年 9 月止九个月，社保及公积金供款差额分别约 RMB 90 万元、RMB 120 万元、RMB 300 万元及 RMB 240 万元（中国法律顾问测算最高潜在罚款上限约 RMB 1,450 万元）。",
+        "action": "部分员工倾向在户籍地缴存或维持较低基数而无法于上市前全员调增；公司计划于上市后一年内当地基数调整窗口分阶段上调，并已取得主要附属公司所在地主管部门无处罚证明。",
+        "pages": [
+          189,
+          190
+        ]
+      },
+      {
+        "id": "03707-leased-filing",
+        "title": "37 处境内租赁物业未办理房屋租赁登记备案",
+        "fact": "境内共租赁 38 处生产及办公物业（总建面约 20,929 平方米），其中 37 处（约 12,859 平方米）因出租人未配合提交材料而尚未办理房屋租赁备案。",
+        "action": "中国法律顾问确认未备案不影响租约法律效力，逾期未整改的最高潜在行政罚款合计约 RMB 40 万元（每份最高 RMB 1 万元）。",
+        "pages": [
+          191
+        ]
+      },
+      {
+        "id": "03707-ic-silver-sze",
+        "title": "银粉原材料锁价内控、独立内控审查及前次深交所辅导",
+        "fact": "针对光伏导电银浆主要原料银粉价格波动实施上下游同步锁价及白银期货经济对冲（未采用套期会计）；2021–2022 年曾完成深交所创业板辅导验收但未正式递表。",
+        "action": "已聘请独立内控顾问就主要业务流程完成上市内控审查及整改复核；董事及独家保荐人确认前次创业板辅导无遗留监管问询或中介分歧。",
+        "pages": [
+          123,
+          200,
+          202
+        ]
+      }
     ],
+    "fxSource": "招股书 p.76（HK$1.00 = RMB 0.8556）"
   },
-
   "offering:00977:2026-11-30": {
-    roundId: "offering:00977:2026-11-30",
-    code: "00977",
-    issuer: "酷芯",
-    phase: "bookbuilding",
-    regimeTag: "主板 8.05(3) 端侧AI芯片 · 机制B",
-    postShares: 34318068,
-    offerShares: 3431850,
-    refPriceHkd: 128.10,
-    refPriceLabel: "指示区间中位 HK$128.10（HK$125.00–131.20 · 下调底价 HK$116.56）",
-    fxHkdPerRmb: 1.1545,
-    prospectusUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000009.pdf",
-    capTablePages: [124, 125, 227, 292],
-    shareholdingSlices: [
-      { key: "controlling", label: "单一最大股东一致行动组", sub: "沈泊博士 / 姚海平 / 钟琪及上海灵眸 / 慧眸 / 集轩 3 家员工平台", shares: 10144419, isPublic: false, isFreeFloat: false, lockup: "首6个月+法定12个月" },
-      { key: "coreConnected", label: "主要股东兆易创新 GigaDevice", sub: "持股 11.50% 核心关连人士（319.9万H股 + 2026-07受让 74.7万未上市内资股）", shares: 3946342, isPublic: false, isFreeFloat: false, lockup: "法定12个月" },
-      { key: "preIpoPublic", label: "Pre-IPO 公众H股股东", sub: "高秉强教授 (5.33%) / 合肥国资系 (5.00%) / 三一华胥 (4.43%) / 湖南钧矽等", shares: 16795457, isPublic: true, isFreeFloat: false, lockup: "法定12个月禁售" },
-      { key: "cornerstone", label: "基石投资者", sub: "未设基石投资者（100% 市场化建档）", shares: 0, isPublic: true, isFreeFloat: false, lockup: "无基石" },
-      { key: "intlExCornerstone", label: "国际配售无禁售机构盘", sub: "初始 90.00%（3,088,650 股 · 机制 B）", shares: 3088650, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
-      { key: "hkPublic", label: "香港公开发售", sub: "初始 10.00%（343,200 股 · 机制 B 无强制回拨）", shares: 343200, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
+    "roundId": "offering:00977:2026-11-30",
+    "code": "00977",
+    "issuer": "酷芯",
+    "phase": "bookbuilding",
+    "regimeTag": "主板 8.05(3) 端侧AI芯片 · 机制B",
+    "postShares": 34318068,
+    "offerShares": 3431850,
+    "refPriceHkd": 128.1,
+    "refPriceLabel": "指示区间中位 HK$128.10（HK$125.00–131.20 · 下调底价 HK$116.56）",
+    "fxHkdPerRmb": 1.1545,
+    "prospectusUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000009.pdf",
+    "capTablePages": [
+      124,
+      125,
+      227,
+      292
     ],
-    floatSummary: {
-      publicShares: 20227307,
-      publicPct: 58.94,
-      publicRuleNote: "LR 19A.13A(1) 门槛 ≥25%（占 H 股类别 60.25%）",
-      freeShares: 3431850,
-      freePct: 10.00,
-      freeHkdM: 439.62,
-      freeRuleNote: "LR 19A.13C 门槛 ≥10% H股类别且 ≥HK$5,000万（占 H 股 10.22%，下调底价市值 HK$4.00亿）",
-      lockupNote: "兆易创新保留 74.7万未上市股 · 存量股东锁12个月 · 无基石锁仓",
+    "shareholdingSlices": [
+      {
+        "key": "controlling",
+        "label": "单一最大股东一致行动组",
+        "sub": "沈泊博士 / 姚海平 / 钟琪及上海灵眸 / 慧眸 / 集轩 3 家员工平台",
+        "shares": 10144419,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "首6个月+法定12个月"
+      },
+      {
+        "key": "coreConnected",
+        "label": "主要股东兆易创新 GigaDevice",
+        "sub": "持股 11.50% 核心关连人士（319.9万H股 + 2026-07受让 74.7万未上市内资股）",
+        "shares": 3946342,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "法定12个月"
+      },
+      {
+        "key": "preIpoPublic",
+        "label": "Pre-IPO 公众H股股东",
+        "sub": "高秉强教授 (5.33%) / 合肥国资系 (5.00%) / 三一华胥 (4.43%) / 湖南钧矽等",
+        "shares": 16795457,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "法定12个月禁售"
+      },
+      {
+        "key": "cornerstone",
+        "label": "基石投资者",
+        "sub": "未设基石投资者（100% 市场化建档）",
+        "shares": 0,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "无基石"
+      },
+      {
+        "key": "intlExCornerstone",
+        "label": "国际配售无禁售机构盘",
+        "sub": "初始 90.00%（3,088,650 股 · 机制 B）",
+        "shares": 3088650,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      },
+      {
+        "key": "hkPublic",
+        "label": "香港公开发售",
+        "sub": "初始 10.00%（343,200 股 · 机制 B 无强制回拨）",
+        "shares": 343200,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      }
+    ],
+    "floatSummary": {
+      "publicShares": 20227307,
+      "publicPct": 58.94,
+      "publicRuleNote": "LR 19A.13A(1) 门槛 ≥25%（占 H 股类别 60.25%）",
+      "freeShares": 3431850,
+      "freePct": 10,
+      "freeHkdM": 439.62,
+      "freeRuleNote": "LR 19A.13C 门槛 ≥10% H股类别且 ≥HK$5,000万（占 H 股 10.22%，下调底价市值 HK$4.00亿）",
+      "lockupNote": "兆易创新保留 74.7万未上市股 · 存量股东锁12个月 · 无基石锁仓"
     },
-    greenShoe: {
-      status: "no_option",
-      label: "不设绿鞋 · 无稳市安排",
-      maxShares: 0,
-      pctOfOffer: 0,
-      stabilizingManager: "未设超额配股权",
-      note: "采用机制 B 固定发行 3,431,850 股 H 股（每手 50 股），未设超额配股权或稳定价格行动。",
-      sourcePage: 289,
+    "greenShoe": {
+      "status": "no_option",
+      "label": "不设绿鞋 · 无稳市安排",
+      "maxShares": 0,
+      "pctOfOffer": 0,
+      "stabilizingManager": "未设超额配股权",
+      "note": "采用机制 B 固定发行 3,431,850 股 H 股（每手 50 股），未设超额配股权或稳定价格行动。",
+      "sourcePage": 289
     },
-    preIpo: {
-      roundsCount: "A轮至C轮及2026老股受让共 8 批次",
-      earliestLabel: "A轮 2020-03（RMB 55.56/股 · 折让 49.93%）",
-      earliestCostHkd: 64.14,
-      lastLabel: "C轮 2026-04 产业增资（RMB 87.90/股 · 折让 20.78%）/ 2026-07受让（RMB 69.90）",
-      lastCostHkd: 101.48,
-      lockup: "上市起 12 个月法定禁售",
-      note: "2022 年 B++ 轮投后估值 RMB 29.4亿（RMB 107.98/股），2025 年底 C 轮估值 RMB 27.1亿；按中位价 HK$128.10 计 C 轮账面约 1.26x (+26.2%)。",
-      sourcePages: [116, 117],
+    "preIpo": {
+      "roundsCount": "A轮至 C轮及 2026 老股受让共 8 批次",
+      "earliestLabel": "A轮 2020-03（RMB 55.56/股 · 折让 49.93%）",
+      "earliestDate": "2020-03",
+      "earliestCostHkd": 64.15,
+      "lastLabel": "C轮 2026-04（RMB 87.90/股 · 折让 20.78%）/ 2026-07受让（RMB 69.90）",
+      "lastDate": "2026-07",
+      "lastCostHkd": 80.7,
+      "lockup": "上市起 12 个月法定禁售",
+      "sourcePages": [
+        116,
+        117
+      ]
     },
-    cornerstoneSummary: {
-      countLabel: "0 家（无基石配售）",
-      lockupMonths: 0,
-      amountHkdM: 0,
-      note: "未设基石投资者，新发 3,431,850 股全数计入首日无禁售流通股（占 H 股类别 10.22%）。",
-      sourcePage: 124,
+    "cornerstoneSummary": {
+      "countLabel": "0 家（无基石配售）",
+      "lockupMonths": 0,
+      "amountHkdM": 0,
+      "note": "未设基石投资者，新发 3,431,850 股全数计入首日无禁售流通股（占 H 股类别 10.22%）。",
+      "sourcePage": 124
     },
-    valuationLadder: {
-      prospectusPages: [116, 117],
-      summaryText: "A 轮 RMB 10.6 亿 → B++ 轮 29.4 亿 → C 轮 27.1 亿 → 拟发行 38.08 亿（较 C 轮 +40.5%）",
-      proposedLabel: "拟发行估值（中位价 HK$128.10 · 招股书 p.116）",
-      points: [
-        { label: "A轮", val: 10.6, note: "2020-03" },
-        { label: "B轮", val: 18.4, note: "2020-12" },
-        { label: "B+轮", val: 22.8, note: "2021-11" },
-        { label: "B++轮", val: 29.4, note: "2022-11" },
-        { label: "C轮", val: 27.1, note: "2026-04" },
-        { label: "26年转让", val: 21.6, note: "老股受让" },
-        { label: "拟发行", val: 38.08, note: "较C轮 +40.5%", proposed: true },
+    "valuationLadder": {
+      "unit": "RMB",
+      "prospectusPages": [
+        116,
+        117
       ],
+      "summaryText": "A轮 RMB 10.60 亿 → B++轮 29.40 亿 → 26年转让 21.60 亿 → 拟发行 38.08 亿（+76.3%）",
+      "proposedLabel": "拟发行（中位价 HK$128.10 · 招股书 p.116–117）",
+      "points": [
+        {
+          "label": "A轮",
+          "val": 10.6,
+          "date": "2020-03",
+          "costHkd": 64.15,
+          "note": "2020-03"
+        },
+        {
+          "label": "B轮",
+          "val": 18.4,
+          "date": "2020-12",
+          "costHkd": 84.72,
+          "note": "2020-12"
+        },
+        {
+          "label": "21年转让",
+          "val": 19.0,
+          "date": "2021-11",
+          "costHkd": 87.48,
+          "note": "2021-11 老股转让"
+        },
+        {
+          "label": "B+轮",
+          "val": 22.8,
+          "date": "2021-11",
+          "costHkd": 101.29,
+          "note": "2021-11"
+        },
+        {
+          "label": "B++轮",
+          "val": 29.4,
+          "date": "2022-11",
+          "costHkd": 124.67,
+          "note": "2022-11"
+        },
+        {
+          "label": "23年转让",
+          "val": 24.5,
+          "date": "2023-12",
+          "costHkd": 104.07,
+          "note": "2023-12"
+        },
+        {
+          "label": "C轮",
+          "val": 27.1,
+          "date": "2026-04",
+          "costHkd": 101.48,
+          "note": "2026-04"
+        },
+        {
+          "label": "26年转让",
+          "val": 21.6,
+          "date": "2026-07",
+          "costHkd": 80.7,
+          "note": "2026-07 受让"
+        },
+        {
+          "label": "拟发行",
+          "val": 38.08,
+          "date": "2026-11",
+          "costHkd": 128.1,
+          "note": "较末轮 +76.3%",
+          "proposed": true
+        }
+      ]
     },
-    executionItems: [
-      { id: "00977-labor-dispatch", title: "往绩期劳务派遣用工比例超逾 10% 上限及整改", fact: "往绩记录期内因短期订单测试及数据记录需求，部分时点聘用的劳务派遣人员超过用工总量 10% 法定上限（最高超额 19 人，潜在最高罚款 RMB 19 万元）；往绩期全员社保及住房公积金均已足额缴纳。", action: "公司已于 2026 年 1 月终止与第三方人力资源公司的劳务派遣协议并改为服务外包协议；期内未受劳动行政处罚。", pages: [192] },
-      { id: "00977-unregistered-leases", title: "两份租赁协议未办理备案及独立内控顾问审阅", fact: "截至最后实际可行日期，2 份房屋租赁协议尚未完成主管部门登记备案（逾期未改每份潜在罚款 RMB 1,000–10,000 元）。", action: "2025 年 12 月聘请独立内控顾问开展内控审阅及缺陷整改，成立人资、财务与法务联合合规工作组，并修订《资产管理制度》增补租赁备案管理规范。", pages: [191] },
-      { id: "00977-treasury-ic-rights", title: "闲置资金理财内控及上市前投资者赎回权终止", fact: "公司持有非上市金融资产（主要为固定利率短期银行存款及保本型理财产品）；历史融资协议曾授予投资者赎回权等特别权利。", action: "实施理财投资内控政策（仅限动用闲置资金、限定保本型产品并由董事会与财务部定期复核）；全部赎回权已于递表前终止（附 2027-12-31 前未完成上市等恢复条件）。", pages: [118, 194] },
+    "executionItems": [
+      {
+        "id": "00977-labor-dispatch",
+        "title": "往绩期劳务派遣用工比例超逾 10% 上限及整改",
+        "fact": "往绩记录期内因短期订单测试及数据记录需求，部分时点聘用的劳务派遣人员超过用工总量 10% 法定上限（最高超额 19 人，潜在最高罚款 RMB 19 万元）；往绩期全员社保及住房公积金均已足额缴纳。",
+        "action": "公司已于 2026 年 1 月终止与第三方人力资源公司的劳务派遣协议并改为服务外包协议；期内未受劳动行政处罚。",
+        "pages": [
+          192
+        ]
+      },
+      {
+        "id": "00977-unregistered-leases",
+        "title": "两份租赁协议未办理备案及独立内控顾问审阅",
+        "fact": "截至最后实际可行日期，2 份房屋租赁协议尚未完成主管部门登记备案（逾期未改每份潜在罚款 RMB 1,000–10,000 元）。",
+        "action": "2025 年 12 月聘请独立内控顾问开展内控审阅及缺陷整改，成立人资、财务与法务联合合规工作组，并修订《资产管理制度》增补租赁备案管理规范。",
+        "pages": [
+          191
+        ]
+      },
+      {
+        "id": "00977-treasury-ic-rights",
+        "title": "闲置资金理财内控及上市前投资者赎回权终止",
+        "fact": "公司持有非上市金融资产（主要为固定利率短期银行存款及保本型理财产品）；历史融资协议曾授予投资者赎回权等特别权利。",
+        "action": "实施理财投资内控政策（仅限动用闲置资金、限定保本型产品并由董事会与财务部定期复核）；全部赎回权已于递表前终止（附 2027-12-31 前未完成上市等恢复条件）。",
+        "pages": [
+          118,
+          194
+        ]
+      }
     ],
+    "fxSource": "招股书 p.108 注(2)（HK$1.00 = RMB 0.86616；全书汇率为 0.85618）"
   },
-
   "offering:09941:2026-11-16": {
-    roundId: "offering:09941:2026-11-16",
-    code: "09941",
-    issuer: "先通医药-B",
-    phase: "listed",
-    regimeTag: "18A 放射性核素医药 · 已挂牌",
-    postShares: 65609614,
-    offerShares: 6561000,
-    refPriceHkd: 52.00,
-    refPriceLabel: "最终发售价 HK$52.00（下限定价 · 区间 HK$52.00–68.00）",
-    fxHkdPerRmb: 1.0852,
-    prospectusUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600011.pdf",
-    allotmentUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112301691.pdf",
-    capTablePages: [156, 157, 158],
-    allotmentPages: [4, 7, 25],
-    shareholdingSlices: [
-      { key: "controlling", label: "单一最大股东一致行动组及员工平台", sub: "徐新盛先生等一致行动人及 5 家先通员工平台（各半转H / 未上市）", shares: 15962673, isPublic: false, isFreeFloat: false, lockup: "首6个月+法定12个月" },
-      { key: "coreConnected", label: "非公众H股及未全流通内资股", sub: "非执董张英杰博士控制载体及未转H内资股（未上市股合计 2,458.24万股）", shares: 20102496, isPublic: false, isFreeFloat: false, lockup: "法定12个月" },
-      { key: "preIpoPublic", label: "Pre-IPO 公众H股股东", sub: "国寿疌泉成达 / 中信金石 / 茅台金石 / 国投广东等资深投资者全流通H股", shares: 22983445, isPublic: true, isFreeFloat: false, lockup: "法定12个月禁售" },
-      { key: "cornerstone", label: "基石投资者", sub: "配发结果确认无基石投资者（0 股）", shares: 0, isPublic: true, isFreeFloat: false, lockup: "无基石" },
-      { key: "intlExCornerstone", label: "国际配售无禁售机构盘", sub: "最终国际配售 5,904,900 股（含获 1C(1) 同意资管计划 49.07万股 · 认购 3.01倍）", shares: 5904900, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
-      { key: "hkPublic", label: "香港公开发售", sub: "最终 656,100 股（占发售 10.00% · 认购 5,228.77倍 · 机制 B 无回拨）", shares: 656100, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
+    "roundId": "offering:09941:2026-11-16",
+    "code": "09941",
+    "issuer": "先通医药-B",
+    "phase": "listed",
+    "regimeTag": "18A 放射性核素医药 · 已挂牌",
+    "postShares": 65609614,
+    "offerShares": 6561000,
+    "refPriceHkd": 52,
+    "refPriceLabel": "最终发售价 HK$52.00（下限定价 · 区间 HK$52.00–68.00）",
+    "fxHkdPerRmb": 1.0852,
+    "prospectusUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600011.pdf",
+    "allotmentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112301691.pdf",
+    "capTablePages": [
+      156,
+      157,
+      158
     ],
-    floatSummary: {
-      publicShares: 29544445,
-      publicPct: 45.03,
-      publicRuleNote: "配发结果官披公众持股 45.03%（高于 LR 19A.13A 25% 规定）",
-      freeShares: 6561000,
-      freePct: 10.00,
-      freeHkdM: 341.17,
-      adjustedFreeShares: 6070300,
-      adjustedFreeHkdM: 315.66,
-      freeRuleNote: "无禁售新股 10.00%（HK$3.41亿）；扣关连客户承配 49.07万股后调整余量 607.03万股（HK$3.16亿）",
-      lockupNote: "存量股东法定12个月禁售 · 零基石锁仓",
+    "allotmentPages": [
+      4,
+      7,
+      25
+    ],
+    "shareholdingSlices": [
+      {
+        "key": "controlling",
+        "label": "单一最大股东一致行动组及员工平台",
+        "sub": "徐新盛先生等一致行动人及 5 家先通员工平台（各半转H / 未上市）",
+        "shares": 15962673,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "首6个月+法定12个月"
+      },
+      {
+        "key": "coreConnected",
+        "label": "非公众H股及未全流通内资股",
+        "sub": "非执董张英杰博士控制载体及未转H内资股（未上市股合计 2,458.24万股）",
+        "shares": 20102496,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "法定12个月"
+      },
+      {
+        "key": "preIpoPublic",
+        "label": "Pre-IPO 公众H股股东",
+        "sub": "国寿疌泉成达 / 中信金石 / 茅台金石 / 国投广东等资深投资者全流通H股",
+        "shares": 22983445,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "法定12个月禁售"
+      },
+      {
+        "key": "cornerstone",
+        "label": "基石投资者",
+        "sub": "配发结果确认无基石投资者（0 股）",
+        "shares": 0,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "无基石"
+      },
+      {
+        "key": "intlExCornerstone",
+        "label": "国际配售无禁售机构盘",
+        "sub": "最终国际配售 5,904,900 股（含获 1C(1) 同意资管计划 49.07万股 · 认购 3.01倍）",
+        "shares": 5904900,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      },
+      {
+        "key": "hkPublic",
+        "label": "香港公开发售",
+        "sub": "最终 656,100 股（占发售 10.00% · 认购 5,228.77倍 · 机制 B 无回拨）",
+        "shares": 656100,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      }
+    ],
+    "floatSummary": {
+      "publicShares": 29544445,
+      "publicPct": 45.03,
+      "publicRuleNote": "配发结果官披公众持股 45.03%（高于 LR 19A.13A 25% 规定）",
+      "freeShares": 6561000,
+      "freePct": 10,
+      "freeHkdM": 341.17,
+      "adjustedFreeShares": 6070300,
+      "adjustedFreeHkdM": 315.66,
+      "freeRuleNote": "无禁售新股 10.00%（HK$3.41亿）；扣关连客户承配 49.07万股后调整余量 607.03万股（HK$3.16亿）",
+      "lockupNote": "存量股东法定12个月禁售 · 零基石锁仓"
     },
-    greenShoe: {
-      status: "stabilising",
-      label: "稳定期观察中（2026-11-24 挂牌）",
-      maxShares: 984150,
-      pctOfOffer: 15.0,
-      stabilizingManager: "整体协调人 / 稳市商（自截止申请起30日内）",
-      note: "授予最多 15% 超额配股权（约 984,150 股），稳定价格期至香港公开发售截止日后第 30 日（2026-12-19）。",
-      sourcePage: 2,
+    "greenShoe": {
+      "status": "stabilising",
+      "label": "稳定期观察中（2026-11-24 挂牌）",
+      "maxShares": 984150,
+      "pctOfOffer": 15,
+      "stabilizingManager": "整体协调人 / 稳市商（自截止申请起30日内）",
+      "note": "授予最多 15% 超额配股权（约 984,150 股），稳定价格期至香港公开发售截止日后第 30 日（2026-12-19）。",
+      "sourcePage": 2
     },
-    preIpo: {
-      roundsCount: "2017 新三板定增至 2025-01 增资共 10+ 轮",
-      earliestLabel: "2017-01 定增（RMB 29.02/股 · 折合 HK$31.49）",
-      earliestCostHkd: 31.49,
-      lastLabel: "2025-01 末轮 疌泉成达增资（RMB 87.86/股 · 折合 HK$95.34）",
-      lastCostHkd: 95.34,
-      lockup: "上市起 12 个月法定禁售（至 2027-11-24）",
-      note: "最终发售价 HK$52.00（对应总市值 HK$34.12亿 / RMB 31.44亿）较 2025-01 末轮投后估值（RMB 51.88亿）低约 39.4%。",
-      sourcePages: [147, 148],
+    "preIpo": {
+      "roundsCount": "2017 新三板定增至 2025-01 增资共 9 轮主要增资（含 17 项交易）",
+      "earliestLabel": "17年定增 2016-10 缴足（RMB 29.02/股 · 折合 HK$31.49）",
+      "earliestDate": "2016-10",
+      "earliestCostHkd": 31.49,
+      "lastLabel": "25年1月 2024-12 缴足（RMB 87.86/股 · 折合 HK$95.35）",
+      "lastDate": "2024-12",
+      "lastCostHkd": 95.35,
+      "lockup": "上市起 12 个月法定禁售（至 2027-11-24）",
+      "sourcePages": [
+        147,
+        148
+      ]
     },
-    cornerstoneSummary: {
-      countLabel: "0 家（无基石投资者）",
-      lockupMonths: 0,
-      amountHkdM: 0,
-      note: "公开发售录得 5,228.77 倍认购，采用机制 B 维持 10% 公开 / 90% 国际，未设基石投资者。",
-      sourcePage: 7,
+    "cornerstoneSummary": {
+      "countLabel": "0 家（无基石投资者）",
+      "lockupMonths": 0,
+      "amountHkdM": 0,
+      "note": "公开发售录得 5,228.77 倍认购，采用机制 B 维持 10% 公开 / 90% 国际，未设基石投资者。",
+      "sourcePage": 7
     },
-    valuationLadder: {
-      prospectusPages: [147, 148],
-      summaryText: "2017 定增 RMB 10.3 亿 → 2025-01 末轮 51.88 亿 → 发行市值 31.44 亿（较末轮 −39.4%）",
-      proposedLabel: "发行市值（最终价 HK$52.00 · 招股书 p.147–148）",
-      points: [
-        { label: "17年定增", val: 10.3, note: "RMB 29.02/股" },
-        { label: "20年9月", val: 14.3, note: "RMB 52.94/股" },
-        { label: "21年2月", val: 20.6, note: "中金启德等" },
-        { label: "21年10月", val: 30.19, note: "疌泉成达等" },
-        { label: "23年6月", val: 45.88, note: "金石/国调等" },
-        { label: "24年11月", val: 49.88, note: "RMB 87.86/股" },
-        { label: "25年1月", val: 51.88, note: "末轮增资" },
-        { label: "发行市值", val: 31.44, note: "较末轮 −39.4%", proposed: true },
+    "valuationLadder": {
+      "unit": "RMB",
+      "prospectusPages": [
+        147,
+        148
       ],
+      "summaryText": "17年定增 RMB 10.30 亿 → 21年10月 30.19 亿 → 25年1月 51.88 亿 → 发行市值 31.44 亿（−39.4%）",
+      "proposedLabel": "发行市值（最终价 HK$52.00 · 招股书 p.147–148）",
+      "points": [
+        {
+          "label": "17年定增",
+          "val": 10.3,
+          "date": "2016-10",
+          "costHkd": 31.49,
+          "note": "2016-10 缴足"
+        },
+        {
+          "label": "20年6月",
+          "val": 13.0,
+          "date": "2020-06",
+          "costHkd": 57.45,
+          "note": "2020-06"
+        },
+        {
+          "label": "20年9月",
+          "val": 14.3,
+          "date": "2020-09",
+          "costHkd": 57.45,
+          "note": "2020-09"
+        },
+        {
+          "label": "21年2月",
+          "val": 20.6,
+          "date": "2021-02",
+          "costHkd": 69.9,
+          "note": "2021-02 中金启德等"
+        },
+        {
+          "label": "21年10月",
+          "val": 30.19,
+          "date": "2021-10",
+          "costHkd": 87.25,
+          "note": "2021-10 疌泉成达等"
+        },
+        {
+          "label": "23年6月",
+          "val": 45.88,
+          "date": "2023-06",
+          "costHkd": 95.35,
+          "note": "2023-06 金石/国调等"
+        },
+        {
+          "label": "24年11月",
+          "val": 49.88,
+          "date": "2024-11",
+          "costHkd": 95.35,
+          "note": "2024-11"
+        },
+        {
+          "label": "25年1月",
+          "val": 51.88,
+          "date": "2024-12",
+          "costHkd": 95.35,
+          "note": "2024-12 缴足"
+        },
+        {
+          "label": "发行市值",
+          "val": 31.44,
+          "date": "2026-11",
+          "costHkd": 52.0,
+          "note": "较末轮 −39.4%",
+          "proposed": true
+        }
+      ]
     },
-    executionItems: [
-      { id: "09941-si-agency", title: "社保及住房公积金未足额供款与第三方机构代缴", fact: "往绩记录期内未为部分员工足额缴纳社保及住房公积金，并曾委托第三方人力资源机构为非设立实体所在地员工代缴。", action: "已取得主管部门信用证明且期内无行政处罚；截至 2026 年 7 月已覆盖绝大多数员工足额缴纳，预计于 2027 年 7 月前覆盖全员。", pages: [258, 259] },
-      { id: "09941-radiation-permits", title: "放射性药品生产许可与辐射安全许可证续期管理", fact: "生产经营须持有《药品生产许可证》《放射性药品生产许可证》及生态环境部门核发的《辐射安全许可证》，其中绵阳基地辐射安全许可证将于 2026 年 12 月 26 日到期。", action: "临期辐射安全许可证等证照已提交续期申请，预计于 2026 年 12 月至 2027 年 1 月获换发新证，中国法律顾问确认续期无重大法律障碍。", pages: [260, 261] },
-      { id: "09941-export-sanctions", title: "出口管制与国际制裁筛查披露及内控承诺", fact: "往绩期曾向列入未核实清单（UVL）或实体清单的 3 家境内主体发生小额销售或研发采购（单家总额 RMB 2,390–6,000 元，均未涉 EAR 管制物项）并间接采购俄源医用镱-176。", action: "相关零星境内交易主体均已停止合作；国际制裁法律顾问确认不构成违约或初级制裁活动，公司已向联交所作出募集资金制裁隔离承诺。", pages: [250, 251] },
+    "executionItems": [
+      {
+        "id": "09941-si-agency",
+        "title": "社保及住房公积金未足额供款与第三方机构代缴",
+        "fact": "往绩记录期内未为部分员工足额缴纳社保及住房公积金，并曾委托第三方人力资源机构为非设立实体所在地员工代缴。",
+        "action": "已取得主管部门信用证明且期内无行政处罚；截至 2026 年 7 月已覆盖绝大多数员工足额缴纳，预计于 2027 年 7 月前覆盖全员。",
+        "pages": [
+          258,
+          259
+        ]
+      },
+      {
+        "id": "09941-radiation-permits",
+        "title": "放射性药品生产许可与辐射安全许可证续期管理",
+        "fact": "生产经营须持有《药品生产许可证》《放射性药品生产许可证》及生态环境部门核发的《辐射安全许可证》，其中绵阳基地辐射安全许可证将于 2026 年 12 月 26 日到期。",
+        "action": "临期辐射安全许可证等证照已提交续期申请，预计于 2026 年 12 月至 2027 年 1 月获换发新证，中国法律顾问确认续期无重大法律障碍。",
+        "pages": [
+          260,
+          261
+        ]
+      },
+      {
+        "id": "09941-export-sanctions",
+        "title": "出口管制与国际制裁筛查披露及内控承诺",
+        "fact": "往绩期曾向列入未核实清单（UVL）或实体清单的 3 家境内主体发生小额销售或研发采购（单家总额 RMB 2,390–6,000 元，均未涉 EAR 管制物项）并间接采购俄源医用镱-176。",
+        "action": "相关零星境内交易主体均已停止合作；国际制裁法律顾问确认不构成违约或初级制裁活动，公司已向联交所作出募集资金制裁隔离承诺。",
+        "pages": [
+          250,
+          251
+        ]
+      }
     ],
+    "fxSource": "招股书 p.138 注(1)（RMB 1.00 = HK$1.0852）"
   },
-
   "offering:06935:2026-11-05": {
-    roundId: "offering:06935:2026-11-05",
-    code: "06935",
-    issuer: "国星宇航",
-    phase: "listed",
-    regimeTag: "主板 AI商业卫星 · 已挂牌",
-    postShares: 602419740,
-    offerShares: 30121000,
-    refPriceHkd: 24.90,
-    refPriceLabel: "最终发售价 HK$24.90（下限定价 · 区间 HK$24.90–33.20）",
-    fxHkdPerRmb: 1.088,
-    prospectusUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500055.pdf",
-    allotmentUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201542.pdf",
-    capTablePages: [123, 124],
-    allotmentPages: [3, 6, 16],
-    shareholdingSlices: [
-      { key: "controlling", label: "单一最大股东集团（陆川博士控制）", sub: "北京星融宇航 (9,005.3万) + 北京新时代空间 (3,859.4万) + 海口星算 (198.1万)", shares: 130628680, isPublic: false, isFreeFloat: false, lockup: "首6个月+法定12个月" },
-      { key: "coreConnected", label: "非执董控制实体及未转H内资股", sub: "盛希泰博士控制洪泰系 (5,032.7万H股) 及其他未全流通内资股 (4,574.7万股)", shares: 96074710, isPublic: false, isFreeFloat: false, lockup: "法定12个月" },
-      { key: "preIpoPublic", label: "Pre-IPO 公众H股股东", sub: "银河产业 / 深创投 / 恒坤发展 / 晶科等独立股东全流通H股", shares: 345595350, isPublic: true, isFreeFloat: false, lockup: "法定12个月禁售" },
-      { key: "cornerstone", label: "基石投资者（2 家获配）", sub: "锦信 (220.88万股 · TRS结构) + 晶科能源投资 (20.08万股)", shares: 2409600, isPublic: true, isFreeFloat: false, lockup: "6个月禁售" },
-      { key: "intlExCornerstone", label: "国际配售无禁售机构盘", sub: "国际配售扣基石后 2,469.93万股（认购 1.79倍）", shares: 24699300, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
-      { key: "hkPublic", label: "香港公开发售", sub: "最终 3,012,100 股（占发售 10.00% · 认购 3.43倍）", shares: 3012100, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
+    "roundId": "offering:06935:2026-11-05",
+    "code": "06935",
+    "issuer": "国星宇航",
+    "phase": "listed",
+    "regimeTag": "主板 AI商业卫星 · 已挂牌",
+    "postShares": 602419740,
+    "offerShares": 30121000,
+    "refPriceHkd": 24.9,
+    "refPriceLabel": "最终发售价 HK$24.90（下限定价 · 区间 HK$24.90–33.20）",
+    "fxHkdPerRmb": 1.1679,
+    "prospectusUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500055.pdf",
+    "allotmentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201542.pdf",
+    "capTablePages": [
+      123,
+      124
     ],
-    floatSummary: {
-      publicShares: 375716350,
-      publicPct: 62.37,
-      publicRuleNote: "配发结果官披公众持股 62.37%（高于 LR 19A.13A 15% 门槛）",
-      freeShares: 27711400,
-      freePct: 4.60,
-      freeHkdM: 690.01,
-      freeRuleNote: "新发比例 5.00%，自由流通市值 HK$6.90亿 符合 LR 19A.13C(1)(b) ≥HK$6.0亿市值通道",
-      lockupNote: "存量股东锁12个月 · 基石锁6个月（至 2027-05-13）",
+    "allotmentPages": [
+      3,
+      6,
+      16
+    ],
+    "shareholdingSlices": [
+      {
+        "key": "controlling",
+        "label": "单一最大股东集团（陆川博士控制）",
+        "sub": "北京星融宇航 (9,005.3万) + 北京新时代空间 (3,859.4万) + 海口星算 (198.1万)",
+        "shares": 130628680,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "首6个月+法定12个月"
+      },
+      {
+        "key": "coreConnected",
+        "label": "非执董控制实体及未转H内资股",
+        "sub": "盛希泰博士控制洪泰系 (5,032.7万H股) 及其他未全流通内资股 (4,574.7万股)",
+        "shares": 96074710,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "法定12个月"
+      },
+      {
+        "key": "preIpoPublic",
+        "label": "Pre-IPO 公众H股股东",
+        "sub": "银河产业 / 深创投 / 恒坤发展 / 晶科等独立股东全流通H股",
+        "shares": 345595350,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "法定12个月禁售"
+      },
+      {
+        "key": "cornerstone",
+        "label": "基石投资者（2 家获配）",
+        "sub": "锦信 (220.88万股 · TRS结构) + 晶科能源投资 (20.08万股)",
+        "shares": 2409600,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "6个月禁售"
+      },
+      {
+        "key": "intlExCornerstone",
+        "label": "国际配售无禁售机构盘",
+        "sub": "国际配售扣基石后 2,469.93万股（认购 1.79倍）",
+        "shares": 24699300,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      },
+      {
+        "key": "hkPublic",
+        "label": "香港公开发售",
+        "sub": "最终 3,012,100 股（占发售 10.00% · 认购 3.43倍）",
+        "shares": 3012100,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      }
+    ],
+    "floatSummary": {
+      "publicShares": 375716350,
+      "publicPct": 62.37,
+      "publicRuleNote": "配发结果官披公众持股 62.37%（高于 LR 19A.13A 15% 门槛）",
+      "freeShares": 27711400,
+      "freePct": 4.6,
+      "freeHkdM": 690.01,
+      "freeRuleNote": "新发比例 5.00%，自由流通市值 HK$6.90亿 符合 LR 19A.13C(1)(b) ≥HK$6.0亿市值通道",
+      "lockupNote": "存量股东锁12个月 · 基石锁6个月（至 2027-05-13）"
     },
-    greenShoe: {
-      status: "not_exercised",
-      label: "绿鞋及发售量调整权均未行使",
-      maxShares: 4518100,
-      pctOfOffer: 15.0,
-      stabilizingManager: "国泰君安证券（香港）有限公司",
-      note: "配发结果确认发售量调整权及超额配股权均未获行使（无超额分配），最终发行规模锁定 30,121,000 股（HK$7.50亿）。",
-      sourcePage: 3,
+    "greenShoe": {
+      "status": "not_exercised",
+      "label": "绿鞋及发售量调整权均未行使",
+      "maxShares": 4518100,
+      "pctOfOffer": 15,
+      "stabilizingManager": "国泰君安证券（香港）有限公司",
+      "note": "配发结果确认发售量调整权及超额配股权均未获行使（无超额分配），最终发行规模锁定 30,121,000 股（HK$7.50亿）。",
+      "sourcePage": 3
     },
-    preIpo: {
-      roundsCount: "天使轮至 2026-04 Pre-IPO+++ 共 10 轮",
-      earliestLabel: "天使轮（投后 RMB 0.95亿）",
-      earliestCostHkd: 2.15,
-      lastLabel: "2026-04 Pre-IPO+++ 末轮（RMB 20.20/股 · 折合 HK$21.98）",
-      lastCostHkd: 21.98,
-      lockup: "上市起 12 个月法定禁售（至 2027-11-13）",
-      note: "末轮每股成本较最终发售价 HK$24.90 折让约 11.7%（初始账面 +13.3%）。",
-      sourcePages: [108, 111, 115],
+    "preIpo": {
+      "roundsCount": "天使轮至 2026-04 Pre-IPO+++ 共 10 轮主要股权融资",
+      "earliestLabel": "天使轮 2019-01 缴足（RMB 0.52/股 · 折让 97.90%）",
+      "earliestDate": "2019-01",
+      "earliestCostHkd": 0.61,
+      "lastLabel": "Pre-IPO+++ 2026-04（RMB 20.20/股 · 折让 18.84%）",
+      "lastDate": "2026-04",
+      "lastCostHkd": 23.59,
+      "lockup": "上市起 12 个月法定禁售（至 2027-11-13）",
+      "sourcePages": [
+        108,
+        109,
+        111,
+        112
+      ]
     },
-    cornerstoneSummary: {
-      countLabel: "2 家基石 · HK$6,000万",
-      lockupMonths: 6,
-      amountHkdM: 60.0,
-      note: "锦信（2,208,800 股）及现有股东紧密联系人晶科能源投资（200,800 股），合计占发售股份 8.00%。",
-      sourcePage: 6,
+    "cornerstoneSummary": {
+      "countLabel": "2 家基石 · HK$6,000万",
+      "lockupMonths": 6,
+      "amountHkdM": 60,
+      "note": "锦信（2,208,800 股）及现有股东紧密联系人晶科能源投资（200,800 股），合计占发售股份 8.00%。",
+      "sourcePage": 6
     },
-    valuationLadder: {
-      prospectusPages: [108, 109, 111, 115],
-      summaryText: "天使轮 RMB 0.95 亿 → Pre-IPO+ 41.22 亿 → Pre-IPO+++ 115.54 亿 → 发行市值 137.88 亿（+19.3%）",
-      proposedLabel: "发行市值（最终价 HK$24.90 · 招股书 p.108–111）",
-      points: [
-        { label: "天使轮", val: 0.95, note: "2019" },
-        { label: "Pre-A2", val: 3.65, note: "" },
-        { label: "A++轮", val: 15.80, note: "" },
-        { label: "Pre-IPO2", val: 21.70, note: "" },
-        { label: "Pre-IPO+", val: 41.22, note: "" },
-        { label: "Pre-IPO++", val: 67.63, note: "" },
-        { label: "Pre-IPO+++", val: 115.54, note: "2026-04" },
-        { label: "发行市值", val: 137.88, note: "较末轮 +19.3%", proposed: true },
+    "valuationLadder": {
+      "unit": "RMB",
+      "prospectusPages": [
+        108,
+        109,
+        111,
+        112
       ],
+      "summaryText": "天使轮 RMB 0.95 亿 → Pre-IPO 19.00 亿 → Pre-IPO+++ 115.54 亿 → 发行市值 128.43 亿（+11.2%）",
+      "proposedLabel": "发行市值（最终价 HK$24.90 · 招股书 p.108–112）",
+      "points": [
+        {
+          "label": "天使轮",
+          "val": 0.95,
+          "date": "2019-01",
+          "costHkd": 0.61,
+          "note": "2019-01 缴足"
+        },
+        {
+          "label": "Pre-A",
+          "val": 2.26,
+          "date": "2019-04",
+          "costHkd": 1.28,
+          "note": "2019-04"
+        },
+        {
+          "label": "Pre-A2",
+          "val": 3.65,
+          "date": "2019-05",
+          "costHkd": 1.99,
+          "note": "2019-05"
+        },
+        {
+          "label": "A+轮",
+          "val": 9.38,
+          "date": "2020-09",
+          "costHkd": 4.36,
+          "note": "2020-09"
+        },
+        {
+          "label": "A++轮",
+          "val": 15.8,
+          "date": "2021-03",
+          "costHkd": 6.96,
+          "note": "2021-03"
+        },
+        {
+          "label": "Pre-IPO",
+          "val": 19.0,
+          "date": "2021-05",
+          "costHkd": 7.84,
+          "note": "2021-05"
+        },
+        {
+          "label": "Pre-IPO2",
+          "val": 21.7,
+          "date": "2022-02",
+          "costHkd": 8.26,
+          "note": "2022-02"
+        },
+        {
+          "label": "Pre-IPO+",
+          "val": 41.22,
+          "date": "2023-12",
+          "costHkd": 13.69,
+          "note": "2023-12"
+        },
+        {
+          "label": "Pre-IPO++",
+          "val": 67.63,
+          "date": "2025-07",
+          "costHkd": 19.93,
+          "note": "2025-07"
+        },
+        {
+          "label": "Pre-IPO+++",
+          "val": 115.54,
+          "date": "2026-04",
+          "costHkd": 23.59,
+          "note": "2026-04"
+        },
+        {
+          "label": "发行市值",
+          "val": 128.43,
+          "date": "2026-11",
+          "costHkd": 24.9,
+          "note": "较末轮 +11.2%",
+          "proposed": true
+        }
+      ]
     },
-    executionItems: [],
+    "executionItems": [],
+    "fxSource": "招股书 p.74（HK$1.00 = RMB 0.85621）"
   },
-
   "offering:09917:2026-10-30": {
-    roundId: "offering:09917:2026-10-30",
-    code: "09917",
-    issuer: "登临科技",
-    phase: "listed",
-    regimeTag: "18C 特专科技（未商业化 GPU） · 已挂牌",
-    postShares: 60827518,
-    offerShares: 6125000,
-    refPriceHkd: 231.00,
-    refPriceLabel: "最终发售价 HK$231.00（下限定价 · 区间 HK$231.00–288.00）",
-    fxHkdPerRmb: 1.09,
-    prospectusUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000023.pdf",
-    allotmentUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110901211.pdf",
-    capTablePages: [136, 137, 138],
-    allotmentPages: [3, 6, 33],
-    shareholdingSlices: [
-      { key: "controlling", label: "控股股东及激励平台（18C 锁24个月）", sub: "李建文 / 王晨辉一致行动组及登临龙归 / 万华 / 凌霄激励平台", shares: 22028912, isPublic: false, isFreeFloat: false, lockup: "18C 24个月禁售" },
-      { key: "coreConnected", label: "主要股东及江苏国资合并非公众盘", sub: "领航资深投资者 Beta Achieve (10.14%) + 江苏国资系存量 (562.1万) 及非公众基石华源/中方财团 (166.8万) + 海康未上市股", shares: 13578795, isPublic: false, isFreeFloat: false, lockup: "12个月 / 基石6个月" },
-      { key: "preIpoPublic", label: "Pre-IPO 公众H股股东", sub: "Welly Target / 中网投 / 海纳毓智等独立第三方股东全流通H股", shares: 20762886, isPublic: true, isFreeFloat: false, lockup: "法定12个月禁售" },
-      { key: "cornerstone", label: "计入公众股之独立基石投资者", sub: "基石总获配 279.80万股（45.68%），剔除江苏国资关连基石 166.81万股后净计公众基石", shares: 1129950, isPublic: true, isFreeFloat: false, lockup: "6个月禁售" },
-      { key: "intlExCornerstone", label: "国际配售无禁售机构盘", sub: "国际配售 581.88万股扣全部基石 279.80万股后净额（认购 1.34倍）", shares: 3020725, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
-      { key: "hkPublic", label: "香港公开发售", sub: "最终 306,250 股（占发售 5.00% · 认购 2.11倍）", shares: 306250, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
+    "roundId": "offering:09917:2026-10-30",
+    "code": "09917",
+    "issuer": "登临科技",
+    "phase": "listed",
+    "regimeTag": "18C 特专科技（未商业化 GPU） · 已挂牌",
+    "postShares": 60827518,
+    "offerShares": 6125000,
+    "refPriceHkd": 231,
+    "refPriceLabel": "最终发售价 HK$231.00（下限定价 · 区间 HK$231.00–288.00）",
+    "fxHkdPerRmb": 1.1677,
+    "prospectusUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000023.pdf",
+    "allotmentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110901211.pdf",
+    "capTablePages": [
+      136,
+      137,
+      138
     ],
-    floatSummary: {
-      publicShares: 25219811,
-      publicPct: 41.46,
-      publicRuleNote: "剔除江苏国资合并 >10% 非公众盘（含 2 家国资基石）后，公众持股 41.46%（门槛 15%）",
-      freeShares: 3326975,
-      freePct: 5.47,
-      freeHkdM: 768.53,
-      adjustedFreeShares: 1621600,
-      adjustedFreeHkdM: 374.59,
-      freeRuleNote: "无禁售公众盘 HK$7.69亿（满足 ≥HK$6.0亿）；再扣信托/资管关连承配后净余 162.16万股（HK$3.75亿）",
-      lockupNote: "18C未商业化：控股及核心研发锁24个月 · 领航SII及存量锁12个月 · 基石锁6个月",
+    "allotmentPages": [
+      3,
+      6,
+      33
+    ],
+    "shareholdingSlices": [
+      {
+        "key": "controlling",
+        "label": "控股股东及激励平台（18C 锁24个月）",
+        "sub": "李建文 / 王晨辉一致行动组及登临龙归 / 万华 / 凌霄激励平台",
+        "shares": 22028912,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "18C 24个月禁售"
+      },
+      {
+        "key": "coreConnected",
+        "label": "主要股东及江苏国资合并非公众盘",
+        "sub": "领航资深投资者 Beta Achieve (10.14%) + 江苏国资系存量 (562.1万) 及非公众基石华源/中方财团 (166.8万) + 海康未上市股",
+        "shares": 13578795,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "12个月 / 基石6个月"
+      },
+      {
+        "key": "preIpoPublic",
+        "label": "Pre-IPO 公众H股股东",
+        "sub": "Welly Target / 中网投 / 海纳毓智等独立第三方股东全流通H股",
+        "shares": 20762886,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "法定12个月禁售"
+      },
+      {
+        "key": "cornerstone",
+        "label": "计入公众股之独立基石投资者",
+        "sub": "基石总获配 279.80万股（45.68%），剔除江苏国资关连基石 166.81万股后净计公众基石",
+        "shares": 1129950,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "6个月禁售"
+      },
+      {
+        "key": "intlExCornerstone",
+        "label": "国际配售无禁售机构盘",
+        "sub": "国际配售 581.88万股扣全部基石 279.80万股后净额（认购 1.34倍）",
+        "shares": 3020725,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      },
+      {
+        "key": "hkPublic",
+        "label": "香港公开发售",
+        "sub": "最终 306,250 股（占发售 5.00% · 认购 2.11倍）",
+        "shares": 306250,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      }
+    ],
+    "floatSummary": {
+      "publicShares": 25219811,
+      "publicPct": 41.46,
+      "publicRuleNote": "剔除江苏国资合并 >10% 非公众盘（含 2 家国资基石）后，公众持股 41.46%（门槛 15%）",
+      "freeShares": 3326975,
+      "freePct": 5.47,
+      "freeHkdM": 768.53,
+      "adjustedFreeShares": 1621600,
+      "adjustedFreeHkdM": 374.59,
+      "freeRuleNote": "无禁售公众盘 HK$7.69亿（满足 ≥HK$6.0亿）；再扣信托/资管关连承配后净余 162.16万股（HK$3.75亿）",
+      "lockupNote": "18C未商业化：控股及核心研发锁24个月 · 领航SII及存量锁12个月 · 基石锁6个月"
     },
-    greenShoe: {
-      status: "stabilising",
-      label: "超额分配 612,500 股（10.0%）",
-      maxShares: 918750,
-      pctOfOffer: 15.0,
-      overAllocatedShares: 612500,
-      stabilizingManager: "整体协调人 / 稳市商",
-      note: "国际配售实际超额分配 612,500 股 H 股（占初始发售 10.00%），可通过行使超额配股权或二级市场不高于 HK$231.00 买入平仓。",
-      sourcePage: 3,
+    "greenShoe": {
+      "status": "stabilising",
+      "label": "超额分配 612,500 股（10.0%）",
+      "maxShares": 918750,
+      "pctOfOffer": 15,
+      "overAllocatedShares": 612500,
+      "stabilizingManager": "整体协调人 / 稳市商",
+      "note": "国际配售实际超额分配 612,500 股 H 股（占初始发售 10.00%），可通过行使超额配股权或二级市场不高于 HK$231.00 买入平仓。",
+      "sourcePage": 3
     },
-    preIpo: {
-      roundsCount: "A轮至 D2+++ 轮共 20 个子轮次",
-      earliestLabel: "A轮 2018-03（RMB 5.52/股 · 折让 97.5%）",
-      earliestCostHkd: 6.02,
-      lastLabel: "D2++/D2+++ 末轮（RMB 131.44/股 · 折合 ~HK$143.27）",
-      lastCostHkd: 143.27,
-      lockup: "控股股东 24 个月（LR 18C.13/14） · 其余 Pre-IPO 12 个月",
-      note: "按最终发售价 HK$231.00 计，A 轮初始账面达 38.4x，末轮 D2+++ 约 1.61x (+61.2%)。",
-      sourcePages: [115, 116, 138],
+    "preIpo": {
+      "roundsCount": "A轮至 D2+++ 轮共 20 个子轮次",
+      "earliestLabel": "A轮 2018-06（RMB 5.52/股 · 折让 97.5%）",
+      "earliestDate": "2018-06",
+      "earliestCostHkd": 6.45,
+      "lastLabel": "D2+++ 末轮 2026-01（RMB 131.44/股 · 折让 40.9%）",
+      "lastDate": "2026-01",
+      "lastCostHkd": 153.48,
+      "lockup": "控股股东 24 个月（LR 18C.13/14） · 其余 Pre-IPO 12 个月",
+      "sourcePages": [
+        115,
+        116
+      ]
     },
-    cornerstoneSummary: {
-      countLabel: "多席基石 · 获配 2,798,025 股（45.68%）",
-      lockupMonths: 6,
-      amountHkdM: 646.34,
-      note: "合计认购 HK$6.46亿（占发售 45.68%），其中华源国际与苏州中方财团（166.81万股）因与存量江苏国资合并超 10% 归入非公众股。",
-      sourcePage: 6,
+    "cornerstoneSummary": {
+      "countLabel": "多席基石 · 获配 2,798,025 股（45.68%）",
+      "lockupMonths": 6,
+      "amountHkdM": 646.34,
+      "note": "合计认购 HK$6.46亿（占发售 45.68%），其中华源国际与苏州中方财团（166.81万股）因与存量江苏国资合并超 10% 归入非公众股。",
+      "sourcePage": 6
     },
-    valuationLadder: {
-      prospectusPages: [115, 116],
-      summaryText: "A 轮 RMB 1.28 亿 → D1 轮 66.0 亿 → D2+++ 轮 71.90 亿 → 发行市值 128.91 亿（+79.3%）",
-      proposedLabel: "发行市值（最终价 HK$231.00 · 招股书 p.115–116）",
-      points: [
-        { label: "A轮", val: 1.28, note: "2018-06" },
-        { label: "B+轮", val: 9.78, note: "2020-05" },
-        { label: "C轮", val: 16.40, note: "2021-03" },
-        { label: "D0轮", val: 30.95, note: "高通/海康等" },
-        { label: "D0+轮", val: 60.26, note: "2021-12" },
-        { label: "D1轮", val: 66.00, note: "2023-06" },
-        { label: "D2轮", val: 59.96, note: "2025-10" },
-        { label: "D2+++轮", val: 71.90, note: "2026-01" },
-        { label: "发行市值", val: 128.91, note: "较末轮 +79.3%", proposed: true },
+    "valuationLadder": {
+      "unit": "RMB",
+      "prospectusPages": [
+        115,
+        116
       ],
+      "summaryText": "A轮 RMB 1.28 亿 → D0轮 30.95 亿 → D2+++轮 71.90 亿 → 发行市值 120.33 亿（+67.4%）",
+      "proposedLabel": "发行市值（最终价 HK$231.00 · 招股书 p.115–116）",
+      "points": [
+        {
+          "label": "A轮",
+          "val": 1.28,
+          "date": "2018-06",
+          "costHkd": 6.45,
+          "note": "2018-06"
+        },
+        {
+          "label": "B轮",
+          "val": 4.3,
+          "date": "2018-11",
+          "costHkd": 16.97,
+          "note": "2018-11"
+        },
+        {
+          "label": "B+轮",
+          "val": 9.78,
+          "date": "2020-05",
+          "costHkd": 33.68,
+          "note": "2020-05"
+        },
+        {
+          "label": "C轮",
+          "val": 16.4,
+          "date": "2021-03",
+          "costHkd": 47.73,
+          "note": "2021-03"
+        },
+        {
+          "label": "D0轮",
+          "val": 30.95,
+          "date": "2021-11",
+          "costHkd": 78.58,
+          "note": "2021-11 高通/海康等"
+        },
+        {
+          "label": "D0+轮",
+          "val": 60.26,
+          "date": "2021-12",
+          "costHkd": 148.56,
+          "note": "2021-12"
+        },
+        {
+          "label": "D1轮",
+          "val": 66.0,
+          "date": "2023-06",
+          "costHkd": 158.94,
+          "note": "2023-06"
+        },
+        {
+          "label": "D2轮",
+          "val": 59.96,
+          "date": "2025-10",
+          "costHkd": 132.02,
+          "note": "2025-10"
+        },
+        {
+          "label": "D2+++轮",
+          "val": 71.9,
+          "date": "2026-01",
+          "costHkd": 153.48,
+          "note": "2026-01"
+        },
+        {
+          "label": "发行市值",
+          "val": 120.33,
+          "date": "2026-11",
+          "costHkd": 231.0,
+          "note": "较末轮 +67.4%",
+          "proposed": true
+        }
+      ]
     },
-    executionItems: [],
+    "executionItems": [],
+    "fxSource": "招股书 p.70（HK$1.00 = RMB 0.8564）"
   },
-
   "offering:07672:2026-10-30": {
-    roundId: "offering:07672:2026-10-30",
-    code: "07672",
-    issuer: "芯德半导体",
-    phase: "listed",
-    regimeTag: "主板 8.05(3) 先进封装 · 基石锁9个月",
-    postShares: 1065624232,
-    offerShares: 106562500,
-    refPriceHkd: 8.88,
-    refPriceLabel: "最终发售价 HK$8.88（区间内偏下 · HK$8.60–9.60）",
-    fxHkdPerRmb: 1.09,
-    prospectusUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000027.pdf",
-    allotmentUrl: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110901273.pdf",
-    capTablePages: [145, 146, 147],
-    allotmentPages: [3, 5, 6, 19],
-    shareholdingSlices: [
-      { key: "controlling", label: "单一最大股东集团（张国栋等）", sub: "宁泰芯 / 宁浦芯 / 张先生 / 潘先生 / 刘先生（7,177.2万H股 + 1.675亿未上市股）", shares: 239240000, isPublic: false, isFreeFloat: false, lockup: "首6个月+法定12个月" },
-      { key: "coreConnected", label: "江苏国资合并非公众盘及未上市股", sub: "南京新居/浦口产投等江苏国资合并 >10% (1.08亿H股) + 其余未全流通内资股 (9,768.5万股)", shares: 205730000, isPublic: false, isFreeFloat: false, lockup: "法定12个月" },
-      { key: "preIpoPublic", label: "Pre-IPO 公众H股股东", sub: "晨壹泓彤 / 芯联芯 / 欣想荣成 / 国寿疌泉 / 小米长江 / 联发科 Gaintech 等全流通H股", shares: 514091732, isPublic: true, isFreeFloat: false, lockup: "法定12个月禁售" },
-      { key: "cornerstone", label: "基石投资者（3 家 · 9个月禁售）", sub: "广发基金 (1,325.6万) + Maxwell (1,315.25万) + 国惠香港 (883.75万)", shares: 35246000, isPublic: true, isFreeFloat: false, lockup: "9个月禁售" },
-      { key: "intlExCornerstone", label: "国际配售无禁售机构盘", sub: "国际配售 9,590.6万股扣基石后 6,066.0万股（认购 1.13倍）", shares: 60660000, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
-      { key: "hkPublic", label: "香港公开发售", sub: "最终 10,656,500 股（占发售 10.00% · 认购 9.84倍 · 未触发回拨）", shares: 10656500, isPublic: true, isFreeFloat: true, lockup: "首日无禁售" },
+    "roundId": "offering:07672:2026-10-30",
+    "code": "07672",
+    "issuer": "芯德半导体",
+    "phase": "listed",
+    "regimeTag": "主板 8.05(3) 先进封装 · 基石锁9个月",
+    "postShares": 1065624232,
+    "offerShares": 106562500,
+    "refPriceHkd": 8.88,
+    "refPriceLabel": "最终发售价 HK$8.88（区间内偏下 · HK$8.60–9.60）",
+    "fxHkdPerRmb": 1.168,
+    "prospectusUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000027.pdf",
+    "allotmentUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110901273.pdf",
+    "capTablePages": [
+      145,
+      146,
+      147
     ],
-    floatSummary: {
-      publicShares: 620654232,
-      publicPct: 58.24,
-      publicRuleNote: "配发结果官披公众持股 58.24%（高于 LR 19A.13A 15.47%–16.37% 分级门槛）",
-      freeShares: 71316500,
-      freePct: 6.69,
-      freeHkdM: 633.29,
-      freeRuleNote: "配发结果官披自由流通市值 HK$6.3329亿（7,131.65万股 × HK$8.88），满足 LR 19A.13C(1)(b) ≥HK$6.0亿市值通道",
-      lockupNote: "存量股东锁12个月 · 3家基石约定 9 个月禁售期（至 2027-08-10）",
+    "allotmentPages": [
+      3,
+      5,
+      6,
+      19
+    ],
+    "shareholdingSlices": [
+      {
+        "key": "controlling",
+        "label": "单一最大股东集团（张国栋等）",
+        "sub": "宁泰芯 / 宁浦芯 / 张先生 / 潘先生 / 刘先生（7,177.2万H股 + 1.675亿未上市股）",
+        "shares": 239240000,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "首6个月+法定12个月"
+      },
+      {
+        "key": "coreConnected",
+        "label": "江苏国资合并非公众盘及未上市股",
+        "sub": "南京新居/浦口产投等江苏国资合并 >10% (1.08亿H股) + 其余未全流通内资股 (9,768.5万股)",
+        "shares": 205730000,
+        "isPublic": false,
+        "isFreeFloat": false,
+        "lockup": "法定12个月"
+      },
+      {
+        "key": "preIpoPublic",
+        "label": "Pre-IPO 公众H股股东",
+        "sub": "晨壹泓彤 / 芯联芯 / 欣想荣成 / 国寿疌泉 / 小米长江 / 联发科 Gaintech 等全流通H股",
+        "shares": 514091732,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "法定12个月禁售"
+      },
+      {
+        "key": "cornerstone",
+        "label": "基石投资者（3 家 · 9个月禁售）",
+        "sub": "广发基金 (1,325.6万) + Maxwell (1,315.25万) + 国惠香港 (883.75万)",
+        "shares": 35246000,
+        "isPublic": true,
+        "isFreeFloat": false,
+        "lockup": "9个月禁售"
+      },
+      {
+        "key": "intlExCornerstone",
+        "label": "国际配售无禁售机构盘",
+        "sub": "国际配售 9,590.6万股扣基石后 6,066.0万股（认购 1.13倍）",
+        "shares": 60660000,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      },
+      {
+        "key": "hkPublic",
+        "label": "香港公开发售",
+        "sub": "最终 10,656,500 股（占发售 10.00% · 认购 9.84倍 · 未触发回拨）",
+        "shares": 10656500,
+        "isPublic": true,
+        "isFreeFloat": true,
+        "lockup": "首日无禁售"
+      }
+    ],
+    "floatSummary": {
+      "publicShares": 620654232,
+      "publicPct": 58.24,
+      "publicRuleNote": "配发结果官披公众持股 58.24%（高于 LR 19A.13A 15.47%–16.37% 分级门槛）",
+      "freeShares": 71316500,
+      "freePct": 6.69,
+      "freeHkdM": 633.29,
+      "freeRuleNote": "配发结果官披自由流通市值 HK$6.3329亿（7,131.65万股 × HK$8.88），满足 LR 19A.13C(1)(b) ≥HK$6.0亿市值通道",
+      "lockupNote": "存量股东锁12个月 · 3家基石约定 9 个月禁售期（至 2027-08-10）"
     },
-    greenShoe: {
-      status: "no_option",
-      label: "不设绿鞋 · 固定规模发行",
-      maxShares: 0,
-      pctOfOffer: 0,
-      stabilizingManager: "未设超额配股权",
-      note: "本次全球发售固定发行 106,562,500 股 H 股（募资总额 HK$9.4628亿），未授出超额配股权。",
-      sourcePage: 3,
+    "greenShoe": {
+      "status": "no_option",
+      "label": "不设绿鞋 · 固定规模发行",
+      "maxShares": 0,
+      "pctOfOffer": 0,
+      "stabilizingManager": "未设超额配股权",
+      "note": "本次全球发售固定发行 106,562,500 股 H 股（募资总额 HK$9.4628亿），未授出超额配股权。",
+      "sourcePage": 3
     },
-    preIpo: {
-      roundsCount: "2020-11 至 2025-09 多轮增资与老股转让",
-      earliestLabel: "2020-11 首轮增资（RMB 1.00/注册资本）",
-      earliestCostHkd: 1.09,
-      lastLabel: "2025-08/09 末轮增资及转让（RMB 5.50–5.73/股 · 折合 HK$6.00–6.25）",
-      lastCostHkd: 6.25,
-      lockup: "上市起 12 个月法定禁售（至 2027-11-10）",
-      note: "按最终发售价 HK$8.88 计，2025 年 9 月末轮（RMB 5.73/股）初始账面约 1.42x (+42.1%)。",
-      sourcePages: [125, 126],
+    "preIpo": {
+      "roundsCount": "2020-11 至 2025-11 多轮增资与老股转让",
+      "earliestLabel": "2020-11 首轮增资（RMB 1.00/股 · 折让 87.17%）",
+      "earliestDate": "2020-11",
+      "earliestCostHkd": 1.17,
+      "lastLabel": "2025-07/11 末轮增资与转让（RMB 5.50–5.73/股 · 折让 26.46%–29.41%）",
+      "lastDate": "2025-11",
+      "lastCostHkd": 6.69,
+      "lockup": "上市起 12 个月法定禁售（至 2027-11-10）",
+      "sourcePages": [
+        125,
+        126
+      ]
     },
-    cornerstoneSummary: {
-      countLabel: "3 家基石 · HK$3.13亿（占发售 33.08%）",
-      lockupMonths: 9,
-      amountHkdM: 312.98,
-      note: "广发基金、Maxwell Technology 及国惠香港合计获配 35,246,000 股，禁售期约定为 9 个月。",
-      sourcePage: 5,
+    "cornerstoneSummary": {
+      "countLabel": "3 家基石 · HK$3.13亿（占发售 33.08%）",
+      "lockupMonths": 9,
+      "amountHkdM": 312.98,
+      "note": "广发基金、Maxwell Technology 及国惠香港合计获配 35,246,000 股，禁售期约定为 9 个月。",
+      "sourcePage": 5
     },
-    valuationLadder: {
-      prospectusPages: [125, 126],
-      summaryText: "2020 增资 RMB 3.0 亿 → 2021-10 增资 42.73 亿 → 2025 末轮 52.75 亿 → 发行市值 86.81 亿（+64.6%）",
-      proposedLabel: "发行市值（最终价 HK$8.88 · 招股书 p.125–126）",
-      points: [
-        { label: "20年11月", val: 3.00, note: "RMB 1.00" },
-        { label: "21年6月", val: 6.10, note: "RMB 1.00" },
-        { label: "21年8月", val: 35.00, note: "RMB 5.00" },
-        { label: "21年10月", val: 42.73, note: "疌泉等" },
-        { label: "23年6月", val: 44.58, note: "" },
-        { label: "23年11月", val: 47.14, note: "RMB 5.50" },
-        { label: "24年8月", val: 49.30, note: "" },
-        { label: "25年8月", val: 52.75, note: "末轮增资" },
-        { label: "发行市值", val: 86.81, note: "较末轮 +64.6%", proposed: true },
+    "valuationLadder": {
+      "unit": "RMB",
+      "prospectusPages": [
+        125,
+        126
       ],
+      "summaryText": "20年11月 RMB 3.00 亿 → 23年4月增资 44.58 亿 → 25年11月转让 52.75 亿 → 发行市值 81.02 亿（+53.6%）",
+      "proposedLabel": "发行市值（最终价 HK$8.88 · 招股书 p.125–126）",
+      "points": [
+        {
+          "label": "20年11月",
+          "val": 3.0,
+          "date": "2020-11",
+          "costHkd": 1.17,
+          "note": "2020-11 RMB 1.00"
+        },
+        {
+          "label": "21年6月",
+          "val": 6.1,
+          "date": "2021-06",
+          "costHkd": 1.17,
+          "note": "2021-06 RMB 1.00"
+        },
+        {
+          "label": "21年8月",
+          "val": 35.0,
+          "date": "2021-08",
+          "costHkd": 5.84,
+          "note": "2021-08 RMB 5.00"
+        },
+        {
+          "label": "21年10月",
+          "val": 42.73,
+          "date": "2021-10",
+          "costHkd": 6.42,
+          "note": "2021-10 疌泉等"
+        },
+        {
+          "label": "23年4月增资",
+          "val": 44.58,
+          "date": "2023-04",
+          "costHkd": 4.86,
+          "note": "2023-04 RMB 4.16"
+        },
+        {
+          "label": "23年11月",
+          "val": 47.14,
+          "date": "2023-11",
+          "costHkd": 6.42,
+          "note": "2023-11 RMB 5.50"
+        },
+        {
+          "label": "24年2月",
+          "val": 49.3,
+          "date": "2024-02",
+          "costHkd": 6.42,
+          "note": "2024-02 缴足"
+        },
+        {
+          "label": "25年7月",
+          "val": 52.75,
+          "date": "2025-07",
+          "costHkd": 6.42,
+          "note": "2025-07 末轮增资"
+        },
+        {
+          "label": "25年11月转让",
+          "val": 52.75,
+          "date": "2025-11",
+          "costHkd": 6.69,
+          "note": "2025-11 末轮转让"
+        },
+        {
+          "label": "发行市值",
+          "val": 81.02,
+          "date": "2026-11",
+          "costHkd": 8.88,
+          "note": "较末轮 +53.6%",
+          "proposed": true
+        }
+      ]
     },
-    executionItems: [],
-  },
+    "executionItems": [],
+    "fxSource": "招股书 p.79（RMB 0.8562 = HK$1.00）"
+  }
 };
 
+const IPO_PREIPO_ENRICHMENT = {"offering:06082:2025-12-22":{"roundId":"offering:06082:2025-12-22","code":"06082","issuer":"壁仞科技","listingDate":"2026-01-02","offerPriceHkd":19.6,"postShares":2396131700,"fxHkdPerRmb":1.1016,"fxSource":"招股书 p.103（HKD 1.00 = RMB 0.9078 · USD 1.00 = HK$7.7836；按 2025-06 1拆50 调整后每股成本）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1222/2025122200019.pdf","sourcePages":[181,182,183,184],"preIpo":{"roundsCount":"Pre-A 至 2025-08 轮共 10 轮主要股权融资","earliestLabel":"Pre-A轮 2020-04 缴足（拆股后 US$0.219/股 · 折合 HK$1.70 · 折让 90.69%）","earliestDate":"2020-04","earliestCostHkd":1.7,"lastLabel":"2025年8月轮（拆股后 RMB 9.91/股 · 折合 HK$10.91 · 折让 40.37%）","lastDate":"2025-08","lastCostHkd":10.91,"lockup":"控股/18C核心及领航投资者依规锁股 · 其余 Pre-IPO 股东法定 12 个月禁售","sourcePages":[181,182,183,184]},"valuationLadder":{"unit":"RMB","prospectusPages":[181,182,183,184],"summaryText":"Pre-A轮 RMB 9.19 亿 → Pre-B+轮 71.48 亿 → 25年8月轮 209.15 亿 → 发行市值 426.34 亿（+103.8%）","proposedLabel":"发行市值（最终价 HK$19.60 · 招股书 p.181–184）","points":[{"label":"Pre-A轮","val":9.19,"date":"2020-04","costHkd":1.7,"note":"2020-04 缴足 · US$1.3亿"},{"label":"Pre-A++轮","val":17.19,"date":"2020-05","costHkd":2.57,"note":"2020-05（Pre-A+ 1.6亿USD于2020-03）"},{"label":"A轮","val":28.91,"date":"2021-01","costHkd":3.36,"note":"2021-01 缴足"},{"label":"Pre-B轮","val":48.13,"date":"2021-04","costHkd":4.53,"note":"2021-04 缴足"},{"label":"Pre-B+轮","val":71.48,"date":"2021-10","costHkd":5.71,"note":"2021-10 缴足"},{"label":"B轮","val":110.46,"date":"2021-10","costHkd":7.58,"note":"2021-10 缴足"},{"label":"B+轮","val":131.3,"date":"2023-04","costHkd":8.79,"note":"2023-04 缴足"},{"label":"战略轮","val":168.98,"date":"2025-06","costHkd":9.71,"note":"2025-06 缴足"},{"label":"25年8月轮","val":209.15,"date":"2025-08","costHkd":10.91,"note":"2025-08 末轮"},{"label":"发行市值","val":426.34,"date":"2026-01","costHkd":19.6,"note":"较末轮 +103.8%","proposed":true}]}},"offering:09903:2025-12-30":{"roundId":"offering:09903:2025-12-30","code":"09903","issuer":"天数智芯","listingDate":"2026-01-08","offerPriceHkd":144.6,"postShares":254317736,"fxHkdPerRmb":1.1028,"fxSource":"招股书 p.89（HK$1.00 = RMB 0.90675 · US$1.00 = RMB 7.0550）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000019.pdf","sourcePages":[160,161],"preIpo":{"roundsCount":"A1轮至 D+轮共 10 轮融资","earliestLabel":"A1轮 2016-11（RMB 1.88/股 · 折合 HK$2.07 · 折让 98.6%）","earliestDate":"2016-11","earliestCostHkd":2.07,"lastLabel":"D+轮 2025-06（RMB 61.40/股 · 折合 HK$67.71 · 折让 53.2%）","lastDate":"2025-06","lastCostHkd":67.71,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[160,161]},"valuationLadder":{"unit":"RMB","prospectusPages":[160,161],"summaryText":"A1轮 RMB 0.80 亿 → C轮 43.20 亿 → D+轮 140.50 亿 → 发行市值 333.45 亿（+137.3%）","proposedLabel":"发行市值（最终价 HK$144.60 · 招股书 p.160–161）","points":[{"label":"A1轮","val":0.8,"date":"2016-11","costHkd":2.07,"note":"2016-11"},{"label":"A2轮","val":2.35,"date":"2017-04","costHkd":5.18,"note":"2017-04"},{"label":"A3轮","val":6.13,"date":"2018-07","costHkd":10.43,"note":"2018-07"},{"label":"A4轮","val":8.69,"date":"2018-10","costHkd":10.98,"note":"2018-10"},{"label":"B轮","val":23.83,"date":"2019-09","costHkd":25.41,"note":"2019-09"},{"label":"C轮","val":43.2,"date":"2021-05","costHkd":32.26,"note":"2021-05（早批 HK$26.73）"},{"label":"C+轮","val":52.5,"date":"2022-02","costHkd":37.03,"note":"2022-02"},{"label":"C++轮","val":76.7,"date":"2022-08","costHkd":49.38,"note":"2022-08"},{"label":"D轮","val":114.1,"date":"2025-01","costHkd":64.38,"note":"2025-01"},{"label":"D+轮","val":140.5,"date":"2025-06","costHkd":67.71,"note":"2025-06"},{"label":"发行市值","val":333.45,"date":"2026-01","costHkd":144.6,"note":"较末轮 +137.3%","proposed":true}]}},"offering:01879:2026-04-20":{"roundId":"offering:01879:2026-04-20","code":"01879","issuer":"曦智科技","listingDate":"2026-04-28","offerPriceHkd":183.2,"postShares":91968097,"fxHkdPerRmb":1.1409,"fxSource":"招股书 p.81（RMB 0.8765 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","sourcePages":[126],"preIpo":{"roundsCount":"A轮至 C4轮共 6 大轮次（含 9+ 批次）","earliestLabel":"A轮 2018-05（RMB 8.50–9.44/股 · 折合 HK$9.70–10.77）","earliestDate":"2018-05","earliestCostHkd":10.23,"lastLabel":"C4轮 2025-04（RMB 99.78/股 · 折合 HK$113.84）","lastDate":"2025-04","lastCostHkd":113.84,"lockup":"控股股东及 18C 领航投资者依规锁股 · 其余股东 12 个月禁售","sourcePages":[126]},"valuationLadder":{"unit":"RMB","prospectusPages":[126],"summaryText":"A轮 RMB 2.56 亿 → B+轮 32.35 亿 → C4轮 78.00 亿 → 发行市值 147.68 亿（+89.3%）","proposedLabel":"发行市值（最终价 HK$183.20 · 招股书 p.126）","points":[{"label":"A轮","val":2.56,"date":"2018-05","costHkd":10.23,"note":"2018-05（RMB 8.50–9.44）"},{"label":"A+/A2轮","val":8.84,"date":"2020-10","costHkd":21.8,"note":"2020-10（RMB 17.29/20.92）"},{"label":"B轮","val":26.23,"date":"2021-02","costHkd":54.75,"note":"2021-02 签约/21-07缴足（RMB 47.49–48.48）"},{"label":"B+轮","val":32.35,"date":"2021-04","costHkd":66.08,"note":"2021-04 签署及缴足"},{"label":"C1–C3轮","val":62.79,"date":"2024-09","costHkd":99.9,"note":"2024-09（RMB 66.77–87.56）"},{"label":"C4轮","val":78.0,"date":"2025-04","costHkd":113.84,"note":"2025-04 末轮"},{"label":"发行市值","val":147.68,"date":"2026-04","costHkd":183.2,"note":"较末轮 +89.3%","proposed":true}]}},"offering:00600:2026-01-30":{"roundId":"offering:00600:2026-01-30","code":"00600","issuer":"爱芯元智","listingDate":"2026-02-10","offerPriceHkd":28.2,"postShares":587760481,"fxHkdPerRmb":1.1151,"fxSource":"招股书 p.89（RMB 0.8968 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf","sourcePages":[150,151],"preIpo":{"roundsCount":"Pre-A 至 C轮共 6 轮增资 + 2 次股权转让","earliestLabel":"Pre-A轮 2020-04（RMB 3.30/股 · 折让 86.95%）","earliestDate":"2020-04","earliestCostHkd":3.68,"lastLabel":"C轮 2025-05（RMB 22.02/股 · 折让 12.93%）","lastDate":"2025-05","lastCostHkd":24.55,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[150,151]},"valuationLadder":{"unit":"RMB","prospectusPages":[150,151],"summaryText":"Pre-A轮 RMB 4.00 亿 → A++轮 61.05 亿 → C轮 106.32 亿 → 发行市值 148.64 亿（+39.8%）","proposedLabel":"发行市值（最终价 HK$28.20 · 招股书 p.150–151）","points":[{"label":"Pre-A轮","val":4.0,"date":"2020-04","costHkd":3.68,"note":"2020-04"},{"label":"A轮","val":12.7,"date":"2020-12","costHkd":8.28,"note":"2020-12"},{"label":"A+轮","val":35.39,"date":"2021-09","costHkd":15.92,"note":"2021-09"},{"label":"A++轮","val":61.05,"date":"2022-02","costHkd":22.49,"note":"2022-02"},{"label":"B轮","val":75.87,"date":"2023-06","costHkd":23.58,"note":"2023-06"},{"label":"C轮","val":106.32,"date":"2025-05","costHkd":24.55,"note":"2025-05"},{"label":"发行市值","val":148.64,"date":"2026-02","costHkd":28.2,"note":"较末轮 +39.8%","proposed":true}]}},"offering:02513:2025-12-30":{"roundId":"offering:02513:2025-12-30","code":"02513","issuer":"智谱华章","listingDate":"2026-01-08","offerPriceHkd":116.2,"postShares":440230190,"fxHkdPerRmb":1.1025,"fxSource":"招股书 p.83（RMB 0.9070 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf","sourcePages":[134,135,136],"preIpo":{"roundsCount":"天使轮至 B6 轮共 8 轮融资（累计募资 RMB 83.64亿）","earliestLabel":"天使轮 2021-04（RMB 3.87/股 · 折让 96.33%）","earliestDate":"2021-04","earliestCostHkd":4.27,"lastLabel":"B6轮 2025-05（RMB 60.52/股 · 折让 42.58%）","lastDate":"2025-05","lastCostHkd":66.73,"lockup":"18C 领航 SII 锁6个月（50%+） · 全部现有股东法定 12 个月禁售","sourcePages":[134,135,136]},"valuationLadder":{"unit":"RMB","prospectusPages":[134,135,136],"summaryText":"天使轮 RMB 4.07 亿 → B3轮 45.72 亿 → B6轮 243.77 亿 → 发行市值 463.97 亿（+90.3%）","proposedLabel":"发行市值（最终价 HK$116.20 · 招股书 p.134–136）","points":[{"label":"天使轮","val":4.07,"date":"2021-04","costHkd":4.27,"note":"2021-04"},{"label":"A轮","val":8.52,"date":"2021-07","costHkd":7.33,"note":"2021-07"},{"label":"B1轮","val":21.08,"date":"2022-02","costHkd":15.7,"note":"2022-02"},{"label":"B2轮","val":32.1,"date":"2023-06","costHkd":20.68,"note":"2023-06 Stage 2"},{"label":"B3轮","val":45.72,"date":"2024-01","costHkd":25.46,"note":"2024-01 Stage 2"},{"label":"B4轮","val":72.29,"date":"2024-01","costHkd":31.73,"note":"2024-01"},{"label":"B5轮","val":133.59,"date":"2024-06","costHkd":47.41,"note":"2024-06"},{"label":"B6轮","val":243.77,"date":"2025-05","costHkd":66.73,"note":"2025-05"},{"label":"发行市值","val":463.97,"date":"2026-01","costHkd":116.2,"note":"较末轮 +90.3%","proposed":true}]}},"offering:00100:2025-12-31":{"roundId":"offering:00100:2025-12-31","code":"00100","issuer":"MiniMax","listingDate":"2026-01-09","offerPriceHkd":165.0,"postShares":309255668,"fxHkdPerRmb":1.1028,"fxSource":"招股书 p.139（HK$1.00 = RMB 0.9068 · US$1.00 = RMB 7.0550 = HK$7.7805）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf","sourcePages":[219,220],"preIpo":{"roundsCount":"天使轮至 Pre-B++ 轮共 7 轮美元优先股融资（募资 US$15.56亿）","earliestLabel":"天使轮 2021-12（US$1.69/股 · 折合 HK$13.15 · 折让 91.7%）","earliestDate":"2021-12","earliestCostHkd":13.15,"lastLabel":"Pre-B++轮 2025-08（US$15.14/股 · 折合 HK$117.80 · 折让 25.4%）","lastDate":"2025-08","lastCostHkd":117.8,"lockup":"关键人物及 18C 领航 SII 依规锁股","sourcePages":[219,220]},"valuationLadder":{"unit":"RMB","prospectusPages":[219,220],"summaryText":"天使轮 RMB 14.11 亿 → A+轮 112.88 亿 → Pre-B++轮 299.16 亿 → 发行市值 462.71 亿（+54.7%）","proposedLabel":"发行市值（最终价 HK$165.00 · 招股书 p.219–220）","points":[{"label":"天使轮","val":14.11,"date":"2021-12","costHkd":13.15,"note":"2021-12 US$2.0亿"},{"label":"Pre-A轮","val":38.8,"date":"2022-04","costHkd":32.91,"note":"2022-04 US$5.5亿"},{"label":"A轮","val":81.63,"date":"2023-05","costHkd":53.76,"note":"2023-05 签约（12月全额缴足）"},{"label":"A+轮","val":112.88,"date":"2023-07","costHkd":68.55,"note":"2023-07 US$16.0亿"},{"label":"Pre-B轮","val":180.18,"date":"2025-02","costHkd":81.38,"note":"2025-02 US$25.54亿"},{"label":"Pre-B+轮","val":220.36,"date":"2025-06","costHkd":95.54,"note":"2025-06 US$31.24亿"},{"label":"Pre-B++轮","val":299.16,"date":"2025-08","costHkd":117.8,"note":"2025-08 US$42.40亿"},{"label":"发行市值","val":462.71,"date":"2026-01","costHkd":165.0,"note":"较末轮 +54.7%","proposed":true}]}},"offering:02706:2026-02-05":{"roundId":"offering:02706:2026-02-05","code":"02706","issuer":"海致科技","listingDate":"2026-02-13","offerPriceHkd":27.06,"postShares":400430680,"fxHkdPerRmb":1.1162,"fxSource":"招股书 p.116（HK$1.1162 = RMB 1.00 · RMB 6.9858 = US$1.00 · HK$7.7973 = US$1.00；成本已按 1拆10 拆股调整）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf","sourcePages":[197,198],"preIpo":{"roundsCount":"A-1轮至 E-2轮共 13 个子轮次","earliestLabel":"A-1轮 2013-12（拆股后 US$0.126/股 · 折合 HK$0.98 · 折让 96.3%）","earliestDate":"2013-12","earliestCostHkd":0.98,"lastLabel":"E-2轮 2025-06（拆股后 RMB 8.86/股 · 折合 HK$9.89 · 折让 63.2%）","lastDate":"2025-06","lastCostHkd":9.89,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[197,198]},"valuationLadder":{"unit":"RMB","prospectusPages":[197,198],"summaryText":"A-1轮 RMB 1.01 亿 → C-2轮 19.51 亿 → E-2轮 33.00 亿 → 发行市值 97.08 亿（+194.2%）","proposedLabel":"发行市值（最终价 HK$27.06 · 招股书 p.197–198）","points":[{"label":"A-1轮","val":1.01,"date":"2013-12","costHkd":0.98,"note":"2013-12 US$0.145亿"},{"label":"A-2轮","val":2.03,"date":"2013-12","costHkd":1.33,"note":"2013-12 US$0.29亿"},{"label":"B轮","val":6.99,"date":"2014-10","costHkd":4.11,"note":"2014-10 US$1.00亿"},{"label":"C轮","val":17.46,"date":"2016-05","costHkd":9.04,"note":"2016-05 US$2.50亿"},{"label":"C-1轮","val":18.16,"date":"2019-03","costHkd":9.04,"note":"2019-03 US$2.60亿"},{"label":"C-2轮","val":19.51,"date":"2020-11","costHkd":9.07,"note":"2020-11"},{"label":"C-3轮","val":23.35,"date":"2021-04","costHkd":9.89,"note":"2021-04"},{"label":"D/D-1轮","val":27.23,"date":"2022-06","costHkd":9.89,"note":"2022-01 D轮 / 06 D-1轮"},{"label":"E/E-1轮","val":29.08,"date":"2023-12","costHkd":9.89,"note":"2023-04 E轮 / 12 E-1轮"},{"label":"E-2轮","val":33.0,"date":"2025-06","costHkd":9.89,"note":"2025-06"},{"label":"发行市值","val":97.08,"date":"2026-02","costHkd":27.06,"note":"较末轮 +194.2%","proposed":true}]}},"offering:01236:2026-04-30":{"roundId":"offering:01236:2026-04-30","code":"01236","issuer":"乐动机器人","listingDate":"2026-05-11","offerPriceHkd":26.36,"postShares":333333400,"fxHkdPerRmb":1.1417,"fxSource":"招股书 p.74（RMB 0.8759 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf","sourcePages":[117,118],"preIpo":{"roundsCount":"2018 早期轮及 A轮 / A+轮 / B轮 / C轮共 6 轮增资","earliestLabel":"2018-05 天使增资（拆股后 RMB 0.71/股 · 折合 HK$0.81）","earliestDate":"2018-05","earliestCostHkd":0.81,"lastLabel":"C轮 2022-01（RMB 9.34/股 · 折合 HK$10.66 · 折让 62.34%）","lastDate":"2022-01","lastCostHkd":10.66,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[117,118]},"valuationLadder":{"unit":"RMB","prospectusPages":[117,118],"summaryText":"18年5月增资 RMB 1.25 亿 → A+轮 5.18 亿 → C轮 28.00 亿 → 发行市值 76.96 亿（+174.9%）","proposedLabel":"发行市值（最终价 HK$26.36 · 招股书 p.117–118）","points":[{"label":"18年5月增资","val":1.25,"date":"2018-05","costHkd":0.81,"note":"2018-05 启诚投资"},{"label":"18年7月增资","val":1.9,"date":"2018-07","costHkd":1.15,"note":"2018-07"},{"label":"A轮","val":4.0,"date":"2021-06","costHkd":2.24,"note":"2021-06"},{"label":"A+轮","val":5.18,"date":"2021-07","costHkd":2.52,"note":"2021-07"},{"label":"B轮","val":15.75,"date":"2021-11","costHkd":6.71,"note":"2021-11"},{"label":"C轮","val":28.0,"date":"2022-01","costHkd":10.66,"note":"2022-01"},{"label":"发行市值","val":76.96,"date":"2026-05","costHkd":26.36,"note":"较末轮 +174.9%","proposed":true}]}},"offering:02065:2026-10-31":{"roundId":"offering:02065:2026-10-31","code":"02065","issuer":"珠海一微","listingDate":"2026-11-12","offerPriceHkd":9.9,"postShares":431820644,"fxHkdPerRmb":1.168,"fxSource":"招股书 p.82 / p.116（HK$1.00 = RMB 0.85619）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103002447.pdf","sourcePages":[124,125],"preIpo":{"roundsCount":"A轮至 D-1轮共 6 轮次","earliestLabel":"A轮 2019-03（RMB 0.75/股 · 折让 91.60%）","earliestDate":"2019-03","earliestCostHkd":0.88,"lastLabel":"D-1轮 2025-03 估值调整（RMB 7.72/股 · 折让 13.55%）","lastDate":"2025-03","lastCostHkd":9.02,"lockup":"控股股东/18C 领航 SII 依规锁股 · 其余股东 12 个月禁售","sourcePages":[124,125]},"valuationLadder":{"unit":"RMB","prospectusPages":[124,125],"summaryText":"A轮 RMB 2.70 亿 → C轮 12.00 亿 → D-1轮 27.79 亿 → 发行市值 36.60 亿（+31.7%）","proposedLabel":"发行市值（最终价 HK$9.90 · 招股书 p.124–125）","points":[{"label":"A轮","val":2.7,"date":"2019-03","costHkd":0.88,"note":"2019-03"},{"label":"Pre-B轮","val":5.41,"date":"2019-11","costHkd":1.75,"note":"2019-11"},{"label":"B轮","val":7.75,"date":"2020-05","costHkd":2.51,"note":"2020-05"},{"label":"C轮","val":12.0,"date":"2020-11","costHkd":3.89,"note":"2020-11"},{"label":"D轮","val":35.0,"date":"2021-12","costHkd":10.57,"note":"2021-12"},{"label":"D-1轮","val":27.79,"date":"2025-03","costHkd":9.02,"note":"2025-03 估值调整"},{"label":"发行市值","val":36.6,"date":"2026-11","costHkd":9.9,"note":"较末轮 +31.7%","proposed":true}]}},"offering:06106:2026-06-15":{"roundId":"offering:06106:2026-06-15","code":"06106","issuer":"仙工智能","listingDate":"2026-06-24","offerPriceHkd":101.6,"postShares":110497300,"fxHkdPerRmb":1.1488,"fxSource":"招股书 p.71（RMB 0.8705 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500013.pdf","sourcePages":[82],"preIpo":{"roundsCount":"A轮至 C轮共 4 轮机构融资","earliestLabel":"A轮 2020-11（调整后 RMB 3.72/股 · 折让 95.79%）","earliestDate":"2020-11","earliestCostHkd":4.27,"lastLabel":"C轮 2025-04（调整后 RMB 32.70/股 · 折让 63.03%）","lastDate":"2025-04","lastCostHkd":37.56,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[82]},"valuationLadder":{"unit":"RMB","prospectusPages":[82],"summaryText":"A轮 RMB 3.00 亿 → B轮 24.00 亿 → C轮 32.70 亿 → 发行市值 97.73 亿（+198.9%）","proposedLabel":"发行市值（最终价 HK$101.60 · 招股书 p.82）","points":[{"label":"A轮","val":3.0,"date":"2020-11","costHkd":4.27,"note":"2020-11"},{"label":"A+轮","val":6.0,"date":"2021-04","costHkd":8.25,"note":"2021-04"},{"label":"B轮","val":24.0,"date":"2022-01","costHkd":29.45,"note":"2022-01"},{"label":"C轮","val":32.7,"date":"2025-04","costHkd":37.56,"note":"2025-04"},{"label":"发行市值","val":97.73,"date":"2026-06","costHkd":101.6,"note":"较末轮 +198.9%","proposed":true}]}},"offering:03752:2026-06-30":{"roundId":"offering:03752:2026-06-30","code":"03752","issuer":"珞石机器人","listingDate":"2026-07-09","offerPriceHkd":38.0,"postShares":261726190,"fxHkdPerRmb":1.1501,"fxSource":"招股书 p.65（RMB 0.86948 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf","sourcePages":[103,104,105,106],"preIpo":{"roundsCount":"天使轮至 Pre-IPO 轮共 10 轮主要股权增资（及多轮老股转让）","earliestLabel":"天使轮 2015-05（RMB 0.19/股 · 折让 99.46%）","earliestDate":"2015-05","earliestCostHkd":0.22,"lastLabel":"Pre-IPO轮 2025-06（RMB 22.18/股 · 折让 32.86%）","lastDate":"2025-06","lastCostHkd":25.51,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[103,104,105,106]},"valuationLadder":{"unit":"RMB","prospectusPages":[103,104,105,106],"summaryText":"天使轮 RMB 0.17 亿 → C轮 10.71 亿 → Pre-IPO轮 52.95 亿 → 发行市值 86.47 亿（+63.3%）","proposedLabel":"发行市值（最终价 HK$38.00 · 招股书 p.103–106）","points":[{"label":"天使轮","val":0.17,"date":"2015-05","costHkd":0.22,"note":"2015-05 梅花等"},{"label":"A1轮","val":0.45,"date":"2016-05","costHkd":0.55,"note":"2016-05"},{"label":"A2轮","val":1.25,"date":"2016-07","costHkd":1.4,"note":"2016-07"},{"label":"A+轮","val":2.9,"date":"2017-10","costHkd":2.81,"note":"2017-10 清控银杏"},{"label":"B轮","val":8.61,"date":"2019-01","costHkd":6.76,"note":"2019-01 缴足（金沙江/梅花）"},{"label":"C轮","val":10.71,"date":"2020-11","costHkd":7.63,"note":"2020-11 襄禾资本"},{"label":"C+轮","val":15.91,"date":"2021-06","costHkd":10.7,"note":"2021-06 深创投等"},{"label":"战略轮","val":32.77,"date":"2022-03","costHkd":19.22,"note":"2022-03 南方希望"},{"label":"战略+轮","val":39.84,"date":"2024-12","costHkd":19.93,"note":"2023-12 国家制造业基金 / 2024-12"},{"label":"Pre-IPO轮","val":52.95,"date":"2025-06","costHkd":25.51,"note":"2025-06 平湖金珞"},{"label":"发行市值","val":86.47,"date":"2026-07","costHkd":38.0,"note":"较末轮 +63.3%","proposed":true}]}},"offering:02675:2025-12-30":{"roundId":"offering:02675:2025-12-30","code":"02675","issuer":"精锋医疗-B","listingDate":"2026-01-08","offerPriceHkd":43.24,"postShares":387722200,"fxHkdPerRmb":1.1028,"fxSource":"招股书 p.142（RMB 0.90675 = HK$1.00 · US$1.00 = RMB 7.0550）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000029.pdf","sourcePages":[277,278,279],"preIpo":{"roundsCount":"天使一轮至 Cross-over 轮共 7 轮融资","earliestLabel":"天使一轮 2017-09（RMB 0.29/股 · 折让 99.26%）","earliestDate":"2017-09","earliestCostHkd":0.32,"lastLabel":"Cross-over 轮 2021-12（RMB 26.65/股 · 折让 32.03%）","lastDate":"2021-12","lastCostHkd":29.39,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[277,278,279]},"valuationLadder":{"unit":"RMB","prospectusPages":[277,278,279],"summaryText":"天使一轮 RMB 0.43 亿 → A+轮 6.05 亿 → Cross-over轮 106.31 亿 → 发行市值 152.02 亿（+43.0%）","proposedLabel":"发行市值（最终价 HK$43.24 · 招股书 p.277–279）","points":[{"label":"天使一轮","val":0.43,"date":"2017-09","costHkd":0.32,"note":"2017-09"},{"label":"天使二轮","val":0.9,"date":"2017-12","costHkd":0.63,"note":"2017-12"},{"label":"A轮","val":3.0,"date":"2019-02","costHkd":1.65,"note":"2019-02"},{"label":"A+轮","val":6.05,"date":"2020-04","costHkd":2.98,"note":"2020-04"},{"label":"Pre-B轮","val":12.7,"date":"2020-11","costHkd":5.92,"note":"2020-11"},{"label":"B轮","val":39.39,"date":"2021-02","costHkd":15.05,"note":"2021-02"},{"label":"Cross-over轮","val":106.31,"date":"2021-12","costHkd":29.39,"note":"2021-12 US$15.07亿"},{"label":"发行市值","val":152.02,"date":"2026-01","costHkd":43.24,"note":"较末轮 +43.0%","proposed":true}]}},"offering:01609:2026-04-24":{"roundId":"offering:01609:2026-04-24","code":"01609","issuer":"天星医疗","listingDate":"2026-05-05","offerPriceHkd":98.5,"postShares":54831344,"fxHkdPerRmb":1.1423,"fxSource":"招股书 p.65（RMB 0.8754 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","sourcePages":[108,109,110],"preIpo":{"roundsCount":"A轮至 C轮及老股转让共 5+ 批次","earliestLabel":"A轮首期 2020-06（RMB 19.74/股 · 折让 77.11%）","earliestDate":"2020-06","earliestCostHkd":22.55,"lastLabel":"C轮 2023-01（RMB 75.42/股 · 折让 12.53%）","lastDate":"2023-01","lastCostHkd":86.15,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[108,109,110]},"valuationLadder":{"unit":"RMB","prospectusPages":[108,109,110],"summaryText":"A轮首期 RMB 8.00 亿 → A轮老股 10.00 亿 → C轮 35.00 亿 → 发行市值 47.28 亿（+35.1%）","proposedLabel":"发行市值（最终价 HK$98.50 · 招股书 p.108–110）","points":[{"label":"A轮首期","val":8.0,"date":"2020-06","costHkd":22.55,"note":"2020-06 君联资本/沛昕"},{"label":"A轮二期","val":8.5,"date":"2021-02","costHkd":22.55,"note":"2021-02"},{"label":"A轮老股","val":10.0,"date":"2021-03","costHkd":26.53,"note":"2021-03 德福/乾怡"},{"label":"B轮","val":21.28,"date":"2021-12","costHkd":53.05,"note":"2021-12 奥博资本 OAP IV"},{"label":"C轮","val":35.0,"date":"2023-01","costHkd":86.15,"note":"2023-01 雅惠/建兴/银河"},{"label":"发行市值","val":47.28,"date":"2026-05","costHkd":98.5,"note":"较末轮 +35.1%","proposed":true}]}},"offering:02726:2026-03-20":{"roundId":"offering:02726:2026-03-20","code":"02726","issuer":"瀚天天成","listingDate":"2026-03-30","offerPriceHkd":76.26,"postShares":425584810,"fxHkdPerRmb":1.1338,"fxSource":"招股书 p.93（RMB 1.00 = HK$1.1338）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf","sourcePages":[130,131],"preIpo":{"roundsCount":"2014–2025 产业融资及股权转让共 9+ 个主要定价阶段","earliestLabel":"2014早期轮 2014-12（RMB 2.10/股 · 折让 96.88%）","earliestDate":"2014-12","earliestCostHkd":2.38,"lastLabel":"2024-12 工融/厦门产投（RMB 64.78/股 · 折让 3.69%）/ 2025-08转让（RMB 49.49）","lastDate":"2025-08","lastCostHkd":56.11,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[130,131]},"valuationLadder":{"unit":"RMB","prospectusPages":[130,131],"summaryText":"14年早期 RMB 5.08 亿 → 22年11月 150.41 亿 → 25年8月转让 200.00 亿 → 发行市值 286.25 亿（+43.1%）","proposedLabel":"发行市值（最终价 HK$76.26 · 招股书 p.130–131）","points":[{"label":"14年早期","val":5.08,"date":"2014-12","costHkd":2.38,"note":"2014-12 当风/厦门高新"},{"label":"20年产业轮","val":12.93,"date":"2020-11","costHkd":4.17,"note":"2019–2020 赛富/华润微/哈勃"},{"label":"21年12月","val":112.69,"date":"2021-12","costHkd":36.04,"note":"2021-12 辽宁海通/浙中"},{"label":"22年1月","val":138.71,"date":"2022-01","costHkd":44.21,"note":"2022-01 清大润宇"},{"label":"22年11月","val":150.41,"date":"2022-11","costHkd":47.61,"note":"2022-11"},{"label":"22年12月","val":200.0,"date":"2022-12","costHkd":62.99,"note":"2022-12 合肥天成"},{"label":"23年6月","val":251.47,"date":"2023-06","costHkd":73.45,"note":"2023-06（东证另批71.38）"},{"label":"24年12月","val":261.77,"date":"2024-12","costHkd":73.45,"note":"2024-12 工银投资等 RMB10.3亿"},{"label":"25年8月转让","val":200.0,"date":"2025-08","costHkd":56.11,"note":"2025-08 老股转让"},{"label":"发行市值","val":286.25,"date":"2026-03","costHkd":76.26,"note":"较末轮 +43.1%","proposed":true}]}},"offering:06715:2026-06-22":{"roundId":"offering:06715:2026-06-22","code":"06715","issuer":"鲟龙科技","listingDate":"2026-06-30","offerPriceHkd":75.5,"postShares":108885600,"fxHkdPerRmb":1.1504,"fxSource":"招股书 p.22（RMB 0.8693 = HK$1.00）","prospectusUrl":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200025.pdf","sourcePages":[103,109,110],"preIpo":{"roundsCount":"2010–2025 多轮增资及股权转让（含 2020-12 中信机构轮及 2025-09 Pre-IPO转让）","earliestLabel":"2010-12 增资 资兴良美（RMB 3.90/股 · 折合 HK$4.49）","earliestDate":"2010-12","earliestCostHkd":4.49,"lastLabel":"2025-09 Pre-IPO 转让 元生嘉豪/沣石合创（RMB 36.70/股 · 折让 44.08%）","lastDate":"2025-09","lastCostHkd":42.22,"lockup":"现有股东依中国《公司法》上市起 12 个月禁售","sourcePages":[103,109,110]},"valuationLadder":{"unit":"RMB","prospectusPages":[103,109,110],"summaryText":"10年12月 RMB 2.38 亿 → 20年12月 8.90 亿 → 25年9月 33.97 亿 → 发行市值 71.46 亿（+110.4%）","proposedLabel":"发行市值（最终价 HK$75.50 · 招股书 p.103–110）","points":[{"label":"10年12月","val":2.38,"date":"2010-12","costHkd":4.49,"note":"2010-12 资兴良美"},{"label":"18年9月","val":5.92,"date":"2018-09","costHkd":9.08,"note":"2018-09 宁波兴鲟"},{"label":"19年1月","val":6.21,"date":"2019-01","costHkd":9.08,"note":"2019-01 周扬创投"},{"label":"20年12月","val":8.9,"date":"2020-12","costHkd":11.91,"note":"2020-12 中信证券投资/金石"},{"label":"24年1月","val":25.27,"date":"2024-01","costHkd":32.21,"note":"2024-01 新三板前转让"},{"label":"25年9月","val":33.97,"date":"2025-09","costHkd":42.22,"note":"2025-09 Pre-IPO 转让"},{"label":"发行市值","val":71.46,"date":"2026-06","costHkd":75.5,"note":"较末轮 +110.4%","proposed":true}]}}};
+
+function findPreIpoEnrichment(roundId, ctx = {}) {
+  if (roundId && IPO_PREIPO_ENRICHMENT[roundId]) return IPO_PREIPO_ENRICHMENT[roundId];
+  const code = ctx.row?.code || ctx.dossier?.code || ctx.facts?.code || "";
+  if (code) {
+    for (const item of Object.values(IPO_PREIPO_ENRICHMENT)) {
+      if (item && item.code === code && (!item.roundId || !roundId || item.roundId === roundId)) {
+        return item;
+      }
+    }
+  }
+  return null;
+}
+
 function resolveIpoStructureProfile(roundId, ctx = {}) {
-  const extLadder = ctx.dossier?.valuationLadder || ctx.row?.valuationLadder || ctx.facts?.valuationLadder || null;
+  const enrich = findPreIpoEnrichment(roundId, ctx);
+  const extLadder = ctx.dossier?.valuationLadder || ctx.row?.valuationLadder || ctx.facts?.valuationLadder || enrich?.valuationLadder || null;
   const direct = ctx.dossier?.capTableProfile || ctx.row?.capTableProfile || ctx.facts?.capTableProfile || IPO_PILOT_PROFILES[roundId];
-  if (direct) return extLadder && !direct.valuationLadder ? { ...direct, valuationLadder: extLadder } : direct;
+  if (direct) {
+    const merged = { ...direct };
+    if (extLadder && !merged.valuationLadder) merged.valuationLadder = extLadder;
+    if (enrich?.preIpo && !merged.preIpo) merged.preIpo = enrich.preIpo;
+    if (enrich?.fxHkdPerRmb && !merged.fxHkdPerRmb) merged.fxHkdPerRmb = enrich.fxHkdPerRmb;
+    return merged;
+  }
 
   // Truthful fallback synthesis for any other listed/paused deal from structured offer/float/shoe/cornerstone fields
   const d = ctx.dossier;
@@ -5960,7 +7261,9 @@ function resolveIpoStructureProfile(roundId, ctx = {}) {
       offerShares: o.shares,
       refPriceHkd: o.final,
       refPriceLabel: o.final ? `最终发售价 HK$${offeringNumber(o.final, 2)}` : "",
-      prospectusUrl: d.prospectusUrl || "",
+      fxHkdPerRmb: enrich?.fxHkdPerRmb || 1.09,
+      fxSource: enrich?.fxSource || "",
+      prospectusUrl: d.prospectusUrl || enrich?.prospectusUrl || "",
       allotmentUrl: d.allotmentUrl || "",
       capTablePages: [],
       allotmentPages: [],
@@ -5991,7 +7294,8 @@ function resolveIpoStructureProfile(roundId, ctx = {}) {
           ? `绿鞋前募资 HK$${feeRosterMillion(row.offered.gross.value)}百万 → 鞋后实际 HK$${feeRosterMillion(row.actual.gross.value)}百万`
           : "按港交所配发结果及稳市期结束公告跟踪超额配股权行使情况。",
       } : null,
-      preIpo: null,
+      preIpo: enrich?.preIpo || null,
+      valuationLadder: extLadder || null,
       cornerstoneSummary: cs > 0 ? {
         countLabel: `${d.cornerstones?.length || "多"} 席基石 · ${offeringNumber(cs)} 股`,
         lockupMonths: 6,
@@ -6020,6 +7324,9 @@ function resolveIpoStructureProfile(roundId, ctx = {}) {
       postShares: row.postShares || null,
       offerShares: Number(row.offered?.shares?.value) || row.offerShares || null,
       refPriceHkd: Number(row.offered?.price?.value) || csCov?.priceHkd || null,
+      fxHkdPerRmb: enrich?.fxHkdPerRmb || 1.09,
+      fxSource: enrich?.fxSource || "",
+      prospectusUrl: enrich?.prospectusUrl || "",
       shareholdingSlices: null,
       floatSummary: null,
       greenShoe: {
@@ -6032,7 +7339,8 @@ function resolveIpoStructureProfile(roundId, ctx = {}) {
           ? `绿鞋前基础募资 HK$${feeRosterMillion(row.offered.gross.value)}百万 → 绿鞋后实际募资 HK$${feeRosterMillion(row.actual.gross.value)}百万`
           : "",
       },
-      preIpo: null,
+      preIpo: enrich?.preIpo || null,
+      valuationLadder: extLadder || null,
       cornerstoneSummary: hasCs ? {
         countLabel: `${(csCov.allocations || []).length || "已披露"} 席基石 · ${formatCornerstoneAllotmentAmount(csCov.amountHkd)}`,
         lockupMonths: Number(csCov.lockupMonths) > 0 ? Number(csCov.lockupMonths) : 6,
@@ -6314,6 +7622,36 @@ function ipoResolveMarketBenchmarkPrice(profile, row, record) {
   };
 }
 
+function renderIpoRetSegBarHtml(pct, maxPosPct = 100) {
+  const BASE_PCT = 28;
+  const maxPos = Math.max(100, Number(maxPosPct) || 100);
+  if (!Number.isFinite(pct)) {
+    return `<div class="ipo-ret-seg-bar is-neutral" aria-hidden="true">
+      <span class="ipo-ret-seg-rail"></span>
+      <span class="ipo-ret-seg-base" style="left:${BASE_PCT}%"></span>
+    </div>`;
+  }
+  let end = BASE_PCT;
+  if (pct < -0.05) {
+    end = BASE_PCT + (Math.max(-100, pct) / 100) * (BASE_PCT - 4);
+  } else if (pct > 0.05) {
+    const K = 40;
+    const frac = Math.log1p(pct / K) / Math.log1p(maxPos / K);
+    end = BASE_PCT + Math.min(1, frac) * (95 - BASE_PCT);
+  }
+  const isUp = pct > 0.05;
+  const isDown = pct < -0.05;
+  const tone = isUp ? "is-up" : isDown ? "is-down" : "is-flat";
+  const segLeft = isDown ? end : BASE_PCT;
+  const segW = Math.max(0, Math.abs(end - BASE_PCT));
+  return `<div class="ipo-ret-seg-bar ${tone}" aria-hidden="true">
+    <span class="ipo-ret-seg-rail"></span>
+    <span class="ipo-ret-seg-base" style="left:${BASE_PCT}%"></span>
+    ${segW > 0.3 ? `<span class="ipo-ret-seg-line ${tone}" style="left:${segLeft.toFixed(2)}%;width:${segW.toFixed(2)}%"></span>` : ""}
+    <span class="ipo-ret-seg-dot ${tone}" style="left:${end.toFixed(2)}%"></span>
+  </div>`;
+}
+
 function renderIpoShoeAndReturnsModule(profile, ctx = {}) {
   if (!profile) return "";
   const microDeal = state.microstructureData?.deals?.[profile.roundId] || null;
@@ -6328,7 +7666,7 @@ function renderIpoShoeAndReturnsModule(profile, ctx = {}) {
 
   if (!shoe && !pre && !cs && profile.phase !== "listed") return "";
 
-  // ── Left Card: Green Shoe & Stabilisation ──
+  // ── Left Card (~44%): Green Shoe & Stabilisation ──
   let shoeTone = "is-none";
   if (shoe) {
     const st = String(shoe.status || "");
@@ -6355,27 +7693,23 @@ function renderIpoShoeAndReturnsModule(profile, ctx = {}) {
     ${shoe.note ? `<p class="ipo-subcard-note">${escapeHtml(shoe.note)}</p>` : ""}
   </article>` : "";
 
-  // ── Right Card: T+0 / T+6M / T+12M Lockup Windows & Multi-Round Returns ──
-  const items = [];
+  // ── Right Card (~56%): Compact Secondary-Market Strip (T+0 / T+6M ONLY; zero Pre-IPO round duplication) ──
+  const marketItems = [];
 
-  // 1) T+0: Day-1 IPO Subscriber Return (all 124 listed deals)
+  // 1) T+0: Day-1 IPO Subscriber Return
   if (profile.phase === "listed" && offerPx && offerPx > 0 && bench.day1Px && bench.day1Px > 0) {
     const d1Pct = bench.day1ChangePct !== null ? bench.day1ChangePct : ((bench.day1Px / offerPx) - 1) * 100;
-    const d1Mult = bench.day1Px / offerPx;
-    items.push({
-      group: "market",
+    marketItems.push({
       winTag: "T+0",
       winCls: "is-t0",
       title: "首日发行认购回报",
       sub: `发售价 HK$${offeringNumber(offerPx, 2)} → 首日收 HK$${offeringNumber(bench.day1Px, 2)}${bench.day1Date ? `（${bench.day1Date}）` : ""}`,
       pct: d1Pct,
-      mult: d1Mult,
-      showMoic: false,
       valSub: `首日收市价 HK$${offeringNumber(bench.day1Px, 2)}`,
     });
   }
 
-  // 2) T+6M: Cornerstone Unlock Overhang & Return (or Zero-CS status / Latest cumulative return)
+  // 2) T+6M: Cornerstone Unlock Overhang & Return
   const microCsHkd = Number(microDeal?.blastOut?.slices?.cornerstone?.hkd) || 0;
   const csAmountHkdM = microCsHkd > 0 ? microCsHkd / 1e6 : (Number(cs?.amountHkdM) || 0);
   const microFreeHkd = Number(microDeal?.float?.day1FreeFloatHkd) || Number(microDeal?.float?.offerUnlockedHkd) || 0;
@@ -6398,21 +7732,17 @@ function renderIpoShoeAndReturnsModule(profile, ctx = {}) {
       const title = bench.liveUnlocked
         ? "基石解禁窗口回报"
         : (bench.livePx ? "最新市价 · 基石禁售追踪" : "基石解禁窗口追踪");
-      items.push({
-        group: "market",
+      marketItems.push({
         winTag: `T+${lockMonths}M`,
         winCls: "is-t6m",
         title,
         sub: unlockMeta,
         pct,
-        mult: refPx / offerPx,
-        showMoic: false,
         customBadge: `${sign}${Math.abs(pct).toFixed(1)}% (${sign}HK$${Math.abs(pnlM).toFixed(1)}M)`,
         valSub: `${bench.liveDate || bench.day1Date || ""} · HK$${offeringNumber(refPx, 2)}`,
       });
     } else {
-      items.push({
-        group: "market",
+      marketItems.push({
         winTag: `T+${lockMonths}M`,
         winCls: "is-t6m",
         title: "基石解禁窗口测算",
@@ -6425,20 +7755,16 @@ function renderIpoShoeAndReturnsModule(profile, ctx = {}) {
   } else if (profile.phase === "listed" || cs) {
     if (profile.phase === "listed" && offerPx && offerPx > 0 && bench.livePx && bench.livePx > 0 && bench.liveDate && bench.liveDate !== bench.day1Date) {
       const pct = ((bench.livePx / offerPx) - 1) * 100;
-      items.push({
-        group: "market",
+      marketItems.push({
         winTag: "T+6M",
         winCls: "is-t6m",
         title: "最新累计发行认购回报",
         sub: `最新市价 HK$${offeringNumber(bench.livePx, 2)}（${bench.liveDate}）· 无基石解禁抛压`,
         pct,
-        mult: bench.livePx / offerPx,
-        showMoic: false,
         valSub: "100% 市场化分销",
       });
     } else {
-      items.push({
-        group: "market",
+      marketItems.push({
         winTag: "T+6M",
         winCls: "is-t6m",
         title: "无基石解禁抛压",
@@ -6450,235 +7776,51 @@ function renderIpoShoeAndReturnsModule(profile, ctx = {}) {
     }
   }
 
-  // 3) T+12M: Pre-IPO Multi-Round Returns (every private round if valuationLadder.points exists; else preIpo earliest & last)
-  const targetPx = bench.livePx || bench.day1Px || offerPx;
-  const ladder = profile.valuationLadder;
-  const ladderPts = Array.isArray(ladder?.points) ? ladder.points : [];
-  const privPts = ladderPts.filter(p => !p.proposed && Number(p.val) > 0);
-  const ipoPt = ladderPts.find(p => p.proposed) || ladderPts.at(-1);
-  const unitShort = /HKD|港/i.test(ladder?.unit || "") ? "HK$" : "RMB ";
-
-  if (privPts.length >= 1) {
-    const fx = Number(profile.fxHkdPerRmb) || 1.09;
-    const ipoVal = Number(ipoPt?.val) || 0;
-    const scaleFactor = (offerPx && offerPx > 0 && targetPx && targetPx > 0) ? (targetPx / offerPx) : 1;
-    const impliedVal = ipoVal > 0 ? ipoVal * scaleFactor : 0;
-
-    // Pass 1: Collect explicit per-share cost anchors across private rounds
-    const isTransferPt = (pt) => /转让|受让/.test(`${pt?.label || ""} ${pt?.note || ""}`);
-    let lastPrimIdx = -1;
-    for (let i = privPts.length - 1; i >= 0; i--) {
-      if (!isTransferPt(privPts[i])) {
-        lastPrimIdx = i;
-        break;
-      }
-    }
-    if (lastPrimIdx < 0) lastPrimIdx = privPts.length - 1;
-
-    const roundData = privPts.map((p, idx) => {
-      let costHkd = null;
-      let explicit = false;
-      let isInterpolated = false;
-      if (Number.isFinite(Number(p.costHkd)) && Number(p.costHkd) > 0) {
-        costHkd = Number(p.costHkd);
-        explicit = true;
-      } else if (p.note) {
-        const m = String(p.note).match(/RMB\s*([\d.]+)/i);
-        if (m && Number.isFinite(parseFloat(m[1])) && parseFloat(m[1]) > 0) {
-          costHkd = parseFloat(m[1]) * fx;
-          explicit = true;
-        }
-      }
-      if (!explicit && idx === 0 && Number.isFinite(pre?.earliestCostHkd) && pre.earliestCostHkd > 0) {
-        costHkd = Number(pre.earliestCostHkd);
-        explicit = true;
-      }
-      return { p, idx, val: Number(p.val) || 0, costHkd, explicit, isInterpolated };
-    });
-
-    if (lastPrimIdx >= 0 && !roundData[lastPrimIdx].explicit && Number.isFinite(pre?.lastCostHkd) && pre.lastCostHkd > 0) {
-      roundData[lastPrimIdx].costHkd = Number(pre.lastCostHkd);
-      roundData[lastPrimIdx].explicit = true;
-    }
-
-    // Trailing secondary transfer rounds after last primary round (no new primary share issuance)
-    for (let i = lastPrimIdx + 1; i < roundData.length; i++) {
-      const rd = roundData[i];
-      if (rd.explicit || !isTransferPt(rd.p)) continue;
-      const mTransfer = pre?.lastLabel ? String(pre.lastLabel).match(/受让[（(]\s*RMB\s*([\d.]+)/i) : null;
-      if (mTransfer && Number.isFinite(parseFloat(mTransfer[1])) && parseFloat(mTransfer[1]) > 0) {
-        rd.costHkd = parseFloat(mTransfer[1]) * fx;
-        rd.explicit = true;
-      } else {
-        const baseRd = roundData[lastPrimIdx];
-        if (baseRd && baseRd.costHkd > 0 && baseRd.val > 0 && rd.val > 0) {
-          rd.costHkd = baseRd.costHkd * (rd.val / baseRd.val);
-          rd.isInterpolated = true;
-        }
-      }
-    }
-
-    // Pass 2: Log-valuation dilution interpolation for intermediate rounds between explicit anchors
-    const explicitAnchors = roundData.filter(rd => rd.explicit && rd.costHkd > 0);
-    for (const rd of roundData) {
-      if (rd.costHkd && rd.costHkd > 0) continue;
-      let leftA = null;
-      let rightA = null;
-      for (const a of explicitAnchors) {
-        if (a.idx < rd.idx) leftA = a;
-        else if (a.idx > rd.idx && !rightA) rightA = a;
-      }
-      if (leftA && rightA && leftA.costHkd > 0 && rightA.costHkd > 0) {
-        const t = (rightA.val > leftA.val && leftA.val > 0 && rd.val > 0)
-          ? Math.max(0, Math.min(1, Math.log(rd.val / leftA.val) / Math.log(rightA.val / leftA.val)))
-          : (rd.idx - leftA.idx) / (rightA.idx - leftA.idx);
-        rd.costHkd = leftA.costHkd * Math.pow(rightA.costHkd / leftA.costHkd, t);
-        rd.isInterpolated = true;
-      }
-    }
-
-    roundData.forEach(({ p, costHkd, isInterpolated }) => {
-      const noteClean = p.note && !/RMB\s*[\d.]+/i.test(p.note) ? ` · ${p.note}` : "";
-      if (costHkd && costHkd > 0 && targetPx && targetPx > 0) {
-        const mult = targetPx / costHkd;
-        const pct = (mult - 1) * 100;
-        items.push({
-          group: "preipo",
-          winTag: "T+12M",
-          winCls: "is-t12m",
-          title: p.label,
-          sub: `投后 ${unitShort}${p.val}亿${noteClean}`,
-          pct,
-          mult,
-          showMoic: true,
-          valSub: isInterpolated
-            ? `摊薄折算 ~HK$${offeringNumber(costHkd, 2)}/股`
-            : `成本 ~HK$${offeringNumber(costHkd, 2)}/股`,
-        });
-      } else if (impliedVal > 0 && Number(p.val) > 0) {
-        const mult = impliedVal / Number(p.val);
-        const pct = (mult - 1) * 100;
-        items.push({
-          group: "preipo",
-          winTag: "T+12M",
-          winCls: "is-t12m",
-          title: p.label,
-          sub: `投后 ${unitShort}${p.val}亿${noteClean} · 估值口径`,
-          pct,
-          mult,
-          showMoic: true,
-          valSub: `当前对应 ${unitShort}${impliedVal.toFixed(1)}亿`,
-        });
-      }
-    });
-  } else if (pre) {
-    if (Number.isFinite(pre.earliestCostHkd) && pre.earliestCostHkd > 0 && targetPx && targetPx > 0) {
-      const mult = targetPx / pre.earliestCostHkd;
-      items.push({
-        group: "preipo",
-        winTag: "T+12M",
-        winCls: "is-t12m",
-        title: "首轮 Pre-IPO 股东",
-        sub: pre.earliestLabel || "",
-        pct: (mult - 1) * 100,
-        mult,
-        showMoic: true,
-        valSub: `成本 ~HK$${offeringNumber(pre.earliestCostHkd, 2)}/股`,
-      });
-    }
-    if (Number.isFinite(pre.lastCostHkd) && pre.lastCostHkd > 0 && targetPx && targetPx > 0) {
-      const mult = targetPx / pre.lastCostHkd;
-      items.push({
-        group: "preipo",
-        winTag: "T+12M",
-        winCls: "is-t12m",
-        title: "末轮 Pre-IPO 股东",
-        sub: pre.lastLabel || "",
-        pct: (mult - 1) * 100,
-        mult,
-        showMoic: true,
-        valSub: `成本 ~HK$${offeringNumber(pre.lastCostHkd, 2)}/股`,
-      });
-    }
-  }
-
-  // Shared horizontal return segment scale aligned on 1.0x (0%) baseline at 28%
-  const BASE_PCT = 28;
-  const maxPosPct = Math.max(100, ...items.map(it => (Number.isFinite(it.pct) && it.pct > 0 ? it.pct : 0)));
-  const posOfPct = (pct) => {
-    if (!Number.isFinite(pct)) return null;
-    if (Math.abs(pct) < 0.05) return BASE_PCT;
-    if (pct < 0) {
-      return BASE_PCT + (Math.max(-100, pct) / 100) * (BASE_PCT - 4);
-    }
-    const K = 40;
-    const frac = Math.log1p(pct / K) / Math.log1p(maxPosPct / K);
-    return BASE_PCT + Math.min(1, frac) * (95 - BASE_PCT);
-  };
-
-  const renderSegBar = (pct) => {
-    const end = posOfPct(pct);
-    if (end === null) {
-      return `<div class="ipo-ret-seg-bar is-neutral" aria-hidden="true">
-        <span class="ipo-ret-seg-rail"></span>
-        <span class="ipo-ret-seg-base" style="left:${BASE_PCT}%"></span>
-      </div>`;
-    }
-    const isUp = pct > 0.05;
-    const isDown = pct < -0.05;
-    const tone = isUp ? "is-up" : isDown ? "is-down" : "is-flat";
-    const segLeft = isDown ? end : BASE_PCT;
-    const segW = Math.max(0, Math.abs(end - BASE_PCT));
-    return `<div class="ipo-ret-seg-bar ${tone}" aria-hidden="true">
-      <span class="ipo-ret-seg-rail"></span>
-      <span class="ipo-ret-seg-base" style="left:${BASE_PCT}%"></span>
-      ${segW > 0.3 ? `<span class="ipo-ret-seg-line ${tone}" style="left:${segLeft.toFixed(2)}%;width:${segW.toFixed(2)}%"></span>` : ""}
-      <span class="ipo-ret-seg-dot ${tone}" style="left:${end.toFixed(2)}%"></span>
-    </div>`;
-  };
-
+  const maxPosPct = Math.max(100, ...marketItems.map(it => (Number.isFinite(it.pct) && it.pct > 0 ? it.pct : 0)));
   const renderRetRow = (it) => {
     let valHtml = "";
     if (Number.isFinite(it.pct)) {
       const cls = it.pct > 0.05 ? "is-up" : it.pct < -0.05 ? "is-down" : "is-flat";
       const sign = it.pct > 0.05 ? "+" : it.pct < -0.05 ? "−" : "";
-      const primaryTxt = it.customBadge
-        ? it.customBadge
-        : (it.showMoic && Number.isFinite(it.mult)
-            ? `${it.mult.toFixed(2)}x (${sign}${Math.abs(it.pct).toFixed(1)}%)`
-            : `${sign}${Math.abs(it.pct).toFixed(1)}%`);
+      const primaryTxt = it.customBadge || `${sign}${Math.abs(it.pct).toFixed(1)}%`;
       valHtml = `<div class="ipo-ret-val"><strong class="${cls}">${escapeHtml(primaryTxt)}</strong>${it.valSub ? `<small>${escapeHtml(it.valSub)}</small>` : ""}</div>`;
     } else {
       valHtml = `<div class="ipo-ret-val"><strong class="is-flat">${escapeHtml(it.flatLabel || "—")}</strong>${it.valSub ? `<small>${escapeHtml(it.valSub)}</small>` : ""}</div>`;
     }
-    return `<div class="ipo-ret-row${it.group === "preipo" ? " is-preipo-row" : ""}">
+    return `<div class="ipo-ret-row">
       <div class="ipo-ret-who">
         <div class="ipo-ret-title-line"><span class="ipo-win-tag ${it.winCls}">${escapeHtml(it.winTag)}</span><strong>${escapeHtml(it.title)}</strong></div>
         ${it.sub ? `<small>${escapeHtml(it.sub)}</small>` : ""}
       </div>
-      ${renderSegBar(it.pct)}
+      ${renderIpoRetSegBarHtml(it.pct, maxPosPct)}
       ${valHtml}
     </div>`;
   };
 
-  const marketItems = items.filter(it => it.group === "market");
-  const preipoItems = items.filter(it => it.group === "preipo");
-  const preipoDivider = preipoItems.length
-    ? `<div class="ipo-ret-group-sep"><span>T+12M 历轮 Pre-IPO 股东回报（${preipoItems.length} 轮）</span><small>${escapeHtml(pre?.lockup || "存量股东法定 12 个月禁售")}</small></div>`
-    : "";
+  const hasFusedLadder = Boolean(
+    (Array.isArray(profile.valuationLadder?.points) && profile.valuationLadder.points.length >= 2)
+    || (pre && (Number.isFinite(Number(pre.earliestCostHkd)) || Number.isFinite(Number(pre.lastCostHkd))))
+  );
+  const ladderTargetId = ctx.facts ? "paused-valuation" : "ipo-valuation-ladder";
+  const lockupSummaryBar = `<div class="ipo-ret-lockup-bar">
+    <div class="ipo-ret-lockup-left">
+      <span class="ipo-win-tag is-t12m">T+12M</span>
+      <span>存量股东禁售：${escapeHtml(pre?.lockup || "上市起 12 个月法定禁售")}</span>
+    </div>
+    ${hasFusedLadder ? `<a class="ipo-ret-lockup-jump" href="#${escapeHtml(ladderTargetId)}">历轮 Pre-IPO 估值与 IRR ↓</a>` : ""}
+  </div>`;
 
-  const returnsCardHtml = items.length ? `<article class="ipo-subcard ipo-returns-card" data-ipo-returns-card="${escapeHtml(profile.roundId)}">
+  const returnsCardHtml = (marketItems.length || pre) ? `<article class="ipo-subcard ipo-returns-card is-compact-market" data-ipo-returns-card="${escapeHtml(profile.roundId)}">
     <div class="ipo-subcard-head">
-      <h4>T+0 / T+6M / T+12M 解禁窗口与历轮回报对照</h4>
+      <h4>IPO 认购回报与基石解禁窗口（T+0 / T+6M）</h4>
       <span class="ipo-shoe-pill is-none">${escapeHtml(bench.basisLabel)}</span>
     </div>
-    <div class="ipo-ret-axis-hint" aria-hidden="true"><span>回报层级与解禁窗口</span><span class="ipo-ret-axis-mid">亏损 ← 1.0x (0%) → 盈利</span><span>账面倍数 / 回报</span></div>
-    <div class="ipo-ret-list">${marketItems.map(renderRetRow).join("")}${preipoDivider}${preipoItems.map(renderRetRow).join("")}</div>
-    ${pre?.note ? `<p class="ipo-subcard-note">${escapeHtml(pre.note)}</p>` : ""}
+    ${marketItems.length ? `<div class="ipo-ret-axis-hint" aria-hidden="true"><span>窗口与解禁规模</span><span class="ipo-ret-axis-mid">破发 ← 0% → 上涨</span><span>区间回报</span></div><div class="ipo-ret-list">${marketItems.map(renderRetRow).join("")}</div>` : ""}
+    ${lockupSummaryBar}
   </article>` : "";
 
   if (!shoeCardHtml && !returnsCardHtml) return "";
-  return `<section class="deal-section" id="shoe-returns" aria-label="绿鞋行使与解禁窗口回报追踪">
+  return `<section class="deal-section" id="shoe-returns" aria-label="绿鞋机制与二级市场解禁（T+0 / T+6M）">
     <div class="ipo-shoe-return-grid"${!shoeCardHtml || !returnsCardHtml ? ' style="grid-template-columns:minmax(0,1fr)"' : ""}>
       ${shoeCardHtml}
       ${returnsCardHtml}
@@ -6708,22 +7850,36 @@ function refreshActiveDossierLiveReturns() {
   const round = state.roundId || state.dossierId;
   if (!round) return;
   const container = root.querySelector("#shoe-returns");
-  if (!container) return;
+  const ladderEl = root.querySelector("#ipo-valuation-ladder") || root.querySelector("#paused-valuation");
+  if (!container && !ladderEl) return;
   const row = findAnyOfferingRound(round);
   const full = eligibleOfferingDossiers().find(d => d.roundId === round);
   const record = row ? state.data?.records?.find(r => r.id === row.issuerId) : null;
-  const profile = resolveIpoStructureProfile(round, { row, dossier: full, record });
+  const notice = row?.route === "paused_offer" && record ? currentOfferingNotice(record) : null;
+  const facts = notice?.research || null;
+  const profile = resolveIpoStructureProfile(round, { row, dossier: full, facts, record });
   if (!profile) return;
-  const tmp = document.createElement("div");
-  tmp.innerHTML = renderIpoShoeAndReturnsModule(profile, { row, dossier: full, record });
-  const next = tmp.firstElementChild;
-  if (next) container.replaceWith(next);
+  if (container) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = renderIpoShoeAndReturnsModule(profile, { row, dossier: full, facts, record });
+    const next = tmp.firstElementChild;
+    if (next) container.replaceWith(next);
+  }
+  if (ladderEl) {
+    const secId = ladderEl.id || "ipo-valuation-ladder";
+    const tmpL = document.createElement("div");
+    tmpL.innerHTML = renderIpoValuationLadderModule(profile, { row, dossier: full, facts, record, sectionId: secId });
+    const nextL = tmpL.firstElementChild;
+    if (nextL) ladderEl.replaceWith(nextL);
+  }
 }
 
-// Delegated <0.1ms cross-highlight between 3-Ring SVG arcs and Cap-Table rows
+// Delegated <0.1ms cross-highlight between 3-Ring SVG arcs & Cap-Table rows + Pre-IPO Valuation Chart & IRR Table rows
 if (globalThis.document && typeof globalThis.document.addEventListener === "function") {
   let activeSliceHost = null;
   let activeSliceKey = "";
+  let activePreIpoHost = null;
+  let activePreIpoRound = "";
   globalThis.document.addEventListener("pointerover", (e) => {
     const t = e.target.closest?.("[data-ipo-slice]");
     if (!t) {
@@ -6732,16 +7888,37 @@ if (globalThis.document && typeof globalThis.document.addEventListener === "func
         activeSliceHost = null;
         activeSliceKey = "";
       }
-      return;
+    } else {
+      const host = t.closest(".ipo-cap-module");
+      const key = t.dataset.ipoSlice || "";
+      if (host !== activeSliceHost || key !== activeSliceKey) {
+        if (activeSliceHost) activeSliceHost.querySelectorAll(".is-hovered").forEach(el => el.classList.remove("is-hovered"));
+        activeSliceHost = host;
+        activeSliceKey = key;
+        if (host && key) {
+          host.querySelectorAll(`[data-ipo-slice="${CSS.escape(key)}"]`).forEach(el => el.classList.add("is-hovered"));
+        }
+      }
     }
-    const host = t.closest(".ipo-cap-module");
-    const key = t.dataset.ipoSlice || "";
-    if (host === activeSliceHost && key === activeSliceKey) return;
-    if (activeSliceHost) activeSliceHost.querySelectorAll(".is-hovered").forEach(el => el.classList.remove("is-hovered"));
-    activeSliceHost = host;
-    activeSliceKey = key;
-    if (host && key) {
-      host.querySelectorAll(`[data-ipo-slice="${CSS.escape(key)}"]`).forEach(el => el.classList.add("is-hovered"));
+
+    const rEl = e.target.closest?.("[data-preipo-round]");
+    if (!rEl) {
+      if (activePreIpoHost) {
+        activePreIpoHost.querySelectorAll(".is-hovered").forEach(el => el.classList.remove("is-hovered"));
+        activePreIpoHost = null;
+        activePreIpoRound = "";
+      }
+    } else {
+      const host = rEl.closest(".ipo-preipo-fused-section");
+      const rKey = rEl.dataset.preipoRound ?? "";
+      if (host !== activePreIpoHost || rKey !== activePreIpoRound) {
+        if (activePreIpoHost) activePreIpoHost.querySelectorAll(".is-hovered").forEach(el => el.classList.remove("is-hovered"));
+        activePreIpoHost = host;
+        activePreIpoRound = rKey;
+        if (host && rKey !== "") {
+          host.querySelectorAll(`[data-preipo-round="${CSS.escape(rKey)}"]`).forEach(el => el.classList.add("is-hovered"));
+        }
+      }
     }
   }, { passive: true });
 }
@@ -6903,7 +8080,7 @@ function renderDossier(d) {
   const capProfile = resolveIpoStructureProfile(d.roundId, { row, dossier: d, record });
   const capRingHtml = renderIpoCapTableRingModule(capProfile);
   const shoeRetHtml = renderIpoShoeAndReturnsModule(capProfile, { row, dossier: d, record });
-  const valLadderHtml = renderIpoValuationLadderModule(capProfile, { defaultOpen: !window.matchMedia?.("(max-width: 767px)").matches });
+  const valLadderHtml = renderIpoValuationLadderModule(capProfile, { row, dossier: d, record });
   const microBlastHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealBlastOutSection?.(d.roundId, { capProfile, row, dossier: d, record, hasExternalCapRing: Boolean(capRingHtml) }) || "";
   const microMandateHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealMandateSpectrumSection?.(d.roundId, { capProfile, row, dossier: d, record }) || "";
   const microAnchorsHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDossierNavAnchors?.(d.roundId) || "";
@@ -6919,7 +8096,7 @@ function renderDossier(d) {
 
   return `<article class="deal-sheet" data-dossier-round="${escapeHtml(d.roundId)}"><header class="deal-header"><div><p><span class="deal-status-pill is-listed">已上市 ${d.listingDate}</span> · ${d.code}.HK · ${escapeHtml(d.issuerType)}${p0ShoeLabel(row) ? " · " + p0ShoeLabel(row) : ""}</p><h2>${escapeHtml(d.issuer)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLineHtml}</div></div></header>
   <dl class="deal-kpis">${stat("发行规模（绿鞋前 · HKD 百万）", money(o.gross))}${stat("最终发售价（HKD／股）", `${offeringNumber(o.final, 2)}<small>${offeringNumber(o.low, 2)}–${offeringNumber(o.high, 2)} · ${o.final === o.low ? "下限定价" : o.final === o.high ? "上限定价" : "区间内定价"}</small>`)}${stat("估计所得净额（HKD 百万）", money(f.netHkd))}${stat("发行价总市值（HKD 百万）", `${money(o.postShares * o.final)}<small>发售比例 ${offeringNumber(o.shares / o.postShares * 100, 2)}%</small>`)}</dl>
-  <nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${microAnchorsHtml}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与回报</a>' : ""}${valLadderHtml ? '<a href="#ipo-valuation-ladder">历轮估值阶梯</a>' : ""}${!microBlastHtml ? '<a href="#allocation">配售与流通</a>' : ""}<a href="#fees">费用条款</a><a href="#execution">合规与监管</a></nav>
+  <nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${microAnchorsHtml}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与解禁</a>' : ""}${valLadderHtml ? '<a href="#ipo-valuation-ladder">Pre-IPO 估值与IRR</a>' : ""}${!microBlastHtml ? '<a href="#allocation">配售与流通</a>' : ""}<a href="#fees">费用条款</a><a href="#execution">合规与监管</a></nav>
   ${capRingHtml}${microBlastHtml}${microMandateHtml}${legalFoldHtml}${shoeRetHtml}${valLadderHtml}${legacyAllocHtml}${feeCardHtml}
   <section class="deal-section" id="execution"><header><h3>执行参考与监管</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(d.issuerId)}">同案监管进度 →</button></header>${p0RegulatoryTimeline(d.issuerId)}${(d.execution || []).map(x => `<article class="deal-execution"><div class="deal-exec-head"><h4><span class="exec-ref-tag">执行参考</span>${escapeHtml(x.title)}</h4><button type="button" class="exec-ref-search-btn" data-exec-search="${escapeHtml(x.title)}">检索执行先例 ⌕</button></div><p>${escapeHtml(x.fact)}</p><p class="deal-execution-action">${escapeHtml(x.action)}</p></article>`).join("")}</section>
   <details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-source-grid"><div class="consolidated-doc-row"><strong>招股章程（${d.prospectusDate}）</strong><div class="consolidated-page-links">${feeRosterSource(d.prospectusUrl, "招股书全文 ↗")}${src(d.prospectusUrl, 291, "承销佣金 p.")}${src(d.prospectusUrl, 292, "保荐费 p.")}${execPages.map(p => src(d.prospectusUrl, p, "合规与执行 p.")).join("")}</div></div><div class="consolidated-doc-row"><strong>定价及配发结果公告</strong><div class="consolidated-page-links">${feeRosterSource(d.allotmentUrl, "配发结果全文 ↗")}${src(d.allotmentUrl, 3, "净额与认购 p.")}${src(d.allotmentUrl, 6, "基石获配 p.")}${src(d.allotmentUrl, 7, "关连豁免 p.")}${src(d.allotmentUrl, 12, "获配名单 p.")}${src(d.allotmentUrl, 14, "TRS 结构 p.")}${src(d.allotmentUrl, 16, "公众流通 p.")}${feeRosterSource("https://www.hkexnews.hk/homeccasssearch.html", "港交所 CCASS ↗")}</div></div></div></div></details></article>`;
@@ -6960,74 +8137,538 @@ function openOfferingDossier(roundId, section="") {
 function pickNiceLadderMax(rawPeak) {
   if (!(rawPeak > 0)) return 50;
   const rough = rawPeak * 1.15;
-  const steps = [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 80, 100, 120, 150, 200, 250, 300, 400, 500];
-  return steps.find(s => s >= rough) || Math.ceil(rough / 100) * 100;
+  const steps = [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 80, 100, 120, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000];
+  return steps.find(s => s >= rough) || Math.ceil(rough / 500) * 500;
+}
+
+function parsePreIpoRoundDate(pt, fallbackStr = "") {
+  const candidates = [pt?.date, pt?.note, pt?.label, fallbackStr];
+  for (const raw of candidates) {
+    const s = String(raw || "").trim();
+    if (!s) continue;
+    let m = s.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+    if (m) {
+      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      if (y >= 1995 && y <= 2030 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+        const mm = String(mo).padStart(2, "0");
+        const dd = String(d).padStart(2, "0");
+        return { iso: `${y}-${mm}-${dd}`, display: `${y}-${mm}`, short: `${String(y).slice(2)}-${mm}` };
+      }
+    }
+    m = s.match(/(\d{4})[-/.](\d{1,2})(?!\d)/);
+    if (m) {
+      const y = Number(m[1]), mo = Number(m[2]);
+      if (y >= 1995 && y <= 2030 && mo >= 1 && mo <= 12) {
+        const mm = String(mo).padStart(2, "0");
+        return { iso: `${y}-${mm}-15`, display: `${y}-${mm}`, short: `${String(y).slice(2)}-${mm}` };
+      }
+    }
+    m = s.match(/(\d{4})年(\d{1,2})月/);
+    if (m) {
+      const y = Number(m[1]), mo = Number(m[2]);
+      if (y >= 1995 && y <= 2030 && mo >= 1 && mo <= 12) {
+        const mm = String(mo).padStart(2, "0");
+        return { iso: `${y}-${mm}-15`, display: `${y}-${mm}`, short: `${String(y).slice(2)}-${mm}` };
+      }
+    }
+    m = s.match(/(?:^|\D)(\d{2})年(\d{1,2})月/);
+    if (m) {
+      const y = 2000 + Number(m[1]), mo = Number(m[2]);
+      if (y >= 2000 && y <= 2030 && mo >= 1 && mo <= 12) {
+        const mm = String(mo).padStart(2, "0");
+        return { iso: `${y}-${mm}-15`, display: `${y}-${mm}`, short: `${String(y).slice(2)}-${mm}` };
+      }
+    }
+  }
+  return null;
+}
+
+function formatPreIpoValCompact(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return "—";
+  if (n < 10) return n.toFixed(2);
+  if (n >= 100) return n.toFixed(1);
+  return n.toFixed(1);
 }
 
 function renderIpoValuationLadderModule(profile, opts = {}) {
-  const ladder = profile?.valuationLadder;
-  const pts = ladder?.points;
-  if (!Array.isArray(pts) || pts.length < 2) return "";
-  const defaultOpen = opts.defaultOpen !== false;
+  if (!profile) return "";
+  const ladder = profile.valuationLadder;
+  const pre = profile.preIpo;
+  const rawPts = Array.isArray(ladder?.points) ? ladder.points.filter(p => Number(p?.val) > 0) : [];
+  const hasChart = rawPts.length >= 2;
+  const hasPreIpoAnchors = Boolean(pre && (
+    (Number.isFinite(Number(pre.earliestCostHkd)) && Number(pre.earliestCostHkd) > 0)
+    || (Number.isFinite(Number(pre.lastCostHkd)) && Number(pre.lastCostHkd) > 0)
+  ));
+  if (!hasChart && !hasPreIpoAnchors) return "";
+
   const secId = opts.sectionId || "ipo-valuation-ladder";
-  const W = 680, H = 198, padL = 50, padR = 40, padT = 30, padB = 50;
-  const peak = Math.max(...pts.map(p => Number(p.val) || 0));
-  const maxV = pickNiceLadderMax(peak);
-  const tickStep = maxV <= 15 ? 5 : maxV <= 30 ? 10 : maxV <= 60 ? 15 : maxV <= 80 ? 20 : maxV <= 120 ? 30 : maxV <= 200 ? 50 : 100;
-  const tickVals = [];
-  for (let v = 0; v <= maxV - tickStep * 0.15; v += tickStep) tickVals.push(v);
+  const row = opts.row || null;
+  const record = opts.record || null;
+  const microDeal = state.microstructureData?.deals?.[profile.roundId] || null;
+  const bench = ipoResolveMarketBenchmarkPrice(profile, row, record);
+  const offerPx = Number(profile.refPriceHkd) || Number(row?.offered?.price?.value) || Number(microDeal?.pricing?.offerPriceHkd) || null;
+  const targetPx = bench.livePx || bench.day1Px || offerPx;
+  const refDateRaw = bench.liveDate || bench.day1Date || row?.listingDate || row?.expectedListingDate || row?.prospectusDate || state.data?.meta?.generatedAt?.slice(0, 10) || "2026-12-03";
+  const refDateIso = /^\d{4}-\d{2}-\d{2}$/.test(String(refDateRaw)) ? String(refDateRaw) : "2026-12-03";
+  const refTs = Date.parse(`${refDateIso}T00:00:00Z`);
 
-  const innerPadX = 34;
-  const xOf = idx => (padL + innerPadX) + (idx / (pts.length - 1)) * (W - padL - padR - innerPadX * 2);
-  const yOf = val => padT + (1 - Math.max(0, Number(val) || 0) / maxV) * (H - padT - padB);
-  const grid = tickVals.map(v => `<line class="val-ladder-grid" x1="${padL}" x2="${W - padR}" y1="${yOf(v).toFixed(1)}" y2="${yOf(v).toFixed(1)}" /><text class="val-ladder-y" x="${padL - 8}" y="${(yOf(v) + 3.5).toFixed(1)}" text-anchor="end">${v}</text>`).join("");
+  const fx = Number(profile.fxHkdPerRmb) || 1.09;
+  const rawUnit = String(ladder?.unit || "").trim();
+  const unitShort = /HKD|港/i.test(rawUnit) ? "HK$" : "RMB ";
+  const unitDisplay = !rawUnit
+    ? (unitShort === "HK$" ? "HKD 亿元" : "RMB 亿元")
+    : /^(RMB|CNY|HKD|USD)$/i.test(rawUnit)
+      ? `${rawUnit.toUpperCase()} 亿元`
+      : rawUnit;
 
-  const solidPts = pts.slice(0, -1).map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(" ");
-  const lastPrivate = pts.length - 2;
-  const ipoPt = pts[pts.length - 1];
-  const isDownRound = Number(ipoPt.val) < Number(pts[lastPrivate].val);
-  const ipoY = yOf(ipoPt.val);
-  const ipoValNum = Number(ipoPt.val) || 0;
-  const ipoValStr = ipoValNum < 10 ? ipoValNum.toFixed(2) : ipoValNum.toFixed(1);
+  // ── Compute Private Round Rows (Post-Money Val, Diluted Cost/Share, MOIC, Annualized IRR) ──
+  const privPts = rawPts.filter(p => !p.proposed && Number(p.val) > 0);
+  const ipoPt = rawPts.find(p => p.proposed) || (hasChart ? rawPts.at(-1) : null);
+  const chartPts = hasChart
+    ? (privPts.length && ipoPt && !privPts.includes(ipoPt) ? [...privPts, ipoPt] : rawPts)
+    : [];
 
-  // Horizontal dashed IPO valuation reference line spanning the full chart width
-  const ipoRefLine = `<g class="val-ladder-ipo-ref-g${isDownRound ? " is-down" : ""}" pointer-events="none">
-    <line class="val-ladder-ipo-ref" x1="${padL}" x2="${W - padR}" y1="${ipoY.toFixed(1)}" y2="${ipoY.toFixed(1)}" />
-    <text class="val-ladder-ipo-ref-lbl" x="${padL + 6}" y="${(ipoY - 5).toFixed(1)}" text-anchor="start">发行估值基线 ${ipoValStr}</text>
-  </g>`;
+  let roundRows = [];
+  if (privPts.length >= 1) {
+    const ipoVal = Number(ipoPt?.val) || 0;
+    const scaleFactor = (offerPx && offerPx > 0 && targetPx && targetPx > 0) ? (targetPx / offerPx) : 1;
+    const impliedVal = ipoVal > 0 ? ipoVal * scaleFactor : 0;
+    const isTransferPt = (pt) => /转让|受让/.test(`${pt?.label || ""} ${pt?.note || ""}`);
+    let lastPrimIdx = -1;
+    for (let i = privPts.length - 1; i >= 0; i--) {
+      if (!isTransferPt(privPts[i])) {
+        lastPrimIdx = i;
+        break;
+      }
+    }
+    if (lastPrimIdx < 0) lastPrimIdx = privPts.length - 1;
 
-  const proposedLine = `<line class="val-ladder-proposed-line${isDownRound ? " is-down" : ""}" x1="${xOf(lastPrivate).toFixed(1)}" y1="${yOf(pts[lastPrivate].val).toFixed(1)}" x2="${xOf(pts.length - 1).toFixed(1)}" y2="${ipoY.toFixed(1)}" />`;
+    const roundData = privPts.map((p, idx) => {
+      let costHkd = null;
+      let explicit = false;
+      let isInterpolated = false;
+      if (Number.isFinite(Number(p.costHkd)) && Number(p.costHkd) > 0) {
+        costHkd = Number(p.costHkd);
+        explicit = true;
+      } else if (Number.isFinite(Number(p.costRmb)) && Number(p.costRmb) > 0) {
+        costHkd = Number(p.costRmb) * fx;
+        explicit = true;
+      } else if (p.note) {
+        const m = String(p.note).match(/RMB\s*([\d.]+)/i);
+        if (m && Number.isFinite(parseFloat(m[1])) && parseFloat(m[1]) > 0) {
+          costHkd = parseFloat(m[1]) * fx;
+          explicit = true;
+        }
+      }
+      if (!explicit && idx === 0 && Number.isFinite(Number(pre?.earliestCostHkd)) && Number(pre.earliestCostHkd) > 0) {
+        costHkd = Number(pre.earliestCostHkd);
+        explicit = true;
+      }
+      const dateFallback = idx === 0
+        ? (pre?.earliestDate || pre?.earliestLabel || "")
+        : (idx === lastPrimIdx ? (pre?.lastDate || pre?.lastLabel || "") : "");
+      const parsedDate = parsePreIpoRoundDate(p, dateFallback);
+      return { p, idx, val: Number(p.val) || 0, costHkd, explicit, isInterpolated, parsedDate };
+    });
 
-  const nodesSvg = pts.map((p, i) => {
-    const cx = xOf(i).toFixed(1), cy = yOf(p.val).toFixed(1);
-    const valNum = Number(p.val) || 0;
-    const valStr = valNum < 10 || p.proposed ? valNum.toFixed(2) : valNum.toFixed(1);
-    return `<g class="val-ladder-pt${p.proposed ? " is-proposed" : ""}${p.proposed && isDownRound ? " is-down" : ""}">
-      <circle cx="${cx}" cy="${cy}" r="${p.proposed ? "5.5" : "4.5"}" />
-      <text class="val-ladder-val" x="${cx}" y="${(Number(cy) - 10).toFixed(1)}" text-anchor="middle">${valStr}</text>
-      <text class="val-ladder-lbl" x="${cx}" y="${H - 28}" text-anchor="middle">${p.proposed ? "○ " : ""}${escapeHtml(p.label)}</text>
-      ${p.note ? `<text class="val-ladder-note" x="${cx}" y="${H - 12}" text-anchor="middle">${escapeHtml(p.note)}</text>` : ""}
-    </g>`;
+    if (lastPrimIdx >= 0 && !roundData[lastPrimIdx].explicit && Number.isFinite(Number(pre?.lastCostHkd)) && Number(pre.lastCostHkd) > 0) {
+      roundData[lastPrimIdx].costHkd = Number(pre.lastCostHkd);
+      roundData[lastPrimIdx].explicit = true;
+    }
+
+    for (let i = lastPrimIdx + 1; i < roundData.length; i++) {
+      const rd = roundData[i];
+      if (rd.explicit || !isTransferPt(rd.p)) continue;
+      const mTransfer = pre?.lastLabel ? String(pre.lastLabel).match(/受让[（(]\s*RMB\s*([\d.]+)/i) : null;
+      if (mTransfer && Number.isFinite(parseFloat(mTransfer[1])) && parseFloat(mTransfer[1]) > 0) {
+        rd.costHkd = parseFloat(mTransfer[1]) * fx;
+        rd.explicit = true;
+      } else {
+        const baseRd = roundData[lastPrimIdx];
+        if (baseRd && baseRd.costHkd > 0 && baseRd.val > 0 && rd.val > 0) {
+          rd.costHkd = baseRd.costHkd * (rd.val / baseRd.val);
+          rd.isInterpolated = true;
+        }
+      }
+    }
+
+    const explicitAnchors = roundData.filter(rd => rd.explicit && rd.costHkd > 0);
+    for (const rd of roundData) {
+      if (rd.costHkd && rd.costHkd > 0) continue;
+      let leftA = null;
+      let rightA = null;
+      for (const a of explicitAnchors) {
+        if (a.idx < rd.idx) leftA = a;
+        else if (a.idx > rd.idx && !rightA) rightA = a;
+      }
+      if (leftA && rightA && leftA.costHkd > 0 && rightA.costHkd > 0) {
+        const t = (rightA.val > leftA.val && leftA.val > 0 && rd.val > 0)
+          ? Math.max(0, Math.min(1, Math.log(rd.val / leftA.val) / Math.log(rightA.val / leftA.val)))
+          : (rd.idx - leftA.idx) / (rightA.idx - leftA.idx);
+        rd.costHkd = leftA.costHkd * Math.pow(rightA.costHkd / leftA.costHkd, t);
+        rd.isInterpolated = true;
+      }
+    }
+
+    roundRows = roundData.map(({ p, idx, val, costHkd, isInterpolated, parsedDate }) => {
+      let mult = null;
+      let pct = null;
+      let costStr = "";
+      if (costHkd && costHkd > 0 && targetPx && targetPx > 0) {
+        mult = targetPx / costHkd;
+        pct = (mult - 1) * 100;
+        costStr = `${isInterpolated ? "折算 ~" : ""}HK$${offeringNumber(costHkd, 2)}/股`;
+      } else if (impliedVal > 0 && val > 0) {
+        mult = impliedVal / val;
+        pct = (mult - 1) * 100;
+        costStr = "按投后估值口径";
+      }
+      let years = null;
+      let holdStr = "";
+      let irrPct = null;
+      let irrKind = "na";
+      if (parsedDate && Number.isFinite(refTs)) {
+        const rTs = Date.parse(`${parsedDate.iso}T00:00:00Z`);
+        if (Number.isFinite(rTs) && refTs > rTs) {
+          years = (refTs - rTs) / (365.25 * 86400000);
+          holdStr = years >= 1 ? `${years.toFixed(1)}年` : `${(years * 12).toFixed(1)}月`;
+          if (years >= 0.5 && mult !== null && mult > 0) {
+            irrPct = (Math.pow(mult, 1 / years) - 1) * 100;
+            if (Number.isFinite(irrPct)) irrKind = "value";
+          } else if (years > 0 && years < 0.5) {
+            irrKind = "short";
+          }
+        }
+      }
+      return {
+        idx,
+        label: p.label,
+        val,
+        dateDisplay: parsedDate?.display || "",
+        dateShort: parsedDate?.short || "",
+        holdStr,
+        years,
+        costHkd,
+        costStr,
+        isInterpolated,
+        mult,
+        pct,
+        irrPct,
+        irrKind,
+        note: p.note || "",
+      };
+    });
+  } else if (hasPreIpoAnchors) {
+    const anchors = [];
+    if (Number.isFinite(Number(pre.earliestCostHkd)) && Number(pre.earliestCostHkd) > 0) {
+      anchors.push({ label: "首轮 Pre-IPO", rawLabel: pre.earliestLabel || "", date: pre.earliestDate || "", costHkd: Number(pre.earliestCostHkd) });
+    }
+    if (Number.isFinite(Number(pre.lastCostHkd)) && Number(pre.lastCostHkd) > 0) {
+      anchors.push({ label: "末轮 Pre-IPO", rawLabel: pre.lastLabel || "", date: pre.lastDate || "", costHkd: Number(pre.lastCostHkd) });
+    }
+    roundRows = anchors.map((a, idx) => {
+      const parsedDate = parsePreIpoRoundDate({ date: a.date, label: a.rawLabel }, a.rawLabel);
+      const mult = targetPx && targetPx > 0 ? targetPx / a.costHkd : null;
+      const pct = mult !== null ? (mult - 1) * 100 : null;
+      let years = null, holdStr = "", irrPct = null, irrKind = "na";
+      if (parsedDate && Number.isFinite(refTs)) {
+        const rTs = Date.parse(`${parsedDate.iso}T00:00:00Z`);
+        if (Number.isFinite(rTs) && refTs > rTs) {
+          years = (refTs - rTs) / (365.25 * 86400000);
+          holdStr = years >= 1 ? `${years.toFixed(1)}年` : `${(years * 12).toFixed(1)}月`;
+          if (years >= 0.5 && mult !== null && mult > 0) {
+            irrPct = (Math.pow(mult, 1 / years) - 1) * 100;
+            if (Number.isFinite(irrPct)) irrKind = "value";
+          } else if (years > 0 && years < 0.5) {
+            irrKind = "short";
+          }
+        }
+      }
+      return {
+        idx,
+        label: a.label,
+        val: null,
+        dateDisplay: parsedDate?.display || "",
+        dateShort: parsedDate?.short || "",
+        holdStr,
+        years,
+        costHkd: a.costHkd,
+        costStr: `HK$${offeringNumber(a.costHkd, 2)}/股`,
+        isInterpolated: false,
+        mult,
+        pct,
+        irrPct,
+        irrKind,
+        note: a.rawLabel,
+      };
+    });
+  }
+
+  // ── Left Pane: FT/Tufte HTML + SVG Post-Money Valuation Curve (ZERO scaled SVG text) ──
+  let chartPaneHtml = "";
+  if (hasChart && chartPts.length >= 2) {
+    const nPts = chartPts.length;
+    const peak = Math.max(...chartPts.map(p => Number(p.val) || 0));
+    const maxV = pickNiceLadderMax(peak);
+    const tickCount = maxV % 3 === 0 ? 3 : 4;
+    const yTicks = [];
+    for (let t = tickCount; t >= 0; t--) {
+      const v = (maxV * t) / tickCount;
+      yTicks.push({ v, label: Number.isInteger(v) ? String(v) : v.toFixed(1), yPct: (t / tickCount) * 100 });
+    }
+
+    const W = 1000, H = 180;
+    const xPctAt = (i) => (nPts > 1 ? (i / (nPts - 1)) * 100 : 50);
+    const yPctAt = (val) => Math.max(0, Math.min(100, ((Number(val) || 0) / maxV) * 100));
+    const xSvgAt = (i) => (xPctAt(i) / 100) * W;
+    const ySvgAt = (val) => H - (yPctAt(val) / 100) * H;
+
+    const lastPrivIdx = Math.max(0, nPts - 2);
+    const ipoNode = chartPts[nPts - 1];
+    const lastPrivNode = chartPts[lastPrivIdx];
+    const isDownRound = Number(ipoNode.val) < Number(lastPrivNode.val);
+    const ipoValStr = formatPreIpoValCompact(ipoNode.val);
+    const ipoYPct = yPctAt(ipoNode.val);
+    const ipoYSvg = ySvgAt(ipoNode.val);
+
+    const privSvgPts = chartPts.slice(0, lastPrivIdx + 1).map((p, i) => `${xSvgAt(i).toFixed(1)},${ySvgAt(p.val).toFixed(1)}`);
+    const areaD = privSvgPts.length >= 2
+      ? `M ${privSvgPts[0].replace(",", " ")} ${privSvgPts.slice(1).map(s => `L ${s.replace(",", " ")}`).join(" ")} L ${xSvgAt(lastPrivIdx).toFixed(1)} ${H} L ${xSvgAt(0).toFixed(1)} ${H} Z`
+      : "";
+    const gradId = `ipoValArea_${String(profile.roundId || profile.code || "d").replace(/[^a-zA-Z0-9_-]/g, "_")}_${secId}`;
+
+    const hGridSvg = yTicks.map((tk, idx) => {
+      const y = (H - (tk.yPct / 100) * H).toFixed(1);
+      const cls = idx === yTicks.length - 1 ? "ipo-val-grid-base" : "ipo-val-grid-h";
+      return `<line x1="0" y1="${y}" x2="${W}" y2="${y}" class="${cls}" vector-effect="non-scaling-stroke" />`;
+    }).join("");
+
+    const vGridSvg = chartPts.map((_, i) => {
+      if (i === 0 || i === nPts - 1) return "";
+      const x = xSvgAt(i).toFixed(1);
+      return `<line x1="${x}" y1="0" x2="${x}" y2="${H}" class="ipo-val-grid-v" vector-effect="non-scaling-stroke" />`;
+    }).join("");
+
+    // Smart collision-free vertical label placement for HTML valuation annotations
+    let prevPos = "above";
+    let prevYPct = -999;
+    const dxPct = nPts > 1 ? 100 / (nPts - 1) : 100;
+    const ptsOverlayHtml = chartPts.map((p, i) => {
+      const isIpo = Boolean(p.proposed) || i === nPts - 1;
+      const xp = xPctAt(i);
+      const yp = yPctAt(p.val);
+      let pos = "above";
+      if (isIpo) {
+        pos = isDownRound ? "below" : (yp > 93 ? "below" : "above");
+      } else if (yp > 84) {
+        pos = "below";
+      } else if (yp < 14) {
+        pos = "above";
+      } else if (i > 0 && dxPct < 24 && Math.abs(yp - prevYPct) < 22) {
+        pos = prevPos === "above" ? "below" : "above";
+      }
+      prevPos = pos;
+      prevYPct = yp;
+
+      // On very dense ladders (>= 9 pts), hide interior overlapping low-magnitude labels unless hovered
+      const hideInteriorVal = nPts >= 10 && i > 0 && i < nPts - 2 && i % 2 === 1 && Math.abs(yp - yPctAt(chartPts[i - 1].val)) < 14;
+      const rr = !isIpo ? roundRows[i] : null;
+      const valStr = formatPreIpoValCompact(p.val);
+      const tipParts = [
+        `${p.label}${rr?.dateDisplay ? ` (${rr.dateDisplay})` : ""}`,
+        `投后估值 ${unitShort}${valStr}亿`,
+        rr?.costStr ? rr.costStr : (p.note || ""),
+        rr?.mult ? `账面 ${rr.mult.toFixed(2)}x` : "",
+        rr?.irrKind === "value" ? `年化 IRR ${rr.irrPct > 0 ? "+" : "−"}${Math.abs(rr.irrPct).toFixed(1)}%` : "",
+      ].filter(Boolean);
+      const edgeCls = i === 0 ? " is-first" : i === nPts - 1 ? " is-last" : "";
+      const attr = !isIpo ? ` data-preipo-round="${i}"` : "";
+      return `<div class="ipo-val-pt is-${pos}${edgeCls}${isIpo ? " is-ipo" : ""}${isIpo && isDownRound ? " is-down" : ""}${hideInteriorVal ? " is-quiet-lbl" : ""}"${attr} style="left:${xp.toFixed(2)}%;bottom:${yp.toFixed(2)}%" title="${escapeHtml(tipParts.join(" · "))}">
+        <span class="ipo-val-pt-lbl col-num">${escapeHtml(valStr)}</span>
+        <i class="ipo-val-pt-dot" aria-hidden="true"></i>
+      </div>`;
+    }).join("");
+
+    // Position the dashed IPO baseline tag cleanly on the left without colliding with point 0
+    const pt0Y = yPctAt(chartPts[0].val);
+    const refTagBelow = ipoYPct > 84 || (Math.abs(ipoYPct - pt0Y) < 15 && pt0Y >= ipoYPct);
+    const refTagHtml = `<span class="ipo-val-ref-tag${isDownRound ? " is-down" : ""}${refTagBelow ? " is-below" : ""}" style="bottom:${ipoYPct.toFixed(2)}%">发行基准 ${escapeHtml(ipoValStr)}亿</span>`;
+
+    // Crisp HTML X-axis ticks (spaced cleanly on dense >= 8 point ladders so labels NEVER collide)
+    const denseX = nPts >= 8;
+    const shownXIndices = new Set([0, nPts - 1]);
+    if (!denseX) {
+      for (let i = 0; i < nPts; i++) shownXIndices.add(i);
+    } else {
+      const targetInterior = nPts >= 10 ? 3 : 3;
+      for (let k = 1; k <= targetInterior; k++) {
+        const idx = Math.round((k * (nPts - 1)) / (targetInterior + 1));
+        if (idx > 0 && idx < nPts - 1) shownXIndices.add(idx);
+      }
+    }
+    const xTicksHtml = chartPts.map((p, i) => {
+      const isIpo = Boolean(p.proposed) || i === nPts - 1;
+      const isShown = shownXIndices.has(i);
+      const xp = xPctAt(i);
+      const rr = !isIpo ? roundRows[i] : null;
+      const edgeCls = i === 0 ? " is-first" : i === nPts - 1 ? " is-last" : "";
+      const attr = !isIpo ? ` data-preipo-round="${i}"` : "";
+      const rawShortLbl = String(p.label || "").replace(/老股转让/, "转让").replace(/发行市值/, "发行").replace(/拟发行/, "拟发");
+      const dispLbl = rawShortLbl.length > 11 ? rawShortLbl.slice(0, 11) : rawShortLbl;
+      const subDate = isIpo ? "IPO" : (rr?.dateShort || "");
+      return `<div class="ipo-val-xtick${edgeCls}${isIpo ? " is-ipo" : ""}${isIpo && isDownRound ? " is-down" : ""}${isShown ? "" : " is-muted-tick"}"${attr} style="left:${xp.toFixed(2)}%" title="${escapeHtml(p.label)}${rr?.dateDisplay ? ` (${rr.dateDisplay})` : ""}">
+        <span>${escapeHtml(dispLbl)}</span>
+        ${subDate ? `<small class="col-num">${escapeHtml(subDate)}</small>` : ""}
+      </div>`;
+    }).join("");
+
+    const firstVal = Number(chartPts[0]?.val) || 0;
+    const lastPrivVal = Number(lastPrivNode?.val) || 0;
+    const ipoValNum = Number(ipoNode?.val) || 0;
+    const stepFromFirst = firstVal > 0 && ipoValNum > 0 ? `${(ipoValNum / firstVal).toFixed(1)}x` : "";
+    const stepFromLastPct = lastPrivVal > 0 && ipoValNum > 0 ? ((ipoValNum / lastPrivVal) - 1) * 100 : null;
+    const stepFromLastStr = stepFromLastPct !== null
+      ? `${stepFromLastPct > 0.05 ? "+" : stepFromLastPct < -0.05 ? "−" : ""}${Math.abs(stepFromLastPct).toFixed(1)}%`
+      : "";
+    const propLegend = profile.phase === "listed" ? "发行市值" : "拟发行市值";
+
+    chartPaneHtml = `<div class="ipo-preipo-chart-pane">
+      <div class="ipo-preipo-pane-head">
+        <div>
+          <h4>投后估值演进</h4>
+          <span class="ipo-preipo-unit">单位：${escapeHtml(unitDisplay)}</span>
+        </div>
+        <div class="ipo-preipo-legend" aria-hidden="true">
+          <span><i class="is-priv"></i>历史融资</span>
+          <span><i class="is-ipo${isDownRound ? " is-down" : ""}"></i>${escapeHtml(propLegend)}</span>
+        </div>
+      </div>
+      <div class="ipo-val-chart-stage" role="img" aria-label="${escapeHtml(profile.issuer || "")} 历轮融资及发行投后估值演进图">
+        <div class="ipo-val-yaxis col-num" aria-hidden="true">
+          ${yTicks.map(tk => `<span>${escapeHtml(tk.label)}</span>`).join("")}
+        </div>
+        <div class="ipo-val-plot-pad">
+          <div class="ipo-val-plot-inner">
+            <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="ipo-val-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="${escapeHtml(gradId)}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1d3550" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#1d3550" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              ${hGridSvg}
+              ${vGridSvg}
+              <line x1="0" y1="${ipoYSvg.toFixed(1)}" x2="${W}" y2="${ipoYSvg.toFixed(1)}" class="ipo-val-ref-line${isDownRound ? " is-down" : ""}" vector-effect="non-scaling-stroke" />
+              ${areaD ? `<path d="${areaD}" fill="url(#${escapeHtml(gradId)})" />` : ""}
+              ${privSvgPts.length >= 2 ? `<polyline points="${privSvgPts.join(" ")}" fill="none" class="ipo-val-line" vector-effect="non-scaling-stroke" />` : ""}
+              <line x1="${xSvgAt(lastPrivIdx).toFixed(1)}" y1="${ySvgAt(lastPrivNode.val).toFixed(1)}" x2="${xSvgAt(nPts - 1).toFixed(1)}" y2="${ipoYSvg.toFixed(1)}" class="ipo-val-ipo-seg${isDownRound ? " is-down" : ""}" vector-effect="non-scaling-stroke" />
+            </svg>
+            ${refTagHtml}
+            ${ptsOverlayHtml}
+          </div>
+        </div>
+        <div class="ipo-val-xaxis-spacer" aria-hidden="true"></div>
+        <div class="ipo-val-xaxis${denseX ? " is-dense" : ""}" style="--n-pts:${nPts}">${xTicksHtml}</div>
+      </div>
+      <div class="ipo-preipo-chart-foot col-num">
+        ${stepFromFirst ? `<span>首轮至发行估值 <strong>${escapeHtml(stepFromFirst)}</strong></span>` : ""}
+        ${stepFromLastStr ? `<span>较末轮估值 <strong class="${stepFromLastPct < -0.05 ? "is-down" : stepFromLastPct > 0.05 ? "is-up" : ""}">${escapeHtml(stepFromLastStr)}</strong></span>` : ""}
+      </div>
+    </div>`;
+  }
+
+  // ── Right Pane: Institutional Table (轮次/时点 · 投后估值/成本 · MOIC · 年化 IRR) ──
+  const maxPosPct = Math.max(100, ...roundRows.map(r => (Number.isFinite(r.pct) && r.pct > 0 ? r.pct : 0)));
+  const hasInterpolated = roundRows.some(r => r.isInterpolated);
+  const tableBodyHtml = roundRows.map(r => {
+    const valStr = r.val !== null && r.val > 0 ? `${unitShort}${formatPreIpoValCompact(r.val)}亿` : "—";
+    let moicCellHtml = '<span class="ipo-irr-na">—</span>';
+    if (Number.isFinite(r.mult) && Number.isFinite(r.pct)) {
+      const cls = r.pct > 0.05 ? "is-up" : r.pct < -0.05 ? "is-down" : "is-flat";
+      const sign = r.pct > 0.05 ? "+" : r.pct < -0.05 ? "−" : "";
+      const pctTxt = Math.abs(r.pct) >= 100 ? `${Math.abs(r.pct).toFixed(0)}%` : `${Math.abs(r.pct).toFixed(1)}%`;
+      moicCellHtml = `<div class="ipo-preipo-moic-cell">
+        ${renderIpoRetSegBarHtml(r.pct, maxPosPct)}
+        <div class="ipo-preipo-moic-num col-num"><strong class="${cls}">${r.mult.toFixed(2)}x</strong> <small class="${cls}">(${sign}${pctTxt})</small></div>
+      </div>`;
+    }
+    let irrCellHtml = '<span class="ipo-irr-na">—</span>';
+    if (r.irrKind === "value" && Number.isFinite(r.irrPct)) {
+      const cls = r.irrPct > 0.05 ? "is-up" : r.irrPct < -0.05 ? "is-down" : "is-flat";
+      const sign = r.irrPct > 0.05 ? "+" : r.irrPct < -0.05 ? "−" : "";
+      const valTxt = Math.abs(r.irrPct) >= 100 ? Math.abs(r.irrPct).toFixed(0) : Math.abs(r.irrPct).toFixed(1);
+      irrCellHtml = `<strong class="ipo-irr-badge col-num ${cls}" title="持有 ${escapeHtml(r.holdStr)}（${escapeHtml(r.dateDisplay)} → ${escapeHtml(refDateIso)}）复利年化回报">${sign}${valTxt}%</strong>`;
+    } else if (r.irrKind === "short" && Number.isFinite(r.years)) {
+      irrCellHtml = `<span class="ipo-irr-short col-num" title="距基准日不足6个月，列示期间非年化回报">持有 ${(r.years * 12).toFixed(1)}月</span>`;
+    }
+    const metaSub = [r.dateDisplay, r.holdStr ? `持有 ${r.holdStr}` : ""].filter(Boolean).join(" · ");
+    return `<tr data-preipo-round="${r.idx}">
+      <td class="ipo-preipo-col-round">
+        <strong>${escapeHtml(r.label)}</strong>
+        ${metaSub ? `<small class="col-num">${escapeHtml(metaSub)}</small>` : ""}
+      </td>
+      <td class="col-num ipo-preipo-col-val">
+        <span class="ipo-preipo-val-main">${escapeHtml(valStr)}</span>
+        ${r.costStr ? `<small class="ipo-preipo-cost-sub">${escapeHtml(r.costStr)}</small>` : ""}
+      </td>
+      <td class="ipo-preipo-col-moic">${moicCellHtml}</td>
+      <td class="col-num ipo-preipo-col-irr">${irrCellHtml}</td>
+    </tr>`;
   }).join("");
 
-  const rawPropText = ladder.proposedLabel || (profile.phase === "listed" ? "最终发行估值" : "拟发行估值");
-  const propText = String(rawPropText).replace(/\s*[·・]\s*招股书[^）)]*/g, "").trim();
+  const footNotes = [
+    pre?.note || "",
+    profile.fxSource ? `口径：${profile.fxSource}。` : "",
+    `IRR 按各轮次入股时点至基准日（${refDateIso}）复利年化计算；持有不足 6 个月列示持有期。`,
+    hasInterpolated ? "标注「折算」之中间轮次系按招股书锚点轮次与投后估值对数摊薄推算。" : "",
+  ].filter(Boolean).join(" ");
 
-  return `<details class="deal-section offering-section offering-valuation-ladder" id="${escapeHtml(secId)}"${defaultOpen ? " open" : ""}>
-    <summary><strong>历轮投后估值阶梯</strong><span>${escapeHtml(ladder.summaryText || "")}</span></summary>
-    <div class="offering-section-body">
-      <div class="val-ladder-head">
-        <span class="val-ladder-unit">单位：${escapeHtml(ladder.unit || "RMB 亿元")}（投后估值）</span>
-        <span class="val-ladder-legend"><i class="is-solid"></i>历史融资轮次　<i class="is-hollow"></i>${escapeHtml(propText)}</span>
+  const tablePaneHtml = `<div class="ipo-preipo-table-pane">
+    <div class="ipo-preipo-pane-head">
+      <div>
+        <h4>历轮股东成本 · MOIC · 年化 IRR</h4>
+        <span class="ipo-preipo-unit">共 ${roundRows.length} 轮上市前融资 · 悬浮行同步高亮左侧估值节点</span>
       </div>
-      <svg class="val-ladder-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(profile.issuer || "")} 历轮融资及发行投后估值阶梯图">${grid}${ipoRefLine}<polyline class="val-ladder-line" points="${solidPts}" fill="none" />${proposedLine}${nodesSvg}</svg>
     </div>
-  </details>`;
+    <div class="ipo-preipo-table-wrap">
+      <table class="ipo-preipo-table">
+        <thead>
+          <tr>
+            <th scope="col">轮次 / 入股时点</th>
+            <th scope="col" class="col-num">投后估值 / 成本</th>
+            <th scope="col">账面倍数 MOIC</th>
+            <th scope="col" class="col-num">年化 IRR</th>
+          </tr>
+        </thead>
+        <tbody>${tableBodyHtml}</tbody>
+      </table>
+    </div>
+  </div>`;
+
+  return `<section class="deal-section ipo-preipo-fused-section" id="${escapeHtml(secId)}" data-preipo-fused-round="${escapeHtml(profile.roundId || "")}" aria-label="历轮 Pre-IPO 估值阶梯与股东回报">
+    <div class="ipo-preipo-head">
+      <div class="ipo-preipo-title-wrap">
+        <h3>历轮 Pre-IPO 估值阶梯与股东回报</h3>
+        <p class="ipo-preipo-sub">投后估值演进 · 摊薄每股成本 · 账面倍数 MOIC · 复利年化 IRR</p>
+      </div>
+      <div class="ipo-preipo-pills">
+        <span class="ipo-shoe-pill is-none">${escapeHtml(bench.basisLabel)}</span>
+        <span class="ipo-shoe-pill is-lockup">${escapeHtml(pre?.lockup || "T+12M 法定禁售")}</span>
+      </div>
+    </div>
+    <div class="ipo-preipo-grid${!chartPaneHtml ? " is-table-only" : ""}">
+      ${chartPaneHtml}
+      ${tablePaneHtml}
+    </div>
+    <p class="ipo-preipo-footnote">${escapeHtml(footNotes)}</p>
+  </section>`;
 }
 
 function renderHemeiValuationLadder(facts, defaultOpen = false) {
   const p = resolveIpoStructureProfile(facts?.roundId, { facts });
-  return renderIpoValuationLadderModule(p, { defaultOpen, sectionId: "paused-valuation" });
+  return renderIpoValuationLadderModule(p, { facts, sectionId: "paused-valuation" });
 }
 
 function renderOfferingSources(facts, notice, fee = null) {
@@ -7134,8 +8775,10 @@ function renderOfferings() {
           : `<span class="badge ${escapeHtml(record.status)}"><b>${escapeHtml(statusLabel(record.status))}</b></span><small>A1 ${notice.applicationDate}</small>`;
         const rlInfo = RELAUNCH_COMPARISONS[notice.stockCode];
         const rlBadge = rlInfo ? ` <button type="button" class="relaunch-jump-pill" data-jump-relaunch="${escapeHtml(rlInfo.liveRoundId)}">已于 11-23 调价重启招股 ↗</button>` : "";
+        const pausedPillar = effectiveIndustryMeta(record).primaryPillar;
+        const pausedSectorHtml = pausedPillar ? ` · <span class="paused-sector-tag">${escapeHtml(pausedPillar.shortLabel || pausedPillar.label)}</span>` : "";
         return `<tr class="paused-matrix-row" data-paused-round="${escapeHtml(f.roundId)}" tabindex="0" role="button" aria-label="打开 ${escapeHtml(f.displayName)} 完整发售档案">
-          <th scope="row"><div class="paused-company-line"><a href="${escapeHtml(p0DossierUrl(f.roundId))}" data-round-id="${escapeHtml(f.roundId)}"><strong>${escapeHtml(f.displayName)}</strong></a><span class="mono-code">${notice.stockCode}.HK</span></div><small class="paused-sub-line"><span class="paused-state-tag">${escapeHtml(labels[0])}</span> · ${notice.date}${rlBadge}</small></th>
+          <th scope="row"><div class="paused-company-line"><a href="${escapeHtml(p0DossierUrl(f.roundId))}" data-round-id="${escapeHtml(f.roundId)}"><strong>${escapeHtml(f.displayName)}</strong></a><span class="mono-code">${notice.stockCode}.HK</span></div><small class="paused-sub-line"><span class="paused-state-tag">${escapeHtml(labels[0])}</span> · ${notice.date}${pausedSectorHtml}${rlBadge}</small></th>
           <td class="col-num"><strong>${escapeHtml(offeringGross(f).replace(/ 百万/g, "百万"))}</strong><small>${escapeHtml(offeringPrice(f))}</small></td>
           <td><span class="mech-label">${escapeHtml(f.mechanism)}</span><small>发售 ${offeringNumber(f.offerShares / f.postShares * 100, 1)}% · 市值 HKD ${offeringNumber(f.plannedMarketCap.amountHkd / 1e8, 1)}亿</small></td>
           <td><div class="paused-sponsors-cell">${spHtml}</div><small>${ocs} OC · ${(f.cmis || []).length} CMI</small></td>
@@ -10442,7 +12085,10 @@ function durationValueForDisplay(record, metric) {
 
 function sortKey(record, field) {
   if (field === "status") return { value: statusSortRank[record.status] || 999, type: "number" };
-  if (field === "industryTags") return { value: effectiveIndustryMeta(record).primaryTrack?.label || firstTextValue(record.industryTags || []), type: "text" };
+  if (field === "industryTags") {
+    const p = effectiveIndustryMeta(record).primaryPillar;
+    return { value: p ? `${String(p.order || 9).padStart(2, "0")}_${p.shortLabel || p.label}` : "", type: "text" };
+  }
   if (field === "sponsors") return { value: firstTextValue(sponsorLabels(record)), type: "text" };
   if (field === "structureType") return { value: issuerTypeInfo(record).rank, type: "number" };
   const durationMetric = dayMetricForField(field);
@@ -11556,12 +13202,8 @@ function renderRows() {
       const selected = record.id === state.selectedId ? "is-selected" : "";
       const names = nameParts(record);
       const effInd = effectiveIndustryMeta(record);
-      const { csrcCats, bizTags, fallbackLabel: indFallback } = effInd;
       const ecmIndHtml = renderEcmTrackCellHtml(effInd, "tracker", state.industry, 2);
-      const industries = ecmIndHtml || `<div class="tag-list">${[
-        ...csrcCats.slice(0, 2).map((tag) => `<span class="csrc-cat-tag" title="${escapeHtml(tag)}（证监会行业门类）">${escapeHtml(tag)}</span>`),
-        ...bizTags.slice(0, 1).map((tag) => `<span title="${escapeHtml(tag)}">${escapeHtml(tag)}</span>`)
-      ].join("") || escapeHtml(indFallback)}</div>`;
+      const industries = ecmIndHtml || `<div class="tag-list"><span>${escapeHtml(effInd.primaryPillar?.shortLabel || effInd.fallbackLabel)}</span></div>`;
       const sponsors = record.sponsorAppointmentStatus === "waived" ? '<span title="Sponsor appointment waived for this transaction">获豁免委聘</span>' : sponsorDisplayEntries(record)
         .slice(0, 4)
         .map((entry) => `<span title="${escapeHtml(entry.fullName)}">${escapeHtml(entry.shortName)}</span>`)
@@ -11910,32 +13552,24 @@ function renderDetail(record) {
       }
     )
     .join("");
-  const industryEn = record.industryTagEn ? `<span class="pending-en">${escapeHtml(record.industryTagEn)}</span>` : "";
   const detailEffInd = effectiveIndustryMeta(record);
-  const { csrcCats: detailCats, bizTags: detailBiz, fallbackLabel: detailIndFallback } = detailEffInd;
-  let industryBlockHtml = "";
-  if (detailEffInd.ecmTracks.length) {
-    const trackChips = detailEffInd.ecmTracks.map((t, idx) =>
-      `<button type="button" class="ecm-track-chip${idx === 0 ? " is-primary" : ""}" data-ecm-track-filter="${escapeHtml(t.id)}" data-ecm-track-view="detail" title="点击按「${escapeHtml(t.label)}」筛选同类可比公司">${escapeHtml(t.label)}</button>`
-    ).join("");
-    const facetChips = detailEffInd.aiFacets.map((f) =>
-      `<button type="button" class="ai-facet-chip is-compact" data-ecm-track-filter="ai_facet:${escapeHtml(f.id)}" data-ecm-track-view="detail" title="点击按 AI 细分「${escapeHtml(f.label)}」筛选">${escapeHtml(f.shortLabel || f.label)}</button>`
-    ).join("");
-    const nicheLine = detailEffInd.niche ? `<div class="detail-ecm-niche">${escapeHtml(detailEffInd.niche)}</div>` : "";
-    const atlasBtn = detailEffInd.primaryTrack
-      ? `<button type="button" class="detail-atlas-jump" data-jump-sector-track="${escapeHtml(detailEffInd.primaryTrack.id)}">行业图谱 · 同类对标 →</button>`
+  const detailPillar = detailEffInd.primaryPillar || detailEffInd.pillar;
+  const pillarChip = detailPillar
+    ? `<button type="button" class="ecm-track-chip is-primary" data-ecm-track-filter="pillar:${escapeHtml(detailPillar.id)}" data-ecm-track-view="detail" title="点击按「${escapeHtml(detailPillar.shortLabel || detailPillar.label)}」筛选">${escapeHtml(detailPillar.shortLabel || detailPillar.label)}</button>`
+    : "";
+  const trackChips = detailEffInd.ecmTracks.map((t) =>
+    `<button type="button" class="ecm-track-chip" data-ecm-track-filter="${escapeHtml(t.id)}" data-ecm-track-view="detail" title="点击按细分「${escapeHtml(t.label)}」筛选同类可比公司">${escapeHtml(t.shortLabel || t.label)}</button>`
+  ).join("");
+  const facetChips = detailEffInd.aiFacets.map((f) =>
+    `<button type="button" class="ai-facet-chip is-compact" data-ecm-track-filter="ai_facet:${escapeHtml(f.id)}" data-ecm-track-view="detail" title="点击按 AI 细分「${escapeHtml(f.label)}」筛选">${escapeHtml(f.shortLabel || f.label)}</button>`
+  ).join("");
+  const nicheLine = detailEffInd.niche ? `<div class="detail-ecm-niche">${escapeHtml(detailEffInd.niche)}</div>` : "";
+  const atlasBtn = detailEffInd.primaryTrack
+    ? `<button type="button" class="detail-atlas-jump" data-jump-sector-track="${escapeHtml(detailEffInd.primaryTrack.id)}">行业图谱 · 同类对标 →</button>`
+    : detailPillar
+      ? `<button type="button" class="detail-atlas-jump" data-jump-sector-pillar="${escapeHtml(detailPillar.id)}">行业图谱 · 同板块对标 →</button>`
       : "";
-    const csrcSub = (detailCats.length || record.industryTagEn)
-      ? `<div class="detail-csrc-meta">证监会门类参考：${escapeHtml(detailCats.join(" · ") || "—")}${record.industryTagEn ? ` · ${escapeHtml(record.industryTagEn)}` : ""}</div>`
-      : "";
-    industryBlockHtml = `<div class="tag-list ecm-track-list">${trackChips}${facetChips}</div>${nicheLine}${atlasBtn}${csrcSub}`;
-  } else {
-    const industryList = [
-      ...detailCats.map((tag) => `<span class="csrc-cat-tag">${escapeHtml(tag)}</span>`),
-      ...detailBiz.map((tag) => `<span>${escapeHtml(tag)}</span>`)
-    ].join("") + industryEn;
-    industryBlockHtml = `<div class="tag-list">${industryList || escapeHtml(detailIndFallback)}</div>`;
-  }
+  const industryBlockHtml = `<div class="tag-list ecm-track-list">${pillarChip}${trackChips}${facetChips}</div>${nicheLine}${atlasBtn}`;
   const regulatorLabels = {
     "MIIT_工信": "工信部 MIIT",
     "CAC_网信数据": "网信办 CAC",
@@ -12110,7 +13744,7 @@ function renderDetail(record) {
         <div>${listedPage ? `<div class="market-cap-detail">${formatListingMarketCap(record)}</div>` : `${escapeHtml(record.aShareStatus)}<div class="market-cap-detail">${formatMarketCap(record)}</div>`}${renderValuationDetails(record, listedPage)}</div>
       </div>
       <div class="detail-item">
-        <span>行业赛道与定位</span>
+        <span>所属行业与细分定位</span>
         ${industryBlockHtml}
       </div>
       ${record.historicalApplicantIndustry?.scope === "original_applicant_group_as_filed" ? `
@@ -12462,13 +14096,11 @@ function renderDirectory() {
             ? `首轮 A1 ${record.a1Date}`
             : (doc.count ? `${doc.count} 份公开文件` : "公开申请记录");
 
-    // Col 4: Structure & Industry (858/858 populated, zero Undetermined)
+    // Col 4: Structure & Industry (unified 9-sector taxonomy)
     const typePrimary = issuerTypeInfo(record).primary;
     const effInd = effectiveIndustryMeta(record);
     const ecmDirHtml = renderEcmTrackCellHtml(effInd, "directory", state.dirIndustry, 3);
-    const indTags = [...effInd.csrcCats.slice(0, 1), ...effInd.bizTags.slice(0, 1)];
-    const fallbackIndLabel = effInd.fallbackLabel;
-    const dirIndustryBodyHtml = ecmDirHtml || `<div class="tag-list">${indTags.map(t => `<span>${escapeHtml(t)}</span>`).join("") || escapeHtml(fallbackIndLabel)}</div>`;
+    const dirIndustryBodyHtml = ecmDirHtml || `<div class="tag-list"><span>${escapeHtml(effInd.primaryPillar?.shortLabel || effInd.fallbackLabel)}</span></div>`;
     const routeChipHtml = spRouteLabel && spRouteLabel !== typePrimary ? `<span class="dir-type-chip${spRoute === "rto" ? " is-rto" : ""}">${escapeHtml(spRouteLabel)}</span>` : "";
 
     // Col 5: Zero-Hole Market Cap / Gross / Progress Anchor
@@ -15945,9 +17577,9 @@ function p0StandardDossier(row) {
     const capProfile = resolveIpoStructureProfile(row.id, { row, record });
     const capRingHtml = renderIpoCapTableRingModule(capProfile);
     const shoeRetHtml = renderIpoShoeAndReturnsModule(capProfile, { row, record });
-    const valLadderHtml = renderIpoValuationLadderModule(capProfile, { defaultOpen: desktopOpen });
+    const valLadderHtml = renderIpoValuationLadderModule(capProfile, { row, record });
     const execHtml = renderIpoExecutionModule(capProfile);
-    const bookAnchors = `<nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与回报测算</a>' : ""}${valLadderHtml ? '<a href="#ipo-valuation-ladder">历轮估值阶梯</a>' : ""}<a href="#book-terms">招股日程与费用</a>${execHtml ? '<a href="#execution">合规披露</a>' : ""}<a href="#book-timeline">监管时间线</a></nav>`;
+    const bookAnchors = `<nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与解禁</a>' : ""}${valLadderHtml ? '<a href="#ipo-valuation-ladder">Pre-IPO 估值与IRR</a>' : ""}<a href="#book-terms">招股日程与费用</a>${execHtml ? '<a href="#execution">合规披露</a>' : ""}<a href="#book-timeline">监管时间线</a></nav>`;
     return `<article class="deal-sheet is-bookbuilding-sheet" data-dossier-round="${escapeHtml(row.id)}">${bookHeading}<dl class="deal-kpis">${stat("计划发售总额（绿鞋前 · HKD 百万）", `${feeRosterGross(row)}${row.gross?.floorHkd ? `<small>下调后拟募 ${feeRosterMillion(row.gross.floorHkd)}</small>` : ""}`)}${stat("招股价区间（HKD／股）", `${escapeHtml(row.priceRangeText || "—")}<small>${row.downwardFloorPrice ? `可下调至 HK$${row.downwardFloorPrice} · ` : ""}每手${row.lotShares || 100}股 HK$${offeringNumber(row.entryFeeHkd || 0, 2)}</small>`)}${stat("拟上市总市值", mcapTxt)}${stat("承销合计上限", `${p0FeeRate(row, "upper")}<small>固定 ${p0FeeRate(row, "fixed")} · 酌情 ${p0FeeRate(row, "extra")}</small>`)}</dl>${RELAUNCH_COMPARISONS[row.code] ? renderRelaunchComparisonPanel(row.code) : ""}${bookAnchors}${capRingHtml}${shoeRetHtml}${valLadderHtml}<section class="deal-section" id="book-terms"><header><h3>招股日程、分配机制与费用合同</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">监管与申报档案 →</button></header><dl class="deal-facts">${stat("公开招股窗口", escapeHtml(row.bookWindow || "—"))}${stat("预计定价 / 挂牌", `${escapeHtml(row.pricingDate || "—")} 定价 · ${escapeHtml(row.expectedListingDate || "—")} 挂牌`)}${stat("发售股数与机制", `${offeringNumber(row.offerShares || 0)} 股${row.postShares > 0 ? `（占发行后 ${offeringNumber((row.offerShares || 0) / row.postShares * 100, 2)}%）` : ""} · ${escapeHtml(row.mechanism || "—")}`)}</dl>${p0RoundFeeTerms(row)}</section>${execHtml}<section class="deal-section" id="book-timeline"><header><h3>监管申报时间线</h3></header>${p0RegulatoryTimeline(row.issuerId)}</section><details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-page-links">${srcLinks}</div></div></details></article>`;
   }
 
@@ -15959,9 +17591,9 @@ function p0StandardDossier(row) {
     const capProfile = resolveIpoStructureProfile(f.roundId, { row, facts: f, record });
     const capRingHtml = renderIpoCapTableRingModule(capProfile);
     const shoeRetHtml = renderIpoShoeAndReturnsModule(capProfile, { row, facts: f, record });
-    const valLadderHtml = renderIpoValuationLadderModule(capProfile, { defaultOpen: desktopOpen, sectionId: "paused-valuation" });
+    const valLadderHtml = renderIpoValuationLadderModule(capProfile, { row, facts: f, record, sectionId: "paused-valuation" });
     const execHtml = renderIpoExecutionModule(capProfile);
-    const anchors = `<nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与回报</a>' : ""}<a href="#paused-structure">发售结构</a><a href="#paused-cornerstones">认购与基石</a>${f.preIpo ? '<a href="#paused-preipo">上市前投资</a>' : ""}${valLadderHtml ? '<a href="#paused-valuation">历轮估值阶梯</a>' : ""}<a href="#paused-fees">发行费用</a>${execHtml ? '<a href="#execution">合规披露</a>' : ""}<a href="#paused-timeline">监管时间线</a></nav>`;
+    const anchors = `<nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与解禁</a>' : ""}<a href="#paused-structure">发售结构</a><a href="#paused-cornerstones">认购与基石</a>${f.preIpo ? '<a href="#paused-preipo">上市前投资</a>' : ""}${valLadderHtml ? '<a href="#paused-valuation">Pre-IPO 估值与IRR</a>' : ""}<a href="#paused-fees">发行费用</a>${execHtml ? '<a href="#execution">合规披露</a>' : ""}<a href="#paused-timeline">监管时间线</a></nav>`;
     return `<article class="deal-sheet is-paused-sheet" data-dossier-round="${escapeHtml(row.id)}">${pausedHeading}${p0PausedOverview(f)}${p0PausedWindowBar(f)}${rlInfo ? renderRelaunchComparisonPanel(row.code, { context: "paused" }) : ""}${anchors}${capRingHtml}${shoeRetHtml}${renderOfferingResearch(f, notice, { openPrimary: desktopOpen })}${valLadderHtml}${execHtml}<section class="deal-section" id="paused-timeline"><header><h3>监管申报时间线</h3><button type="button" class="action-link-btn" data-open-regulatory="${escapeHtml(row.issuerId)}">完整监管档案 →</button></header>${p0RegulatoryTimeline(row.issuerId)}</section>${renderOfferingSources(f, notice, pFeeObj)}</article>`;
   }
 
@@ -16012,7 +17644,7 @@ function p0StandardDossier(row) {
   }
   const capRingHtml = renderIpoCapTableRingModule(capProfile);
   const shoeRetHtml = renderIpoShoeAndReturnsModule(capProfile, { row, dossier, record });
-  const valLadderHtml = renderIpoValuationLadderModule(capProfile, { defaultOpen: desktopOpen });
+  const valLadderHtml = renderIpoValuationLadderModule(capProfile, { row, dossier, record });
   const microBlastHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealBlastOutSection?.(row.id, { capProfile, row, dossier, record, hasExternalCapRing: Boolean(capRingHtml) }) || "";
   const microMandateHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDealMandateSpectrumSection?.(row.id, { capProfile, row, dossier, record }) || "";
   const microAnchorsHtml = globalThis.YINGSIGHT_FLOAT_MICRO_UI?.renderDossierNavAnchors?.(row.id) || "";
@@ -16036,7 +17668,7 @@ function p0StandardDossier(row) {
     : `${dossier ? p0DossierDisclosures(dossier) : p0CornerstoneCoverageSection(row)}${p0IssuerInternationalPlacing(row.id)}${execSectionHtml}`;
 
   const listedAnchors = (capRingHtml || microBlastHtml || microMandateHtml || shoeRetHtml || valLadderHtml)
-    ? `<nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${microAnchorsHtml}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与回报</a>' : ""}${valLadderHtml ? '<a href="#ipo-valuation-ladder">历轮估值阶梯</a>' : ""}<a href="#fees">费用条款</a>${!microBlastHtml ? (dossier ? '<a href="#allocation">配售与流通</a>' : '<a href="#cornerstone-allocation">基石获配</a>') : ""}${execSectionHtml ? '<a href="#execution">合规披露</a>' : ""}<a href="#listed-timeline">监管时间线</a></nav>`
+    ? `<nav class="deal-anchors">${capRingHtml ? '<a href="#captable-float">股东构成与流通</a>' : ""}${microAnchorsHtml}${shoeRetHtml ? '<a href="#shoe-returns">绿鞋与解禁</a>' : ""}${valLadderHtml ? '<a href="#ipo-valuation-ladder">Pre-IPO 估值与IRR</a>' : ""}<a href="#fees">费用条款</a>${!microBlastHtml ? (dossier ? '<a href="#allocation">配售与流通</a>' : '<a href="#cornerstone-allocation">基石获配</a>') : ""}${execSectionHtml ? '<a href="#execution">合规披露</a>' : ""}<a href="#listed-timeline">监管时间线</a></nav>`
     : "";
 
   const heading = `<header class="deal-header"><div><p><span class="deal-status-pill is-listed">已上市 ${row.listingDate || row.date}</span> · ${row.code}.HK${p0ShoeLabel(row) ? " · " + p0ShoeLabel(row) : ""}</p><h2>${escapeHtml(row.name)}</h2></div><div class="deal-header-meta"><div class="deal-sponsors-line">${sponsorLinks}</div></div></header>`;
@@ -16171,7 +17803,7 @@ function p0BindInteractions(){
   const targetVal=el.dataset.ecmTrackFilter;
   const viewCtx=el.dataset.ecmTrackView||(state.view==='fees'?'fees':state.view==='tracker'?'tracker':'directory');
   const nextFor=curr=>{
-   if(targetVal==='pillar:ai_native')return 'pillar:ai_native';
+   if(targetVal==='pillar:ai_native' && el.classList.contains('is-root'))return 'pillar:ai_native';
    if(targetVal.startsWith('ai_facet:'))return curr===targetVal?'pillar:ai_native':targetVal;
    return curr===targetVal?'all':targetVal;
   };
@@ -16487,15 +18119,15 @@ function p0RoundFeeTerms(r){
   };
 
   const PILLAR_META = {
-    tmt_semi_hw: { id: "tmt_semi_hw", label: "半导体与硬科技", short: "半导体硬科", color: "#1d3550" },
-    ai_native: { id: "ai_native", label: "人工智能与大模型", short: "AI大模型", color: "#2e587a" },
-    robotics_auto_mfg: { id: "robotics_auto_mfg", label: "机器人·智驾与制造", short: "智驾制造", color: "#366b6b" },
-    new_energy_materials: { id: "new_energy_materials", label: "新能源与新材料", short: "新能源材料", color: "#527a66" },
-    healthcare_biotech: { id: "healthcare_biotech", label: "医疗健康与生物科技", short: "医疗生物", color: "#78536a" },
-    consumer_retail_media: { id: "consumer_retail_media", label: "消费·零售与文娱", short: "消费零售", color: "#b37e42" },
-    software_ent_cloud: { id: "software_ent_cloud", label: "企业软件与云服务", short: "软件云服务", color: "#5c748a" },
-    fin_logistics_re: { id: "fin_logistics_re", label: "金融·物流与地产", short: "金融物流", color: "#8f6253" },
-    resources_util_infra: { id: "resources_util_infra", label: "资源·公用与基建", short: "资源公用", color: "#787166" },
+    tmt_semi_hw: { id: "tmt_semi_hw", label: "半导体/算力硬件", short: "半导体/算力硬件", color: "#1d3550" },
+    ai_native: { id: "ai_native", label: "AI大模型/垂直应用", short: "AI大模型/垂直应用", color: "#2e587a" },
+    robotics_auto_mfg: { id: "robotics_auto_mfg", label: "机器人/智驾/装备", short: "机器人/智驾/装备", color: "#366b6b" },
+    new_energy_materials: { id: "new_energy_materials", label: "新能源/电新材料", short: "新能源/电新材料", color: "#527a66" },
+    healthcare_biotech: { id: "healthcare_biotech", label: "医药/18A/医疗", short: "医药/18A/医疗", color: "#78536a" },
+    consumer_retail_media: { id: "consumer_retail_media", label: "大消费/餐饮文娱", short: "大消费/餐饮文娱", color: "#b37e42" },
+    software_ent_cloud: { id: "software_ent_cloud", label: "企业SaaS/云计算", short: "企业SaaS/云计算", color: "#5c748a" },
+    fin_logistics_re: { id: "fin_logistics_re", label: "金融/物流/不动产", short: "金融/物流/不动产", color: "#8f6253" },
+    resources_util_infra: { id: "resources_util_infra", label: "有色矿业/能源公用", short: "有色矿业/能源公用", color: "#787166" },
   };
 
   const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤", "⑥"];
@@ -17851,7 +19483,7 @@ function p0RoundFeeTerms(r){
 
       if (xVal === null || yVal === null) continue;
       const pillarId = deal.primaryPillarId || "tmt_semi_hw";
-      const pillar = PILLAR_META[pillarId] || { id: pillarId, label: "其他", short: "其他", color: "#64748b" };
+      const pillar = PILLAR_META[pillarId] || PILLAR_META.robotics_auto_mfg;
       const radius = Math.max(4.4, Math.min(16, 3.4 + Math.sqrt(Math.max(0.2, grossHkd / 1e8)) * 1.1));
 
       rawPts.push({
@@ -18647,6 +20279,7 @@ function p0RoundFeeTerms(r){
     drawerExpanded: false,
     drawerScope: "all", // "all" | "in_tracker" | "offshore"
     drawerRegime: "all", // "all" | "18A" | "18C" | "A+H" | "WVR" | "PN15分拆" | "19C" | "other"
+    drawerPillar: "all", // "all" | canonical pillar id
     prevHkexStage: "",
   };
 
@@ -19925,6 +21558,8 @@ function p0RoundFeeTerms(r){
     const records = Array.isArray(options.records) ? options.records : [];
     const feeRows = Array.isArray(options.feeRows) ? options.feeRows : [];
     const taxonomy = options.taxonomy || globalThis.YINGSIGHT_ECM_TAXONOMY || null;
+    const pillarsList = [...(taxonomy?.pillars || [])].sort((a, b) => (a.order || 99) - (b.order || 99));
+    const pillarById = new Map(pillarsList.map((p) => [p.id, p]));
     const trackById = new Map((taxonomy?.tracks || []).map((t) => [t.id, t]));
     const recordRegimeMetaFn = options.recordRegimeMeta || (typeof globalThis.recordRegimeMeta === "function" ? globalThis.recordRegimeMeta : null);
 
@@ -19938,14 +21573,27 @@ function p0RoundFeeTerms(r){
     const milestones = Array.isArray(ct.policyMilestones) ? ct.policyMilestones : [];
     const regimePhases = Array.isArray(ct.regimePhases) ? ct.regimePhases : [];
 
-    const unveiledAll = buildMergedUnveiledCases(ct, records, feeRows, recordRegimeMetaFn);
+    const unveiledAll = buildMergedUnveiledCases(ct, records, feeRows, recordRegimeMetaFn).map((c) => {
+      const tObj = c.primaryTrackId ? trackById.get(c.primaryTrackId) : null;
+      const pid = c.primaryPillarId || tObj?.pillarId || (typeof globalThis.inferCanonicalPillarIdFromText === "function"
+        ? globalThis.inferCanonicalPillarIdFromText(`${c.nameZh || ""} ${c.nameEn || ""} ${c.primaryTrackLabel || ""}`)
+        : "tmt_semi_hw");
+      const pObj = pillarById.get(pid) || null;
+      return {
+        ...c,
+        primaryPillarId: pObj?.id || pid,
+        primaryPillarShortLabel: pObj?.shortLabel || pObj?.label || "",
+      };
+    });
     const inTrackerCases = unveiledAll.filter((c) => c.inTracker);
     const offshoreOnlyCases = unveiledAll.filter((c) => !c.inTracker);
     const isFilterOn = Boolean(state.paceConfidentialOnly);
     const drawerOpen = isFilterOn || paceConfState.drawerExpanded;
 
     const regimeCounts = { "18C": 0, "WVR": 0, "18A": 0, "PN15分拆": 0, "A+H": 0, "19C": 0, other: 0 };
+    const pillarCounts = new Map();
     for (const c of unveiledAll) {
+      if (c.primaryPillarId) pillarCounts.set(c.primaryPillarId, (pillarCounts.get(c.primaryPillarId) || 0) + 1);
       if (!c.regimes.length) {
         regimeCounts.other += 1;
       } else {
@@ -19954,6 +21602,10 @@ function p0RoundFeeTerms(r){
         }
       }
     }
+    const confSectorPills = pillarsList
+      .map((p) => ({ id: p.id, label: p.shortLabel || p.label, count: pillarCounts.get(p.id) || 0 }))
+      .filter((x) => x.count > 0)
+      .sort((a, b) => b.count - a.count);
     const regimePills = [
       ["18C", "18C"],
       ["WVR", "WVR"],
@@ -20038,6 +21690,7 @@ function p0RoundFeeTerms(r){
       const scopedList = unveiledAll.filter((c) => {
         if (paceConfState.drawerScope === "in_tracker" && !c.inTracker) return false;
         if (paceConfState.drawerScope === "offshore" && c.inTracker) return false;
+        if (paceConfState.drawerPillar !== "all" && c.primaryPillarId !== paceConfState.drawerPillar) return false;
         if (paceConfState.drawerRegime !== "all") {
           if (paceConfState.drawerRegime === "other") return c.regimes.length === 0;
           if (!c.regimes.includes(paceConfState.drawerRegime)) return false;
@@ -20057,6 +21710,7 @@ function p0RoundFeeTerms(r){
             const st = statusLabelOf(c.status);
             const tObj = c.primaryTrackId ? trackById.get(c.primaryTrackId) : null;
             const trackLabel = tObj ? (tObj.shortLabel || tObj.label) : (c.primaryTrackLabel || "");
+            const pillarLabel = c.primaryPillarShortLabel || "";
             const dateParts = [
               c.confDate ? `保密递交 ${c.confDate}` : "",
               c.phipDate ? `聆讯后资料集 ${c.phipDate}` : "",
@@ -20079,7 +21733,7 @@ function p0RoundFeeTerms(r){
                     <span class="pace-conf-st ${st.cls}">${esc(st.txt)}</span>
                     ${!c.inTracker ? `<span class="pace-conf-offshore-tag" title="无需中国证监会境外上市备案">无需备案</span>` : ""}
                     ${c.regimes.map((rg) => `<span class="pace-conf-rg">${esc(rg)}</span>`).join("")}
-                    ${trackLabel ? `<span class="pace-conf-track">${esc(trackLabel)}</span>` : ""}
+                    ${pillarLabel ? `<span class="pace-conf-track"${trackLabel ? ` title="细分：${esc(trackLabel)}"` : ""}>${esc(pillarLabel)}</span>` : ""}
                   </div>
                   <div class="pace-conf-case-sub">
                     <span>${esc(c.discoveryBasis)}</span>
@@ -20169,8 +21823,14 @@ function p0RoundFeeTerms(r){
             ${regimePills.length ? `
               <div class="pace-conf-regimes">
                 <span class="pace-conf-rg-lbl">已公开项目类型分布</span>
-                <button type="button" class="pace-mini-chip${drawerOpen && paceConfState.drawerRegime === "all" ? " is-active" : ""}" data-pace-conf-regime="all">全部 ${unveiledAll.length}</button>
+                <button type="button" class="pace-mini-chip${drawerOpen && paceConfState.drawerRegime === "all" && paceConfState.drawerPillar === "all" ? " is-active" : ""}" data-pace-conf-regime="all">全部 ${unveiledAll.length}</button>
                 ${regimePills.map(([k, lbl]) => `<button type="button" class="pace-mini-chip${drawerOpen && paceConfState.drawerRegime === k ? " is-active" : ""}" data-pace-conf-regime="${esc(k)}">${esc(lbl)} ${regimeCounts[k]}</button>`).join("")}
+              </div>
+            ` : ""}
+            ${confSectorPills.length ? `
+              <div class="pace-conf-regimes">
+                <span class="pace-conf-rg-lbl">已公开行业分布</span>
+                ${confSectorPills.map((sp) => `<button type="button" class="pace-mini-chip${drawerOpen && paceConfState.drawerPillar === sp.id ? " is-active" : ""}" data-pace-conf-pillar="${esc(sp.id)}">${esc(sp.label)} ${sp.count}</button>`).join("")}
               </div>
             ` : ""}
           </div>
@@ -20228,6 +21888,7 @@ function p0RoundFeeTerms(r){
       } else {
         paceConfState.drawerExpanded = false;
         paceConfState.drawerRegime = "all";
+        paceConfState.drawerPillar = "all";
         if (paceConfState.prevHkexStage) {
           patch.hkexStage = paceConfState.prevHkexStage;
           paceConfState.prevHkexStage = "";
@@ -20240,13 +21901,31 @@ function p0RoundFeeTerms(r){
     const regimeBtn = t.closest("[data-pace-conf-regime]");
     if (regimeBtn) {
       const rg = regimeBtn.dataset.paceConfRegime || "all";
-      const same = paceConfState.drawerExpanded && paceConfState.drawerRegime === rg;
+      const same = paceConfState.drawerExpanded && paceConfState.drawerRegime === rg && (rg !== "all" || paceConfState.drawerPillar === "all");
       if (same && !hooks.state?.paceConfidentialOnly) {
         paceConfState.drawerExpanded = false;
         paceConfState.drawerRegime = "all";
+        paceConfState.drawerPillar = "all";
       } else {
         paceConfState.drawerExpanded = true;
         paceConfState.drawerRegime = rg;
+        if (rg === "all") paceConfState.drawerPillar = "all";
+      }
+      hooks.rerenderMetrics?.();
+      return true;
+    }
+
+    const pillarBtn = t.closest("[data-pace-conf-pillar]");
+    if (pillarBtn) {
+      const pid = pillarBtn.dataset.paceConfPillar || "all";
+      const same = paceConfState.drawerExpanded && paceConfState.drawerPillar === pid;
+      if (same && !hooks.state?.paceConfidentialOnly) {
+        paceConfState.drawerExpanded = false;
+        paceConfState.drawerPillar = "all";
+      } else {
+        paceConfState.drawerExpanded = true;
+        paceConfState.drawerPillar = same ? "all" : pid;
+        paceConfState.drawerRegime = "all";
       }
       hooks.rerenderMetrics?.();
       return true;
@@ -21136,7 +22815,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       const name = hasCjk(r.csrcName) ? r.csrcName : (r.issuerName || r.csrcName || r.id);
       const nameEn = hasCjk(r.csrcName) ? (r.issuerName || "") : "";
       const code = r.hkexListingStockCode || feeRow?.code || bookRow?.code || "";
-      const niche = entry?.niche || r.industryDisplayLabel || "";
+      const niche = entry?.niche || trackById.get(primaryTrackId)?.shortLabel || "";
       const aliases = Array.isArray(entry?.aliases) ? entry.aliases : [];
 
       // Update counts

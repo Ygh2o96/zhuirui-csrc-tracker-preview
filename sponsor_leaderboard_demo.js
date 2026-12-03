@@ -3,7 +3,7 @@
 (() => {
 
 const DATA_URL = "data/sponsor_leaderboard_demo.json";
-const BUNDLED_DATA_URL = "data/sponsor_leaderboard_demo_data.js?v=9fe4c01381759f05";
+const BUNDLED_DATA_URL = "data/sponsor_leaderboard_demo_data.js?v=657bf32cadee75c5";
 
 // Integrated view root inside the main app shell (index.html). All sponsor
 // DOM ids carry an `sl` prefix to avoid colliding with tracker ids.
@@ -180,71 +180,89 @@ function publicMethodologyText(value) {
 }
 
 const SECTOR_OPTIONS = [
-  { value: "all", label: "全部赛道" },
+  { value: "all", label: "全部行业" },
   {
-    value: "tmt",
-    label: "TMT/科技",
-    keywords: ["信息传输", "信息技术", "软件", "互联网", "人工智能", "ai", "大模型", "数据", "云", "saas", "半导体", "半导体材料", "碳化硅", "集成电路", "电子制造", "芯片", "通信", "光模块", "网络设备", "计算机", "算法", "虚拟资产", "移动内容", "移动广告", "数字教育", "智能硬件", "激光雷达", "传感器", "游戏", "传媒", "文娱"],
+    value: "tmt_semi_hw",
+    label: "半导体/算力硬件",
+    keywords: ["半导体", "半导体材料", "碳化硅", "集成电路", "芯片", "算力", "gpu", "asic", "光模块", "光通信", "光芯片", "pcb", "封装", "存储", "传感器", "消费电子", "电子制造", "通信", "网络设备", "服务器"],
   },
   {
-    value: "healthcare",
-    label: "医疗健康",
+    value: "ai_native",
+    label: "AI大模型/垂直应用",
+    keywords: ["大模型", "人工智能", "aigc", "生成式ai", "ai应用", "智能体", "agent", "多模态", "语音识别", "计算机视觉", "算法", "ai制药", "ai医疗", "智算"],
+  },
+  {
+    value: "robotics_auto_mfg",
+    label: "机器人/智驾/装备",
+    keywords: ["机器人", "人形机器人", "具身智能", "智能驾驶", "自动驾驶", "激光雷达", "汽车", "整车", "座舱", "车载", "两轮车", "电动自行车", "高端装备", "智能制造", "工业自动化", "工程机械", "航空航天", "卫星", "低空", "仪器", "机械", "装备", "制造业", "科学研究"],
+  },
+  {
+    value: "new_energy_materials",
+    label: "新能源/电新材料",
+    keywords: ["新能源", "动力电池", "锂电池", "储能", "光伏", "风电", "氢能", "电池", "电力设备", "特高压", "电网", "锂", "化工", "新材料", "材料", "导电银浆"],
+  },
+  {
+    value: "healthcare_biotech",
+    label: "医药/18A/医疗",
     keywords: ["医药", "医学", "药物", "药品", "制药", "制剂", "生物", "医疗", "器械", "卫生", "临床", "手术", "疫苗", "抗体", "细胞", "基因", "诊断", "检验", "影像", "创新药", "adc", "cdmo", "crdmo", "mirna", "肿瘤", "医院", "诊所", "护理", "健康", "慢病", "数字疗法"],
   },
   {
-    value: "new_energy_auto",
-    label: "新能源/汽车",
-    keywords: ["新能源", "汽车", "动力电池", "储能", "光伏", "智能驾驶", "自动驾驶", "座舱", "车载", "整车", "两轮车", "电动自行车", "锂", "氢能", "电池"],
+    value: "consumer_retail_media",
+    label: "大消费/餐饮文娱",
+    keywords: ["消费", "食品", "饮料", "日化", "批发", "零售", "电商", "餐饮", "住宿", "旅游", "文旅", "景区", "酒店", "休闲", "农、林、牧、渔", "农林牧渔", "养殖", "茶饮", "现制饮品", "白酒", "乳业", "奶", "珠宝", "母婴", "营养品", "卫生用品", "调味品", "家电", "超市", "零食", "香水", "护肤", "美妆", "游戏", "传媒", "文娱", "潮玩", "宠物"],
   },
   {
-    value: "consumer",
-    label: "消费/零售",
-    keywords: ["消费", "食品", "饮料", "日化", "批发", "零售", "电商", "餐饮", "住宿", "旅游", "文旅", "景区", "酒店", "休闲", "农、林、牧、渔", "农林牧渔", "养殖", "茶饮", "现制饮品", "白酒", "乳业", "奶", "珠宝", "母婴", "营养品", "卫生用品", "调味品", "家电", "超市", "零食", "香水", "护肤", "美妆"],
+    value: "software_ent_cloud",
+    label: "企业SaaS/云计算",
+    keywords: ["saas", "云计算", "云服务", "企业软件", "软件", "信息传输", "信息技术", "互联网", "数据", "移动内容", "移动广告", "数字教育", "网络安全", "工业软件", "商服"],
   },
   {
-    value: "industrial",
-    label: "工业/先进制造",
-    keywords: ["高端装备", "机器人", "智能制造", "制造业", "工业", "机械", "工程机械", "材料", "化工", "仪器", "设备", "装备", "自动化", "科学研究"],
+    value: "fin_logistics_re",
+    label: "金融/物流/不动产",
+    keywords: ["金融", "银行", "保险", "证券", "支付", "私募股权", "放贷", "信贷", "虚拟资产", "物流", "运输", "供应链", "交通", "仓储", "航运", "房地产", "房地产业", "物业", "建筑", "建筑工程", "营造工程", "机电工程", "安装工程", "消防工程", "基建", "不动产"],
   },
   {
-    value: "finance_property",
-    label: "金融/地产",
-    keywords: ["金融", "保险", "证券", "支付", "私募股权", "放贷", "信贷", "房地产业", "房地产", "物业"],
+    value: "resources_util_infra",
+    label: "有色矿业/能源公用",
+    keywords: ["采矿", "开采", "矿业", "矿产", "有色", "黄金", "铜", "铝", "钢铁", "煤炭", "石油", "天然气", "资源", "电力", "燃气", "公用能源", "环保", "水利", "环境", "公共设施"],
   },
-  {
-    value: "logistics_infra",
-    label: "物流/交通/基建",
-    keywords: ["物流", "运输", "供应链", "交通", "仓储", "建筑", "建筑工程", "营造工程", "机电工程", "安装工程", "消防工程", "基建"],
-  },
-  {
-    value: "energy_resources_env",
-    label: "能源/资源/环保",
-    keywords: ["采矿", "开采", "矿业", "矿产", "资源", "电力", "燃气", "公用能源", "环保", "水利", "环境", "公共设施"],
-  },
-  { value: "other", label: "其他/综合", keywords: [] },
 ];
 
 const SECTOR_BY_VALUE = new Map(SECTOR_OPTIONS.map((option) => [option.value, option]));
 
+const LEGACY_SECTOR_ALIASES = {
+  tmt: "tmt_semi_hw",
+  healthcare: "healthcare_biotech",
+  new_energy_auto: "new_energy_materials",
+  consumer: "consumer_retail_media",
+  industrial: "robotics_auto_mfg",
+  finance_property: "fin_logistics_re",
+  logistics_infra: "fin_logistics_re",
+  energy_resources_env: "resources_util_infra",
+};
+
 const SECTOR_MATCH_PRIORITY = [
-  "healthcare",
-  "new_energy_auto",
-  "finance_property",
-  "tmt",
-  "consumer",
-  "logistics_infra",
-  "energy_resources_env",
-  "industrial",
+  "healthcare_biotech",
+  "ai_native",
+  "tmt_semi_hw",
+  "new_energy_materials",
+  "robotics_auto_mfg",
+  "software_ent_cloud",
+  "fin_logistics_re",
+  "resources_util_infra",
+  "consumer_retail_media",
 ];
 
 const SECTOR_STRONG_SIGNALS = [
-  { value: "healthcare", keywords: ["创新药", "医药", "医学", "药品", "制剂", "医疗", "医院", "手术", "医疗机器人", "慢病", "数字疗法", "疫苗", "抗体", "基因", "诊断", "检验", "影像", "肿瘤"] },
-  { value: "new_energy_auto", keywords: ["新能源", "汽车", "智能驾驶", "自动驾驶", "车载", "动力电池", "储能", "光伏", "氢能", "电动两轮车", "电动自行车"] },
-  { value: "finance_property", keywords: ["金融", "保险", "证券", "支付", "私募股权", "放贷", "信贷"] },
-  { value: "tmt", keywords: ["半导体", "半导体材料", "碳化硅", "集成电路", "芯片", "人工智能", "大模型", "通信", "光模块", "网络设备", "计算机视觉", "算法", "软件", "saas", "虚拟资产", "移动广告", "移动内容", "数字教育"] },
-  { value: "industrial", keywords: ["高端装备", "机器人", "智能制造", "工程机械", "机械", "自动化", "仪器", "装备"] },
-  { value: "consumer", keywords: ["食品", "饮料", "白酒", "乳业", "茶饮", "餐饮", "旅游", "文旅", "景区", "酒店", "超市", "零食", "香水", "护肤", "美妆", "珠宝", "母婴", "养殖"] },
-  { value: "energy_resources_env", keywords: ["采矿", "开采", "矿业", "矿产", "电力", "燃气", "环保"] },
+  { value: "healthcare_biotech", keywords: ["创新药", "医药", "医学", "药品", "制剂", "医疗", "医院", "手术", "医疗机器人", "慢病", "数字疗法", "疫苗", "抗体", "基因", "诊断", "检验", "影像", "肿瘤", "18a"] },
+  { value: "ai_native", keywords: ["大模型", "人工智能", "aigc", "生成式ai", "智能体", "多模态", "计算机视觉", "语音识别", "智算"] },
+  { value: "tmt_semi_hw", keywords: ["半导体", "半导体材料", "碳化硅", "集成电路", "芯片", "光模块", "光通信", "算力", "gpu", "asic", "网络设备", "封装测试", "消费电子"] },
+  { value: "new_energy_materials", keywords: ["新能源", "动力电池", "锂电池", "储能", "光伏", "风电", "氢能", "电力设备", "特高压", "导电银浆", "新材料"] },
+  { value: "robotics_auto_mfg", keywords: ["机器人", "智能驾驶", "自动驾驶", "激光雷达", "汽车", "车载", "电动两轮车", "电动自行车", "高端装备", "智能制造", "工程机械", "航空航天", "卫星"] },
+  { value: "fin_logistics_re", keywords: ["金融", "保险", "证券", "支付", "私募股权", "放贷", "信贷", "物流", "供应链", "航运", "房地产", "物业", "建筑工程"] },
+  { value: "software_ent_cloud", keywords: ["saas", "云计算", "云服务", "企业软件", "软件", "移动广告", "移动内容", "数字教育", "网络安全"] },
+  { value: "consumer_retail_media", keywords: ["食品", "饮料", "白酒", "乳业", "茶饮", "餐饮", "旅游", "文旅", "景区", "酒店", "超市", "零食", "香水", "护肤", "美妆", "珠宝", "母婴", "养殖", "游戏", "潮玩"] },
+  { value: "resources_util_infra", keywords: ["采矿", "开采", "矿业", "矿产", "黄金", "铜矿", "电力", "燃气", "环保", "水务"] },
 ];
 
 const SECTOR_METRIC_KEYS = new Set([
@@ -579,17 +597,27 @@ function factEcmMeta(fact) {
   };
 }
 
+function factPrimaryPillarId(fact) {
+  const ecm = factEcmMeta(fact);
+  if (ecm?.primaryTrack?.pillarId) return ecm.primaryTrack.pillarId;
+  return factSector(fact) || "robotics_auto_mfg";
+}
+
+function factPrimaryPillarLabel(fact) {
+  const ecm = factEcmMeta(fact);
+  if (ecm?.primaryTrack?.pillarShortLabel) return ecm.primaryTrack.pillarShortLabel;
+  const pid = factPrimaryPillarId(fact);
+  const idx = getSlEcmTaxIndex();
+  const p = idx?.pillarById?.get(pid);
+  return p?.shortLabel || SECTOR_BY_VALUE.get(pid)?.label || "机器人/智驾/装备";
+}
+
 function topIndustries(facts) {
   const counts = new Map();
   for (const fact of facts) {
-    const ecm = factEcmMeta(fact);
-    const tags = ecm?.ecmTracks?.length
-      ? ecm.ecmTracks.map((t) => t.shortLabel || t.label)
-      : [...(fact.industryTags || []), ...(fact.csrcIndustryTags || [])];
-    for (const tag of tags) {
-      if (!tag) continue;
-      counts.set(tag, (counts.get(tag) || 0) + factCredit(fact));
-    }
+    const label = factPrimaryPillarLabel(fact);
+    if (!label) continue;
+    counts.set(label, (counts.get(label) || 0) + factCredit(fact));
   }
   return [...counts.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hans"))
@@ -1469,7 +1497,7 @@ function dateScopeLabel() {
 }
 
 function scopeLabel() {
-  const sector = state.sector === "all" ? "全部赛道" : `赛道：${sectorLabel()}`;
+  const sector = state.sector === "all" ? "全部行业" : `行业：${sectorLabel()}`;
   const types = state.type === "all" ? "" : `类型：${state.type}；`;
   return `${types}${sector}；${dateScopeLabel()}`;
 }
@@ -1557,7 +1585,7 @@ function matchesSearch(fact, firm, query) {
 }
 
 function factIndustryTags(fact) {
-  return [...(fact.industryTags || []), ...(fact.csrcIndustryTags || [])]
+  return [...(fact.industryTags || []), ...(fact.csrcIndustryTags || []), fact.issuerName, fact.csrcName, fact.hkexListingCompanyName]
     .map((tag) => String(tag || "").trim())
     .filter(Boolean);
 }
@@ -1569,8 +1597,6 @@ function sectorKeywordMatches(option, tag) {
 
 function factSector(fact) {
   const tags = factIndustryTags(fact);
-  // The mirror emits this label only for an explicitly undetermined current perimeter.
-  if (!tags.length && fact.industryDisplayLabel) return null;
   for (const signal of SECTOR_STRONG_SIGNALS) {
     if (tags.some((tag) => signal.keywords.some((keyword) => normalize(tag).includes(normalize(keyword))))) {
       return signal.value;
@@ -1580,54 +1606,71 @@ function factSector(fact) {
     const option = SECTOR_BY_VALUE.get(sectorValue);
     if (tags.some((tag) => sectorKeywordMatches(option, tag))) return sectorValue;
   }
-  return "other";
+  return "robotics_auto_mfg";
+}
+
+function normalizeSectorValue(rawValue) {
+  if (!rawValue || rawValue === "all") return "all";
+  if (LEGACY_SECTOR_ALIASES[rawValue]) return LEGACY_SECTOR_ALIASES[rawValue];
+  if (rawValue.startsWith("pillar:")) return rawValue.slice(7);
+  return rawValue;
 }
 
 function sectorLabel(value = state.sector) {
-  if (!value || value === "all") return "全部赛道";
+  const norm = normalizeSectorValue(value);
+  if (!norm || norm === "all") return "全部行业";
   const idx = getSlEcmTaxIndex();
   if (idx) {
-    if (value.startsWith("pillar:")) {
-      const p = idx.pillarById.get(value.slice(7));
-      if (p) return `全部 · ${p.shortLabel || p.label}`;
-    } else if (value.startsWith("ecm:")) {
-      const t = idx.trackById.get(value.slice(4));
+    const p = idx.pillarById.get(norm);
+    if (p) return p.shortLabel || p.label;
+    if (norm.startsWith("ecm:")) {
+      const t = idx.trackById.get(norm.slice(4));
       if (t) return t.label;
-    } else if (value.startsWith("ai_facet:")) {
-      const f = idx.aiFacetById.get(value.slice(9));
+    } else if (norm.startsWith("track:")) {
+      const t = idx.trackById.get(norm.slice(6));
+      if (t) return t.label;
+    } else if (norm.startsWith("ai_facet:")) {
+      const f = idx.aiFacetById.get(norm.slice(9));
       if (f) return `AI细分 · ${f.shortLabel || f.label}`;
-    } else if (idx.trackById.has(value)) {
-      return idx.trackById.get(value).label;
+    } else if (idx.trackById.has(norm)) {
+      return idx.trackById.get(norm).label;
     }
   }
-  return SECTOR_BY_VALUE.get(value)?.label || "全部赛道";
+  return SECTOR_BY_VALUE.get(norm)?.label || "全部行业";
+}
+
+function factMatchesSector(fact, sector) {
+  const norm = normalizeSectorValue(sector);
+  if (norm === "all") return true;
+  const idx = getSlEcmTaxIndex();
+  const ecm = factEcmMeta(fact);
+  if (idx) {
+    if (idx.pillarById.has(norm)) {
+      if (ecm?.ecmTracks?.length) {
+        return ecm.primaryTrack?.pillarId === norm || ecm.ecmTracks.some((t) => t.pillarId === norm);
+      }
+      return factSector(fact) === norm;
+    }
+    if (norm.startsWith("ecm:") || norm.startsWith("track:")) {
+      const tid = norm.slice(norm.indexOf(":") + 1);
+      return Boolean(ecm?.ecmTracks?.some((t) => t.id === tid));
+    }
+    if (norm.startsWith("ai_facet:")) {
+      const fid = norm.slice(9);
+      return Boolean(ecm?.aiFacets?.some((f) => f.id === fid));
+    }
+    if (idx.trackById.has(norm)) {
+      return Boolean(ecm?.ecmTracks?.some((t) => t.id === norm));
+    }
+  }
+  if (ecm?.ecmTracks?.length) {
+    return ecm.primaryTrack?.pillarId === norm || ecm.ecmTracks.some((t) => t.pillarId === norm);
+  }
+  return factSector(fact) === norm;
 }
 
 function matchesSector(fact) {
-  if (state.sector === "all") return true;
-  const idx = getSlEcmTaxIndex();
-  if (idx) {
-    if (state.sector.startsWith("pillar:")) {
-      const pid = state.sector.slice(7);
-      const ecm = factEcmMeta(fact);
-      return Boolean(ecm?.ecmTracks?.some((t) => t.pillarId === pid));
-    }
-    if (state.sector.startsWith("ecm:")) {
-      const tid = state.sector.slice(4);
-      const ecm = factEcmMeta(fact);
-      return Boolean(ecm?.ecmTracks?.some((t) => t.id === tid));
-    }
-    if (state.sector.startsWith("ai_facet:")) {
-      const fid = state.sector.slice(9);
-      const ecm = factEcmMeta(fact);
-      return Boolean(ecm?.aiFacets?.some((f) => f.id === fid));
-    }
-    if (idx.trackById.has(state.sector)) {
-      const ecm = factEcmMeta(fact);
-      return Boolean(ecm?.ecmTracks?.some((t) => t.id === state.sector));
-    }
-  }
-  return factSector(fact) === state.sector;
+  return factMatchesSector(fact, state.sector);
 }
 
 function matchesIssuerType(fact) {
@@ -1706,40 +1749,28 @@ function populateOptions() {
     '<option value="all">全部性质</option>' +
     natures.map((nature) => `<option value="${escapeHtml(nature)}">${escapeHtml(nature)}</option>`).join("");
   const ecmIdx = getSlEcmTaxIndex();
-  let sectorOptionsHtml = "";
-  if (ecmIdx) {
-    const trackIssuers = new Map();
-    const pillarIssuers = new Map();
-    for (const fact of facts) {
-      const ecm = factEcmMeta(fact);
-      if (!ecm) continue;
-      const uid = fact.issuerId || fact.issuerName;
-      for (const t of ecm.ecmTracks) {
-        if (!trackIssuers.has(t.id)) trackIssuers.set(t.id, new Set());
-        trackIssuers.get(t.id).add(uid);
-        if (!pillarIssuers.has(t.pillarId)) pillarIssuers.set(t.pillarId, new Set());
-        pillarIssuers.get(t.pillarId).add(uid);
-      }
+  const pillarIssuers = new Map();
+  for (const fact of facts) {
+    const uid = fact.issuerId || fact.issuerName;
+    const ecm = factEcmMeta(fact);
+    const pids = ecm?.ecmTracks?.length
+      ? [...new Set(ecm.ecmTracks.map((t) => t.pillarId).filter(Boolean))]
+      : [factSector(fact)];
+    for (const pid of pids) {
+      if (!pid) continue;
+      if (!pillarIssuers.has(pid)) pillarIssuers.set(pid, new Set());
+      pillarIssuers.get(pid).add(uid);
     }
-    const parts = [
-      '<option value="all">全部赛道</option>',
-      `<optgroup label="广义行业板块">${SECTOR_OPTIONS.slice(1).map((o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join("")}</optgroup>`,
-    ];
-    for (const p of ecmIdx.pillars) {
-      const pCnt = pillarIssuers.get(p.id)?.size || 0;
-      const pTracks = ecmIdx.tracks.filter((t) => t.pillarId === p.id);
-      parts.push(`<optgroup label="${escapeHtml(p.label)}">`);
-      parts.push(`<option value="pillar:${escapeHtml(p.id)}">全部 · ${escapeHtml(p.shortLabel || p.label)} (${pCnt})</option>`);
-      for (const t of pTracks) {
-        const tCnt = trackIssuers.get(t.id)?.size || 0;
-        parts.push(`<option value="ecm:${escapeHtml(t.id)}">${escapeHtml(t.label)} (${tCnt})</option>`);
-      }
-      parts.push("</optgroup>");
-    }
-    sectorOptionsHtml = parts.join("");
-  } else {
-    sectorOptionsHtml = SECTOR_OPTIONS.map((option) => `<option value="${escapeHtml(option.value)}">${escapeHtml(option.label)}</option>`).join("");
   }
+  const canonicalPillars = ecmIdx?.pillars?.length
+    ? ecmIdx.pillars.map((p) => ({ value: p.id, label: p.shortLabel || p.label }))
+    : SECTOR_OPTIONS.slice(1);
+  const parts = ['<option value="all">全部行业</option>'];
+  for (const p of canonicalPillars) {
+    const pCnt = pillarIssuers.get(p.value)?.size || 0;
+    parts.push(`<option value="${escapeHtml(p.value)}">${escapeHtml(p.label)} (${pCnt})</option>`);
+  }
+  const sectorOptionsHtml = parts.join("");
   els.sectorSelect.innerHTML = sectorOptionsHtml;
   if (pkEls.sectorSelect) pkEls.sectorSelect.innerHTML = sectorOptionsHtml;
 }
@@ -1895,7 +1926,9 @@ function syncControls() {
   els.stageSelect.value = state.stage;
   els.typeSelect.value = state.type;
   els.natureSelect.value = state.nature;
-  els.sectorSelect.value = state.sector;
+  const normSector = normalizeSectorValue(state.sector);
+  if (normSector !== state.sector) state.sector = normSector;
+  els.sectorSelect.value = SECTOR_BY_VALUE.has(state.sector) ? state.sector : "all";
   els.dateFieldSelect.value = state.dateField;
   els.dateFrom.value = state.dateFrom;
   els.dateTo.value = state.dateTo;
@@ -1906,7 +1939,7 @@ function syncControls() {
     button.classList.toggle("is-active", button.dataset.dateQuick === state.dateQuick);
   });
   if (pkEls.dateFieldSelect) pkEls.dateFieldSelect.value = state.dateField;
-  if (pkEls.sectorSelect) pkEls.sectorSelect.value = state.sector;
+  if (pkEls.sectorSelect) pkEls.sectorSelect.value = SECTOR_BY_VALUE.has(state.sector) ? state.sector : "all";
   if (pkEls.dateFrom) pkEls.dateFrom.value = state.dateFrom;
   if (pkEls.dateTo) pkEls.dateTo.value = state.dateTo;
   els.metricSelect.querySelectorAll("option").forEach((option) => {
@@ -3521,12 +3554,9 @@ function projectLine(fact) {
     ? `<small>反向收购完成 / RTO completion ${escapeHtml(formatDate(completionDate))}${completionDate
       ? ` · ${sponsorSourceLink(completionSource)}` : ""}</small>` : "";
   const ecmFact = factEcmMeta(fact);
-  const industryTags = ecmFact?.ecmTracks?.length
-    ? ecmFact.ecmTracks.map((t) => t.shortLabel || t.label)
-    : (fact.industryTags?.length ? fact.industryTags : fact.csrcIndustryTags || []);
-  const industrySummaryLine = ecmFact?.ecmTracks?.length
-    ? `${industryTags.join(" / ")}${ecmFact.niche ? ` · ${ecmFact.niche}` : ""}`
-    : (industryTags.slice(0, 4).join(" / ") || fact.industryDisplayLabel || "行业待披露");
+  const pillarLabel = factPrimaryPillarLabel(fact);
+  const subDetail = ecmFact?.niche || ecmFact?.primaryTrack?.shortLabel || "";
+  const industrySummaryLine = subDetail ? `${pillarLabel} · ${subDetail}` : pillarLabel;
   const sourceLinks = (fact.sourceLinks || [])
     .slice(0, 3)
     .map(sponsorSourceLink)
@@ -3700,9 +3730,11 @@ function openDrawer(sponsorId, updateLocation = true, filterOpts = null) {
   const filteredFacts = allFacts.filter((f) => {
     if (activeInd) {
       const fEcm = factEcmMeta(f);
-      const matchedEcm = Boolean(fEcm?.ecmTracks?.some((t) => t.shortLabel === activeInd || t.label === activeInd || t.id === activeInd));
+      const primaryPillarLbl = factPrimaryPillarLabel(f);
+      const matchedPillar = primaryPillarLbl === activeInd
+        || Boolean(fEcm?.ecmTracks?.some((t) => t.pillarShortLabel === activeInd || t.pillarLabel === activeInd || t.pillarId === activeInd || t.shortLabel === activeInd || t.label === activeInd || t.id === activeInd));
       const matchedRaw = (f.industryTags || []).includes(activeInd) || (f.csrcIndustryTags || []).includes(activeInd);
-      if (!matchedEcm && !matchedRaw) return false;
+      if (!matchedPillar && !matchedRaw) return false;
     }
     if (activeCat === "all") return true;
     if (activeCat === "FA") return false;
