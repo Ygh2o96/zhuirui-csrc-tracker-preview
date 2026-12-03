@@ -115662,6 +115662,117 @@
           "role": "IFA",
           "service": "connected_ifa_opinion",
           "side": "獨立董事委員會及獨立股東"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20260701-00576-report-body",
+            "pages": [
+              51,
+              61
+            ]
+          },
+          "firm": "中信證券股份有限公司",
+          "role": "FA",
+          "service": "share_swap_advice",
+          "side": "浙江滬杭甬境內合併方"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20260701-00576-report-body",
+            "pages": [
+              51,
+              61
+            ]
+          },
+          "firm": "華泰聯合證券有限責任公司",
+          "role": "FA",
+          "service": "share_swap_advice",
+          "side": "浙江滬杭甬境內合併方"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20260701-00576-report-body",
+            "pages": [
+              51,
+              61
+            ]
+          },
+          "firm": "中國銀河證券股份有限公司",
+          "role": "IFA",
+          "service": "prc_merger_independent_financial_advice",
+          "side": "被合併方鎮洋發展（境內重組）"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20260701-00576-report-body",
+            "pages": [
+              51
+            ]
+          },
+          "firm": "中泰證券股份有限公司",
+          "role": "IFA",
+          "service": "prc_merger_independent_financial_advice",
+          "side": "被合併方鎮洋發展（境內重組）"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20260701-00576-valuation-extract",
+            "pages": [
+              145
+            ]
+          },
+          "firm": "中國銀河證券股份有限公司",
+          "role": "Valuer",
+          "service": "equity_valuation",
+          "side": "被合併方鎮洋發展所聘估值機構"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20260701-00576-valuation-extract",
+            "pages": [
+              145
+            ]
+          },
+          "firm": "中泰證券股份有限公司",
+          "role": "Valuer",
+          "service": "equity_valuation",
+          "side": "被合併方鎮洋發展所聘估值機構"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20260701-00576-report-body",
+            "pages": [
+              61
+            ]
+          },
+          "firm": "北京市中倫律師事務所",
+          "role": "Legal",
+          "service": "prc_law",
+          "side": "浙江滬杭甬境內法律顧問"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20260701-00576-report-body",
+            "pages": [
+              61
+            ]
+          },
+          "firm": "國浩律師（杭州）事務所",
+          "role": "Legal",
+          "service": "prc_law",
+          "side": "鎮洋發展境內法律顧問"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20260701-00576-report-body",
+            "pages": [
+              61
+            ]
+          },
+          "firm": "天健會計師事務所（特殊普通合夥）",
+          "role": "Auditor",
+          "service": "statutory_and_pro_forma_audit",
+          "side": "合併雙方審計及備考審計"
         }
       ],
       "mechanism": "浙江滬杭甬擬向鎮洋發展股東發行 A 股換股吸收合併。除息後每股鎮洋發展換 1.0931 股；合併完成後浙江滬杭甬擬形成 A+H 架構。",
@@ -124416,6 +124527,13 @@
       "date": "2026-07-01",
       "id": "YS-20260701-00576-updated",
       "title": "A 股重組報告書：除息後換股方案",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-07-01/1225402301.PDF"
+    },
+    "YS-20260701-00576-valuation-extract": {
+      "caseId": "HK-00576-20250819-oceanking-absorption",
+      "date": "2026-07-01",
+      "id": "YS-20260701-00576-valuation-extract",
+      "title": "重組報告書：雙方估值機構及估值報告",
       "url": "https://static.cninfo.com.cn/finalpage/2026-07-01/1225402301.PDF"
     },
     "YS-20260702-02503-2026070204031": {
