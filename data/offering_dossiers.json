@@ -3372,6 +3372,25 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "46999100.00",
+                "basis": "separate_international_placing",
+                "displayName": "Ocean Fine Industrial",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 30322000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              },
+              {
+                "amountHkd": "29998700.00",
+                "basis": "separate_international_placing",
+                "displayName": "Ms. Bao Qin（关联方）",
+                "relationToCornerstone": "close_associate",
+                "relationshipSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8",
+                "shares": 19354000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
+            ],
             "amountHkd": "155000000.00",
             "id": "offering:01256:2026-09-28:cornerstone:3",
             "label": "Ocean Fine Industrial",
@@ -3392,28 +3411,19 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "46999100.00",
-                "basis": "separate_international_placing",
-                "displayName": "Ocean Fine Industrial",
-                "relationToCornerstone": "disclosed_name",
-                "shares": 30322000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
-              },
-              {
-                "amountHkd": "29998700.00",
-                "basis": "separate_international_placing",
-                "displayName": "Ms. Bao Qin（关联方）",
-                "relationToCornerstone": "close_associate",
-                "shares": 19354000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8",
-                "relationshipSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
-              }
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "81911300.00",
+                "basis": "separate_international_placing",
+                "displayName": "Chipmore International",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 52846000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
+            ],
             "amountHkd": "74998300.00",
             "id": "offering:01256:2026-09-28:cornerstone:4",
             "label": "Chipmore International",
@@ -3439,19 +3449,19 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "81911300.00",
-                "basis": "separate_international_placing",
-                "displayName": "Chipmore International",
-                "relationToCornerstone": "disclosed_name",
-                "shares": 52846000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
-              }
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "14994700.00",
+                "basis": "separate_international_placing",
+                "displayName": "Mega Prime",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 9674000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
+            ],
             "amountHkd": "58841100.00",
             "id": "offering:01256:2026-09-28:cornerstone:5",
             "label": "GBAHIL — Mega Prime",
@@ -3482,19 +3492,19 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
-            ],
+            ]
+          },
+          {
             "additionalInternationalAllocations": [
               {
                 "amountHkd": "14994700.00",
                 "basis": "separate_international_placing",
-                "displayName": "Mega Prime",
+                "displayName": "Poly Platinum",
                 "relationToCornerstone": "disclosed_name",
                 "shares": 9674000,
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
               }
-            ]
-          },
-          {
+            ],
             "amountHkd": "58841100.00",
             "id": "offering:01256:2026-09-28:cornerstone:6",
             "label": "GBAHIL — Poly Platinum",
@@ -3530,16 +3540,6 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "14994700.00",
-                "basis": "separate_international_placing",
-                "displayName": "Poly Platinum",
-                "relationToCornerstone": "disclosed_name",
-                "shares": 9674000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
-              }
             ]
           },
           {
@@ -3576,6 +3576,17 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "9997500.00",
+                "basis": "separate_international_placing",
+                "displayName": "Mr. Wang Zhaoyi（关联方）",
+                "relationToCornerstone": "close_associate",
+                "relationshipSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8",
+                "shares": 6450000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
+            ],
             "amountHkd": "99999800.00",
             "id": "offering:01256:2026-09-28:cornerstone:8",
             "label": "Direct Link Resources",
@@ -3596,17 +3607,6 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "9997500.00",
-                "basis": "separate_international_placing",
-                "displayName": "Mr. Wang Zhaoyi（关联方）",
-                "relationToCornerstone": "close_associate",
-                "shares": 6450000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8",
-                "relationshipSource": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
-              }
             ]
           },
           {
@@ -3633,6 +3633,16 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "19477300.00",
+                "basis": "separate_international_placing",
+                "displayName": "Grit No.1 Equity Fund",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 12566000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
+              }
+            ],
             "amountHkd": "59997400.00",
             "id": "offering:01256:2026-09-28:cornerstone:10",
             "label": "Grit No.1 Equity Fund",
@@ -3663,16 +3673,6 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=6"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "19477300.00",
-                "basis": "separate_international_placing",
-                "displayName": "Grit No.1 Equity Fund",
-                "relationToCornerstone": "disclosed_name",
-                "shares": 12566000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100801417.pdf#page=8"
-              }
             ]
           }
         ],
@@ -14364,6 +14364,16 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "58766760.00",
+                "basis": "separate_international_placing",
+                "displayName": "China Hongqiao",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 16887000,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
+              }
+            ],
             "amountHkd": "58766760.00",
             "id": "offering:06745:2026-06-30:cornerstone:4",
             "label": "China Hongqiao",
@@ -14386,19 +14396,19 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=477"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "displayName": "China Hongqiao",
-                "basis": "separate_international_placing",
-                "shares": 16887000,
-                "amountHkd": "58766760.00",
-                "relationToCornerstone": "disclosed_name",
-                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
-              }
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "17960280.00",
+                "basis": "separate_international_placing",
+                "displayName": "Hyperion Venture",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 5161000,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
+              }
+            ],
             "amountHkd": "22999320.00",
             "id": "offering:06745:2026-06-30:cornerstone:5",
             "label": "Hyperion Venture",
@@ -14426,19 +14436,19 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=477"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "displayName": "Hyperion Venture",
-                "basis": "separate_international_placing",
-                "shares": 5161000,
-                "amountHkd": "17960280.00",
-                "relationToCornerstone": "disclosed_name",
-                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
-              }
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "78355680.00",
+                "basis": "separate_international_placing",
+                "displayName": "Tianto",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 22516000,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
+              }
+            ],
             "amountHkd": "78355680.00",
             "id": "offering:06745:2026-06-30:cornerstone:6",
             "label": "Tianto",
@@ -14466,19 +14476,19 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=222",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=477"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "displayName": "Tianto",
-                "basis": "separate_international_placing",
-                "shares": 22516000,
-                "amountHkd": "78355680.00",
-                "relationToCornerstone": "disclosed_name",
-                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
-              }
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "30999840.00",
+                "basis": "separate_international_placing",
+                "displayName": "Safewell",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 8908000,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
+              }
+            ],
             "amountHkd": "19999560.00",
             "id": "offering:06745:2026-06-30:cornerstone:7",
             "label": "Safewell",
@@ -14516,16 +14526,6 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=222",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=477"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "displayName": "Safewell",
-                "basis": "separate_international_placing",
-                "shares": 8908000,
-                "amountHkd": "30999840.00",
-                "relationToCornerstone": "disclosed_name",
-                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=7"
-              }
             ]
           }
         ],
@@ -21794,6 +21794,16 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "6576050.00",
+                "basis": "separate_international_placing",
+                "displayName": "Barings",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 87100,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=7"
+              }
+            ],
             "amountHkd": "78346350.00",
             "id": "offering:06715:2026-06-22:cornerstone:2",
             "label": "Barings",
@@ -21824,19 +21834,19 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "6576050.00",
-                "basis": "separate_international_placing",
-                "displayName": "Barings",
-                "relationToCornerstone": "disclosed_name",
-                "shares": 87100,
-                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=7"
-              }
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "3223850.00",
+                "basis": "separate_international_placing",
+                "displayName": "Taikang Life",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 42700,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=7"
+              }
+            ],
             "amountHkd": "78346350.00",
             "id": "offering:06715:2026-06-22:cornerstone:3",
             "label": "Taikang Life",
@@ -21862,16 +21872,6 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=5"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "3223850.00",
-                "basis": "separate_international_placing",
-                "displayName": "Taikang Life",
-                "relationToCornerstone": "disclosed_name",
-                "shares": 42700,
-                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062902679.pdf#page=7"
-              }
             ]
           },
           {
@@ -23860,6 +23860,16 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "17801100.00",
+                "basis": "separate_international_placing",
+                "displayName": "Perseverance Asset Management",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 156150,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062602599.pdf#page=6"
+              }
+            ],
             "amountHkd": "78340800.00",
             "id": "offering:01191:2026-06-18:cornerstone:5",
             "label": "Perseverance Asset Management",
@@ -23886,16 +23896,6 @@
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062602599.pdf#page=5",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800079.pdf#page=214"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "displayName": "Perseverance Asset Management",
-                "basis": "separate_international_placing",
-                "shares": 156150,
-                "amountHkd": "17801100.00",
-                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062602599.pdf#page=6",
-                "relationToCornerstone": "disclosed_name"
-              }
             ]
           },
           {
@@ -46369,6 +46369,16 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "21600000.00",
+                "basis": "separate_international_placing",
+                "displayName": "Harvest Global Capital Investments Limited（嘉实国际投资有限公司）",
+                "relationToCornerstone": "close_associate",
+                "shares": 2000000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=7"
+              }
+            ],
             "amountHkd": "39998880.00",
             "id": "offering:02701:2026-03-13:cornerstone:2",
             "label": "Harvest Oriental II SP",
@@ -46400,16 +46410,6 @@
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=5",
               "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf#page=271"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "displayName": "Harvest Global Capital Investments Limited（嘉实国际投资有限公司）",
-                "basis": "separate_international_placing",
-                "shares": 2000000,
-                "amountHkd": "21600000.00",
-                "relationToCornerstone": "close_associate",
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032001594.pdf#page=7"
-              }
             ]
           },
           {
@@ -51001,6 +51001,16 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "22616400.00",
+                "basis": "separate_international_placing",
+                "displayName": "Factorial Master Fund",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 802000,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+              }
+            ],
             "amountHkd": "54583920.00",
             "id": "offering:00600:2026-01-30:cornerstone:6",
             "label": "Factorial Master Fund",
@@ -51031,19 +51041,19 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "displayName": "Factorial Master Fund",
-                "basis": "separate_international_placing",
-                "shares": 802000,
-                "amountHkd": "22616400.00",
-                "relationToCornerstone": "disclosed_name",
-                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
-              }
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "24957000.00",
+                "basis": "separate_international_placing",
+                "displayName": "Hel Ved Master Fund",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 885000,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+              }
+            ],
             "amountHkd": "54583920.00",
             "id": "offering:00600:2026-01-30:cornerstone:7",
             "label": "Hel Ved Master Fund",
@@ -51074,19 +51084,19 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "displayName": "Hel Ved Master Fund",
-                "basis": "separate_international_placing",
-                "shares": 885000,
-                "amountHkd": "24957000.00",
-                "relationToCornerstone": "disclosed_name",
-                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
-              }
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "24957000.00",
+                "basis": "separate_international_placing",
+                "displayName": "Valliance Asset Management Limited",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 885000,
+                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
+              }
+            ],
             "amountHkd": "54583920.00",
             "id": "offering:00600:2026-01-30:cornerstone:8",
             "label": "Valliance Asset Management Limited",
@@ -51117,16 +51127,6 @@
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6",
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=6"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "displayName": "Valliance Asset Management Limited",
-                "basis": "separate_international_placing",
-                "shares": 885000,
-                "amountHkd": "24957000.00",
-                "relationToCornerstone": "disclosed_name",
-                "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0209/2026020901278.pdf#page=8"
-              }
             ]
           },
           {
@@ -53148,6 +53148,15 @@
               "shares": 6998600,
               "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
             },
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "272945400.00",
+                "basis": "separate_international_placing",
+                "displayName": "Sinochem Hong Kong (Group) Company Limited",
+                "shares": 6998600,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
+            ],
             "amountHkd": "506898600.00",
             "id": "offering:02714:2026-01-29:cornerstone:4",
             "label": "Sinochem Hong Kong (Group) Company Limited",
@@ -53174,15 +53183,6 @@
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "272945400.00",
-                "basis": "separate_international_placing",
-                "displayName": "Sinochem Hong Kong (Group) Company Limited",
-                "shares": 6998600,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-              }
             ]
           },
           {
@@ -53227,6 +53227,15 @@
               "shares": 7998000,
               "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
             },
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "311922000.00",
+                "basis": "separate_international_placing",
+                "displayName": "FIL Investment Management (Hong Kong) Limited",
+                "shares": 7998000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
+            ],
             "amountHkd": "623875200.00",
             "id": "offering:02714:2026-01-29:cornerstone:6",
             "label": "FIL Investment Management (Hong Kong) Limited",
@@ -53259,15 +53268,6 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=343",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "311922000.00",
-                "basis": "separate_international_placing",
-                "displayName": "FIL Investment Management (Hong Kong) Limited",
-                "shares": 7998000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-              }
             ]
           },
           {
@@ -53278,6 +53278,15 @@
               "shares": 3000000,
               "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
             },
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "117000000.00",
+                "basis": "separate_international_placing",
+                "displayName": "RBC Global Asset Management (Asia) Limited",
+                "shares": 3000000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
+            ],
             "amountHkd": "233953200.00",
             "id": "offering:02714:2026-01-29:cornerstone:7",
             "label": "RBC Global Asset Management (Asia) Limited",
@@ -53326,15 +53335,6 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=342",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=343",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "117000000.00",
-                "basis": "separate_international_placing",
-                "displayName": "RBC Global Asset Management (Asia) Limited",
-                "shares": 3000000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-              }
             ]
           },
           {
@@ -53345,6 +53345,15 @@
               "shares": 409400,
               "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
             },
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "15966600.00",
+                "basis": "separate_international_placing",
+                "displayName": "Perseverance Asset Management International (Singapore) Pte. Ltd.",
+                "shares": 409400,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
+            ],
             "amountHkd": "254229300.00",
             "id": "offering:02714:2026-01-29:cornerstone:8",
             "label": "Perseverance Asset Management International (Singapore) Pte. Ltd.",
@@ -53381,15 +53390,6 @@
             "sources": [
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "15966600.00",
-                "basis": "separate_international_placing",
-                "displayName": "Perseverance Asset Management International (Singapore) Pte. Ltd.",
-                "shares": 409400,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-              }
             ]
           },
           {
@@ -53400,6 +53400,15 @@
               "shares": 190300,
               "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
             },
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "7421700.00",
+                "basis": "separate_international_placing",
+                "displayName": "Huatai Capital Investment Limited（高毅场外掉期）",
+                "shares": 190300,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
+            ],
             "amountHkd": "213677100.00",
             "fundingFact": "高毅资产管理的基金全额出资、享有收益及承担风险，华泰资本投资持股对冲。",
             "groupedAllocationFact": "高毅管理基金通过华泰掉期获配 5,478,900 股基石，另获 190,300 股国际配售；与新加坡 Perseverance 分项保留。",
@@ -53444,15 +53453,6 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=6",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=344",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "7421700.00",
-                "basis": "separate_international_placing",
-                "displayName": "Huatai Capital Investment Limited（高毅场外掉期）",
-                "shares": 190300,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-              }
             ]
           },
           {
@@ -53463,6 +53463,15 @@
               "shares": 3600000,
               "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
             },
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "140400000.00",
+                "basis": "separate_international_placing",
+                "displayName": "Ping An of China Asset Management (Hong Kong) Company Limited",
+                "shares": 3600000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
+            ],
             "amountHkd": "233953200.00",
             "id": "offering:02714:2026-01-29:cornerstone:10",
             "label": "Ping An of China Asset Management (Hong Kong) Company Limited",
@@ -53490,15 +53499,6 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=7",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=345",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "140400000.00",
-                "basis": "separate_international_placing",
-                "displayName": "Ping An of China Asset Management (Hong Kong) Company Limited",
-                "shares": 3600000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-              }
             ]
           },
           {
@@ -53509,6 +53509,15 @@
               "shares": 3999000,
               "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
             },
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "155961000.00",
+                "basis": "separate_international_placing",
+                "displayName": "Dajia Life Insurance Co., Ltd.",
+                "shares": 3999000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
+              }
+            ],
             "amountHkd": "233953200.00",
             "id": "offering:02714:2026-01-29:cornerstone:11",
             "label": "Dajia Life Insurance Co., Ltd.",
@@ -53536,15 +53545,6 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=7",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=345",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "155961000.00",
-                "basis": "separate_international_placing",
-                "displayName": "Dajia Life Insurance Co., Ltd.",
-                "shares": 3999000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=8"
-              }
             ]
           },
           {
@@ -53555,6 +53555,15 @@
               "shares": 3000000,
               "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=9"
             },
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "117000000.00",
+                "basis": "separate_international_placing",
+                "displayName": "UBS Asset Management (Singapore) Ltd.",
+                "shares": 3000000,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=9"
+              }
+            ],
             "amountHkd": "155968800.00",
             "id": "offering:02714:2026-01-29:cornerstone:12",
             "label": "UBS Asset Management (Singapore) Ltd.",
@@ -53622,15 +53631,6 @@
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=7",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=9",
               "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=346"
-            ],
-            "additionalInternationalAllocations": [
-              {
-                "amountHkd": "117000000.00",
-                "basis": "separate_international_placing",
-                "displayName": "UBS Asset Management (Singapore) Ltd.",
-                "shares": 3000000,
-                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020502402.pdf#page=9"
-              }
             ]
           },
           {
