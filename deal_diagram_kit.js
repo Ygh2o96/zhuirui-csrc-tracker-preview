@@ -10874,6 +10874,22 @@
     if(txCase?.id==="HK-01848-20261022-ari-eb-extension"){const x=buildVerifiedCalcExtension(txCase,documents);return x&&validateDiagramSpec(x);}
     if(txCase?.id==="HK-00442-20251112-vax-acquisition"){const x=buildVerifiedVax(txCase,documents);return x&&validateDiagramSpec(x);}
     if(txCase?.id==="HK-02239-20261013-s2c-yake-share-swap"){const x=buildVerifiedSmitSwap(txCase,documents);return x&&validateDiagramSpec(x);}
+    if (txCase?.id === "HK-00195-20261124-zhang-yunhe-partial" && txCase.stage?.date === "2026-11-30") {
+      const source = "YS-20261130-00195-sfc-partial-waiver";
+      const original = documents?.[source];
+      const verifiedSource = "https://www.sfc.hk/-/media/EN/files/CF/pdf/Transaction-annts-and-docs/2026/Greentech/Greentech_annt_30-Nov-26_EN.pdf";
+      const amounts = [["offer_price", 0.6], ["max_shares", 6250000], ["max_cash", 3750000]];
+      if (txCase.stage.status !== "active" || txCase.stage.eventKind !== "supplement" ||
+          original?.caseId !== txCase.id || original?.url?.split("?")[0] !== verifiedSource ||
+          !txCase.processEvents?.some(e => e.date === txCase.stage.date && e.kind === "supplement" &&
+            e.state === "actual" && e.evidence?.documentId === source) ||
+          !["TC:28.1", "TC:28.7"].every(code => txCase.rules?.some(r => r.code === code &&
+            r.classificationStatus === "granted" && r.evidence?.documentId === source)) ||
+          !amounts.every(([key, value]) => txCase.terms?.some(t => t.key === key && t.value === value)) ||
+          !txCase.diagramSpec?.topology || txCase.diagramSpec.stageDate !== txCase.stage.date ||
+          txCase.diagramSpec.stageLabel !== txCase.stage.label) return null;
+      return validateDiagramSpec({id:txCase.id,caseId:txCase.id,code:txCase.code,name:txCase.name,mechanism:txCase.mechanism,...cloneDeep(txCase.diagramSpec)});
+    }
     if (["HK-00195-20261124-zhang-yunhe-partial","HK-01098-20261120-rke-stake-creditor-spv"].includes(txCase?.id)) {const x=buildVerifiedGreentechOrRke(txCase,documents);return x&&validateDiagramSpec(x);}
     if (["HK-02179-20261118-huyou-h-share-whitewash","HK-08535-20261102-zeng-kai"].includes(txCase?.id)) {const x=buildVerifiedHuyouOrVistar(txCase,documents);return x&&validateDiagramSpec(x);}
     if (["HK-08526-20261103-lumina","HK-06063-20260908-control-mgo"].includes(txCase?.id)) {const x=buildVerifiedWingFungOrLotus(txCase,documents);return x&&validateDiagramSpec(x);}

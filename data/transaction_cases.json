@@ -37804,12 +37804,258 @@
       "aliases": [
         "Greentech Technology International Limited",
         "綠科科技國際有限公司",
-        "绿科科技国际有限公司"
+        "绿科科技国际有限公司",
+        "張云鶴",
+        "张云鹤"
       ],
       "category": "partial_offer",
       "code": "00195",
       "comparables": {},
       "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "張云鶴",
+              "role": "buyer"
+            },
+            {
+              "id": "b",
+              "name": "綠科科技合資格股東",
+              "role": "public"
+            }
+          ],
+          "outcomeBadge": "已獲同意及豁免 · 待寄發要約文件",
+          "title": "待要約提出"
+        },
+        "annotations": [
+          {
+            "body": "執行人員已同意部分要約並給予指定股數豁免；要約尚待提出。",
+            "tag": "①",
+            "title": "先決條件"
+          },
+          {
+            "body": "以要約文件日期後第35天為限，除非執行人員同意延期。",
+            "tag": "②",
+            "title": "最後截止日"
+          }
+        ],
+        "archetype": "offer",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "張云鶴",
+              "role": "buyer"
+            },
+            {
+              "id": "b",
+              "name": "綠科科技合資格股東",
+              "role": "public"
+            }
+          ],
+          "title": "自願現金部分要約"
+        },
+        "caseArchetypeLabel": "退市後 · 自願部分要約",
+        "caseModalityShortLabel": "現金",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261130-00195-sfc-partial-waiver",
+            "label": "要約人公告 · 監管同意、豁免及寄發安排",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          {
+            "documentId": "YS-20261124-981e7caeaa57",
+            "label": "原要約公告 · 每股作價及最高股份",
+            "pages": [
+              1,
+              2,
+              4
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "張云鶴",
+            "headline": "每股0.60港元，總額最高375萬港元",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "綠科科技合資格股東"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "綠科科技合資格股東",
+            "headline": "最多625萬股，不設最低接納數",
+            "id": "shares",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "張云鶴"
+          }
+        ],
+        "modality": "cash",
+        "stageDate": "2026-11-30",
+        "stageLabel": "已獲同意及豁免 · 待寄發要約文件",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "要約人",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"s\" data-ddk-bbox=\"36,126,163,127\"><rect x=\"36\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"47\" y=\"134\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"65\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"47\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">張云鶴</text><text x=\"47\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">要約人</text></g>",
+              "title": "張云鶴",
+              "w": 163,
+              "x": 36,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 127,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "public",
+              "subtitle": "標的已自港交所退市",
+              "svg": "<g class=\"ddk-svg-box is-role-public\" data-ddk-box=\"b\" data-ddk-bbox=\"444,126,163,127\"><rect x=\"444\" y=\"126\" width=\"163\" height=\"127\" rx=\"4\" fill=\"#fbfbfc\" stroke=\"#8d9aa8\" stroke-width=\"1.1\" stroke-dasharray=\"5 3\" /><rect x=\"445\" y=\"127\" width=\"3.5\" height=\"125\" rx=\"1.5\" fill=\"#64748b\" /><rect x=\"455\" y=\"134\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#f1f4f8\" /><text x=\"482\" y=\"145.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">公众股东</text><text x=\"455\" y=\"170.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">綠科科技合資格股東</text><text x=\"455\" y=\"242\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">標的已自港交所退市</text></g>",
+              "title": "綠科科技合資格股東",
+              "w": 163,
+              "x": 444,
+              "y": 126
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "p",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "11月30日獲 R28.1 同意及 R28.7 豁免",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"p\" data-ddk-bbox=\"729,78,288,75\"><rect x=\"729\" y=\"78\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"79\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"86\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"97.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"122.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">兩項先決條件均已達成</text><text x=\"740\" y=\"142\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">11月30日獲 R28.1 同意及 R28.7 豁免</text></g>",
+              "title": "兩項先決條件均已達成",
+              "w": 288,
+              "x": 729,
+              "y": 78
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "d",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "公告列12月15日或以前",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"d\" data-ddk-bbox=\"729,217,288,75\"><rect x=\"729\" y=\"217\" width=\"288\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"730\" y=\"218\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"740\" y=\"225\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"767\" y=\"236.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"740\" y=\"261.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">要約文件仍待寄發</text><text x=\"740\" y=\"281\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">公告列12月15日或以前</text></g>",
+              "title": "要約文件仍待寄發",
+              "w": 288,
+              "x": 729,
+              "y": 217
+            }
+          ],
+          "gateX": 658,
+          "height": 430,
+          "leftPanel": {
+            "h": 402,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "自願現金部分要約",
+          "outcomeBadge": "已獲同意及豁免 · 待寄發要約文件",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 402,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "監管許可及寄發",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "先決條件已達成",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "每股0.60港元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  199,
+                  155
+                ],
+                [
+                  444,
+                  155
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "每股0.60港元",
+                "w": 195,
+                "x": 225,
+                "y": 140
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 199.0 155.0 L 437.0 155.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"199.0\" cy=\"155.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"444.0,155.0 435.5,159.4 435.5,150.6\" fill=\"#0d654d\" /><rect x=\"223\" y=\"138\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"140\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"158.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">每股0.60港元</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "shares",
+              "kind": "shares",
+              "label": "最多625萬股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  444,
+                  220
+                ],
+                [
+                  199,
+                  220
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "shares_pill",
+                "kind": "tx",
+                "text": "最多625萬股",
+                "w": 195,
+                "x": 225,
+                "y": 205
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"shares\"><path d=\"M 444.0 220.0 L 206.0 220.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"444.0\" cy=\"220.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"199.0,220.0 207.5,215.6 207.5,224.4\" fill=\"#1c3d6e\" /><rect x=\"223\" y=\"203\" width=\"199\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"225\" y=\"205\" width=\"195\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"223.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">最多625萬股</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
       "events": [
         {
           "date": "2026-11-24",
@@ -37849,6 +38095,7 @@
             ]
           },
           "firm": "Red Solar Securities (International) Limited",
+          "firmZh": "華耀証券（國際）有限公司",
           "role": "FA",
           "service": "offer_advice",
           "side": "要约方联席财务顾问"
@@ -37862,16 +38109,17 @@
             ]
           },
           "firm": "Huajin Corporate Finance (International) Limited",
+          "firmZh": "華金融資（國際）有限公司",
           "role": "FA",
           "service": "offer_advice",
           "side": "要约方联席财务顾问"
         }
       ],
-      "mechanism": "退市后拟作自愿现金部分要约。最多625万股；每股0.60港元；提出要约前须获两项批准。",
+      "mechanism": "張云鶴擬向綠科科技合資格股東作現金部分要約，每股0.60港元，最多625萬股。執行人員已同意並豁免指定股數要求，部分要約一經提出即無條件，不設最低接納量；截至11月30日公告，要約文件仍待寄發。",
       "name": "绿科科技国际（历史代码）",
       "parties": {
         "受要约方": "Greentech Technology International Limited",
-        "要约方": "张云鹤（Zhang Yunhe）"
+        "要约方": "張云鶴（Zhang Yunhe）"
       },
       "processEvents": [
         {
@@ -37888,32 +38136,58 @@
           "label": "公司披露已發行股份及退市後刊發渠道",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-30",
+          "evidence": {
+            "documentId": "YS-20261130-00195-sfc-partial-waiver",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "supplement",
+          "label": "執行人員正式同意並給予豁免，先決條件均已達成",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-15",
+          "evidence": {
+            "documentId": "YS-20261130-00195-sfc-partial-waiver",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "dispatch_deadline",
+          "label": "原定寄發要約文件最後日期",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "progressDate": "2026-11-25",
+      "progressDate": "2026-11-30",
       "rules": [
         {
-          "application": "已提交申请，待同意",
-          "classificationStatus": "pending",
+          "application": "執行人員於11月30日正式同意提出該部分要約。",
+          "classificationStatus": "granted",
           "code": "TC:28.1",
           "evidence": {
-            "documentId": "YS-20261124-981e7caeaa57",
+            "documentId": "YS-20261130-00195-sfc-partial-waiver",
             "pages": [
-              2,
-              5
+              1,
+              2
             ]
           },
           "label": "部分要约须获执行人员同意"
         },
         {
-          "application": "待豁免：拟以最高股数而非指定股数提出",
-          "classificationStatus": "pending",
+          "application": "執行人員於11月30日批准以625萬股為最高股數；除非同意延期，最後截止日須為要約文件日期後第35天。",
+          "classificationStatus": "granted",
           "code": "TC:28.7",
           "evidence": {
-            "documentId": "YS-20261124-981e7caeaa57",
+            "documentId": "YS-20261130-00195-sfc-partial-waiver",
             "pages": [
-              2,
-              5
+              2
             ]
           },
           "label": "部分要约指定股数"
@@ -37930,12 +38204,24 @@
             ]
           },
           "label": "收購守則 3.8"
+        },
+        {
+          "application": "按公告須於12月15日或以前寄發，未報告實際寄發。",
+          "classificationStatus": "pending",
+          "code": "TC:8.2",
+          "evidence": {
+            "documentId": "YS-20261130-00195-sfc-partial-waiver",
+            "pages": [
+              2
+            ]
+          },
+          "label": "收購守則 8.2：要約文件寄發"
         }
       ],
       "stage": {
-        "date": "2026-11-24",
-        "eventKind": "first_announcement",
-        "label": "已公告拟提出部分要约 · 待同意及豁免",
+        "date": "2026-11-30",
+        "eventKind": "supplement",
+        "label": "已獲同意及豁免 · 待寄發要約文件",
         "status": "active"
       },
       "terms": [
@@ -147744,6 +148030,13 @@
       "id": "YS-20261130-00122-2026113002214",
       "title": "鳄鱼恤：出售中山物业（主要交易）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113002214.pdf"
+    },
+    "YS-20261130-00195-sfc-partial-waiver": {
+      "caseId": "HK-00195-20261124-zhang-yunhe-partial",
+      "date": "2026-11-30",
+      "id": "YS-20261130-00195-sfc-partial-waiver",
+      "title": "綠科科技（歷史代號）：部分要約先決條件達成",
+      "url": "https://www.sfc.hk/-/media/EN/files/CF/pdf/Transaction-annts-and-docs/2026/Greentech/Greentech_annt_30-Nov-26_EN.pdf?hash=2A43125F0DA897758C3B6267393D2E49&rev=4d63ad32b73140249099e919501be5b0"
     },
     "YS-20261130-00381-2026113002132": {
       "caseId": "HK-00381-20260626-fujian-laojiu",
