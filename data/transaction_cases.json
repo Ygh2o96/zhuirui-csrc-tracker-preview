@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "cases": [
     {
       "aliases": [
@@ -56466,6 +56466,34 @@
           "kind": "first_announcement",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence": {
+            "documentId": "YS-20261203-01122-2026120302209",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "dispatch",
+          "label": "联交所刊发减资通函",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-24",
+          "evidence": {
+            "documentId": "YS-20261203-01122-2026120302209",
+            "pages": [
+              1,
+              128,
+              129
+            ]
+          },
+          "kind": "vote",
+          "label": "独立股东大会拟表决",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
       "headlineKey": "exit_cash",
@@ -56484,6 +56512,74 @@
           "role": "Valuer",
           "service": "减资估值",
           "side": "上市公司"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261203-01122-2026120302209",
+            "pages": [
+              1,
+              45,
+              73
+            ]
+          },
+          "firm": "Rainbow Capital (HK) Limited",
+          "role": "IFA",
+          "service": "connected_ifa_opinion",
+          "side": "独立董事委员会及独立股东",
+          "signatories": [
+            "Danny Leung"
+          ],
+          "signatureEvidence": {
+            "documentId": "YS-20261203-01122-2026120302209",
+            "pages": [
+              73
+            ]
+          }
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261203-01122-2026120302209",
+            "pages": [
+              121,
+              122
+            ]
+          },
+          "firm": "Rainbow Capital (HK) Limited",
+          "role": "IFA",
+          "service": "profit_forecast_confirmation",
+          "side": "上市公司董事会",
+          "signatories": [
+            "Danny Leung"
+          ],
+          "signatureEvidence": {
+            "documentId": "YS-20261203-01122-2026120302209",
+            "pages": [
+              122
+            ]
+          }
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261203-01122-2026120302209",
+            "pages": [
+              118,
+              119,
+              120
+            ]
+          },
+          "firm": "Confucius International CPA Limited",
+          "role": "reporting_accountant",
+          "service": "profit_forecast_arithmetic",
+          "side": "上市公司",
+          "signatories": [
+            "Tsang Kwong Kin"
+          ],
+          "signatureEvidence": {
+            "documentId": "YS-20261203-01122-2026120302209",
+            "pages": [
+              120
+            ]
+          }
         }
       ],
       "mechanism": "庆铃模具向庆铃集团支付减资退出款。完成后，上市公司的持股由约 50.6% 增至 100%，庆铃模具继续纳入合并范围。",
@@ -56508,22 +56604,9 @@
           "label": "再次延后寄发通函",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
-        },
-        {
-          "date": "2026-12-04",
-          "evidence": {
-            "documentId": "YS-20261124-5f7be8bb368a",
-            "pages": [
-              2
-            ]
-          },
-          "kind": "dispatch",
-          "label": "预计通函寄发上限",
-          "state": "scheduled_at_filing",
-          "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "progressDate": "2026-11-24",
+      "progressDate": "2026-12-03",
       "rules": [
         {
           "application": "适用比率有一项超过 5%，但全部低于 25%，须予披露。",
@@ -56566,9 +56649,9 @@
         }
       ],
       "stage": {
-        "date": "2026-11-24",
-        "eventKind": "circular_delay",
-        "label": "通函寄发延后 · 待独立股东批准",
+        "date": "2026-12-03",
+        "eventKind": "dispatch",
+        "label": "通函已刊发 · 待独立股东批准",
         "status": "active"
       },
       "terms": [
@@ -132130,6 +132213,13 @@
       "id": "YS-20261202-03858-2026120202449",
       "title": "佳鑫国际资源：有关巴库塔工程合同的股东大会通告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202449.pdf"
+    },
+    "YS-20261203-01122-2026120302209": {
+      "caseId": "HK-01122-20261016-qingling-moulds",
+      "date": "2026-12-03",
+      "id": "YS-20261203-01122-2026120302209",
+      "title": "庆铃模具减资通函及股东大会通知（封面日期 12 月 4 日）",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302209.pdf"
     }
   },
   "issuerLinks": [
