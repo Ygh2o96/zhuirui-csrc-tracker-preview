@@ -15004,16 +15004,24 @@ function transactionRoleMatches(mandate, roleFilter) {
   if (roleFilter === "Legal") return ["legal", "legal_adviser", "legal_advisor", "法律顾问", "律师", "律所"].includes(rl);
   return raw === roleFilter;
 }
-const TX_INSTITUTIONAL_IB_RE = /China International Capital|\bCICC\b|中金|CITIC|CLSA|中信|Morgan Stanley|摩根士丹利|J\.?P\.?\s*Morgan|摩根大通|Goldman Sachs|高盛|\bUBS\b|瑞银|BofA|Merrill Lynch|美银|Citigroup|花旗|Hongkong and Shanghai Banking|\bHSBC\b|汇丰|Deutsche Bank|德意志|\bBNP\b|Barclays|Nomura|野村|Jefferies|Macquarie|麦格理|Shenwan Hongyuan|申万宏源|Haitong|Guotai Junan|国泰君安|海通|Huatai|华泰|GF Capital|GF Securities|广发|China Galaxy|银河|ICBC International|工银国际|CCB International|建银国际|BOCOM International|交银国际|\bBOCI\b|中银国际|CMB International|招银国际|\bABCI\b|农银国际|SPDB International|浦银国际|Cinda International|信达国际|CEB International|光银国际|Everbright|光大|\bCMS\b|China Merchants|招商|Guosen|国信|Orient Capital|东方|China Securities|中信建投|Industrial Securities|兴证|Zhongtai|中泰|Soochow|东吴|Sinolink|国金|Founder|方正|DBS Asia|星展|Standard Chartered|渣打|Daiwa|大和|Mizuho|瑞穗/i;
+// Approved by the site owner: business grouping, not a licence classification.
+const TX_FA_FIRM_LANES = new Map([["Alliance Capital Partners Limited",["cf","Alliance Capital Partners Limited"]],["Alpha Financial Group Limited",["cf","首盛资本"]],["Altus Capital Limited",["cf","浩德融资"]],["Alvarez & Marsal Corporate Finance Limited",["cf","Alvarez & Marsal Corporate Finance Limited"]],["Amasse Capital Limited",["cf","Amasse Capital Limited"]],["Anglo Chinese Corporate Finance, Limited",["cf","Anglo Chinese Corporate Finance, Limited"]],["Arta Global Markets Limited",["cf","Arta Global Markets Limited"]],["Asian Capital Limited",["cf","卓亚融资"]],["Astrum Capital Management Limited",["cf","阿仕特朗资本管理"]],["Aurelius Corporate Finance Limited",["cf","旭伦企业融资"]],["Austrax Capital Limited",["cf","Austrax Capital Limited"]],["BANCO SANTANDER S.A.",["ib","桑坦德银行"]],["BNP Paribas Securities (Asia) Limited",["ib","法国巴黎银行"]],["BOCI",["ib","中银国际"]],["BOCI Asia Limited",["ib","中银国际"]],["Ballas Capital Limited",["cf","Ballas Capital Limited"]],["BaoQiao Partners Capital Limited",["cf","BaoQiao Partners Capital Limited"]],["Beta International Securities Limited",["cf","Beta International Securities Limited"]],["CCB International Capital Limited",["ib","建银国际"]],["CEB International Capital Corporation Limited",["ib","光银国际"]],["CICC",["ib","中金"]],["CITIC Securities",["ib","中信证券／中信里昂"]],["CITIC Securities (Hong Kong) Limited",["ib","中信证券／中信里昂"]],["CLSA Limited",["ib","中信证券／中信里昂"]],["CMB International Capital Limited",["ib","招银国际"]],["CMBC International Capital Limited",["ib","民银国际"]],["CNI Securities Group Limited",["cf","CNI Securities Group Limited"]],["Carlyon Securities Limited",["cf","Carlyon Securities Limited"]],["Cheer Union Securities Limited",["cf","满好证券"]],["China Galaxy International Securities (Hong Kong) Co., Limited",["ib","中国银河国际"]],["China Industrial Securities International Capital Limited",["ib","兴证国际"]],["China International Capital Corporation Hong Kong Securities Limited",["ib","中金"]],["Cinda International Capital Limited",["ib","信达国际"]],["Citigroup Global Markets Asia Limited",["ib","花旗"]],["Constance Capital Limited",["cf","Constance Capital Limited"]],["Crédit Agricole Corporate and Investment Bank",["ib","法国东方汇理银行"]],["DBS",["ib","星展"]],["DBS Asia Capital Limited",["ib","星展"]],["DBS Bank Ltd.",["ib","星展"]],["DL Securities (HK) Limited",["cf","德林证券（香港）"]],["Dakin Capital Limited",["cf","Dakin Capital Limited"]],["DaoKou Securities Limited",["cf","DaoKou Securities Limited"]],["Deutsche Bank",["ib","德意志银行"]],["Deutsche Bank AG, Hong Kong Branch",["ib","德意志银行"]],["Diligent Capital Limited",["cf","Diligent Capital Limited"]],["First Global Corporate Finance Co., Limited",["cf","First Global Corporate Finance Co., Limited"]],["First Shanghai Securities Limited",["cf","第一上海证券"]],["Fortune (HK) Securities Limited",["cf","Fortune (HK) Securities Limited"]],["Fortune Origin Securities Limited",["cf","Fortune Origin Securities Limited"]],["Frontpage Capital Limited",["cf","Frontpage Capital Limited"]],["Get Nice Securities Limited",["cf","结好证券"]],["Goldman Sachs (Asia) L.L.C.",["ib","高盛"]],["Grand Moore Capital Limited",["cf","中毅资本"]],["Grande Capital Limited",["cf","Grande Capital Limited"]],["Gransing Securities Co., Limited",["cf","瑞城证券"]],["Guotai Junan Capital Limited",["ib","国泰君安国际"]],["Guotai Junan International",["ib","国泰君安国际"]],["Guotai Junan Securities (Hong Kong) Limited",["ib","国泰君安国际"]],["Haitong International Capital Limited",["ib","海通国际"]],["Huaan Securities (Hong Kong) Corporate Finance Limited",["cf","华安证券（香港）企业融资"]],["Huajin Corporate Finance (International) Limited",["cf","华金融资（国际）"]],["Huatai Financial Holdings (Hong Kong) Limited",["ib","华泰国际"]],["I Win Securities Limited",["cf","I Win Securities Limited"]],["ICBC International Capital Limited",["ib","工银国际"]],["Ignite Capital",["cf","Ignite Capital"]],["Ignite Capital (Asia Pacific) Limited",["cf","Ignite Capital"]],["J.P. Morgan Securities (Asia Pacific) Limited",["ib","摩根大通"]],["Jakota Securities Group Limited",["cf","Jakota Securities Group Limited"]],["Jun Hui International Finance Limited",["cf","Jun Hui International Finance Limited"]],["KGI Asia Limited",["ib","凯基"]],["Kingston Corporate Finance Limited",["cf","金利丰财务顾问"]],["Kingston Securities Limited",["cf","金利丰证券"]],["Leading Securities Company Limited",["cf","Leading Securities Company Limited"]],["Lego Corporate Finance Limited",["cf","力高企业融资"]],["Lego Securities Limited",["cf","力高证券"]],["Macquarie Capital Limited",["ib","麦格理"]],["Mango Financial Limited",["cf","Mango Financial Limited"]],["Maxa Asset Management Limited",["cf","迈时资产管理"]],["Maxa Capital Limited",["cf","迈时资本"]],["Merdeka Corporate Finance Limited",["cf","领智融资"]],["Merrill Lynch (Asia Pacific) Limited",["ib","美银证券"]],["Messis Capital Limited",["cf","大有融资"]],["Morgan Stanley & Co. International plc",["ib","摩根士丹利"]],["Morgan Stanley Asia Limited",["ib","摩根士丹利"]],["Morton Securities Limited",["cf","Morton Securities Limited"]],["Nomura",["ib","野村"]],["Nomura International (Hong Kong) Limited",["ib","野村"]],["Nuada Limited",["cf","Nuada Limited"]],["OCTAL Capital Limited",["cf","八方金融"]],["Octal Capital Limited",["cf","八方金融"]],["Odysseus Capital Asia Limited",["cf","Odysseus Capital Asia Limited"]],["Optima Capital",["cf","Optima Capital"]],["Pelican Financial Limited",["cf","Pelican Financial Limited"]],["Pinestone Securities Limited",["cf","鼎石证券"]],["Quam Capital Limited",["cf","华富建业企业融资"]],["Quam Securities Limited",["cf","华富建业证券"]],["RaffAello Capital Limited",["cf","RaffAello Capital Limited"]],["RaffAello Securities (HK) Limited",["cf","RaffAello Securities (HK) Limited"]],["Rainbow Capital (HK) Limited",["cf","浤博资本"]],["Red Solar Securities (International) Limited",["cf","华耀证券（国际）"]],["Red Sun Capital Limited",["cf","红日资本"]],["RhinoX Limited",["cf","RhinoX Limited"]],["SPDB International Capital Limited",["ib","浦银国际"]],["Shanggu Securities Limited",["cf","尚股证券"]],["Shenwan Hongyuan Capital (H.K.) Limited",["ib","申万宏源香港"]],["Skyvast Securities Limited",["cf","Skyvast Securities Limited"]],["SolarStone Capital Limited",["cf","SolarStone Capital Limited"]],["Somerley Capital Limited",["cf","新百利融资"]],["Suncorp Securities Limited",["cf","Suncorp Securities Limited"]],["TFI Capital Limited",["cf","TFI Capital Limited"]],["The Hongkong and Shanghai Banking Corporation Limited",["ib","汇丰"]],["Trinity Corporate Finance Limited",["cf","Trinity Corporate Finance Limited"]],["UBS",["ib","瑞银"]],["UBS AG Hong Kong Branch",["ib","瑞银"]],["United Overseas Bank Limited",["ib","大华银行"]],["VC Brokerage Limited",["cf","滙盈证券"]],["Vinco Financial Limited",["cf","Vinco Financial Limited"]],["Yaw Kai Financial Group Limited",["cf","Yaw Kai Financial Group Limited"]],["Yu Ming Investment Management Limited",["cf","禹铭投资"]],["Yue Xiu Capital Limited",["cf","Yue Xiu Capital Limited"]],["Zheshang International",["ib","浙商国际"]],["Zheshang International Financial Holdings Co., Limited",["ib","浙商国际"]],["uSmart Securities Limited",["cf","盈立证券"]]]);
+const TX_FA_EXCLUDED_MANDATES = new Set(["HK-00017-20261115-recapitalisation-rights-whitewash|Chow Tai Fook Enterprises Limited","HK-00576-20250819-oceanking-absorption|中信證券股份有限公司","HK-00576-20250819-oceanking-absorption|華泰聯合證券有限責任公司","HK-00863-20250627-banxa|Architect Partners, LLC","HK-00863-20250627-banxa|Evans & Evans, Inc.","HK-01029-20261028-irc-partial-rights|Axioma Capital FZE LLC","HK-01057-20260807-shibao-a-placing|中信證券股份有限公司","HK-01347-20250831-huali-micro|国泰海通证券股份有限公司","HK-02496-20260909-domestic-share-subscription-whitewash|Changjiang Financial Services Co., Limited","HK-09638-20260119-azur-ferretti-eur|UniCredit S.p.A."]);
+function txFaFirmGroup(firm) {
+  return TX_FA_FIRM_LANES.get(firm) || TX_FA_FIRM_LANES.get(txCanonicalPrimaryFirm(firm));
+}
 function txIsInstitutionalIBFirm(firm, mandate) {
-  const role = String(mandate?.role || "");
-  if (["Sponsor", "RestructuringFA", "PlacingAgent", "Underwriter"].includes(role)) return true;
-  const spId = mandate?.sponsorId || sponsorIdForName(firm) || sponsorIdForName(mandate?.firmZh || "");
-  if (spId && Array.isArray(feeSponsorFirms)) {
-    const meta = feeSponsorFirms.find(f => f.sponsorId === spId);
-    if (meta && (meta.sponsorNature === "中资" || meta.sponsorNature === "外资")) return true;
-  }
-  return TX_INSTITUTIONAL_IB_RE.test(`${firm || ""} ${mandate?.firmZh || ""}`);
+  return (txFaFirmGroup(mandate?.firm) || txFaFirmGroup(firm))?.[0] === "ib";
+}
+function txFaAdvisorMatches(firm, selected) {
+  const target = txFaFirmGroup(selected);
+  return target ? txFaFirmGroup(firm)?.[1] === target[1] : transactionAdvisorMatches(firm,selected);
+}
+function txFaInScope(row, mandate) {
+  return !TX_FA_EXCLUDED_MANDATES.has(`${row.id}|${mandate.firm}`);
+}
+function txFaMatchesLane(mandate, lane) {
+  return lane === "all" || txFaFirmGroup(mandate.firm)?.[0] === lane;
 }
 const TX_FIRM_SHORT_LABELS = {
   "China International Capital Corporation Hong Kong Securities Limited": "中金公司",
@@ -15272,8 +15280,9 @@ function transactionMatches(row, filters = state, asOf = state.transactionData?.
     (filters.transactionService && filters.transactionService !== "all");
   if (hasMandateFilter) {
     if (!mandates.some(m =>
-      transactionAdvisorMatches(m.firm, filters.transactionAdvisor) &&
+      (filters.transactionRole === "FA_IB" ? txFaAdvisorMatches(m.firm,filters.transactionAdvisor) : transactionAdvisorMatches(m.firm,filters.transactionAdvisor)) &&
       transactionRoleMatches(m, filters.transactionRole) &&
+      (filters.transactionRole !== "FA_IB" || txFaInScope(row,m)) &&
       (!filters.transactionService || filters.transactionService === "all" || m.service === filters.transactionService)
     )) return false;
   }
@@ -15801,13 +15810,14 @@ function renderTransactionSummaryStrip(all, compare, row){
   for(const r of lanePool){
    for(const m of effectiveTransactionMandates(r)){
     if(!m.firm||!transactionRoleMatches(m,roleKey))continue;
+    if(roleKey==="FA_IB"&&!txFaInScope(r,m))continue;
     if(pred&&!pred(m))continue;
     const pri=txCanonicalPrimaryFirm(m.firm);
-    const sLbl=txAdvisorShortLabel(pri,m.firmZh||"");
-    let rec=map.get(pri)||byShort.get(sLbl);
+    const sLbl=(roleKey==="FA_IB" ? txFaFirmGroup(m.firm)?.[1] : null) || txAdvisorShortLabel(pri,m.firmZh||"");
+    let rec=map.get(roleKey==="FA_IB" ? sLbl || pri : pri)||byShort.get(sLbl);
     if(!rec){
-     rec={firm:pri,firmZh:m.firmZh||"",caseIds:new Set(),mandates:[],isIB:false,roles:new Set()};
-     map.set(pri,rec);
+     rec={firm:roleKey==="FA_IB" && txFaFirmGroup(m.firm) ? m.firm : pri,firmZh:m.firmZh||"",caseIds:new Set(),mandates:[],isIB:false,roles:new Set()};
+      map.set(roleKey==="FA_IB" ? sLbl || pri : pri,rec);
      if(sLbl)byShort.set(sLbl,rec);
     }
     rec.caseIds.add(r.id);
@@ -15822,11 +15832,7 @@ function renderTransactionSummaryStrip(all, compare, row){
  };
  const faList=collectLane(
   "FA_IB",
-  txFaLaneScope==="ib"
-   ? m=>txIsInstitutionalIBFirm(txCanonicalPrimaryFirm(m.firm),m)
-   : txFaLaneScope==="cf"
-     ? m=>!txIsInstitutionalIBFirm(txCanonicalPrimaryFirm(m.firm),m)
-     : null
+  m=>txFaMatchesLane(m,txFaLaneScope)
  );
  const ifaList=collectLane("IFA",null);
  const allValuerEntries=collectLane("Valuer_All",null);
