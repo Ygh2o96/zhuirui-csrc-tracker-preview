@@ -123,6 +123,7 @@ const defaults = {
 
 const state = {
   data: null,
+  dataIsFallback: false,
   feeData: null,
   feeRosterData: null,
   dossierData: null,
@@ -4520,22 +4521,130 @@ function p0SponsorFeeBenchmark(rows,currency='HKD',institution=null) {
  return {currency:shown,scope:institution?'institution':'engagement',count:n,total:n?values.reduce((a,b)=>a+b,0):null,splitCount:samples.filter(x=>x.allocationBasis&&x.allocationBasis!=='disclosed').length,statistic,median:mid,samples,compact,text:`${compact} · n=${n}`};
 }
 let sharedSponsorPayloadPromise = null;
-const YS_HTTP_CACHE_NAME = "yingsight-http-v1";
-async function readFastSponsorCache() {
+const YS_HTTP_CACHE_NAME = "yingsight-http-v2";
+const SPONSOR_DATA_URL = "data/sponsor_leaderboard_demo.json";
+let legacyHttpCacheCleaned = false;
+
+function cleanupLegacyHttpCache() {
+  if (legacyHttpCacheCleaned || typeof caches === "undefined" || typeof caches.delete !== "function") return;
+  legacyHttpCacheCleaned = true;
+  caches.delete("yingsight-http-v1").catch(() => {});
+}
+
+function versionedDataUrl(url) {
+  const ver = typeof window !== "undefined" ? window.__YS_DATA_VERSIONS?.[url] : "";
+  if (!ver) return url;
+  return `${url}${url.includes("?") ? "&" : "?"}v=${ver}`;
+}
+
+function cacheBasePathname(url) {
+  try {
+    const base = typeof location !== "undefined" && location.href ? location.href : "https://local.invalid/";
+    return new URL(url, base).pathname;
+  } catch {
+    return String(url || "").split("?")[0];
+  }
+}
+
+async function readCachedJsonExact(url) {
   if (typeof caches === "undefined") return null;
+  cleanupLegacyHttpCache();
   try {
     const cache = await caches.open(YS_HTTP_CACHE_NAME);
-    const hit = await cache.match("data/sponsor_leaderboard_demo.json");
+    const hit = await cache.match(versionedDataUrl(url));
     if (!hit || !hit.ok) return null;
     return await hit.json();
   } catch {
     return null;
   }
 }
-function writeFastSponsorCache(responseClone) {
-  if (typeof caches === "undefined" || !responseClone) return;
-  caches.open(YS_HTTP_CACHE_NAME).then(cache => cache.put("data/sponsor_leaderboard_demo.json", responseClone)).catch(() => {});
+
+async function readCachedJsonAny(url) {
+  if (typeof caches === "undefined") return null;
+  cleanupLegacyHttpCache();
+  try {
+    const cache = await caches.open(YS_HTTP_CACHE_NAME);
+    const targetPath = cacheBasePathname(url);
+    const keys = await cache.keys();
+    for (let i = keys.length - 1; i >= 0; i--) {
+      const req = keys[i];
+      try {
+        if (new URL(req.url).pathname === targetPath) {
+          const hit = await cache.match(req);
+          if (hit && hit.ok) return await hit.json();
+        }
+      } catch {}
+    }
+  } catch {}
+  return null;
 }
+
+function writeCachedJson(url, responseClone) {
+  if (typeof caches === "undefined" || !responseClone) return;
+  cleanupLegacyHttpCache();
+  const vUrl = versionedDataUrl(url);
+  const targetPath = cacheBasePathname(url);
+  let targetHref = "";
+  try {
+    const base = typeof location !== "undefined" && location.href ? location.href : "https://local.invalid/";
+    targetHref = new URL(vUrl, base).href;
+  } catch {}
+  caches.open(YS_HTTP_CACHE_NAME).then(async (cache) => {
+    await cache.put(vUrl, responseClone);
+    const keys = await cache.keys();
+    for (const req of keys) {
+      try {
+        const ru = new URL(req.url);
+        if (ru.pathname === targetPath && (!targetHref || ru.href !== targetHref)) {
+          await cache.delete(req);
+        }
+      } catch {}
+    }
+  }).catch(() => {});
+}
+
+async function fetchJsonWithRetry(url, { bypass = false, timeoutMs = 15000, retries = 1 } = {}) {
+  const vUrl = versionedDataUrl(url);
+  let lastErr = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctrl && timeoutMs > 0
+      ? setTimeout(() => { try { ctrl.abort(); } catch {} }, timeoutMs)
+      : 0;
+    try {
+      const fetchOpts = { cache: bypass ? "reload" : "default" };
+      if (ctrl) fetchOpts.signal = ctrl.signal;
+      const response = await fetch(vUrl, fetchOpts);
+      if (!response.ok) {
+        const err = new Error(`HTTP ${response.status} (${url})`);
+        err.status = response.status;
+        if (response.status >= 500 && attempt < retries) {
+          lastErr = err;
+          if (timer) clearTimeout(timer);
+          await new Promise(resolve => setTimeout(resolve, 350));
+          continue;
+        }
+        throw err;
+      }
+      try {
+        if (typeof response.clone === "function") writeCachedJson(url, response.clone());
+      } catch {}
+      return await response.json();
+    } catch (err) {
+      lastErr = err;
+      const isHttp4xx = err && typeof err.status === "number" && err.status >= 400 && err.status < 500;
+      if (attempt < retries && !isHttp4xx) {
+        await new Promise(resolve => setTimeout(resolve, 350));
+        continue;
+      }
+      throw err;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+  throw lastErr || new Error(`Failed to load ${url}`);
+}
+
 if (typeof window !== "undefined") {
   window.__yingsightLoadSponsorPayload = function loadSharedSponsorPayload(force = false) {
     if (!force && sharedSponsorPayloadPromise) return sharedSponsorPayloadPromise;
@@ -4543,47 +4652,86 @@ if (typeof window !== "undefined") {
       sharedSponsorPayloadPromise = Promise.resolve(window.SPONSOR_LEADERBOARD_DEMO_DATA);
       return sharedSponsorPayloadPromise;
     }
-    const earlySponsor = !force && window.__ysEarlyJson?.["data/sponsor_leaderboard_demo.json"];
-    if (earlySponsor) delete window.__ysEarlyJson["data/sponsor_leaderboard_demo.json"];
-    const fetchNetwork = () => (earlySponsor || fetch("data/sponsor_leaderboard_demo.json", { cache: force ? "no-cache" : "default" }).then(response => {
-      if (!response.ok) throw new Error(`Sponsor metadata HTTP ${response.status}`);
-      try { writeFastSponsorCache(response.clone()); } catch {}
-      return response.json();
-    }));
-    if (force) {
-      sharedSponsorPayloadPromise = fetchNetwork().catch(err => {
-        sharedSponsorPayloadPromise = null;
-        throw err;
-      });
-      return sharedSponsorPayloadPromise;
-    }
-    sharedSponsorPayloadPromise = readFastSponsorCache().then(cached => {
-      const expectedSrc = state.data?.meta?.generatedAt || "";
-      if (cached && Array.isArray(cached.firms) && Array.isArray(cached.projectFacts)
-          && (!expectedSrc || cached.meta?.sourceGeneratedAt === expectedSrc)) {
-        const prevStamp = `${cached.meta?.generatedAt || ""}|${cached.meta?.sourceGeneratedAt || ""}|${cached.projectFacts.length}`;
-        const runBg = () => fetchNetwork().then(fresh => {
-          const nextStamp = `${fresh?.meta?.generatedAt || ""}|${fresh?.meta?.sourceGeneratedAt || ""}|${fresh?.projectFacts?.length || 0}`;
-          if (fresh && nextStamp !== prevStamp) {
-            sharedSponsorPayloadPromise = Promise.resolve(fresh);
-            window.dispatchEvent(new CustomEvent("yingsight:sponsor-fresh", { detail: fresh }));
-          }
-        }).catch(() => {});
-        if (typeof requestIdleCallback === "function") requestIdleCallback(runBg, { timeout: 5000 });
-        else setTimeout(runBg, 1800);
-        return cached;
-      }
-      return fetchNetwork();
-    }).catch(err => {
-      sharedSponsorPayloadPromise = null;
-      throw err;
-    });
-    sharedSponsorPayloadPromise.then(p => {
+    const syncLiveFirms = (p) => {
       if (Array.isArray(p?.firms) && liveSponsorLeaderboardFirms !== p.firms) {
         liveSponsorLeaderboardFirms = p.firms;
         sponsorLookupMemo = null;
       }
-    }).catch(() => {});
+      return p;
+    };
+    const isValidSponsorPayload = (p) => Boolean(p && Array.isArray(p.firms) && Array.isArray(p.projectFacts));
+
+    if (force) {
+      const prevPromise = sharedSponsorPayloadPromise;
+      const freshReq = fetchJsonWithRetry(SPONSOR_DATA_URL, { bypass: true, timeoutMs: 15000, retries: 1 })
+        .then(fresh => {
+          if (!isValidSponsorPayload(fresh)) throw new Error("Invalid sponsor snapshot");
+          sharedSponsorPayloadPromise = Promise.resolve(fresh);
+          return syncLiveFirms(fresh);
+        })
+        .catch(err => {
+          if (prevPromise) sharedSponsorPayloadPromise = prevPromise;
+          else sharedSponsorPayloadPromise = null;
+          throw err;
+        });
+      return freshReq;
+    }
+
+    const loadTask = (async () => {
+      if (window.__ysEarlyJson?.[SPONSOR_DATA_URL]) {
+        const earlySponsor = window.__ysEarlyJson[SPONSOR_DATA_URL];
+        delete window.__ysEarlyJson[SPONSOR_DATA_URL];
+        try {
+          const earlyVal = await earlySponsor;
+          if (isValidSponsorPayload(earlyVal)) return syncLiveFirms(earlyVal);
+        } catch {
+          // Fall through cleanly to CacheStorage / retry
+        }
+      }
+
+      const expectedSrc = state.data && !state.dataIsFallback ? (state.data.meta?.generatedAt || "") : "";
+      const hasVersionTag = Boolean(window.__YS_DATA_VERSIONS?.[SPONSOR_DATA_URL]);
+      const exactCached = await readCachedJsonExact(SPONSOR_DATA_URL);
+      if (isValidSponsorPayload(exactCached) && (!expectedSrc || exactCached.meta?.sourceGeneratedAt === expectedSrc)) {
+        if (!hasVersionTag) {
+          const prevStamp = `${exactCached.meta?.generatedAt || ""}|${exactCached.meta?.sourceGeneratedAt || ""}|${exactCached.projectFacts.length}`;
+          const runBg = () => fetchJsonWithRetry(SPONSOR_DATA_URL, { bypass: false, timeoutMs: 15000, retries: 1 }).then(fresh => {
+            const nextStamp = `${fresh?.meta?.generatedAt || ""}|${fresh?.meta?.sourceGeneratedAt || ""}|${fresh?.projectFacts?.length || 0}`;
+            if (isValidSponsorPayload(fresh) && nextStamp !== prevStamp) {
+              sharedSponsorPayloadPromise = Promise.resolve(fresh);
+              syncLiveFirms(fresh);
+              window.dispatchEvent(new CustomEvent("yingsight:sponsor-fresh", { detail: fresh }));
+            }
+          }).catch(() => {});
+          if (typeof requestIdleCallback === "function") requestIdleCallback(runBg, { timeout: 5000 });
+          else setTimeout(runBg, 1800);
+        }
+        return syncLiveFirms(exactCached);
+      }
+
+      const staleCached = await readCachedJsonAny(SPONSOR_DATA_URL);
+      if (isValidSponsorPayload(staleCached)) {
+        const prevStamp = `${staleCached.meta?.generatedAt || ""}|${staleCached.meta?.sourceGeneratedAt || ""}|${staleCached.projectFacts.length}`;
+        fetchJsonWithRetry(SPONSOR_DATA_URL, { bypass: false, timeoutMs: 15000, retries: 1 }).then(fresh => {
+          const nextStamp = `${fresh?.meta?.generatedAt || ""}|${fresh?.meta?.sourceGeneratedAt || ""}|${fresh?.projectFacts?.length || 0}`;
+          if (isValidSponsorPayload(fresh) && nextStamp !== prevStamp) {
+            sharedSponsorPayloadPromise = Promise.resolve(fresh);
+            syncLiveFirms(fresh);
+            window.dispatchEvent(new CustomEvent("yingsight:sponsor-fresh", { detail: fresh }));
+          }
+        }).catch(() => {});
+        return syncLiveFirms(staleCached);
+      }
+
+      const fresh = await fetchJsonWithRetry(SPONSOR_DATA_URL, { bypass: false, timeoutMs: 15000, retries: 1 });
+      if (!isValidSponsorPayload(fresh)) throw new Error("Invalid sponsor snapshot");
+      return syncLiveFirms(fresh);
+    })().catch(err => {
+      sharedSponsorPayloadPromise = null;
+      throw err;
+    });
+
+    sharedSponsorPayloadPromise = loadTask;
     return sharedSponsorPayloadPromise;
   };
 }
@@ -4592,7 +4740,7 @@ function loadFeeSponsorFirms() {
  if(feeSponsorFirms||feeSponsorFirmsLoad||typeof fetch!=='function'||state.view!=='fees')return;
  const loader=typeof window!=='undefined'&&typeof window.__yingsightLoadSponsorPayload==='function'
   ? window.__yingsightLoadSponsorPayload()
-  : fetch('data/sponsor_leaderboard_demo.json',{cache:forceNetworkCache?'no-cache':'default'}).then(response=>{if(!response.ok)throw new Error(`Sponsor metadata HTTP ${response.status}`);return response.json();});
+  : fetchJsonWithRetry(SPONSOR_DATA_URL,{bypass:forceNetworkCache});
  feeSponsorFirmsLoad=loader.then(payload=>{
   if(state.data?.meta?.generatedAt&&payload.meta?.sourceGeneratedAt!==state.data?.meta?.generatedAt||!Array.isArray(payload.firms))throw new Error('Sponsor metadata snapshot mismatch');
   feeSponsorFirms=payload.firms.map(f=>f.sponsorNature==='GHW参股34%'||f.sponsorId==='raw-silver-nile-global-investments-limited'?{...f,sponsorNature:'港资'}:f);
@@ -4856,11 +5004,14 @@ function renderFeeScaleCurvePanel(all, rows = null) {
   ? `点亮 ${litPts.length} / ${pts.length} 宗散点${filterSummaryTags.length ? `（${escapeHtml(filterSummaryTags.join(" · "))}）` : ""}${unplottedMatched ? ` · 另 ${unplottedMatched} 宗未纳入固定费率比较` : ""}`
   : `固定佣金散点 ${pts.length} / ${listed.length} 宗${unplottedMatched ? ` · 另 ${unplottedMatched} 宗未纳入固定费率比较` : ''}`;
 
+ const microLoadingNote = !state.microstructureData && typeof bundleLoadState !== "undefined" && bundleLoadState.microstructure === "loading"
+  ? '<div class="micro-inline-note" role="status">正在载入认购倍数、承配户数与配发微结构分析…</div>'
+  : "";
  panel.hidden = false;
  panel.open = Boolean(isOpen);
  panel.classList.toggle("is-filtered", hasActiveFilter);
  panel.innerHTML = `<summary><span>${hasInstFilter ? `2026 新股规模—费率分布 · ${escapeHtml(activeInstName)} 高亮对照` : "2026 新股规模—费率实证分布与有效佣金率对照"}</span><small class="col-num">${summaryMeta}</small></summary>
-  <div class="fee-curve-body">
+  ${microLoadingNote}<div class="fee-curve-body">
    <div class="fee-curve-chart-wrap" id="feeCurveChartWrap">
     <div class="fee-curve-legend">${legendHtml}</div>
     <svg class="fee-curve-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 港股新股发行规模与固定承销佣金率散点分布">${gridSvg}${trendSvg}${dotsSvg}</svg>
@@ -13282,14 +13433,14 @@ function renderRows() {
   }
 
   if (!rows.length) {
-    const isLoadFailure = !(state.data?.records || []).length;
-    const emptyMessage = isLoadFailure
-      ? "数据加载失败，请点击右上角「刷新」重试 / Data failed to load — use Refresh."
-      : "当前筛选无匹配发行人，可点击「清除」重置筛选 / No matching issuer — try Clear filters.";
+    const isLoadFailure = Boolean(state.dataIsFallback || !(state.data?.records || []).length);
     const visibleColumnCount = state.hkexStage === "all" ? 12 : 10;
+    const cellHtml = isLoadFailure
+      ? `<div class="view-load-error"><p>网络波动导致公开备案数据未能完整载入</p><button type="button" data-tracker-retry>重新载入公开数据</button></div>`
+      : p0EmptyState('tracker', getBaseFilteredRecords().length);
     document.getElementById("trackerRows").innerHTML = `
       <tr>
-        <td colspan="${visibleColumnCount}" class="muted empty-row">${isLoadFailure?emptyMessage:p0EmptyState('tracker',getBaseFilteredRecords().length)}</td>
+        <td colspan="${visibleColumnCount}" class="muted empty-row">${cellHtml}</td>
       </tr>
     `;
     document.getElementById("paginationBar").innerHTML = "";
@@ -14134,7 +14285,11 @@ function renderDirectory() {
   }
 
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="6" class="muted empty-row"><div class="empty-state-row"><p>未找到符合当前条件的港股项目</p><button type="button" data-reset-view="directory">清除筛选，恢复全部 ${state.data.records.length} 家</button></div></td></tr>`;
+    if (state.dataIsFallback) {
+      tbody.innerHTML = `<tr><td colspan="6" class="muted empty-row"><div class="view-load-error"><p>网络波动导致项目总录未能完整载入</p><button type="button" data-tracker-retry>重新载入公开数据</button></div></td></tr>`;
+    } else {
+      tbody.innerHTML = `<tr><td colspan="6" class="muted empty-row"><div class="empty-state-row"><p>未找到符合当前条件的港股项目</p><button type="button" data-reset-view="directory">清除筛选，恢复全部 ${state.data.records.length} 家</button></div></td></tr>`;
+    }
     const pg = document.getElementById("dirPaginationBar");
     if (pg) pg.innerHTML = "";
     return;
@@ -15233,10 +15388,28 @@ function transactionConsolidatedSources(row) {
   for (const e of (row.processEvents || [])) push(e.evidence, e.label || transactionProcessLabels[e.kind] || "进展");
   return `<div class="tx-consolidated-links">${out.join("") || '<span class="data-missing">—</span>'}</div>`;
 }
+function safeRenderCompactFlowBadge(diagramKit, row, documents) {
+  if (!diagramKit || !row || FIRST_BATCH_PENDING_DIAGRAMS.has(row.id)) return "";
+  try {
+    return diagramKit.renderCompactFlowBadge(row, documents) || "";
+  } catch (err) {
+    console.warn("Skipping compact diagram badge for", row.id, err?.message || err);
+    return "";
+  }
+}
+function safeRenderDealDiagram(diagramKit, row, options) {
+  if (!diagramKit || !row || FIRST_BATCH_PENDING_DIAGRAMS.has(row.id)) return "";
+  try {
+    return diagramKit.renderDealDiagram(row, options) || "";
+  } catch (err) {
+    console.warn("Skipping deal diagram for", row.id, err?.message || err);
+    return "";
+  }
+}
 function transactionComparisonRows(rows) {
   const diagramKit = typeof window !== "undefined" ? window.YingSightDealDiagramKit : null;
   const result = [
-    ["交易结构", r => `${escapeHtml(r.mechanism)}${diagramKit && !FIRST_BATCH_PENDING_DIAGRAMS.has(r.id) ? diagramKit.renderCompactFlowBadge(r,state.transactionData?.documents) : ""}`],
+    ["交易结构", r => `${escapeHtml(r.mechanism)}${safeRenderCompactFlowBadge(diagramKit, r, state.transactionData?.documents)}`],
     ["已确认阶段", r => `<span class="tx-stage-pill is-${escapeHtml(r.stage?.status || "active")}">${escapeHtml(r.stage?.label || "—")}</span><small>${r.stage?.date || ""}</small>`],
     ["核心条款（各案原币）", r => {
       const h = transactionHeadlineTerm(r);
@@ -15401,7 +15574,7 @@ function transactionDetail(row){
  const compBadges=Object.entries(transactionMetricLabels).filter(([k])=>Number.isFinite(row.comparables?.[k])).map(([k,l])=>`<span class="tx-hero-comp">${escapeHtml(l)} <strong class="col-num">${row.comparables[k]}%</strong></span>`).join("");
  const issuerLinkHtml=renderTransactionIssuerLinkButtons(row,false);
  const diagramKit=typeof window!=="undefined"?window.YingSightDealDiagramKit:null;
- const diagramHtml=diagramKit && !FIRST_BATCH_PENDING_DIAGRAMS.has(row.id)?diagramKit.renderDealDiagram(row,{documents:state.transactionData?.documents,sourceLink:transactionSource}):"";
+ const diagramHtml=safeRenderDealDiagram(diagramKit,row,{documents:state.transactionData?.documents,sourceLink:transactionSource});
  const tm=transactionTimingMetrics(row);
  const timingStripHtml=`<div class="tx-timing-strip"><div><span>首公 → 寄发</span><strong class="col-num">${escapeHtml(tm.disp)}</strong></div><div><span>寄发 → 表决</span><strong class="col-num">${escapeHtml(tm.vote)}</strong></div><div class="${tm.isLive?"is-live":""}"><span>${escapeHtml(tm.totalLabel)}</span><strong class="col-num">${escapeHtml(tm.totalVal)}</strong><small>${escapeHtml(tm.totalSub)}</small></div></div>`;
  const txFrom=p0FromUrlInfo();
@@ -15808,6 +15981,25 @@ function renderTransactionArchetypeAtlas(all,compare,row){
  atlas.innerHTML=`<summary><span>港股投行并购重组与再融资十四大标准架构图谱 <small style="font-weight:500;color:var(--muted);margin-left:6px">14/14A 章 · 收购守则 · 重组分拆化债 · 配售 / CB / 供股 · 14 大范式</small></span></summary><div class="transaction-section-body">${pillarTabsHtml}<div class="dir-stage-tabs" role="tablist" aria-label="${escapeHtml(activePillarObj.labelZh)}标准架构" style="width:100%;margin-bottom:10px">${tabsHtml}</div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding:8px 12px;background:var(--bg-subtle);border:1px solid var(--line);border-radius:4px;font-size:12px"><div style="min-width:0;flex:1 1 360px"><strong>${escapeHtml(current.labelZh)}</strong> <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-left:4px">${escapeHtml(current.labelEn)}</span><p style="margin:4px 0 0;color:var(--ink-2);line-height:1.45">${escapeHtml(current.summaryZh)}</p></div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${rulesHtml}${caseLinksHtml}</div></div>${kit.renderDealDiagram(current.codexTemplate)}</div>`;
 }
 function renderTransactions(){
+ if(!state.transactionData && typeof bundleLoadState!=="undefined" && bundleLoadState.transactions==="error"){
+  renderedViewSig.precedents="";
+  lastTxTableRenderSig="";
+  const countEl=document.getElementById("transactionCount");
+  if(countEl)countEl.textContent="交易与重组资料暂未加载";
+  const workspace=document.getElementById("transactionWorkspace");
+  if(workspace){workspace.hidden=false;workspace.classList.remove("has-detail");}
+  const cardsEl=document.getElementById("transactionCards");
+  if(cardsEl){
+   cardsEl.innerHTML='<div class="transaction-empty tx-error-state"><p>网络波动导致交易先例未能完整载入（其余栏目不受影响）</p><button type="button" data-tx-retry>重新载入交易案例</button></div>';
+  }
+  const detail=document.getElementById("transactionDetail");
+  if(detail){detail.hidden=true;detail.innerHTML="";detail.dataset.renderedTxId="";}
+  const basket=document.getElementById("transactionBasket");
+  if(basket){basket.hidden=true;basket.innerHTML="";}
+  const cmp=document.getElementById("transactionComparison");
+  if(cmp)cmp.hidden=true;
+  return;
+ }
  const all=state.transactionData?.cases||[],ids=transactionSelection();state.transactionCompare=ids.join(",");
  renderedViewSig.precedents=computeViewSig("precedents");
  const diagramKit=typeof window!=="undefined"?window.YingSightDealDiagramKit:null;
@@ -15842,7 +16034,7 @@ function renderTransactions(){
    const effM=effectiveTransactionMandates(r),leadM=effM.filter(m=>transactionIsLeadIB(m));
    const t=transactionHeadlineTerm(r),partyEntry=Object.entries(r.parties||{})[0],advisors=[...new Set((leadM.length?leadM:effM).map(m=>m.firmZh||m.firm).filter(Boolean))].slice(0,3).join(" · ");
    const rulePills=(r.rules||[]).slice(0,3).map(x=>'<span class="tx-rule-chip">'+escapeHtml(x.label)+'</span>').join("");
-   const flowBadge=diagramKit && !FIRST_BATCH_PENDING_DIAGRAMS.has(r.id)?diagramKit.renderCompactFlowBadge(r,state.transactionData?.documents):"";
+   const flowBadge=safeRenderCompactFlowBadge(diagramKit,r,state.transactionData?.documents);
    const ratioTerm=transactionTerm(r,"exchange_ratio");
    const extraMetric=Number.isFinite(r.comparables?.last_full_day_premium_pct)?`溢价 ${r.comparables.last_full_day_premium_pct}%`:(ratioTerm&&ratioTerm.key!==t?.key?`换股 ${transactionAmount(ratioTerm)}`:"");
    const tm=transactionTimingMetrics(r);
@@ -15935,6 +16127,21 @@ function bindTransactionControls(){
   if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(e.button==null||e.button===0)){e.preventDefault();openTransaction(a.dataset.txOpen,a);return;}
   const b=e.target.closest("button");
   if(b){
+   if(b.hasAttribute("data-tx-retry")){
+    bundleFetchPromises.transactions=null;
+    bundleLoadState.transactions="loading";
+    renderInlineLoadingForView("precedents");
+    ensureTransactionsLoaded().then(()=>{
+     if(state.view==="precedents"){
+      renderedViewSig.precedents="";
+      lastTxTableRenderSig="";
+      renderChrome();
+      renderTransactions();
+     }
+    });
+    ensureDealDiagramKit();
+    return;
+   }
    if(b.hasAttribute("data-ddk-filter-btn"))return;
    if(b.dataset.txPage){
     const nextP=Number(b.dataset.txPage);
@@ -16264,13 +16471,114 @@ function computeViewSig(view) {
 }
 
 function isDataReadyForView(view) {
-  if (view === "precedents") return Boolean(state.transactionData && (typeof window === "undefined" || window.YingSightDealDiagramKit || !document.getElementById("ddkScriptLoader")));
+  if (view === "precedents") return Boolean(state.transactionData);
   if (view === "sponsorLeaderboard" || view === "sponsorPk") return true;
-  if (view === "directory" || view === "tracker" || view === "sectors") return Boolean(state.data && state.feeData && state.feeRosterData);
-  if (view === "pausedOfferings") return Boolean(state.data && state.feeData);
-  if (view === "fees") return Boolean(state.data && state.feeData && state.feeRosterData);
-  if (view === "cornerstones" || view === "dossiers") return Boolean(state.data && state.feeData && state.feeRosterData && state.dossierData);
-  return Boolean(state.data);
+  if (view === "directory" || view === "tracker" || view === "sectors" || view === "fees") {
+    return Boolean(state.data && !state.dataIsFallback && state.feeData && state.feeRosterData);
+  }
+  if (view === "pausedOfferings") return Boolean(state.data && !state.dataIsFallback && state.feeData);
+  if (view === "cornerstones" || view === "dossiers") {
+    return Boolean(state.data && !state.dataIsFallback && state.feeData && state.feeRosterData && state.dossierData);
+  }
+  return Boolean(state.data && !state.dataIsFallback);
+}
+
+function hasErrorForView(view) {
+  if (view === "precedents") return bundleLoadState.transactions === "error";
+  if (view === "directory" || view === "tracker" || view === "sectors" || view === "fees" || view === "pausedOfferings") {
+    return bundleLoadState.tracker === "error" || bundleLoadState.feesRoster === "error";
+  }
+  if (view === "cornerstones" || view === "dossiers") {
+    return bundleLoadState.tracker === "error" || bundleLoadState.feesRoster === "error" || bundleLoadState.dossiers === "error";
+  }
+  return false;
+}
+
+function renderInlineLoadingForView(view) {
+  if (view === "precedents") {
+    const countEl = document.getElementById("transactionCount");
+    if (countEl) countEl.textContent = "正在载入交易与重组公开案例…";
+    const workspace = document.getElementById("transactionWorkspace");
+    if (workspace) { workspace.hidden = false; workspace.classList.remove("has-detail"); }
+    const cardsEl = document.getElementById("transactionCards");
+    if (cardsEl && !state.transactionData) {
+      cardsEl.innerHTML = '<div class="tx-loading-state">正在载入港股并购、重组与再融资先例…</div>';
+    }
+    return;
+  }
+  if (view === "directory" && (!state.data || state.dataIsFallback)) {
+    const tbody = document.getElementById("directoryRows");
+    if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="muted empty-row"><div class="tx-loading-state">正在载入港股申报与上市项目总录…</div></td></tr>';
+    return;
+  }
+  if (view === "tracker" && (!state.data || state.dataIsFallback)) {
+    const tbody = document.getElementById("trackerRows");
+    if (tbody) tbody.innerHTML = '<tr><td colspan="10" class="muted empty-row"><div class="tx-loading-state">正在载入证监会备案节奏公开数据…</div></td></tr>';
+    return;
+  }
+  if (view === "fees" && (!state.feeRosterData || !state.data || state.dataIsFallback)) {
+    const el = document.getElementById("feeComparison");
+    if (el) el.innerHTML = '<div class="tx-loading-state">正在载入新股与发行费用公开数据…</div>';
+    return;
+  }
+  if (view === "pausedOfferings" && (!state.feeData || !state.data || state.dataIsFallback)) {
+    const el = document.getElementById("offeringCards");
+    if (el) el.innerHTML = '<div class="tx-loading-state">正在载入发售搁置公开档案…</div>';
+    return;
+  }
+  if (view === "cornerstones" && !state.dossierData) {
+    const el = document.getElementById("cornerstoneListWrap");
+    if (el) el.innerHTML = '<div class="tx-loading-state">正在载入基石与机构投资者画像…</div>';
+    return;
+  }
+  if (view === "dossiers" && !state.dossierData) {
+    const el = document.getElementById("dossierCards");
+    if (el) el.innerHTML = '<div class="tx-loading-state">正在载入新股发行人档案…</div>';
+    return;
+  }
+  if (view === "sectors" && (!state.data || state.dataIsFallback)) {
+    const el = document.getElementById("sectorAtlasView");
+    if (el && !el.children?.length) el.innerHTML = '<div class="tx-loading-state">正在载入行业图谱与市场风格数据…</div>';
+  }
+}
+
+function refreshStaleBundleForView(view) {
+  if (!staleBundlesAfterRefresh.size) return;
+  if (view === "precedents" && staleBundlesAfterRefresh.has("transactions")) {
+    ensureTransactionsLoaded().then(val => {
+      if (val && state.view === "precedents") {
+        renderedViewSig.precedents = "";
+        lastTxTableRenderSig = "";
+        renderChrome();
+        renderTransactions();
+      }
+    }).catch(() => {});
+    return;
+  }
+  if (view === "sponsorLeaderboard" || view === "sponsorPk") {
+    if (staleBundlesAfterRefresh.has("sponsors") && typeof window !== "undefined" && typeof window.__yingsightLoadSponsorPayload === "function") {
+      staleBundlesAfterRefresh.delete("sponsors");
+      window.__yingsightLoadSponsorPayload(true).then(fresh => {
+        if (fresh) window.dispatchEvent(new CustomEvent("yingsight:sponsor-fresh", { detail: fresh }));
+      }).catch(() => {});
+    }
+    return;
+  }
+  const jobs = [];
+  if (staleBundlesAfterRefresh.has("tracker")) jobs.push(ensureTrackerLoaded());
+  if (staleBundlesAfterRefresh.has("feesRoster")) jobs.push(ensureFeesAndRosterLoaded());
+  if ((view === "cornerstones" || view === "dossiers") && staleBundlesAfterRefresh.has("dossiers")) jobs.push(ensureDossiersLoaded());
+  if (view === "sectors" && staleBundlesAfterRefresh.has("atlasProceeds")) jobs.push(ensureAtlasProceedsLoaded());
+  if (["sectors", "tracker", "fees", "dossiers"].includes(view) && staleBundlesAfterRefresh.has("microstructure")) jobs.push(ensureMicrostructureLoaded());
+  if (jobs.length) {
+    Promise.allSettled(jobs).then(() => {
+      if (state.view === view) {
+        resetAllRenderedViewSigs();
+        renderChrome();
+        renderSingleView(view, true);
+      }
+    });
+  }
 }
 
 function renderSingleView(view, force = false) {
@@ -16293,7 +16601,7 @@ function renderSingleView(view, force = false) {
 
 let activeViewNavToken = 0;
 
-function switchView(view, updateLocation=true) {
+function switchView(view, updateLocation=true, options={}) {
   const aliases={ap:"directory",pace:"tracker",sectors:"sectors",atlas:"sectors",paused:"pausedOfferings",offerings:"pausedOfferings",investors:"cornerstones",sponsors:"sponsorLeaderboard",dossier:"dossiers",transactions:"precedents"};view=aliases[view]||view;
   if(["signals","research"].includes(view))view="tracker";
   const previous=window.location.pathname+window.location.search;
@@ -16317,10 +16625,26 @@ function switchView(view, updateLocation=true) {
   const token = ++activeViewNavToken;
   if (isDataReadyForView(state.view)) {
     renderSingleView(state.view, false);
+    if (state.view === "precedents" && !window.YingSightDealDiagramKit) ensureDealDiagramKit();
+    if (state.view === "fees") {
+      if (!state.dossierData) ensureDossiersLoaded();
+      if (!state.microstructureData) ensureMicrostructureLoaded();
+    } else if (state.view === "tracker" && !state.microstructureData) {
+      ensureMicrostructureLoaded();
+    } else if (state.view === "sectors") {
+      if (!state.atlasProceedsData) ensureAtlasProceedsLoaded();
+      if (!state.microstructureData) ensureMicrostructureLoaded();
+    } else if (state.view === "dossiers" && !state.microstructureData) {
+      ensureMicrostructureLoaded();
+    }
+    refreshStaleBundleForView(state.view);
     if (state.view === "dossiers" && state.dossierSection) {
       document.getElementById(state.dossierSection)?.scrollIntoView({ block: "start" });
     }
+  } else if (options?.skipFetchOnError && hasErrorForView(state.view)) {
+    renderSingleView(state.view, true);
   } else {
+    renderInlineLoadingForView(state.view);
     ensureDataForView(state.view).then(() => {
       if (token !== activeViewNavToken || state.view !== (viewTitles[view] ? view : "directory")) return;
       renderChrome();
@@ -16587,12 +16911,35 @@ function ensureDealDiagramKit() {
   if (!document.head?.appendChild) return Promise.resolve(null);
   ddkScriptPromise = new Promise(resolve => {
     const s = document.createElement("script");
+    let settled = false;
+    const finish = (kit) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(kit);
+    };
+    const timer = setTimeout(() => {
+      if (settled) return;
+      try { s.remove(); } catch {}
+      ddkScriptPromise = null;
+      finish(null);
+    }, 15000);
     s.src = src;
     s.async = true;
-    s.onload = () => resolve(window.YingSightDealDiagramKit || null);
+    s.onload = () => {
+      const kit = window.YingSightDealDiagramKit || null;
+      if (!kit) ddkScriptPromise = null;
+      finish(kit);
+      if (kit && state.view === "precedents" && state.transactionData) {
+        renderedViewSig.precedents = "";
+        lastTxTableRenderSig = "";
+        renderTransactions();
+      }
+    };
     s.onerror = () => {
+      try { s.remove(); } catch {}
       ddkScriptPromise = null;
-      resolve(null);
+      finish(null);
     };
     document.head.appendChild(s);
   });
@@ -16608,18 +16955,57 @@ const bundleFetchPromises = {
   microstructure: null,
 };
 
-let forceNetworkCache = false;
+const bundleLoadState = {
+  tracker: "idle",
+  feesRoster: "idle",
+  dossiers: "idle",
+  transactions: "idle",
+  atlasProceeds: "idle",
+  microstructure: "idle",
+};
 
-async function readJsonUrl(url, force = false) {
-  const bypass = Boolean(force || forceNetworkCache);
-  const early = !bypass && typeof window !== "undefined" && window.__ysEarlyJson?.[url];
-  if (early) {
+const staleBundlesAfterRefresh = new Set();
+
+let forceNetworkCache = false;
+let warmupGeneration = 0;
+let refreshInFlightPromise = null;
+let refreshResetTimer = 0;
+
+async function readJsonUrl(url, options = {}) {
+  const opts = typeof options === "boolean" ? { force: options } : (options || {});
+  const bypass = Boolean(opts.force || forceNetworkCache);
+  const allowStale = Boolean(opts.allowStale) && !bypass;
+  const onRevalidated = typeof opts.onRevalidated === "function" ? opts.onRevalidated : null;
+
+  if (!bypass && typeof window !== "undefined" && window.__ysEarlyJson?.[url]) {
+    const early = window.__ysEarlyJson[url];
     delete window.__ysEarlyJson[url];
-    return early;
+    try {
+      const earlyVal = await early;
+      if (earlyVal != null) return earlyVal;
+    } catch {
+      // Early fetch failed or timed out: recover cleanly via CacheStorage / network retry
+    }
   }
-  const response = await fetch(url, { cache: bypass ? "no-cache" : "default" });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.json();
+
+  if (!bypass) {
+    const exact = await readCachedJsonExact(url);
+    if (exact != null) return exact;
+
+    if (allowStale && onRevalidated) {
+      const stale = await readCachedJsonAny(url);
+      if (stale != null) {
+        fetchJsonWithRetry(url, { bypass: false, timeoutMs: 15000, retries: 1 })
+          .then(fresh => {
+            if (fresh != null) onRevalidated(fresh);
+          })
+          .catch(() => {});
+        return stale;
+      }
+    }
+  }
+
+  return await fetchJsonWithRetry(url, { bypass, timeoutMs: 15000, retries: 1 });
 }
 
 function hydrateTrackerPayload(rawValue) {
@@ -16640,16 +17026,41 @@ function hydrateTrackerPayload(rawValue) {
   syncControls();
 }
 
+function applyFreshTrackerPayload(val) {
+  if (!val || !Array.isArray(val.records)) return false;
+  hydrateTrackerPayload(val);
+  state.dataIsFallback = false;
+  bundleLoadState.tracker = "ready";
+  staleBundlesAfterRefresh.delete("tracker");
+  if (state.feeRosterData && typeof window !== "undefined") {
+    window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
+  }
+  return true;
+}
+
 function ensureTrackerLoaded() {
-  if (state.data) return Promise.resolve(state.data);
+  if (state.data && !state.dataIsFallback && !staleBundlesAfterRefresh.has("tracker")) {
+    return Promise.resolve(state.data);
+  }
   if (bundleFetchPromises.tracker) return bundleFetchPromises.tracker;
-  const read = readJsonUrl;
+  const forceStale = staleBundlesAfterRefresh.has("tracker");
+  bundleLoadState.tracker = "loading";
+  const read = u => readJsonUrl(u, {
+    force: forceStale,
+    allowStale: !forceStale,
+    onRevalidated: (fresh) => {
+      if (applyFreshTrackerPayload(fresh)) {
+        resetAllRenderedViewSigs();
+        renderChrome();
+        if (["directory", "tracker", "sectors", "fees", "pausedOfferings", "cornerstones", "dossiers", "precedents"].includes(state.view)) {
+          renderSingleView(state.view, true);
+        }
+      }
+    },
+  });
   bundleFetchPromises.tracker = read(DATA_URL)
     .then(val => {
-      hydrateTrackerPayload(val);
-      if (state.feeRosterData && typeof window !== "undefined") {
-        window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
-      }
+      if (!applyFreshTrackerPayload(val)) throw new Error("Invalid tracker payload");
       if (state.view === "precedents" && state.transactionId) {
         renderedViewSig.precedents = "";
         renderTransactions();
@@ -16658,16 +17069,28 @@ function ensureTrackerLoaded() {
       return state.data;
     })
     .catch(() => {
-      state.data = emptyPayload(`无法读取 ${DATA_URL}，请检查本地 server。`);
-      populateFilters();
-      populateDirectoryFilters();
-      syncControls();
+      bundleFetchPromises.tracker = null;
+      if (state.data && !state.dataIsFallback) {
+        bundleLoadState.tracker = "ready";
+        return state.data;
+      }
+      bundleLoadState.tracker = "error";
+      state.dataIsFallback = true;
+      if (!state.data) {
+        state.data = emptyPayload(`无法读取 ${DATA_URL}，请检查本地 server。`);
+        populateFilters();
+        populateDirectoryFilters();
+        syncControls();
+      }
       return state.data;
     });
   return bundleFetchPromises.tracker;
 }
 if (typeof window !== "undefined") {
   window.__yingsightEnsureTrackerRecords = () => ensureTrackerLoaded().then(d => d?.records || []);
+  window.__yingsightEnsureFeesRoster = () => ensureFeesAndRosterLoaded();
+  window.__yingsightEnsureAtlasProceeds = () => ensureAtlasProceedsLoaded();
+  window.__yingsightEnsureMicrostructure = () => ensureMicrostructureLoaded();
   window.__yingsightMicrostructure = () => state.microstructureData || null;
   window.__yingsightSectorAtlasContext = () => ({
     records: state.data?.records || [],
@@ -16700,44 +17123,141 @@ if (typeof window !== "undefined") {
 }
 
 function ensureFeesAndRosterLoaded() {
-  if (state.feeData && state.feeRosterData) return Promise.resolve(true);
+  const forceStale = staleBundlesAfterRefresh.has("feesRoster");
+  if (state.feeData && state.feeRosterData && !forceStale) return Promise.resolve(true);
   if (bundleFetchPromises.feesRoster) return bundleFetchPromises.feesRoster;
-  const read = readJsonUrl;
-  bundleFetchPromises.feesRoster = Promise.allSettled([read(OFFERING_FEES_URL), read(FEE_ROSTER_URL)]).then(([fees, roster]) => {
-    state.feeData = fees.status === "fulfilled" ? fees.value : null;
-    state.feeRosterData = roster.status === "fulfilled" ? withSponsorRosterDisplay(roster.value) : null;
-    if (state.data && typeof window !== "undefined") {
+  bundleLoadState.feesRoster = "loading";
+  const needFees = forceStale || !state.feeData;
+  const needRoster = forceStale || !state.feeRosterData;
+  const readFees = () => readJsonUrl(OFFERING_FEES_URL, {
+    force: forceStale,
+    allowStale: !forceStale,
+    onRevalidated: (fresh) => {
+      if (fresh && Array.isArray(fresh.offers)) {
+        state.feeData = fresh;
+        resetAllRenderedViewSigs();
+        renderChrome();
+        if (["fees", "pausedOfferings", "dossiers"].includes(state.view)) renderSingleView(state.view, true);
+      }
+    },
+  });
+  const readRoster = () => readJsonUrl(FEE_ROSTER_URL, {
+    force: forceStale,
+    allowStale: !forceStale,
+    onRevalidated: (fresh) => {
+      if (fresh && Array.isArray(fresh.rows)) {
+        state.feeRosterData = withSponsorRosterDisplay(fresh);
+        resetAllRenderedViewSigs();
+        renderChrome();
+        if (state.data && typeof window !== "undefined") window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
+        if (["directory", "tracker", "sectors", "fees", "pausedOfferings", "cornerstones", "dossiers"].includes(state.view)) {
+          renderSingleView(state.view, true);
+        }
+      }
+    },
+  });
+  bundleFetchPromises.feesRoster = Promise.allSettled([
+    needFees ? readFees() : Promise.resolve(state.feeData),
+    needRoster ? readRoster() : Promise.resolve(state.feeRosterData),
+  ]).then(([fees, roster]) => {
+    if (fees.status === "fulfilled" && fees.value && Array.isArray(fees.value.offers)) {
+      state.feeData = fees.value;
+    }
+    if (roster.status === "fulfilled" && roster.value && Array.isArray(roster.value.rows)) {
+      state.feeRosterData = needRoster ? withSponsorRosterDisplay(roster.value) : roster.value;
+    }
+    const ok = Boolean(
+      state.feeData && state.feeRosterData &&
+      fees.status === "fulfilled" && roster.status === "fulfilled"
+    );
+    if (!ok) {
+      bundleFetchPromises.feesRoster = null;
+      bundleLoadState.feesRoster = (state.feeData && state.feeRosterData) ? "ready" : "error";
+    } else {
+      staleBundlesAfterRefresh.delete("feesRoster");
+      bundleLoadState.feesRoster = "ready";
+    }
+    if (state.data && !state.dataIsFallback && state.feeRosterData && typeof window !== "undefined") {
       window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
     }
-    return true;
+    return ok;
   });
   return bundleFetchPromises.feesRoster;
 }
 
 function ensureDossiersLoaded() {
-  if (state.dossierData) return Promise.resolve(state.dossierData);
+  const forceStale = staleBundlesAfterRefresh.has("dossiers");
+  if (state.dossierData && !forceStale) return Promise.resolve(state.dossierData);
   if (bundleFetchPromises.dossiers) return bundleFetchPromises.dossiers;
-  const read = readJsonUrl;
+  bundleLoadState.dossiers = "loading";
+  const read = u => readJsonUrl(u, {
+    force: forceStale,
+    allowStale: !forceStale,
+    onRevalidated: (fresh) => {
+      if (fresh && typeof fresh === "object") {
+        state.dossierData = fresh;
+        bundleLoadState.dossiers = "ready";
+        staleBundlesAfterRefresh.delete("dossiers");
+        renderedViewSig.cornerstones = "";
+        renderedViewSig.dossiers = "";
+        renderedViewSig.fees = "";
+        lastCsListRenderKey = "";
+        renderChrome();
+        if (["cornerstones", "dossiers", "fees"].includes(state.view)) renderSingleView(state.view, true);
+      }
+    },
+  });
   bundleFetchPromises.dossiers = read(OFFERING_DOSSIERS_URL)
     .then(val => {
+      if (!val || typeof val !== "object") throw new Error("Invalid dossiers payload");
       state.dossierData = val;
+      bundleLoadState.dossiers = "ready";
+      staleBundlesAfterRefresh.delete("dossiers");
       renderChrome();
+      if (state.view === "fees" && isOfferingFeesReady()) {
+        renderedViewSig.fees = "";
+        renderFeeComparison();
+      }
       return val;
     })
     .catch(() => {
-      state.dossierData = null;
-      return null;
+      bundleFetchPromises.dossiers = null;
+      bundleLoadState.dossiers = state.dossierData ? "ready" : "error";
+      return state.dossierData || null;
     });
   return bundleFetchPromises.dossiers;
 }
 
 function ensureTransactionsLoaded() {
-  if (state.transactionData) return Promise.resolve(state.transactionData);
+  const forceStale = staleBundlesAfterRefresh.has("transactions");
+  if (state.transactionData && !forceStale) return Promise.resolve(state.transactionData);
   if (bundleFetchPromises.transactions) return bundleFetchPromises.transactions;
-  const read = readJsonUrl;
+  bundleLoadState.transactions = "loading";
+  const read = u => readJsonUrl(u, {
+    force: forceStale,
+    allowStale: !forceStale,
+    onRevalidated: (fresh) => {
+      if (fresh && Array.isArray(fresh.cases)) {
+        state.transactionData = fresh;
+        bundleLoadState.transactions = "ready";
+        staleBundlesAfterRefresh.delete("transactions");
+        txSelectOptionsDataRef = null;
+        renderedViewSig.precedents = "";
+        renderedViewSig.directory = "";
+        lastTxSummaryRenderSig = "";
+        lastTxTableRenderSig = "";
+        if (typeof window !== "undefined") window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
+        if (state.view === "precedents") renderTransactions();
+        else if (state.view === "directory" && state.data) renderDirectory();
+      }
+    },
+  });
   bundleFetchPromises.transactions = read(TRANSACTION_CASES_URL)
     .then(val => {
+      if (!val || !Array.isArray(val.cases)) throw new Error("Invalid transactions payload");
       state.transactionData = val;
+      bundleLoadState.transactions = "ready";
+      staleBundlesAfterRefresh.delete("transactions");
       if (typeof window !== "undefined") window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
       if (state.view === "directory" && state.data) {
         renderedViewSig.directory = "";
@@ -16746,69 +17266,114 @@ function ensureTransactionsLoaded() {
       return val;
     })
     .catch(() => {
-      state.transactionData = null;
-      return null;
+      bundleFetchPromises.transactions = null;
+      bundleLoadState.transactions = state.transactionData ? "ready" : "error";
+      return state.transactionData || null;
     });
   return bundleFetchPromises.transactions;
 }
 
+function applyAtlasProceedsPayload(val) {
+  if (!val || typeof val !== "object") return false;
+  state.atlasProceedsData = val;
+  bundleLoadState.atlasProceeds = "ready";
+  staleBundlesAfterRefresh.delete("atlasProceeds");
+  if (Array.isArray(val.byIssuer)) {
+    const byCode = {};
+    for (const item of val.byIssuer) {
+      if (!item || !item.code) continue;
+      const c5 = String(item.code).replace(/\.HK$/i, "").trim().padStart(5, "0");
+      const cents = Number(item.grossHkdCents);
+      if (Number.isFinite(cents) && cents > 0 && byCode[c5] == null) {
+        byCode[c5] = cents / 100;
+      }
+    }
+    globalThis.YINGSIGHT_ATLAS_PROCEEDS_BY_CODE = byCode;
+  }
+  return true;
+}
+
 function ensureAtlasProceedsLoaded() {
-  if (state.atlasProceedsData) return Promise.resolve(state.atlasProceedsData);
+  const forceStale = staleBundlesAfterRefresh.has("atlasProceeds");
+  if (state.atlasProceedsData && !forceStale) return Promise.resolve(state.atlasProceedsData);
   if (bundleFetchPromises.atlasProceeds) return bundleFetchPromises.atlasProceeds;
-  const read = readJsonUrl;
+  bundleLoadState.atlasProceeds = "loading";
+  const read = u => readJsonUrl(u, {
+    force: forceStale,
+    allowStale: !forceStale,
+    onRevalidated: (fresh) => {
+      if (applyAtlasProceedsPayload(fresh)) {
+        renderedViewSig.sectors = "";
+        if (state.view === "sectors" && typeof globalThis.YingSightSectorAtlas?.render === "function") {
+          globalThis.YingSightSectorAtlas.render();
+        }
+      }
+    },
+  });
   bundleFetchPromises.atlasProceeds = read(ATLAS_PROCEEDS_URL)
     .then(val => {
-      state.atlasProceedsData = val;
-      if (val && Array.isArray(val.byIssuer)) {
-        const byCode = {};
-        for (const item of val.byIssuer) {
-          if (!item || !item.code) continue;
-          const c5 = String(item.code).replace(/\.HK$/i, "").trim().padStart(5, "0");
-          const cents = Number(item.grossHkdCents);
-          if (Number.isFinite(cents) && cents > 0 && byCode[c5] == null) {
-            byCode[c5] = cents / 100;
-          }
-        }
-        globalThis.YINGSIGHT_ATLAS_PROCEEDS_BY_CODE = byCode;
-      }
+      if (!applyAtlasProceedsPayload(val)) throw new Error("Invalid atlas proceeds payload");
       if (state.view === "sectors" && typeof globalThis.YingSightSectorAtlas?.render === "function") {
+        renderedViewSig.sectors = "";
         globalThis.YingSightSectorAtlas.render();
       }
       return val;
     })
     .catch(() => {
-      state.atlasProceedsData = null;
-      return null;
+      bundleFetchPromises.atlasProceeds = null;
+      bundleLoadState.atlasProceeds = state.atlasProceedsData ? "ready" : "error";
+      return state.atlasProceedsData || null;
     });
   return bundleFetchPromises.atlasProceeds;
 }
 
+function applyMicrostructurePayload(val) {
+  if (!val || typeof val !== "object") return false;
+  state.microstructureData = val;
+  bundleLoadState.microstructure = "ready";
+  staleBundlesAfterRefresh.delete("microstructure");
+  if (state.view === "sectors" && typeof globalThis.YingSightSectorAtlas?.render === "function") {
+    renderedViewSig.sectors = "";
+    globalThis.YingSightSectorAtlas.render();
+  } else if (state.view === "tracker" && state.data) {
+    renderedViewSig.tracker = "";
+    renderRows();
+  } else if (state.view === "fees" && isOfferingFeesReady()) {
+    renderedViewSig.fees = "";
+    renderFeeComparison();
+  } else if (state.view === "dossiers" && isCornerstonesReady()) {
+    renderedViewSig.dossiers = "";
+    renderDossiers();
+  }
+  return true;
+}
+
 function ensureMicrostructureLoaded() {
-  if (state.microstructureData) return Promise.resolve(state.microstructureData);
+  const forceStale = staleBundlesAfterRefresh.has("microstructure");
+  if (state.microstructureData && !forceStale) return Promise.resolve(state.microstructureData);
   if (bundleFetchPromises.microstructure) return bundleFetchPromises.microstructure;
   if (typeof fetch !== "function") return Promise.resolve(null);
-  const read = readJsonUrl;
+  bundleLoadState.microstructure = "loading";
+  const read = u => readJsonUrl(u, {
+    force: forceStale,
+    allowStale: !forceStale,
+    onRevalidated: (fresh) => {
+      applyMicrostructurePayload(fresh);
+    },
+  });
   bundleFetchPromises.microstructure = read(IPO_MICROSTRUCTURE_URL)
     .then(val => {
-      state.microstructureData = val;
-      if (state.view === "sectors" && typeof globalThis.YingSightSectorAtlas?.render === "function") {
-        renderedViewSig.sectors = "";
-        globalThis.YingSightSectorAtlas.render();
-      } else if (state.view === "tracker" && state.data) {
-        renderedViewSig.tracker = "";
-        renderRows();
-      } else if (state.view === "fees" && isOfferingFeesReady()) {
-        renderedViewSig.fees = "";
-        renderFeeComparison();
-      } else if (state.view === "dossiers" && isCornerstonesReady()) {
-        renderedViewSig.dossiers = "";
-        renderDossiers();
-      }
+      if (!applyMicrostructurePayload(val)) throw new Error("Invalid microstructure payload");
       return val;
     })
     .catch(() => {
-      state.microstructureData = null;
-      return null;
+      bundleFetchPromises.microstructure = null;
+      bundleLoadState.microstructure = state.microstructureData ? "ready" : "error";
+      if (state.view === "fees" && isOfferingFeesReady()) {
+        renderedViewSig.fees = "";
+        renderFeeComparison();
+      }
+      return state.microstructureData || null;
     });
   return bundleFetchPromises.microstructure;
 }
@@ -16824,21 +17389,28 @@ function ensureAllCoreDataLoaded() {
 
 async function ensureDataForView(view) {
   if (view === "precedents") {
-    await Promise.all([ensureTransactionsLoaded(), ensureDealDiagramKit()]);
+    await ensureTransactionsLoaded();
+    ensureDealDiagramKit();
     return;
   }
   if (view === "sponsorLeaderboard" || view === "sponsorPk") {
     if (typeof window !== "undefined" && typeof window.__yingsightLoadSponsorPayload === "function") {
-      await window.__yingsightLoadSponsorPayload().catch(() => null);
+      await window.__yingsightLoadSponsorPayload(forceNetworkCache).catch(() => null);
     }
     return;
   }
   if (view === "sectors") {
-    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureAtlasProceedsLoaded(), ensureMicrostructureLoaded()]);
+    if (state.sectorMetric === "mandate") {
+      await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureAtlasProceedsLoaded(), ensureMicrostructureLoaded()]);
+    } else {
+      await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureAtlasProceedsLoaded()]);
+      ensureMicrostructureLoaded();
+    }
     return;
   }
   if (view === "tracker") {
-    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureMicrostructureLoaded()]);
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded()]);
+    ensureMicrostructureLoaded();
     return;
   }
   if (view === "directory") {
@@ -16850,11 +17422,14 @@ async function ensureDataForView(view) {
     return;
   }
   if (view === "fees") {
-    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded(), ensureMicrostructureLoaded()]);
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded()]);
+    ensureDossiersLoaded();
+    ensureMicrostructureLoaded();
     return;
   }
   if (view === "dossiers") {
-    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded(), ensureMicrostructureLoaded()]);
+    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded()]);
+    ensureMicrostructureLoaded();
     return;
   }
   if (view === "cornerstones") {
@@ -16864,31 +17439,268 @@ async function ensureDataForView(view) {
   await ensureAllCoreDataLoaded();
 }
 
+function prewarmViewBundles(rawView) {
+  const aliases = { ap: "directory", pace: "tracker", sectors: "sectors", atlas: "sectors", paused: "pausedOfferings", offerings: "pausedOfferings", investors: "cornerstones", sponsors: "sponsorLeaderboard", dossier: "dossiers", transactions: "precedents" };
+  const view = aliases[rawView] || rawView;
+  if (view === "precedents") {
+    if (!state.transactionData) ensureTransactionsLoaded();
+    return;
+  }
+  if (view === "sponsorLeaderboard" || view === "sponsorPk") {
+    if (typeof window !== "undefined") {
+      if (typeof window.__yingsightPrewarmSponsors === "function") window.__yingsightPrewarmSponsors();
+      else if (typeof window.__yingsightLoadSponsorPayload === "function") window.__yingsightLoadSponsorPayload().catch(() => {});
+    }
+    return;
+  }
+  if (view === "sectors") {
+    if (!state.data || state.dataIsFallback) ensureTrackerLoaded();
+    if (!state.feeData || !state.feeRosterData) ensureFeesAndRosterLoaded();
+    if (!state.atlasProceedsData) ensureAtlasProceedsLoaded();
+    return;
+  }
+  if (view === "cornerstones" || view === "dossiers") {
+    if (!state.data || state.dataIsFallback) ensureTrackerLoaded();
+    if (!state.feeData || !state.feeRosterData) ensureFeesAndRosterLoaded();
+    if (!state.dossierData) ensureDossiersLoaded();
+    return;
+  }
+  if (["directory", "tracker", "fees", "pausedOfferings"].includes(view)) {
+    if (!state.data || state.dataIsFallback) ensureTrackerLoaded();
+    if (!state.feeData || !state.feeRosterData) ensureFeesAndRosterLoaded();
+  }
+}
+
 function scheduleIdleDataWarmup(initialView) {
   if (typeof window === "undefined") return;
-  const runIdle = typeof window.requestIdleCallback === "function"
-    ? fn => window.requestIdleCallback(fn, { timeout: 1200 })
-    : fn => window.setTimeout(fn, 240);
-  runIdle(() => {
-    if (!state.transactionData) ensureTransactionsLoaded();
-    if (!state.feeData || !state.feeRosterData) ensureFeesAndRosterLoaded();
-    if (!state.data) ensureTrackerLoaded();
-    if (!state.dossierData) ensureDossiersLoaded();
-    if (!state.atlasProceedsData) ensureAtlasProceedsLoaded();
-    if (!state.microstructureData) ensureMicrostructureLoaded();
-    if (initialView !== "precedents") {
-      runIdle(() => {
-        ensureDealDiagramKit();
-      });
+  const isAutomatedVm = !window.requestAnimationFrame || String(window.location?.hostname || "").endsWith(".invalid");
+  if (isAutomatedVm) return;
+  const conn = typeof navigator !== "undefined" ? navigator.connection : null;
+  if (conn?.saveData || ["slow-2g", "2g"].includes(conn?.effectiveType)) return;
+  const gen = ++warmupGeneration;
+  const lowMem = Boolean(typeof navigator !== "undefined" && navigator.deviceMemory && navigator.deviceMemory <= 2);
+
+  const runQueue = async () => {
+    if (gen !== warmupGeneration) return;
+    const steps = [
+      () => (!state.data || state.dataIsFallback) ? ensureTrackerLoaded() : null,
+      () => (!state.feeData || !state.feeRosterData) ? ensureFeesAndRosterLoaded() : null,
+      () => !state.transactionData ? ensureTransactionsLoaded() : null,
+      () => !state.dossierData ? ensureDossiersLoaded() : null,
+      () => !state.atlasProceedsData ? ensureAtlasProceedsLoaded() : null,
+      ...(lowMem ? [] : [() => !state.microstructureData ? ensureMicrostructureLoaded() : null]),
+      () => (initialView !== "precedents" && !window.YingSightDealDiagramKit) ? ensureDealDiagramKit() : null,
+    ];
+    for (const step of steps) {
+      if (gen !== warmupGeneration) return;
+      try {
+        const task = step();
+        if (task && typeof task.then === "function") {
+          await task.catch(() => null);
+          if (gen !== warmupGeneration) return;
+          await new Promise(resolve => window.setTimeout(resolve, 120));
+        }
+      } catch {}
     }
+  };
+
+  window.setTimeout(() => {
+    if (gen !== warmupGeneration) return;
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => { runQueue(); }, { timeout: 3500 });
+    } else {
+      runQueue();
+    }
+  }, 1500);
+}
+
+function retryTrackerLoad() {
+  bundleFetchPromises.tracker = null;
+  bundleFetchPromises.feesRoster = null;
+  bundleLoadState.tracker = "loading";
+  const view = viewTitles[state.view] ? state.view : "directory";
+  renderInlineLoadingForView(view);
+  ensureDataForView(view).then(() => {
+    renderChrome();
+    renderSingleView(state.view, true);
   });
 }
 
+function refreshCurrentSnapshot() {
+  if (refreshInFlightPromise) return refreshInFlightPromise;
+  const btn = document.getElementById("refreshButton");
+  if (refreshResetTimer) {
+    clearTimeout(refreshResetTimer);
+    refreshResetTimer = 0;
+  }
+  if (btn) {
+    btn.disabled = true;
+    btn.setAttribute("aria-busy", "true");
+    btn.classList.remove("is-refreshed", "is-error");
+    btn.classList.add("is-refreshing");
+    btn.textContent = "校验中…";
+  }
+  warmupGeneration += 1;
+
+  const activeView = viewTitles[state.view] ? state.view : "directory";
+  const run = (async () => {
+    try {
+      if (activeView === "precedents") {
+        const freshTx = await readJsonUrl(TRANSACTION_CASES_URL, { force: true });
+        if (!freshTx || !Array.isArray(freshTx.cases)) throw new Error("Invalid transactions snapshot");
+        state.transactionData = freshTx;
+        bundleLoadState.transactions = "ready";
+        bundleFetchPromises.transactions = Promise.resolve(freshTx);
+        staleBundlesAfterRefresh.delete("transactions");
+        txSelectOptionsDataRef = null;
+        for (const k of ["tracker", "feesRoster", "dossiers", "atlasProceeds", "microstructure"]) {
+          bundleFetchPromises[k] = null;
+          staleBundlesAfterRefresh.add(k);
+        }
+        sharedSponsorPayloadPromise = null;
+        staleBundlesAfterRefresh.add("sponsors");
+        if (typeof window !== "undefined") window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
+      } else if (activeView === "sponsorLeaderboard" || activeView === "sponsorPk") {
+        if (typeof window === "undefined" || typeof window.__yingsightLoadSponsorPayload !== "function") {
+          throw new Error("Sponsor loader unavailable");
+        }
+        const freshSponsor = await window.__yingsightLoadSponsorPayload(true);
+        if (!freshSponsor || !Array.isArray(freshSponsor.firms)) throw new Error("Invalid sponsor snapshot");
+        staleBundlesAfterRefresh.delete("sponsors");
+        for (const k of ["tracker", "feesRoster", "dossiers", "transactions", "atlasProceeds", "microstructure"]) {
+          bundleFetchPromises[k] = null;
+          staleBundlesAfterRefresh.add(k);
+        }
+        window.dispatchEvent(new CustomEvent("yingsight:sponsor-fresh", { detail: freshSponsor }));
+      } else {
+        const wantDossiers = activeView === "cornerstones" || activeView === "dossiers";
+        const wantAtlas = activeView === "sectors";
+        const wantMicro = activeView === "sectors" && state.sectorMetric === "mandate";
+        const fetches = [
+          readJsonUrl(DATA_URL, { force: true }),
+          readJsonUrl(OFFERING_FEES_URL, { force: true }),
+          readJsonUrl(FEE_ROSTER_URL, { force: true }),
+        ];
+        if (wantDossiers) fetches.push(readJsonUrl(OFFERING_DOSSIERS_URL, { force: true }));
+        if (wantAtlas) fetches.push(readJsonUrl(ATLAS_PROCEEDS_URL, { force: true }));
+        if (wantMicro) fetches.push(readJsonUrl(IPO_MICROSTRUCTURE_URL, { force: true }));
+
+        const results = await Promise.all(fetches);
+        const [freshTracker, freshFees, freshRoster] = results;
+        let idx = 3;
+        const freshDossiers = wantDossiers ? results[idx++] : null;
+        const freshAtlas = wantAtlas ? results[idx++] : null;
+        const freshMicro = wantMicro ? results[idx++] : null;
+
+        if (!freshTracker || !Array.isArray(freshTracker.records)) throw new Error("Invalid tracker snapshot");
+        if (!freshFees || !Array.isArray(freshFees.offers)) throw new Error("Invalid fees snapshot");
+        if (!freshRoster || !Array.isArray(freshRoster.rows)) throw new Error("Invalid roster snapshot");
+
+        hydrateTrackerPayload(freshTracker);
+        state.dataIsFallback = false;
+        bundleLoadState.tracker = "ready";
+        bundleFetchPromises.tracker = Promise.resolve(state.data);
+        staleBundlesAfterRefresh.delete("tracker");
+
+        state.feeData = freshFees;
+        state.feeRosterData = withSponsorRosterDisplay(freshRoster);
+        bundleLoadState.feesRoster = "ready";
+        bundleFetchPromises.feesRoster = Promise.resolve(true);
+        staleBundlesAfterRefresh.delete("feesRoster");
+
+        if (wantDossiers && freshDossiers && typeof freshDossiers === "object") {
+          state.dossierData = freshDossiers;
+          bundleLoadState.dossiers = "ready";
+          bundleFetchPromises.dossiers = Promise.resolve(freshDossiers);
+          staleBundlesAfterRefresh.delete("dossiers");
+        } else {
+          bundleFetchPromises.dossiers = null;
+          staleBundlesAfterRefresh.add("dossiers");
+        }
+        if (wantAtlas && freshAtlas && typeof freshAtlas === "object") {
+          applyAtlasProceedsPayload(freshAtlas);
+          bundleFetchPromises.atlasProceeds = Promise.resolve(freshAtlas);
+        } else {
+          bundleFetchPromises.atlasProceeds = null;
+          staleBundlesAfterRefresh.add("atlasProceeds");
+        }
+        if (wantMicro && freshMicro && typeof freshMicro === "object") {
+          state.microstructureData = freshMicro;
+          bundleLoadState.microstructure = "ready";
+          bundleFetchPromises.microstructure = Promise.resolve(freshMicro);
+          staleBundlesAfterRefresh.delete("microstructure");
+        } else {
+          bundleFetchPromises.microstructure = null;
+          staleBundlesAfterRefresh.add("microstructure");
+        }
+        bundleFetchPromises.transactions = null;
+        staleBundlesAfterRefresh.add("transactions");
+        sharedSponsorPayloadPromise = null;
+        staleBundlesAfterRefresh.add("sponsors");
+        if (!feeSponsorFirms) feeSponsorFirmsLoad = null;
+
+        if (typeof window !== "undefined") {
+          window.dispatchEvent?.(new CustomEvent("yingsight:fees-ready"));
+        }
+      }
+
+      resetAllRenderedViewSigs();
+      renderChrome();
+      if (!["sponsorLeaderboard", "sponsorPk"].includes(activeView)) {
+        renderSingleView(activeView, true);
+      }
+
+      if (btn) {
+        btn.classList.remove("is-refreshing", "is-error");
+        btn.classList.add("is-refreshed");
+        btn.textContent = "已更新";
+        refreshResetTimer = setTimeout(() => {
+          btn.classList.remove("is-refreshed");
+          btn.textContent = "刷新";
+          refreshResetTimer = 0;
+        }, 1600);
+      }
+      return true;
+    } catch (err) {
+      console.warn("Snapshot refresh failed (existing data preserved):", err?.message || err);
+      if (btn) {
+        btn.classList.remove("is-refreshing", "is-refreshed");
+        btn.classList.add("is-error");
+        btn.textContent = "校验超时";
+        refreshResetTimer = setTimeout(() => {
+          btn.classList.remove("is-error");
+          btn.textContent = "刷新";
+          refreshResetTimer = 0;
+        }, 2200);
+      }
+      return false;
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.removeAttribute("aria-busy");
+        btn.classList.remove("is-refreshing");
+      }
+      refreshInFlightPromise = null;
+    }
+  })();
+
+  refreshInFlightPromise = run;
+  return run;
+}
+
 async function loadData(forceReload = false) {
+  const isAutomatedVm = typeof window === "undefined" || !window.requestAnimationFrame || String(window.location?.hostname || "").endsWith(".invalid");
+  if (forceReload === true && !isAutomatedVm && ((state.data && !state.dataIsFallback) || state.transactionData || state.feeRosterData || sharedSponsorPayloadPromise)) {
+    return refreshCurrentSnapshot();
+  }
   setLoading(true);
+  const failSafeTimer = typeof setTimeout === "function"
+    ? setTimeout(() => setLoading(false), 18000)
+    : 0;
   forceNetworkCache = Boolean(forceReload);
   if (forceReload) {
     state.data = null;
+    state.dataIsFallback = false;
     state.feeData = null;
     state.feeRosterData = null;
     state.dossierData = null;
@@ -16901,27 +17713,28 @@ async function loadData(forceReload = false) {
     bundleFetchPromises.transactions = null;
     bundleFetchPromises.atlasProceeds = null;
     bundleFetchPromises.microstructure = null;
+    for (const k of Object.keys(bundleLoadState)) bundleLoadState[k] = "idle";
+    staleBundlesAfterRefresh.clear();
     sharedSponsorPayloadPromise = null;
     resetAllRenderedViewSigs();
   }
-  const isAutomatedVm = typeof window === "undefined" || !window.requestAnimationFrame || String(window.location?.hostname || "").endsWith(".invalid");
   try {
     if (isAutomatedVm) {
       await ensureAllCoreDataLoaded();
       switchView(state.view, false);
       if (state.peek) openDetail(state.peek, false);
-      setLoading(false);
       return;
     }
     const targetView = viewTitles[state.view] ? state.view : "directory";
     await ensureDataForView(targetView);
-    if (state.peek && !state.data) await ensureTrackerLoaded();
-    switchView(targetView, false);
+    if (state.peek && (!state.data || state.dataIsFallback)) await ensureTrackerLoaded();
+    switchView(targetView, false, { skipFetchOnError: true });
     if (state.peek) openDetail(state.peek, false);
-    window.requestAnimationFrame(() => setLoading(false));
     scheduleIdleDataWarmup(targetView);
   } finally {
+    if (failSafeTimer) clearTimeout(failSafeTimer);
     forceNetworkCache = false;
+    setLoading(false);
   }
 }
 
@@ -17188,7 +18001,7 @@ document.getElementById("clearFilters").addEventListener("click", () => {
   p0Reset('tracker');
 });
 
-document.getElementById("refreshButton").addEventListener("click", loadData);
+document.getElementById("refreshButton").addEventListener("click", () => refreshCurrentSnapshot());
 
 document.getElementById("offeringSearch").addEventListener("input", event => {
   state.offeringQuery = event.target.value;
@@ -17501,6 +18314,10 @@ function initP0() {
       else if (el.dataset.filterView === "directory") { if (el.dataset.clearFilter === "dirIndustry") populateDirectoryFilters(); renderDirectory(); }
       else { if (el.dataset.clearFilter === "industry") populateFilters(); syncControls(); renderRows(); }
       syncUrl();
+    }
+    if (el.hasAttribute("data-tracker-retry")) {
+      retryTrackerLoad();
+      return;
     }
     if (el.hasAttribute("data-return-context")) p0Return();
   });
@@ -22205,9 +23022,7 @@ loadData();
 
 initP0();p0BindInteractions();
 
-// Zero-jank two-stage sponsor pre-warming:
-// 1) Instant pre-warm on hover/touch/focus of any sponsor tab or link (~200ms head start before click).
-// 2) Quiet idle-time background fetch -> off-thread CacheStorage + JSON parse -> idle DOM pre-render.
+// Zero-jank delegated nav pre-warming + throttled sponsor warm:
 if (typeof window !== "undefined" && typeof document !== "undefined") {
   let sponsorWarmQueued = false;
   const triggerFastSponsorWarm = () => {
@@ -22216,17 +23031,29 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     if (typeof window.__yingsightPrewarmSponsors === "function") window.__yingsightPrewarmSponsors();
     else if (typeof window.__yingsightLoadSponsorPayload === "function") window.__yingsightLoadSponsorPayload().catch(() => {});
   };
-  document.addEventListener("pointerover", (e) => {
-    if (e.target.closest?.('.nav-item[data-view="sponsorLeaderboard"], .nav-item[data-view="sponsorPk"], [data-global-firm]')) {
+  const handleNavPrewarmTarget = (target) => {
+    const nav = target?.closest?.(".nav-item[data-view]");
+    if (nav?.dataset?.view) {
+      if (["sponsorLeaderboard", "sponsorPk"].includes(nav.dataset.view)) {
+        triggerFastSponsorWarm();
+      } else {
+        prewarmViewBundles(nav.dataset.view);
+      }
+      return;
+    }
+    if (target?.closest?.("[data-global-firm]")) {
       triggerFastSponsorWarm();
     }
+  };
+  document.addEventListener("pointerover", (e) => {
+    handleNavPrewarmTarget(e.target);
   }, { passive: true });
   document.addEventListener("focusin", (e) => {
-    if (e.target.closest?.('.nav-item[data-view="sponsorLeaderboard"], .nav-item[data-view="sponsorPk"], [data-global-firm]')) {
-      triggerFastSponsorWarm();
-    }
+    handleNavPrewarmTarget(e.target);
   }, { passive: true });
-  if (!navigator.connection?.saveData && !["sponsorLeaderboard", "sponsorPk"].includes(state.view)) {
+  const navConn = typeof navigator !== "undefined" ? navigator.connection : null;
+  const lowMemSponsor = Boolean(typeof navigator !== "undefined" && navigator.deviceMemory && navigator.deviceMemory <= 2);
+  if (!navConn?.saveData && !["slow-2g", "2g"].includes(navConn?.effectiveType) && !lowMemSponsor && !["sponsorLeaderboard", "sponsorPk"].includes(state.view)) {
     const runIdleWarm = () => {
       if (sponsorWarmQueued || typeof window.__yingsightLoadSponsorPayload !== "function") return;
       window.__yingsightLoadSponsorPayload().then(() => {
@@ -22243,7 +23070,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     setTimeout(() => {
       if (typeof requestIdleCallback === "function") requestIdleCallback(runIdleWarm, { timeout: 7000 });
       else runIdleWarm();
-    }, 2200);
+    }, 4500);
   }
 }
 
@@ -22580,17 +23407,38 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
   function ensureFallbackLoaded() {
     if (fallbackCache.loading) return;
     if (typeof fetch !== "function") return;
-    const needTracker = !fallbackCache.loaded;
-    const needAtlas = !fallbackCache.atlasProceeds;
-    if (!needTracker && !needAtlas) return;
+    const ctx = getContext();
+    const needTracker = !ctx.records.length && !fallbackCache.loaded;
+    const needFees = !ctx.feeRows.length && !fallbackCache.loaded;
+    const needAtlas = !ctx.atlasProceeds && !fallbackCache.atlasProceeds;
+    if (!needTracker && !needFees && !needAtlas) return;
+
+    const hasSharedLoaders = typeof globalThis.__yingsightEnsureTrackerRecords === "function"
+      && typeof globalThis.__yingsightEnsureFeesRoster === "function"
+      && typeof globalThis.__yingsightEnsureAtlasProceeds === "function";
+
     fallbackCache.loading = true;
+    if (hasSharedLoaders) {
+      Promise.allSettled([
+        needTracker ? globalThis.__yingsightEnsureTrackerRecords() : Promise.resolve(null),
+        needFees ? globalThis.__yingsightEnsureFeesRoster() : Promise.resolve(null),
+        needAtlas ? globalThis.__yingsightEnsureAtlasProceeds() : Promise.resolve(null),
+      ]).then(() => {
+        fallbackCache.loading = false;
+        const latest = getContext();
+        if (latest.records.length) fallbackCache.loaded = true;
+        render();
+      });
+      return;
+    }
+
     Promise.all([
       needTracker ? fetch("data/csrc_tracker_public.json", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
-      needTracker ? fetch("data/fee_roster.json", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
+      needFees ? fetch("data/fee_roster.json", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
       needAtlas ? fetch("data/atlas_proceeds.json", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
     ]).then(([trackerJson, feeJson, atlasJson]) => {
       fallbackCache.loading = false;
-      if (needTracker) fallbackCache.loaded = true;
+      if (needTracker && Array.isArray(trackerJson?.records) && trackerJson.records.length) fallbackCache.loaded = true;
       if (Array.isArray(trackerJson?.records)) fallbackCache.records = trackerJson.records;
       if (Array.isArray(feeJson?.rows)) {
         fallbackCache.feeRows = [...feeJson.rows, ...(Array.isArray(feeJson.paused) ? feeJson.paused : [])];
@@ -25121,6 +25969,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     ui.metric = next;
     if (!ui.periodKey) ui.frameIdx = -1;
     pushToExternalState();
+    if (next === "mandate" && !getContext().microstructure && typeof globalThis.__yingsightEnsureMicrostructure === "function") {
+      globalThis.__yingsightEnsureMicrostructure();
+    }
     render();
   }
 

@@ -54,27 +54,72 @@
       }
     </script>
     <script>
+      window.__YS_DATA_VERSIONS = {"data/atlas_proceeds.json":"1a6fc3ed2d6f","data/csrc_tracker_public.json":"8c67dadfcde0","data/fee_roster.json":"b23c5371c6fc","data/ipo_microstructure.json":"0ac5c13f8a6c","data/offering_dossiers.json":"62215d41e159","data/offering_fees.json":"8dc0b86d1afa","data/sponsor_leaderboard_demo.json":"bb791fab4c81","data/transaction_cases.json":"fbf6bf6c7719"};
       (() => {
         if (typeof fetch !== "function" || location.protocol === "file:" || String(location.hostname || "").endsWith(".invalid")) return;
-        const v = new URLSearchParams(location.search).get("view") || "directory";
+        const params = new URLSearchParams(location.search);
+        const v = params.get("view") || "directory";
+        const sectorMetric = params.get("sectorMetric") || "";
         const urls = v === "transactions" || v === "precedents"
           ? ["data/transaction_cases.json"]
           : ["sponsors", "sponsorLeaderboard", "sponsorPk"].includes(v)
-            ? ["data/sponsor_leaderboard_demo.json", "data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json"]
-            : ["fees", "dossier", "dossiers"].includes(v)
-              ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/offering_dossiers.json", "data/ipo_microstructure.json"]
-              : ["cornerstones", "investors"].includes(v)
-                ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/offering_dossiers.json"]
-                : v === "sectors" || v === "sectorAtlas"
+            ? ["data/sponsor_leaderboard_demo.json"]
+            : v === "sectors" || v === "sectorAtlas"
+              ? (sectorMetric === "mandate"
                   ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/atlas_proceeds.json", "data/ipo_microstructure.json"]
-                  : v === "pace" || v === "tracker"
-                    ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/ipo_microstructure.json"]
-                    : ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json"];
+                  : ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/atlas_proceeds.json"])
+              : ["cornerstones", "investors", "dossier", "dossiers"].includes(v)
+                ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/offering_dossiers.json"]
+                : ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json"];
+        const versions = window.__YS_DATA_VERSIONS || {};
+        const CACHE_NAME = "yingsight-http-v2";
         const early = {};
+        const versionedUrl = (u) => {
+          const ver = versions[u];
+          return ver ? `${u}?v=${ver}` : u;
+        };
+        const readExactCache = async (vu) => {
+          if (typeof caches === "undefined") return null;
+          try {
+            const c = await caches.open(CACHE_NAME);
+            const hit = await c.match(vu);
+            if (hit && hit.ok) return await hit.json();
+          } catch (_) {}
+          return null;
+        };
+        const writeCache = (u, vu, resClone) => {
+          if (typeof caches === "undefined" || !resClone) return;
+          caches.open(CACHE_NAME).then(async (c) => {
+            await c.put(vu, resClone);
+            const keys = await c.keys();
+            const base = new URL(u, location.href).pathname;
+            const targetHref = new URL(vu, location.href).href;
+            for (const req of keys) {
+              try {
+                const ru = new URL(req.url);
+                if (ru.pathname === base && ru.href !== targetHref) await c.delete(req);
+              } catch (_) {}
+            }
+          }).catch(() => {});
+        };
         for (const u of urls) {
-          const p = fetch(u, { cache: "default" }).then(r => {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.json();
+          const vu = versionedUrl(u);
+          const p = (async () => {
+            const cached = await readExactCache(vu);
+            if (cached != null) return cached;
+            const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 15000) : 0;
+            try {
+              const r = await fetch(vu, { cache: "default", signal: ctrl ? ctrl.signal : undefined });
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              try { writeCache(u, vu, r.clone()); } catch (_) {}
+              return await r.json();
+            } finally {
+              if (timer) clearTimeout(timer);
+            }
+          })().catch((err) => {
+            delete early[u];
+            throw err;
           });
           p.catch(() => {});
           early[u] = p;
@@ -84,7 +129,7 @@
     </script>
     <link rel="stylesheet" href="sponsor_leaderboard_demo.css?v=3fffd36adb7ccc25" />
     <link rel="stylesheet" href="deal_diagram_kit.css?v=10031bd76b969c05" />
-    <link rel="stylesheet" href="styles.css?v=958d9b889e3cff8f" />
+    <link rel="stylesheet" href="styles.css?v=a7e6753cebc7e265" />
   </head>
   <body>
     <a class="skip-link" href="#workspaceMain">跳至主内容</a>
@@ -960,8 +1005,8 @@
     </dialog>
 
     <template id="ddkScriptLoader"><script src="deal_diagram_kit.js?v=e79a3f55a479b48a"></script></template>
-    <script src="app.js?v=4efc879e68bdb731"></script>
-    <script src="sponsor_leaderboard_demo.js?v=cde2240787303dcc"></script>
+    <script src="app.js?v=f996fead1558151b"></script>
+    <script defer src="sponsor_leaderboard_demo.js?v=bf7b9a6064ea1226"></script>
     <script async src="https://events.vercount.one/js"></script>
   </body>
 </html>

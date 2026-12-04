@@ -4235,8 +4235,10 @@ async function fetchRawSponsorPayload() {
   return payload;
 }
 
-async function loadData() {
-  const payload = await fetchRawSponsorPayload();
+async function loadData(prefetchedPayload = null) {
+  const payload = prefetchedPayload && Array.isArray(prefetchedPayload.firms)
+    ? prefetchedPayload
+    : await fetchRawSponsorPayload();
   validatePayload(payload);
   const normalizedFirms = payload.firms.map((firm) => {
     const normalizedNature = normalizeSponsorNatureValue(firm.sponsorNature, firm);
@@ -4287,9 +4289,12 @@ async function init() {
       else setTimeout(finishIdleRender, 60);
     }
   } catch (error) {
+    initStarted = false;
+    initPromise = null;
     console.error(error);
     els.demoNote.textContent = `载入失败：${error.message}`;
     els.leaderboardRows.innerHTML = `<tr><td colspan="12" class="empty-state">数据载入失败，请检查本地 JSON。</td></tr>`;
+    return false;
   }
 }
 
@@ -4299,13 +4304,36 @@ let initStarted = false;let initPromise;
 function ensureInit() {
   if (initStarted) return initPromise;
   initStarted = true;
-  initPromise=init();return initPromise;
+  initPromise = init().then((res) => {
+    if (res === false) {
+      initStarted = false;
+      initPromise = null;
+    }
+    return res;
+  }).catch((err) => {
+    initStarted = false;
+    initPromise = null;
+    throw err;
+  });
+  return initPromise;
 }
 
 if (typeof window !== "undefined") {
   window.__yingsightPrewarmSponsors = () => ensureInit().catch(() => {});
-  window.addEventListener("yingsight:sponsor-fresh", () => {
-    loadData().then(() => {
+  window.addEventListener("yingsight:sponsor-fresh", (event) => {
+    const incoming = event?.detail && Array.isArray(event.detail.firms) ? event.detail : null;
+    const onSponsorView = Boolean(viewRoot?.classList?.contains("is-visible") || pkRoot?.classList?.contains("is-visible"));
+    if (!initStarted && !state.data) {
+      if (onSponsorView) ensureInit().catch(() => {});
+      return;
+    }
+    loadData(incoming).then(() => {
+      const meta = state.data?.meta || {};
+      if (els.coverageText) els.coverageText.textContent = "保荐人龙虎榜 · 港股保荐机构执业与牌照容量";
+      if (els.firmCount) els.firmCount.textContent = compactNumber(meta.firmCount || state.data.firms.length, 0);
+      if (els.generatedAt) els.generatedAt.textContent = `更新 ${String(meta.sourceGeneratedAt||meta.generatedAt||"").slice(0,10)}`;
+      populateOptions();
+      syncControls();
       if (viewRoot?.classList?.contains("is-visible")) render(true);
       if (pkRoot?.classList?.contains("is-visible")) renderPk(true);
     }).catch(() => {});
