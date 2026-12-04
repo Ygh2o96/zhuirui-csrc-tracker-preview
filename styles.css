@@ -20070,7 +20070,7 @@ button.ipo-inv-chip:hover {
 
 .pace-wait-row {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr) auto;
+  grid-template-columns: 122px minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   width: calc(100% + 10px);
@@ -20142,6 +20142,10 @@ button.ipo-inv-chip:hover {
 
 .pace-wait-row.is-other .pace-wait-bar-recv {
   background: #476582;
+}
+
+.pace-wait-row.is-wait .pace-wait-bar-a1 {
+  background: #cbd5e1;
 }
 
 .pace-wait-val {

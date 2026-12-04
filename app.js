@@ -12188,11 +12188,14 @@ function recordMatchesTrackerExclusion(record, exKey) {
   return recordMatchesRegimeFilter(record, exKey);
 }
 
-function getBaseFilteredRecords(options) {
+function getBaseFilteredRecords(options = {}) {
   const rawQuery = state.query;
   const hasQuery = Boolean(String(rawQuery || "").trim());
-  const from = asDateValue(state.dateFrom);
-  const to = asDateValue(state.dateTo);
+  const ignoreDates = Boolean(options && options.ignoreDates);
+  const ignoreStatus = Boolean(options && options.ignoreStatus);
+  const stageScope = options && options.forceStage ? options.forceStage : state.hkexStage;
+  const from = ignoreDates ? null : asDateValue(state.dateFrom);
+  const to = ignoreDates ? null : asDateValue(state.dateTo);
   const activeExcludes = options && options.ignoreExcludes
     ? []
     : (typeof parseTrackerExcludes === "function" ? parseTrackerExcludes() : []);
@@ -12211,8 +12214,8 @@ function getBaseFilteredRecords(options) {
         : recordRegimeMeta(record).isConfidential;
       if (!matchConf) return false;
     }
-    if (state.status !== "all" && publicStatusKey(record.status) !== publicStatusKey(state.status)) return false;
-    if (state.hkexStage !== "all" && hkexListingStage(record) !== state.hkexStage) return false;
+    if (!ignoreStatus && state.status !== "all" && publicStatusKey(record.status) !== publicStatusKey(state.status)) return false;
+    if (stageScope !== "all" && hkexListingStage(record) !== stageScope) return false;
     if (state.structure !== "all" && !(typeof recordMatchesRegimeFilter === "function" ? recordMatchesRegimeFilter(record, state.structure) : issuerTypeKey(record) === state.structure)) return false;
     if (activeExcludes.length && activeExcludes.some((exKey) => recordMatchesTrackerExclusion(record, exKey))) return false;
     if (state.industry !== "all" && !recordMatchesIndustryFilter(record, state.industry)) return false;
@@ -12224,7 +12227,7 @@ function getBaseFilteredRecords(options) {
     if (hasQuery && !(typeof recordMatchesSearchQuery === "function" ? recordMatchesSearchQuery(record, rawQuery) : getRecordText(record).includes(normalizeSearchText(rawQuery)))) return false;
 
     if (capMin !== null || capMax !== null) {
-      const listedCapMode = state.hkexStage === "listed";
+      const listedCapMode = stageScope === "listed";
       const capValue = listedCapMode
         ? (record.listingMarketCapSampleEligible === true ? record.listingMarketCapHkdBn : null)
         : (record.aShareMarketCapRankEligible === true ? record.aShareMarketCapAtA1RmbBn : null);
@@ -12234,13 +12237,15 @@ function getBaseFilteredRecords(options) {
       if (capMax !== null && capValue > capMax) return false;
     }
 
-    const rawDate = state.dateField === "csrcReceivedDate"
-      ? (record.csrcReceivedDate || record.csrcFirstReceivedDate || record.csrcCurrentReceivedDate)
-      : state.dateField === "hkexListingDate" ? listingOrCompletionDate(record) : record[state.dateField];
-    const recordDate = asDateValue(rawDate);
-    if ((from || to) && !recordDate) return false;
-    if (from && recordDate < from) return false;
-    if (to && recordDate > to) return false;
+    if (from || to) {
+      const rawDate = state.dateField === "csrcReceivedDate"
+        ? (record.csrcReceivedDate || record.csrcFirstReceivedDate || record.csrcCurrentReceivedDate)
+        : state.dateField === "hkexListingDate" ? listingOrCompletionDate(record) : record[state.dateField];
+      const recordDate = asDateValue(rawDate);
+      if (!recordDate) return false;
+      if (from && recordDate < from) return false;
+      if (to && recordDate > to) return false;
+    }
     return true;
   });
 }
@@ -12633,7 +12638,9 @@ function renderPaceConsultStrip(ctx) {
     cRecvMed,
     oA1Med,
     oRecvMed,
+    wA1Med,
     consultActive,
+    waitActive,
     activeStatus,
     isApplyingStage,
     basisText,
@@ -12669,21 +12676,27 @@ function renderPaceConsultStrip(ctx) {
     Number(cA1Med) || 0,
     Number(oA1Med) || 0,
     Number(cRecvMed) || 0,
-    Number(oRecvMed) || 0
+    Number(oRecvMed) || 0,
+    Number(wA1Med) || 0
   );
   const wPct = (v) => (v != null && Number.isFinite(v) && v > 0 ? Math.min(100, (v / maxDay) * 100) : 0);
 
-  const renderWaitRow = ({ cls, filterStatus, isActive, label, count, a1Med, recvMed }) => {
+  const renderWaitRow = ({ cls, filterStatus, isActive, label, count, a1Med, recvMed, unreceived = false }) => {
     const a1W = wPct(a1Med);
-    const recvW = Math.min(a1W, wPct(recvMed));
-    const tip = `${label}（${count} 宗 · ${basisText}）：自 A1 起中位已等 ${a1Med != null ? formatDayValue(a1Med) + " 天" : "—"}，其中接收后中位已等 ${recvMed != null ? formatDayValue(recvMed) + " 天" : "—"}`;
+    const recvW = unreceived ? 0 : Math.min(a1W, wPct(recvMed));
+    const tip = unreceived
+      ? `${label}（${count} 宗 · ${basisText}）：自首次 A1 起中位已候 ${a1Med != null ? formatDayValue(a1Med) + " 天" : "—"}，尚未获证监会接收`
+      : `${label}（${count} 宗 · ${basisText}）：自首次 A1 起中位已等 ${a1Med != null ? formatDayValue(a1Med) + " 天" : "—"}，其中首次接收后中位已等 ${recvMed != null ? formatDayValue(recvMed) + " 天" : "—"}`;
+    const valHtml = unreceived
+      ? `A1后 <strong>${a1Med != null ? formatDayValue(a1Med) + "d" : "—"}</strong><em> · 待接收</em>`
+      : `A1后 <strong>${a1Med != null ? formatDayValue(a1Med) + "d" : "—"}</strong><em> · 接收后 ${recvMed != null ? formatDayValue(recvMed) + "d" : "—"}</em>`;
     return `<button type="button" class="pace-wait-row ${cls}${isActive ? " is-active" : ""}" data-pace-filter-status="${filterStatus}" title="${escapeHtml(tip)}">
       <span class="pace-wait-lbl">${escapeHtml(label)} <em class="col-num">(${count}宗)</em></span>
       <span class="pace-wait-track" aria-hidden="true">
         ${a1W > 0 ? `<i class="pace-wait-bar-a1" style="width:${a1W.toFixed(1)}%"></i>` : ""}
         ${recvW > 0 ? `<i class="pace-wait-bar-recv" style="width:${recvW.toFixed(1)}%"></i>` : ""}
       </span>
-      <span class="pace-wait-val col-num">A1后 <strong>${a1Med != null ? formatDayValue(a1Med) + "d" : "—"}</strong><em> · 接收后 ${recvMed != null ? formatDayValue(recvMed) + "d" : "—"}</em></span>
+      <span class="pace-wait-val col-num">${valHtml}</span>
     </button>`;
   };
 
@@ -12699,7 +12712,7 @@ function renderPaceConsultStrip(ctx) {
     <div class="pace-pane pace-consult-right">
       <div class="pace-pane-head">
         <span class="pace-pane-title">征询分流中位等待</span>
-        <span class="pace-pane-sub">${escapeHtml(basisText)} · 浅色自 A1 / 深色自接收</span>
+        <span class="pace-pane-sub">${escapeHtml(basisText)} · 浅色自首轮A1 / 深色自首次接收</span>
       </div>
       <div class="pace-wait-bars">
         ${renderWaitRow({
@@ -12715,11 +12728,21 @@ function renderPaceConsultStrip(ctx) {
           cls: "is-other",
           filterStatus: "all",
           isActive: false,
-          label: "常规在审",
+          label: "常规已接收",
           count: otherPendingRecs.length,
           a1Med: oA1Med,
           recvMed: oRecvMed,
         })}
+        ${waitN0 > 0 ? renderWaitRow({
+          cls: "is-wait",
+          filterStatus: "waiting_received",
+          isActive: waitActive,
+          label: "待接收",
+          count: waitN0,
+          a1Med: wA1Med,
+          recvMed: null,
+          unreceived: true,
+        }) : ""}
       </div>
     </div>
   </div>`;
@@ -12971,23 +12994,21 @@ function renderMetrics() {
   let consultSplitFoldHtml = "";
   let hkexConfFoldHtml = "";
   if (state.data?.records?.length) {
-    const allRecs = state.data.records.filter(
-      (r) =>
-        (!activeExcludes.length || !activeExcludes.some((k) => recordMatchesTrackerExclusion(r, k))) &&
-        (state.structure === "all" || recordMatchesRegimeFilter(r, state.structure))
-    );
-    const applyingRecs = allRecs.filter((r) => hkexListingStage(r) === "applying");
+    const allRecs = getBaseFilteredRecords({ ignoreStatus: true, ignoreDates: true, forceStage: "all" });
+    const applyingRecs = getBaseFilteredRecords({ ignoreStatus: true, forceStage: "applying" });
     const consultRecs = applyingRecs.filter((r) => r.status === "regulator_opinion");
-    const otherPendingRecs = applyingRecs.filter((r) => ["waiting_received", "csrc_received", "supplement_requested"].includes(r.status));
-    const waitRecvDays = (list) => list.map((r) => p0Elapsed(r.csrcCurrentReceivedDate || r.csrcFirstReceivedDate || r.csrcReceivedDate, state.dayCountMode)).filter((x) => typeof x === "number" && x >= 0);
-    const waitA1Days = (list) => list.map((r) => p0Elapsed(r.currentA1Date || r.a1Date, state.dayCountMode)).filter((x) => typeof x === "number" && x >= 0);
+    const otherPendingRecs = applyingRecs.filter((r) => ["csrc_received", "supplement_requested"].includes(r.status));
+    const waitRecvPendingRecs = applyingRecs.filter((r) => r.status === "waiting_received");
+    const waitRecvDays = (list) => list.map((r) => p0Elapsed(r.csrcFirstReceivedDate || r.csrcReceivedDate || r.csrcCurrentReceivedDate, state.dayCountMode)).filter((x) => typeof x === "number" && x >= 0);
+    const waitA1Days = (list) => list.map((r) => p0Elapsed(r.a1Date || r.currentA1Date, state.dayCountMode)).filter((x) => typeof x === "number" && x >= 0);
     const cRecvMed = p0Quantile(waitRecvDays(consultRecs), 0.5);
     const cA1Med = p0Quantile(waitA1Days(consultRecs), 0.5);
     const oRecvMed = p0Quantile(waitRecvDays(otherPendingRecs), 0.5);
     const oA1Med = p0Quantile(waitA1Days(otherPendingRecs), 0.5);
+    const wA1Med = p0Quantile(waitA1Days(waitRecvPendingRecs), 0.5);
     const suppN = applyingRecs.filter((r) => r.status === "supplement_requested").length;
     const recvN = applyingRecs.filter((r) => r.status === "csrc_received").length;
-    const waitN0 = applyingRecs.filter((r) => r.status === "waiting_received").length;
+    const waitN0 = waitRecvPendingRecs.length;
 
     const paceAsOf = state.data.meta.generatedAt.slice(0, 10);
     const paceYear = paceAsOf.slice(0, 4);
@@ -13038,6 +13059,7 @@ function renderMetrics() {
     const activeStatus = publicStatusKey(state.status);
     const isApplyingStage = state.hkexStage === "applying";
     const consultActive = isApplyingStage && activeStatus === "regulator_opinion";
+    const waitActive = isApplyingStage && activeStatus === "waiting_received";
 
     const quarterPaneHtml = renderPaceQuarterlySvgCharts(qStats, paceYear, state.cohortMetric);
     quarterChainFoldHtml = `<details class="pace-fold-block" data-pace-fold="quarterChain"${paceFoldState.quarterChain ? " open" : ""}>
@@ -13058,12 +13080,14 @@ function renderMetrics() {
       cRecvMed,
       oA1Med,
       oRecvMed,
+      wA1Med,
       consultActive,
+      waitActive,
       activeStatus,
       isApplyingStage,
       basisText,
     });
-    const consultMeta = `征询意见 ${consultRecs.length} 宗 (${cA1Med != null ? formatDayValue(cA1Med) + "d" : "—"}) · 常规在审 ${otherPendingRecs.length} 宗 (${oA1Med != null ? formatDayValue(oA1Med) + "d" : "—"})`;
+    const consultMeta = `征询意见 ${consultRecs.length} 宗 (${cA1Med != null ? formatDayValue(cA1Med) + "d" : "—"}) · 常规已接收 ${otherPendingRecs.length} 宗 (${oA1Med != null ? formatDayValue(oA1Med) + "d" : "—"})${waitN0 ? ` · 待接收 ${waitN0} 宗 (${wA1Med != null ? formatDayValue(wA1Med) + "d" : "—"})` : ""}`;
     consultSplitFoldHtml = `<details class="pace-fold-block" data-pace-fold="consultSplit"${paceFoldState.consultSplit ? " open" : ""}>
       <summary class="pace-fold-summary">
         <span class="pace-fold-title"><i class="pace-fold-chev" aria-hidden="true">▸</i>在审项目状态分布与征询分流耗时</span>
