@@ -20056,6 +20056,17 @@
             ]
           },
           {
+            "additionalInternationalAllocations": [
+              {
+                "amountHkd": "62682564.00",
+                "basis": "separate_international_placing",
+                "displayName": "Aurora SF（上海经石掉期安排）",
+                "legalName": "EasternGate Investments VCC — Aurora SF",
+                "relationToCornerstone": "disclosed_name",
+                "shares": 712950,
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0707/2026070702043.pdf#page=7"
+              }
+            ],
             "amountHkd": "117531456.00",
             "id": "offering:07687:2026-06-29:cornerstone:2",
             "label": "Aurora SF (Arrangement)",
@@ -20079,12 +20090,12 @@
               },
               {
                 "name": "Oversea-Chinese Banking Corporation Limited",
-                "role": "掉期中介",
+                "role": "新加坡掉期对手方；认购 Aurora SF 参与份额并为本笔认购提供资金",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062900135.pdf#page=260"
               },
               {
                 "name": "OCBC Bank Limited",
-                "role": "掉期中介",
+                "role": "境内掉期对手方；发行上海经石投资的结构性存款",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062900135.pdf#page=260"
               },
               {
@@ -20574,6 +20585,18 @@
         ],
         "issuer": "易控智駕科技股份有限公司",
         "issuerId": "eacon group co., ltd",
+        "issuerInternationalPlacements": [
+          {
+            "amountHkd": "62682564.00",
+            "basis": "separate_international_placing_issuer_only",
+            "disclosureCategory": "existing_shareholder_associate",
+            "displayName": "上海经石（徐工产业资本）",
+            "id": "placing:07687:2026-06-29:gtinv-shanghai-jingshi",
+            "legalName": "Guotai Junan Investments (Hong Kong) Limited",
+            "shares": 712950,
+            "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0707/2026070702043.pdf#page=8"
+          }
+        ],
         "listingDate": "2026-07-08",
         "lockupDateSourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0707/2026070702043.pdf#page=22",
         "lockupEndDate": "2027-01-08",
