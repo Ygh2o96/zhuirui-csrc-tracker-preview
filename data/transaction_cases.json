@@ -143149,6 +143149,566 @@
           "value": 33300000
         }
       ]
+    },
+    {
+      "aliases": [
+        "極視角",
+        "极视角",
+        "Extreme Vision",
+        "外貿信託",
+        "外贸信托",
+        "FOTIC",
+        "中信證券",
+        "理財贖回",
+        "14.22"
+      ],
+      "category": "disclosable_disposal",
+      "code": "06636",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "trust1",
+              "name": "外貿信託 · 首項",
+              "role": "target"
+            },
+            {
+              "id": "issuer1",
+              "name": "極視角",
+              "role": "listed"
+            },
+            {
+              "id": "trust2",
+              "name": "外貿信託 · 第二項",
+              "role": "target"
+            },
+            {
+              "id": "issuer2",
+              "name": "極視角",
+              "role": "listed"
+            }
+          ],
+          "outcomeBadge": "兩筆均已全數贖回 · 款項已收",
+          "title": "兩筆已全數贖回"
+        },
+        "annotations": [],
+        "archetype": "disposal",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "trust1",
+              "name": "外貿信託 · 首項",
+              "role": "target"
+            },
+            {
+              "id": "issuer1",
+              "name": "極視角",
+              "role": "listed"
+            },
+            {
+              "id": "trust2",
+              "name": "外貿信託 · 第二項",
+              "role": "target"
+            },
+            {
+              "id": "issuer2",
+              "name": "極視角",
+              "role": "listed"
+            }
+          ],
+          "title": "兩項固定收益信託產品"
+        },
+        "caseArchetypeLabel": "兩筆信託產品贖回",
+        "caseModalityShortLabel": "現金已收",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261129-06636-2026112900007",
+            "label": "11 月 26 日已收",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "documentId": "YS-20261203-06636-2026120302439",
+            "label": "12 月 3 日已收及合併披露",
+            "pages": [
+              1,
+              2,
+              3,
+              5
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "外貿信託 · 首項",
+            "headline": "收回 RMB8,267萬",
+            "id": "cash1",
+            "kind": "cash",
+            "proposedOrTerminated": false,
+            "toLabel": "極視角"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "外貿信託 · 第二項",
+            "headline": "收回 RMB2,051.9萬",
+            "id": "cash2",
+            "kind": "cash",
+            "proposedOrTerminated": false,
+            "toLabel": "極視角"
+          }
+        ],
+        "modality": "cash",
+        "stageDate": "2026-12-03",
+        "stageLabel": "兩筆均已全數贖回 · 款項已收",
+        "status": "closed",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 88,
+              "id": "trust1",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "固定收益集合資金信託",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"trust1\" data-ddk-bbox=\"36,87,166,88\"><rect x=\"36\" y=\"87\" width=\"166\" height=\"88\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"88\" width=\"3.5\" height=\"86\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"47\" y=\"95\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"74\" y=\"106.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"47\" y=\"131.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">外貿信託 · 首項</text><text x=\"47\" y=\"164\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">固定收益集合資金信託</text></g>",
+              "title": "外貿信託 · 首項",
+              "w": 166,
+              "x": 36,
+              "y": 87
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 88,
+              "id": "issuer1",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "11 月 26 日已收",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"issuer1\" data-ddk-bbox=\"444,87,158,88\"><rect x=\"444\" y=\"87\" width=\"158\" height=\"88\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"447.5\" y=\"90.5\" width=\"151\" height=\"81\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"455\" y=\"95\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"482\" y=\"106.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"455\" y=\"131.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">極視角</text><text x=\"455\" y=\"164\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">11 月 26 日已收</text></g>",
+              "title": "極視角",
+              "w": 158,
+              "x": 444,
+              "y": 87
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 88,
+              "id": "trust2",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "固定收益集合資金信託",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"trust2\" data-ddk-bbox=\"36,229,166,88\"><rect x=\"36\" y=\"229\" width=\"166\" height=\"88\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"37\" y=\"230\" width=\"3.5\" height=\"86\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"47\" y=\"237\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"74\" y=\"248.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"47\" y=\"273.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">外貿信託 · 第二項</text><text x=\"47\" y=\"306\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">固定收益集合資金信託</text></g>",
+              "title": "外貿信託 · 第二項",
+              "w": 166,
+              "x": 36,
+              "y": 229
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 88,
+              "id": "issuer2",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "12 月 3 日已收",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"issuer2\" data-ddk-bbox=\"444,229,158,88\"><rect x=\"444\" y=\"229\" width=\"158\" height=\"88\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"447.5\" y=\"232.5\" width=\"151\" height=\"81\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"455\" y=\"237\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"482\" y=\"248.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"455\" y=\"273.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">極視角</text><text x=\"455\" y=\"306\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">12 月 3 日已收</text></g>",
+              "title": "極視角",
+              "w": 158,
+              "x": 444,
+              "y": 229
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 73,
+              "id": "total",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "本金 RMB1億；收益約 RMB318.9萬",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"total\" data-ddk-bbox=\"720,90,301,73\"><rect x=\"720\" y=\"90\" width=\"301\" height=\"73\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"721\" y=\"91\" width=\"3.5\" height=\"71\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"731\" y=\"98\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"758\" y=\"109.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"731\" y=\"134.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">兩筆已收 RMB1.03189億</text><text x=\"731\" y=\"152\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">本金 RMB1億；收益約 RMB318.9萬</text></g>",
+              "title": "兩筆已收 RMB1.03189億",
+              "w": 301,
+              "x": 720,
+              "y": 90
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 73,
+              "id": "roles",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "產品投資顧問兼銷售機構",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"roles\" data-ddk-bbox=\"720,201,301,73\"><rect x=\"720\" y=\"201\" width=\"301\" height=\"73\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"721\" y=\"202\" width=\"3.5\" height=\"71\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"731\" y=\"209\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"758\" y=\"220.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"731\" y=\"245.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">中信證券</text><text x=\"731\" y=\"263\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">產品投資顧問兼銷售機構</text></g>",
+              "title": "中信證券",
+              "w": 301,
+              "x": 720,
+              "y": 201
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 73,
+              "id": "rule",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "第二筆單獨低於 5%",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"rule\" data-ddk-bbox=\"720,312,301,73\"><rect x=\"720\" y=\"312\" width=\"301\" height=\"73\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"721\" y=\"313\" width=\"3.5\" height=\"71\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"731\" y=\"320\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"758\" y=\"331.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"731\" y=\"356.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">第 14.22 條合併披露</text><text x=\"731\" y=\"374\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">第二筆單獨低於 5%</text></g>",
+              "title": "第 14.22 條合併披露",
+              "w": 301,
+              "x": 720,
+              "y": 312
+            }
+          ],
+          "gateX": 658,
+          "height": 470,
+          "leftPanel": {
+            "h": 442,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "兩筆贖回現金已收",
+          "outcomeBadge": "兩筆均已全數贖回 · 款項已收",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 442,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "合計與公告口徑",
+          "status": "closed",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "兩筆完成",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash1",
+              "kind": "cash",
+              "label": "收回 RMB8,267萬",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  202,
+                  130
+                ],
+                [
+                  444,
+                  130
+                ]
+              ],
+              "pillRect": {
+                "h": 28,
+                "id": "cash1_pill",
+                "kind": "tx",
+                "text": "收回 RMB8,267萬",
+                "w": 193,
+                "x": 227,
+                "y": 116
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash1\"><path d=\"M 202.0 130.0 L 437.0 130.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"202.0\" cy=\"130.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"444.0,130.0 435.5,134.4 435.5,125.6\" fill=\"#0d654d\" /><rect x=\"225\" y=\"114\" width=\"197\" height=\"32\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"227\" y=\"116\" width=\"193\" height=\"28\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"133.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">收回 RMB8,267萬</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash2",
+              "kind": "cash",
+              "label": "收回 RMB2,051.9萬",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  202,
+                  272
+                ],
+                [
+                  444,
+                  272
+                ]
+              ],
+              "pillRect": {
+                "h": 28,
+                "id": "cash2_pill",
+                "kind": "tx",
+                "text": "收回 RMB2,051.9萬",
+                "w": 193,
+                "x": 227,
+                "y": 258
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash2\"><path d=\"M 202.0 272.0 L 437.0 272.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"202.0\" cy=\"272.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"444.0,272.0 435.5,276.4 435.5,267.6\" fill=\"#0d654d\" /><rect x=\"225\" y=\"256\" width=\"197\" height=\"32\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"227\" y=\"258\" width=\"193\" height=\"28\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323.5\" y=\"275.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">收回 RMB2,051.9萬</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-11-26",
+          "detail": "已收到約人民幣 8,267 萬元。",
+          "evidence": {
+            "documentId": "YS-20261129-06636-2026112900007",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_redemption_completion",
+          "label": "首項產品全數贖回",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-29",
+          "detail": "公告落款 11 月 27 日；港交所於 11 月 29 日 18:06 刊發。",
+          "evidence": {
+            "documentId": "YS-20261129-06636-2026112900007",
+            "pages": [
+              1,
+              6
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "港交所刊發首筆公告",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "detail": "已收到約人民幣 2,051.9 萬元，兩筆均已完成。",
+          "evidence": {
+            "documentId": "YS-20261203-06636-2026120302439",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "kind": "completion",
+          "label": "第二項產品全數贖回",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "detail": "第二筆單獨低於 5%，按同一受託人和 12 個月期間合併披露。",
+          "evidence": {
+            "documentId": "YS-20261203-06636-2026120302439",
+            "pages": [
+              1,
+              5
+            ]
+          },
+          "kind": "aggregation_disclosure",
+          "label": "港交所刊發兩筆合併公告",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "aggregate_redemption_cash",
+      "id": "HK-06636-20261129-fotic-aggregated-trust-redemptions",
+      "intervals": {},
+      "lifecycle": {
+        "end": "2026-12-03",
+        "endKind": "completion",
+        "naturalDays": 4,
+        "start": "2026-11-29"
+      },
+      "mandates": [],
+      "mechanism": "極視角分別於 11 月 26 日和 12 月 3 日全數贖回兩項外貿信託固定收益產品，合計收回約人民幣 1.03189 億元，包括本金 1 億元及未經審核收益約 318.9 萬元。第二筆單獨低於 5%，兩筆依第 14.22 條合併構成須予披露交易。",
+      "name": "極視角：全數贖回兩項外貿信託產品",
+      "parties": {
+        "上市公司": "山東極視角科技股份有限公司",
+        "受託人": "中國對外經濟貿易信託有限公司",
+        "產品投資顧問兼銷售機構": "中信證券股份有限公司"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "首筆單計及兩筆合併最高適用比率均達 5% 而低於 25%，須公告、毋須股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "corroboratingDocumentId": "YS-20261129-06636-2026112900007",
+            "corroboratingPages": [
+              1,
+              4
+            ],
+            "documentId": "YS-20261203-06636-2026120302439",
+            "pages": [
+              1,
+              2,
+              5
+            ]
+          },
+          "label": "上市規則第 14 章 · 須予披露交易"
+        },
+        {
+          "application": "兩筆均與外貿信託進行並於 12 個月內完成，合併按一項須予披露交易處理。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14.22",
+          "evidence": {
+            "documentId": "YS-20261203-06636-2026120302439",
+            "pages": [
+              1,
+              5
+            ]
+          },
+          "label": "上市規則 14.22 · 合併計算"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "completion",
+        "label": "兩筆均已全數贖回 · 款項已收",
+        "status": "closed"
+      },
+      "terms": [
+        {
+          "approximate": true,
+          "basis": "兩筆按第 14.22 條合併；包含本金和未經審核收益。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-06636-2026120302439",
+            "pages": [
+              1,
+              2,
+              5
+            ]
+          },
+          "key": "aggregate_redemption_cash",
+          "label": "兩筆已收贖回款",
+          "precision": 2,
+          "unit": "money",
+          "value": 103189000
+        },
+        {
+          "approximate": false,
+          "basis": "兩筆分別為人民幣 8,000 萬元及 2,000 萬元。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-06636-2026120302439",
+            "pages": [
+              5
+            ]
+          },
+          "key": "aggregate_principal",
+          "label": "兩筆原投資本金",
+          "precision": 2,
+          "unit": "money",
+          "value": 100000000
+        },
+        {
+          "approximate": true,
+          "basis": "合併贖回款減原投資本金。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-06636-2026120302439",
+            "pages": [
+              5
+            ]
+          },
+          "key": "aggregate_return",
+          "label": "兩筆持有期未經審核收益",
+          "precision": 2,
+          "unit": "money",
+          "value": 3189000
+        },
+        {
+          "approximate": true,
+          "basis": "11 月 26 日收到，本金 8,000 萬元，未經審核收益約 267 萬元。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261129-06636-2026112900007",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "key": "first_cash",
+          "label": "首筆已收贖回款",
+          "precision": 2,
+          "unit": "money",
+          "value": 82670000
+        },
+        {
+          "approximate": true,
+          "basis": "12 月 3 日收到，本金 2,000 萬元，未經審核收益約 51.9 萬元。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-06636-2026120302439",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "key": "second_cash",
+          "label": "第二筆已收贖回款",
+          "precision": 2,
+          "unit": "money",
+          "value": 20519000
+        },
+        {
+          "approximate": true,
+          "basis": "首筆約 4,960.2 萬元，加第二筆贖回款全額。",
+          "currency": "CNY",
+          "evidence": {
+            "corroboratingDocumentId": "YS-20261203-06636-2026120302439",
+            "corroboratingPages": [
+              3
+            ],
+            "documentId": "YS-20261129-06636-2026112900007",
+            "pages": [
+              3
+            ]
+          },
+          "key": "working_capital",
+          "label": "擬用於營運資金",
+          "precision": 2,
+          "unit": "money",
+          "value": 70121000
+        },
+        {
+          "approximate": true,
+          "basis": "首筆贖回款約 40%，用於償還 12 個月內到期的短期貸款。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261129-06636-2026112900007",
+            "pages": [
+              3
+            ]
+          },
+          "key": "short_loan_repayment",
+          "label": "擬償還短期貸款",
+          "precision": 2,
+          "unit": "money",
+          "value": 33068000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -154075,6 +154635,13 @@
       "title": "中國新能源：一般授權配售延長最後截止日",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700892.pdf"
     },
+    "YS-20261129-06636-2026112900007": {
+      "caseId": "HK-06636-20261129-fotic-aggregated-trust-redemptions",
+      "date": "2026-11-29",
+      "id": "YS-20261129-06636-2026112900007",
+      "title": "極視角：贖回首項外貿信託產品",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1129/2026112900007.pdf"
+    },
     "YS-20261130-00065-2026113001287": {
       "caseId": "HK-00065-20260922-grand-ocean-rights",
       "date": "2026-11-30",
@@ -154987,6 +155554,13 @@
       "id": "YS-20261203-03366-2026120301767",
       "title": "華僑城（亞洲）：常熟實業公開掛牌結果",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301767.pdf"
+    },
+    "YS-20261203-06636-2026120302439": {
+      "caseId": "HK-06636-20261129-fotic-aggregated-trust-redemptions",
+      "date": "2026-12-03",
+      "id": "YS-20261203-06636-2026120302439",
+      "title": "極視角：贖回第二項外貿信託產品及兩筆合併披露",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302439.pdf"
     },
     "YS-20261203-06658-2026120302299": {
       "caseId": "HK-06658-20261203-aikaishi-capital-increase",
