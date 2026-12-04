@@ -138787,6 +138787,588 @@
           "value": 216535000
         }
       ]
+    },
+    {
+      "aliases": [
+        "永利澳门",
+        "Wynn Macau",
+        "Wynn Resorts",
+        "Wynn NKH",
+        "關連服務",
+        "年度上限"
+      ],
+      "category": "continuing_connected",
+      "code": "01128",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "Wynn Resorts 集團",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "永利澳門集團",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "董事會公布新年度上限",
+          "title": "公布未來年度上限"
+        },
+        "annotations": [
+          {
+            "body": "服務框架上限到 2029 年；知識產權許可公布 2027 年一個年度。",
+            "tag": "①",
+            "title": "兩個不同期間"
+          },
+          {
+            "body": "母方提供服務每年上限 2.80 億港元，永利澳門反向提供服務每年上限 1,880 萬港元。",
+            "tag": "②",
+            "title": "雙向企業服務"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "Wynn Resorts 集團",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "永利澳門集團",
+              "role": "buyer"
+            }
+          ],
+          "title": "既有服務及許可協議"
+        },
+        "caseArchetypeLabel": "持續關連交易 · 服務及許可",
+        "caseModalityShortLabel": "年度上限",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "label": "公告及上市規則口徑",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "label": "逐項年度上限",
+            "pages": [
+              5,
+              8,
+              10,
+              13,
+              16
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "Wynn Resorts 集團",
+            "headline": "人員、營銷、設計、企業服務及知識產權許可",
+            "id": "sell",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "永利澳門集團"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "永利澳門集團",
+            "headline": "每年反向企業服務上限 1,880 萬港元",
+            "id": "buy",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "Wynn Resorts 集團"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 144,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "控股股東及關連附屬公司",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"35,120,161,144\"><rect x=\"35\" y=\"120\" width=\"161\" height=\"144\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"36\" y=\"121\" width=\"3.5\" height=\"142\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"46\" y=\"128\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"64\" y=\"139.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"46\" y=\"164.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Wynn Resorts 集團</text><text x=\"46\" y=\"253\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">控股股東及關連附屬公司</text></g>",
+              "title": "Wynn Resorts 集團",
+              "w": 161,
+              "x": 35,
+              "y": 120
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 144,
+              "id": "q",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "永利澳門及 WRM",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"q\" data-ddk-bbox=\"447,120,161,144\"><rect x=\"447\" y=\"120\" width=\"161\" height=\"144\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"448\" y=\"121\" width=\"3.5\" height=\"142\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"458\" y=\"128\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"476\" y=\"139.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"458\" y=\"164.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">永利澳門集團</text><text x=\"458\" y=\"253\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">永利澳門及 WRM</text></g>",
+              "title": "永利澳門集團",
+              "w": 161,
+              "x": 447,
+              "y": 120
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "ip",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "上限 10.433 億港元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"ip\" data-ddk-bbox=\"722,65,308,71\"><rect x=\"722\" y=\"65\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"66\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"73\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"84.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"105.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2027 知識產權許可</text><text x=\"733\" y=\"125\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">上限 10.433 億港元</text></g>",
+              "title": "2027 知識產權許可",
+              "w": 308,
+              "x": 722,
+              "y": 65
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "serv",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "借調、營銷、設計各自列上限",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"serv\" data-ddk-bbox=\"722,164,308,71\"><rect x=\"722\" y=\"164\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"165\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"172\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"183.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"204.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2027–2029 服務框架</text><text x=\"733\" y=\"224\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">借調、營銷、設計各自列上限</text></g>",
+              "title": "2027–2029 服務框架",
+              "w": 308,
+              "x": 722,
+              "y": 164
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "corp",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "每年 2.80 億／1,880 萬港元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"corp\" data-ddk-bbox=\"722,263,308,71\"><rect x=\"722\" y=\"263\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"264\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"271\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"282.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"303.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2027–2029 企業服務</text><text x=\"733\" y=\"323\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">每年 2.80 億／1,880 萬港元</text></g>",
+              "title": "2027–2029 企業服務",
+              "w": 308,
+              "x": 722,
+              "y": 263
+            }
+          ],
+          "gateX": 658,
+          "height": 438,
+          "leftPanel": {
+            "h": 410,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "控股集團與上市集團的服務安排",
+          "outcomeBadge": "董事會公布新年度上限",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 410,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "年度上限與期間",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "上限公布",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "sell",
+              "kind": "asset",
+              "label": "服務、知識產權許可",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  196,
+                  157
+                ],
+                [
+                  447,
+                  157
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "sell_pill",
+                "kind": "tx",
+                "text": "服務、知識產權許可",
+                "w": 197,
+                "x": 224,
+                "y": 142
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"sell\"><path d=\"M 196.0 157.0 L 440.0 157.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"196.0\" cy=\"157.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"447.0,157.0 438.5,161.4 438.5,152.6\" fill=\"#8a541a\" /><rect x=\"222\" y=\"140\" width=\"201\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"224\" y=\"142\" width=\"197\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"160.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">服務、知識產權許可</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "buy",
+              "kind": "asset",
+              "label": "反向企業服務",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  447,
+                  223
+                ],
+                [
+                  196,
+                  223
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "buy_pill",
+                "kind": "tx",
+                "text": "反向企業服務",
+                "w": 197,
+                "x": 224,
+                "y": 208
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"buy\"><path d=\"M 447.0 223.0 L 203.0 223.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"447.0\" cy=\"223.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"196.0,223.0 204.5,218.6 204.5,227.4\" fill=\"#8a541a\" /><rect x=\"222\" y=\"206\" width=\"201\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"224\" y=\"208\" width=\"197\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"226.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">反向企業服務</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-12-03",
+          "detail": "框架協議上限涵蓋 2027–2029 年；知識產權許可僅設 2027 年上限。",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "董事會公布新年度上限",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "ip_2027",
+      "id": "HK-01128-20261203-wynn-connected-service-caps",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "董事會公布人員借調、兩項合計的營銷與外派、設計及雙向企業服務的 2027–2029 年度上限，另公布 2027 年知識產權許可上限 10.433 億港元。企業服務按服務方向分列；所有數字均為各自年度的上限。",
+      "name": "永利澳門：關連服務及知識產權許可年度上限",
+      "parties": {
+        "上市集團": "永利澳門有限公司及全資附屬公司 WRM",
+        "控股股東": "Wynn Resorts, Limited（通過 WM Cayman Holdings Limited I 間接持股約 71%）",
+        "服務及許可關連方": "Worldwide Wynn、Wynn Marketing、Wynn Marketing (Portugal)、Wynn Design & Development、Wynn NKH, LLC 等"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "按公告適用百分比高於 0.1% 而低於 5%，須公告、申報及年度審閱，豁免通函及獨立股東批准。兩項市場營銷協議合併計算。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "label": "上市規則第14A章 · 持續關連交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "董事會公布新年度上限",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付 Worldwide Wynn；與公告相應美元上限 USD 12.9m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              5
+            ]
+          },
+          "key": "staff_2027",
+          "label": "2027 全球人員借調上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 101600000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付 Worldwide Wynn；與公告相應美元上限 USD 13.6m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              5
+            ]
+          },
+          "key": "staff_2028",
+          "label": "2028 全球人員借調上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 107100000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付 Worldwide Wynn；與公告相應美元上限 USD 14.9m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              5
+            ]
+          },
+          "key": "staff_2029",
+          "label": "2029 全球人員借調上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 117100000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付營銷關連方；與公告相應美元上限 USD 45.0m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              8
+            ]
+          },
+          "key": "marketing_2027",
+          "label": "2027 營銷與外派（兩項合計）上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 353000000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付營銷關連方；與公告相應美元上限 USD 45.0m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              8
+            ]
+          },
+          "key": "marketing_2028",
+          "label": "2028 營銷與外派（兩項合計）上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 353000000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付營銷關連方；與公告相應美元上限 USD 45.0m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              8
+            ]
+          },
+          "key": "marketing_2029",
+          "label": "2029 營銷與外派（兩項合計）上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 353000000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付 Wynn Design & Development；與公告相應美元上限 USD 14.0m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              10
+            ]
+          },
+          "key": "design_2027",
+          "label": "2027 設計服務上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 109800000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付 Wynn Design & Development；與公告相應美元上限 USD 14.0m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              10
+            ]
+          },
+          "key": "design_2028",
+          "label": "2028 設計服務上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 109800000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付 Wynn Design & Development；與公告相應美元上限 USD 14.0m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              10
+            ]
+          },
+          "key": "design_2029",
+          "label": "2029 設計服務上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 109800000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付 Wynn Resorts；與公告相應美元上限 USD 35.7m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              13
+            ]
+          },
+          "key": "corp_in_2027",
+          "label": "2027 企業服務：母方向集團提供上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 280000000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付 Wynn Resorts；與公告相應美元上限 USD 35.7m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              13
+            ]
+          },
+          "key": "corp_in_2028",
+          "label": "2028 企業服務：母方向集團提供上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 280000000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付 Wynn Resorts；與公告相應美元上限 USD 35.7m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              13
+            ]
+          },
+          "key": "corp_in_2029",
+          "label": "2029 企業服務：母方向集團提供上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 280000000
+        },
+        {
+          "approximate": false,
+          "basis": "Wynn Resorts 應付永利澳門集團；與公告相應美元上限 USD 2.4m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              13
+            ]
+          },
+          "key": "corp_out_2027",
+          "label": "2027 企業服務：集團向母方提供上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 18800000
+        },
+        {
+          "approximate": false,
+          "basis": "Wynn Resorts 應付永利澳門集團；與公告相應美元上限 USD 2.4m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              13
+            ]
+          },
+          "key": "corp_out_2028",
+          "label": "2028 企業服務：集團向母方提供上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 18800000
+        },
+        {
+          "approximate": false,
+          "basis": "Wynn Resorts 應付永利澳門集團；與公告相應美元上限 USD 2.4m 比較，兩者取較高。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              13
+            ]
+          },
+          "key": "corp_out_2029",
+          "label": "2029 企業服務：集團向母方提供上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 18800000
+        },
+        {
+          "approximate": false,
+          "basis": "永利澳門集團應付 Wynn NKH；公告折合約 USD 133.0m，僅 2027 年。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261203-01128-2026120302215",
+            "pages": [
+              16
+            ]
+          },
+          "key": "ip_2027",
+          "label": "2027 知識產權許可上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 1043300000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -150373,6 +150955,14 @@
       "id": "YS-20261203-01122-2026120302209",
       "title": "庆铃模具减资通函及股东大会通知（封面日期 12 月 4 日）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302209.pdf"
+    },
+    "YS-20261203-01128-2026120302215": {
+      "caseId": "HK-01128-20261203-wynn-connected-service-caps",
+      "date": "2026-12-03",
+      "id": "YS-20261203-01128-2026120302215",
+      "publishedAt": "2026-12-03T19:45:00+08:00",
+      "title": "永利澳門：持續關連交易及知識產權許可年度上限",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302215.pdf"
     },
     "YS-20261203-01269-2026120301843": {
       "caseId": "HK-01269-20260105-debt-scheme",
