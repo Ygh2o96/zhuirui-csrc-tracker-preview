@@ -142763,6 +142763,392 @@
           "value": 3300000
         }
       ]
+    },
+    {
+      "aliases": [
+        "BFB Health",
+        "Golden Gate China",
+        "Wang Zecong",
+        "廣告",
+        "電商"
+      ],
+      "category": "disclosable_disposal",
+      "code": "00205",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "BFB Health",
+              "role": "listed"
+            },
+            {
+              "id": "b",
+              "name": "Wang Zecong",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "簽約當日已交割",
+          "title": "完成交割"
+        },
+        "annotations": [],
+        "archetype": "disposal",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "BFB Health",
+              "role": "listed"
+            },
+            {
+              "id": "b",
+              "name": "Wang Zecong",
+              "role": "buyer"
+            }
+          ],
+          "title": "出讓附屬公司"
+        },
+        "caseArchetypeLabel": "附屬公司全數股權出售",
+        "caseModalityShortLabel": "現金對價",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20260928-00205-2026092802025",
+            "label": "對價、交割與估計出售收益",
+            "pages": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "documentId": "YS-20261006-00205-2026100601601",
+            "label": "獨立買方身分",
+            "pages": [
+              1
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "BFB Health",
+            "headline": "已轉讓標的 100%",
+            "id": "shares",
+            "kind": "shares",
+            "toLabel": "Wang Zecong"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "Wang Zecong",
+            "headline": "約定對價 HK$1萬",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "BFB Health"
+          }
+        ],
+        "modality": "cash",
+        "stageDate": "2026-09-28",
+        "stageLabel": "簽約當日已交割",
+        "status": "closed",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 112,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "00205 · 賣方",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"s\" data-ddk-bbox=\"40,93,175,112\"><rect x=\"40\" y=\"93\" width=\"175\" height=\"112\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"43.5\" y=\"96.5\" width=\"168\" height=\"105\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"51\" y=\"101\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"78\" y=\"112.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"51\" y=\"137.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">BFB Health</text><text x=\"51\" y=\"194\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">00205 · 賣方</text></g>",
+              "title": "BFB Health",
+              "w": 175,
+              "x": 40,
+              "y": 93
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 112,
+              "id": "b",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "獨立買方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"b\" data-ddk-bbox=\"432,93,175,112\"><rect x=\"432\" y=\"93\" width=\"175\" height=\"112\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"433\" y=\"94\" width=\"3.5\" height=\"110\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"443\" y=\"101\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"461\" y=\"112.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"443\" y=\"137.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Wang Zecong</text><text x=\"443\" y=\"194\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">獨立買方</text></g>",
+              "title": "Wang Zecong",
+              "w": 175,
+              "x": 432,
+              "y": 93
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 95,
+              "id": "out",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "Golden Gate China 不再併表",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"out\" data-ddk-bbox=\"721,93,307,95\"><rect x=\"721\" y=\"93\" width=\"307\" height=\"95\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"722\" y=\"94\" width=\"3.5\" height=\"93\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"732\" y=\"101\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"759\" y=\"112.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"732\" y=\"137.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">買方持有標的 100%</text><text x=\"732\" y=\"177\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">Golden Gate China 不再併表</text></g>",
+              "title": "買方持有標的 100%",
+              "w": 307,
+              "x": 721,
+              "y": 93
+            }
+          ],
+          "gateX": 658,
+          "height": 336,
+          "leftPanel": {
+            "h": 308,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "股權轉讓與對價",
+          "outcomeBadge": "簽約當日已交割",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 308,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "交割後",
+          "status": "closed",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "9 月 28 日交割",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "shares",
+              "kind": "shares",
+              "label": "已轉讓標的 100%",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  215,
+                  120
+                ],
+                [
+                  432,
+                  120
+                ]
+              ],
+              "pillRect": {
+                "h": 27,
+                "id": "shares_pill",
+                "kind": "tx",
+                "text": "已轉讓標的 100%",
+                "w": 174,
+                "x": 236,
+                "y": 107
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"shares\"><path d=\"M 215.0 120.0 L 425.0 120.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"215.0\" cy=\"120.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"432.0,120.0 423.5,124.4 423.5,115.6\" fill=\"#1c3d6e\" /><rect x=\"234\" y=\"105\" width=\"178\" height=\"31\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"236\" y=\"107\" width=\"174\" height=\"27\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"323\" y=\"124.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">已轉讓標的 100%</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "約定對價 HK$1萬",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  432,
+                  175
+                ],
+                [
+                  215,
+                  175
+                ]
+              ],
+              "pillRect": {
+                "h": 27,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "約定對價 HK$1萬",
+                "w": 174,
+                "x": 236,
+                "y": 162
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 432.0 175.0 L 222.0 175.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"432.0\" cy=\"175.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"215.0,175.0 223.5,170.6 223.5,179.4\" fill=\"#0d654d\" /><rect x=\"234\" y=\"160\" width=\"178\" height=\"31\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"236\" y=\"162\" width=\"174\" height=\"27\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"323\" y=\"179.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">約定對價 HK$1萬</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-09-28",
+          "detail": "以 1 萬港元出售 Golden Gate China Limited 的全部股權。",
+          "evidence": {
+            "documentId": "YS-20260928-00205-2026092802025",
+            "pages": [
+              1,
+              2,
+              4
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露出售",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-09-28",
+          "detail": "簽署轉讓協議後即完成；標的集團退出合併報表。",
+          "evidence": {
+            "documentId": "YS-20260928-00205-2026092802025",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "kind": "completion",
+          "label": "完成交割",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "consideration",
+      "id": "HK-00205-20260928-golden-gate-china-disposal",
+      "intervals": {},
+      "lifecycle": {
+        "end": "2026-09-28",
+        "endKind": "completion",
+        "naturalDays": 0,
+        "start": "2026-09-28"
+      },
+      "mandates": [],
+      "mechanism": "BFB Health 於 2026 年 9 月 28 日以 1 萬港元出售 Golden Gate China Limited 全部股權，簽約後即交割。買方為獨立第三方 Wang Zecong。標的集團主要在中國經營廣告及電商，交割後不再納入 BFB Health 合併報表。",
+      "name": "BFB Health：出售 Golden Gate China 100% 股權",
+      "parties": {
+        "標的": "Golden Gate China Limited（英屬維爾京群島）",
+        "買方": "Wang Zecong",
+        "賣方": "BFB Health Limited"
+      },
+      "processEvents": [
+        {
+          "date": "2026-10-06",
+          "detail": "買方為獨立第三方 Wang Zecong。",
+          "evidence": {
+            "documentId": "YS-20261006-00205-2026100601601",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "supplement",
+          "label": "補充披露買方",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-10-06",
+      "rules": [
+        {
+          "application": "適用百分比率逾 5% 且低於 25%，須申報及公告。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-20260928-00205-2026092802025",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "label": "上市規則第 14 章 · 須予披露交易"
+        }
+      ],
+      "stage": {
+        "date": "2026-09-28",
+        "eventKind": "completion",
+        "label": "簽約當日已交割",
+        "status": "closed"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "9 月 28 日應付予 BFB Health。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20260928-00205-2026092802025",
+            "pages": [
+              1,
+              2,
+              4
+            ]
+          },
+          "key": "consideration",
+          "label": "股權轉讓現金對價",
+          "precision": 2,
+          "unit": "money",
+          "value": 10000
+        },
+        {
+          "basis": "Golden Gate China Limited 已發行股本。",
+          "evidence": {
+            "documentId": "YS-20260928-00205-2026092802025",
+            "pages": [
+              1,
+              2,
+              4
+            ]
+          },
+          "key": "target_stake",
+          "label": "已轉讓標的股權",
+          "unit": "percent",
+          "value": 100
+        },
+        {
+          "approximate": true,
+          "basis": "截至 2026 年 6 月 30 日，未經審核，不含公司間貸款。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20260928-00205-2026092802025",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "key": "net_liabilities",
+          "label": "標的集團淨負債",
+          "precision": 2,
+          "unit": "money",
+          "value": 33300000
+        },
+        {
+          "approximate": true,
+          "basis": "最終收益以審計結果為準。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20260928-00205-2026092802025",
+            "pages": [
+              3
+            ]
+          },
+          "key": "estimated_disposal_gain",
+          "label": "公告估計出售收益",
+          "precision": 2,
+          "unit": "money",
+          "value": 33300000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -148507,6 +148893,13 @@
       "title": "联合公告：协议安排、期权要约及继续持股特别交易",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0927/2026092700021.pdf"
     },
+    "YS-20260928-00205-2026092802025": {
+      "caseId": "HK-00205-20260928-golden-gate-china-disposal",
+      "date": "2026-09-28",
+      "id": "YS-20260928-00205-2026092802025",
+      "title": "BFB Health：出售附屬公司",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092802025.pdf"
+    },
     "YS-20260928-2026092801739": {
       "caseId": "HK-01833-20260928-ping-an-framework-renewals",
       "date": "2026-09-28",
@@ -148797,6 +149190,13 @@
       "publishedAt": "2026-10-05T16:42:00+08:00",
       "title": "出售通函、独立财务意见及估值报告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1005/2026100501064.pdf"
+    },
+    "YS-20261006-00205-2026100601601": {
+      "caseId": "HK-00205-20260928-golden-gate-china-disposal",
+      "date": "2026-10-06",
+      "id": "YS-20261006-00205-2026100601601",
+      "title": "BFB Health：補充披露買方",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1006/2026100601601.pdf"
     },
     "YS-20261006-1c7c00900ac6": {
       "caseId": "HK-00195-20260907-berk-kivanc-partial",
