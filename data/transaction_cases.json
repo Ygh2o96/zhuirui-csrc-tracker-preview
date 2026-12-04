@@ -70235,9 +70235,37 @@
           "label": "獨立董事委員會批准委任 Ample Capital；意見擬隨綜合文件刊發",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "detail": "要約人申請將原 12 月 3 日限期延至不遲於 12 月 31 日，以完成包括獨立財顧意見在內的綜合文件。執行人員表示有意同意，公告尚未確認正式同意或寄發。",
+          "evidence": {
+            "documentId": "YS-20261203-01124-2026120302329",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "dispatch_extension",
+          "label": "已申請延寄綜合文件 · 待正式同意",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-31",
+          "detail": "申請所列上限，待執行人員正式同意。",
+          "evidence": {
+            "documentId": "YS-20261203-01124-2026120302329",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "dispatch_deadline",
+          "label": "申請延後的最遲寄發日",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "progressDate": "2026-11-25",
+      "progressDate": "2026-12-03",
       "rules": [
         {
           "application": "主动寻售加指示报价使要约期追溯至7月10日，而非9月补公告日",
@@ -70290,12 +70318,24 @@
             ]
           },
           "label": "收購守則 2.1"
+        },
+        {
+          "application": "原須於 12 月 3 日前寄發；要約人已申請延至 12 月 31 日，執行人員表示有意同意。",
+          "classificationStatus": "applied",
+          "code": "TC:8.2",
+          "evidence": {
+            "documentId": "YS-20261203-01124-2026120302329",
+            "pages": [
+              2
+            ]
+          },
+          "label": "收購守則規則 8.2 · 綜合文件寄發時限"
         }
       ],
       "stage": {
-        "date": "2026-11-25",
-        "eventKind": "supplement",
-        "label": "已委任獨立財顧 · 待綜合文件",
+        "date": "2026-12-03",
+        "eventKind": "dispatch_extension",
+        "label": "已申請延寄綜合文件 · 待正式同意",
         "status": "active"
       },
       "terms": [
@@ -153557,6 +153597,13 @@
       "id": "YS-20261203-01122-2026120302209",
       "title": "庆铃模具减资通函及股东大会通知（封面日期 12 月 4 日）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302209.pdf"
+    },
+    "YS-20261203-01124-2026120302329": {
+      "caseId": "HK-01124-20260923-deep-water-receiver",
+      "date": "2026-12-03",
+      "id": "YS-20261203-01124-2026120302329",
+      "title": "沿海綠色家園：申請延後寄發綜合要約文件",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302329.pdf"
     },
     "YS-20261203-01128-2026120302215": {
       "caseId": "HK-01128-20261203-wynn-connected-service-caps",
