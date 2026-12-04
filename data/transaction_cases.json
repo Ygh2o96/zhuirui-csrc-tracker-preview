@@ -139369,10 +139369,533 @@
           "value": 1043300000
         }
       ]
+    },
+    {
+      "aliases": [
+        "金轮天地",
+        "Golden Wheel Tiandi",
+        "GW Tiandi",
+        "Mega Drive Company Limited",
+        "新票據",
+        "債務重組"
+      ],
+      "category": "debt_restructuring",
+      "code": "01232",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "金輪天地集團",
+              "role": "listed"
+            },
+            {
+              "id": "q",
+              "name": "安排計劃債權人",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "重組生效 · 新票據及股份已發行",
+          "title": "發行新票據及新股"
+        },
+        "annotations": [
+          {
+            "body": "安排計劃在 2025 年已生效；重組完成及發行對價在 2026 年。",
+            "tag": "①",
+            "title": "兩個生效日"
+          },
+          {
+            "body": "受託人為 Kroll；公告預定 12 月 28 日分派。",
+            "tag": "②",
+            "title": "餘下對價由信託持有"
+          }
+        ],
+        "archetype": "debt_restructuring",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "金輪天地集團",
+              "role": "listed"
+            },
+            {
+              "id": "q",
+              "name": "安排計劃債權人",
+              "role": "buyer"
+            }
+          ],
+          "title": "原票據及貸款下的申索"
+        },
+        "caseArchetypeLabel": "境外債務重組 · 新票據及新股",
+        "caseModalityShortLabel": "債務及權益對價",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-01232-scheme-20250624",
+            "label": "法院批准與計劃生效",
+            "pages": [
+              2
+            ]
+          },
+          {
+            "documentId": "YS-01232-closing-20260626",
+            "label": "發行對價與信託安排",
+            "pages": [
+              2,
+              3
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "金輪天地集團",
+            "headline": "Mega Drive 發行新票據；金輪天地發行新股",
+            "id": "new",
+            "kind": "asset",
+            "toLabel": "計劃債權人"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "計劃債權人",
+            "headline": "原貸款及相關申索解除；舊票據註銷另辦",
+            "id": "release",
+            "kind": "asset",
+            "toLabel": "金輪天地集團"
+          }
+        ],
+        "modality": "mixed",
+        "status": "closed",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 129,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "上市公司及債券發行人",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"s\" data-ddk-bbox=\"35,125,161,129\"><rect x=\"35\" y=\"125\" width=\"161\" height=\"129\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"38.5\" y=\"128.5\" width=\"154\" height=\"122\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"46\" y=\"133\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"73\" y=\"144.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"46\" y=\"169.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">金輪天地集團</text><text x=\"46\" y=\"243\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">上市公司及債券發行人</text></g>",
+              "title": "金輪天地集團",
+              "w": 161,
+              "x": 35,
+              "y": 125
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 129,
+              "id": "q",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "原票據及貸款相關申索",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"q\" data-ddk-bbox=\"447,125,161,129\"><rect x=\"447\" y=\"125\" width=\"161\" height=\"129\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"448\" y=\"126\" width=\"3.5\" height=\"127\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"458\" y=\"133\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"476\" y=\"144.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"458\" y=\"169.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">計劃債權人</text><text x=\"458\" y=\"243\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">原票據及貸款相關申索</text></g>",
+              "title": "計劃債權人",
+              "w": 161,
+              "x": 447,
+              "y": 125
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "note",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "實際本金約 5.067 億美元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"note\" data-ddk-bbox=\"722,65,308,71\"><rect x=\"722\" y=\"65\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"66\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"73\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"84.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"105.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Mega Drive 發行新票據</text><text x=\"733\" y=\"125\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">實際本金約 5.067 億美元</text></g>",
+              "title": "Mega Drive 發行新票據",
+              "w": 308,
+              "x": 722,
+              "y": 65
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "shares",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "30,519,515 股（約 14.50%）",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"shares\" data-ddk-bbox=\"722,164,308,71\"><rect x=\"722\" y=\"164\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"165\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"172\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"183.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"204.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">金輪天地發行新股</text><text x=\"733\" y=\"224\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">30,519,515 股（約 14.50%）</text></g>",
+              "title": "金輪天地發行新股",
+              "w": 308,
+              "x": 722,
+              "y": 164
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "trust",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "12 月 28 日預定分派",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"trust\" data-ddk-bbox=\"722,263,308,71\"><rect x=\"722\" y=\"263\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"264\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"271\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"282.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"303.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">Kroll 持有餘下對價</text><text x=\"733\" y=\"323\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">12 月 28 日預定分派</text></g>",
+              "title": "Kroll 持有餘下對價",
+              "w": 308,
+              "x": 722,
+              "y": 263
+            }
+          ],
+          "gateX": 658,
+          "height": 438,
+          "leftPanel": {
+            "h": 410,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "債務重組對價及申索",
+          "outcomeBadge": "重組生效 · 新票據及股份已發行",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 410,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "已發行對價與後續分派",
+          "status": "closed",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "重組生效",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "new",
+              "kind": "asset",
+              "label": "新票據及新股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  196,
+                  158
+                ],
+                [
+                  447,
+                  158
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "new_pill",
+                "kind": "tx",
+                "text": "新票據及新股",
+                "w": 197,
+                "x": 224,
+                "y": 143
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"new\"><path d=\"M 196.0 158.0 L 440.0 158.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"196.0\" cy=\"158.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"447.0,158.0 438.5,162.4 438.5,153.6\" fill=\"#8a541a\" /><rect x=\"222\" y=\"141\" width=\"201\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"224\" y=\"143\" width=\"197\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"161.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">新票據及新股</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "release",
+              "kind": "asset",
+              "label": "舊貸款及申索解除",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  447,
+                  224
+                ],
+                [
+                  196,
+                  224
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "release_pill",
+                "kind": "tx",
+                "text": "舊貸款及申索解除",
+                "w": 197,
+                "x": 224,
+                "y": 209
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"release\"><path d=\"M 447.0 224.0 L 203.0 224.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"447.0\" cy=\"224.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"196.0,224.0 204.5,219.6 204.5,228.4\" fill=\"#8a541a\" /><rect x=\"222\" y=\"207\" width=\"201\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"224\" y=\"209\" width=\"197\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"227.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">舊貸款及申索解除</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2024-11-21",
+          "detail": "正式方案起點；不等於重組完成。",
+          "evidence": {
+            "documentId": "YS-01232-rsa-20241121",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "簽重組支持協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2025-06-24",
+          "detail": "法院批准，命令同日交註冊處登記。",
+          "evidence": {
+            "documentId": "YS-01232-scheme-20250624",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "scheme_effective",
+          "label": "安排計劃生效",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-06-26",
+          "detail": "新票據及新股已發行，原貸款及相關申索解除；舊票據當時仍在辦理註銷。",
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "kind": "completion",
+          "label": "重組生效 · 新票據及股份已發行",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "notes",
+      "id": "HK-01232-20241121-offshore-debt-restructuring",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              4
+            ]
+          },
+          "firm": "Alvarez & Marsal Corporate Finance Limited",
+          "role": "FA",
+          "service": "financial_advice",
+          "side": "上市公司"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              4
+            ]
+          },
+          "firm": "Guotai Junan International",
+          "role": "FA",
+          "service": "financial_advice",
+          "side": "上市公司"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              4
+            ]
+          },
+          "firm": "Zhong Lun Law Firm LLP",
+          "role": "Legal",
+          "service": "上市公司法律顧問",
+          "side": "上市公司"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              5
+            ]
+          },
+          "firm": "Sullivan & Cromwell (Hong Kong) LLP",
+          "role": "Legal",
+          "service": "債權人小組法律顧問",
+          "side": "債權人小組"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              4
+            ]
+          },
+          "firm": "D.F. King Ltd.",
+          "role": "information_agent",
+          "service": "重組信息代理",
+          "side": "安排計劃債權人"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              5
+            ]
+          },
+          "firm": "Kroll Trustee Services (HK) Limited",
+          "role": "trustee",
+          "service": "持有期信託受託人",
+          "side": "餘下重組對價"
+        }
+      ],
+      "mechanism": "安排計劃於 2025 年 6 月 24 日生效。2026 年 6 月 26 日重組生效：Mega Drive Company Limited 發行本金約 5.067 億美元新票據，金輪天地另發行 30,519,515 股（擴大後約 14.50%），兌換價約每股 24.18 港元。舊貸款及相關申索解除；餘下對價由受託人持有，公告預定 12 月 28 日分派。",
+      "name": "金輪天地：境外票據與貸款重組",
+      "parties": {
+        "上市公司及發股方": "金輪天地控股有限公司",
+        "債權人": "安排計劃債權人",
+        "新票據發行人": "Mega Drive Company Limited",
+        "餘下對價受託人": "Kroll Trustee Services (HK) Limited"
+      },
+      "processEvents": [
+        {
+          "date": "2026-12-28",
+          "detail": "餘下對價現由 Kroll 受託持有；此日期是披露的分派安排。",
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              3
+            ]
+          },
+          "kind": "timing",
+          "label": "信託餘下對價預定分派",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-06-26",
+      "rules": [
+        {
+          "application": "上市公司按公告披露重組生效及對價實際發行。",
+          "classificationStatus": "applied",
+          "code": "HKEX:13.09",
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              1
+            ]
+          },
+          "label": "上市規則第13.09條 · 內幕消息"
+        }
+      ],
+      "stage": {
+        "date": "2026-06-26",
+        "eventKind": "completion",
+        "label": "重組生效 · 新票據及股份已發行",
+        "status": "closed"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "債務重組新票據本金，並非現金集資。",
+          "currency": "USD",
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              2
+            ]
+          },
+          "key": "notes",
+          "label": "實際發行的新票據本金",
+          "precision": 2,
+          "unit": "money",
+          "value": 506662421
+        },
+        {
+          "basis": "重組對價新股，不計入新票據本金。",
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              2
+            ]
+          },
+          "key": "new_shares",
+          "label": "實際發行新股",
+          "unit": "shares",
+          "value": 30519515
+        },
+        {
+          "approximate": true,
+          "basis": "公告約數。",
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              2
+            ]
+          },
+          "key": "issued_pct",
+          "label": "佔擴大後已發行股本",
+          "unit": "percent",
+          "value": 14.5
+        },
+        {
+          "approximate": true,
+          "basis": "每股重組兌換價，公告約數。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-01232-closing-20260626",
+            "pages": [
+              2
+            ]
+          },
+          "key": "exchange_price",
+          "label": "每股兌換價",
+          "precision": 2,
+          "unit": "money",
+          "value": 24.18
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
   "documents": {
+    "YS-01232-closing-20260626": {
+      "caseId": "HK-01232-20241121-offshore-debt-restructuring",
+      "date": "2026-06-26",
+      "id": "YS-01232-closing-20260626",
+      "title": "重組生效、對價發行完成",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062603073.pdf"
+    },
+    "YS-01232-rsa-20241121": {
+      "caseId": "HK-01232-20241121-offshore-debt-restructuring",
+      "date": "2024-11-21",
+      "id": "YS-01232-rsa-20241121",
+      "title": "簽署重組支持協議",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1121/2024112101298.pdf"
+    },
+    "YS-01232-scheme-20250624": {
+      "caseId": "HK-01232-20241121-offshore-debt-restructuring",
+      "date": "2025-06-24",
+      "id": "YS-01232-scheme-20250624",
+      "title": "法院批准；安排計劃生效",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0624/2025062400856.pdf"
+    },
+    "YS-01232-sgx-20260626": {
+      "caseId": "HK-01232-20241121-offshore-debt-restructuring",
+      "date": "2026-06-26",
+      "id": "YS-01232-sgx-20260626",
+      "title": "新交所債券上市確認",
+      "url": "https://links.sgx.com/1.0.0/corporate-announcements/OZCIRG325648FK3C/12a4ca63b74693ba5fe842f7a589b5aaaf2e22d1313e57d0867dd90c5f761e00"
+    },
     "YS-20180821-01569-ltn20180821007": {
       "caseId": "HK-01569-20180821-leed-international",
       "date": "2018-08-21",
