@@ -21037,9 +21037,39 @@
           "label": "通函预计于当日或之前寄发",
           "state": "expected",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "detail": "已宣布擬在12月22日舉行股東特別大會，記錄日同為12月22日。12月16日下午4:30截止過戶，12月17日至22日暫停過戶（含首尾兩日）；通函及正式通知將另行寄發。",
+          "evidence": {
+            "documentId": "YS-20261203-00585-2026120302363",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "meeting_schedule_notice",
+          "label": "公布會議排期及股份過戶安排",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-22",
+          "detail": "審議收購及認股權證；具體時間及地點待正式通告。",
+          "evidence": {
+            "documentId": "YS-20261203-00585-2026120302363",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "expected_shareholder_meeting",
+          "label": "擬召開股東特別大會",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "progressDate": "2026-11-30",
+      "progressDate": "2026-12-03",
       "rules": [
         {
           "application": "重大交易，须股东批准。对价股继续按一般授权发行，认股权证及行权股份改按特别授权。",
@@ -21055,9 +21085,9 @@
         }
       ],
       "stage": {
-        "date": "2026-11-30",
-        "eventKind": "dispatch_extension",
-        "label": "待寄通函 · 认股权证改按特别授权",
+        "date": "2026-12-03",
+        "eventKind": "meeting_schedule_notice",
+        "label": "股東特別大會擬於12月22日召開 · 待寄通函",
         "status": "active"
       },
       "terms": [
@@ -153558,6 +153588,13 @@
       "id": "YS-20261203-00339-2026120300123",
       "title": "全球數字控股：11月股本月報",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120300123.pdf"
+    },
+    "YS-20261203-00585-2026120302363": {
+      "caseId": "HK-00585-20261106-skyline-vfx",
+      "date": "2026-12-03",
+      "id": "YS-20261203-00585-2026120302363",
+      "title": "意馬國際：股東特別大會排期及暫停過戶登記",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302363.pdf"
     },
     "YS-20261203-00840-2026120302349": {
       "caseId": "HK-00840-20261203-receivables-disposal",
