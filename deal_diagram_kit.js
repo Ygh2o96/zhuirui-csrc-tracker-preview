@@ -7682,19 +7682,25 @@
 
   function buildReviewedRealord(c,docs){
     const id=c.events?.find(e=>e.kind==="first_announcement"&&e.date==="2026-11-11"&&e.state==="actual")?.evidence?.documentId;
-    const d=docs?.[id];
+    const d=docs?.[id], circular="YS-20261204-01196-recapitalisation-circular", notice="YS-20261204-01196-sgm-notice";
+    const sent=c.stage?.date==="2026-12-04"&&c.stage.eventKind==="dispatch";
+    if(sent&&(docs?.[circular]?.caseId!==c.id||docs[circular].url!=="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400003.pdf"||
+      docs?.[notice]?.caseId!==c.id||docs[notice].url!=="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400011.pdf"||
+      !c.events?.some(e=>e.kind==="dispatch"&&e.state==="actual"&&e.date==="2026-12-04"&&e.evidence?.documentId===circular)||
+      !c.processEvents?.some(e=>e.kind==="vote"&&e.state==="scheduled_at_filing"&&e.date==="2026-12-22"&&e.evidence?.documentId===notice)||
+      c.processEvents?.some(e=>e.state==="actual"&&["vote","approval","completion","termination"].includes(e.kind))))return null;
     const t=(k,v)=>c.terms?.some(x=>x.key===k&&x.value===v&&x.evidence?.documentId===id);
     if(d?.caseId!==c.id||!d.url.endsWith("/2026111101449.pdf")||c.stage?.status!=="active"||
-      c.stage.date!=="2026-11-11"||c.stage.eventKind!=="first_announcement"||
-      c.events?.some(e=>e.state==="actual"&&e.kind!=="first_announcement")||
+      (!sent&&(c.stage.date!=="2026-11-11"||c.stage.eventKind!=="first_announcement"))||
+      c.events?.some(e=>e.state==="actual"&&e.kind!=="first_announcement"&&!(sent&&e.kind==="dispatch"&&e.date==="2026-12-04"&&e.evidence?.documentId===circular))||
       c.parties?.["貸款人／認購人"]!=="Manureen Holdings Limited"||
       !t("consideration",2546800000)||!t("new_shares",11576184000)||!t("price_per_share",0.22))return null;
-    const title="有條件貸款資本化", right="交割及轉換條件", badge="已簽有條件協議 · 尚待股東及上市批准";
+    const title="有條件貸款資本化", right="交割及轉換條件", badge=sent?"通函已刊發 · 待獨立股東表決":"已簽有條件協議 · 尚待股東及上市批准";
     const mk=(id,panel,x,y,w,h,role,title,subtitle)=>({id,panel,x,y,w,h,role,title,subtitle});
-    const topology=finalizeLayout(createDiagramCanvas({width:MASTER_W,height:382,status:"active",leftTitle:title,rightTitle:right,transitionLabel:"資本化於交割辦理",outcomeBadge:badge}),[
+    const topology=finalizeLayout(createDiagramCanvas({width:MASTER_W,height:382,status:"active",leftTitle:title,rightTitle:right,transitionLabel:sent?"待表決":"資本化於交割辦理",outcomeBadge:badge}),[
       mk("issuer","left",43,100,149,146,"listed","偉祿科技","發行人 · 01196"),
       mk("lender","left",448,100,157,146,"creditor","Manureen","控股股東及貸款人"),
-      mk("approval","right",728,84,295,75,"target","獨立股東批准及特別授權","另須取得轉換股份上市批准"),
+      mk("approval","right",728,84,295,75,"target",sent?"12 月 22 日擬表決":"獨立股東批准及特別授權","另須取得轉換股份上市批准"),
       mk("convert","right",728,210,295,75,"public","1 股優先股兌 1 股普通股","按條款轉換，比例可調整")
     ],[],[
       {id:"cps",panel:"left",kind:"shares",step:"①",pathPoints:[[192,143],[448,143]],labelCenter:[320,143],labelWidth:210,labelHeight:34,label:"115.762 億股可轉換優先股",dashed:true},
@@ -7707,7 +7713,7 @@
       flows:[{id:"cps",kind:"shares",direction:"ltr",fromLabel:"偉祿科技",toLabel:"Manureen Holdings Limited",headline:"按每股0.22港元擬發行11,576,184,000股可轉換優先股",proposedOrTerminated:true},
         {id:"setoff",kind:"cancel",direction:"rtl",fromLabel:"Manureen Holdings Limited",toLabel:"偉祿科技",headline:"認購價以約25.468億港元的部分股東貸款抵銷",proposedOrTerminated:true}],
       annotations:[{tag:"①",title:"抵銷金額",body:"資本化部分截至交割日繼續計息，該段利息由發行人向貸款人支付。"}],
-      evidenceLinks:[{documentId:id,pages:[1,2,5,6,7],label:"發行數量、貸款抵銷及交割條件"}]});
+      evidenceLinks:[{documentId:id,pages:[1,2,5,6,7],label:"發行數量、貸款抵銷及交割條件"},...(sent?[{documentId:circular,pages:[8,9,22,68],label:"通函：條款及獨立財顧意見"},{documentId:notice,pages:[1,2],label:"會議通告：股東表決"}]:[])]});
   }
   function buildReviewedAcquisition26(c,docs){
     const src=(kind,date,leaf)=>{

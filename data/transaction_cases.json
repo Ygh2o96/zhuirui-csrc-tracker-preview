@@ -41086,6 +41086,22 @@
           "label": "公布股東貸款資本化",
           "state": "actual",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-04",
+          "detail": "認購人以股東貸款抵銷約25.468億港元，不帶來新現金。",
+          "evidence": {
+            "documentId": "YS-20261204-01196-recapitalisation-circular",
+            "pages": [
+              1,
+              8,
+              16
+            ]
+          },
+          "kind": "dispatch",
+          "label": "刊發貸款資本化通函",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
       "headlineKey": "consideration",
@@ -41106,19 +41122,20 @@
         },
         {
           "evidence": {
-            "documentId": "YS-20261111-f098ce0aed82",
+            "documentId": "YS-20261204-01196-recapitalisation-circular",
             "pages": [
               1,
-              3
+              27,
+              68
             ]
           },
           "firm": "Crescendo Capital Limited",
           "role": "IFA",
           "service": "independent_financial_advice",
-          "side": "獨立董事委員會及獨立股東"
+          "side": "獨立董事委員會及獨立股東；建議投贊成票"
         }
       ],
-      "mechanism": "擬發行115.76億股可換股優先股，每股0.22港元，抵銷股東貸款約25.47億港元。按1比1換股，須遵守收購守則及公眾持股條件。",
+      "mechanism": "擬向控股股東 Manureen 發行 115.76184 億股無投票權可換股優先股，每股0.22港元，以抵銷約25.468億港元股東貸款，不帶來新現金。12月4日已刊發通函，12月22日擬由獨立股東表決。按1比1換股，仍受強制要約及公眾持股門檻限制。",
       "name": "偉祿科技：股東貸款資本化",
       "parties": {
         "發行人": "偉祿科技股份有限公司",
@@ -41153,9 +41170,24 @@
           "label": "協議最後期限",
           "state": "expected",
           "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-22",
+          "detail": "香港時間上午10時，獨立股東表決資本化及特定授權，未確認通過或交割。",
+          "evidence": {
+            "documentId": "YS-20261204-01196-sgm-notice",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "vote",
+          "label": "股東特別大會 · 擬表決",
+          "state": "scheduled_at_filing",
+          "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "progressDate": "2026-11-11",
+      "progressDate": "2026-12-04",
       "rules": [
         {
           "application": "控股股東為關連人士，交易須經獨立股東批准；以特定授權發行。",
@@ -41184,9 +41216,9 @@
         }
       ],
       "stage": {
-        "date": "2026-11-11",
-        "eventKind": "first_announcement",
-        "label": "已簽有條件協議 · 待通函",
+        "date": "2026-12-04",
+        "eventKind": "dispatch",
+        "label": "通函已刊發 · 待獨立股東表決",
         "status": "active"
       },
       "terms": [
@@ -41239,6 +41271,38 @@
           "precision": 2,
           "unit": "shares",
           "value": 11576184000
+        },
+        {
+          "approximate": true,
+          "basis": "換股所發普通股在全數轉換且沒有其他股本變更的算術情景；不代表可按此比例換股或已形成持股。",
+          "currency": null,
+          "evidence": {
+            "documentId": "YS-20261204-01196-recapitalisation-circular",
+            "pages": [
+              9
+            ]
+          },
+          "key": "hypothetical_fully_converted_share_pct",
+          "label": "全數換股假設佔擴大股本",
+          "precision": 2,
+          "unit": "percent",
+          "value": 63.27
+        },
+        {
+          "approximate": true,
+          "basis": "按約25.468億港元擬資本化金額與年息8.2%估算；未交割，非已實現。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261204-01196-recapitalisation-circular",
+            "pages": [
+              17
+            ]
+          },
+          "key": "estimated_annual_interest_savings",
+          "label": "通函估計年化利息節省",
+          "precision": 2,
+          "unit": "money",
+          "value": 208800000
         }
       ]
     },
@@ -149931,6 +149995,20 @@
       "id": "YS-2026120302339",
       "title": "零跑汽車：補充披露經銷及泰國採購定價",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302339.pdf"
+    },
+    "YS-20261204-01196-recapitalisation-circular": {
+      "caseId": "HK-01196-20261111-realord-loan-capitalisation",
+      "date": "2026-12-04",
+      "id": "YS-20261204-01196-recapitalisation-circular",
+      "title": "偉祿科技：貸款資本化通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400003.pdf"
+    },
+    "YS-20261204-01196-sgm-notice": {
+      "caseId": "HK-01196-20261111-realord-loan-capitalisation",
+      "date": "2026-12-04",
+      "id": "YS-20261204-01196-sgm-notice",
+      "title": "偉祿科技：股東特別大會通告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400011.pdf"
     },
     "YS-20261204-02246-2026120400017": {
       "caseId": "HK-02246-20261016-ggex-disposal",
