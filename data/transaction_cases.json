@@ -115840,7 +115840,7 @@
           "side": "獨立董事委員會及獨立股東"
         }
       ],
-      "mechanism": "續訂一般產品與服務供應、服務採購、金融服務合作及平安人壽產品服務框架。存款本金、理財餘額和衍生品名義本金各有獨立上限。",
+      "mechanism": "續訂一般產品與服務供應、服務採購、金融服務合作及平安人壽產品服務框架。存款本金、理財餘額和衍生品名義本金各有獨立上限。 12月3日獨立股東批准四項框架及上限；三項為2027至2029年，平安人壽為2027至2028年。上限不是已收付金額。",
       "name": "平安好醫生：續訂四項關連交易框架",
       "parties": {
         "上市公司": "平安健康醫療科技有限公司",
@@ -115849,19 +115849,22 @@
       "processEvents": [
         {
           "date": "2026-12-03",
+          "detail": "第1項贊成85,835,122票；第2至4項各贊成85,831,622票。各項反對370,616票，公告所列贊成率均為99.5701%。第5項章程變更單獨表決，不屬本案。",
           "evidence": {
-            "documentId": "YS-20261109-2026110901271",
+            "documentId": "YS-20261203-01833-2026120301116",
             "pages": [
-              1
+              1,
+              2,
+              3
             ]
           },
           "kind": "shareholder_vote",
-          "label": "14:00 股東特別大會表決四項框架",
-          "state": "expected",
+          "label": "四項框架獲獨立股東批准",
+          "state": "actual",
           "timeZone": "Asia/Hong_Kong"
         }
       ],
-      "progressDate": "2026-11-09",
+      "progressDate": "2026-12-03",
       "rules": [
         {
           "application": "四項框架須經獨立股東批准；持股約53.71%的 Glorious Peace 須就相關決議放棄表決。",
@@ -115890,10 +115893,10 @@
         }
       ],
       "stage": {
-        "date": "2026-11-09",
-        "eventKind": "circular",
-        "label": "通函已刊發 · 12月3日待股東表決",
-        "status": "active"
+        "date": "2026-12-03",
+        "eventKind": "shareholder_vote",
+        "label": "四項框架獲獨立股東批准",
+        "status": "approved"
       },
       "terms": [
         {
@@ -149892,6 +149895,14 @@
       "id": "YS-20261203-01705-quam-signed",
       "title": "賓仕國際：Quam Capital 獨立財務意見",
       "url": "https://www.sfc.hk/sfc/services/dod/DIDoc?DocRef=0d67c56f9db647b2984ce03b2a6bf8ba"
+    },
+    "YS-20261203-01833-2026120301116": {
+      "caseId": "HK-01833-20260928-ping-an-framework-renewals",
+      "date": "2026-12-03",
+      "id": "YS-20261203-01833-2026120301116",
+      "publishedAt": "2026-12-03T16:57:00+08:00",
+      "title": "平安好醫生：獨立股東批准四項持續關連交易框架",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301116.pdf"
     },
     "YS-20261203-02169-2026120301630": {
       "caseId": "HK-02169-20260929-canggang-subscription-whitewash",
