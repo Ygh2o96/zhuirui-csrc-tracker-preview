@@ -138305,6 +138305,488 @@
           "value": 2476000
         }
       ]
+    },
+    {
+      "aliases": [
+        "五菱汽车",
+        "Wuling Motors",
+        "广西汽车",
+        "廣西汽車",
+        "成品車年度上限"
+      ],
+      "category": "continuing_connected",
+      "code": "00305",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "五菱工業集團",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "廣西汽車集團",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "獨立股東批准三年成品車銷售上限",
+          "title": "年度上限修訂已批准"
+        },
+        "annotations": [
+          {
+            "body": "只改成品車銷售框架，並非採購、零件或金融產品。",
+            "tag": "①",
+            "title": "變更範圍"
+          },
+          {
+            "body": "有效票 366,633,247 贊成、0 反對；控股股東及聯繫人迴避。",
+            "tag": "②",
+            "title": "獨立股東表決"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "五菱工業集團",
+              "role": "seller"
+            },
+            {
+              "id": "b",
+              "name": "廣西汽車集團",
+              "role": "buyer"
+            }
+          ],
+          "title": "成品車銷售安排"
+        },
+        "caseArchetypeLabel": "持續關連交易 · 銷售框架",
+        "caseModalityShortLabel": "年度上限",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261112-00305-2026111200508",
+            "label": "通函：逐年舊及新上限",
+            "pages": [
+              11,
+              12
+            ]
+          },
+          {
+            "documentId": "YS-20261203-00305-2026120300479",
+            "label": "獨立股東投票結果",
+            "pages": [
+              1,
+              2
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "五菱工業集團",
+            "headline": "擴大可售成品車的規格及渠道",
+            "id": "cars",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "廣西汽車集團"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "廣西汽車集團",
+            "headline": "實際金額按訂單，不等於年度上限",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "五菱工業集團"
+          }
+        ],
+        "modality": "cash",
+        "status": "approved",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 129,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "銷售成品及新增車型",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"35,125,161,129\"><rect x=\"35\" y=\"125\" width=\"161\" height=\"129\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"36\" y=\"126\" width=\"3.5\" height=\"127\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"46\" y=\"133\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"64\" y=\"144.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"46\" y=\"169.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">五菱工業集團</text><text x=\"46\" y=\"243\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">銷售成品及新增車型</text></g>",
+              "title": "五菱工業集團",
+              "w": 161,
+              "x": 35,
+              "y": 125
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 129,
+              "id": "q",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "相關產品的採購方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"q\" data-ddk-bbox=\"447,125,161,129\"><rect x=\"447\" y=\"125\" width=\"161\" height=\"129\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"448\" y=\"126\" width=\"3.5\" height=\"127\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"458\" y=\"133\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"476\" y=\"144.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"458\" y=\"169.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">廣西汽車集團</text><text x=\"458\" y=\"243\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">相關產品的採購方</text></g>",
+              "title": "廣西汽車集團",
+              "w": 161,
+              "x": 447,
+              "y": 125
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "26",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "2,200萬 → 8,924.3萬",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"26\" data-ddk-bbox=\"722,65,308,71\"><rect x=\"722\" y=\"65\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"66\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"73\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"84.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"105.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2026 年</text><text x=\"733\" y=\"125\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">2,200萬 → 8,924.3萬</text></g>",
+              "title": "2026 年",
+              "w": 308,
+              "x": 722,
+              "y": 65
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "27",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "2,376萬 → 1.52834億",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"27\" data-ddk-bbox=\"722,162,308,71\"><rect x=\"722\" y=\"162\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"163\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"170\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"181.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"202.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2027 年</text><text x=\"733\" y=\"222\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">2,376萬 → 1.52834億</text></g>",
+              "title": "2027 年",
+              "w": 308,
+              "x": 722,
+              "y": 162
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "28",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "2,563萬 → 2.16535億",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"28\" data-ddk-bbox=\"722,260,308,71\"><rect x=\"722\" y=\"260\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"261\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"268\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"279.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"300.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">2028 年</text><text x=\"733\" y=\"320\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">2,563萬 → 2.16535億</text></g>",
+              "title": "2028 年",
+              "w": 308,
+              "x": 722,
+              "y": 260
+            }
+          ],
+          "gateX": 658,
+          "height": 438,
+          "leftPanel": {
+            "h": 410,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "關連成品車銷售",
+          "outcomeBadge": "獨立股東批准三年成品車銷售上限",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 410,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "各年度上限（人民幣）",
+          "status": "approved",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "已批准",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "cars",
+              "kind": "asset",
+              "label": "成品車銷售（含新增型號）",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  196,
+                  158
+                ],
+                [
+                  447,
+                  158
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "cars_pill",
+                "kind": "tx",
+                "text": "成品車銷售（含新增型號）",
+                "w": 197,
+                "x": 224,
+                "y": 143
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"cars\"><path d=\"M 196.0 158.0 L 440.0 158.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"196.0\" cy=\"158.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"447.0,158.0 438.5,162.4 438.5,153.6\" fill=\"#8a541a\" /><rect x=\"222\" y=\"141\" width=\"201\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"224\" y=\"143\" width=\"197\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"161.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">成品車銷售（含新增型號）</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "對價取決於實際訂單",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  447,
+                  224
+                ],
+                [
+                  196,
+                  224
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "對價取決於實際訂單",
+                "w": 197,
+                "x": 224,
+                "y": 209
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 447.0 224.0 L 203.0 224.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"447.0\" cy=\"224.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"196.0,224.0 204.5,219.6 204.5,228.4\" fill=\"#0d654d\" /><rect x=\"222\" y=\"207\" width=\"201\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"224\" y=\"209\" width=\"197\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"227.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">對價取決於實際訂單</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-10-22",
+          "detail": "擴充成品車銷售範圍及重訂其年度上限，其他條款不變。",
+          "evidence": {
+            "documentId": "YS-20261022-00305-2026102201067",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "簽署補充協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-12",
+          "detail": "通函日期11月13日，與交易所刊發日分列。",
+          "evidence": {
+            "documentId": "YS-20261112-00305-2026111200508",
+            "pages": [
+              1,
+              11,
+              12
+            ]
+          },
+          "kind": "circular",
+          "label": "交易所刊發通函",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "detail": "有效投票366,633,247票贊成、0票反對，非全體股東投票；廣西汽車及聯繫人按規定迴避。",
+          "evidence": {
+            "documentId": "YS-20261203-00305-2026120300479",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "shareholder_vote",
+          "label": "獨立股東批准三年成品車銷售上限",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "cap_2028",
+      "id": "HK-00305-20261022-finished-vehicle-cap-revision",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261022-00305-2026102201067",
+            "pages": [
+              1
+            ]
+          },
+          "firm": "Yu Ming Investment Management Limited",
+          "role": "FA",
+          "service": "financial_advice",
+          "side": "上市公司"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261112-00305-2026111200508",
+            "pages": [
+              1,
+              17,
+              42
+            ]
+          },
+          "firm": "Huajin Corporate Finance (International) Limited",
+          "role": "IFA",
+          "service": "independent_financial_advice",
+          "side": "獨立董事委員會及獨立股東"
+        }
+      ],
+      "mechanism": "非全資附屬公司五菱工業與控股股東廣西汽車簽補充協議，擴大所售成品車型號及銷售渠道。2026至2028年銷售上限由人民幣2,200萬、2,376萬及2,563萬元，上調為8,924.3萬、1.52834億及2.16535億元；12月3日獨立股東批准。其他採購、材料、公共設施和服務上限不屬本次修訂，批准上限並非已實現銷售。",
+      "name": "五菱汽車：調整向廣西汽車銷售成品車年度上限",
+      "parties": {
+        "採購方": "廣西汽車集團（上市公司控股股東）",
+        "標的": "補充協議下的成品車銷售",
+        "銷售方": "五菱工業集團（上市公司非全資附屬公司）"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "年度比率及金額超過豁免門檻，須經獨立股東批准；控股股東及聯繫人迴避。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A.36",
+          "evidence": {
+            "documentId": "YS-20261112-00305-2026111200508",
+            "pages": [
+              16,
+              52
+            ]
+          },
+          "label": "上市規則14A.36 独立股東批准"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "shareholder_vote",
+        "label": "獨立股東批准三年成品車銷售上限",
+        "status": "approved"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "2026 · 僅成品車銷售，不含其他服務。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261112-00305-2026111200508",
+            "pages": [
+              11,
+              12
+            ]
+          },
+          "key": "prior_cap_2026",
+          "label": "2026年舊上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 22000000
+        },
+        {
+          "approximate": false,
+          "basis": "2027 · 同口徑。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261112-00305-2026111200508",
+            "pages": [
+              11,
+              12
+            ]
+          },
+          "key": "prior_cap_2027",
+          "label": "2027年舊上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 23760000
+        },
+        {
+          "approximate": false,
+          "basis": "2028 · 同口徑。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261112-00305-2026111200508",
+            "pages": [
+              11,
+              12
+            ]
+          },
+          "key": "prior_cap_2028",
+          "label": "2028年舊上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 25630000
+        },
+        {
+          "approximate": false,
+          "basis": "2026 · 年度上限，非實際收入。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261112-00305-2026111200508",
+            "pages": [
+              11,
+              12
+            ]
+          },
+          "key": "cap_2026",
+          "label": "2026年修訂上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 89243000
+        },
+        {
+          "approximate": false,
+          "basis": "2027 · 年度上限，非實際收入。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261112-00305-2026111200508",
+            "pages": [
+              11,
+              12
+            ]
+          },
+          "key": "cap_2027",
+          "label": "2027年修訂上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 152834000
+        },
+        {
+          "approximate": false,
+          "basis": "2028 · 年度上限，非實際收入。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261112-00305-2026111200508",
+            "pages": [
+              11,
+              12
+            ]
+          },
+          "key": "cap_2028",
+          "label": "2028年修訂上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 216535000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -144904,6 +145386,14 @@
       "title": "中國誠通發展：新疆華電新特及翁牛特旗售後回租",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1021/2026102101075.pdf"
     },
+    "YS-20261022-00305-2026102201067": {
+      "caseId": "HK-00305-20261022-finished-vehicle-cap-revision",
+      "date": "2026-10-22",
+      "id": "YS-20261022-00305-2026102201067",
+      "publishedAt": "2026-10-22T18:34:00+08:00",
+      "title": "五菱汽車：修訂成品車銷售上限首公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102201067.pdf"
+    },
     "YS-20261022-00948-rights-prospectus": {
       "caseId": "HK-00948-20260812-alpha-rights",
       "date": "2026-10-22",
@@ -146651,6 +147141,15 @@
       "publishedAt": "2026-11-11T22:49:00+08:00",
       "title": "公告股東貸款資本化",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1111/2026111101449.pdf"
+    },
+    "YS-20261112-00305-2026111200508": {
+      "caseId": "HK-00305-20261022-finished-vehicle-cap-revision",
+      "date": "2026-11-12",
+      "documentDate": "2026-11-13",
+      "id": "YS-20261112-00305-2026111200508",
+      "publishedAt": "2026-11-12T17:12:00+08:00",
+      "title": "五菱汽車：修訂關連交易年度上限通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111200508.pdf"
     },
     "YS-20261112-00686-2026111200927": {
       "caseId": "HK-00686-20260930-yuqiao-zhaowang-wind-epc",
@@ -149821,6 +150320,13 @@
       "id": "YS-20261203-00201-2026120301474",
       "title": "華大酒店、順豪物業及順豪控股：出售 Postal Power 部分股權及股東貸款",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301474.pdf"
+    },
+    "YS-20261203-00305-2026120300479": {
+      "caseId": "HK-00305-20261022-finished-vehicle-cap-revision",
+      "date": "2026-12-03",
+      "id": "YS-20261203-00305-2026120300479",
+      "title": "五菱汽車：股東特別大會投票結果",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120300479.pdf"
     },
     "YS-20261203-00339-2026120300123": {
       "caseId": "HK-00339-20260911-general-mandate-placing",
