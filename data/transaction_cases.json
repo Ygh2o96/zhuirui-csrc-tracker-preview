@@ -140544,6 +140544,572 @@
           "value": "2027-01-04"
         }
       ]
+    },
+    {
+      "aliases": [
+        "友芝友生物",
+        "YZYBIO-B",
+        "YZY Biopharma",
+        "內資股定向發行",
+        "清洗豁免",
+        "特別授權"
+      ],
+      "category": "offer",
+      "code": "02496",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "三名董事",
+              "role": "buyer"
+            },
+            {
+              "id": "i",
+              "name": "友芝友生物",
+              "role": "listed"
+            }
+          ],
+          "outcomeBadge": "獨立股東已批准 · 清洗豁免有條件授出",
+          "title": "假定完成及持股"
+        },
+        "annotations": [],
+        "archetype": "connected_whitewash",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "三名董事",
+              "role": "buyer"
+            },
+            {
+              "id": "i",
+              "name": "友芝友生物",
+              "role": "listed"
+            }
+          ],
+          "title": "現有股東認購"
+        },
+        "caseArchetypeLabel": "特別授權內資股認購與清洗豁免",
+        "caseModalityShortLabel": "現金認購",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "label": "認購條款、先決條件及持股",
+            "pages": [
+              9,
+              10,
+              13,
+              21
+            ]
+          },
+          {
+            "documentId": "YS-20261117-02496-2026111700992",
+            "label": "獨立表決及清洗豁免",
+            "pages": [
+              3,
+              4,
+              5,
+              6,
+              8
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "三名董事",
+            "headline": "擬付現金人民幣 8,649 萬元",
+            "id": "cash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "友芝友生物"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "友芝友生物",
+            "headline": "擬發行 3,559.24 萬股",
+            "id": "shares",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "三名董事"
+          }
+        ],
+        "modality": "cash",
+        "stageDate": "2026-11-17",
+        "stageLabel": "獨立股東已批准 · 清洗豁免有條件授出",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 130,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "袁謙、周宏峰、Zhou Pengfei",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"s\" data-ddk-bbox=\"38,125,157,130\"><rect x=\"38\" y=\"125\" width=\"157\" height=\"130\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"39\" y=\"126\" width=\"3.5\" height=\"128\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"49\" y=\"133\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"67\" y=\"144.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"49\" y=\"169.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">三名董事</text><text x=\"49\" y=\"244\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">袁謙、周宏峰、Zhou Pen…</text></g>",
+              "title": "三名董事",
+              "w": 157,
+              "x": 38,
+              "y": 125
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 130,
+              "id": "i",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "02496 · 發行人",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"i\" data-ddk-bbox=\"445,125,160,130\"><rect x=\"445\" y=\"125\" width=\"160\" height=\"130\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"448.5\" y=\"128.5\" width=\"153\" height=\"123\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"456\" y=\"133\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"483\" y=\"144.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"456\" y=\"169.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">友芝友生物</text><text x=\"456\" y=\"244\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">02496 · 發行人</text></g>",
+              "title": "友芝友生物",
+              "w": 160,
+              "x": 445,
+              "y": 125
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 68,
+              "id": "concert",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "按通函交割情景",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"concert\" data-ddk-bbox=\"726,65,304,68\"><rect x=\"726\" y=\"65\" width=\"304\" height=\"68\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"727\" y=\"66\" width=\"3.5\" height=\"66\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"737\" y=\"80\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"764\" y=\"91.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"799\" y=\"92.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">一致行動組：69.82% → 74.50%</text><text x=\"737\" y=\"118\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">按通函交割情景</text></g>",
+              "title": "一致行動組：69.82% → 74.50%",
+              "w": 304,
+              "x": 726,
+              "y": 65
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 68,
+              "id": "vote",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "11 月 17 日獨立股東批准",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"vote\" data-ddk-bbox=\"726,161,304,68\"><rect x=\"726\" y=\"161\" width=\"304\" height=\"68\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"727\" y=\"162\" width=\"3.5\" height=\"66\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"737\" y=\"176\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"764\" y=\"187.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"799\" y=\"188.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">有條件授出清洗豁免</text><text x=\"737\" y=\"214\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">11 月 17 日獨立股東批准</text></g>",
+              "title": "有條件授出清洗豁免",
+              "w": 304,
+              "x": 726,
+              "y": 161
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 68,
+              "id": "reg",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "擬發行 35,592,400 股新內資股",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"reg\" data-ddk-bbox=\"726,257,304,68\"><rect x=\"726\" y=\"257\" width=\"304\" height=\"68\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"727\" y=\"258\" width=\"3.5\" height=\"66\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"737\" y=\"272\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"764\" y=\"283.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"799\" y=\"284.2\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.2\" font-weight=\"700\" fill=\"#0f172a\">待中國證監會註冊及交割</text><text x=\"737\" y=\"310\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">擬發行 35,592,400 股新內資股</text></g>",
+              "title": "待中國證監會註冊及交割",
+              "w": 304,
+              "x": 726,
+              "y": 257
+            }
+          ],
+          "gateX": 658,
+          "height": 440,
+          "leftPanel": {
+            "h": 412,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "擬認購與發行",
+          "outcomeBadge": "清洗豁免有條件授出",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 412,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "持股情景及交割條件",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "待註冊及交割",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "cash",
+              "kind": "cash",
+              "label": "擬付人民幣 8,649 萬元",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  195,
+                  159
+                ],
+                [
+                  445,
+                  159
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "cash_pill",
+                "kind": "tx",
+                "text": "擬付人民幣 8,649 萬元",
+                "w": 196,
+                "x": 222,
+                "y": 144
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"cash\"><path d=\"M 195.0 159.0 L 438.0 159.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"195.0\" cy=\"159.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"445.0,159.0 436.5,163.4 436.5,154.6\" fill=\"#0d654d\" /><rect x=\"220\" y=\"142\" width=\"200\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"222\" y=\"144\" width=\"196\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"320\" y=\"162.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">擬付人民幣 8,649 萬元</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "shares",
+              "kind": "shares",
+              "label": "擬發行 3,559.24 萬股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  445,
+                  221
+                ],
+                [
+                  195,
+                  221
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "shares_pill",
+                "kind": "tx",
+                "text": "擬發行 3,559.24 萬股",
+                "w": 196,
+                "x": 222,
+                "y": 206
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"shares\"><path d=\"M 445.0 221.0 L 202.0 221.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"445.0\" cy=\"221.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"195.0,221.0 203.5,216.6 203.5,225.4\" fill=\"#1c3d6e\" /><rect x=\"220\" y=\"204\" width=\"200\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"222\" y=\"206\" width=\"196\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"320\" y=\"224.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">擬發行 3,559.24 萬股</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-09-09",
+          "detail": "各方於 8 月 30 日簽訂有條件認購協議。",
+          "evidence": {
+            "documentId": "YS-20260909-02496-2026090901167",
+            "pages": [
+              1,
+              4,
+              5
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公告建議發行內資股及清洗豁免",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-16",
+          "detail": "須獨立表決通過，公告至交割間認購方及一致行動人士買賣投票權亦受條件限制。",
+          "evidence": {
+            "documentId": "YS-20261117-02496-2026111700992",
+            "pages": [
+              8
+            ]
+          },
+          "kind": "whitewash_grant",
+          "label": "執行人員有條件授出清洗豁免",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-17",
+          "detail": "兩項決議均獲 45,688,037 股獨立票贊成，反對零股。",
+          "evidence": {
+            "documentId": "YS-20261117-02496-2026111700992",
+            "pages": [
+              3,
+              4,
+              8
+            ]
+          },
+          "kind": "vote",
+          "label": "獨立股東已批准 · 清洗豁免有條件授出",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "subscription_cash",
+      "id": "HK-02496-20260909-domestic-share-subscription-whitewash",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              107
+            ]
+          },
+          "firm": "Changjiang Financial Services Co., Limited",
+          "role": "FA",
+          "service": "prc_transaction_financial_advice",
+          "side": "發行人（內地發行部分）"
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              1,
+              30,
+              65
+            ]
+          },
+          "firm": "BaoQiao Partners Capital Limited",
+          "role": "IFA",
+          "service": "whitewash_independent_financial_advice",
+          "side": "兩個獨立董事委員會及獨立股東",
+          "signatories": [
+            "Irene Poon"
+          ],
+          "signatureEvidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              65
+            ]
+          }
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              73,
+              77
+            ]
+          },
+          "firm": "AVISTA Valuation Advisory Limited",
+          "role": "Valuer",
+          "service": "property_valuation",
+          "side": "發行人",
+          "signatories": [
+            "Vincent C B Pang"
+          ],
+          "signatureEvidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              77
+            ]
+          }
+        },
+        {
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              74
+            ]
+          },
+          "firm": "Beijing Dacheng Law Offices, LLP (Wuhan)",
+          "role": "Legal",
+          "service": "prc_legal_advice",
+          "side": "發行人"
+        }
+      ],
+      "mechanism": "三名董事擬按每股人民幣 2.43 元認購 3,559.24 萬股新內資股，認購總額人民幣 8,648.95 萬元。認購人與一致行動人士合計持股預計由 69.82% 升至 74.50%。清洗豁免於 11 月 16 日有條件授出，獨立股東於 11 月 17 日批准；發行仍須取得中國證監會註冊決定並完成交割。",
+      "name": "友芝友生物：三名董事認購內資股與清洗豁免",
+      "parties": {
+        "發行人": "武漢友芝友生物製藥股份有限公司",
+        "認購人": "袁謙、周宏峰、Zhou Pengfei"
+      },
+      "processEvents": [
+        {
+          "date": "2026-10-30",
+          "detail": "11 月 3 日公告確認 10 月 30 日實際寄發。",
+          "evidence": {
+            "documentId": "YS-20261103-02496-2026110301416",
+            "pages": [
+              1
+            ]
+          },
+          "kind": "dispatch",
+          "label": "寄發正式通函",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-11-17",
+      "rules": [
+        {
+          "application": "三名認購人為董事，定向發行屬關連交易，須獨立股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A",
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              20,
+              21
+            ]
+          },
+          "label": "上市規則第 14A 章"
+        },
+        {
+          "application": "一致行動組合計持股擬由 69.82% 升至 74.50%，原須提出強制要約。執行人員已按條件授予豁免。",
+          "classificationStatus": "applied",
+          "code": "TC:26.1",
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              21
+            ]
+          },
+          "label": "收購守則規則 26.1 · 清洗豁免"
+        },
+        {
+          "application": "獨立表決已通過；公告至交割間，認購人及一致行動人士投票權變動仍受豁免條件限制。",
+          "classificationStatus": "applied",
+          "code": "TC:NOTE1-RULE26",
+          "evidence": {
+            "documentId": "YS-20261117-02496-2026111700992",
+            "pages": [
+              8
+            ]
+          },
+          "label": "規則 26 註釋 1 · 有條件豁免"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-17",
+        "eventKind": "vote",
+        "label": "獨立股東已批准 · 清洗豁免有條件授出",
+        "status": "approved"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "三名認購人應付合約總額，尚待交割。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              7,
+              10,
+              11
+            ]
+          },
+          "key": "subscription_cash",
+          "label": "內資股認購總額",
+          "precision": 2,
+          "unit": "money",
+          "value": 86489532
+        },
+        {
+          "approximate": false,
+          "basis": "特別授權發行內資股。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              9,
+              11
+            ]
+          },
+          "key": "subscription_price",
+          "label": "每股內資股認購價",
+          "precision": 2,
+          "unit": "price_per_share",
+          "value": 2.43
+        },
+        {
+          "approximate": true,
+          "basis": "通函估計扣除費用後金額。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              18
+            ]
+          },
+          "key": "net_proceeds",
+          "label": "預計認購淨額",
+          "precision": 2,
+          "unit": "money",
+          "value": 83000000
+        },
+        {
+          "basis": "袁謙 31,677,400 股、周宏峰 3,559,200 股、Zhou Pengfei 355,800 股。",
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              10
+            ]
+          },
+          "key": "new_shares",
+          "label": "擬發行內資股",
+          "unit": "shares",
+          "value": 35592400
+        },
+        {
+          "approximate": true,
+          "basis": "11 月 17 日股東會時的披露口徑。",
+          "evidence": {
+            "documentId": "YS-20261117-02496-2026111700992",
+            "pages": [
+              5,
+              6
+            ]
+          },
+          "key": "concert_pre",
+          "label": "認購方與一致行動人士持股（交易前）",
+          "unit": "percent",
+          "value": 69.82
+        },
+        {
+          "approximate": true,
+          "basis": "假定交割前股本無其他變動。",
+          "evidence": {
+            "documentId": "YS-20261117-02496-2026111700992",
+            "pages": [
+              5,
+              6
+            ]
+          },
+          "key": "concert_post",
+          "label": "認購方與一致行動人士持股（交割情景）",
+          "unit": "percent",
+          "value": 74.5
+        },
+        {
+          "basis": "先決條件須於此日或協議方另議日期前達成。",
+          "evidence": {
+            "documentId": "YS-20261030-02496-2026103001752",
+            "pages": [
+              6,
+              13
+            ]
+          },
+          "key": "long_stop",
+          "label": "最後期限",
+          "unit": "date",
+          "value": "2027-06-30"
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -145633,6 +146199,13 @@
       "title": "最终裁决公告",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0909/2026090901183.pdf"
     },
+    "YS-20260909-02496-2026090901167": {
+      "caseId": "HK-02496-20260909-domestic-share-subscription-whitewash",
+      "date": "2026-09-09",
+      "id": "YS-20260909-02496-2026090901167",
+      "title": "友芝友生物：建議發行新內資股及清洗豁免",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0909/2026090901167.pdf"
+    },
     "YS-20260910-01432-vote-proxy": {
       "caseId": "HK-01432-20251030-modern-dairy-conditional-cash",
       "date": "2026-09-10",
@@ -147760,6 +148333,13 @@
       "title": "公眾持股月度更新",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000624.pdf"
     },
+    "YS-20261030-02496-2026103001752": {
+      "caseId": "HK-02496-20260909-domestic-share-subscription-whitewash",
+      "date": "2026-10-30",
+      "id": "YS-20261030-02496-2026103001752",
+      "title": "友芝友生物：特別授權發行新內資股及清洗豁免通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103001752.pdf"
+    },
     "YS-20261030-03858-2026103001184": {
       "caseId": "HK-03858-20260824-boguty-tailings-expansion",
       "date": "2026-10-30",
@@ -148143,6 +148723,13 @@
       "id": "YS-20261103-02465-indonesia-circular",
       "title": "股權出售、回售權及股東貸款通函",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110302489.pdf"
+    },
+    "YS-20261103-02496-2026110301416": {
+      "caseId": "HK-02496-20260909-domestic-share-subscription-whitewash",
+      "date": "2026-11-03",
+      "id": "YS-20261103-02496-2026110301416",
+      "title": "友芝友生物：寄發通函公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110301416.pdf"
     },
     "YS-20261103-02565-h-placing": {
       "caseId": "HK-02565-20261103-pegbio-h-share-placing",
@@ -149373,6 +149960,13 @@
       "id": "YS-20261116-ed004b3c42fd",
       "title": "控股權交割及無條件強制現金要約",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111601369.pdf"
+    },
+    "YS-20261117-02496-2026111700992": {
+      "caseId": "HK-02496-20260909-domestic-share-subscription-whitewash",
+      "date": "2026-11-17",
+      "id": "YS-20261117-02496-2026111700992",
+      "title": "友芝友生物：獨立股東表決及有條件清洗豁免",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111700992.pdf"
     },
     "YS-20261117-03700-2026111701253": {
       "caseId": "HK-03700-20261009-guangzhou-kuaichuang",
