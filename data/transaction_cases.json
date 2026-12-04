@@ -141978,6 +141978,791 @@
           "value": "2027-04-30"
         }
       ]
+    },
+    {
+      "aliases": [
+        "德基科技",
+        "D&G Technology",
+        "北京游鈞",
+        "Youjun",
+        "德鈞智算",
+        "DGAI"
+      ],
+      "category": "disclosable",
+      "code": "01301",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "hainan",
+              "name": "德基海南附屬公司",
+              "role": "buyer"
+            },
+            {
+              "id": "beijing",
+              "name": "北京游鈞",
+              "role": "target"
+            },
+            {
+              "id": "jvBuyers",
+              "name": "德基及香港游鈞",
+              "role": "buyer"
+            },
+            {
+              "id": "jv",
+              "name": "德鈞智算",
+              "role": "listed"
+            },
+            {
+              "id": "demoBuyer",
+              "name": "北京游鈞",
+              "role": "buyer"
+            },
+            {
+              "id": "supplier",
+              "name": "廊坊德基機械",
+              "role": "seller"
+            }
+          ],
+          "outcomeBadge": "三項協議已簽 · 示範裝置開始籌備",
+          "title": "約定股權及進度"
+        },
+        "annotations": [],
+        "archetype": "disclosable_major",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "hainan",
+              "name": "德基海南附屬公司",
+              "role": "buyer"
+            },
+            {
+              "id": "beijing",
+              "name": "北京游鈞",
+              "role": "target"
+            },
+            {
+              "id": "jvBuyers",
+              "name": "德基及香港游鈞",
+              "role": "buyer"
+            },
+            {
+              "id": "jv",
+              "name": "德鈞智算",
+              "role": "listed"
+            },
+            {
+              "id": "demoBuyer",
+              "name": "北京游鈞",
+              "role": "buyer"
+            },
+            {
+              "id": "supplier",
+              "name": "廊坊德基機械",
+              "role": "seller"
+            }
+          ],
+          "title": "認購、增發與供應"
+        },
+        "caseArchetypeLabel": "入股、合營及示範供應",
+        "caseModalityShortLabel": "三項獨立協議",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-01301-2026110302355",
+            "label": "持股、認購及示範供應",
+            "pages": [
+              4,
+              5,
+              7,
+              12,
+              14,
+              15,
+              16
+            ]
+          },
+          {
+            "documentId": "YS-01301-2026111900945",
+            "label": "投後隱含估值及補充披露",
+            "pages": [
+              1,
+              3,
+              4
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "德基海南附屬公司",
+            "headline": "擬出資 RMB500萬",
+            "id": "subscribe",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "北京游鈞"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "北京游鈞",
+            "headline": "擬獲 4% 股權",
+            "id": "bejeq",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "德基海南附屬公司"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "德基及香港游鈞",
+            "headline": "擬出資 HK$2,000＋8,000",
+            "id": "jvCash",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "德鈞智算"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "德鈞智算",
+            "headline": "擬發 2,000＋8,000 股",
+            "id": "jvShares",
+            "kind": "shares",
+            "proposedOrTerminated": true,
+            "toLabel": "德基及香港游鈞"
+          },
+          {
+            "direction": "ltr",
+            "fromLabel": "北京游鈞",
+            "headline": "約定 RMB330萬",
+            "id": "demoPay",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "廊坊德基機械"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "廊坊德基機械",
+            "headline": "約定供應一套",
+            "id": "demoPod",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "北京游鈞"
+          }
+        ],
+        "modality": "mixed",
+        "stageDate": "2026-11-19",
+        "stageLabel": "三項協議已簽 · 示範裝置開始籌備",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 90,
+              "id": "hainan",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "擬設 · 認購方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"hainan\" data-ddk-bbox=\"38,83,169,90\"><rect x=\"38\" y=\"83\" width=\"169\" height=\"90\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"39\" y=\"84\" width=\"3.5\" height=\"88\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"49\" y=\"91\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"67\" y=\"102.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"49\" y=\"127.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">德基海南附屬公司</text><text x=\"49\" y=\"162\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">擬設 · 認購方</text></g>",
+              "title": "德基海南附屬公司",
+              "w": 169,
+              "x": 38,
+              "y": 83
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 90,
+              "id": "beijing",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "target",
+              "subtitle": "增資 · 現金流入",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"beijing\" data-ddk-bbox=\"432,83,174,90\"><rect x=\"432\" y=\"83\" width=\"174\" height=\"90\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"433\" y=\"84\" width=\"3.5\" height=\"88\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"443\" y=\"91\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"470\" y=\"102.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"443\" y=\"127.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">北京游鈞</text><text x=\"443\" y=\"162\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">增資 · 現金流入</text></g>",
+              "title": "北京游鈞",
+              "w": 174,
+              "x": 432,
+              "y": 83
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 90,
+              "id": "jvBuyers",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "兩方認購",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"jvBuyers\" data-ddk-bbox=\"38,232,169,90\"><rect x=\"38\" y=\"232\" width=\"169\" height=\"90\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"39\" y=\"233\" width=\"3.5\" height=\"88\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"49\" y=\"240\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"67\" y=\"251.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"49\" y=\"276.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">德基及香港游鈞</text><text x=\"49\" y=\"311\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">兩方認購</text></g>",
+              "title": "德基及香港游鈞",
+              "w": 169,
+              "x": 38,
+              "y": 232
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 90,
+              "id": "jv",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "listed",
+              "subtitle": "現有附屬公司",
+              "svg": "<g class=\"ddk-svg-box is-role-listed\" data-ddk-box=\"jv\" data-ddk-bbox=\"432,232,174,90\"><rect x=\"432\" y=\"232\" width=\"174\" height=\"90\" rx=\"4\" fill=\"#f7fafd\" stroke=\"#0f3d5e\" stroke-width=\"1.5\" /><rect x=\"435.5\" y=\"235.5\" width=\"167\" height=\"83\" rx=\"2.5\" fill=\"none\" stroke=\"#0f3d5e\" stroke-opacity=\"0.28\" stroke-width=\"0.9\" /><rect x=\"443\" y=\"240\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#e6eff8\" /><text x=\"470\" y=\"251.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">上市公司</text><text x=\"443\" y=\"276.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">德鈞智算</text><text x=\"443\" y=\"311\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">現有附屬公司</text></g>",
+              "title": "德鈞智算",
+              "w": 174,
+              "x": 432,
+              "y": 232
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 90,
+              "id": "demoBuyer",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "示範裝置買方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"demoBuyer\" data-ddk-bbox=\"38,381,169,90\"><rect x=\"38\" y=\"381\" width=\"169\" height=\"90\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"39\" y=\"382\" width=\"3.5\" height=\"88\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"49\" y=\"389\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"67\" y=\"400.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"49\" y=\"425.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">北京游鈞</text><text x=\"49\" y=\"460\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">示範裝置買方</text></g>",
+              "title": "北京游鈞",
+              "w": 169,
+              "x": 38,
+              "y": 381
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 90,
+              "id": "supplier",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "示範裝置供應方",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"supplier\" data-ddk-bbox=\"432,381,174,90\"><rect x=\"432\" y=\"381\" width=\"174\" height=\"90\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"433\" y=\"382\" width=\"3.5\" height=\"88\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"443\" y=\"389\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"461\" y=\"400.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"443\" y=\"425.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">廊坊德基機械</text><text x=\"443\" y=\"460\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">示範裝置供應方</text></g>",
+              "title": "廊坊德基機械",
+              "w": 174,
+              "x": 432,
+              "y": 381
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "eq",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "德基擬取得的增資後股權",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"eq\" data-ddk-bbox=\"721,83,308,75\"><rect x=\"721\" y=\"83\" width=\"308\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"722\" y=\"84\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"732\" y=\"91\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"759\" y=\"102.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"732\" y=\"127.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">北京游鈞 4%</text><text x=\"732\" y=\"147\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">德基擬取得的增資後股權</text></g>",
+              "title": "北京游鈞 4%",
+              "w": 308,
+              "x": 721,
+              "y": 83
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "control",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "德基仍控制及併表",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"control\" data-ddk-bbox=\"721,232,308,75\"><rect x=\"721\" y=\"232\" width=\"308\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"722\" y=\"233\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"732\" y=\"240\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"759\" y=\"251.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"732\" y=\"276.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">德鈞智算 60%／40%</text><text x=\"732\" y=\"296\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">德基仍控制及併表</text></g>",
+              "title": "德鈞智算 60%／40%",
+              "w": 308,
+              "x": 721,
+              "y": 232
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 75,
+              "id": "supply",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "簽約後開始籌備",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"supply\" data-ddk-bbox=\"721,381,308,75\"><rect x=\"721\" y=\"381\" width=\"308\" height=\"75\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"722\" y=\"382\" width=\"3.5\" height=\"73\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"732\" y=\"389\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"759\" y=\"400.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"732\" y=\"425.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">一套示範裝置</text><text x=\"732\" y=\"445\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">簽約後開始籌備</text></g>",
+              "title": "一套示範裝置",
+              "w": 308,
+              "x": 721,
+              "y": 381
+            }
+          ],
+          "gateX": 658,
+          "height": 533,
+          "leftPanel": {
+            "h": 505,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "三項獨立安排",
+          "outcomeBadge": "三項協議已簽 · 示範裝置開始籌備",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 505,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "協議條款及進度",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "各自履行",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "subscribe",
+              "kind": "cash",
+              "label": "擬出資 RMB500萬",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  207,
+                  105
+                ],
+                [
+                  432,
+                  105
+                ]
+              ],
+              "pillRect": {
+                "h": 27,
+                "id": "subscribe_pill",
+                "kind": "tx",
+                "text": "擬出資 RMB500萬",
+                "w": 201,
+                "x": 219,
+                "y": 92
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"subscribe\"><path d=\"M 207.0 105.0 L 425.0 105.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"207.0\" cy=\"105.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"432.0,105.0 423.5,109.4 423.5,100.6\" fill=\"#0d654d\" /><rect x=\"217\" y=\"90\" width=\"205\" height=\"31\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"219\" y=\"92\" width=\"201\" height=\"27\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"319.5\" y=\"109.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">擬出資 RMB500萬</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "bejeq",
+              "kind": "shares",
+              "label": "擬獲 4% 股權",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  432,
+                  151
+                ],
+                [
+                  207,
+                  151
+                ]
+              ],
+              "pillRect": {
+                "h": 27,
+                "id": "bejeq_pill",
+                "kind": "tx",
+                "text": "擬獲 4% 股權",
+                "w": 201,
+                "x": 219,
+                "y": 138
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"bejeq\"><path d=\"M 432.0 151.0 L 214.0 151.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"432.0\" cy=\"151.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"207.0,151.0 215.5,146.6 215.5,155.4\" fill=\"#1c3d6e\" /><rect x=\"217\" y=\"136\" width=\"205\" height=\"31\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"219\" y=\"138\" width=\"201\" height=\"27\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"319.5\" y=\"155.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">擬獲 4% 股權</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "jvCash",
+              "kind": "cash",
+              "label": "擬出資 HK$2,000＋8,000",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  207,
+                  254
+                ],
+                [
+                  432,
+                  254
+                ]
+              ],
+              "pillRect": {
+                "h": 27,
+                "id": "jvCash_pill",
+                "kind": "tx",
+                "text": "擬出資 HK$2,000＋8,000",
+                "w": 201,
+                "x": 219,
+                "y": 241
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"jvCash\"><path d=\"M 207.0 254.0 L 425.0 254.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"207.0\" cy=\"254.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"432.0,254.0 423.5,258.4 423.5,249.6\" fill=\"#0d654d\" /><rect x=\"217\" y=\"239\" width=\"205\" height=\"31\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"219\" y=\"241\" width=\"201\" height=\"27\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"319.5\" y=\"258.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">擬出資 HK$2,000＋8,000</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "shares",
+              "id": "jvShares",
+              "kind": "shares",
+              "label": "擬發 2,000＋8,000 股",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  432,
+                  300
+                ],
+                [
+                  207,
+                  300
+                ]
+              ],
+              "pillRect": {
+                "h": 27,
+                "id": "jvShares_pill",
+                "kind": "tx",
+                "text": "擬發 2,000＋8,000 股",
+                "w": 201,
+                "x": 219,
+                "y": 287
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-shares\" data-ddk-flow-kind=\"shares\" data-ddk-flow-group=\"shares\" data-flow-kind=\"shares\" data-ddk-arrow=\"jvShares\"><path d=\"M 432.0 300.0 L 214.0 300.0\" fill=\"none\" stroke=\"#1c3d6e\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"432.0\" cy=\"300.0\" r=\"3.4\" fill=\"#1c3d6e\" /><polygon points=\"207.0,300.0 215.5,295.6 215.5,304.4\" fill=\"#1c3d6e\" /><rect x=\"217\" y=\"285\" width=\"205\" height=\"31\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"219\" y=\"287\" width=\"201\" height=\"27\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1c3d6e\" stroke-width=\"1.2\" /><text x=\"319.5\" y=\"304.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1c3d6e\">擬發 2,000＋8,000 股</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "demoPay",
+              "kind": "cash",
+              "label": "約定 RMB330萬",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  207,
+                  403
+                ],
+                [
+                  432,
+                  403
+                ]
+              ],
+              "pillRect": {
+                "h": 27,
+                "id": "demoPay_pill",
+                "kind": "tx",
+                "text": "約定 RMB330萬",
+                "w": 201,
+                "x": 219,
+                "y": 390
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"demoPay\"><path d=\"M 207.0 403.0 L 425.0 403.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"207.0\" cy=\"403.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"432.0,403.0 423.5,407.4 423.5,398.6\" fill=\"#0d654d\" /><rect x=\"217\" y=\"388\" width=\"205\" height=\"31\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"219\" y=\"390\" width=\"201\" height=\"27\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"319.5\" y=\"407.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">約定 RMB330萬</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "demoPod",
+              "kind": "asset",
+              "label": "約定供應一套",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  432,
+                  449
+                ],
+                [
+                  207,
+                  449
+                ]
+              ],
+              "pillRect": {
+                "h": 27,
+                "id": "demoPod_pill",
+                "kind": "tx",
+                "text": "約定供應一套",
+                "w": 201,
+                "x": 219,
+                "y": 436
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"demoPod\"><path d=\"M 432.0 449.0 L 214.0 449.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"432.0\" cy=\"449.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"207.0,449.0 215.5,444.6 215.5,453.4\" fill=\"#8a541a\" /><rect x=\"217\" y=\"434\" width=\"205\" height=\"31\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"219\" y=\"436\" width=\"201\" height=\"27\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"319.5\" y=\"453.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">約定供應一套</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-11-03",
+          "detail": "股權認購、合營新股認購及組裝供應協議已簽，三項不互為條件。",
+          "evidence": {
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "披露三項協議",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-11-19",
+          "detail": "補充公告確認簽約後已開始籌備，並披露北京游鈞投後隱含價值。",
+          "evidence": {
+            "documentId": "YS-01301-2026111900945",
+            "pages": [
+              1,
+              4
+            ]
+          },
+          "kind": "progress",
+          "label": "披露示範裝置籌備進度",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "beijing_initial_cash",
+      "id": "HK-01301-20261103-youjun-subscription-jv-and-demonstration-supply",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "德基擬經海南附屬公司出資人民幣 500 萬元，認購北京游鈞增資後 4%；另透過德鈞智算增發組建 60／40 合營，德基保留控制權及併表；北京游鈞另向廊坊德基機械訂購一套人民幣 330 萬元示範裝置。三項安排不互為先決條件。",
+      "name": "德基科技：投資北京游鈞、德鈞智算合營及示範供應",
+      "parties": {
+        "上市公司": "德基科技控股有限公司",
+        "合營主體": "德鈞智算（DG Aequiflux Intelligence Limited）",
+        "合營投資方": "Infinite Galaxy Group Limited；北京游鈞擬設香港附屬公司",
+        "標的及示範裝置買方": "北京游鈞智算科技有限公司",
+        "示範裝置供應方": "廊坊德基機械科技有限公司",
+        "股權認購方": "德基科技擬設海南全資附屬公司"
+      },
+      "processEvents": [],
+      "progressDate": "2026-11-19",
+      "rules": [
+        {
+          "application": "三項安排合併衡量，一項或多項適用比率超過 5% 且低於 25%。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14",
+          "evidence": {
+            "documentId": "YS-01301-2026111900945",
+            "pages": [
+              4
+            ]
+          },
+          "label": "上市規則第 14 章 · 須予披露交易"
+        },
+        {
+          "application": "德鈞智算發新股令德基持股由 100% 攤薄至 60%，仍為併表附屬公司。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14.29",
+          "evidence": {
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              14
+            ]
+          },
+          "label": "上市規則 14.29 · 視作出售"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-19",
+        "eventKind": "progress",
+        "label": "三項協議已簽 · 示範裝置開始籌備",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "擬由德基海南附屬公司注入北京游鈞。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              4,
+              5
+            ]
+          },
+          "key": "beijing_initial_cash",
+          "label": "北京游鈞股權認購",
+          "precision": 2,
+          "unit": "money",
+          "value": 5000000
+        },
+        {
+          "basis": "北京游鈞增資後口徑。",
+          "evidence": {
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              4,
+              5
+            ]
+          },
+          "key": "beijing_initial_equity",
+          "label": "德基擬取得北京游鈞股權",
+          "unit": "percent",
+          "value": 4
+        },
+        {
+          "basis": "中網聯合（北京）能源服務有限公司。",
+          "evidence": {
+            "documentId": "YS-01301-2026111900945",
+            "pages": [
+              3
+            ]
+          },
+          "key": "co_investor_equity",
+          "label": "共同投資人擬取得北京游鈞股權",
+          "unit": "percent",
+          "value": 1
+        },
+        {
+          "approximate": false,
+          "basis": "人民幣 500 萬元 ÷ 4%；無外聘估值。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-01301-2026111900945",
+            "pages": [
+              1
+            ]
+          },
+          "key": "beijing_implied_post",
+          "label": "北京游鈞隱含投後股權價值",
+          "precision": 2,
+          "unit": "money",
+          "value": 125000000
+        },
+        {
+          "approximate": false,
+          "basis": "交割後 12 個月內且下一輪融資前可行使。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              7,
+              8
+            ]
+          },
+          "key": "beijing_follow_on_option",
+          "label": "德基追加投資選擇權上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 5000000
+        },
+        {
+          "approximate": false,
+          "basis": "於交割後 12 個月內且在下一輪融資前可行使；未承諾出資。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              7,
+              8
+            ]
+          },
+          "key": "beijing_option",
+          "label": "追加認購權上限",
+          "precision": 2,
+          "unit": "money",
+          "value": 5000000
+        },
+        {
+          "approximate": false,
+          "basis": "Infinite Galaxy 認購 2,000 股；款項付予德鈞智算。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              12
+            ]
+          },
+          "key": "jv_dg_cash",
+          "label": "德基合營新股認購款",
+          "precision": 2,
+          "unit": "money",
+          "value": 2000
+        },
+        {
+          "approximate": false,
+          "basis": "擬設香港附屬公司認購 8,000 股；款項付予德鈞智算。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              12
+            ]
+          },
+          "key": "jv_youjun_cash",
+          "label": "香港游鈞合營新股認購款",
+          "precision": 2,
+          "unit": "money",
+          "value": 8000
+        },
+        {
+          "basis": "由 100% 攤薄；仍控制及併表。",
+          "evidence": {
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              12,
+              14
+            ]
+          },
+          "key": "jv_dg_after",
+          "label": "德基合營後持股",
+          "unit": "percent",
+          "value": 60
+        },
+        {
+          "basis": "交割後持股。",
+          "evidence": {
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              12,
+              14
+            ]
+          },
+          "key": "jv_youjun_after",
+          "label": "香港游鈞合營後持股",
+          "unit": "percent",
+          "value": 40
+        },
+        {
+          "approximate": false,
+          "basis": "北京游鈞向廊坊德基機械採購一套；籌備已開始。",
+          "currency": "CNY",
+          "evidence": {
+            "corroboratingDocumentId": "YS-01301-2026111900945",
+            "corroboratingPages": [
+              4
+            ],
+            "documentId": "YS-01301-2026110302355",
+            "pages": [
+              15,
+              16
+            ]
+          },
+          "key": "demonstration_cash",
+          "label": "示範裝置供應合約",
+          "precision": 2,
+          "unit": "money",
+          "value": 3300000
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -142009,6 +142794,20 @@
       "id": "YS-01232-sgx-20260626",
       "title": "新交所債券上市確認",
       "url": "https://links.sgx.com/1.0.0/corporate-announcements/OZCIRG325648FK3C/12a4ca63b74693ba5fe842f7a589b5aaaf2e22d1313e57d0867dd90c5f761e00"
+    },
+    "YS-01301-2026110302355": {
+      "caseId": "HK-01301-20261103-youjun-subscription-jv-and-demonstration-supply",
+      "date": "2026-11-03",
+      "id": "YS-01301-2026110302355",
+      "title": "德基科技：北京游鈞投資、德鈞智算合營及示範裝置供應",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110302355.pdf"
+    },
+    "YS-01301-2026111900945": {
+      "caseId": "HK-01301-20261103-youjun-subscription-jv-and-demonstration-supply",
+      "date": "2026-11-19",
+      "id": "YS-01301-2026111900945",
+      "title": "德基科技：投資、合營及供應補充公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1119/2026111900945.pdf"
     },
     "YS-20180821-01569-ltn20180821007": {
       "caseId": "HK-01569-20180821-leed-international",
