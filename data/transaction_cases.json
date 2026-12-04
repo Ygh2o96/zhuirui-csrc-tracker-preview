@@ -140261,6 +140261,289 @@
           "value": 78883154
         }
       ]
+    },
+    {
+      "aliases": [
+        "金轮天地",
+        "Golden Wheel Tiandi",
+        "GW Realty",
+        "供股",
+        "清洗豁免",
+        "通函延寄"
+      ],
+      "category": "rights_issue",
+      "code": "01232",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "events": [
+        {
+          "date": "2026-11-12",
+          "detail": "股本重整、供股及白洗程序仍有條件。",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              3,
+              4,
+              5
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "公布建議供股及清洗豁免",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "max_gross",
+      "id": "HK-01232-20261112-conditional-rights-issue-and-whitewash",
+      "intervals": {},
+      "mandates": [
+        {
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              6,
+              40,
+              44
+            ]
+          },
+          "firm": "Hong Kong ZH Capital Co., Limited",
+          "role": "IFA",
+          "service": "independent_financial_advice",
+          "side": "獨立董事委員會及獨立股東"
+        }
+      ],
+      "mechanism": "擬在削減股本及股份拆細等安排生效後，每三股新股份供一股，每股 0.38 港元，上限 70,140,505 股，滿額毛額約 2,670 萬港元、預計淨額約 2,490 萬港元。本次不包銷，沒有最低募集金額。GW Realty 擬額外申請最多 1,300 萬股；若未取得有效清洗豁免，擬縮減獲配以避免觸發全面要約並維持至少 25% 公眾持股。12 月 3 日公布獲准延寄，通函不遲於 2027 年 1 月 4 日。",
+      "name": "金輪天地：建議三供一供股與清洗豁免",
+      "parties": {
+        "合資格股東": "按股權記錄比例取得供股權的合資格股東",
+        "擬額外認購及申請豁免方": "Golden Wheel Realty Company Limited",
+        "發行人": "金輪天地控股有限公司"
+      },
+      "processEvents": [
+        {
+          "date": "2026-12-03",
+          "detail": "延至不遲於 2027 年 1 月 4 日；未披露表決或其他修訂日期。",
+          "evidence": {
+            "documentId": "YS-20261203-01232-2026120301676",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "kind": "dispatch_extension",
+          "label": "執行人員同意延遲寄發",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2027-01-04",
+          "detail": "獲准延期的上限，而非確定寄發日。",
+          "evidence": {
+            "documentId": "YS-20261203-01232-2026120301676",
+            "pages": [
+              2
+            ]
+          },
+          "kind": "dispatch_deadline",
+          "label": "通函寄發最遲日期",
+          "state": "expected",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "progressDate": "2026-12-03",
+      "rightsExecution": {
+        "evidence": {
+          "documentId": "YS-20261112-01232-2026111201516",
+          "pages": [
+            3,
+            4,
+            5,
+            16
+          ]
+        },
+        "issuerLabel": "金輪天地",
+        "method": "excess"
+      },
+      "rules": [
+        {
+          "application": "現有股東額外獲配可觸發強制要約；擬申請清洗豁免，若缺有效豁免按公告縮減。",
+          "classificationStatus": "applied",
+          "code": "TC:26.1",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              4,
+              5,
+              16
+            ]
+          },
+          "label": "收購守則規則26 · 強制要約及清洗豁免"
+        },
+        {
+          "application": "執行人員已同意延至不遲於 2027 年 1 月 4 日。這項同意不等於授出清洗豁免。",
+          "classificationStatus": "applied",
+          "code": "TC:8.2",
+          "evidence": {
+            "documentId": "YS-20261203-01232-2026120301676",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "label": "收購守則規則8.2 · 通函寄發期限"
+        }
+      ],
+      "stage": {
+        "date": "2026-11-12",
+        "eventKind": "first_announcement",
+        "label": "供股仍待批准 · 通函獲准延期",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": true,
+          "basis": "上限，並非已募集。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              3
+            ]
+          },
+          "key": "max_gross",
+          "label": "滿額認購毛額（公告約數）",
+          "precision": 2,
+          "unit": "money",
+          "value": 26700000
+        },
+        {
+          "approximate": true,
+          "basis": "扣除相關發行開支的估算。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              3
+            ]
+          },
+          "key": "max_net",
+          "label": "滿額認購預計淨額",
+          "precision": 2,
+          "unit": "money",
+          "value": 24900000
+        },
+        {
+          "approximate": false,
+          "basis": "股本重整後每三股供一股。",
+          "currency": "HKD",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              3
+            ]
+          },
+          "key": "subscription_price",
+          "label": "每股供股價",
+          "precision": 2,
+          "unit": "money",
+          "value": 0.38
+        },
+        {
+          "basis": "合資格股東可按條款認購。",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              3
+            ]
+          },
+          "key": "rights_shares",
+          "label": "建議發行上限",
+          "unit": "shares",
+          "value": 70140505
+        },
+        {
+          "basis": "申請意向，並非獲配。",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              4,
+              16
+            ]
+          },
+          "key": "gw_excess_max",
+          "label": "GW Realty 擬申請的額外供股股份上限",
+          "unit": "shares",
+          "value": 13000000
+        },
+        {
+          "approximate": true,
+          "basis": "由33.65%變動。只在假定其他合資格股東不認購、一致行動人士及第6類人士按披露條件認購、GW Realty獲配1,300萬額外股情景。",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              4
+            ]
+          },
+          "key": "gw_post_scenario",
+          "label": "GW Realty 低承購情景持股",
+          "unit": "percent",
+          "value": 41.46
+        },
+        {
+          "approximate": true,
+          "basis": "由42.76%變動。只在假定其他合資格股東不認購、一致行動人士及第6類人士按披露條件認購、GW Realty獲配1,300萬額外股情景。",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              4
+            ]
+          },
+          "key": "family_post_scenario",
+          "label": "王氏家族一致行動組別低承購情景",
+          "unit": "percent",
+          "value": 51.33
+        },
+        {
+          "approximate": true,
+          "basis": "由50.81%變動。只在假定其他合資格股東不認購、一致行動人士及第6類人士按披露條件認購、GW Realty獲配1,300萬額外股情景。",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              4
+            ]
+          },
+          "key": "class6_post_scenario",
+          "label": "連同第6類推定人士低承購情景",
+          "unit": "percent",
+          "value": 60.05
+        },
+        {
+          "basis": "按公告以縮減方式避免觸發要約及跌穿公眾持股。",
+          "evidence": {
+            "documentId": "YS-20261112-01232-2026111201516",
+            "pages": [
+              16
+            ]
+          },
+          "key": "min_float",
+          "label": "無清洗豁免時的公眾持股底線",
+          "unit": "percent",
+          "value": 25
+        },
+        {
+          "basis": "不遲於此日；並非實際寄發。",
+          "evidence": {
+            "documentId": "YS-20261203-01232-2026120301676",
+            "pages": [
+              2
+            ]
+          },
+          "key": "dispatch_by",
+          "label": "獲准延期後通函寄發期限",
+          "unit": "date",
+          "value": "2027-01-04"
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -148660,6 +148943,13 @@
       "title": "两项风电EPC股东通函（11月13日落款）",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111200927.pdf"
     },
+    "YS-20261112-01232-2026111201516": {
+      "caseId": "HK-01232-20261112-conditional-rights-issue-and-whitewash",
+      "date": "2026-11-12",
+      "id": "YS-20261112-01232-2026111201516",
+      "title": "金輪天地：削減股本及股份拆細、建議供股及清洗豁免",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201516.pdf"
+    },
     "YS-20261112-02889-2026111201508": {
       "caseId": "HK-02889-20260821-seagull-residential-control",
       "date": "2026-11-12",
@@ -151883,6 +152173,13 @@
       "publishedAt": "2026-12-03T19:45:00+08:00",
       "title": "永利澳門：持續關連交易及知識產權許可年度上限",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302215.pdf"
+    },
+    "YS-20261203-01232-2026120301676": {
+      "caseId": "HK-01232-20261112-conditional-rights-issue-and-whitewash",
+      "date": "2026-12-03",
+      "id": "YS-20261203-01232-2026120301676",
+      "title": "金輪天地：獲准延遲寄發通函",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301676.pdf"
     },
     "YS-20261203-01269-2026120301843": {
       "caseId": "HK-01269-20260105-debt-scheme",
