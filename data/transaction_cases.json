@@ -139864,6 +139864,403 @@
           "value": 24.18
         }
       ]
+    },
+    {
+      "aliases": [
+        "中国电力",
+        "China Power",
+        "中電華元",
+        "中电华元",
+        "國電投核電技術服務",
+        "關連服務",
+        "14A.81"
+      ],
+      "category": "connected",
+      "code": "02380",
+      "comparables": {},
+      "comparisonEvidence": {},
+      "diagramSpec": {
+        "after": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "中電華元",
+              "role": "seller"
+            },
+            {
+              "id": "q",
+              "name": "國電投核電技術服務",
+              "role": "buyer"
+            }
+          ],
+          "outcomeBadge": "已簽第二份服務合同 · 合併披露",
+          "title": "合併判定規則門檻"
+        },
+        "annotations": [
+          {
+            "body": "12 月新增人民幣 4,888.36 萬元；第14A章門檻按兩份合同人民幣7,888.32萬元判定。",
+            "tag": "①",
+            "title": "最新合同與合併口徑分列"
+          }
+        ],
+        "archetype": "acquisition",
+        "before": {
+          "equityLinks": [],
+          "nodes": [
+            {
+              "id": "s",
+              "name": "中電華元",
+              "role": "seller"
+            },
+            {
+              "id": "q",
+              "name": "國電投核電技術服務",
+              "role": "buyer"
+            }
+          ],
+          "title": "同一對手的兩份合同"
+        },
+        "caseArchetypeLabel": "關連服務 · 兩份合同合併披露",
+        "caseModalityShortLabel": "分期應付",
+        "evidenceLinks": [
+          {
+            "documentId": "YS-20261203-02380-2026120301855",
+            "label": "合同金額及付款安排",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          {
+            "documentId": "YS-20261203-02380-2026120301855",
+            "label": "關連關係及合併口徑",
+            "pages": [
+              5,
+              6,
+              7
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "direction": "ltr",
+            "fromLabel": "中電華元",
+            "headline": "中電華元按兩份合同提供設備檢修服務",
+            "id": "service",
+            "kind": "asset",
+            "proposedOrTerminated": true,
+            "toLabel": "國電投核電技術服務"
+          },
+          {
+            "direction": "rtl",
+            "fromLabel": "國電投核電技術服務",
+            "headline": "採購方按核實進度分期付款；未披露實收",
+            "id": "pay",
+            "kind": "cash",
+            "proposedOrTerminated": true,
+            "toLabel": "中電華元"
+          }
+        ],
+        "modality": "cash",
+        "status": "active",
+        "topology": {
+          "boxes": [
+            {
+              "badge": "",
+              "code": "",
+              "h": 129,
+              "id": "s",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "seller",
+              "subtitle": "中國電力持股 55%",
+              "svg": "<g class=\"ddk-svg-box is-role-seller\" data-ddk-box=\"s\" data-ddk-bbox=\"35,125,161,129\"><rect x=\"35\" y=\"125\" width=\"161\" height=\"129\" rx=\"4\" fill=\"#ffffff\" stroke=\"#dfd0b6\" stroke-width=\"1.1\" /><rect x=\"36\" y=\"126\" width=\"3.5\" height=\"127\" rx=\"1.5\" fill=\"#8a541a\" /><rect x=\"46\" y=\"133\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#fcf6e8\" /><text x=\"64\" y=\"144.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c4a15\">卖方</text><text x=\"46\" y=\"169.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">中電華元</text><text x=\"46\" y=\"243\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">中國電力持股 55%</text></g>",
+              "title": "中電華元",
+              "w": 161,
+              "x": 35,
+              "y": 125
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 129,
+              "id": "q",
+              "jurisdiction": "",
+              "panel": "left",
+              "role": "buyer",
+              "subtitle": "合同採購方及付款方",
+              "svg": "<g class=\"ddk-svg-box is-role-buyer\" data-ddk-box=\"q\" data-ddk-bbox=\"447,125,161,129\"><rect x=\"447\" y=\"125\" width=\"161\" height=\"129\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7d4e2\" stroke-width=\"1.1\" /><rect x=\"448\" y=\"126\" width=\"3.5\" height=\"127\" rx=\"1.5\" fill=\"#0f3d5e\" /><rect x=\"458\" y=\"133\" width=\"36\" height=\"16\" rx=\"2\" fill=\"#eff4fa\" /><text x=\"476\" y=\"144.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f3d5e\">买方</text><text x=\"458\" y=\"169.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">國電投核電技術服務</text><text x=\"458\" y=\"243\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">合同採購方及付款方</text></g>",
+              "title": "國電投核電技術服務",
+              "w": 161,
+              "x": 447,
+              "y": 125
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "dec",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "人民幣 4,888.36 萬元（含稅）",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"dec\" data-ddk-bbox=\"722,65,308,71\"><rect x=\"722\" y=\"65\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"66\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"73\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"84.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"105.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">12 月 3 日 · 國和合同</text><text x=\"733\" y=\"125\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">人民幣 4,888.36 萬元（含稅）</text></g>",
+              "title": "12 月 3 日 · 國和合同",
+              "w": 308,
+              "x": 722,
+              "y": 65
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "mar",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "人民幣 2,999.96 萬元（含稅）",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"mar\" data-ddk-bbox=\"722,164,308,71\"><rect x=\"722\" y=\"164\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"165\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"172\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"183.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"204.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">3 月 9 日 · 海陽合同</text><text x=\"733\" y=\"224\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">人民幣 2,999.96 萬元（含稅）</text></g>",
+              "title": "3 月 9 日 · 海陽合同",
+              "w": 308,
+              "x": 722,
+              "y": 164
+            },
+            {
+              "badge": "",
+              "code": "",
+              "h": 71,
+              "id": "agg",
+              "jurisdiction": "",
+              "panel": "right",
+              "role": "target",
+              "subtitle": "人民幣 7,888.32 萬元",
+              "svg": "<g class=\"ddk-svg-box is-role-target\" data-ddk-box=\"agg\" data-ddk-bbox=\"722,263,308,71\"><rect x=\"722\" y=\"263\" width=\"308\" height=\"71\" rx=\"4\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" /><rect x=\"723\" y=\"264\" width=\"3.5\" height=\"69\" rx=\"1.5\" fill=\"#2b5b6c\" /><rect x=\"733\" y=\"271\" width=\"54\" height=\"16\" rx=\"2\" fill=\"#eef5f7\" /><text x=\"760\" y=\"282.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"9.5\" font-weight=\"700\" fill=\"#2b5b6c\">标的资产</text><text x=\"733\" y=\"303.0\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">第 14A.81 條 · 合併口徑</text><text x=\"733\" y=\"323\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"400\" fill=\"#5b6673\">人民幣 7,888.32 萬元</text></g>",
+              "title": "第 14A.81 條 · 合併口徑",
+              "w": 308,
+              "x": 722,
+              "y": 263
+            }
+          ],
+          "gateX": 658,
+          "height": 438,
+          "leftPanel": {
+            "h": 410,
+            "w": 616,
+            "x": 16,
+            "y": 14
+          },
+          "leftTitle": "關連服務與付款方向",
+          "outcomeBadge": "已簽第二份服務合同 · 合併披露",
+          "ownershipEdges": [],
+          "rightPanel": {
+            "h": 410,
+            "w": 380,
+            "x": 684,
+            "y": 14
+          },
+          "rightTitle": "兩份服務合同與規則口徑",
+          "status": "active",
+          "terminated": false,
+          "terminatedBanner": "",
+          "transitionLabel": "合併披露",
+          "txArrows": [
+            {
+              "bidirectional": false,
+              "group": "structural",
+              "id": "service",
+              "kind": "asset",
+              "label": "兩份獨立服務合同",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  196,
+                  158
+                ],
+                [
+                  447,
+                  158
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "service_pill",
+                "kind": "tx",
+                "text": "兩份獨立服務合同",
+                "w": 197,
+                "x": 224,
+                "y": 143
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-asset\" data-ddk-flow-kind=\"asset\" data-ddk-flow-group=\"structural\" data-flow-kind=\"asset\" data-ddk-arrow=\"service\"><path d=\"M 196.0 158.0 L 440.0 158.0\" fill=\"none\" stroke=\"#8a541a\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"196.0\" cy=\"158.0\" r=\"3.4\" fill=\"#8a541a\" /><polygon points=\"447.0,158.0 438.5,162.4 438.5,153.6\" fill=\"#8a541a\" /><rect x=\"222\" y=\"141\" width=\"201\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"224\" y=\"143\" width=\"197\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#8a541a\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"161.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#8a541a\">兩份獨立服務合同</text></g>",
+              "terminated": false
+            },
+            {
+              "bidirectional": false,
+              "group": "cash",
+              "id": "pay",
+              "kind": "cash",
+              "label": "按進度分期應付",
+              "panel": "left",
+              "pathPoints": [
+                [
+                  447,
+                  224
+                ],
+                [
+                  196,
+                  224
+                ]
+              ],
+              "pillRect": {
+                "h": 30,
+                "id": "pay_pill",
+                "kind": "tx",
+                "text": "按進度分期應付",
+                "w": 197,
+                "x": 224,
+                "y": 209
+              },
+              "step": "",
+              "sublabel": "",
+              "svg": "<g class=\"ddk-tx-arrow is-kind-cash\" data-ddk-flow-kind=\"cash\" data-ddk-flow-group=\"cash\" data-flow-kind=\"cash\" data-ddk-arrow=\"pay\"><path d=\"M 447.0 224.0 L 203.0 224.0\" fill=\"none\" stroke=\"#0d654d\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"447.0\" cy=\"224.0\" r=\"3.4\" fill=\"#0d654d\" /><polygon points=\"196.0,224.0 204.5,219.6 204.5,228.4\" fill=\"#0d654d\" /><rect x=\"222\" y=\"207\" width=\"201\" height=\"34\" rx=\"6\" fill=\"#fafaf7\" fill-opacity=\"0.92\" /><rect x=\"224\" y=\"209\" width=\"197\" height=\"30\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0d654d\" stroke-width=\"1.2\" /><text x=\"322.5\" y=\"227.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0d654d\">按進度分期應付</text></g>",
+              "terminated": false
+            }
+          ],
+          "width": 1080
+        }
+      },
+      "events": [
+        {
+          "date": "2026-03-09",
+          "detail": "按當時單獨計算，可獲全數豁免。",
+          "evidence": {
+            "documentId": "YS-20261203-02380-2026120301855",
+            "pages": [
+              2,
+              5
+            ]
+          },
+          "kind": "signing",
+          "label": "簽署海陽一期合同",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        },
+        {
+          "date": "2026-12-03",
+          "detail": "新增國和合同；同一關連對手在 12 個月內的兩筆按規則合併計算。",
+          "evidence": {
+            "documentId": "YS-20261203-02380-2026120301855",
+            "pages": [
+              1,
+              2,
+              5
+            ]
+          },
+          "kind": "first_announcement",
+          "label": "已簽第二份服務合同 · 合併披露",
+          "state": "actual",
+          "timeZone": "Asia/Hong_Kong"
+        }
+      ],
+      "headlineKey": "new_contract",
+      "id": "HK-02380-20261203-aggregated-overhaul-service-contracts",
+      "intervals": {},
+      "mandates": [],
+      "mechanism": "中國電力持股 55% 的中電華元，於 12 月 3 日與國電投核電技術服務簽署國和示範項目服務合同，含稅人民幣 4,888.36 萬元；同一雙方於 3 月 9 日另簽海陽一期服務合同，含稅人民幣 2,999.96 萬元。兩份按第 14A.81 條合併計算為人民幣 7,888.32 萬元，須公告及申報，毋須獨立股東批准。應付款按核實進度分期，公告未披露實收。",
+      "name": "中國電力：兩份關連設備檢修服務合同合併披露",
+      "parties": {
+        "上市公司": "中國電力國際發展有限公司",
+        "採購及付款方": "國電投核電技術服務有限公司（國電投間接非全資附屬公司）",
+        "最終控股股東": "國家電力投資集團有限公司（持中國電力約 65.81%）",
+        "服務方": "中電華元核電工程技術有限公司（中國電力持股 55%）"
+      },
+      "processEvents": [],
+      "progressDate": "2026-12-03",
+      "rules": [
+        {
+          "application": "同一關連對手且兩筆合同在 12 個月內，合併量度相關比率。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A.81",
+          "evidence": {
+            "documentId": "YS-20261203-02380-2026120301855",
+            "pages": [
+              5
+            ]
+          },
+          "label": "上市規則第14A.81條 · 合併計算"
+        },
+        {
+          "application": "海陽合同單獨完全豁免；合併後適用比率超過0.1%而低於5%，須公告及申報，豁免獨立股東批准。",
+          "classificationStatus": "applied",
+          "code": "HKEX:14A.76",
+          "evidence": {
+            "documentId": "YS-20261203-02380-2026120301855",
+            "pages": [
+              5
+            ]
+          },
+          "label": "上市規則第14A.76條 · 豁免門檻"
+        }
+      ],
+      "stage": {
+        "date": "2026-12-03",
+        "eventKind": "first_announcement",
+        "label": "已簽第二份服務合同 · 合併披露",
+        "status": "active"
+      },
+      "terms": [
+        {
+          "approximate": false,
+          "basis": "最新獨立合同，不含海陽合同。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02380-2026120301855",
+            "pages": [
+              2
+            ]
+          },
+          "key": "new_contract",
+          "label": "12 月 3 日國和合同含稅價",
+          "precision": 2,
+          "unit": "money",
+          "value": 48883554
+        },
+        {
+          "approximate": false,
+          "basis": "既有獨立合同，不是本次新增價款。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02380-2026120301855",
+            "pages": [
+              2
+            ]
+          },
+          "key": "prior_contract",
+          "label": "3 月 9 日海陽一期合同含稅價",
+          "precision": 2,
+          "unit": "money",
+          "value": 29999600
+        },
+        {
+          "approximate": false,
+          "basis": "兩份合同之和；用於規則比率，不另加至任一合同或列為收款。",
+          "currency": "CNY",
+          "evidence": {
+            "documentId": "YS-20261203-02380-2026120301855",
+            "pages": [
+              2,
+              5
+            ]
+          },
+          "key": "rule_aggregate",
+          "label": "第 14A.81 條合併含稅口徑",
+          "precision": 2,
+          "unit": "money",
+          "value": 78883154
+        }
+      ]
     }
   ],
   "coverage": "selected_verified_transactions",
@@ -151568,6 +151965,13 @@
       "id": "YS-20261203-02371-2026120302249",
       "title": "创联控股：成立人工智能合资公司",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302249.pdf"
+    },
+    "YS-20261203-02380-2026120301855": {
+      "caseId": "HK-02380-20261203-aggregated-overhaul-service-contracts",
+      "date": "2026-12-03",
+      "id": "YS-20261203-02380-2026120301855",
+      "title": "中國電力：設備檢修服務關連交易公告",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301855.pdf"
     },
     "YS-20261203-02409-2026120302333": {
       "caseId": "HK-02409-20261203-seacon-drybulk-time-charter",
