@@ -14630,11 +14630,43 @@
                 "name": "Binzhou Guotou",
                 "role": "最终客户",
                 "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5"
+              },
+              {
+                "name": "OCBC Singapore 与 OCBC China",
+                "role": "跨境总回报掉期对手方",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=220"
+              },
+              {
+                "name": "滨州国投投资管理集团有限公司",
+                "role": "承担全部盈亏的最终出资客户",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=220"
+              },
+              {
+                "name": "EasternGate Investments VCC — Aurora SF",
+                "role": "法律持股载体，按非酌情安排持有",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=220"
+              },
+              {
+                "name": "Fairshore Asset Management Company Pte. Ltd.",
+                "role": "投资管理人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221"
+              },
+              {
+                "name": "滨州国有资本投资运营集团有限公司",
+                "role": "最终出资客户直接母公司（全资）",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221"
+              },
+              {
+                "name": "滨州市人民政府国有资产监督管理委员会",
+                "role": "最终出资客户的实际控制人",
+                "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221"
               }
             ],
             "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
             "sources": [
-              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5"
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=220",
+              "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221"
             ]
           },
           {
