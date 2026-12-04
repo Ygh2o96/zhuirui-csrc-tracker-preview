@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-24",
+  "asOf": "2026-12-04",
   "offers": [
     {
       "discretionaryCapBps": 0,
@@ -125,6 +125,48 @@
       ],
       "stockCode": "02523",
       "upperBps": 400
+    },
+    {
+      "contractTerms": {
+        "discretionaryCapBps": 150,
+        "fixedBps": 250,
+        "sources": [
+          {
+            "page": 286,
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300007.pdf#page=286"
+          }
+        ],
+        "sponsorFee": {
+          "approximate": false,
+          "scope": "engagement",
+          "sources": [
+            {
+              "page": 434,
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300007.pdf#page=434"
+            }
+          ],
+          "unit": "CNY",
+          "value": "5000000"
+        },
+        "upperBps": 400
+      },
+      "estimatedExpenseBps": 1378,
+      "estimatedExpensesHkd": "62000000",
+      "grossHkd": "449918906",
+      "issuerId": "changzhou microintelligence co., ltd",
+      "kind": "priced_estimate",
+      "listingDate": "2026-12-04",
+      "name": "微亿智造",
+      "netHkd": "387900000",
+      "prospectusDate": "2026-11-23",
+      "roundId": "offering:03275:2026-11-23",
+      "sources": [
+        {
+          "page": 4,
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302228_c.pdf#page=4"
+        }
+      ],
+      "stockCode": "03275"
     },
     {
       "contractTerms": {
