@@ -10879,9 +10879,16 @@
       const t=txCase.terms?.find(v=>v.key==="rights_shares_base_max"&&v.value===27682964881);
       const p=txCase.terms?.find(v=>v.key==="subscription_price"&&v.value===0.9&&v.currency==="HKD");
       const f=documents?.[t?.evidence?.documentId], i=documents?.[txCase.stage?.status==="active"&&txCase.events?.find(e=>e.kind==="ifa_appointment")?.evidence?.documentId];
+      const stage = txCase.stage, docId = "YS-20261204-00017-2026120402402";
+      const originalStage = stage?.date === "2026-11-23" && stage.eventKind === "ifa_appointment";
+      const verifiedDelay = stage?.date === "2026-12-04" && stage.eventKind === "dispatch_delay" &&
+        documents?.[docId]?.caseId === txCase.id && documents[docId].url?.endsWith("/2026120402402.pdf") &&
+        txCase.events?.some(e => e.kind === "dispatch_delay" && e.date === stage.date && e.state === "actual" && e.evidence?.documentId === docId) &&
+        txCase.processEvents?.some(e => e.kind === "scheduled_circular" && e.date === "2026-12-10" && e.state === "expected" && e.evidence?.documentId === docId) &&
+        txCase.diagramSpec?.stageDate === stage.date && txCase.diagramSpec?.stageLabel === stage.label;
       if(!p||f?.caseId!==txCase.id||i?.caseId!==txCase.id||
          !f?.url?.endsWith("/2026111500051.pdf")||!i?.url?.endsWith("/2026112301390.pdf")||
-         txCase.stage.date!=="2026-11-23"||txCase.stage.eventKind!=="ifa_appointment"||!txCase.diagramSpec?.topology)return null;
+         (!originalStage && !verifiedDelay)||!txCase.diagramSpec?.topology)return null;
       return validateDiagramSpec({id:txCase.id,caseId:txCase.id,code:txCase.code,name:txCase.name,mechanism:txCase.mechanism,...cloneDeep(txCase.diagramSpec)});
     }
     if(txCase?.id==="HK-03380-20261030-logan-restructuring-implementation"){const x=buildVerifiedLoganALC(txCase,documents);return x&&validateDiagramSpec(x);}
