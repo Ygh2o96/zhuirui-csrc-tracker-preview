@@ -1915,8 +1915,14 @@
   white-space: nowrap;
 }
 
+.sponsor-league .spk-mini-bar {
+  display: block;
+  height: 7px;
+  border-radius: 2px;
+}
+
 .sponsor-league .spk-card .spk-lic-kpi .spk-mini-bar {
-  display: flex;
+  display: block;
   width: 100%;
   min-width: 0;
   margin-top: 3px;
