@@ -8805,6 +8805,17 @@ ul.offering-cornerstone-members li p {
   font-size: 11.5px;
 }
 
+.fee-sponsor-unit {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  gap: 2px;
+}
+
+.fee-sponsor-unit .fee-role-tag {
+  margin-left: 0;
+}
+
 .fee-inst-match {
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
@@ -22289,9 +22300,14 @@ button.ipo-inv-chip:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 4px 10px;
+  align-items: baseline;
+  gap: 2px 8px;
   font-size: 12px;
   margin-bottom: 4px;
+}
+.bench-tier-meta > span,
+.bench-tier-meta .prac-inline-count {
+  white-space: nowrap;
 }
 .bench-stack-bar {
   display: flex;
@@ -22320,11 +22336,6 @@ button.ipo-inv-chip:hover {
 .bench-seg.is-b3, .bench-dot.is-b3 { background: #3b6b94; }
 .bench-seg.is-b4, .bench-dot.is-b4 { background: #1e4268; }
 .bench-seg.is-b5, .bench-dot.is-b5 { background: #0f2942; }
-.bench-dist-counts {
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-top: 6px;
-}
 .bench-conv-rows {
   display: flex;
   flex-direction: column;
@@ -22361,18 +22372,24 @@ button.ipo-inv-chip:hover {
 .bench-conv-kpis dt {
   font-size: 11px;
   color: var(--muted);
+  white-space: nowrap;
+  overflow: visible;
+  word-break: keep-all;
 }
 .bench-conv-kpis dd {
   margin: 2px 0 0;
   font-size: 14px;
   font-weight: 700;
   color: #102a43;
+  overflow: visible;
+  word-break: keep-all;
 }
 .bench-conv-kpis dd small {
   display: block;
   font-size: 11px;
   font-weight: 400;
   color: var(--muted);
+  white-space: nowrap;
 }
 .bench-diag-copy {
   margin: 0 0 10px;
@@ -22991,6 +23008,264 @@ button.ipo-inv-chip:hover {
 }
 .bench-funnel-svg .fn-sp-note.is-out {
   fill: #b45309;
+}
+.bench-funnel-svg .fn-card-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  fill: #334e68;
+}
+.bench-funnel-svg .fn-card-val {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  fill: #102a43;
+}
+.bench-funnel-svg .fn-card-val.is-ro { fill: #8c2d19; }
+.bench-funnel-svg .fn-card-val.is-fresh { fill: #334155; }
+.bench-funnel-svg .fn-card-val.is-lat { fill: #1e4268; }
+.bench-funnel-svg .fn-card-val.is-out { fill: #b45309; }
+.bench-funnel-svg .fn-card-val.is-unaff { fill: #9a3412; }
+.bench-funnel-svg .fn-card-val.is-exit { fill: #475569; }
+.bench-funnel-svg .fn-card-sub {
+  font-size: 9.5px;
+  fill: #627d98;
+}
+.bench-funnel-svg .fn-elim-note {
+  font-size: 10px;
+  font-weight: 600;
+  fill: #334e68;
+}
+.bench-funnel-svg .fn-bucket-card {
+  cursor: pointer;
+}
+.bench-funnel-svg .fn-bucket-card:hover rect:first-child {
+  filter: drop-shadow(0 2px 4px rgba(16, 42, 67, 0.12));
+}
+.bench-funnel-svg .fn-bucket-card.is-active rect:first-child {
+  fill: #fdfcf7;
+}
+.funnel-corridor-pill.is-active {
+  background: #102a43;
+  color: #ffffff;
+  border-color: #102a43;
+}
+.funnel-corridor-pill.is-out.is-active {
+  background: #9a3412;
+  color: #ffffff;
+  border-color: #9a3412;
+}
+
+.tc-tier-pill.is-none {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.prac-ri-link {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e4268;
+  background: #eef4fa;
+  border: 1px solid #c5d9ec;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.prac-ri-link:hover {
+  background: #102a43;
+  color: #ffffff;
+  border-color: #102a43;
+}
+
+.gs-firm-row {
+  align-items: center;
+}
+.gs-firm-jumps {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.fee-inst-active-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Sortable Practitioner Table Headers */
+.tc-matrix-table thead th.prac-th-sortable {
+  padding: 0;
+}
+.prac-th-sort-btn,
+.tc-filter-pill,
+.bench-count-pill,
+.bench-quick-pill,
+.funnel-corridor-pill,
+.action-link-btn,
+.tc-tier-pill,
+.prac-role-tag,
+.prac-move-badge {
+  white-space: nowrap;
+}
+.tc-pulse-card > span {
+  white-space: nowrap;
+}
+.prac-drawer-kpis dt {
+  white-space: nowrap;
+}
+.prac-th-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+.tc-matrix-table thead th.col-num .prac-th-sort-btn {
+  justify-content: flex-end;
+}
+.prac-th-sort-btn:hover {
+  background: #efece3;
+  color: #102a43;
+}
+.tc-matrix-table thead th.is-sorted .prac-th-sort-btn {
+  color: #102a43;
+}
+.prac-sort-ind {
+  font-size: 10.5px;
+  color: #829ab1;
+}
+.tc-matrix-table thead th.is-sorted .prac-sort-ind {
+  color: #102a43;
+}
+
+/* Homegrown, Unaffiliated, Exited & TCRO Split Pills */
+.prac-role-tag.is-homegrown {
+  background: #e6f4ee;
+  color: #145a3e;
+  border: 1px solid #b5dec9;
+}
+.prac-role-tag.is-unaff,
+.prac-move-badge.is-unaff {
+  background: #fff3e6;
+  color: #9a3412;
+  border: 1px solid #f0c5a0;
+}
+.prac-role-tag.is-exit,
+.prac-move-badge.is-exit {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+.bench-count-pill.is-homegrown-pill {
+  border-color: #b5dec9;
+  background: #f6fbf8;
+}
+.bench-count-pill.is-homegrown-pill:hover {
+  border-color: #1b7f5a;
+  background: #eaf6f0;
+}
+.prac-tcro-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #102a43;
+}
+.prac-tcro-pill.is-solo {
+  border-color: #102a43;
+  background: #eef3f8;
+  color: #102a43;
+}
+.prac-tcro-pill.is-solo:hover {
+  background: #102a43;
+  color: #ffffff;
+}
+.prac-tcro-pill.is-joint {
+  border-color: #c27803;
+  background: #fef8ec;
+  color: #8c5308;
+}
+.prac-tcro-pill.is-joint:hover {
+  background: #b45309;
+  color: #ffffff;
+}
+.bench-roster-hint {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: #faf9f5;
+  border: 1px dashed #d9d5ca;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+/* Inline Spotlight Multi-Window Movement Feed & Corridor Locator */
+.bench-spot-moves {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--soft-line);
+}
+.bench-spot-moves-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+.bench-spot-moves-head h4 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  color: #102a43;
+}
+.prac-focus-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #102a43;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.bench-spot-moves-filters,
+.prac-tab3-move-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+.bench-spot-moves-list {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid #ebe8e0;
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 4px 10px;
+}
+.prac-move-empty {
+  padding: 14px 4px;
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
 }
 
 /* Inline Firm Roster Panel & Full Directory Search */

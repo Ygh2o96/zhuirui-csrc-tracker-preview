@@ -54,7 +54,7 @@
       }
     </script>
     <script>
-      window.__YS_DATA_VERSIONS = {"data/atlas_proceeds.json":"1a6fc3ed2d6f","data/csrc_tracker_public.json":"0a248c23745b","data/fee_roster.json":"1927c7d14d7a","data/ipo_microstructure.json":"4d7bdf1e97c5","data/offering_dossiers.json":"0d74d3f45bd0","data/offering_fees.json":"5ba39bd14b7c","data/practitioner_atlas.json":"adc55e31498f","data/practitioner_reps.json":"ad34e1bfbbdf","data/sponsor_leaderboard_demo.json":"76b39ae3084e","data/transaction_cases.json":"4d8c7d69932f"};
+      window.__YS_DATA_VERSIONS = {"data/atlas_proceeds.json":"520ad16450d3","data/csrc_tracker_public.json":"0a248c23745b","data/fee_roster.json":"1927c7d14d7a","data/ipo_microstructure.json":"f708ae1a3b09","data/offering_dossiers.json":"7e1770b41359","data/offering_fees.json":"5ba39bd14b7c","data/practitioner_atlas.json":"bec29010f4bb","data/practitioner_reps.json":"88ab904bd504","data/sponsor_leaderboard_demo.json":"76b39ae3084e","data/transaction_cases.json":"4d8c7d69932f"};
       (() => {
         if (typeof fetch !== "function" || location.protocol === "file:" || String(location.hostname || "").endsWith(".invalid")) return;
         const params = new URLSearchParams(location.search);
@@ -94,6 +94,12 @@
           if (typeof caches === "undefined" || !resClone) return;
           caches.open(CACHE_NAME).then(async (c) => {
             await c.put(vu, resClone);
+            const curVer = String(versions[u] || "");
+            let prevVer = null;
+            try { prevVer = localStorage.getItem("ys_cv_" + u); } catch (_) {}
+            if (!curVer || prevVer === curVer) return;
+            try { localStorage.setItem("ys_cv_" + u, curVer); } catch (_) {}
+            if (prevVer === null) return;
             const keys = await c.keys();
             const base = new URL(u, location.href).pathname;
             const targetHref = new URL(vu, location.href).href;
@@ -130,9 +136,9 @@
         window.__ysEarlyJson = early;
       })();
     </script>
-    <link rel="stylesheet" href="sponsor_leaderboard_demo.css?v=3fffd36adb7ccc25" />
+    <link rel="stylesheet" href="sponsor_leaderboard_demo.css?v=f1fde5b33e160d77" />
     <link rel="stylesheet" href="deal_diagram_kit.css?v=10031bd76b969c05" />
-    <link rel="stylesheet" href="styles.css?v=a4cdc9695a68d2f1" />
+    <link rel="stylesheet" href="styles.css?v=ce4225cc374b3acf" />
   </head>
   <body>
     <a class="skip-link" href="#workspaceMain">跳至主内容</a>
@@ -642,8 +648,7 @@
                   <option value="projectCount">项目总数</option>
                   <option value="econTotalHkdM">总经济（保荐费+估佣）</option>
                   <option value="econPerSponsorPrincipalHkdM">SP 人均经济（保荐+估佣）</option>
-                  <option value="econPerHkExecStaffHkdM">人均投行经济（不含ITP·常规代表+非SP RO）</option>
-                  <option value="econPerExecutionStaffHkdM">人均投行经济（含ITP·全部代表+非SP RO）</option>
+                  <option value="econPerExecutionStaffHkdM">执行人员人均经济（Rep+非SP RO）</option>
                   <option value="activeCount">公开申请中项目</option>
                   <option value="listedCount">已上市项目</option>
                   <option value="ahCount">A+H 项目</option>
@@ -968,7 +973,7 @@
             <p class="snapshot-meta" id="pracSnapshotMeta">香港证监会公众纪录册 · 第六类持牌机构与执业人员追踪</p>
           </div>
           <nav class="institution-tabs prac-main-tabs" aria-label="持牌追踪工作台切换">
-            <button type="button" class="is-tab-current" data-prac-tab="bench">机构梯队与牌照变动</button>
+            <button type="button" class="is-tab-current" data-prac-tab="bench">机构人员与牌照变动</button>
             <button type="button" data-prac-tab="takeovers">收购守则签署名册</button>
             <button type="button" data-prac-tab="mobility">全量持牌人员检索</button>
           </nav>
@@ -1045,8 +1050,8 @@
     </dialog>
 
     <template id="ddkScriptLoader"><script src="deal_diagram_kit.js?v=b68e7dd3368c36de"></script></template>
-    <script src="app.js?v=8e8d3c1c7fb482a2"></script>
-    <script defer src="sponsor_leaderboard_demo.js?v=4a3410b5bff1a28f"></script>
+    <script src="app.js?v=682e17c2d0aa3e2f"></script>
+    <script defer src="sponsor_leaderboard_demo.js?v=eea50b603f5ce647"></script>
     <script async src="https://events.vercount.one/js"></script>
   </body>
 </html>

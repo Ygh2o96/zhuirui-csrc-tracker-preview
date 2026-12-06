@@ -1369,142 +1369,14 @@ const sponsorDisplayRules = [
   { pattern: /China Sunrise/i, shortName: "华升", aliases: ["China Sunrise"] }
 ];
 
-const traditionalToSimplified = {
-  "萬": "万", "與": "与", "專": "专", "業": "业", "東": "东", "絲": "丝", "丟": "丢", "兩": "两", "嚴": "严", "喪": "丧", "個": "个", "豐": "丰",
-  "臨": "临", "為": "为", "麗": "丽", "舉": "举", "麼": "么", "義": "义", "烏": "乌", "樂": "乐", "喬": "乔", "習": "习", "鄉": "乡",
-  "書": "书", "買": "买", "亂": "乱", "爭": "争", "於": "于", "虧": "亏", "雲": "云", "亞": "亚", "產": "产", "畝": "亩", "親": "亲",
-  "褻": "亵", "嚲": "亸", "億": "亿", "僅": "仅", "從": "从", "侖": "仑", "倉": "仓", "儀": "仪", "們": "们", "價": "价", "眾": "众",
-  "優": "优", "會": "会", "傘": "伞", "偉": "伟", "傳": "传", "傷": "伤", "倫": "伦", "偽": "伪", "佇": "伫", "體": "体", "餘": "余",
-  "傭": "佣", "僉": "佥", "俠": "侠", "侶": "侣", "僥": "侥", "偵": "侦", "側": "侧", "僑": "侨", "儈": "侩", "儂": "侬", "儼": "俨",
-  "儉": "俭", "債": "债", "傾": "倾", "偻": "偻", "償": "偿", "儲": "储", "兒": "儿", "兌": "兑", "內": "内", "兩": "两", "冊": "册",
-  "寫": "写", "軍": "军", "農": "农", "馮": "冯", "沖": "冲", "決": "决", "況": "况", "凍": "冻", "淨": "净", "準": "准", "涼": "凉",
-  "減": "减", "湊": "凑", "凜": "凛", "幾": "几", "鳳": "凤", "憑": "凭", "凱": "凯", "擊": "击", "鑿": "凿", "剎": "刹", "劑": "剂",
-  "則": "则", "剛": "刚", "創": "创", "刪": "删", "別": "别", "剗": "刬", "剄": "刭", "剎": "刹", "劉": "刘", "劊": "刽", "劍": "剑",
-  "剝": "剥", "劇": "剧", "勸": "劝", "辦": "办", "務": "务", "勛": "勋", "動": "动", "勵": "励", "勁": "劲", "勞": "劳", "勢": "势",
-  "勻": "匀", "匭": "匦", "匯": "汇", "區": "区", "協": "协", "單": "单", "賣": "卖", "盧": "卢", "鹵": "卤", "衛": "卫", "卻": "却",
-  "廠": "厂", "廳": "厅", "歷": "历", "厲": "厉", "壓": "压", "厭": "厌", "廈": "厦", "縣": "县", "參": "参", "雙": "双", "發": "发",
-  "變": "变", "敘": "叙", "疊": "叠", "葉": "叶", "號": "号", "嘆": "叹", "嘰": "叽", "嚇": "吓", "嗎": "吗", "啟": "启", "吳": "吴",
-  "吶": "呐", "嘔": "呕", "員": "员", "聽": "听", "嗆": "呛", "嗚": "呜", "詠": "咏", "鹹": "咸", "響": "响", "啞": "哑", "嘩": "哗",
-  "噲": "哙", "喲": "哟", "嘜": "唛", "喚": "唤", "啄": "啄", "問": "问", "啓": "启", "啞": "哑", "嘖": "啧", "嘗": "尝", "嘮": "唠",
-  "嘯": "啸", "嘰": "叽", "噴": "喷", "噸": "吨", "嚨": "咙", "嚐": "尝", "嚮": "向", "嚶": "嘤", "嚴": "严", "囑": "嘱", "囂": "嚣",
-  "團": "团", "園": "园", "國": "国", "圖": "图", "圓": "圆", "聖": "圣", "場": "场", "壞": "坏", "塊": "块", "堅": "坚", "壇": "坛",
-  "壩": "坝", "墳": "坟", "墜": "坠", "壟": "垄", "壘": "垒", "墾": "垦", "執": "执", "堯": "尧", "報": "报", "塢": "坞", "墊": "垫",
-  "塵": "尘", "塹": "堑", "墮": "堕", "壯": "壮", "聲": "声", "殼": "壳", "壺": "壶", "處": "处", "備": "备", "複": "复", "夠": "够",
-  "頭": "头", "誇": "夸", "夾": "夹", "奪": "夺", "奮": "奋", "奧": "奥", "妝": "妆", "婦": "妇", "媽": "妈", "嫵": "妩", "嫻": "娴",
-  "嬌": "娇", "嬈": "娆", "娛": "娱", "媧": "娲", "嫗": "妪", "媼": "媪", "嬋": "婵", "嬸": "婶", "孫": "孙", "學": "学", "孿": "孪",
-  "寧": "宁", "寶": "宝", "實": "实", "寵": "宠", "審": "审", "寫": "写", "寬": "宽", "賓": "宾", "寢": "寝", "對": "对", "尋": "寻",
-  "導": "导", "將": "将", "爾": "尔", "塵": "尘", "嘗": "尝", "堯": "尧", "尷": "尴", "屍": "尸", "盡": "尽", "層": "层", "屜": "屉",
-  "屬": "属", "岡": "冈", "島": "岛", "峽": "峡", "崗": "岗", "巋": "岿", "嶇": "岖", "嶄": "崭", "嶼": "屿", "歲": "岁", "豈": "岂",
-  "嶺": "岭", "嶽": "岳", "巔": "巅", "幣": "币", "帥": "帅", "師": "师", "帳": "帐", "帶": "带", "幀": "帧", "幫": "帮", "幹": "干",
-  "幾": "几", "庫": "库", "廁": "厕", "廂": "厢", "廄": "厩", "廈": "厦", "廚": "厨", "廝": "厮", "廟": "庙", "廠": "厂", "廡": "庑",
-  "廢": "废", "廣": "广", "廩": "廪", "廬": "庐", "廳": "厅", "弒": "弑", "張": "张", "強": "强", "彆": "别", "彈": "弹", "彌": "弥",
-  "彎": "弯", "彙": "汇", "彥": "彦", "後": "后", "徑": "径", "從": "从", "徠": "徕", "復": "复", "徵": "征", "徹": "彻", "恆": "恒",
-  "恥": "耻", "悅": "悦", "悶": "闷", "惡": "恶", "惱": "恼", "惲": "恽", "愛": "爱", "愜": "惬", "愨": "悫", "愴": "怆", "愷": "恺",
-  "愾": "忾", "態": "态", "慣": "惯", "慘": "惨", "慚": "惭", "慟": "恸", "慪": "怄", "慫": "怂", "慮": "虑", "慳": "悭", "慶": "庆",
-  "憂": "忧", "憊": "惫", "憐": "怜", "憑": "凭", "憚": "惮", "憤": "愤", "憫": "悯", "憮": "怃", "憲": "宪", "憶": "忆", "懇": "恳",
-  "應": "应", "懌": "怿", "懍": "懔", "懟": "怼", "懣": "懑", "懲": "惩", "懶": "懒", "懷": "怀", "懸": "悬", "懺": "忏", "懼": "惧",
-  "懾": "慑", "戀": "恋", "戇": "戆", "戔": "戋", "戲": "戏", "戧": "戗", "戰": "战", "戩": "戬", "戶": "户", "拋": "抛", "挾": "挟",
-  "捨": "舍", "掃": "扫", "掄": "抡", "掙": "挣", "掛": "挂", "採": "采", "揀": "拣", "換": "换", "揮": "挥", "損": "损", "搖": "摇",
-  "搗": "捣", "搜": "搜", "搶": "抢", "摑": "掴", "摜": "掼", "摟": "搂", "摯": "挚", "摳": "抠", "摶": "抟", "撈": "捞", "撐": "撑",
-  "撓": "挠", "撥": "拨", "撫": "抚", "撲": "扑", "撳": "揿", "撻": "挞", "撾": "挝", "撿": "捡", "擁": "拥", "擄": "掳", "擇": "择",
-  "擊": "击", "擋": "挡", "擔": "担", "據": "据", "擠": "挤", "擬": "拟", "擯": "摈", "擰": "拧", "擱": "搁", "擲": "掷", "擴": "扩",
-  "擺": "摆", "擻": "擞", "擾": "扰", "攆": "撵", "攏": "拢", "攔": "拦", "攖": "撄", "攙": "搀", "攜": "携", "攝": "摄", "攢": "攒",
-  "攣": "挛", "攤": "摊", "攪": "搅", "攬": "揽", "敗": "败", "敘": "叙", "敵": "敌", "數": "数", "斂": "敛", "斃": "毙", "斕": "斓",
-  "斬": "斩", "斷": "断", "於": "于", "時": "时", "晉": "晋", "晝": "昼", "暈": "晕", "暉": "晖", "暢": "畅", "暫": "暂", "曄": "晔",
-  "曆": "历", "曇": "昙", "曉": "晓", "曖": "暧", "曠": "旷", "曨": "昽", "曬": "晒", "書": "书", "會": "会", "朧": "胧", "東": "东",
-  "極": "极", "構": "构", "槍": "枪", "楓": "枫", "梟": "枭", "櫃": "柜", "檸": "柠", "檢": "检", "樓": "楼", "標": "标", "樞": "枢",
-  "樣": "样", "樸": "朴", "樹": "树", "橋": "桥", "機": "机", "橢": "椭", "橫": "横", "檔": "档", "檯": "台", "檳": "槟", "檸": "柠",
-  "櫥": "橱", "櫻": "樱", "權": "权", "欄": "栏", "欽": "钦", "歐": "欧", "殲": "歼", "殺": "杀", "殼": "壳", "毀": "毁", "毆": "殴",
-  "畢": "毕", "氣": "气", "氫": "氢", "氬": "氩", "氳": "氲", "漢": "汉", "湯": "汤", "溝": "沟", "沒": "没", "淚": "泪", "淥": "渌",
-  "潔": "洁", "潛": "潜", "潤": "润", "澀": "涩", "淵": "渊", "淶": "涞", "淺": "浅", "漿": "浆", "澆": "浇", "湞": "浈", "濁": "浊",
-  "測": "测", "濟": "济", "瀏": "浏", "渾": "浑", "滸": "浒", "濃": "浓", "澤": "泽", "濤": "涛", "澗": "涧", "瀋": "沈", "瀘": "泸",
-  "濾": "滤", "瀟": "潇", "灑": "洒", "灣": "湾", "滅": "灭", "燈": "灯", "靈": "灵", "災": "灾", "爐": "炉", "點": "点", "煉": "炼",
-  "熾": "炽", "爍": "烁", "爛": "烂", "爭": "争", "爺": "爷", "牆": "墙", "牽": "牵", "犧": "牺", "狀": "状", "獨": "独", "狹": "狭",
-  "獅": "狮", "獎": "奖", "獵": "猎", "豬": "猪", "貓": "猫", "現": "现", "瑋": "玮", "環": "环", "璽": "玺", "瓊": "琼", "電": "电",
-  "畫": "画", "當": "当", "疇": "畴", "療": "疗", "瘡": "疮", "瘋": "疯", "瘍": "疡", "瘓": "痪", "瘞": "瘗", "瘡": "疮", "癆": "痨",
-  "癇": "痫", "癉": "瘅", "癒": "愈", "癘": "疠", "癟": "瘪", "癢": "痒", "癤": "疖", "癥": "症", "癧": "疬", "癩": "癞", "癬": "癣",
-  "癭": "瘿", "癮": "瘾", "癰": "痈", "癱": "瘫", "癲": "癫", "發": "发", "皚": "皑", "皰": "疱", "盜": "盗", "盞": "盏", "監": "监",
-  "盤": "盘", "盧": "卢", "眥": "眦", "眾": "众", "睏": "困", "睜": "睁", "矚": "瞩", "矯": "矫", "礦": "矿", "碼": "码", "磚": "砖",
-  "確": "确", "磧": "碛", "磯": "矶", "禪": "禅", "禮": "礼", "禱": "祷", "禍": "祸", "禎": "祯", "離": "离", "禿": "秃", "稅": "税",
-  "穀": "谷", "穌": "稣", "積": "积", "穎": "颖", "窩": "窝", "窪": "洼", "窮": "穷", "竄": "窜", "竅": "窍", "竇": "窦", "競": "竞",
-  "筆": "笔", "筍": "笋", "箋": "笺", "節": "节", "範": "范", "築": "筑", "篤": "笃", "簡": "简", "簽": "签", "簾": "帘", "籃": "篮",
-  "籌": "筹", "籤": "签", "籲": "吁", "粵": "粤", "糞": "粪", "糧": "粮", "糾": "纠", "紀": "纪", "紂": "纣", "約": "约", "紅": "红",
-  "紋": "纹", "納": "纳", "紐": "纽", "紓": "纾", "純": "纯", "紕": "纰", "紗": "纱", "紙": "纸", "級": "级", "紛": "纷", "紜": "纭",
-  "紡": "纺", "緊": "紧", "細": "细", "紱": "绂", "紳": "绅", "紹": "绍", "紺": "绀", "終": "终", "絆": "绊", "組": "组", "絎": "绗",
-  "結": "结", "絕": "绝", "絛": "绦", "絞": "绞", "絡": "络", "給": "给", "絢": "绚", "統": "统", "絲": "丝", "絳": "绛", "絹": "绢",
-  "綁": "绑", "綃": "绡", "綏": "绥", "經": "经", "綜": "综", "綠": "绿", "綢": "绸", "綣": "绻", "綫": "线", "維": "维", "綱": "纲",
-  "網": "网", "綴": "缀", "綵": "彩", "綸": "纶", "綹": "绺", "綺": "绮", "綻": "绽", "綽": "绰", "綾": "绫", "綿": "绵", "緄": "绲",
-  "緇": "缁", "緊": "紧", "緋": "绯", "緒": "绪", "緘": "缄", "緙": "缂", "線": "线", "緝": "缉", "緞": "缎", "締": "缔", "緡": "缗",
-  "緣": "缘", "編": "编", "緩": "缓", "緬": "缅", "緯": "纬", "練": "练", "緶": "缏", "緹": "缇", "緻": "致", "縈": "萦", "縉": "缙",
-  "縊": "缢", "縋": "缒", "縐": "绉", "縑": "缣", "縛": "缚", "縝": "缜", "縞": "缟", "縟": "缛", "縣": "县", "縫": "缝", "縭": "缡",
-  "縮": "缩", "縱": "纵", "縲": "缧", "縴": "纤", "縵": "缦", "縷": "缕", "縹": "缥", "總": "总", "績": "绩", "繃": "绷", "繅": "缫",
-  "繆": "缪", "繈": "襁", "繒": "缯", "織": "织", "繕": "缮", "繚": "缭", "繞": "绕", "繡": "绣", "繢": "缋", "繩": "绳", "繪": "绘",
-  "繫": "系", "繭": "茧", "繮": "缰", "繯": "缳", "繰": "缲", "繳": "缴", "繹": "绎", "繼": "继", "繽": "缤", "纈": "缬", "續": "续",
-  "纏": "缠", "纓": "缨", "纖": "纤", "纜": "缆", "缽": "钵", "罈": "坛", "罌": "罂", "罰": "罚", "羅": "罗", "羆": "罴", "羈": "羁",
-  "羋": "芈", "羥": "羟", "義": "义", "習": "习", "翹": "翘", "聖": "圣", "聞": "闻", "聯": "联", "聰": "聪", "聲": "声", "聳": "耸",
-  "職": "职", "聶": "聂", "聾": "聋", "肅": "肃", "脅": "胁", "脈": "脉", "脛": "胫", "脫": "脱", "腎": "肾", "腫": "肿", "腳": "脚",
-  "腸": "肠", "膚": "肤", "膠": "胶", "膽": "胆", "膾": "脍", "臉": "脸", "臍": "脐", "臏": "膑", "臘": "腊", "臚": "胪", "臟": "脏",
-  "臠": "脔", "臢": "臜", "臨": "临", "與": "与", "興": "兴", "舉": "举", "舊": "旧", "艙": "舱", "艦": "舰", "艱": "艰", "艷": "艳",
-  "藝": "艺", "節": "节", "薌": "芗", "蕪": "芜", "蘆": "芦", "蘇": "苏", "蘊": "蕴", "蘋": "苹", "藍": "蓝", "薊": "蓟", "虛": "虚",
-  "蟲": "虫", "蝕": "蚀", "蟻": "蚁", "蠶": "蚕", "衆": "众", "術": "术", "衛": "卫", "衝": "冲", "袞": "衮", "補": "补", "裝": "装",
-  "裡": "里", "製": "制", "複": "复", "褲": "裤", "襲": "袭", "見": "见", "觀": "观", "規": "规", "覓": "觅", "視": "视", "覘": "觇",
-  "覡": "觋", "覥": "觍", "覦": "觎", "親": "亲", "覬": "觊", "覯": "觏", "覲": "觐", "覷": "觑", "覺": "觉", "覽": "览", "覿": "觌",
-  "觔": "筋", "觴": "觞", "觸": "触", "訁": "讠", "訂": "订", "訃": "讣", "計": "计", "訊": "讯", "訌": "讧", "討": "讨", "訐": "讦",
-  "訓": "训", "訕": "讪", "訖": "讫", "託": "托", "記": "记", "訛": "讹", "訝": "讶", "訟": "讼", "訣": "诀", "訥": "讷", "訪": "访",
-  "設": "设", "許": "许", "訴": "诉", "診": "诊", "註": "注", "詁": "诂", "詆": "诋", "詎": "讵", "詐": "诈", "詒": "诒", "詔": "诏",
-  "評": "评", "詛": "诅", "詞": "词", "詠": "咏", "詢": "询", "詣": "诣", "試": "试", "詩": "诗", "詫": "诧", "詬": "诟", "詭": "诡",
-  "詮": "诠", "話": "话", "該": "该", "詳": "详", "詵": "诜", "詼": "诙", "誅": "诛", "誇": "夸", "誌": "志", "認": "认", "誑": "诳",
-  "誒": "诶", "誕": "诞", "誘": "诱", "語": "语", "誠": "诚", "誡": "诫", "誣": "诬", "誤": "误", "誥": "诰", "誦": "诵", "誨": "诲",
-  "說": "说", "誰": "谁", "課": "课", "誹": "诽", "誼": "谊", "調": "调", "諂": "谄", "諄": "谆", "談": "谈", "諉": "诿", "請": "请",
-  "諍": "诤", "諏": "诹", "諑": "诼", "諒": "谅", "論": "论", "諗": "谂", "諛": "谀", "諜": "谍", "諧": "谐", "諫": "谏", "諭": "谕",
-  "諮": "谘", "諱": "讳", "諳": "谙", "諶": "谌", "諷": "讽", "諸": "诸", "諺": "谚", "諾": "诺", "謀": "谋", "謁": "谒", "謂": "谓",
-  "謄": "誊", "謅": "诌", "謊": "谎", "謎": "谜", "謐": "谧", "謔": "谑", "謖": "谡", "謗": "谤", "謙": "谦", "講": "讲", "謝": "谢",
-  "謠": "谣", "謡": "谣", "謨": "谟", "謫": "谪", "謬": "谬", "謳": "讴", "謹": "谨", "謾": "谩", "譁": "哗", "證": "证", "譎": "谲",
-  "譏": "讥", "譖": "谮", "識": "识", "譙": "谯", "譚": "谭", "譜": "谱", "警": "警", "譫": "谵", "譯": "译", "議": "议", "譴": "谴",
-  "護": "护", "譽": "誉", "讀": "读", "變": "变", "讒": "谗", "讓": "让", "讕": "谰", "讖": "谶", "讚": "赞", "讜": "谠", "貝": "贝",
-  "貞": "贞", "負": "负", "財": "财", "貢": "贡", "貧": "贫", "貨": "货", "販": "贩", "貪": "贪", "貫": "贯", "責": "责", "貯": "贮",
-  "貴": "贵", "貶": "贬", "買": "买", "貸": "贷", "費": "费", "貼": "贴", "貽": "贻", "貿": "贸", "賀": "贺", "賁": "贲", "賂": "赂",
-  "賃": "赁", "賄": "贿", "資": "资", "賈": "贾", "賊": "贼", "賑": "赈", "賒": "赊", "賓": "宾", "賕": "赇", "賙": "赒", "賚": "赉",
-  "賜": "赐", "賞": "赏", "賠": "赔", "賡": "赓", "賢": "贤", "賣": "卖", "賤": "贱", "賦": "赋", "質": "质", "賬": "账", "賭": "赌",
-  "賴": "赖", "賵": "赗", "賺": "赚", "購": "购", "賽": "赛", "贄": "贽", "贅": "赘", "贈": "赠", "贊": "赞", "贍": "赡", "贏": "赢",
-  "贓": "赃", "贖": "赎", "贗": "赝", "贛": "赣", "趕": "赶", "趙": "赵", "趨": "趋", "躉": "趸", "躍": "跃", "躑": "踯", "躒": "跞",
-  "躓": "踬", "躕": "蹰", "躚": "跹", "躡": "蹑", "躥": "蹿", "躦": "躜", "軀": "躯", "車": "车", "軋": "轧", "軌": "轨", "軍": "军",
-  "軒": "轩", "軔": "轫", "軟": "软", "軤": "轷", "軫": "轸", "軲": "轱", "軸": "轴", "軹": "轵", "軺": "轺", "軻": "轲", "軼": "轶",
-  "軾": "轼", "較": "较", "輅": "辂", "輇": "辁", "載": "载", "輊": "轾", "輒": "辄", "輓": "挽", "輔": "辅", "輕": "轻", "輛": "辆",
-  "輜": "辎", "輝": "辉", "輞": "辋", "輟": "辍", "輥": "辊", "輦": "辇", "輩": "辈", "輪": "轮", "輯": "辑", "輸": "输", "輻": "辐",
-  "輾": "辗", "輿": "舆", "轂": "毂", "轄": "辖", "轅": "辕", "轆": "辘", "轉": "转", "轍": "辙", "轎": "轿", "轔": "辚", "轟": "轰",
-  "轡": "辔", "轢": "轹", "轤": "轳", "辦": "办", "辭": "辞", "辯": "辩", "農": "农", "逕": "迳", "這": "这", "連": "连", "週": "周",
-  "進": "进", "遊": "游", "運": "运", "過": "过", "達": "达", "違": "违", "遙": "遥", "遜": "逊", "遞": "递", "遠": "远", "適": "适",
-  "遲": "迟", "遷": "迁", "選": "选", "遺": "遗", "遼": "辽", "邁": "迈", "還": "还", "邇": "迩", "邊": "边", "邏": "逻", "鄧": "邓",
-  "鄭": "郑", "鄰": "邻", "鄲": "郸", "鄴": "邺", "鄶": "郐", "鄺": "邝", "酈": "郦", "醞": "酝", "醫": "医", "醬": "酱", "釀": "酿",
-  "釁": "衅", "釋": "释", "釐": "厘", "釒": "钅", "鈍": "钝", "鈔": "钞", "鐘": "钟", "鈣": "钙", "鈦": "钛", "鈞": "钧", "鈉": "钠",
-  "鋼": "钢", "鉅": "钜", "鉛": "铅", "鉤": "钩", "鉑": "铂", "銀": "银", "銅": "铜", "銘": "铭", "銳": "锐", "銷": "销", "鋁": "铝",
-  "鋒": "锋", "鋅": "锌", "錦": "锦", "錄": "录", "錢": "钱", "錫": "锡", "錯": "错", "錳": "锰", "錶": "表", "鍋": "锅", "鍍": "镀",
-  "鍛": "锻", "鍾": "钟", "鎂": "镁", "鎮": "镇", "鏈": "链", "鏡": "镜", "鏽": "锈", "鐵": "铁", "鑄": "铸", "鑑": "鉴", "鑒": "鉴",
-  "鑠": "铄", "鑣": "镳", "鑰": "钥", "鑽": "钻", "鑾": "銮", "長": "长", "門": "门", "閃": "闪", "閉": "闭", "開": "开", "閏": "闰",
-  "閑": "闲", "間": "间", "閔": "闵", "閘": "闸", "閡": "阂", "閣": "阁", "閥": "阀", "閨": "闺", "閩": "闽", "閭": "闾", "閱": "阅",
-  "閻": "阎", "闊": "阔", "闆": "板", "闈": "闱", "闔": "阖", "闖": "闯", "關": "关", "闞": "阚", "闡": "阐", "闢": "辟", "闥": "闼",
-  "阪": "坂", "陘": "陉", "陝": "陕", "陣": "阵", "陰": "阴", "陳": "陈", "陸": "陆", "陽": "阳", "隉": "陧", "隊": "队", "階": "阶",
-  "際": "际", "隨": "随", "險": "险", "隱": "隐", "隴": "陇", "隸": "隶", "雋": "隽", "雖": "虽", "雙": "双", "雜": "杂", "雞": "鸡",
-  "離": "离", "難": "难", "雲": "云", "電": "电", "霧": "雾", "霽": "霁", "靂": "雳", "靄": "霭", "靈": "灵", "靚": "靓", "靜": "静",
-  "頂": "顶", "頃": "顷", "項": "项", "順": "顺", "頇": "顸", "須": "须", "頊": "顼", "頌": "颂", "預": "预", "頑": "顽", "頒": "颁",
-  "頓": "顿", "頗": "颇", "領": "领", "頡": "颉", "頤": "颐", "頦": "颏", "頭": "头", "頰": "颊", "頲": "颋", "頸": "颈", "頻": "频",
-  "顆": "颗", "題": "题", "額": "额", "顎": "颚", "顏": "颜", "顓": "颛", "願": "愿", "顙": "颡", "顛": "颠", "類": "类", "顢": "颟",
-  "顥": "颢", "顧": "顾", "顫": "颤", "顬": "颥", "顯": "显", "顰": "颦", "顱": "颅", "顳": "颞", "顴": "颧", "風": "风", "颱": "台",
-  "颳": "刮", "颶": "飓", "颺": "扬", "飛": "飞", "饑": "饥", "飯": "饭", "飲": "饮", "飾": "饰", "飽": "饱", "餃": "饺", "餅": "饼",
-  "養": "养", "餌": "饵", "餓": "饿", "餘": "余", "餡": "馅", "館": "馆", "饋": "馈", "饒": "饶", "饗": "飨", "饞": "馋", "饢": "馕",
-  "馬": "马", "駁": "驳", "駐": "驻", "駕": "驾", "駛": "驶", "駝": "驼", "駟": "驷", "駢": "骈", "駭": "骇", "駱": "骆", "騎": "骑",
-  "騙": "骗", "騷": "骚", "驅": "驱", "驚": "惊", "驗": "验", "驢": "驴", "驥": "骥", "髏": "髅", "髒": "脏", "體": "体", "鬆": "松",
-  "鬍": "胡", "鬚": "须", "鬥": "斗", "鬧": "闹", "鬨": "哄", "鬱": "郁", "魎": "魉", "魘": "魇", "魚": "鱼", "魯": "鲁", "鮑": "鲍",
-  "鮮": "鲜", "鯉": "鲤", "鯨": "鲸", "鯊": "鲨", "鱷": "鳄", "鳥": "鸟", "鳩": "鸠", "鳳": "凤", "鳴": "鸣", "鴻": "鸿", "鵬": "鹏",
-  "鶴": "鹤", "鷗": "鸥", "鷹": "鹰", "鹼": "碱", "鹽": "盐", "麗": "丽", "麥": "麦", "黃": "黄", "點": "点", "黨": "党", "齊": "齐",
-  "齒": "齿", "龍": "龙", "龐": "庞", "龔": "龚",
-  "來": "来", "劃": "划", "勝": "胜", "夢": "梦", "宮": "宫", "嵐": "岚", "揚": "扬", "昇": "升", "榮": "荣", "歡": "欢",
-  "滄": "沧", "滙": "汇", "滬": "沪", "潯": "浔", "濰": "潍", "濱": "滨", "瀾": "澜", "無": "无", "熱": "热", "營": "营",
-  "瑤": "瑶", "礎": "础", "腦": "脑", "臥": "卧", "華": "华", "萊": "莱", "蓋": "盖", "蓮": "莲", "藥": "药", "蘭": "兰",
-  "詰": "诘", "賾": "赜", "鈴": "铃", "鋪": "铺", "鋰": "锂", "鎖": "锁", "鐳": "镭", "馭": "驭", "騰": "腾", "鱘": "鲟",
-  "鴿": "鸽", "麵": "面", "臺": "台", "証": "证"
-};
+const TRAD_TO_SIMP = (() => {
+  const t = "㑯㑳㑶㓨㘚㜄㜏㠏㥮㩜㩳㩵䁻䃮䊷䋙䋚䋹䋻䍦䎱䙡䜀䝼䥇䥑䥱䦛䦟䯀䰾䱷䱽䲁䲘䴉丟並乾亂亙亞佇佈佔併來侖侶侷俁係俔俠俥俬倀倆倈倉個們倖倫倲偉偑側偵偽傌傑傖傘備傢傭傯傳傴債傷傾僂僅僉僑僕僞僥僨僱價儀儁儂億儈儉儎儐儔儕儘償優儲儷儸儺儻儼兇兌兒兗內兩冊冑冪凈凍凜凱別刪剄則剋剎剗剛剝剮剴創剷劃劇劉劊劌劍劏劑劚勁動務勛勝勞勢勩勱勳勵勸勻匭匯匱區協卹卻卽厙厠厤厭厲厴參叄叢吒吳吶呂咼員唄唸問啓啞啟啢喎喚喪喫喬單喲嗆嗇嗊嗎嗚嗩嗶嘆嘍嘓嘔嘖嘗嘜嘩嘮嘯嘰嘵嘸嘽噁噓噚噝噠噥噦噯噲噴噸噹嚀嚇嚌嚐嚕嚙嚥嚦嚨嚮嚲嚳嚴嚶囀囁囂囅囈囉囌囑囪圇國圍園圓圖團垻埡埰執堅堊堖堝堯報場塊塋塏塒塗塚塢塤塵塹墊墜墮墰墳墶墻墾壇壋壎壓壘壙壚壜壞壟壠壢壩壪壯壺壼壽夠夢夥夾奐奧奩奪奬奮奼妝姍姦娛婁婦婭媧媯媰媼媽嫋嫗嫵嫺嫻嫿嬀嬃嬈嬋嬌嬙嬡嬤嬪嬰嬸孃孋孌孫學孿宮寀寢實寧審寫寬寵寶將專尋對導尷屆屍屓屜屢層屨屬岡峯峴島峽崍崑崗崙崢崬嵐嵗嵾嶁嶄嶇嶔嶗嶠嶢嶧嶨嶮嶸嶺嶼嶽巋巒巔巖巰巹帥師帳帶幀幃幓幗幘幟幣幫幬幹幾庫廁廂廄廈廎廕廚廝廟廠廡廢廣廩廬廳弒弔弳張強彆彈彌彎彔彙彠彥彫彲彿後徑從徠復徵徹恆恥悅悞悵悶悽惡惱惲惻愛愜愨愴愷愾慄態慍慘慚慟慣慤慪慫慮慳慶慺慼慾憂憊憐憑憒憖憚憤憫憮憲憶懇應懌懍懞懟懣懤懨懲懶懷懸懺懼懾戀戇戔戧戩戰戱戲戶抬拋挩挱挾捨捫捱捲掃掄掆掗掙掛採揀揚換揮揯損搖搗搵搶摑摜摟摯摳摶摺摻撈撏撐撓撝撟撣撥撫撲撳撻撾撿擁擄擇擊擋擓擔據擠擣擬擯擰擱擲擴擷擺擻擼擽擾攄攆攏攔攖攙攛攜攝攢攣攤攪攬敍敎敓敗敘敵數斂斃斆斕斬斷於旂旣昇時晉晝暈暉暘暢暫曄曆曇曉曏曖曠曨曬書會朧朮東枱枴柵柺査桿梔梘條梟梲棄棊棖棗棟棡棧棲棶椏椲楊楓楨業極榘榦榪榮榲榿構槍槓槤槧槨槮槳槶槼樁樂樅樑樓標樞樢樣樧樫樳樸樹樺樿橈橋機橢橫檁檉檔檜檟檢檣檮檯檳檸檻櫃櫓櫚櫛櫝櫞櫟櫥櫧櫨櫪櫫櫬櫱櫳櫸櫻欄欅權欏欒欖欞欽歎歐歟歡歲歷歸歿殘殞殤殨殫殭殮殯殰殲殺殻殼毀毆毿氂氈氌氣氫氬氳氾汎汙決沒沖況泝洩洶浹涇涗涼淒淚淥淨淩淪淵淶淺渙減渢渦測渾湊湞湧湯溈準溝溫溮溳溼滄滅滌滎滙滬滯滲滷滸滻滾滿漁漊漚漢漣漬漲漵漸漿潀潁潑潔潙潚潛潤潯潰潷潿澀澆澇澐澗澠澤澦澩澮澱澾濁濃濄濕濘濚濛濜濟濤濧濫濰濱濺濼濾瀂瀅瀆瀇瀉瀋瀏瀕瀘瀝瀟瀠瀦瀧瀨瀰瀲瀾灃灄灑灕灘灝灡灣灤灧灩災為烏烴無煉煒煙煢煥煩煬煱熅熒熗熱熲熾燁燈燉燒燙燜營燦燬燭燴燶燻燼燾爍爐爛爭爲爺爾牀牆牘牽犖犛犢犧狀狹狽猙猶猻獁獃獄獅獎獨獪獫獮獰獱獲獵獷獸獺獻獼玀現琱琺琿瑋瑒瑣瑤瑩瑪瑲璉璡璣璦璫璯環璵璸璽璿瓊瓏瓔瓚甌甕產産甦甯畝畢畫異畵當疇疊痙痠痾瘂瘋瘍瘓瘞瘡瘧瘮瘲瘺瘻療癆癇癉癒癘癟癡癢癤癥癧癩癬癭癮癰癱癲發皁皚皰皸皺盃盜盞盡監盤盧盪眞眥眾睏睜睞瞘瞜瞞瞶瞼矇矓矚矯硃硜硤硨硯碕碩碭碸確碼碽磑磚磠磣磧磯磽磾礄礆礎礙礦礪礫礬礱祕祿禍禎禕禡禦禪禮禰禱禿秈稅稈稏稜稟種稱穀穇穌積穎穠穡穢穩穫穭窩窪窮窯窵窶窺竄竅竇竈竊竪競筆筍筧筴箇箋箏節範築篋篔篠篤篩篳簀簍簑簞簡簣簫簹簽簾籃籌籔籙籛籜籟籠籤籩籪籬籮籲粧粵糉糝糞糧糭糰糲糴糶糹糾紀紂約紅紆紇紈紉紋納紐紓純紕紖紗紘紙級紛紜紝紡紬紮細紱紲紳紵紹紺紼紿絀終絃組絅絆絎結絕絛絝絞絡絢給絨絰統絲絳絶絹綁綃綆綈綉綌綏綐綑經綜綞綠綢綣綫綬維綯綰綱網綳綴綵綸綹綺綻綽綾綿緄緇緊緋緑緒緓緔緗緘緙線緝緞締緡緣緦編緩緬緯緱緲練緶緹緻緼縈縉縊縋縐縑縕縗縛縝縞縟縣縧縫縭縮縱縲縳縴縵縶縷縹總績繃繅繆繒織繕繚繞繡繢繩繪繫繭繮繯繰繳繸繹繼繽繾繿纇纈纊續纍纏纓纔纖纘纜缽罃罈罌罎罰罵罷羅羆羈羋羣羥羨義羶習翫翬翹翽耬耮聖聞聯聰聲聳聵聶職聹聽聾肅脅脈脛脣脩脫脹腎腖腡腦腫腳腸膃膕膚膞膠膩膽膾膿臉臍臏臘臚臟臠臢臥臨臺與興舉舊舘艙艤艦艫艱艷芻苧茲荊莊莖莢莧華菴菸萇萊萬萴萵葉葒葤葦葯葷蒐蒓蒔蒕蒞蒼蓀蓆蓋蓮蓯蓴蓽蔔蔘蔞蔣蔥蔦蔭蕁蕆蕎蕒蕓蕕蕘蕢蕩蕪蕭蕷薀薈薊薌薑薔薘薟薦薩薳薴薵薹薺藍藎藝藥藪藭藴藶藹藺蘀蘄蘆蘇蘊蘋蘚蘞蘢蘭蘺蘿虆處虛虜號虧虯蛺蛻蜆蝕蝟蝦蝨蝸螄螞螢螮螻螿蟄蟈蟎蟣蟬蟯蟲蟶蟻蠁蠅蠆蠍蠐蠑蠔蠟蠣蠨蠱蠶蠻衆衊術衕衚衛衝衞衹袞裊裏補裝裡製複褌褘褲褳褸褻襇襉襏襖襝襠襤襪襬襯襲襴覈見覎規覓視覘覡覥覦親覬覯覲覷覺覽覿觀觴觶觸訁訂訃計訊訌討訐訒訓訕訖託記訛訝訟訢訣訥訩訪設許訴訶診註証詁詆詎詐詒詔評詖詗詘詛詞詠詡詢詣試詩詫詬詭詮詰話該詳詵詼詿誄誅誆誇誌認誑誒誕誘誚語誠誡誣誤誥誦誨說説誰課誶誹誼誾調諂諄談諉請諍諏諑諒論諗諛諜諝諞諡諢諤諦諧諫諭諮諱諳諶諷諸諺諼諾謀謁謂謄謅謊謎謐謔謖謗謙謚講謝謠謡謨謫謬謭謳謹謾譁證譎譏譖識譙譚譜譟譫譭譯議譴護譸譽譾讀讅變讋讌讎讒讓讕讖讚讜讞豈豎豐豔豬豶貓貙貝貞貟負財貢貧貨販貪貫責貯貰貲貳貴貶買貸貺費貼貽貿賀賁賂賃賄賅資賈賊賑賒賓賕賙賚賜賞賠賡賢賣賤賦賧質賫賬賭賰賴賵賺賻購賽賾贄贅贇贈贊贋贍贏贐贓贔贖贗贛贜赬趕趙趨趲跡踐踰踴蹌蹕蹟蹠蹣蹤蹺躂躉躊躋躍躎躑躒躓躕躚躡躥躦躪軀車軋軌軍軑軒軔軛軟軤軫軲軸軹軺軻軼軾較輅輇輈載輊輒輓輔輕輛輜輝輞輟輥輦輩輪輬輯輳輸輻輼輾輿轀轂轄轅轆轉轍轎轔轟轡轢轤辦辭辮辯農迴逕這連週進遊運過達違遙遜遞遠遡適遲遷選遺遼邁還邇邊邏邐郟郵鄆鄉鄒鄔鄖鄧鄭鄰鄲鄴鄶鄺酇酈醃醖醜醞醟醣醫醬醱釀釁釃釅釋釐釒釓釔釕釗釘釙針釣釤釦釧釩釵釷釹釺釾鈀鈁鈃鈄鈅鈈鈉鈍鈎鈐鈑鈒鈔鈕鈞鈡鈣鈥鈦鈧鈮鈰鈳鈴鈷鈸鈹鈺鈽鈾鈿鉀鉅鉆鉈鉉鉋鉍鉑鉕鉗鉚鉛鉞鉢鉤鉦鉬鉭鉳鉶鉸鉺鉻鉿銀銃銅銍銑銓銖銘銚銛銜銠銣銥銦銨銩銪銫銬銱銳銷銹銻銼鋁鋃鋅鋇鋌鋏鋒鋙鋝鋟鋣鋤鋥鋦鋨鋩鋪鋭鋮鋯鋰鋱鋶鋸鋼錁錄錆錇錈錏錐錒錕錘錙錚錛錟錠錡錢錦錨錩錫錮錯録錳錶錸錼鍀鍁鍃鍅鍆鍇鍈鍊鍋鍍鍔鍘鍚鍛鍠鍤鍥鍩鍬鍰鍵鍶鍺鍼鍾鎂鎄鎇鎊鎌鎔鎖鎘鎚鎛鎡鎢鎣鎦鎧鎩鎪鎬鎭鎮鎰鎲鎳鎵鎶鎸鎿鏃鏇鏈鏌鏍鏐鏑鏗鏘鏜鏝鏞鏟鏡鏢鏤鏨鏰鏵鏷鏹鏺鏽鐃鐋鐐鐒鐓鐔鐘鐙鐝鐠鐥鐦鐧鐨鐫鐮鐯鐲鐳鐵鐶鐸鐺鐿鑄鑊鑌鑑鑒鑔鑕鑞鑠鑣鑥鑭鑰鑱鑲鑷鑹鑼鑽鑾鑿钁钂長門閂閃閆閈閉開閌閎閏閑閒間閔閘閡閣閤閥閨閩閫閬閭閱閲閶閹閻閼閽閾閿闃闆闇闈闊闋闌闍闐闒闓闔闕闖關闞闠闡闢闤闥陘陝陞陣陰陳陸陽隉隊階隕際隨險隯隱隴隸隻雋雖雙雛雜雞離難雲電霑霢霧霽靂靄靆靈靉靚靜靝靦靨鞏鞝鞦鞽韁韃韆韉韋韌韍韓韙韜韝韞韻響頁頂頃項順頇須頊頌頎頏預頑頒頓頗領頜頡頤頦頭頮頰頲頴頷頸頹頻頽顆題額顎顏顒顓顔願顙顛類顢顥顧顫顬顯顰顱顳顴風颭颮颯颱颳颶颸颺颻颼飀飄飆飈飛飠飢飣飥飩飪飫飭飯飱飲飴飼飽飾飿餃餄餅餈餉養餌餎餏餑餒餓餕餖餘餚餛餜餞餡館餬餱餳餵餶餷餺餼餾餿饁饃饅饈饉饊饋饌饑饒饗饜饞饢馬馭馮馱馳馴馹駁駐駑駒駔駕駘駙駛駝駟駡駢駭駰駱駸駿騁騂騅騌騍騎騏騖騙騤騧騫騭騮騰騶騷騸騾驀驁驂驃驄驅驊驌驍驏驕驗驚驛驟驢驤驥驦驪驫骯髏髒體髕髖髮鬆鬍鬚鬢鬥鬧鬨鬩鬮鬱鬹魎魘魚魛魢魨魯魴魷魺鮁鮃鮊鮋鮍鮎鮐鮑鮒鮓鮚鮜鮝鮞鮣鮦鮪鮫鮭鮮鮳鮶鮺鯀鯁鯇鯉鯊鯒鯔鯕鯖鯗鯛鯝鯡鯢鯤鯧鯨鯪鯫鯰鯴鯷鯽鯿鰁鰂鰃鰆鰈鰉鰌鰍鰏鰐鰒鰓鰛鰜鰟鰠鰣鰥鰧鰨鰩鰭鰮鰱鰲鰳鰵鰷鰹鰺鰻鰼鰾鱂鱅鱈鱉鱒鱔鱖鱗鱘鱝鱟鱠鱣鱤鱧鱨鱭鱯鱷鱸鱺鳥鳧鳩鳬鳲鳳鳴鳶鳾鴆鴇鴉鴒鴕鴛鴝鴞鴟鴣鴦鴨鴯鴰鴴鴷鴻鴿鵁鵂鵃鵐鵑鵒鵓鵜鵝鵠鵡鵪鵬鵮鵯鵰鵲鵷鵾鶄鶇鶉鶊鶓鶖鶘鶚鶡鶥鶩鶪鶬鶯鶲鶴鶹鶺鶻鶼鶿鷀鷁鷂鷄鷉鷊鷓鷖鷗鷙鷚鷥鷦鷫鷯鷲鷳鷴鷸鷹鷺鷽鸂鸇鸊鸌鸏鸕鸘鸚鸛鸝鸞鹵鹹鹺鹼鹽麗麥麩麪麫麯麴麵麼麽黃黌點黨黲黴黶黷黽黿鼂鼉鼕鼴齊齋齎齏齒齔齕齗齙齜齟齠齡齣齦齧齪齬齲齶齷龍龎龐龑龔龕龜鿁鿓";
+  const s = "㑔㑇㐹刾㘎㚯㛣㟆㤘㨫㧐擜䀥鿎䌶䌺䌻䌿䌾䍠䎬䙌䜧䞍䦂鿏䥾䦶䦷䯅鲃䲣䲝鳚鳤鹮丢并干乱亘亚伫布占并来仑侣局俣系伣侠伡私伥俩俫仓个们幸伦㑈伟㐽侧侦伪㐷杰伧伞备家佣偬传伛债伤倾偻仅佥侨仆伪侥偾雇价仪俊侬亿侩俭傤傧俦侪尽偿优储俪㑩傩傥俨凶兑儿兖内两册胄幂净冻凛凯别删刭则克刹刬刚剥剐剀创铲划剧刘刽刿剑㓥剂㔉劲动务勋胜劳势勚劢勋励劝匀匦汇匮区协恤却即厍厕历厌厉厣参叁丛咤吴呐吕呙员呗念问启哑启唡㖞唤丧吃乔单哟呛啬唝吗呜唢哔叹喽啯呕啧尝唛哗唠啸叽哓呒啴恶嘘㖊咝哒哝哕嗳哙喷吨当咛吓哜尝噜啮咽呖咙向亸喾严嘤啭嗫嚣冁呓啰苏嘱囱囵国围园圆图团坝垭采执坚垩垴埚尧报场块茔垲埘涂冢坞埙尘堑垫坠堕坛坟垯墙垦坛垱埙压垒圹垆坛坏垄垅坜坝塆壮壶壸寿够梦伙夹奂奥奁夺奖奋姹妆姗奸娱娄妇娅娲妫㛀媪妈袅妪妩娴娴婳妫媭娆婵娇嫱嫒嬷嫔婴婶娘㛤娈孙学孪宫采寝实宁审写宽宠宝将专寻对导尴届尸屃屉屡层屦属冈峰岘岛峡崃昆岗仑峥岽岚岁㟥嵝崭岖嵚崂峤峣峄峃崄嵘岭屿岳岿峦巅岩巯卺帅师帐带帧帏㡎帼帻帜币帮帱干几库厕厢厩厦庼荫厨厮庙厂庑废广廪庐厅弑吊弪张强别弹弥弯录汇彟彦雕彨佛后径从徕复征彻恒耻悦悮怅闷凄恶恼恽恻爱惬悫怆恺忾栗态愠惨惭恸惯悫怄怂虑悭庆㥪戚欲忧惫怜凭愦慭惮愤悯怃宪忆恳应怿懔蒙怼懑㤽恹惩懒怀悬忏惧慑恋戆戋戗戬战戯戏户擡抛捝挲挟舍扪挨卷扫抡㧏挜挣挂采拣扬换挥搄损摇捣揾抢掴掼搂挚抠抟折掺捞挦撑挠㧑挢掸拨抚扑揿挞挝捡拥掳择击挡㧟担据挤捣拟摈拧搁掷扩撷摆擞撸㧰扰摅撵拢拦撄搀撺携摄攒挛摊搅揽叙教敚败叙敌数敛毙敩斓斩断于旗既升时晋昼晕晖旸畅暂晔历昙晓向暧旷昽晒书会胧术东台拐栅拐查杆栀枧条枭棁弃棋枨枣栋㭎栈栖梾桠㭏杨枫桢业极矩干杩荣榅桤构枪杠梿椠椁椮桨椢椝桩乐枞梁楼标枢㭤样榝㭴桪朴树桦椫桡桥机椭横檩柽档桧槚检樯梼台槟柠槛柜橹榈栉椟橼栎橱槠栌枥橥榇蘖栊榉樱栏榉权椤栾榄棂钦叹欧欤欢岁历归殁残殒殇㱮殚僵殓殡㱩歼杀壳壳毁殴毵牦毡氇气氢氩氲泛泛污决没冲况溯泄汹浃泾涚凉凄泪渌净凌沦渊涞浅涣减沨涡测浑凑浈涌汤沩准沟温浉涢湿沧灭涤荥汇沪滞渗卤浒浐滚满渔溇沤汉涟渍涨溆渐浆潨颍泼洁沩㴋潜润浔溃滗涠涩浇涝沄涧渑泽滪泶浍淀㳠浊浓㳡湿泞溁蒙浕济涛㳔滥潍滨溅泺滤澛滢渎㲿泻沈浏濒泸沥潇潆潴泷濑弥潋澜沣滠洒漓滩灏㳕湾滦滟滟灾为乌烃无炼炜烟茕焕烦炀㶽煴荧炝热颎炽烨灯炖烧烫焖营灿毁烛烩㶶熏烬焘烁炉烂争为爷尔床墙牍牵荦牦犊牺状狭狈狰犹狲犸呆狱狮奖独狯猃狝狞㺍获猎犷兽獭献猕猡现雕珐珲玮玚琐瑶莹玛玱琏琎玑瑷珰㻅环玙瑸玺璇琼珑璎瓒瓯瓮产产苏宁亩毕画异画当畴叠痉酸疴痖疯疡痪瘗疮疟瘆疭瘘瘘疗痨痫瘅愈疠瘪痴痒疖症疬癞癣瘿瘾痈瘫癫发皂皑疱皲皱杯盗盏尽监盘卢荡真眦众困睁睐眍䁖瞒瞆睑蒙眬瞩矫朱硁硖砗砚埼硕砀砜确码䂵硙砖硵碜碛矶硗䃅硚硷础碍矿砺砾矾砻秘禄祸祯祎祃御禅礼祢祷秃籼税秆䅉棱禀种称谷䅟稣积颖秾穑秽稳获穞窝洼穷窑窎窭窥窜窍窦灶窃竖竞笔笋笕䇲个笺筝节范筑箧筼筿笃筛筚箦篓蓑箪简篑箫筜签帘篮筹䉤箓篯箨籁笼签笾簖篱箩吁妆粤粽糁粪粮粽团粝籴粜纟纠纪纣约红纡纥纨纫纹纳纽纾纯纰纼纱纮纸级纷纭纴纺䌷扎细绂绁绅纻绍绀绋绐绌终弦组䌹绊绗结绝绦绔绞络绚给绒绖统丝绛绝绢绑绡绠绨绣绤绥䌼捆经综缍绿绸绻线绶维绹绾纲网绷缀彩纶绺绮绽绰绫绵绲缁紧绯绿绪绬绱缃缄缂线缉缎缔缗缘缌编缓缅纬缑缈练缏缇致缊萦缙缢缒绉缣缊缞缚缜缟缛县绦缝缡缩纵缧䌸纤缦絷缕缥总绩绷缫缪缯织缮缭绕绣缋绳绘系茧缰缳缲缴䍁绎继缤缱䍀颣缬纩续累缠缨才纤缵缆钵䓨坛罂坛罚骂罢罗罴羁芈群羟羡义膻习玩翚翘翙耧耢圣闻联聪声耸聩聂职聍听聋肃胁脉胫唇修脱胀肾胨脶脑肿脚肠腽腘肤䏝胶腻胆脍脓脸脐膑腊胪脏脔臜卧临台与兴举旧馆舱舣舰舻艰艳刍苎兹荆庄茎荚苋华庵烟苌莱万荝莴叶荭荮苇药荤搜莼莳蒀莅苍荪席盖莲苁莼荜卜参蒌蒋葱茑荫荨蒇荞荬芸莸荛蒉荡芜萧蓣蕰荟蓟芗姜蔷荙莶荐萨䓕苧䓓苔荠蓝荩艺药薮䓖蕴苈蔼蔺萚蕲芦苏蕴苹藓蔹茏兰蓠萝蔂处虚虏号亏虬蛱蜕蚬蚀猬虾虱蜗蛳蚂萤䗖蝼螀蛰蝈螨虮蝉蛲虫蛏蚁蚃蝇虿蝎蛴蝾蚝蜡蛎蟏蛊蚕蛮众蔑术同胡卫冲卫只衮袅里补装里制复裈袆裤裢褛亵裥裥袯袄裣裆褴袜摆衬袭襕核见觃规觅视觇觋觍觎亲觊觏觐觑觉览觌观觞觯触讠订讣计讯讧讨讦讱训讪讫托记讹讶讼䜣诀讷讻访设许诉诃诊注证诂诋讵诈诒诏评诐诇诎诅词咏诩询诣试诗诧诟诡诠诘话该详诜诙诖诔诛诓夸志认诳诶诞诱诮语诚诫诬误诰诵诲说说谁课谇诽谊訚调谄谆谈诿请诤诹诼谅论谂谀谍谞谝谥诨谔谛谐谏谕咨讳谙谌讽诸谚谖诺谋谒谓誊诌谎谜谧谑谡谤谦谥讲谢谣谣谟谪谬谫讴谨谩哗证谲讥谮识谯谭谱噪谵毁译议谴护诪誉谫读谉变詟䜩雠谗让谰谶赞谠谳岂竖丰艳猪豮猫䝙贝贞贠负财贡贫货贩贪贯责贮贳赀贰贵贬买贷贶费贴贻贸贺贲赂赁贿赅资贾贼赈赊宾赇赒赉赐赏赔赓贤卖贱赋赕质赍账赌䞐赖赗赚赙购赛赜贽赘赟赠赞赝赡赢赆赃赑赎赝赣赃赪赶赵趋趱迹践逾踊跄跸迹跖蹒踪跷跶趸踌跻跃䟢踯跞踬蹰跹蹑蹿躜躏躯车轧轨军轪轩轫轭软轷轸轱轴轵轺轲轶轼较辂辁辀载轾辄挽辅轻辆辎辉辋辍辊辇辈轮辌辑辏输辐辒辗舆辒毂辖辕辘转辙轿辚轰辔轹轳办辞辫辩农回迳这连周进游运过达违遥逊递远溯适迟迁选遗辽迈还迩边逻逦郏邮郓乡邹邬郧邓郑邻郸邺郐邝酂郦腌酝丑酝蒏糖医酱酦酿衅酾酽释厘钅钆钇钌钊钉钋针钓钐扣钏钒钗钍钕钎䥺钯钫钘钭钥钚钠钝钩钤钣钑钞钮钧钟钙钬钛钪铌铈钶铃钴钹铍钰钸铀钿钾巨钻铊铉铇铋铂钷钳铆铅钺钵钩钲钼钽锫铏铰铒铬铪银铳铜铚铣铨铢铭铫铦衔铑铷铱铟铵铥铕铯铐铞锐销锈锑锉铝锒锌钡铤铗锋铻锊锓铘锄锃锔锇铓铺锐铖锆锂铽锍锯钢锞录锖锫锩铔锥锕锟锤锱铮锛锬锭锜钱锦锚锠锡锢错录锰表铼镎锝锨锪钫钔锴锳炼锅镀锷铡钖锻锽锸锲锘锹锾键锶锗针钟镁锿镅镑镰镕锁镉锤镈镃钨蓥镏铠铩锼镐镇镇镒镋镍镓鿔镌镎镞旋链镆镙镠镝铿锵镗镘镛铲镜镖镂錾镚铧镤镪䥽锈铙铴镣铹镦镡钟镫镢镨䦅锎锏镄镌镰䦃镯镭铁镮铎铛镱铸镬镔鉴鉴镲锧镴铄镳镥镧钥镵镶镊镩锣钻銮凿镢镋长门闩闪闫闬闭开闶闳闰闲闲间闵闸阂阁合阀闺闽阃阆闾阅阅阊阉阎阏阍阈阌阒板暗闱阔阕阑阇阗阘闿阖阙闯关阚阓阐辟阛闼陉陕升阵阴陈陆阳陧队阶陨际随险陦隐陇隶只隽虽双雏杂鸡离难云电沾霡雾霁雳霭叇灵叆靓静靔腼靥巩绱秋鞒缰鞑千鞯韦韧韨韩韪韬鞲韫韵响页顶顷项顺顸须顼颂颀颃预顽颁顿颇领颌颉颐颏头颒颊颋颕颔颈颓频颓颗题额颚颜颙颛颜愿颡颠类颟颢顾颤颥显颦颅颞颧风飐飑飒台刮飓飔飏飖飕飗飘飙飚飞饣饥饤饦饨饪饫饬饭飧饮饴饲饱饰饳饺饸饼糍饷养饵饹饻饽馁饿馂饾余肴馄馃饯馅馆糊糇饧喂馉馇馎饩馏馊馌馍馒馐馑馓馈馔饥饶飨餍馋馕马驭冯驮驰驯驲驳驻驽驹驵驾骀驸驶驼驷骂骈骇骃骆骎骏骋骍骓骔骒骑骐骛骗骙䯄骞骘骝腾驺骚骟骡蓦骜骖骠骢驱骅骕骁骣骄验惊驿骤驴骧骥骦骊骉肮髅脏体髌髋发松胡须鬓斗闹哄阋阄郁鬶魉魇鱼鱽鱾鲀鲁鲂鱿鲄鲅鲆鲌鲉鲏鲇鲐鲍鲋鲊鲒鲘鲞鲕䲟鲖鲔鲛鲑鲜鲓鲪鲝鲧鲠鲩鲤鲨鲬鲻鲯鲭鲞鲷鲴鲱鲵鲲鲳鲸鲮鲰鲶鲺鳀鲫鳊鳈鲗鳂䲠鲽鳇䲡鳅鲾鳄鳆鳃鳁鳒鳑鳋鲥鳏䲢鳎鳐鳍鳁鲢鳌鳓鳘鲦鲣鲹鳗鳛鳔鳉鳙鳕鳖鳟鳝鳜鳞鲟鲼鲎鲙鳣鳡鳢鲿鲚鳠鳄鲈鲡鸟凫鸠凫鸤凤鸣鸢䴓鸩鸨鸦鸰鸵鸳鸲鸮鸱鸪鸯鸭鸸鸹鸻䴕鸿鸽䴔鸺鸼鹀鹃鹆鹁鹈鹅鹄鹉鹌鹏鹐鹎雕鹊鹓鹍䴖鸫鹑鹒鹋鹙鹕鹗鹖鹛鹜䴗鸧莺鹟鹤鹠鹡鹘鹣鹚鹚鹢鹞鸡䴘鹝鹧鹥鸥鸷鹨鸶鹪鹔鹩鹫鹇鹇鹬鹰鹭鸴㶉鹯䴙鹱鹲鸬鹴鹦鹳鹂鸾卤咸鹾碱盐丽麦麸面面曲曲面么么黄黉点党黪霉黡黩黾鼋鼌鼍冬鼹齐斋赍齑齿龀龁龂龅龇龃龆龄出龈啮龊龉龋腭龌龙厐庞䶮龚龛龟䜤鿒";
+  const map = Object.create(null);
+  for (let i = 0; i < t.length; i++) map[t[i]] = s[i];
+  return map;
+})();
+const traditionalToSimplified = TRAD_TO_SIMP;
 
 // Presentation only: the licensed entity, sponsor ID and ranking inputs stay unchanged.
 const guolianCapitalMarketName = "Guolian Securities International Capital Market Co., Limited";
@@ -1558,6 +1430,135 @@ function sponsorShortName(name) {
   return result;
 }
 
+const INSTITUTION_SEARCH_ALIASES = {
+  cicc: "中金 中金公司 中金香港 中國國際金融 CICC China International Capital AEN894",
+  huatai: "华泰 华泰国际 华泰金融 華泰 華泰國際 華泰金融 HTSC Huatai Huatai Financial AOK809",
+  citic: "中信 中信证券 中信里昂 里昂 中信證券 中信里昂證券 CITIC CLSA CITIC CLSA AAK249 ABF671",
+  csi: "中信建投 中信建投国际 中信建投國際 CSC CSI China Securities International BAU112",
+  gtja: "国泰君安 国泰君安国际 國泰君安 國泰君安國際 GTJA Guotai Junan AGS488",
+  haitong: "海通 海通国际 海通國際 HTI Haitong Haitong International ADQ859",
+  cmbi: "招银 招银国际 招銀 招銀國際 CMBI CMB International AVM940",
+  ms: "摩根士丹利 大摩 摩根士丹利亞洲 MS Morgan Stanley AAD291",
+  gs: "高盛 高盛亚洲 高盛亞洲 GS Goldman Goldman Sachs ACC536 AAA849",
+  ubs: "瑞银 瑞银证券 瑞銀 瑞銀證券 UBS UBS Securities UBS AG BIN466 AEP554 AAD270",
+  jpm: "摩根大通 小摩 摩根大通證券 JPM JPMorgan J.P. Morgan JP Morgan AAB026",
+  ml: "美银 美银证券 美林 美銀 美銀證券 美林 BofA Merrill Merrill Lynch Bank of America AAC198 AAC352",
+  citi: "花旗 花旗环球 花旗環球 Citi Citigroup Citibank AAA137",
+  hsbc: "汇丰 汇丰企业融资 匯豐 滙豐 HSBC Hongkong Shanghai Banking ACX287 AAA523",
+  db: "德银 德意志 德意志银行 德銀 德意志銀行 DB Deutsche Deutsche Bank AAJ984 AAK077",
+  jefferies: "杰富瑞 傑富瑞 Jefferies ATS546",
+  macquarie: "麦格理 麥格理 Macquarie Macq AAC534",
+  bnpp: "法巴 法国巴黎 法巴证券 法國巴黎 BNP BNPP BNP Paribas AAF669",
+  boci: "中银 中银国际 中銀 中銀國際 BOCI BOC International AET863",
+  bocom: "交银 交银国际 交銀 交銀國際 BOCOM BOCOM International API271",
+  cms: "招商 招商证券 招商证券国际 招商證券 CMS CMSI China Merchants Securities AAI650",
+  ccbi: "建银 建银国际 建銀 建銀國際 CCBI CCB International AJO225",
+  abci: "农银 农银国际 農銀 農銀國際 ABCI ABC International AWL249",
+  icbci: "工银 工银国际 工銀 工銀國際 ICBCI ICBC International AQW615",
+  gf: "广发 广发融资 广发证券 廣發 廣發融資 廣發證券 GF GF Capital GF Securities AOB163",
+  galaxy: "银河 银河国际 中国银河 銀河 銀河國際 CGS China Galaxy AXM459",
+  sinolink: "国金 国金证券 國金 國金證券 Sinolink AAI195",
+  sws: "申万宏源 申萬宏源 SWS Shenwan Hongyuan ABC209",
+  cmbci: "民银 民银国际 民銀 民銀國際 CMBCI CMBC International BIY679",
+  spdb: "浦银 浦银国际 浦銀 浦銀國際 SPDB SPDBI BFZ375",
+  pingan: "平安 平安证券 平安資本 Ping An AWB701",
+  dbs: "星展 星展亚洲 星展亞洲 DBS DBS Asia AAE430",
+  nomura: "野村 野村国际 野村國際 Nomura AAF742",
+  everbright: "光大 光大融资 光大證券 光大融資 Everbright CEB Capital ACE409",
+  ceb: "光银 光银国际 光銀 光銀國際 CEB CEBI BGH296",
+  zhongtai: "中泰 中泰国际 中泰國際 Zhongtai BBY334",
+  xyzq: "兴证 兴证国际 興證 興證國際 XYZQ Industrial Securities BAK956",
+  guosen: "国信 国信证券 國信 國信證券 Guosen AUX600",
+  huaxing: "华兴 华兴资本 華興 華興資本 Huaxing China Renaissance AZX839",
+  guolian: "国联 国联国际 国联证券 國聯 國聯國際 Guolian BQU633",
+  orient: "东方 东方融资 東方 東方融資 Orient Orient Capital BDN128",
+  cinda: "信达 信达国际 信達 信達國際 Cinda AEE541",
+  sdic: "国投 国投证券 安信国际 國投 安信國際 SDIC Essence AVL376",
+  somerley: "新百利 新百利融资 新百利融資 Somerley Somerley Capital AAI504 BGJ739",
+  altus: "浩德 浩德融资 浩德融資 Altus Altus Capital AGH102",
+  gram: "嘉林 嘉林资本 嘉林資本 Gram Gram Capital BFT298",
+  redsun: "红日 红日资本 紅日 紅日資本 Red Sun Red Sun Capital BLR519",
+  octal: "八方 八方金融 Octal Octal Capital AAH509",
+  lego: "力高 力高企业融资 力高企業融資 Lego Lego Corporate Finance BGE921",
+  halcyon: "铠盛 鎧盛 Halcyon Halcyon Capital BAD783",
+  rainbow: "浤博 浤博资本 浤博資本 Rainbow Rainbow Capital BPB716",
+  quam: "华富 华富建业 華富 華富建業 Quam Quam Capital ACR487",
+  firstshg: "第一上海 First Shanghai AES612",
+  yuexiu: "越秀 越秀融资 越秀融資 Yuexiu Yue Xiu BOA034",
+  dongxing: "东兴 东兴证券 東興 東興證券 Dongxing BBY779",
+  guoyuan: "国元 国元融资 國元 國元融資 Guoyuan BDV271",
+  caitong: "财通 财通国际 財通 財通國際 Caitong BNO823",
+  soochow: "东吴 东吴证券 東吳 東吳證券 Soochow BBG379",
+  shanxi: "山西 山西证券 山西證券 Shanxi BIJ642",
+  bnp: "法巴 法国巴黎 法國巴黎 BNP BNPP BNP Paribas AAF669",
+  bofa: "美银 美银证券 美林 美銀 美銀證券 BofA Merrill Merrill Lynch AAC198 AAC352",
+  goldman: "高盛 高盛亚洲 高盛亞洲 GS Goldman Goldman Sachs ACC536 AAA849",
+};
+
+const INSTITUTION_ALIAS_LOOKUP = (() => {
+  const byToken = new Map();
+  for (const [k, raw] of Object.entries(INSTITUTION_SEARCH_ALIASES)) {
+    const folded = normalizeSearchText(`${k} ${raw}`);
+    byToken.set(k, folded);
+    for (const tok of folded.split(" ")) {
+      if (tok && tok.length >= 2 && !byToken.has(tok)) byToken.set(tok, folded);
+    }
+  }
+  return byToken;
+})();
+
+function matchesMultiTokenSearch(blob, normalizedQ) {
+  if (!normalizedQ) return true;
+  if (!blob) return false;
+  if (blob.includes(normalizedQ)) return true;
+  const toks = normalizedQ.split(" ").filter(Boolean);
+  return toks.length > 1 && toks.every((tok) => blob.includes(tok));
+}
+
+let _instBlobMemo = { atlas: null, roster: null, live: null, map: new Map() };
+function getInstitutionSearchBlob(key) {
+  const raw = String(key || "").trim();
+  if (!raw) return "";
+  if (_instBlobMemo.atlas !== state.practitionerAtlas || _instBlobMemo.roster !== state.feeRosterData || _instBlobMemo.live !== liveSponsorLeaderboardFirms) {
+    _instBlobMemo = { atlas: state.practitionerAtlas, roster: state.feeRosterData, live: liveSponsorLeaderboardFirms, map: new Map() };
+  }
+  const cacheKey = raw.toLowerCase();
+  if (_instBlobMemo.map.has(cacheKey)) return _instBlobMemo.map.get(cacheKey);
+  const parts = [raw];
+  const normRaw = normalizeSearchText(raw);
+  if (INSTITUTION_SEARCH_ALIASES[cacheKey]) parts.push(INSTITUTION_SEARCH_ALIASES[cacheKey]);
+  if (INSTITUTION_ALIAS_LOOKUP.has(normRaw)) parts.push(INSTITUTION_ALIAS_LOOKUP.get(normRaw));
+  const up = raw.toUpperCase();
+  const pracIdx = (typeof pracIndexMemo !== "undefined" && pracIndexMemo?.data === state.practitionerAtlas && pracIndexMemo?.idx) ? pracIndexMemo.idx : null;
+  const f = pracIdx ? (pracIdx.firmByCe.get(up) || pracIdx.firmBySponsorId.get(cacheKey) || null) : null;
+  if (f) {
+    parts.push(f.ce, f.displayName, f.nameZh, f.nameEn, f.sponsorId, f.nature, f.groupTcRi?.ce, f.groupTcRi?.name);
+    if (f.sponsorId && INSTITUTION_SEARCH_ALIASES[f.sponsorId]) parts.push(INSTITUTION_SEARCH_ALIASES[f.sponsorId]);
+  }
+  for (const s of SPONSOR_LEADERBOARD_SEED) {
+    if (s.id === cacheKey || (s.ce && s.ce.toUpperCase() === up) || s.zh === raw || s.en.toLowerCase() === cacheKey) {
+      parts.push(s.id, s.zh, s.en, s.ce, ...(s.names || []));
+      if (INSTITUTION_SEARCH_ALIASES[s.id]) parts.push(INSTITUTION_SEARCH_ALIASES[s.id]);
+      break;
+    }
+  }
+  if (Array.isArray(liveSponsorLeaderboardFirms)) {
+    const lf = liveSponsorLeaderboardFirms.find((x) => x.sponsorId === cacheKey || (x.type6LegalEntityCerefs || []).includes(up));
+    if (lf) {
+      parts.push(lf.sponsorId, lf.displayNameZh, lf.displayNameEn, lf.canonicalName, ...(lf.legalNames || []), ...(lf.aliases || []), ...(lf.type6LegalEntityCerefs || []));
+      if (INSTITUTION_SEARCH_ALIASES[lf.sponsorId]) parts.push(INSTITUTION_SEARCH_ALIASES[lf.sponsorId]);
+    }
+  }
+  const out = normalizeSearchText(parts.filter(Boolean).join(" "));
+  _instBlobMemo.map.set(cacheKey, out);
+  return out;
+}
+
+if (typeof window !== "undefined") {
+  window.__yingsightNormalizeSearch = normalizeSearchText;
+  window.__yingsightGetInstitutionSearchBlob = getInstitutionSearchBlob;
+}
+
 let _sponsorSearchAliasMemo = { entities: null, map: new Map() };
 function sponsorSearchAliases(name) {
   const raw = String(name || "").trim();
@@ -1570,12 +1571,13 @@ function sponsorSearchAliases(name) {
   const matched = sponsorDisplayRules.find((rule) => rule.pattern.test(raw) || rule.shortName === raw);
   const registered = entities?.[raw];
   const seedHit = sponsorSeedByLegalLower.get(raw.toLowerCase());
+  const instBlob = getInstitutionSearchBlob(seedHit?.id || registered?.ce || raw);
   let out;
-  if (yingsightGuolianDisplay(raw)) out = [guolianCapitalMarketDisplay, "國聯國際", guolianCapitalMarketEarlierLabel, registered?.legalNameZh, registered?.ce].filter(Boolean);
+  if (yingsightGuolianDisplay(raw)) out = [guolianCapitalMarketDisplay, "國聯國際", guolianCapitalMarketEarlierLabel, registered?.legalNameZh, registered?.ce, instBlob].filter(Boolean);
   else {
     const extra = seedHit ? [seedHit.zh, seedHit.en, seedHit.ce, ...(seedHit.names || [])] : [];
-    if (registered) out = [registered.shortNameZh, registered.legalNameZh, registered.ce, ...extra].filter(Boolean);
-    else out = [...(matched ? [matched.shortName, ...(matched.aliases || [])] : []), ...extra].filter(Boolean);
+    if (registered) out = [registered.shortNameZh, registered.legalNameZh, registered.ce, ...extra, instBlob].filter(Boolean);
+    else out = [...(matched ? [matched.shortName, ...(matched.aliases || [])] : []), ...extra, instBlob].filter(Boolean);
   }
   _sponsorSearchAliasMemo.map.set(raw, out);
   return out;
@@ -3596,8 +3598,8 @@ function sponsorLookupMaps() {
     const prev = firmCatalog.get(id);
     const legal = (names && names[0]) || prev?.legalName || "";
     const disp = byId.get(id) || displayZh || displayEn || id;
-    const blob = normalizeSearchText([disp, displayEn || "", legal, ce || "", ...(names || []), prev?.searchBlob || ""].join(" "));
-    firmCatalog.set(id, { sponsorId: id, displayName: disp, legalName: legal, searchBlob: blob });
+    const blob = normalizeSearchText([disp, displayEn || "", legal, ce || "", ...(names || []), getInstitutionSearchBlob(id), prev?.searchBlob || ""].join(" "));
+    firmCatalog.set(id, { sponsorId: id, displayName: disp, legalName: legal, ce: ce || ceById.get(id) || prev?.ce || "", searchBlob: blob });
   };
   for (const row of roster) {
     for (const inst of row.institutions || []) {
@@ -4318,7 +4320,7 @@ function feeRosterSearchText(r){
   const notice=r.route==='paused_offer'&&record?currentOfferingNotice(record):null;
   const aCode=record?.aShareCode?`${record.aShareCode} ${record.aShareCode}.SZ ${record.aShareCode}.SH`:'';
   const ecm=feeRowEcmMeta(r);
-  const txt=normalizeSearchText([r.code,aCode,r.name,r.nameEn,r.issuerId,...r.aliases,...r.industryTags,...(ecm.ecmTracks||[]).flatMap(t=>[t.label,t.shortLabel,t.pillarLabel,t.pillarShortLabel,...(t.themeTerms||[])]),ecm.niche||'',...(ecm.ecmAliases||[]),...(ecm.aiFacets||[]).flatMap(f=>[f.label,f.shortLabel]),...r.institutions.flatMap(i=>[i.legalName,i.displayName,i.sponsorId]),notice?'搁置 '+r.statusLabel+' '+getRecordText(record):''].join(' '));
+  const txt=normalizeSearchText([r.code,aCode,r.name,r.nameEn,r.issuerId,...r.aliases,...r.industryTags,...(ecm.ecmTracks||[]).flatMap(t=>[t.label,t.shortLabel,t.pillarLabel,t.pillarShortLabel,...(t.themeTerms||[])]),ecm.niche||'',...(ecm.ecmAliases||[]),...(ecm.aiFacets||[]).flatMap(f=>[f.label,f.shortLabel]),...r.institutions.flatMap(i=>[i.legalName,i.displayName,i.sponsorId,getInstitutionSearchBlob(i.sponsorId||i.displayName||i.legalName)]),notice?'搁置 '+r.statusLabel+' '+getRecordText(record):''].join(' '));
   _feeRosterSearchMemo.map.set(r, txt);
   return txt;
 }
@@ -4330,7 +4332,7 @@ function filterFeeRoster(rows,c={}) {
  const out=sourceRows.filter(r=>{
   const amount=p0FeeAmount(r,basis);
   return (phase==='all'||(phase==='bookbuilding'?r.route==='bookbuilding':phase==='paused'?r.route==='paused_offer':phase==='other'?['transfer','introduction'].includes(r.route):r.route==='listed_offering'))&&
-   (!q||feeRosterSearchText(r).includes(q))&&(!c.basis||c.basis==='all'||r.gross?.basis===c.basis)&&(!c.industry||c.industry==='all'||feeRowMatchesIndustryFilter(r,c.industry))&&
+   (!q||matchesMultiTokenSearch(feeRosterSearchText(r),q))&&(!c.basis||c.basis==='all'||r.gross?.basis===c.basis)&&(!c.industry||c.industry==='all'||feeRowMatchesIndustryFilter(r,c.industry))&&
    (!c.institution||c.institution==='all'||r.institutions.some(i=>feeInstMatches(i,c.institution)))&&
    feeMatchesSponsorRole(r,c.institution||'all',c.sponsorRole||'all')&&
    (!c.currency||c.currency==='all'||r.currencies.includes(c.currency))&&(!c.type||c.type==='all'||r.issuerType===c.type||(c.type==='a_h'&&r.isAH))&&
@@ -4428,12 +4430,13 @@ function renderFeeRosterControls(all) {
   const tip=k==='joint_lead'?'联席保荐项目 · 招股书封面首位列明（牵头）':k==='joint_co'?'联席保荐项目 · 非首位参团联席保荐人':k==='sole'?'独家保荐项目（单一保荐机构）':'全部保荐角色';
   return `<button type="button" data-fee-role="${k}" class="${zero?'is-zero':''}" aria-pressed="${active}" title="${tip}">${lbl}<span>${cnt}</span></button>`;
  }).join('');
- const quickFirmIds=['cicc','citic','huatai','gtja','ms','gs'];
+ const quickFirmIds=['cicc','huatai','citic','gtja','ms','gs'];
  const quickFirmsHtml=state.feeInstitution==='all'&&state.feePhase==='listed'
   ? `<div class="fee-quick-firms" role="group" aria-label="头部保荐机构速选">${quickFirmIds.map(id=>firmByKey.get(id)).filter(f=>f&&f.phaseCount>0).map(f=>`<button type="button" class="fee-quick-firm-chip" data-fee-inst-quick="${escapeHtml(f.key)}">${escapeHtml(f.displayName)} <em>${f.phaseCount}</em></button>`).join('')}</div>`
   : '';
+ const activeInstCe=activeSponsorId?(sponsorLookupMaps().ceById.get(activeSponsorId)||getPractitionerIndex()?.firmBySponsorId?.get(activeSponsorId)?.ce||''):'';
  const activeInstActions=activeInstLabel
-  ? `<div class="fee-inst-active-actions">${activeSponsorId?`<button type="button" class="sponsor-jump-link" data-global-firm="${escapeHtml(activeSponsorId)}">龙虎榜档案 ↗</button>`:''}<button type="button" class="fee-inst-clear" data-clear-filter="feeInstitution" data-filter-view="fees" aria-label="清除保荐机构筛选" title="清除保荐机构筛选">清除机构 ×</button></div>`
+  ? `<div class="fee-inst-active-actions">${activeSponsorId?`<button type="button" class="sponsor-jump-link" data-global-firm="${escapeHtml(activeSponsorId)}">保荐人档案 ↗</button><button type="button" class="sponsor-jump-link" data-open-sponsor-pk="${escapeHtml(activeSponsorId)}">保荐人擂台 ↗</button>`:''}${activeInstCe||activeSponsorId?`<button type="button" class="sponsor-jump-link" data-open-practitioners="bench" data-prac-firm="${escapeHtml(activeInstCe||activeSponsorId)}">持牌追踪 ↗</button>`:''}<button type="button" class="fee-inst-clear" data-clear-filter="feeInstitution" data-filter-view="fees" aria-label="清除保荐机构筛选" title="清除保荐机构筛选">清除机构 ×</button></div>`
   : '';
  const sponsorBarHtml=state.feePhase!=='other'
   ? `<div class="fee-sponsor-bar"><div class="fee-sponsor-bar-left"><label class="fee-inst-picker${activeInstLabel?' is-active':''}"><span>保荐机构</span><select data-fee-state="feeInstitution" aria-label="按保荐机构筛选">${feeRosterOptions(firms,state.feeInstitution,`全部机构（${activePhaseFirmCount}家）`)}</select></label>${activeInstActions}${quickFirmsHtml}</div><div class="fee-role-tabs" role="group" aria-label="保荐角色筛选">${roleTabs}</div></div>`
@@ -5259,7 +5262,7 @@ function renderFeeRosterRow(r) {
     : matched
      ? `<span class="fee-role-tag is-co is-active">非牵头</span>`
      : '';
-  return matched?`<span class="fee-inst-match">${chip}${roleTag}</span>`:`${chip}${roleTag}`;
+  return `<span class="fee-sponsor-unit${matched?' fee-inst-match':''}">${chip}${roleTag}</span>`;
  }).join(' · ');
  const url=p0DossierUrl(r.id);
  const typeLabel=r.isAH?`A+H${rec?.aShareCode?` (${rec.aShareCode})`:''}`:r.issuerType==='h_share'?'H股':r.route==='transfer'?'GEM转主板':r.route==='introduction'?'介绍上市':'红筹/其他';
@@ -8111,6 +8114,7 @@ if (globalThis.document && typeof globalThis.document.addEventListener === "func
   let activePreIpoHost = null;
   let activePreIpoRound = "";
   globalThis.document.addEventListener("pointerover", (e) => {
+    if (state.view !== "dossiers" && !document.getElementById("detailModal")?.classList?.contains("is-open")) return;
     const t = e.target.closest?.("[data-ipo-slice]");
     if (!t) {
       if (activeSliceHost) {
@@ -10250,7 +10254,7 @@ function p0CornerstoneCoverageSection(row){
 }
 
 /* === BEGIN PUBLIC_CORNERSTONE_REGISTRY === */
-const publicCornerstoneRegistry = [{"id":"amr-action-fund","name":"AMR Action Fund","type":"fundamental_pe","label":"生物科技风险投资基金","names":["AMR Action Fund, L.P.","AMR Action Fund, SCSp"],"description":"美国及卢森堡两只基金共用投资顾问；据丹诺医药招股书，两只基金对彼此持有的丹诺股份共享表决与处分权。各自的获配与普通合伙人分列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0514/2026051400013.pdf#page=283","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0514/2026051400013.pdf#page=289","exactAllocations":["offering:06872:2026-05-14:cornerstone:1","offering:06872:2026-05-14:cornerstone:2"],"exactAllocationProofs":{"offering:06872:2026-05-14:cornerstone:1":{"exactLabel":"AMR Action Fund, L.P.","shares":1520000,"legalNames":["AMR Action Fund, L.P."],"amountHkd":"115064000.00"},"offering:06872:2026-05-14:cornerstone:2":{"exactLabel":"AMR Action Fund, SCSp","shares":527600,"legalNames":["AMR Action Fund, SCSp"],"amountHkd":"39939320.00"}}},{"id":"transsion","name":"传音控股","type":"strategic","label":"产业投资","description":"A+H上市公司 · 智能终端与移动互联网（688036.SH／02636.HK）；传音国际经深圳市泰衡诺科技有限公司持有。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/1104/2026110402294_c.pdf","contextSource":"https://www.transsion.com/zh-CN/about","names":["Shenzhen Transsion Holdings Co., Ltd.","深圳传音控股股份有限公司","深圳傳音控股股份有限公司"],"exactAllocations":["offering:02681:2026-10-30:cornerstone:3"]},{"id":"gf-fund","name":"广发基金","type":"public_fund","label":"内地公募管理人","description":"广发基金管理有限公司 · 旗下境内及香港管理实体","source":"https://www.gffunds.com.cn/gywm/gsjj/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000027.pdf#page=271","names":["GF Fund Management Co., Ltd.","GF International Investment Management Limited","廣發基金管理有限公司","广发基金管理有限公司","廣發國際資產管理有限公司","广发国际资产管理有限公司"],"displayAliases":["GF Fund","GF Fund HK","GF Fund Management","GF Fund Management (Hong Kong) Co., Limited"],"exactAllocations":["offering:09856:2026-09-14:cornerstone:16"]},{"id":"fullgoal","name":"富国基金","type":"public_fund","label":"内地公募管理人","description":"富国基金管理有限公司 · 富国香港为其全资子公司","source":"https://www.fullgoal.com.cn/main/AboutFuguo/CompanyProfile/index.html","contextSource":"https://www.fullgoal.com.hk/hken/enAboutUs/index.html","names":["Fullgoal Fund Management Co., Ltd.","Fullgoal Fund Management Company Limited","Fullgoal Asset Management (HK) Limited","富國基金管理有限公司","富国基金管理有限公司","富國資產管理（香港）有限公司","富国资产管理（香港）有限公司"]},{"id":"e-fund","name":"易方达基金","type":"public_fund","label":"内地公募管理人","description":"易方达基金管理有限公司 · 旗下境内及香港管理实体","source":"https://www.efunds.com.hk/sc/aboutus/","contextSource":"https://www.efunds.com.hk/uploadfiles/files/2026_02_13/_61WakUfaMo.pdf","names":["E Fund Management Co., Ltd.","E Fund Management (Hong Kong) Co., Ltd.","E Fund Management (Hong Kong) Co., Limited","易方達基金管理有限公司","易方达基金管理有限公司","易方達資產管理（香港）有限公司","易方达资产管理（香港）有限公司"],"displayAliases":["E Fund","易方达"]},{"id":"ubs-am-sg","name":"瑞银资产管理","type":"international","label":"国际资产管理","description":"新加坡签约管理实体为 UBS Asset Management (Singapore) Ltd.，由 UBS Asset Management AG 全资持有。逐宗保留招股书披露的基金、专户和管理角色。","source":"https://eservices.mas.gov.sg/fid/institution/detail/773-UBS-ASSET-MANAGEMENT-SINGAPORE-LTD","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/12005367/2026013000021.pdf","names":["UBS Asset Management (Singapore) Ltd."],"displayAliases":["UBS Asset Management","瑞银资产管理（新加坡）","UBS AM Singapore"]},{"id":"icbc-wealth","name":"工银理财","type":"bank_wm","label":"银行理财","description":"中国工商银行全资理财子公司。","source":"https://www.icbc.com.cn/icbc/gxk_1/12861.htm","contextSource":"https://www.icbc.com.cn/icbc/%E9%87%8D%E8%A6%81%E5%85%AC%E5%91%8A/%E5%85%B3%E4%BA%8E%E5%8F%98%E6%9B%B4%E9%83%A8%E5%88%86%E7%90%86%E8%B4%A2%E4%BA%A7%E5%93%81%E7%AE%A1%E7%90%86%E4%BA%BA%E7%9A%84%E5%85%AC%E5%91%8A.htm","names":["ICBC Wealth Management Co., Ltd.","工银理财有限责任公司","工銀理財有限責任公司"]},{"id":"gic","name":"GIC（新加坡政府投资公司）","type":"sovereign","label":"主权财富管理机构","description":"新加坡政府全资拥有，受托管理新加坡外汇储备。","source":"https://www.gic.com.sg/who-we-are/faqs/","contextSource":"https://www.gic.com.sg/who-we-are/our-governance/","names":["GIC Private Limited"]},{"id":"taikang-life","name":"泰康人寿","type":"insurance","label":"保险机构","description":"泰康保险集团全资寿险子公司。","source":"https://images.taikang.com/informationFile/2025/01/15/ff74c243-e42d-43ca-9310-94d25f7dfdda.pdf","contextSource":"https://www.taikang.com/about/company-introduction","names":["Taikang Life Insurance Co., Ltd","Taikang Life Insurance Co., Ltd.","泰康人寿保险有限责任公司"]},{"id":"taikang-group","name":"泰康保险集团","type":"insurance","label":"保险集团","description":"业务涵盖保险、资产管理、医养，旗下泰康人寿为全资寿险子公司。","source":"https://www.taikang.com/about/company-introduction","contextSource":"https://images.taikang.com/informationFile/2025/01/15/ff74c243-e42d-43ca-9310-94d25f7dfdda.pdf","names":["Taikang Insurance Group Inc.","泰康保险集团股份有限公司"]},{"id":"hhlra","name":"高瓴","type":"asset_mgmt","label":"私募资产管理","description":"HHLR Advisors 与 Hillhouse Investment Management 由同一方控制。各发行的基金及专户按原件分别列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf","contextSource":"https://reports.adviserinfo.sec.gov/reports/ADV/166112/PDF/166112.pdf","names":["HHLR Advisors, Ltd."]},{"id":"3w","name":"3W Fund Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理公司，为私募基金提供投资顾问与管理服务。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf","contextSource":"https://www.sec.gov/Archives/edgar/data/1700194/000092963818000308/a71439_sc13g.htm","names":["3W Fund Management Limited"]},{"id":"jpm-am-ap","name":"摩根资产管理（亚太）","type":"international","label":"国际资产管理","description":"摩根资产管理旗下亚太投资管理机构。","source":"https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/hk/en/literature/offering-document/offerdoc_jf.pdf","contextSource":"https://www.sfc.hk/en/regulatory-functions/corporates/takeovers-and-mergers/exempt-status/fund-managers","names":["JPMorgan Asset Management (Asia Pacific) Limited","摩根資產管理（亞太）有限公司"]},{"id":"eastspring-sg","name":"瀚亚投资（新加坡）","type":"international","label":"国际资产管理","description":"保诚集团旗下的瀚亚投资机构，获新加坡金融管理局基金管理许可。","source":"https://eservices.mas.gov.sg/fid/institution/detail/808-EASTSPRING-INVESTMENTS-SINGAPORE-LIMITED","contextSource":"https://www.eastspring.com/hkdocs/kfs/ei_asiaesgbondfund_kfs_en.pdf","names":["Eastspring Investments (Singapore) Limited"]},{"id":"eastspring-hk","name":"瀚亚投资（香港）","type":"international","label":"国际资产管理","description":"英国保诚集团全资附属公司。","source":"https://www.eastspring.com/hk/zh-cht/funddetails/eastspring-investments-asian-equity-fund-a/lu0163747925","contextSource":"https://www.eastspring.com/hk/zh-cht/funddetails/eastspring-investments-asian-equity-fund-a/lu0163747925","names":["Eastspring Investments (Hong Kong) Limited","瀚亞投資(香港)有限公司"]},{"id":"tencent","name":"腾讯控股","type":"strategic","label":"产业投资","description":"港股上市的互联网及科技集团；Huang River 为腾讯控股全资投资载体。","source":"https://www.tencent.com/zh-cn/investors/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0120/2026012000025.pdf#page=339","names":["Tencent Holdings Limited","Huang River Investment Limited"]},{"id":"byd","name":"比亚迪","type":"strategic","label":"产业投资","description":"A+H 上市的新能源汽车产业集团；Golden Link Worldwide 经比亚迪香港由集团全资控制。","source":"https://www.byd.com/eu/blog/Hello-we-are-BYD.html","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100700007.pdf#page=225","names":["BYD Company Limited","BYD (H.K.) Co., Limited","Golden Link Worldwide Limited"]},{"id":"longsys","name":"江波龙","type":"strategic","label":"产业投资","description":"A+H 上市的存储产品产业集团，江波龙投资有限公司为其全资子公司。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100700007.pdf#page=215","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000025.pdf#page=269","names":["Shenzhen Longsys Electronics Co., Ltd.","Longsys Investment Co., Limited","深圳市江波龙电子股份有限公司"]},{"id":"greenwoods-hk","name":"香港景林","type":"asset_mgmt","label":"香港私募资管","description":"景林资产管理香港有限公司，主要投资大中华区企业；与上海景林互为关联公司，获配按对应法人及账户分列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900048_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901954.pdf","names":["Greenwoods Asset Management Hong Kong Limited","景林資產管理香港有限公司","景林资产管理香港有限公司"]},{"id":"greenwoods-sh","name":"上海景林","type":"asset_mgmt","label":"内地私募资管","description":"上海景林资产管理有限公司，在中国证券投资基金业协会登记为私募基金管理人；通过掉期参与的逐笔保留交易对手和经济敞口。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0312/2026031200004_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf","names":["Shanghai Greenwoods Asset Management Co., Ltd.","上海景林資產管理有限公司","上海景林资产管理有限公司"]},{"id":"perseverance-sg","name":"Perseverance Asset Management（新加坡）","type":"asset_mgmt","label":"私募资产管理","description":"新加坡持牌基金管理公司，与上海高毅为关联机构；认购按具名基金及独立账户披露。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0512/2025051200005.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900048_c.pdf","names":["Perseverance Asset Management International (Singapore) Pte. Ltd."],"displayAliases":["Perseverance Asset Management"]},{"id":"wt-am","name":"WT Asset Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理机构，旗下投资基金和独立管理账户逐笔列示。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0908/11833388/2025090800058_c.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0908/11833388/2025090800058_c.pdf","names":["WT Asset Management Limited"]},{"id":"gbadfm","name":"大湾区发展基金管理","type":"asset_mgmt","label":"香港资产管理","description":"大湾区发展基金管理有限公司，招股书披露可代表独立管理账户认购；账户、管理人及出资人分开标示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","names":["Greater Bay Area Development Fund Management Limited","大灣區發展基金管理有限公司","大湾区发展基金管理有限公司"]},{"id":"boyu-sg","name":"博裕投资","type":"asset_mgmt","label":"私募投资管理","description":"博裕集团管理私募投资；认购可由管理实体或旗下基金载体进行，逐笔列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040800017.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=2","names":["Boyu Capital Management (Singapore) Pte. Ltd.","Wildlife Willow Limited"],"exactAllocations":["offering:00625:2026-08-24:cornerstone:1"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:1":{"exactLabel":"Exclusive Depot","shares":24239000,"amountHkd":"1177045840.00","legalNames":["Exclusive Depot Limited"]}}},{"id":"pinpoint-hk","name":"Pinpoint Asset Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌独立资产管理机构，为开曼基金等提供投资顾问服务。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/12010168/2026020300025.pdf","names":["Pinpoint Asset Management Limited"]},{"id":"millennium-sg","name":"Millennium Capital Management（新加坡）","type":"asset_mgmt","label":"私募资产管理","description":"新加坡持牌的 Millennium 集团投管机构；Integrated Core Strategies (Asia) 在招股书中为该机构酌情管理的基石投资主体。","source":"https://eservices.mas.gov.sg/fid/institution/detail/1739-MILLENNIUM-CAPITAL-MANAGEMENT-SINGAPORE-PTE-LTD","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf","names":["Millennium Capital Management (Singapore) Pte. Ltd.","Integrated Core Strategies (Asia) Pte. Ltd."]},{"id":"harvest","name":"嘉实基金","type":"public_fund","label":"内地公募基金集团","description":"嘉实国际资产管理有限公司为嘉实基金在香港设立的全资持牌子公司，逐笔列示签约主体。","source":"https://www.jsfund.cn/main/a/20250911/483972.shtml","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800031.pdf","names":["Harvest Fund Management Co., Ltd.","Harvest Global Investments Limited","嘉實基金管理有限公司","嘉实基金管理有限公司","嘉實國際資產管理有限公司","嘉实国际资产管理有限公司"]},{"id":"china-amc","name":"华夏基金","type":"public_fund","label":"内地公募基金集团","description":"华夏基金管理有限公司是内地公募基金管理人，华夏基金（香港）有限公司为其全资子公司。","source":"https://www.chinaamc.com/guanyu/gailan/index.shtml","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102900011.pdf","names":["China Asset Management Co., Ltd.","China Asset Management (Hong Kong) Limited","華夏基金管理有限公司","华夏基金管理有限公司","華夏基金(香港)有限公司","华夏基金(香港)有限公司"]},{"id":"china-universal","name":"汇添富基金","type":"public_fund","label":"内地公募基金集团","description":"汇添富基金管理股份有限公司旗下的汇添富资产管理（香港）有限公司，为全资持牌资管子公司。","source":"https://www.99fund.com/main/gywm/gsjs/index.shtml","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0617/12205755/2026061700067_c.pdf","names":["China Universal Asset Management Co., Ltd.","China Universal Asset Management (Hong Kong) Company Limited","匯添富基金管理股份有限公司","汇添富基金管理股份有限公司","匯添富資產管理(香港)有限公司","汇添富资产管理(香港)有限公司"]},{"id":"value-partners-hk","name":"惠理基金管理香港","type":"asset_mgmt","label":"香港资产管理","description":"惠理基金管理香港有限公司，属港股上市的惠理集团（00806.HK）。","source":"https://www.valuepartners-group.com/tc/investment-solutions/institutional-funds/value-partners-multi-asset-fund-tc/","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500912.pdf","names":["Value Partners Hong Kong Limited","惠理基金管理香港有限公司"]},{"id":"value-partners-vpl","name":"惠理基金管理","type":"asset_mgmt","label":"香港资产管理","description":"惠理集团（00806.HK）旗下的独立法定管理实体，公开披露为惠理基金管理公司。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500912.pdf","contextSource":"https://www.valuepartners-group.com/sc/about-us-sc/overview-sc/","names":["Value Partners Limited","惠理基金管理公司"]},{"id":"dacheng","name":"大成基金","type":"public_fund","label":"内地公募基金集团","description":"大成国际为大成基金管理有限公司的全资香港持牌资管子公司，可参与公募、私募及全权委托组合；逐笔区分基金或账户。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700016_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0108/2026010801352.pdf","names":["Da Cheng International Asset Management Company Limited","Dacheng Fund Management Company Limited","大成基金管理有限公司"]},{"id":"bosera-international","name":"博时国际","type":"public_fund","label":"公募基金系香港资管","description":"博时基金及招商基金分别持股55%及45%的香港持牌管理机构。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0430/2025043003531.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0120/2026012000025.pdf","names":["Bosera Asset Management (International) Co., Limited"]},{"id":"ivyrock-hk","name":"常春藤资产管理（香港）","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理机构，在基石协议中可作为投资者的酌情资产管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100037.pdf","names":["IvyRock Asset Management (HK) Limited","常春藤資產管理(香港)有限公司","常春藤资产管理(香港)有限公司"]},{"id":"temasek","name":"淡马锡","type":"sovereign","label":"政府全资投资公司","description":"新加坡政府全资持有的商业投资公司，拥有自身投资资产。太白投资为其间接全资子公司。","source":"https://www.temasek.com.sg/zh/about-us/faqs","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=265","names":["Temasek Holdings (Private) Limited","Taibai Investments Pte. Ltd."],"exactAllocations":["offering:09980:2026-01-26:cornerstone:2"],"exactAllocationProofs":{"offering:09980:2026-01-26:cornerstone:2":{"exactLabel":"Taibai Investments Pte. Ltd.","shares":1760600,"amountHkd":"436628800.00","legalNames":["Taibai Investments Pte. Ltd."]}}},{"id":"true-light-i","name":"True Light Fund I","type":"asset_mgmt","label":"私募投资基金","description":"True Light Investments H 为基金投资载体，管理人 True Light Capital 由淡马锡间接全资持有；该基金亦有其他投资者。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=482","names":["True Light Investments H Pte. Ltd."],"exactAllocations":["offering:03308:2026-07-22:cornerstone:2","offering:09980:2026-01-26:cornerstone:3"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:2":{"exactLabel":"True Light","shares":473900,"amountHkd":"464422000.00","legalNames":["True Light Investments H Pte. Ltd."]},"offering:09980:2026-01-26:cornerstone:3":{"exactLabel":"True Light Investments H Pte. Ltd.","shares":440100,"amountHkd":"109144800.00","legalNames":["True Light Investments H Pte. Ltd."]}}},{"id":"psbc-wealth","name":"中邮理财","type":"bank_wm","label":"银行理财","description":"中国邮政储蓄银行全资理财子公司；如通过QDII认购，按发行文件列示对应通道。","source":"https://www.psbc.com/cn/gsfw/tyjr/tylc_801/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502076.pdf#page=7","names":["PSBC Wealth Management Co., Ltd.","中郵理財有限責任公司","中邮理财有限责任公司"]},{"id":"cloudalpha","name":"CloudAlpha Capital","type":"asset_mgmt","label":"香港对冲基金管理","description":"总部在香港，管理以科技股为重点的股票多空基金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100035.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["CloudAlpha Capital Management Limited","CloudAlpha Capital"]},{"id":"mirae-securities-hk","name":"未来资产证券（香港）","type":"securities","label":"外资券商系资管","description":"韩国上市券商未来资产证券（006800.KS）的全资香港子公司，在所引机构认购中作为酌情管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf","names":["Mirae Asset Securities (HK) Limited","Mirae Asset Securities HK"]},{"id":"mirae-securities-kr","name":"未来资产证券（韩国）","type":"securities","label":"外资证券公司","description":"于韩国交易所上市的证券公司（006800.KS），香港资管子公司与韩国上市法人分别记录。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900025.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","names":["Mirae Asset Securities Co., Ltd.","Mirae Asset Securities Co., Ltd"]},{"id":"ninety-one-asia","name":"晋达投资（亚洲）","type":"international","label":"国际资产管理","description":"晋达旗下在新加坡获基金管理牌照的投资管理机构。","source":"https://eservices.mas.gov.sg/fid/institution/detail/415561-NINETY-ONE-ASIA-PTE-LIMITED","contextSource":"https://ninetyone.com/zh/hong-kong/newsroom/ninety-one-appoints-andrea-ng-as-head-of-southeast-asia-advisor-business","names":["Ninety One Asia Pte. Limited"]},{"id":"first-sentier-hk","name":"首源投资（香港）","type":"international","label":"国际资产管理","description":"首源投资的香港机构，最终所属集团为三菱日联金融集团；不据此推断个别投资资金。","source":"https://www.firstsentierinvestors.com/hk/en/retail/footer/important-information.html","contextSource":"https://www.firstsentierinvestors.com/content/dam/cfsgam/uploadedFiles/Content/UploadedLiterature/manual/Asia/PdfForms/fsi-hkut-application-form.pdf","names":["First Sentier Investors (Hong Kong) Limited","首源投資（香港）有限公司","首源投资（香港）有限公司"]},{"id":"rime-capital","name":"RIME Capital","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌管理机构，在招股书披露的认购中管理独立基金组合。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900025.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092801977.pdf","names":["RIME Capital Limited"]},{"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf","names":[],"exactAllocations":["offering:02475:2026-06-30:cornerstone:4","offering:03661:2026-06-17:cornerstone:13"],"exactAllocationProofs":{"offering:02475:2026-06-30:cornerstone:4":{"code":"02475","allocationId":"offering:02475:2026-06-30:cornerstone:4","exactLabel":"HHLRA (CPP Investments SMA)","shares":1857300,"amountHkd":"117529944.00","legalNames":["HHLR Advisors, Ltd."],"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf"},"offering:03661:2026-06-17:cornerstone:13":{"code":"03661","allocationId":"offering:03661:2026-06-17:cornerstone:13","exactLabel":"HHLRA (CPP Investments SMA)","shares":919500,"amountHkd":"78341400.00","legalNames":["HHLR Advisors, Ltd."],"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502076.pdf#page=6","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf"}}},{"id":"cpf","name":"正大食品（Charoen Pokphand Foods）","type":"strategic","label":"产业投资","description":"泰国上市综合农牧食品集团（SET: CPF）。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900023.pdf","names":["Charoen Pokphand Foods Public Company Limited"]},{"id":"jsc-qizhi","name":"环泉启智","type":"asset_mgmt","label":"国资背景私募基金","description":"环泉启智（北京）股权投资基金间接全资持有认购载体；普通合伙人由北京金融控股集团控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=302","names":["JSC International Investment Fund SPC (acting for and on behalf of Qizhi SP)"]},{"id":"aspex-master","name":"Aspex Master Fund","type":"asset_mgmt","label":"香港管理的私募基金","description":"开曼基金，由获香港证监会第9类牌照的 Aspex Management (HK) Limited 全权管理。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0203/12010169/2026020300037_c.pdf","names":["Aspex Master Fund","Aspex Management (HK) Limited"]},{"id":"qia-rayyan","name":"卡塔尔投资局","type":"sovereign","label":"主权投资机构","description":"Al-Rayyan Holding LLC 为卡塔尔投资局间接持有的投资载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0126/2026012600003.pdf#page=329","names":["Al-Rayyan Holding LLC"]},{"id":"blackrock-managed-03308","name":"贝莱德管理体系 · 联合获配","type":"international","label":"国际资产管理","description":"相关基金、机构或账户按该发行轮次合列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=290","names":[],"exactAllocations":["offering:03308:2026-07-22:cornerstone:6"]},{"id":"blackrock-managed-07666","name":"贝莱德管理体系 · 联合获配","type":"international","label":"国际资产管理","description":"相关基金、机构或账户按该发行轮次合列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500020_c.pdf#page=242","names":[],"exactAllocations":["offering:07666:2026-05-05:cornerstone:1"]},{"id":"tiger-global","name":"老虎环球基金（Tiger Global）","type":"asset_mgmt","label":"私募投资管理","description":"Internet Fund IIIA 的最终控股股东是 Tiger Global Singapore。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=3","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102409.pdf#page=6","exactAllocations":["offering:00625:2026-08-24:cornerstone:2"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:2":{"exactLabel":"Internet Fund IIIA","shares":8564400,"amountHkd":"415887264.00","legalNames":["Internet Fund IIIA Pte. Ltd."]}}},{"id":"general-atlantic","name":"泛大西洋投资集团（General Atlantic）","type":"asset_mgmt","label":"成长型私募投资","description":"General Atlantic 新加坡基金全资持有本轮签约载体。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=3","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102409.pdf#page=6","exactAllocations":["offering:00625:2026-08-24:cornerstone:3"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:3":{"exactLabel":"General Atlantic","shares":8079600,"amountHkd":"392345376.00","legalNames":["General Atlantic Singapore EDL Pte. Ltd."]}}},{"id":"jpm-imi-us","name":"摩根资产管理（美国）","type":"international","label":"国际资产管理","description":"J.P. Morgan Investment Management Inc. 为基金及独立委托账户提供投资管理。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/12005367/2026013000021.pdf","names":["J.P. Morgan Investment Management Inc."],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=289","exactAllocations":["offering:03308:2026-07-22:cornerstone:4"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:4":{"exactLabel":"JPMIMI","shares":1212400,"amountHkd":"1188152000.00","legalNames":[]}}},{"id":"fidelity-hk","name":"富达国际（香港）","type":"international","label":"国际资产管理","description":"FIL Investment Management (Hong Kong) Limited 为富达国际的香港主体；资金及账户安排按各轮披露。","source":"https://www.sfc.hk/en/Regulatory-functions/Products/List-of-Eligible-Collective-Investment-Schemes-under-new-CIES","names":["FIL Investment Management (Hong Kong) Limited"],"contextSource":"https://www.fidelityinternational.com/legal/documents/FF2/HK-en/pr.ff2.HK-en.HK.pdf"},{"id":"yonggang-fairshore-swap","name":"江苏永钢集团","type":"strategic","label":"产业资本","description":"钢铁冶炼、加工及销售企业；本笔基石由江苏永钢全额出资并承担全部投资盈亏。Aurora SF 为法律持股载体，由 Fairshore 管理，经华侨银行跨境掉期安排取得敞口。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102000017.pdf#page=290","names":[],"contextSource":"https://di.hkex.com.hk/di/NSForm2.aspx?fn=CS20261104E00396&lang=EN&sa1=cl&sa2=ns&sc=02384","exactAllocations":["offering:02384:2026-10-20:cornerstone:1"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:1":{"exactLabel":"Aurora SF","shares":13562000,"amountHkd":"1177181600.00","legalNames":["Aurora SF (sub-fund of EasternGate Investments VCC)"]}},"displayAliases":["江苏永钢","Jiangsu Yonggang Group Co., Ltd.","Aurora SF","Fairshore"]},{"id":"adia","name":"阿布扎比投资局（ADIA）","type":"sovereign","label":"主权投资机构","description":"由阿布扎比政府设立的独立投资机构。","source":"https://www.adia.ae/en/investments/governance","names":["Abu Dhabi Investment Authority"]},{"id":"schroders","name":"施罗德投资","type":"international","label":"国际资产管理","description":"施罗德旗下各地投管主体代表基金或专户认购；各宗保留披露的法律签约方，联合配发按公告合计。","source":"https://api.schroders.com/document-store/SISF-PRS-SGEN-2025-04-08.pdf","contextSource":"https://www.schroders.com/en-hk/hk/institutional/about-us/schroders-in-hong-kong/","names":["Schroder Investment Management (Singapore) Ltd","Schroder Investment Management (Singapore) Limited","Schroder Investment Management (Hong Kong) Limited"],"exactAllocations":["offering:01879:2026-04-20:cornerstone:6"],"exactAllocationProofs":{"offering:01879:2026-04-20:cornerstone:6":{"exactLabel":"Schroders","shares":641355,"amountHkd":"117496236.00","legalNames":["Schroder Investment Management (Singapore) Ltd","Schroder Investment Management (Hong Kong) Limited","Schroder Investment Management Limited"]}}},{"id":"janchor","name":"Janchor Partners","type":"asset_mgmt","label":"私募资产管理","description":"Janchor Partners Limited 管理其泛亚洲基金；获配主体及管理身份逐笔保留。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf#page=188","names":["Janchor Partners Limited","Janchor Partners Pan-Asian Master Fund"]},{"id":"cpe-gof2","name":"CPE Global Opportunities Fund II","type":"asset_mgmt","label":"私募基金","description":"基金旗下认购载体单列；其报价和获配以各轮披露为准。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf#page=188","names":["CPE Rosewood Investment Limited","CPE Global Opportunities Fund II, L.P."]},{"id":"xiamen-advanced","name":"厦门先进制造业基金","type":"asset_mgmt","label":"国资背景产业基金","description":"厦门先进制造业股权投资基金全资持有本轮认购载体；普通合伙人包括厦门海翼投资。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf#page=217","names":[],"exactAllocations":["offering:02726:2026-03-20:cornerstone:1"],"exactAllocationProofs":{"offering:02726:2026-03-20:cornerstone:1":{"exactLabel":"Xiamen Advanced Intelligent Manufacturing Industry Investment Limited","shares":10058500,"amountHkd":"767061210.00","legalNames":["Xiamen Advanced Intelligent Manufacturing Industry Investment Limited"]}}},{"id":"victory-giant","name":"胜宏科技","type":"strategic","label":"产业投资","description":"印制电路板企业（300476.SZ／02476.HK）；全资附属公司宏兴国际为本轮认购载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900019.pdf#page=319","contextSource":"https://static.cninfo.com.cn/finalpage/2026-05-18/1225314110.PDF","names":[],"exactAllocations":["offering:03200:2026-01-29:cornerstone:1"],"exactAllocationProofs":{"offering:03200:2026-01-29:cornerstone:1":{"exactLabel":"Hongxing International Technology Limited","shares":4884200,"amountHkd":"467906360.00","legalNames":["Hongxing International Technology Limited"]}}},{"id":"baillie-gifford","name":"柏基投资（Baillie Gifford）","type":"international","label":"国际资产管理","description":"英国持牌酌情管理机构，代表具名基金及投资信托参与；保留不同法律主体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400017.pdf#page=248","names":["Baillie Gifford Overseas Limited","Baillie Gifford & Co"]},{"id":"ngs-super","name":"NGS Super","type":"pension","label":"澳洲养老金基金","description":"服务教育及社区从业者的澳洲退休金基金；NGS Super Pty Limited 为受托人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400017.pdf#page=249","names":["NGS Super Pty Limited"],"exactAllocations":["offering:03308:2026-07-22:cornerstone:14"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:14":{"exactLabel":"NGS Super Fund","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"sinochem","name":"中国中化","type":"strategic","label":"国有产业集团","description":"中化香港是中国中化的全资境外投资控股平台；签约人为中化香港。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=342","names":[],"exactAllocations":["offering:02714:2026-01-29:cornerstone:4"],"exactAllocationProofs":{"offering:02714:2026-01-29:cornerstone:4":{"exactLabel":"Sinochem Hong Kong (Group) Company Limited","shares":12997400,"amountHkd":"506898600.00","legalNames":["Sinochem Hong Kong (Group) Company Limited"]}}},{"id":"yunfeng-capital","name":"云锋资本","type":"asset_mgmt","label":"私募股权投资","description":"New Alternative Limited 与 New Golden Future Limited 为云锋全资认购载体，逐轮保留获配主体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["New Alternative Limited","New Golden Future Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000007.pdf"},{"id":"yf-joint-03308","name":"云锋相关载体与 Interlux Fund","type":"asset_mgmt","label":"基金联合获配","description":"中际旭创以 YF Capital 同组披露：New Alternative Limited 由云锋全资拥有，Interlux Fund, L.P. 同列，按披露总金额列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=291","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0729/2026072901629.pdf#page=4","exactAllocations":["offering:03308:2026-07-22:cornerstone:7"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:7":{"exactLabel":"YF Capital","shares":1184750,"amountHkd":"1161055000.00","legalNames":[]}}},{"id":"hao-advisors","name":"Hao 资产管理","type":"asset_mgmt","label":"私募资产管理","description":"Hao Capital Management Limited 为 Hao Great China Focus Fund 的投资管理人；香港持牌机构 Hao Advisors 为投资顾问。中际旭创同列 Hao Great China Focus Fund 与 Hao Fund I。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/12050446/2026031300060.pdf#page=43","names":["Hao Great China Focus Fund"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=296","exactAllocations":["offering:03308:2026-07-22:cornerstone:23"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:23":{"exactLabel":"Hao Funds","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"indus-capital","name":"Indus Capital Partners","type":"international","label":"国际资产管理","description":"独立亚太股票投资管理机构；Indus Select Master Fund 与 Vitruvius SICAV–Asian Equity 按各轮披露合列。","source":"https://www.induscap.com/","names":["Indus Select Master Fund, Ltd.","Vitruvius SICAV-Asian Equity"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0126/9597262/2021012600191.pdf","exactAllocations":["offering:03308:2026-07-22:cornerstone:12"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:12":{"exactLabel":"Indus Funds","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"alibaba-alisoft","name":"阿里巴巴集团","type":"strategic","label":"产业投资","description":"旗下 Alibaba Investment Limited 为全资战略投资载体，Alisoft China Holding Limited 为间接全资云业务持股载体；逐笔保留签约主体。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf","names":["Alisoft China Holding Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1016/11405812/2024101600043.pdf","displayAliases":["Alibaba Group","Alibaba Investment","Alisoft"]},{"id":"deliante-tsai-family","name":"蔡衍明家族信托（Deliante）","type":"hk_family","label":"家族信托投资","description":"旺旺集团董事长蔡衍明设立家族信托，Deliante Holdings Co., Ltd. 为持有金融资产的投资载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["Deliante Holdings Co., Ltd."]},{"id":"hans-cnc-mason","name":"大族数控（香港麦瑟）","type":"strategic","label":"产业投资","description":"大族数控（301200.SZ／03200.HK）的全资子公司香港麦瑟，经营印制电路板检测设备及零部件。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["Hong Kong Mason Electronics Co., Ltd."]},{"id":"barings-hk","name":"霸菱资产管理（亚洲）","type":"international","label":"国际资产管理","description":"霸菱香港持牌投资管理主体，按实际获配逐宗列示。","source":"https://www.barings.com/globalassets/hong-kong-only/barings_firm_overview_en_hk.pdf","names":["Baring Asset Management (Asia) Limited"]},{"id":"aberdeen-asia","name":"安本投资（abrdn Asia）","type":"international","label":"国际资产管理","description":"新加坡注册的 Aberdeen Group 全资资产管理公司。","source":"https://www.aberdeeninvestments.com/docs?editionId=18ba1ac8-fafd-4e11-b285-57e763e8b55a","names":["abrdn Asia Limited"]},{"id":"bain-credit-03308","name":"贝恩资本信贷（BCC Asia Aggregator）","type":"international","label":"另类资产管理","description":"中际旭创披露的认购载体为 BCC Asia Aggregator, L.P.；Bain Capital Credit, LP 为投资顾问。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=293","names":[],"contextSource":"https://www.baincapitalcredit.com/about","exactAllocations":["offering:03308:2026-07-22:cornerstone:15"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:15":{"exactLabel":"Bain Capital","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"foresight-hk","name":"睿远基金（香港）","type":"asset_mgmt","label":"私募及公募基金管理","description":"披露的获配包括受管理的 SPC 独立投资组合和中国股票基金；各发行按公告的获配主体和合计金额列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":[],"contextSource":"https://www.sfc.hk/en/Regulatory-functions/Products/List-of-Eligible-Collective-Investment-Schemes-under-new-CIES","exactAllocations":["offering:02384:2026-10-20:cornerstone:7","offering:02475:2026-06-30:cornerstone:8","offering:06132:2026-06-12:cornerstone:1","offering:02476:2026-04-13:cornerstone:8","offering:01779:2026-05-28:cornerstone:7","offering:01779:2026-05-28:cornerstone:8","offering:01779:2026-05-28:cornerstone:9","offering:01779:2026-05-28:cornerstone:10"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:7":{"exactLabel":"Foresight Funds","shares":2712400,"amountHkd":"235436320.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 3 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP"]},"offering:02475:2026-06-30:cornerstone:8":{"exactLabel":"Foresight Funds","shares":8667800,"amountHkd":"548498384.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP","Foresight China Equity Fund"]},"offering:06132:2026-06-12:cornerstone:1":{"exactLabel":"Foresight Funds","shares":2395400,"amountHkd":"195943720.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP","Foresight International Series — Foresight China Equity Fund"]},"offering:02476:2026-04-13:cornerstone:8":{"exactLabel":"Foresight combined 3 portfolios","shares":1120300,"amountHkd":"235128564.00","legalNames":[]},"offering:01779:2026-05-28:cornerstone:7":{"exactLabel":"Foresight Global Superior Choice SPC — Vision Fund 1 SP","shares":474650,"amountHkd":"45594879.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:8":{"exactLabel":"Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","shares":258900,"amountHkd":"24869934.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:9":{"exactLabel":"Foresight Global Superior Choice SPC — Horizon Fund 1 SP","shares":40750,"amountHkd":"3914445.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:10":{"exactLabel":"Foresight Global Superior Choice SPC — Horizon Next Fund SP","shares":40750,"amountHkd":"3914445.00","legalNames":["Foresight Global Superior Choice SPC"]}}},{"id":"tairen-alpha","name":"Tairen Alpha Fund","type":"asset_mgmt","label":"私募投资基金","description":"开曼基金 Tairen Alpha Fund Limited，Tairen Capital Limited 担任管理人。","source":"https://reports.adviserinfo.sec.gov/reports/ADV/300911/PDF/300911.pdf","names":["Tairen Alpha Fund Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=296","exactAllocations":["offering:03308:2026-07-22:cornerstone:22"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:22":{"exactLabel":"Tairen","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"wellington-03308","name":"惠灵顿管理（Wellington）","type":"international","label":"国际资产管理","description":"美国注册投资顾问 Wellington Management Company LLP 在中际旭创一轮担任酌情投资顾问。","source":"https://www.wellington.com/en/legal/important-disclosure","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=292","exactAllocations":["offering:03308:2026-07-22:cornerstone:10"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:10":{"exactLabel":"Wellington","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"emerald-chuangke","name":"上海创客天地（Emerald Prime）","type":"asset_mgmt","label":"股权投资","description":"上海创客天地伊号企业发展中心（有限合伙）全资持有北京君正本轮认购载体 Emerald Prime Group Limited。","source":"https://di.hkex.com.hk/di/NSForm2.aspx?fn=CS20260903E00175","names":["Emerald Prime Group Limited"],"contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401907.pdf#page=6"},{"id":"blackrock-managed-09980","name":"贝莱德管理体系 · 东鹏饮料","type":"international","label":"国际资产管理","description":"东鹏饮料合计披露由贝莱德旗下机构酌情管理的基金和专户获配，各具名账户保留。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0126/2026012600003.pdf","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0202/2026020203212.pdf#page=5","exactAllocations":["offering:09980:2026-01-26:cornerstone:4"],"exactAllocationProofs":{"offering:09980:2026-01-26:cornerstone:4":{"exactLabel":"BlackRock Funds","shares":1886300,"amountHkd":"467802400.00","legalNames":["Government Employees Pension Fund","National Pension Service, Republic of Korea","The 32 Capital Master Fund SPC Ltd.","Pan Asia Opportunities Master Fund Ltd.","BLACKROCK STRATEGIC FUNDS — BlackRock Systematic Asia Pacific Equity Absolute Return Fund","BlackRock Global Equity Market Neutral Fund of BlackRock Funds","Baldr Bayes Fund Inc.","BlackRock Systematic Total Alpha Master Fund Ltd.","EMN BNH Fund, LP","Global Alpha Opportunities Master Fund Ltd.","SAE Liquidity Fund LP","Emerging Markets Alpha Master Fund Ltd.","BlackRock Global Funds — Emerging Markets Equity Income Fund","BlackRock Global Funds — Emerging Markets Sustainable Equity Fund","BlackRock Global Funds — Emerging Markets Fund","BlackRock Emerging Markets Fund, Inc.","BlackRock Emerging Markets Collective Fund","BlackRock Emerging Markets Fund","BLACKROCK STRATEGIC FUNDS — BlackRock Systematic Global Equity Absolute Return Fund","Public Sector Pension Investment Board","BlackRock Systematic China Absolute Return Master Fund Ltd.","All China Opportunities Fund"]}}},{"id":"shanghai-jingshi-xcmg","name":"上海经石（徐工产业资本）","type":"strategic","label":"产业资本","description":"上海经石为出资及承担盈亏的最终客户。徐工机械通过徐州徐工产业投资合伙企业间接持有绝大部分有限合伙权益。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062900135.pdf#page=260","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0707/2026070702043.pdf#page=5","names":[],"displayAliases":["上海经石","XCMG","徐工机械","Aurora SF","Fairshore"],"exactAllocations":["offering:07687:2026-06-29:cornerstone:2"],"exactAllocationProofs":{"offering:07687:2026-06-29:cornerstone:2":{"exactLabel":"Aurora SF (Arrangement)","shares":1336800,"amountHkd":"117531456.00","legalNames":["EasternGate Investments VCC — Aurora SF"]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"haikou-lanxin-zhitong","name":"海口澜鑫志同","type":"asset_mgmt","label":"投资合伙企业","description":"海口澜鑫志同投资中心合伙企业（有限合伙）全额出资并承担盈亏，主要关注医疗健康与消费领域。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0706/2026070602117.pdf#page=10","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0706/2026070602117.pdf#page=7","names":[],"displayAliases":["海口澜鑫","Haikou Lanxin Zhitong","Aurora SF","Fairshore"],"exactAllocations":["offering:02667:2026-06-26:cornerstone:2"],"exactAllocationProofs":{"offering:02667:2026-06-26:cornerstone:2":{"exactLabel":"Aurora SF","shares":9010500,"amountHkd":"49557750.00","legalNames":["EasternGate Investments VCC — Aurora SF"]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"binzhou-guotou-investment","name":"滨州国投","type":"strategic","label":"地方国资","description":"滨州国投投资管理集团有限公司全额出资并承担盈亏；滨州国有资本投资运营集团全资持有，由滨州市国资委最终控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["滨州国投投资管理集团有限公司","Binzhou Guotou","Aurora SF","Fairshore"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:3"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:3":{"exactLabel":"Aurora SF","shares":13219000,"amountHkd":"46002120.00","legalNames":[]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"nexchip-industrial","name":"晶合集成","type":"strategic","label":"产业资本","description":"合肥晶合集成电路股份有限公司（688249.SH）是全额出资并承担盈亏的最终客户，招股书披露由合肥市国资委实际控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf#page=275","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202072.pdf#page=6","names":[],"displayAliases":["Nexchip Semiconductor Corporation","合肥晶合集成","Aurora SF","Fairshore"],"exactAllocations":["offering:03296:2026-04-15:cornerstone:11"],"exactAllocationProofs":{"offering:03296:2026-04-15:cornerstone:11":{"exactLabel":"Aurora SF (Arrangement)","shares":2521600,"amountHkd":"195928320.00","legalNames":[]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"beijing-yian-befar-scheme","name":"北京益安管理的投资计划","type":"asset_mgmt","label":"私募投资计划","description":"本笔由北京益安管理的投资计划全额出资并承担投资盈亏；华泰资本投资以非酌情方式持有股份。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=219","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["北京益安","Beijing Yian"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:1"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:1":{"exactLabel":"Beijing Yian and HTCI (Beijing Yian OTC swaps)","shares":33774000,"amountHkd":"117533520.00","legalNames":["Huatai Capital Investment Limited"]}}},{"id":"luhua-daosheng","name":"鲁花道生集团","type":"strategic","label":"产业资本","description":"鲁花控股全资投资平台，本笔由鲁花道生全额出资并承担投资盈亏；华泰资本投资以非酌情方式持有股份。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=220","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["鲁花控股","Luhua Daosheng"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:2"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:2":{"exactLabel":"Luhua Daosheng and HTCI (Luhua Daosheng OTC swaps)","shares":13509000,"amountHkd":"47011320.00","legalNames":["Huatai Capital Investment Limited"]}}},{"id":"qube-master-fund","name":"Qube Master Fund","type":"hedge_multi","label":"多策略投资基金","names":[],"description":"基石签约主体为 Qube Master Fund Ltd。领益智造另披露 Qube Research & Technologies Hong Kong Limited 为该基金次级投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502292.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf#page=356","exactAllocations":["offering:01688:2026-06-17:cornerstone:4","offering:00470:2026-02-03:cornerstone:7","offering:06809:2026-01-30:cornerstone:18"],"exactAllocationProofs":{"offering:01688:2026-06-17:cornerstone:4":{"exactLabel":"Qube Master Fund Ltd","shares":23094720,"amountHkd":"235104249.60","legalNames":["Qube Master Fund Ltd"]},"offering:00470:2026-02-03:cornerstone:7":{"exactLabel":"Qube Master Fund Ltd","shares":3404100,"amountHkd":"155907780.00","legalNames":["Qube Master Fund Ltd"]},"offering:06809:2026-01-30:cornerstone:18":{"exactLabel":"Qube Master Fund Ltd","shares":364700,"amountHkd":"38982783.00","legalNames":["Qube Master Fund Ltd"]}}},{"id":"jump-trading-pacific","name":"Jump Trading Pacific","type":"hedge_multi","label":"金融交易机构","names":[],"description":"Jump Trading Pacific Pte. Ltd. 为这五宗新股的基石签约认购主体，属 Jump Trading Group。创想三维及兆威机电的招股书明确披露该笔以自营方式认购。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102701391.pdf#page=8","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf#page=280","exactAllocations":["offering:02384:2026-10-20:cornerstone:18","offering:03388:2026-05-20:cornerstone:9","offering:02476:2026-04-13:cornerstone:33","offering:02692:2026-02-27:cornerstone:7","offering:09981:2026-02-05:cornerstone:3"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:18":{"exactLabel":"Jump Trading","shares":1356200,"amountHkd":"117718160.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:03388:2026-05-20:cornerstone:9":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":1665450,"amountHkd":"31310460.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:02476:2026-04-13:cornerstone:33":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":560100,"amountHkd":"117553788.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:02692:2026-02-27:cornerstone:7":{"exactLabel":"Jump Trading","shares":328900,"amountHkd":"23443992.00","legalNames":["JUMP TRADING PACIFIC PTE. LTD."]},"offering:09981:2026-02-05:cornerstone:3":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":1164200,"amountHkd":"23388778.00","legalNames":["Jump Trading Pacific Pte. Ltd."]}}},{"id":"rbc-global-asia","name":"加拿大皇家银行环球资产管理（RBC GAM）","type":"international","label":"国际资产管理","names":[],"description":"加皇环球资产管理（亚洲）有限公司为加拿大皇家银行资管业务成员，担任这两宗发行披露基金的酌情分顾问。每宗分别列示基金及获配，国际另配与基石分开。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0519/2026051901261.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051200017.pdf#page=225","exactAllocations":["offering:07688:2026-05-12:cornerstone:1","offering:02714:2026-01-29:cornerstone:7"],"exactAllocationProofs":{"offering:07688:2026-05-12:cornerstone:1":{"exactLabel":"RBC Global Asset Management (Asia) Limited","shares":6536200,"amountHkd":"172490318.00","legalNames":[]},"offering:02714:2026-01-29:cornerstone:7":{"exactLabel":"RBC Global Asset Management (Asia) Limited","shares":5998800,"amountHkd":"233953200.00","legalNames":["RBC Global Asset Management (Asia) Limited"]}}},{"id":"glencore-group","name":"嘉能可（Glencore）","type":"strategic","label":"产业战投 / 商业集团","names":[],"description":"嘉能可旗下全资商品贸易公司 Glencore International AG 为两宗发行的基石获配主体。Merdeka Gold Resources 获配的是香港预托证券，金浔资源获配的是 H 股，后者分两档禁售。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502338.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100041.pdf#page=364","exactAllocations":["offering:06228:2026-06-17:cornerstone:3","offering:03636:2025-12-31:cornerstone:1"],"exactAllocationProofs":{"offering:06228:2026-06-17:cornerstone:3":{"exactLabel":"Glencore International AG","shares":5892100,"amountHkd":"156729860.00","legalNames":["Glencore International AG"]},"offering:03636:2025-12-31:cornerstone:1":{"exactLabel":"Glencore International AG","shares":7780800,"amountHkd":"233424000.00","legalNames":["Glencore International AG"]}}},{"id":"zhipu","name":"智谱（02513）","type":"strategic","label":"产业战投 / 商业集团","description":"智谱为港股上市的通用大模型公司。海致科技本次基石由智谱间接全资持有的新加坡实体签约。海致科技随后公告与智谱签订战略合作框架，覆盖模型训练及应用落地。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=423","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0224/2026022400401_c.pdf#page=1","exactAllocations":["offering:02706:2026-02-05:cornerstone:2"],"exactAllocationProofs":{"offering:02706:2026-02-05:cornerstone:2":{"exactLabel":"JINGSHENG HENGXING TECHNOLOGY PTE. LTD.","shares":1152400,"amountHkd":"31183944.00","legalNames":["JINGSHENG HENGXING TECHNOLOGY PTE. LTD."]}}},{"id":"zhejiang-jinshuo","name":"浙江锦铄贸易（Kamshin）","type":"strategic","label":"产业战投 / 商业集团","description":"招股书披露，获配主体 Kamshin Oriental (HK) Limited 主营电子元器件批发及大宗化工品贸易，由浙江锦铄贸易有限公司全资持有。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500055.pdf#page=276","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201542.pdf#page=6","exactAllocations":["offering:06935:2026-11-05:cornerstone:2"],"exactAllocationProofs":{"offering:06935:2026-11-05:cornerstone:2":{"exactLabel":"Kamshin","shares":2208800,"amountHkd":"54999120.00","legalNames":["Kamshin Oriental (HK) Limited"]}}},{"id":"net-a-go-tech","name":"网誉科技（01483）","type":"strategic","label":"产业战投 / 商业集团","description":"香港上市商业集团，持续经营环保维护、媒体广告及营销与贸易业务。裕祥控股集团为其全资持有的基石认购载体。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700017.pdf#page=397","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400435_c.pdf#page=34","exactAllocations":["offering:02715:2026-02-27:cornerstone:6"],"exactAllocationProofs":{"offering:02715:2026-02-27:cornerstone:6":{"exactLabel":"New Fortune Holdings Group Limited","shares":1933600,"amountHkd":"29700096.00","legalNames":["New Fortune Holdings Group Limited"]}}},{"id":"yield-royal","name":"Yield Royal（Gallantlion Resources）","type":"strategic","label":"产业战投 / 商业集团","description":"Yield Royal 为新加坡国际大宗商品贸易及投资公司，由 Gallantlion Resources 全资持有。基石获配与另一同控制人载体 Richapple 的普通国配分别列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900047.pdf#page=229","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041602158.pdf#page=16","names":[],"exactAllocations":["offering:03277:2026-04-09:cornerstone:14"],"exactAllocationProofs":{"offering:03277:2026-04-09:cornerstone:14":{"exactLabel":"Yield Royal Investment Holding (Singapore) PTE. LTD.","shares":1472900,"amountHkd":"58739252.00","legalNames":["Yield Royal Investment Holding (Singapore) PTE. LTD."]}}},{"id":"sinsanwa","name":"深三和集团（香港）","type":"strategic","label":"产业战投 / 商业集团","description":"深三和集团（香港）有限公司主要经营食品贸易，营运据点在深圳和香港。本笔由该公司认购。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200032_c.pdf#page=228","names":[],"exactAllocations":["offering:06067:2026-06-12:cornerstone:11"],"exactAllocationProofs":{"offering:06067:2026-06-12:cornerstone:11":{"exactLabel":"Sinsanwa Holdings (H.K.) Co., Limited","shares":5567500,"amountHkd":"49996150.00","legalNames":["Sinsanwa Holdings (H.K.) Co., Limited"]}}},{"id":"dt-capital","name":"德同资本（DT Capital）","type":"fundamental_pe","label":"PE/VC 与旗舰私募","description":"Atlas Venture 是 DT Ligent 合伙基金全资持有的认购载体，由普通合伙人德同资本管理；不计作管理人自有资金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400007.pdf#page=292","names":[],"exactAllocations":["offering:09856:2026-09-14:cornerstone:24"],"exactAllocationProofs":{"offering:09856:2026-09-14:cornerstone:24":{"exactLabel":"Atlas Venture Limited","shares":2378700,"amountHkd":"78401952.00","legalNames":["Atlas Venture Limited"]}}},{"id":"bona-star","name":"Bona Star","type":"strategic","label":"产业战投 / 商业集团","description":"Bona Star 在新加坡和马来西亚经营房产投资、项目管理及工业工程顾问服务。此笔为该公司获配的基石股份，另行披露的普通国配不计入。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200031.pdf#page=228","names":[],"exactAllocations":["offering:06067:2026-06-12:cornerstone:10"],"exactAllocationProofs":{"offering:06067:2026-06-12:cornerstone:10":{"exactLabel":"Bona Star Consultant Limited","shares":8351500,"amountHkd":"74996470.00","legalNames":["Bona Star Consultant Limited"]}}},{"id":"peak-view-family-capital","name":"Peak View Capital（产业背景家族资本）","type":"strategic","label":"产业背景家族资本","description":"招股书披露，Peak View Capital 为签约认购方，由与宁德时代联合创办人黄世霖相关的长期家族资本支持。产业归类反映投资者背景，不表示宁德时代出资或双方已达成业务合作。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400007.pdf#page=286","names":[],"exactAllocations":["offering:09856:2026-09-14:cornerstone:8"],"exactAllocationProofs":{"offering:09856:2026-09-14:cornerstone:8":{"exactLabel":"Peak View Capital","shares":3568100,"amountHkd":"117604576.00","legalNames":["Peak View Capital Limited"]}}},{"id":"summer-trust","name":"Summer Trust（家族信托）","type":"opaque_spv","label":"单一主体 / 家族信托","description":"招股书披露，Summer Trust 经全资子公司 Pure Lotus 持有本笔基石的法定认购人 Eternal Summer。JLT Trust（香港）担任受托人，本笔不归为受托机构自有资金；本笔不归入比亚迪产业资金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000035.pdf#page=240","names":[],"exactAllocations":["offering:01021:2026-03-20:cornerstone:6"],"exactAllocationProofs":{"offering:01021:2026-03-20:cornerstone:6":{"exactLabel":"Eternal Summer Consulting Company Ltd.","shares":2300400,"amountHkd":"39106800.00","legalNames":["Eternal Summer Consulting Company Ltd."]}}},{"id":"richfirm-shunde","name":"全顺香港（顺德国资）","type":"state_capital","label":"区级国资投资平台","description":"全顺（香港）发展有限公司是本笔认购主体，由粤德贸易全资持有。招股书披露，粤德的两条持股链最终由佛山市顺德区国资监管机构及广东省财政厅持有。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000035.pdf#page=241","names":[],"exactAllocations":["offering:01021:2026-03-20:cornerstone:8"],"exactAllocationProofs":{"offering:01021:2026-03-20:cornerstone:8":{"exactLabel":"Richfirm (Hong Kong) Development Limited","shares":1470400,"amountHkd":"24996800.00","legalNames":["Richfirm (Hong Kong) Development Limited"]}}},{"id":"haojun-investment","name":"灏浚投资","type":"fundamental_pe","label":"境内私募管理人自有资金","description":"灏浚投资以自有资金承担该笔场外掉期的全部经济风险与收益；华泰资本投资为法律认购方，按非酌情安排持股对冲。原件未列入任何受托管理基金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000035.pdf#page=240","names":[],"exactAllocations":["offering:01021:2026-03-20:cornerstone:5"],"exactAllocationProofs":{"offering:01021:2026-03-20:cornerstone:5":{"exactLabel":"Haojun Investment and HTCI (in connection with Haojun Investment OTC Swaps)","shares":2667800,"amountHkd":"45352600.00","legalNames":["Huatai Capital Investment Limited"]}}},{"id":"vvc-technology","name":"VVC Technology Fund","type":"fundamental_pe","label":"开曼注册投资基金","description":"两个发行人披露同一法律认购主体 VVC Technology Fund Ltd.；其控股股东为 Vertex China TM Ltd.。兆威机电招股书披露截至 2026 年 2 月 9 日为全资持有，华沿机器人招股书披露为持股逾 80%。两个文件均未具名披露其背后的新加坡主权基金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000035.pdf#page=241","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf#page=280","names":[],"exactAllocations":["offering:01021:2026-03-20:cornerstone:9","offering:02692:2026-02-27:cornerstone:8"],"exactAllocationProofs":{"offering:01021:2026-03-20:cornerstone:9":{"exactLabel":"VVC Technology Fund Ltd.","shares":1380200,"amountHkd":"23463400.00","legalNames":["VVC Technology Fund Ltd."]},"offering:02692:2026-02-27:cornerstone:8":{"exactLabel":"VVC Technology","shares":219300,"amountHkd":"15631704.00","legalNames":["VVC Technology Fund Ltd."]}}},{"id":"greenwoods-lightelligence","name":"景林资产（Greenwoods）","type":"fundamental_pe","label":"私募基金管理人","description":"香港景林为香港基金管理人并签署直投认购；上海景林管理的境内基金提供掉期资金，中金金融交易为该部分法律认购方。两条渠道合计为同一宗景林基石。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=238","contextSource":"https://www.csrc.gov.cn/csrc/c101885/c1030846/content.shtml","names":[],"exactAllocations":["offering:01879:2026-04-20:cornerstone:14"],"exactAllocationProofs":{"offering:01879:2026-04-20:cornerstone:14":{"exactLabel":"Greenwoods","shares":213765,"amountHkd":"39161748.00","legalNames":["Greenwoods Asset Management Hong Kong Limited","CICC Financial Trading Limited"]}}}];
+const publicCornerstoneRegistry = [{"id":"amr-action-fund","name":"AMR Action Fund","type":"fundamental_pe","label":"生物科技风险投资基金","names":["AMR Action Fund, L.P.","AMR Action Fund, SCSp"],"description":"美国及卢森堡两只基金共用投资顾问；据丹诺医药招股书，两只基金对彼此持有的丹诺股份共享表决与处分权。各自的获配与普通合伙人分列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0514/2026051400013.pdf#page=283","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0514/2026051400013.pdf#page=289","exactAllocations":["offering:06872:2026-05-14:cornerstone:1","offering:06872:2026-05-14:cornerstone:2"],"exactAllocationProofs":{"offering:06872:2026-05-14:cornerstone:1":{"exactLabel":"AMR Action Fund, L.P.","shares":1520000,"legalNames":["AMR Action Fund, L.P."],"amountHkd":"115064000.00"},"offering:06872:2026-05-14:cornerstone:2":{"exactLabel":"AMR Action Fund, SCSp","shares":527600,"legalNames":["AMR Action Fund, SCSp"],"amountHkd":"39939320.00"}}},{"id":"transsion","name":"传音控股","type":"strategic","label":"产业投资","description":"A+H上市公司 · 智能终端与移动互联网（688036.SH／02636.HK）；传音国际经深圳市泰衡诺科技有限公司持有。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/1104/2026110402294_c.pdf","contextSource":"https://www.transsion.com/zh-CN/about","names":["Shenzhen Transsion Holdings Co., Ltd.","深圳传音控股股份有限公司","深圳傳音控股股份有限公司"],"exactAllocations":["offering:02681:2026-10-30:cornerstone:3"]},{"id":"gf-fund","name":"广发基金","type":"public_fund","label":"内地公募管理人","description":"广发基金管理有限公司 · 旗下境内及香港管理实体","source":"https://www.gffunds.com.cn/gywm/gsjj/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000027.pdf#page=271","names":["GF Fund Management Co., Ltd.","GF International Investment Management Limited","廣發基金管理有限公司","广发基金管理有限公司","廣發國際資產管理有限公司","广发国际资产管理有限公司"],"displayAliases":["GF Fund","GF Fund HK","GF Fund Management","GF Fund Management (Hong Kong) Co., Limited"],"exactAllocations":["offering:09856:2026-09-14:cornerstone:16"]},{"id":"fullgoal","name":"富国基金","type":"public_fund","label":"内地公募管理人","description":"富国基金管理有限公司 · 富国香港为其全资子公司","source":"https://www.fullgoal.com.cn/main/AboutFuguo/CompanyProfile/index.html","contextSource":"https://www.fullgoal.com.hk/hken/enAboutUs/index.html","names":["Fullgoal Fund Management Co., Ltd.","Fullgoal Fund Management Company Limited","Fullgoal Asset Management (HK) Limited","富國基金管理有限公司","富国基金管理有限公司","富國資產管理（香港）有限公司","富国资产管理（香港）有限公司"]},{"id":"e-fund","name":"易方达基金","type":"public_fund","label":"内地公募管理人","description":"易方达基金管理有限公司 · 旗下境内及香港管理实体","source":"https://www.efunds.com.hk/sc/aboutus/","contextSource":"https://www.efunds.com.hk/uploadfiles/files/2026_02_13/_61WakUfaMo.pdf","names":["E Fund Management Co., Ltd.","E Fund Management (Hong Kong) Co., Ltd.","E Fund Management (Hong Kong) Co., Limited","易方達基金管理有限公司","易方达基金管理有限公司","易方達資產管理（香港）有限公司","易方达资产管理（香港）有限公司"],"displayAliases":["E Fund","易方达"]},{"id":"ubs-am-sg","name":"瑞银资产管理","type":"international","label":"国际资产管理","description":"新加坡签约管理实体为 UBS Asset Management (Singapore) Ltd.，由 UBS Asset Management AG 全资持有。逐宗保留招股书披露的基金、专户和管理角色。","source":"https://eservices.mas.gov.sg/fid/institution/detail/773-UBS-ASSET-MANAGEMENT-SINGAPORE-LTD","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/12005367/2026013000021.pdf","names":["UBS Asset Management (Singapore) Ltd."],"displayAliases":["UBS Asset Management","瑞银资产管理（新加坡）","UBS AM Singapore"]},{"id":"icbc-wealth","name":"工银理财","type":"bank_wm","label":"银行理财","description":"中国工商银行全资理财子公司。","source":"https://www.icbc.com.cn/icbc/gxk_1/12861.htm","contextSource":"https://www.icbc.com.cn/icbc/%E9%87%8D%E8%A6%81%E5%85%AC%E5%91%8A/%E5%85%B3%E4%BA%8E%E5%8F%98%E6%9B%B4%E9%83%A8%E5%88%86%E7%90%86%E8%B4%A2%E4%BA%A7%E5%93%81%E7%AE%A1%E7%90%86%E4%BA%BA%E7%9A%84%E5%85%AC%E5%91%8A.htm","names":["ICBC Wealth Management Co., Ltd.","工银理财有限责任公司","工銀理財有限責任公司"]},{"id":"gic","name":"GIC（新加坡政府投资公司）","type":"sovereign","label":"主权财富管理机构","description":"新加坡政府全资拥有，受托管理新加坡外汇储备。","source":"https://www.gic.com.sg/who-we-are/faqs/","contextSource":"https://www.gic.com.sg/who-we-are/our-governance/","names":["GIC Private Limited"]},{"id":"taikang-life","name":"泰康人寿","type":"insurance","label":"保险机构","description":"泰康保险集团全资寿险子公司。","source":"https://images.taikang.com/informationFile/2025/01/15/ff74c243-e42d-43ca-9310-94d25f7dfdda.pdf","contextSource":"https://www.taikang.com/about/company-introduction","names":["Taikang Life Insurance Co., Ltd","Taikang Life Insurance Co., Ltd.","泰康人寿保险有限责任公司"]},{"id":"taikang-group","name":"泰康保险集团","type":"insurance","label":"保险集团","description":"业务涵盖保险、资产管理、医养，旗下泰康人寿为全资寿险子公司。","source":"https://www.taikang.com/about/company-introduction","contextSource":"https://images.taikang.com/informationFile/2025/01/15/ff74c243-e42d-43ca-9310-94d25f7dfdda.pdf","names":["Taikang Insurance Group Inc.","泰康保险集团股份有限公司"]},{"id":"hhlra","name":"高瓴","type":"asset_mgmt","label":"私募资产管理","description":"HHLR Advisors 与 Hillhouse Investment Management 由同一方控制。各发行的基金及专户按原件分别列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf","contextSource":"https://reports.adviserinfo.sec.gov/reports/ADV/166112/PDF/166112.pdf","names":["HHLR Advisors, Ltd."]},{"id":"3w","name":"3W Fund Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理公司，为私募基金提供投资顾问与管理服务。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf","contextSource":"https://www.sec.gov/Archives/edgar/data/1700194/000092963818000308/a71439_sc13g.htm","names":["3W Fund Management Limited"]},{"id":"jpm-am-ap","name":"摩根资产管理（亚太）","type":"international","label":"国际资产管理","description":"摩根资产管理旗下亚太投资管理机构。","source":"https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/hk/en/literature/offering-document/offerdoc_jf.pdf","contextSource":"https://www.sfc.hk/en/regulatory-functions/corporates/takeovers-and-mergers/exempt-status/fund-managers","names":["JPMorgan Asset Management (Asia Pacific) Limited","摩根資產管理（亞太）有限公司"]},{"id":"eastspring-sg","name":"瀚亚投资（新加坡）","type":"international","label":"国际资产管理","description":"保诚集团旗下的瀚亚投资机构，获新加坡金融管理局基金管理许可。","source":"https://eservices.mas.gov.sg/fid/institution/detail/808-EASTSPRING-INVESTMENTS-SINGAPORE-LIMITED","contextSource":"https://www.eastspring.com/hkdocs/kfs/ei_asiaesgbondfund_kfs_en.pdf","names":["Eastspring Investments (Singapore) Limited"]},{"id":"eastspring-hk","name":"瀚亚投资（香港）","type":"international","label":"国际资产管理","description":"英国保诚集团全资附属公司。","source":"https://www.eastspring.com/hk/zh-cht/funddetails/eastspring-investments-asian-equity-fund-a/lu0163747925","contextSource":"https://www.eastspring.com/hk/zh-cht/funddetails/eastspring-investments-asian-equity-fund-a/lu0163747925","names":["Eastspring Investments (Hong Kong) Limited","瀚亞投資(香港)有限公司"]},{"id":"tencent","name":"腾讯控股","type":"strategic","label":"产业投资","description":"港股上市的互联网及科技集团；Huang River 为腾讯控股全资投资载体。","source":"https://www.tencent.com/zh-cn/investors/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0120/2026012000025.pdf#page=339","names":["Tencent Holdings Limited","Huang River Investment Limited"]},{"id":"byd","name":"比亚迪","type":"strategic","label":"产业投资","description":"A+H 上市的新能源汽车产业集团；Golden Link Worldwide 经比亚迪香港由集团全资控制。","source":"https://www.byd.com/eu/blog/Hello-we-are-BYD.html","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100700007.pdf#page=225","names":["BYD Company Limited","BYD (H.K.) Co., Limited","Golden Link Worldwide Limited"]},{"id":"longsys","name":"江波龙","type":"strategic","label":"产业投资","description":"A+H 上市的存储产品产业集团，江波龙投资有限公司为其全资子公司。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100700007.pdf#page=215","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000025.pdf#page=269","names":["Shenzhen Longsys Electronics Co., Ltd.","Longsys Investment Co., Limited","深圳市江波龙电子股份有限公司"]},{"id":"greenwoods-hk","name":"香港景林","type":"asset_mgmt","label":"香港私募资管","description":"景林资产管理香港有限公司，主要投资大中华区企业；与上海景林互为关联公司，获配按对应法人及账户分列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900048_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901954.pdf","names":["Greenwoods Asset Management Hong Kong Limited","景林資產管理香港有限公司","景林资产管理香港有限公司"]},{"id":"greenwoods-sh","name":"上海景林","type":"asset_mgmt","label":"内地私募资管","description":"上海景林资产管理有限公司，在中国证券投资基金业协会登记为私募基金管理人；通过掉期参与的逐笔保留交易对手和经济敞口。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0312/2026031200004_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf","names":["Shanghai Greenwoods Asset Management Co., Ltd.","上海景林資產管理有限公司","上海景林资产管理有限公司"]},{"id":"perseverance-sg","name":"Perseverance Asset Management（新加坡）","type":"asset_mgmt","label":"私募资产管理","description":"新加坡持牌基金管理公司，与上海高毅为关联机构；认购按具名基金及独立账户披露。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0512/2025051200005.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900048_c.pdf","names":["Perseverance Asset Management International (Singapore) Pte. Ltd."],"displayAliases":["Perseverance Asset Management"]},{"id":"wt-am","name":"WT Asset Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理机构，旗下投资基金和独立管理账户逐笔列示。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0908/11833388/2025090800058_c.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0908/11833388/2025090800058_c.pdf","names":["WT Asset Management Limited"]},{"id":"gbadfm","name":"大湾区发展基金管理","type":"asset_mgmt","label":"香港资产管理","description":"大湾区发展基金管理有限公司，招股书披露可代表独立管理账户认购；账户、管理人及出资人分开标示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","names":["Greater Bay Area Development Fund Management Limited","大灣區發展基金管理有限公司","大湾区发展基金管理有限公司"]},{"id":"boyu-sg","name":"博裕投资","type":"asset_mgmt","label":"私募投资管理","description":"博裕集团管理私募投资；认购可由管理实体或旗下基金载体进行，逐笔列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040800017.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=2","names":["Boyu Capital Management (Singapore) Pte. Ltd.","Wildlife Willow Limited"],"exactAllocations":["offering:00625:2026-08-24:cornerstone:1"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:1":{"exactLabel":"Exclusive Depot","shares":24239000,"amountHkd":"1177045840.00","legalNames":["Exclusive Depot Limited"]}}},{"id":"pinpoint-hk","name":"Pinpoint Asset Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌独立资产管理机构，为开曼基金等提供投资顾问服务。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/12010168/2026020300025.pdf","names":["Pinpoint Asset Management Limited"]},{"id":"millennium-sg","name":"Millennium Capital Management（新加坡）","type":"asset_mgmt","label":"私募资产管理","description":"新加坡持牌的 Millennium 集团投管机构；Integrated Core Strategies (Asia) 在招股书中为该机构酌情管理的基石投资主体。","source":"https://eservices.mas.gov.sg/fid/institution/detail/1739-MILLENNIUM-CAPITAL-MANAGEMENT-SINGAPORE-PTE-LTD","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf","names":["Millennium Capital Management (Singapore) Pte. Ltd.","Integrated Core Strategies (Asia) Pte. Ltd."]},{"id":"harvest","name":"嘉实基金","type":"public_fund","label":"内地公募基金集团","description":"嘉实国际资产管理有限公司为嘉实基金在香港设立的全资持牌子公司，逐笔列示签约主体。","source":"https://www.jsfund.cn/main/a/20250911/483972.shtml","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800031.pdf","names":["Harvest Fund Management Co., Ltd.","Harvest Global Investments Limited","嘉實基金管理有限公司","嘉实基金管理有限公司","嘉實國際資產管理有限公司","嘉实国际资产管理有限公司"]},{"id":"china-amc","name":"华夏基金","type":"public_fund","label":"内地公募基金集团","description":"华夏基金管理有限公司是内地公募基金管理人，华夏基金（香港）有限公司为其全资子公司。","source":"https://www.chinaamc.com/guanyu/gailan/index.shtml","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102900011.pdf","names":["China Asset Management Co., Ltd.","China Asset Management (Hong Kong) Limited","華夏基金管理有限公司","华夏基金管理有限公司","華夏基金(香港)有限公司","华夏基金(香港)有限公司"]},{"id":"china-universal","name":"汇添富基金","type":"public_fund","label":"内地公募基金集团","description":"汇添富基金管理股份有限公司旗下的汇添富资产管理（香港）有限公司，为全资持牌资管子公司。","source":"https://www.99fund.com/main/gywm/gsjs/index.shtml","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0617/12205755/2026061700067_c.pdf","names":["China Universal Asset Management Co., Ltd.","China Universal Asset Management (Hong Kong) Company Limited","匯添富基金管理股份有限公司","汇添富基金管理股份有限公司","匯添富資產管理(香港)有限公司","汇添富资产管理(香港)有限公司"]},{"id":"value-partners-hk","name":"惠理基金管理香港","type":"asset_mgmt","label":"香港资产管理","description":"惠理基金管理香港有限公司，属港股上市的惠理集团（00806.HK）。","source":"https://www.valuepartners-group.com/tc/investment-solutions/institutional-funds/value-partners-multi-asset-fund-tc/","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500912.pdf","names":["Value Partners Hong Kong Limited","惠理基金管理香港有限公司"]},{"id":"value-partners-vpl","name":"惠理基金管理","type":"asset_mgmt","label":"香港资产管理","description":"惠理集团（00806.HK）旗下的独立法定管理实体，公开披露为惠理基金管理公司。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500912.pdf","contextSource":"https://www.valuepartners-group.com/sc/about-us-sc/overview-sc/","names":["Value Partners Limited","惠理基金管理公司"]},{"id":"dacheng","name":"大成基金","type":"public_fund","label":"内地公募基金集团","description":"大成国际为大成基金管理有限公司的全资香港持牌资管子公司，可参与公募、私募及全权委托组合；逐笔区分基金或账户。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700016_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0108/2026010801352.pdf","names":["Da Cheng International Asset Management Company Limited","Dacheng Fund Management Company Limited","大成基金管理有限公司"]},{"id":"bosera-international","name":"博时国际","type":"public_fund","label":"公募基金系香港资管","description":"博时基金及招商基金分别持股55%及45%的香港持牌管理机构。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0430/2025043003531.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0120/2026012000025.pdf","names":["Bosera Asset Management (International) Co., Limited"]},{"id":"ivyrock-hk","name":"常春藤资产管理（香港）","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理机构，在基石协议中可作为投资者的酌情资产管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100037.pdf","names":["IvyRock Asset Management (HK) Limited","常春藤資產管理(香港)有限公司","常春藤资产管理(香港)有限公司"]},{"id":"temasek","name":"淡马锡","type":"sovereign","label":"政府全资投资公司","description":"新加坡政府全资持有的商业投资公司，拥有自身投资资产。太白投资为其间接全资子公司。","source":"https://www.temasek.com.sg/zh/about-us/faqs","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=265","names":["Temasek Holdings (Private) Limited","Taibai Investments Pte. Ltd."],"exactAllocations":["offering:09980:2026-01-26:cornerstone:2"],"exactAllocationProofs":{"offering:09980:2026-01-26:cornerstone:2":{"exactLabel":"Taibai Investments Pte. Ltd.","shares":1760600,"amountHkd":"436628800.00","legalNames":["Taibai Investments Pte. Ltd."]}}},{"id":"true-light-i","name":"True Light Fund I","type":"asset_mgmt","label":"私募投资基金","description":"True Light Investments H 为基金投资载体，管理人 True Light Capital 由淡马锡间接全资持有；该基金亦有其他投资者。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=482","names":["True Light Investments H Pte. Ltd."],"exactAllocations":["offering:03308:2026-07-22:cornerstone:2","offering:09980:2026-01-26:cornerstone:3"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:2":{"exactLabel":"True Light","shares":473900,"amountHkd":"464422000.00","legalNames":["True Light Investments H Pte. Ltd."]},"offering:09980:2026-01-26:cornerstone:3":{"exactLabel":"True Light Investments H Pte. Ltd.","shares":440100,"amountHkd":"109144800.00","legalNames":["True Light Investments H Pte. Ltd."]}}},{"id":"psbc-wealth","name":"中邮理财","type":"bank_wm","label":"银行理财","description":"中国邮政储蓄银行全资理财子公司；如通过QDII认购，按发行文件列示对应通道。","source":"https://www.psbc.com/cn/gsfw/tyjr/tylc_801/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502076.pdf#page=7","names":["PSBC Wealth Management Co., Ltd.","中郵理財有限責任公司","中邮理财有限责任公司"]},{"id":"cloudalpha","name":"CloudAlpha Capital","type":"asset_mgmt","label":"香港对冲基金管理","description":"总部在香港，管理以科技股为重点的股票多空基金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100035.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["CloudAlpha Capital Management Limited","CloudAlpha Capital"]},{"id":"mirae-securities-hk","name":"未来资产证券（香港）","type":"securities","label":"外资券商系资管","description":"韩国上市券商未来资产证券（006800.KS）的全资香港子公司，在所引机构认购中作为酌情管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf","names":["Mirae Asset Securities (HK) Limited","Mirae Asset Securities HK"]},{"id":"mirae-securities-kr","name":"未来资产证券（韩国）","type":"securities","label":"外资证券公司","description":"于韩国交易所上市的证券公司（006800.KS），香港资管子公司与韩国上市法人分别记录。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900025.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","names":["Mirae Asset Securities Co., Ltd.","Mirae Asset Securities Co., Ltd"]},{"id":"ninety-one-asia","name":"晋达投资（亚洲）","type":"international","label":"国际资产管理","description":"晋达旗下在新加坡获基金管理牌照的投资管理机构。","source":"https://eservices.mas.gov.sg/fid/institution/detail/415561-NINETY-ONE-ASIA-PTE-LIMITED","contextSource":"https://ninetyone.com/zh/hong-kong/newsroom/ninety-one-appoints-andrea-ng-as-head-of-southeast-asia-advisor-business","names":["Ninety One Asia Pte. Limited"]},{"id":"first-sentier-hk","name":"首源投资（香港）","type":"international","label":"国际资产管理","description":"首源投资的香港机构，最终所属集团为三菱日联金融集团；不据此推断个别投资资金。","source":"https://www.firstsentierinvestors.com/hk/en/retail/footer/important-information.html","contextSource":"https://www.firstsentierinvestors.com/content/dam/cfsgam/uploadedFiles/Content/UploadedLiterature/manual/Asia/PdfForms/fsi-hkut-application-form.pdf","names":["First Sentier Investors (Hong Kong) Limited","首源投資（香港）有限公司","首源投资（香港）有限公司"]},{"id":"rime-capital","name":"RIME Capital","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌管理机构，在招股书披露的认购中管理独立基金组合。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900025.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092801977.pdf","names":["RIME Capital Limited"]},{"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf","names":[],"exactAllocations":["offering:02475:2026-06-30:cornerstone:4","offering:03661:2026-06-17:cornerstone:13"],"exactAllocationProofs":{"offering:02475:2026-06-30:cornerstone:4":{"code":"02475","allocationId":"offering:02475:2026-06-30:cornerstone:4","exactLabel":"HHLRA (CPP Investments SMA)","shares":1857300,"amountHkd":"117529944.00","legalNames":["HHLR Advisors, Ltd."],"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf"},"offering:03661:2026-06-17:cornerstone:13":{"code":"03661","allocationId":"offering:03661:2026-06-17:cornerstone:13","exactLabel":"HHLRA (CPP Investments SMA)","shares":919500,"amountHkd":"78341400.00","legalNames":["HHLR Advisors, Ltd."],"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502076.pdf#page=6","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf"}}},{"id":"cpf","name":"正大食品（Charoen Pokphand Foods）","type":"strategic","label":"产业投资","description":"泰国上市综合农牧食品集团（SET: CPF）。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900023.pdf","names":["Charoen Pokphand Foods Public Company Limited"]},{"id":"jsc-qizhi","name":"环泉启智","type":"asset_mgmt","label":"国资背景私募基金","description":"环泉启智（北京）股权投资基金间接全资持有认购载体；普通合伙人由北京金融控股集团控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=302","names":["JSC International Investment Fund SPC (acting for and on behalf of Qizhi SP)"]},{"id":"aspex-master","name":"Aspex Master Fund","type":"asset_mgmt","label":"香港管理的私募基金","description":"开曼基金，由获香港证监会第9类牌照的 Aspex Management (HK) Limited 全权管理。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0203/12010169/2026020300037_c.pdf","names":["Aspex Master Fund","Aspex Management (HK) Limited"]},{"id":"qia-rayyan","name":"卡塔尔投资局","type":"sovereign","label":"主权投资机构","description":"Al-Rayyan Holding LLC 为卡塔尔投资局间接持有的投资载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0126/2026012600003.pdf#page=329","names":["Al-Rayyan Holding LLC"]},{"id":"blackrock-managed-03308","name":"贝莱德管理体系 · 联合获配","type":"international","label":"国际资产管理","description":"相关基金、机构或账户按该发行轮次合列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=290","names":[],"exactAllocations":["offering:03308:2026-07-22:cornerstone:6"]},{"id":"blackrock-managed-07666","name":"贝莱德管理体系 · 联合获配","type":"international","label":"国际资产管理","description":"相关基金、机构或账户按该发行轮次合列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500020_c.pdf#page=242","names":[],"exactAllocations":["offering:07666:2026-05-05:cornerstone:1"]},{"id":"tiger-global","name":"老虎环球基金（Tiger Global）","type":"asset_mgmt","label":"私募投资管理","description":"Internet Fund IIIA 的最终控股股东是 Tiger Global Singapore。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=3","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102409.pdf#page=6","exactAllocations":["offering:00625:2026-08-24:cornerstone:2"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:2":{"exactLabel":"Internet Fund IIIA","shares":8564400,"amountHkd":"415887264.00","legalNames":["Internet Fund IIIA Pte. Ltd."]}}},{"id":"general-atlantic","name":"泛大西洋投资集团（General Atlantic）","type":"asset_mgmt","label":"成长型私募投资","description":"General Atlantic 新加坡基金全资持有本轮签约载体。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=3","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102409.pdf#page=6","exactAllocations":["offering:00625:2026-08-24:cornerstone:3"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:3":{"exactLabel":"General Atlantic","shares":8079600,"amountHkd":"392345376.00","legalNames":["General Atlantic Singapore EDL Pte. Ltd."]}}},{"id":"jpm-imi-us","name":"摩根资产管理（美国）","type":"international","label":"国际资产管理","description":"J.P. Morgan Investment Management Inc. 为基金及独立委托账户提供投资管理。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/12005367/2026013000021.pdf","names":["J.P. Morgan Investment Management Inc."],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=289","exactAllocations":["offering:03308:2026-07-22:cornerstone:4"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:4":{"exactLabel":"JPMIMI","shares":1212400,"amountHkd":"1188152000.00","legalNames":[]}}},{"id":"fidelity-hk","name":"富达国际（香港）","type":"international","label":"国际资产管理","description":"FIL Investment Management (Hong Kong) Limited 为富达国际的香港主体；资金及账户安排按各轮披露。","source":"https://www.sfc.hk/en/Regulatory-functions/Products/List-of-Eligible-Collective-Investment-Schemes-under-new-CIES","names":["FIL Investment Management (Hong Kong) Limited"],"contextSource":"https://www.fidelityinternational.com/legal/documents/FF2/HK-en/pr.ff2.HK-en.HK.pdf"},{"id":"yonggang-fairshore-swap","name":"江苏永钢集团","type":"strategic","label":"产业资本","description":"钢铁冶炼、加工及销售企业；本笔基石由江苏永钢全额出资并承担全部投资盈亏。Aurora SF 为法律持股载体，由 Fairshore 管理，经华侨银行跨境掉期安排取得敞口。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102000017.pdf#page=290","names":[],"contextSource":"https://di.hkex.com.hk/di/NSForm2.aspx?fn=CS20261104E00396&lang=EN&sa1=cl&sa2=ns&sc=02384","exactAllocations":["offering:02384:2026-10-20:cornerstone:1"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:1":{"exactLabel":"Aurora SF","shares":13562000,"amountHkd":"1177181600.00","legalNames":["Aurora SF (sub-fund of EasternGate Investments VCC)"]}},"displayAliases":["江苏永钢","Jiangsu Yonggang Group Co., Ltd.","Aurora SF","Fairshore"]},{"id":"adia","name":"阿布扎比投资局（ADIA）","type":"sovereign","label":"主权投资机构","description":"由阿布扎比政府设立的独立投资机构。","source":"https://www.adia.ae/en/investments/governance","names":["Abu Dhabi Investment Authority"]},{"id":"schroders","name":"施罗德投资","type":"international","label":"国际资产管理","description":"施罗德旗下香港和新加坡分别持牌的投管主体；联合获配保留两名法律主体及披露总量。","source":"https://api.schroders.com/document-store/SISF-PRS-SGEN-2025-04-08.pdf","contextSource":"https://www.schroders.com/en-hk/hk/institutional/about-us/schroders-in-hong-kong/","names":["Schroder Investment Management (Singapore) Ltd","Schroder Investment Management (Singapore) Limited","Schroder Investment Management (Hong Kong) Limited"]},{"id":"janchor","name":"Janchor Partners","type":"asset_mgmt","label":"私募资产管理","description":"Janchor Partners Limited 管理其泛亚洲基金；获配主体及管理身份逐笔保留。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf#page=188","names":["Janchor Partners Limited","Janchor Partners Pan-Asian Master Fund"]},{"id":"cpe-gof2","name":"CPE Global Opportunities Fund II","type":"asset_mgmt","label":"私募基金","description":"基金旗下认购载体单列；其报价和获配以各轮披露为准。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf#page=188","names":["CPE Rosewood Investment Limited","CPE Global Opportunities Fund II, L.P."]},{"id":"xiamen-advanced","name":"厦门先进制造业基金","type":"asset_mgmt","label":"国资背景产业基金","description":"厦门先进制造业股权投资基金全资持有本轮认购载体；普通合伙人包括厦门海翼投资。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf#page=217","names":[],"exactAllocations":["offering:02726:2026-03-20:cornerstone:1"],"exactAllocationProofs":{"offering:02726:2026-03-20:cornerstone:1":{"exactLabel":"Xiamen Advanced Intelligent Manufacturing Industry Investment Limited","shares":10058500,"amountHkd":"767061210.00","legalNames":["Xiamen Advanced Intelligent Manufacturing Industry Investment Limited"]}}},{"id":"victory-giant","name":"胜宏科技","type":"strategic","label":"产业投资","description":"印制电路板企业（300476.SZ／02476.HK）；全资附属公司宏兴国际为本轮认购载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900019.pdf#page=319","contextSource":"https://static.cninfo.com.cn/finalpage/2026-05-18/1225314110.PDF","names":[],"exactAllocations":["offering:03200:2026-01-29:cornerstone:1"],"exactAllocationProofs":{"offering:03200:2026-01-29:cornerstone:1":{"exactLabel":"Hongxing International Technology Limited","shares":4884200,"amountHkd":"467906360.00","legalNames":["Hongxing International Technology Limited"]}}},{"id":"baillie-gifford","name":"柏基投资（Baillie Gifford）","type":"international","label":"国际资产管理","description":"英国持牌酌情管理机构，代表具名基金及投资信托参与；保留不同法律主体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400017.pdf#page=248","names":["Baillie Gifford Overseas Limited","Baillie Gifford & Co"]},{"id":"ngs-super","name":"NGS Super","type":"pension","label":"澳洲养老金基金","description":"服务教育及社区从业者的澳洲退休金基金；NGS Super Pty Limited 为受托人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400017.pdf#page=249","names":["NGS Super Pty Limited"],"exactAllocations":["offering:03308:2026-07-22:cornerstone:14"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:14":{"exactLabel":"NGS Super Fund","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"sinochem","name":"中国中化","type":"strategic","label":"国有产业集团","description":"中化香港是中国中化的全资境外投资控股平台；签约人为中化香港。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=342","names":[],"exactAllocations":["offering:02714:2026-01-29:cornerstone:4"],"exactAllocationProofs":{"offering:02714:2026-01-29:cornerstone:4":{"exactLabel":"Sinochem Hong Kong (Group) Company Limited","shares":12997400,"amountHkd":"506898600.00","legalNames":["Sinochem Hong Kong (Group) Company Limited"]}}},{"id":"yunfeng-capital","name":"云锋资本","type":"asset_mgmt","label":"私募股权投资","description":"New Alternative Limited 与 New Golden Future Limited 为云锋全资认购载体，逐轮保留获配主体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["New Alternative Limited","New Golden Future Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000007.pdf"},{"id":"yf-joint-03308","name":"云锋相关载体与 Interlux Fund","type":"asset_mgmt","label":"基金联合获配","description":"中际旭创以 YF Capital 同组披露：New Alternative Limited 由云锋全资拥有，Interlux Fund, L.P. 同列，按披露总金额列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=291","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0729/2026072901629.pdf#page=4","exactAllocations":["offering:03308:2026-07-22:cornerstone:7"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:7":{"exactLabel":"YF Capital","shares":1184750,"amountHkd":"1161055000.00","legalNames":[]}}},{"id":"hao-advisors","name":"Hao 资产管理","type":"asset_mgmt","label":"私募资产管理","description":"Hao Capital Management Limited 为 Hao Great China Focus Fund 的投资管理人；香港持牌机构 Hao Advisors 为投资顾问。中际旭创同列 Hao Great China Focus Fund 与 Hao Fund I。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/12050446/2026031300060.pdf#page=43","names":["Hao Great China Focus Fund"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=296","exactAllocations":["offering:03308:2026-07-22:cornerstone:23"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:23":{"exactLabel":"Hao Funds","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"indus-capital","name":"Indus Capital Partners","type":"international","label":"国际资产管理","description":"独立亚太股票投资管理机构；Indus Select Master Fund 与 Vitruvius SICAV–Asian Equity 按各轮披露合列。","source":"https://www.induscap.com/","names":["Indus Select Master Fund, Ltd.","Vitruvius SICAV-Asian Equity"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0126/9597262/2021012600191.pdf","exactAllocations":["offering:03308:2026-07-22:cornerstone:12"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:12":{"exactLabel":"Indus Funds","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"alibaba-alisoft","name":"阿里巴巴集团","type":"strategic","label":"产业投资","description":"旗下 Alibaba Investment Limited 为全资战略投资载体，Alisoft China Holding Limited 为间接全资云业务持股载体；逐笔保留签约主体。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf","names":["Alisoft China Holding Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1016/11405812/2024101600043.pdf","displayAliases":["Alibaba Group","Alibaba Investment","Alisoft"]},{"id":"deliante-tsai-family","name":"蔡衍明家族信托（Deliante）","type":"hk_family","label":"家族信托投资","description":"旺旺集团董事长蔡衍明设立家族信托，Deliante Holdings Co., Ltd. 为持有金融资产的投资载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["Deliante Holdings Co., Ltd."]},{"id":"hans-cnc-mason","name":"大族数控（香港麦瑟）","type":"strategic","label":"产业投资","description":"大族数控（301200.SZ／03200.HK）的全资子公司香港麦瑟，经营印制电路板检测设备及零部件。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["Hong Kong Mason Electronics Co., Ltd."]},{"id":"barings-hk","name":"霸菱资产管理（亚洲）","type":"international","label":"国际资产管理","description":"霸菱香港持牌投资管理主体，按实际获配逐宗列示。","source":"https://www.barings.com/globalassets/hong-kong-only/barings_firm_overview_en_hk.pdf","names":["Baring Asset Management (Asia) Limited"]},{"id":"aberdeen-asia","name":"安本投资（abrdn Asia）","type":"international","label":"国际资产管理","description":"新加坡注册的 Aberdeen Group 全资资产管理公司。","source":"https://www.aberdeeninvestments.com/docs?editionId=18ba1ac8-fafd-4e11-b285-57e763e8b55a","names":["abrdn Asia Limited"]},{"id":"bain-credit-03308","name":"贝恩资本信贷（BCC Asia Aggregator）","type":"international","label":"另类资产管理","description":"中际旭创披露的认购载体为 BCC Asia Aggregator, L.P.；Bain Capital Credit, LP 为投资顾问。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=293","names":[],"contextSource":"https://www.baincapitalcredit.com/about","exactAllocations":["offering:03308:2026-07-22:cornerstone:15"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:15":{"exactLabel":"Bain Capital","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"foresight-hk","name":"睿远基金（香港）","type":"asset_mgmt","label":"私募及公募基金管理","description":"披露的获配包括受管理的 SPC 独立投资组合和中国股票基金；各发行按公告的获配主体和合计金额列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":[],"contextSource":"https://www.sfc.hk/en/Regulatory-functions/Products/List-of-Eligible-Collective-Investment-Schemes-under-new-CIES","exactAllocations":["offering:02384:2026-10-20:cornerstone:7","offering:02475:2026-06-30:cornerstone:8","offering:06132:2026-06-12:cornerstone:1","offering:02476:2026-04-13:cornerstone:8","offering:01779:2026-05-28:cornerstone:7","offering:01779:2026-05-28:cornerstone:8","offering:01779:2026-05-28:cornerstone:9","offering:01779:2026-05-28:cornerstone:10"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:7":{"exactLabel":"Foresight Funds","shares":2712400,"amountHkd":"235436320.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 3 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP"]},"offering:02475:2026-06-30:cornerstone:8":{"exactLabel":"Foresight Funds","shares":8667800,"amountHkd":"548498384.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP","Foresight China Equity Fund"]},"offering:06132:2026-06-12:cornerstone:1":{"exactLabel":"Foresight Funds","shares":2395400,"amountHkd":"195943720.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP","Foresight International Series — Foresight China Equity Fund"]},"offering:02476:2026-04-13:cornerstone:8":{"exactLabel":"Foresight combined 3 portfolios","shares":1120300,"amountHkd":"235128564.00","legalNames":[]},"offering:01779:2026-05-28:cornerstone:7":{"exactLabel":"Foresight Global Superior Choice SPC — Vision Fund 1 SP","shares":474650,"amountHkd":"45594879.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:8":{"exactLabel":"Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","shares":258900,"amountHkd":"24869934.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:9":{"exactLabel":"Foresight Global Superior Choice SPC — Horizon Fund 1 SP","shares":40750,"amountHkd":"3914445.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:10":{"exactLabel":"Foresight Global Superior Choice SPC — Horizon Next Fund SP","shares":40750,"amountHkd":"3914445.00","legalNames":["Foresight Global Superior Choice SPC"]}}},{"id":"tairen-alpha","name":"Tairen Alpha Fund","type":"asset_mgmt","label":"私募投资基金","description":"开曼基金 Tairen Alpha Fund Limited，Tairen Capital Limited 担任管理人。","source":"https://reports.adviserinfo.sec.gov/reports/ADV/300911/PDF/300911.pdf","names":["Tairen Alpha Fund Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=296","exactAllocations":["offering:03308:2026-07-22:cornerstone:22"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:22":{"exactLabel":"Tairen","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"wellington-03308","name":"惠灵顿管理（Wellington）","type":"international","label":"国际资产管理","description":"美国注册投资顾问 Wellington Management Company LLP 在中际旭创一轮担任酌情投资顾问。","source":"https://www.wellington.com/en/legal/important-disclosure","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=292","exactAllocations":["offering:03308:2026-07-22:cornerstone:10"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:10":{"exactLabel":"Wellington","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"emerald-chuangke","name":"上海创客天地（Emerald Prime）","type":"asset_mgmt","label":"股权投资","description":"上海创客天地伊号企业发展中心（有限合伙）全资持有北京君正本轮认购载体 Emerald Prime Group Limited。","source":"https://di.hkex.com.hk/di/NSForm2.aspx?fn=CS20260903E00175","names":["Emerald Prime Group Limited"],"contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401907.pdf#page=6"},{"id":"blackrock-managed-09980","name":"贝莱德管理体系 · 东鹏饮料","type":"international","label":"国际资产管理","description":"东鹏饮料合计披露由贝莱德旗下机构酌情管理的基金和专户获配，各具名账户保留。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0126/2026012600003.pdf","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0202/2026020203212.pdf#page=5","exactAllocations":["offering:09980:2026-01-26:cornerstone:4"],"exactAllocationProofs":{"offering:09980:2026-01-26:cornerstone:4":{"exactLabel":"BlackRock Funds","shares":1886300,"amountHkd":"467802400.00","legalNames":["Government Employees Pension Fund","National Pension Service, Republic of Korea","The 32 Capital Master Fund SPC Ltd.","Pan Asia Opportunities Master Fund Ltd.","BLACKROCK STRATEGIC FUNDS — BlackRock Systematic Asia Pacific Equity Absolute Return Fund","BlackRock Global Equity Market Neutral Fund of BlackRock Funds","Baldr Bayes Fund Inc.","BlackRock Systematic Total Alpha Master Fund Ltd.","EMN BNH Fund, LP","Global Alpha Opportunities Master Fund Ltd.","SAE Liquidity Fund LP","Emerging Markets Alpha Master Fund Ltd.","BlackRock Global Funds — Emerging Markets Equity Income Fund","BlackRock Global Funds — Emerging Markets Sustainable Equity Fund","BlackRock Global Funds — Emerging Markets Fund","BlackRock Emerging Markets Fund, Inc.","BlackRock Emerging Markets Collective Fund","BlackRock Emerging Markets Fund","BLACKROCK STRATEGIC FUNDS — BlackRock Systematic Global Equity Absolute Return Fund","Public Sector Pension Investment Board","BlackRock Systematic China Absolute Return Master Fund Ltd.","All China Opportunities Fund"]}}},{"id":"shanghai-jingshi-xcmg","name":"上海经石（徐工产业资本）","type":"strategic","label":"产业资本","description":"上海经石为出资及承担盈亏的最终客户。徐工机械通过徐州徐工产业投资合伙企业间接持有绝大部分有限合伙权益。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062900135.pdf#page=260","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0707/2026070702043.pdf#page=5","names":[],"displayAliases":["上海经石","XCMG","徐工机械","Aurora SF","Fairshore"],"exactAllocations":["offering:07687:2026-06-29:cornerstone:2"],"exactAllocationProofs":{"offering:07687:2026-06-29:cornerstone:2":{"exactLabel":"Aurora SF (Arrangement)","shares":1336800,"amountHkd":"117531456.00","legalNames":["EasternGate Investments VCC — Aurora SF"]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"haikou-lanxin-zhitong","name":"海口澜鑫志同","type":"asset_mgmt","label":"投资合伙企业","description":"海口澜鑫志同投资中心合伙企业（有限合伙）全额出资并承担盈亏，主要关注医疗健康与消费领域。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0706/2026070602117.pdf#page=10","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0706/2026070602117.pdf#page=7","names":[],"displayAliases":["海口澜鑫","Haikou Lanxin Zhitong","Aurora SF","Fairshore"],"exactAllocations":["offering:02667:2026-06-26:cornerstone:2"],"exactAllocationProofs":{"offering:02667:2026-06-26:cornerstone:2":{"exactLabel":"Aurora SF","shares":9010500,"amountHkd":"49557750.00","legalNames":["EasternGate Investments VCC — Aurora SF"]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"binzhou-guotou-investment","name":"滨州国投","type":"strategic","label":"地方国资","description":"滨州国投投资管理集团有限公司全额出资并承担盈亏；滨州国有资本投资运营集团全资持有，由滨州市国资委最终控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["滨州国投投资管理集团有限公司","Binzhou Guotou","Aurora SF","Fairshore"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:3"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:3":{"exactLabel":"Aurora SF","shares":13219000,"amountHkd":"46002120.00","legalNames":[]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"nexchip-industrial","name":"晶合集成","type":"strategic","label":"产业资本","description":"合肥晶合集成电路股份有限公司（688249.SH）是全额出资并承担盈亏的最终客户，招股书披露由合肥市国资委实际控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf#page=275","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202072.pdf#page=6","names":[],"displayAliases":["Nexchip Semiconductor Corporation","合肥晶合集成","Aurora SF","Fairshore"],"exactAllocations":["offering:03296:2026-04-15:cornerstone:11"],"exactAllocationProofs":{"offering:03296:2026-04-15:cornerstone:11":{"exactLabel":"Aurora SF (Arrangement)","shares":2521600,"amountHkd":"195928320.00","legalNames":[]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"beijing-yian-befar-scheme","name":"北京益安管理的投资计划","type":"asset_mgmt","label":"私募投资计划","description":"本笔由北京益安管理的投资计划全额出资并承担投资盈亏；华泰资本投资以非酌情方式持有股份。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=219","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["北京益安","Beijing Yian"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:1"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:1":{"exactLabel":"Beijing Yian and HTCI (Beijing Yian OTC swaps)","shares":33774000,"amountHkd":"117533520.00","legalNames":["Huatai Capital Investment Limited"]}}},{"id":"luhua-daosheng","name":"鲁花道生集团","type":"strategic","label":"产业资本","description":"鲁花控股全资投资平台，本笔由鲁花道生全额出资并承担投资盈亏；华泰资本投资以非酌情方式持有股份。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=220","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["鲁花控股","Luhua Daosheng"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:2"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:2":{"exactLabel":"Luhua Daosheng and HTCI (Luhua Daosheng OTC swaps)","shares":13509000,"amountHkd":"47011320.00","legalNames":["Huatai Capital Investment Limited"]}}},{"id":"qube-master-fund","name":"Qube Master Fund","type":"hedge_multi","label":"多策略投资基金","names":[],"description":"基石签约主体为 Qube Master Fund Ltd。领益智造另披露 Qube Research & Technologies Hong Kong Limited 为该基金次级投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502292.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf#page=356","exactAllocations":["offering:01688:2026-06-17:cornerstone:4","offering:00470:2026-02-03:cornerstone:7","offering:06809:2026-01-30:cornerstone:18"],"exactAllocationProofs":{"offering:01688:2026-06-17:cornerstone:4":{"exactLabel":"Qube Master Fund Ltd","shares":23094720,"amountHkd":"235104249.60","legalNames":["Qube Master Fund Ltd"]},"offering:00470:2026-02-03:cornerstone:7":{"exactLabel":"Qube Master Fund Ltd","shares":3404100,"amountHkd":"155907780.00","legalNames":["Qube Master Fund Ltd"]},"offering:06809:2026-01-30:cornerstone:18":{"exactLabel":"Qube Master Fund Ltd","shares":364700,"amountHkd":"38982783.00","legalNames":["Qube Master Fund Ltd"]}}},{"id":"jump-trading-pacific","name":"Jump Trading Pacific","type":"hedge_multi","label":"金融交易机构","names":[],"description":"Jump Trading Pacific Pte. Ltd. 为这五宗新股的基石签约认购主体，属 Jump Trading Group。创想三维及兆威机电的招股书明确披露该笔以自营方式认购。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102701391.pdf#page=8","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf#page=280","exactAllocations":["offering:02384:2026-10-20:cornerstone:18","offering:03388:2026-05-20:cornerstone:9","offering:02476:2026-04-13:cornerstone:33","offering:02692:2026-02-27:cornerstone:7","offering:09981:2026-02-05:cornerstone:3"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:18":{"exactLabel":"Jump Trading","shares":1356200,"amountHkd":"117718160.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:03388:2026-05-20:cornerstone:9":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":1665450,"amountHkd":"31310460.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:02476:2026-04-13:cornerstone:33":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":560100,"amountHkd":"117553788.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:02692:2026-02-27:cornerstone:7":{"exactLabel":"Jump Trading","shares":328900,"amountHkd":"23443992.00","legalNames":["JUMP TRADING PACIFIC PTE. LTD."]},"offering:09981:2026-02-05:cornerstone:3":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":1164200,"amountHkd":"23388778.00","legalNames":["Jump Trading Pacific Pte. Ltd."]}}},{"id":"rbc-global-asia","name":"加拿大皇家银行环球资产管理（RBC GAM）","type":"international","label":"国际资产管理","names":[],"description":"加皇环球资产管理（亚洲）有限公司为加拿大皇家银行资管业务成员，担任这两宗发行披露基金的酌情分顾问。每宗分别列示基金及获配，国际另配与基石分开。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0519/2026051901261.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051200017.pdf#page=225","exactAllocations":["offering:07688:2026-05-12:cornerstone:1","offering:02714:2026-01-29:cornerstone:7"],"exactAllocationProofs":{"offering:07688:2026-05-12:cornerstone:1":{"exactLabel":"RBC Global Asset Management (Asia) Limited","shares":6536200,"amountHkd":"172490318.00","legalNames":[]},"offering:02714:2026-01-29:cornerstone:7":{"exactLabel":"RBC Global Asset Management (Asia) Limited","shares":5998800,"amountHkd":"233953200.00","legalNames":["RBC Global Asset Management (Asia) Limited"]}}},{"id":"glencore-group","name":"嘉能可（Glencore）","type":"strategic","label":"产业战投 / 商业集团","names":[],"description":"嘉能可旗下全资商品贸易公司 Glencore International AG 为两宗发行的基石获配主体。Merdeka Gold Resources 获配的是香港预托证券，金浔资源获配的是 H 股，后者分两档禁售。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502338.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100041.pdf#page=364","exactAllocations":["offering:06228:2026-06-17:cornerstone:3","offering:03636:2025-12-31:cornerstone:1"],"exactAllocationProofs":{"offering:06228:2026-06-17:cornerstone:3":{"exactLabel":"Glencore International AG","shares":5892100,"amountHkd":"156729860.00","legalNames":["Glencore International AG"]},"offering:03636:2025-12-31:cornerstone:1":{"exactLabel":"Glencore International AG","shares":7780800,"amountHkd":"233424000.00","legalNames":["Glencore International AG"]}}},{"id":"zhipu","name":"智谱（02513）","type":"strategic","label":"产业战投 / 商业集团","description":"智谱为港股上市的通用大模型公司。海致科技本次基石由智谱间接全资持有的新加坡实体签约。海致科技随后公告与智谱签订战略合作框架，覆盖模型训练及应用落地。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=423","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0224/2026022400401_c.pdf#page=1","exactAllocations":["offering:02706:2026-02-05:cornerstone:2"],"exactAllocationProofs":{"offering:02706:2026-02-05:cornerstone:2":{"exactLabel":"JINGSHENG HENGXING TECHNOLOGY PTE. LTD.","shares":1152400,"amountHkd":"31183944.00","legalNames":["JINGSHENG HENGXING TECHNOLOGY PTE. LTD."]}}},{"id":"zhejiang-jinshuo","name":"浙江锦铄贸易（Kamshin）","type":"strategic","label":"产业战投 / 商业集团","description":"招股书披露，获配主体 Kamshin Oriental (HK) Limited 主营电子元器件批发及大宗化工品贸易，由浙江锦铄贸易有限公司全资持有。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500055.pdf#page=276","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201542.pdf#page=6","exactAllocations":["offering:06935:2026-11-05:cornerstone:2"],"exactAllocationProofs":{"offering:06935:2026-11-05:cornerstone:2":{"exactLabel":"Kamshin","shares":2208800,"amountHkd":"54999120.00","legalNames":["Kamshin Oriental (HK) Limited"]}}},{"id":"net-a-go-tech","name":"网誉科技（01483）","type":"strategic","label":"产业战投 / 商业集团","description":"香港上市商业集团，持续经营环保维护、媒体广告及营销与贸易业务。裕祥控股集团为其全资持有的基石认购载体。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700017.pdf#page=397","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400435_c.pdf#page=34","exactAllocations":["offering:02715:2026-02-27:cornerstone:6"],"exactAllocationProofs":{"offering:02715:2026-02-27:cornerstone:6":{"exactLabel":"New Fortune Holdings Group Limited","shares":1933600,"amountHkd":"29700096.00","legalNames":["New Fortune Holdings Group Limited"]}}},{"id":"yield-royal","name":"Yield Royal（Gallantlion Resources）","type":"strategic","label":"产业战投 / 商业集团","description":"Yield Royal 为新加坡国际大宗商品贸易及投资公司，由 Gallantlion Resources 全资持有。基石获配与另一同控制人载体 Richapple 的普通国配分别列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900047.pdf#page=229","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041602158.pdf#page=16","names":[],"exactAllocations":["offering:03277:2026-04-09:cornerstone:14"],"exactAllocationProofs":{"offering:03277:2026-04-09:cornerstone:14":{"exactLabel":"Yield Royal Investment Holding (Singapore) PTE. LTD.","shares":1472900,"amountHkd":"58739252.00","legalNames":["Yield Royal Investment Holding (Singapore) PTE. LTD."]}}},{"id":"sinsanwa","name":"深三和集团（香港）","type":"strategic","label":"产业战投 / 商业集团","description":"深三和集团（香港）有限公司主要经营食品贸易，营运据点在深圳和香港。本笔由该公司认购。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200032_c.pdf#page=228","names":[],"exactAllocations":["offering:06067:2026-06-12:cornerstone:11"],"exactAllocationProofs":{"offering:06067:2026-06-12:cornerstone:11":{"exactLabel":"Sinsanwa Holdings (H.K.) Co., Limited","shares":5567500,"amountHkd":"49996150.00","legalNames":["Sinsanwa Holdings (H.K.) Co., Limited"]}}},{"id":"dt-capital","name":"德同资本（DT Capital）","type":"fundamental_pe","label":"PE/VC 与旗舰私募","description":"Atlas Venture 是 DT Ligent 合伙基金全资持有的认购载体，由普通合伙人德同资本管理；不计作管理人自有资金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400007.pdf#page=292","names":[],"exactAllocations":["offering:09856:2026-09-14:cornerstone:24"],"exactAllocationProofs":{"offering:09856:2026-09-14:cornerstone:24":{"exactLabel":"Atlas Venture Limited","shares":2378700,"amountHkd":"78401952.00","legalNames":["Atlas Venture Limited"]}}},{"id":"bona-star","name":"Bona Star","type":"strategic","label":"产业战投 / 商业集团","description":"Bona Star 在新加坡和马来西亚经营房产投资、项目管理及工业工程顾问服务。此笔为该公司获配的基石股份，另行披露的普通国配不计入。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200031.pdf#page=228","names":[],"exactAllocations":["offering:06067:2026-06-12:cornerstone:10"],"exactAllocationProofs":{"offering:06067:2026-06-12:cornerstone:10":{"exactLabel":"Bona Star Consultant Limited","shares":8351500,"amountHkd":"74996470.00","legalNames":["Bona Star Consultant Limited"]}}},{"id":"peak-view-family-capital","name":"Peak View Capital（产业背景家族资本）","type":"strategic","label":"产业背景家族资本","description":"招股书披露，Peak View Capital 为签约认购方，由与宁德时代联合创办人黄世霖相关的长期家族资本支持。产业归类反映投资者背景，不表示宁德时代出资或双方已达成业务合作。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400007.pdf#page=286","names":[],"exactAllocations":["offering:09856:2026-09-14:cornerstone:8"],"exactAllocationProofs":{"offering:09856:2026-09-14:cornerstone:8":{"exactLabel":"Peak View Capital","shares":3568100,"amountHkd":"117604576.00","legalNames":["Peak View Capital Limited"]}}},{"id":"summer-trust","name":"Summer Trust（家族信托）","type":"opaque_spv","label":"单一主体 / 家族信托","description":"招股书披露，Summer Trust 经全资子公司 Pure Lotus 持有本笔基石的法定认购人 Eternal Summer。JLT Trust（香港）担任受托人，本笔不归为受托机构自有资金；本笔不归入比亚迪产业资金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000035.pdf#page=240","names":[],"exactAllocations":["offering:01021:2026-03-20:cornerstone:6"],"exactAllocationProofs":{"offering:01021:2026-03-20:cornerstone:6":{"exactLabel":"Eternal Summer Consulting Company Ltd.","shares":2300400,"amountHkd":"39106800.00","legalNames":["Eternal Summer Consulting Company Ltd."]}}},{"id":"richfirm-shunde","name":"全顺香港（顺德国资）","type":"state_capital","label":"区级国资投资平台","description":"全顺（香港）发展有限公司是本笔认购主体，由粤德贸易全资持有。招股书披露，粤德的两条持股链最终由佛山市顺德区国资监管机构及广东省财政厅持有。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000035.pdf#page=241","names":[],"exactAllocations":["offering:01021:2026-03-20:cornerstone:8"],"exactAllocationProofs":{"offering:01021:2026-03-20:cornerstone:8":{"exactLabel":"Richfirm (Hong Kong) Development Limited","shares":1470400,"amountHkd":"24996800.00","legalNames":["Richfirm (Hong Kong) Development Limited"]}}},{"id":"haojun-investment","name":"灏浚投资","type":"fundamental_pe","label":"境内私募管理人自有资金","description":"灏浚投资以自有资金承担该笔场外掉期的全部经济风险与收益；华泰资本投资为法律认购方，按非酌情安排持股对冲。原件未列入任何受托管理基金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000035.pdf#page=240","names":[],"exactAllocations":["offering:01021:2026-03-20:cornerstone:5"],"exactAllocationProofs":{"offering:01021:2026-03-20:cornerstone:5":{"exactLabel":"Haojun Investment and HTCI (in connection with Haojun Investment OTC Swaps)","shares":2667800,"amountHkd":"45352600.00","legalNames":["Huatai Capital Investment Limited"]}}},{"id":"vvc-technology","name":"VVC Technology Fund","type":"fundamental_pe","label":"开曼注册投资基金","description":"两个发行人披露同一法律认购主体 VVC Technology Fund Ltd.；其控股股东为 Vertex China TM Ltd.。兆威机电招股书披露截至 2026 年 2 月 9 日为全资持有，华沿机器人招股书披露为持股逾 80%。两个文件均未具名披露其背后的新加坡主权基金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000035.pdf#page=241","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf#page=280","names":[],"exactAllocations":["offering:01021:2026-03-20:cornerstone:9","offering:02692:2026-02-27:cornerstone:8"],"exactAllocationProofs":{"offering:01021:2026-03-20:cornerstone:9":{"exactLabel":"VVC Technology Fund Ltd.","shares":1380200,"amountHkd":"23463400.00","legalNames":["VVC Technology Fund Ltd."]},"offering:02692:2026-02-27:cornerstone:8":{"exactLabel":"VVC Technology","shares":219300,"amountHkd":"15631704.00","legalNames":["VVC Technology Fund Ltd."]}}},{"id":"greenwoods-lightelligence","name":"景林资产（Greenwoods）","type":"fundamental_pe","label":"私募基金管理人","description":"香港景林为香港基金管理人并签署直投认购；上海景林管理的境内基金提供掉期资金，中金金融交易为该部分法律认购方。两条渠道合计为同一宗景林基石。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf#page=238","contextSource":"https://www.csrc.gov.cn/csrc/c101885/c1030846/content.shtml","names":[],"exactAllocations":["offering:01879:2026-04-20:cornerstone:14"],"exactAllocationProofs":{"offering:01879:2026-04-20:cornerstone:14":{"exactLabel":"Greenwoods","shares":213765,"amountHkd":"39161748.00","legalNames":["Greenwoods Asset Management Hong Kong Limited","CICC Financial Trading Limited"]}}}];
 /* === END PUBLIC_CORNERSTONE_REGISTRY === */
 const publicCornerstoneKey=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[.,，。]/g,"").replace(/\s+/g," ").trim();
 const publicCornerstoneRegistryByName=new Map(publicCornerstoneRegistry.flatMap(e=>e.names.map(n=>[publicCornerstoneKey(n),e])));
@@ -11428,27 +11432,27 @@ const CS_INSTITUTION_CAMP_OVERRIDES = {
 };
 
 function csClassifyTextBlob(headTxt, blob, rels = [], type = "disclosed") {
-  // Tier 1: Sovereign wealth funds & statutory/occupational pension boards
+  // Group 1: Sovereign wealth funds & statutory/occupational pension boards
   if (type === "sovereign" || type === "pension" || /\b(GIC Private|Temasek|Taibai Investments|Aranda Investments|Qatar Investment Authority|Al-Rayyan|Abu Dhabi Investment Authority|ADIA|Canada Pension Plan|CPP Investments|NGS Super|Norges Bank|Mubadala)\b/i.test(headTxt) || /新加坡政府投资|淡马锡|淡馬錫|阿布扎比投资局|卡塔尔投资局/.test(headTxt)) {
     return "sovereign";
   }
-  // Tier 2: Global & regional regulated fiduciary long-only asset managers / foreign insurers (never IB principal/swap desks)
+  // Group 2: Global & regional regulated fiduciary long-only asset managers / foreign insurers (never IB principal/swap desks)
   if (type === "international" || /\b(JPMorgan Asset|J\.P\. Morgan Investment|BlackRock|UBS Asset Management|FIL Investment|Fidelity Management & Research|Fidelity International|FMR Participating|Schroder|Wellington Management|Baillie Gifford|Baring Asset|Eastspring|First Sentier|Ninety One|abrdn Asia|Aberdeen|Oaktree Capital|Oaktree|RBC Global Asset|Goldman Sachs Asset Management|Morgan Stanley Investment Management|Principal Asset Management|Manulife Investment|Loomis,\s*Sayles|Natixis|AXA Investment|BNP Paribas Clean Energy|Templeton Asset|Lion Global Investors|Great Eastern|Mirae Asset|ORIX Asia|Value Partners|Indus Capital|TT International|TT Emerging Markets|Jupiter Global Master|Worldwide Healthcare Partners|Exome Asset)\b/i.test(blob) || /加皇環球|未来资产|未來資產|惠理集团|惠理基金/.test(blob)) {
     return "international";
   }
-  // Tier 5 (checked early for clean QDII/insurer look-through): Mainland CSRC mutual funds, insurers & bank WM subsidiaries
+  // Group 5 (checked early for clean QDII/insurer look-through): Mainland CSRC mutual funds, insurers & bank WM subsidiaries
   if (type === "public_fund" || type === "bank_wm" || type === "insurance"
       || (!/私募基金|Private Fund|Wind Sabre|Infore Funds|Jiujiu|Jinxiu|锦绣中和|闵行金投|Minhang|Yuexiu|越秀|First Seafront|前海国际基金|前海國際基金/i.test(blob)
         && (/理财有限责任公司|理財有限責任公司|人寿|人壽|保险股份|保險股份|太保|平安资产管理|平安資管|新华资产管理|大家保险|阳光人寿|国华人寿|泰康|工银理财|中邮理财|光大理财|中银理财|招银理财|信银理财|兴银理财|China Everbright Bank|广发基金|廣發基金|易方达|易方達|汇添富|匯添富|华夏基金|華夏基金|嘉实|嘉實|富国基金|富國基金|博时|博時|大成基金|大成國際|南方基金|天弘|工银瑞信|工銀瑞信|中信保诚|CITIC-Prudential|东方红|上海东方证券资产管理|东证资管|China Southern Asset|Tianhong Asset|Tianhong Fund|ICBCUBS|Everbright Wealth|Bank of China Wealth|Ping An of China Asset|Ping An Life|\bCPIC\b|New China Asset Management|Sunshine Life|Dajia Life|Guohua Life|Fullgoal|Harvest Global|China Universal Asset|China Asset Management|Bosera|GF Fund|GF Management|GF International Investment|\bE Fund\b|Franklin Templeton Sealand|Da Cheng International/i.test(blob)
           || (!/私募基金管理|Private Fund|前海国际|前海國際|源峰基金/i.test(blob) && /基金管理(有限|股份有限)公司/.test(blob))))) {
     return "public_fund";
   }
-  // Tier 3: Institutional PE/VC/Crossover GPs & flagship fundamental research-driven equity managers (including penetrated TRS)
+  // Group 3: Institutional PE/VC/Crossover GPs & flagship fundamental research-driven equity managers (including penetrated TRS)
   if (/\b(HHLR|Hillhouse|CPE Bodhi|CPE Redwood|CPE Rosewood|CPE Global|CPE Investment|China Pinnacle|Yuanfeng|Aspex|Boyu|Tropical Terrain|Arcane Nexus|Perseverance|Gaoyi|Greenwoods|Yunfeng|YF Capital|New Alternative Limited|New Golden Future|Janchor|WT Asset|CloudAlpha|3W Fund|3W Global|Foresight Fund|Foresight Global Superior|Vision Fund 1 SP|Global Superior Choice Fund 1 SP|Horizon Next SP|Horizon Fund 1 SP|Hao Advisors|Hao Great China|Pinpoint|Bain Capital|BCC Asia|Tairen|IDG Capital|IDG Breyer|True Light|IvyRock|Emerald Prime|Tiger Global|Internet Fund IIIA|Jadestone|General Atlantic|Huadeng|Walden International|HSG Growth|HongShan|SCC Foresight|Qiming|Formosa Opportunity|Primavera|Ti-Capital|HK BVF|CDH Global|CDH Golden|CDH Investment|Orchid Asia|Scene Cloud|Wind Sabre|Ruihua|Focustar|Invus|Brilliance|Brilliant Partners|Panjing|Harbourview Investment|Alphahill|OrbiMed|AMR Action|PAG Capital|\bPAG\b|GRANITE ASIA|GGV|HEL VED|Hel Ved|TAL Funds|Trivest Advisors|Arc Avenue|Enreal China|LVC SG|Golden Valley Value|Golden Valley Global|Loyal Valley|Longrising|Springs Capital|TruMed|RTW Investments|RTW Master|RTW Funds|Wisdomshire|SymBiosis|Cormorant|Deerfield|Isometry|Eastern Bell|LYFE Capital|Lake Bleu|LBC HK|LAV Star|VVC Technology|Vertex China|Duckling Fund|Grandiflora Hook|Martis Fund|Pulsating Star|MPC VII|Heading Pioneer 10|Sage Partners|AGIC Partners|AGIC Fund|Asia-Germany Industrial|GaoTeng Global|GaoTeng All Weather|GaoTeng SP)\b/i.test(blob)
       || /高瓴|源峰|博裕|高毅|景林|云锋|雲鋒|睿远|睿遠|保银|保銀|IDG\s*资本|创客天地|老虎环球|兰璞|泛大西洋|华登|红杉|紅杉|启明|啟明|春华|同创伟业|鼎晖|鼎暉|兰馨亚洲|瑞华|盘京|太盟|纪源|正心谷|源乐晟|淡水泉|睿郡|钟鼎|洲嶺|清池|礼来亚洲|祥峰|成为资本|经纬创投|銳智資本|汉德|高腾国际|高腾资管/.test(blob)) {
     return "fundamental_pe";
   }
-  // Tier 4: Independent global/Asian multi-strategy, event-driven & quant hedge funds (zero unpenetrated broker conduits)
+  // Group 4: Independent global/Asian multi-strategy, event-driven & quant hedge funds (zero unpenetrated broker conduits)
   if (/\b(Jane Street|Millennium|Integrated Core Strategies|Jump Trading|Qube Master|Qube Research|Marshall Wace|Schonfeld|Verition|Jain Global|LMR Partners|LMR Multi-Strategy|Polymer Asia|Polymer Capital|North Rock|Dymon Asia|Ovata Capital|\bOvata\b|Ghisallo|Burkehill|Arrowpoint|Factorial Master|Factorial Management|\bFMF\b|Athos Capital|\bAthos\b|MY\.Alpha|MY Asian Opportunities|Optimas Capital|\bOptimas\b|Valliance|Regal Partners|\bREGAL\b|Oasis Management|Oasis Investments|Infini Capital|Infini Global|Seven Grand|Enhanced Investment Products|Kaifeng|Point72|Citadel|Balyasny|DE Shaw|Two Sigma|Susquehanna)\b/i.test(blob)
       || /柏骏资本|凯丰|凱豐/.test(blob)) {
     return "hedge_multi";
@@ -15702,7 +15706,13 @@ function bindDirectoryControls() {
       syncUrl();
     });
   };
-  document.getElementById("dirSearch")?.addEventListener("input", e => { state.dirQuery = e.target.value; scheduleDirRender(); });
+  const dirInp = document.getElementById("dirSearch");
+  if (dirInp) {
+    bindImeSafeSearchInput(dirInp, (val) => {
+      state.dirQuery = val;
+      scheduleDirRender();
+    }, 0);
+  }
   for (const [id, key] of [["dirTypeFilter", "dirType"], ["dirDocFilter", "dirDocStatus"], ["dirIndustryFilter", "dirIndustry"], ["dirSponsorFilter", "dirSponsor"], ["dirSortSelect", "dirSort"]]) {
     document.getElementById(id)?.addEventListener("change", e => { state[key] = e.target.value; state.dirPage = 1; renderDirectory(); syncUrl(); });
   }
@@ -16087,7 +16097,7 @@ function transactionTimezoneNote(tz) {
   return TRANSACTION_TIMEZONE_LABELS[tz] || `${tz} 当地日期`;
 }
 const transactionMetricLabels = {last_full_day_premium_pct:"较最后交易日收盘溢价",placing_discount_pct:"配售价折让",conversion_premium_pct:"初始转股溢价",vote_for_pct:"赞成票／无利害关系已投票",against_total_disinterested_pct:"反对票／全部无利害关系股份"};
-function normalizeTransactionText(value) { return String(value || "").normalize("NFKC").toLowerCase().replace(/[\s:：()（）.,，\-]/g, ""); }
+function normalizeTransactionText(value) { return foldTraditional(String(value || "")).normalize("NFKC").toLowerCase().replace(/[\s:：()（）.,，\-]/g, ""); }
 function transactionMatchesCategory(row, cat) {
   if (!cat || cat === "all") return true;
   const c = String(row?.category || "");
@@ -18282,6 +18292,32 @@ let warmupGeneration = 0;
 let refreshInFlightPromise = null;
 let refreshResetTimer = 0;
 
+function computeJsonPayloadStamp(obj) {
+  if (!obj || typeof obj !== "object") return String(obj ?? "");
+  const m = obj.meta || {};
+  const parts = [
+    obj.schemaVersion ?? "",
+    obj.asOfDate ?? "",
+    obj.generatedAt ?? "",
+    obj.updatedAt ?? "",
+    m.generatedAt ?? "",
+    m.snapshotDate ?? "",
+    m.totalCount ?? "",
+    Array.isArray(obj.records) ? obj.records.length : "",
+    Array.isArray(obj.rows) ? obj.rows.length : "",
+    Array.isArray(obj.cases) ? obj.cases.length : "",
+    Array.isArray(obj.firms) ? obj.firms.length : "",
+    Array.isArray(obj.people) ? obj.people.length : "",
+    Array.isArray(obj.reps) ? obj.reps.length : "",
+    Array.isArray(obj.mobility) ? obj.mobility.length : "",
+    obj.dealsByRoundId ? Object.keys(obj.dealsByRoundId).length : "",
+    obj.dossiers ? (Array.isArray(obj.dossiers) ? obj.dossiers.length : Object.keys(obj.dossiers).length) : "",
+    obj.stats?.totalMoves365d ?? "",
+    obj.stats?.totalType6RepCount ?? "",
+  ];
+  return parts.join("|");
+}
+
 async function readJsonUrl(url, options = {}) {
   const opts = typeof options === "boolean" ? { force: options } : (options || {});
   const bypass = Boolean(opts.force || forceNetworkCache);
@@ -18306,9 +18342,12 @@ async function readJsonUrl(url, options = {}) {
     if (allowStale && onRevalidated) {
       const stale = await readCachedJsonAny(url);
       if (stale != null) {
+        const staleStamp = computeJsonPayloadStamp(stale);
         fetchJsonWithRetry(url, { bypass: false, timeoutMs: 15000, retries: 1 })
           .then(fresh => {
-            if (fresh != null) onRevalidated(fresh);
+            if (fresh != null && computeJsonPayloadStamp(fresh) !== staleStamp) {
+              onRevalidated(fresh);
+            }
           })
           .catch(() => {});
         return stale;
@@ -18724,9 +18763,17 @@ async function ensureDataForView(view) {
     }
     return;
   }
+  const deferMicrostructure = () => {
+    if (state.microstructureData) return;
+    if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => { ensureMicrostructureLoaded(); }, { timeout: 2500 });
+    } else {
+      setTimeout(() => { ensureMicrostructureLoaded(); }, 800);
+    }
+  };
   if (view === "tracker") {
     await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded()]);
-    ensureMicrostructureLoaded();
+    deferMicrostructure();
     return;
   }
   if (view === "directory") {
@@ -18740,7 +18787,7 @@ async function ensureDataForView(view) {
   if (view === "fees") {
     await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded()]);
     ensureDossiersLoaded();
-    ensureMicrostructureLoaded();
+    deferMicrostructure();
     return;
   }
   if (view === "dossiers") {
@@ -18804,7 +18851,7 @@ function prewarmViewBundles(rawView) {
 }
 
 function scheduleIdleDataWarmup(initialView) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || typeof caches === "undefined" || typeof fetch !== "function") return;
   const isAutomatedVm = !window.requestAnimationFrame || String(window.location?.hostname || "").endsWith(".invalid");
   if (isAutomatedVm) return;
   const conn = typeof navigator !== "undefined" ? navigator.connection : null;
@@ -18812,26 +18859,33 @@ function scheduleIdleDataWarmup(initialView) {
   const gen = ++warmupGeneration;
   const lowMem = Boolean(typeof navigator !== "undefined" && navigator.deviceMemory && navigator.deviceMemory <= 2);
 
-  const runQueue = async () => {
+  // Low-priority CacheStorage raw-Response byte prefetch ONLY (zero res.json(), zero state hydration, zero re-renders).
+  const prefetchRawToCache = async () => {
     if (gen !== warmupGeneration) return;
-    const steps = [
-      () => (!state.data || state.dataIsFallback) ? ensureTrackerLoaded() : null,
-      () => (!state.feeData || !state.feeRosterData) ? ensureFeesAndRosterLoaded() : null,
-      () => !state.transactionData ? ensureTransactionsLoaded() : null,
-      () => !state.dossierData ? ensureDossiersLoaded() : null,
-      () => !state.atlasProceedsData ? ensureAtlasProceedsLoaded() : null,
-      ...(lowMem ? [] : [() => !state.microstructureData ? ensureMicrostructureLoaded() : null]),
-      () => (initialView !== "precedents" && !window.YingSightDealDiagramKit) ? ensureDealDiagramKit() : null,
-    ];
-    for (const step of steps) {
+    const urls = [
+      DATA_URL,
+      FEE_ROSTER_URL,
+      OFFERING_FEES_URL,
+      TRANSACTION_CASES_URL,
+      OFFERING_DOSSIERS_URL,
+      ATLAS_PROCEEDS_URL,
+      ...(lowMem ? [] : [IPO_MICROSTRUCTURE_URL]),
+    ].filter(Boolean);
+    let cache = null;
+    try {
+      cache = await caches.open(YS_HTTP_CACHE_NAME);
+    } catch {
+      return;
+    }
+    for (const rawUrl of urls) {
       if (gen !== warmupGeneration) return;
       try {
-        const task = step();
-        if (task && typeof task.then === "function") {
-          await task.catch(() => null);
-          if (gen !== warmupGeneration) return;
-          await new Promise(resolve => window.setTimeout(resolve, 120));
-        }
+        const targetUrl = versionedDataUrl(rawUrl);
+        const existing = await cache.match(targetUrl);
+        if (existing && existing.ok) continue;
+        const res = await fetch(targetUrl, { priority: "low" });
+        if (res && res.ok) await cache.put(targetUrl, res);
+        await new Promise(resolve => window.setTimeout(resolve, 180));
       } catch {}
     }
   };
@@ -18839,11 +18893,11 @@ function scheduleIdleDataWarmup(initialView) {
   window.setTimeout(() => {
     if (gen !== warmupGeneration) return;
     if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(() => { runQueue(); }, { timeout: 3500 });
+      window.requestIdleCallback(() => { prefetchRawToCache(); }, { timeout: 4000 });
     } else {
-      runQueue();
+      prefetchRawToCache();
     }
-  }, 1500);
+  }, 8000);
 }
 
 function retryTrackerLoad() {
@@ -19179,7 +19233,11 @@ const renderInputLater = () => {
     updateTracker({}, { resetPage: false });
   });
 };
-for (const [id, key] of [["issuerSearch", "query"], ["marketCapMin", "marketCapMin"], ["marketCapMax", "marketCapMax"]]) {
+const issuerSearchEl = document.getElementById("issuerSearch");
+if (issuerSearchEl) {
+  bindImeSafeSearchInput(issuerSearchEl, val => updateTracker({ query: val }, { debounce: true }), 0);
+}
+for (const [id, key] of [["marketCapMin", "marketCapMin"], ["marketCapMax", "marketCapMax"]]) {
   document.getElementById(id).addEventListener("input", event => updateTracker({ [key]: event.target.value }, { debounce: true }));
 }
 
@@ -19335,11 +19393,11 @@ document.getElementById("clearFilters").addEventListener("click", () => {
 
 document.getElementById("refreshButton").addEventListener("click", () => refreshCurrentSnapshot());
 
-document.getElementById("offeringSearch").addEventListener("input", event => {
-  state.offeringQuery = event.target.value;
+bindImeSafeSearchInput(document.getElementById("offeringSearch"), val => {
+  state.offeringQuery = val;
   renderOfferings();
-  syncUrl();
-});
+  syncUrl("replace");
+}, 0);
 document.getElementById("clearOfferingSearch").addEventListener("click", () => {
   state.offeringQuery = "";
   renderOfferings();
@@ -19352,12 +19410,12 @@ document.getElementById("offeringCards").addEventListener("click", event => {
   if (button) openIssuerHub(button.dataset.offeringDetail, { trigger: button });
 });
 
-document.getElementById("feeSearch").addEventListener("input", event => {
-  state.feeQuery = event.target.value;
+bindImeSafeSearchInput(document.getElementById("feeSearch"), val => {
+  state.feeQuery = val;
   state.feePage = 1;
   renderFeeComparison();
-  syncUrl();
-});
+  syncUrl("replace");
+}, 100);
 document.getElementById("clearFeeSearch").addEventListener("click", () => {
   state.feeQuery = "";
   state.feePage = 1;
@@ -19407,11 +19465,11 @@ document.getElementById("feesView").addEventListener("keydown", event => {
   openOfferingDossier(roundId);
 });
 
-document.getElementById("dossierSearch").addEventListener("input", event => {
-  state.dossierQuery = event.target.value;
+bindImeSafeSearchInput(document.getElementById("dossierSearch"), val => {
+  state.dossierQuery = val;
   renderDossiers();
-  syncUrl();
-});
+  syncUrl("replace");
+}, 0);
 document.getElementById("clearDossierSearch").addEventListener("click", () => {
   state.dossierQuery = "";
   renderDossiers();
@@ -20066,7 +20124,7 @@ function p0GlobalSearch(){
  const qRegParts=qReg.split(' ').filter(Boolean);
  const matchIssuerBlob=blob=>blob.includes(qReg)||(qRegParts.length>1&&qRegParts.every(tok=>blob.includes(tok)));
  const issuers=[];for(const item of sIdx.issuerEntries){if(!roundIssuerSet.has(item.r.id)&&matchIssuerBlob(item.blob)){issuers.push(item.r);if(issuers.length>=6)break;}}
- const firms=[];for(const i of (sponsorLookupMaps().allFirms||[])){if(i.searchBlob.includes(q)){firms.push(i);if(firms.length>=4)break;}}
+ const firms=[];for(const i of (sponsorLookupMaps().allFirms||[])){if(matchesMultiTokenSearch(i.searchBlob,q)){firms.push(i);if(firms.length>=4)break;}}
  const pracIdx=getPractitionerIndex();
  const pracRepsIdx=getPractitionerRepsIndex();
  const pracPeople=[];const pracReps=[];const pracFirms=[];
@@ -20080,26 +20138,28 @@ function p0GlobalSearch(){
   for(const item of pracRepsIdx.searchReps){if(!seenPracCe.has(item.r.ce)&&textMatchesQ(item.blob)){pracReps.push(item.r);seenPracCe.add(item.r.ce);if(pracReps.length>=maxReps)break;}}
  }
  const rawTrim=String(rawQ||'').trim();
- const isExplicitCe=/^[a-z]{3}\d{3}$/i.test(rawTrim);
- const isStockCodeQuery=/^\d{4,5}$/.test(rawTrim);
- const hasNonRepHits=Boolean(topTrackHits.length||topFacetHits.length||execHits.length||txs.length||rounds.length||csMatches.length||issuers.length||pracPeople.length||pracFirms.length||firms.length);
- if(!state.practitionerReps&&!pracRepsSearchPrewarmed&&typeof fetch==='function'&&typeof ensurePractitionerRepsLoaded==='function'&&(state.view==='practitioners'||isExplicitCe||(!hasNonRepHits&&!isStockCodeQuery&&q.length>=2))){
+ const isExplicitCe=/^[a-z]{2,3}\d{2,4}$/i.test(rawTrim);
+ const isPureDigits=/^\d+$/.test(rawTrim);
+ const zhCharCount=(rawTrim.match(/[\u3400-\u9fff]/g)||[]).length;
+ const asciiCharCount=(rawTrim.match(/[a-z]/gi)||[]).length;
+ const shouldLoadReps=!isPureDigits&&(isExplicitCe||zhCharCount>=2||asciiCharCount>=3);
+ if(!state.practitionerReps&&!pracRepsLoadFailed&&typeof fetch==='function'&&typeof ensurePractitionerRepsLoaded==='function'&&shouldLoadReps){
   pracRepsSearchPrewarmed=true;
   ensurePractitionerRepsLoaded().then((loaded)=>{if(loaded&&myVer===globalSearchVersion&&document.getElementById('globalSearchInput')?.value===rawQ)p0GlobalSearch();});
  }
  const txStatusMap={active:'进行中',approved:'股东批准',closed:'已完成',implemented:'已实施',terminated:'已终止'};
  const gsRow=(kindHtml,titleText,codeText,metaText,subText='')=>`<span class="gs-row-top"><span class="gs-title-wrap">${kindHtml}<span class="gs-title">${escapeHtml(titleText)}</span>${codeText?`<span class="gs-code">${escapeHtml(codeText)}</span>`:''}</span>${metaText?`<span class="gs-meta">${escapeHtml(metaText)}</span>`:''}</span>${subText?`<small>${escapeHtml(subText)}</small>`:''}`;
- root.innerHTML=topTrackHits.map(({track,count})=>`<div class="gs-track-row"><button type="button" class="gs-track-main" data-global-track="${escapeHtml(track.id)}">${gsRow('<span class="gs-kind is-track">行业赛道</span>',track.label,'',`${count} 家可比公司 · 项目总录筛选 →`,track.pillarLabel)}</button><button type="button" class="gs-track-atlas" data-jump-sector-track="${escapeHtml(track.id)}" title="打开行业图谱对标">图谱 ↗</button></div>`).join('')
-  +topFacetHits.map(({facet,count})=>`<div class="gs-track-row"><button type="button" class="gs-track-main" data-global-ai-facet="${escapeHtml(facet.id)}">${gsRow('<span class="gs-kind is-ai-facet">AI细分</span>',facet.label,'',`${count} 家 · 细颗粒度筛选 →`,'人工智能 · 大模型与垂直AI应用')}</button><button type="button" class="gs-track-atlas" data-jump-sector-facet="${escapeHtml(facet.id)}" title="打开行业图谱 AI 细分对标">图谱 ↗</button></div>`).join('')
+ root.innerHTML=topTrackHits.map(({track,count})=>`<div class="gs-track-row"><button type="button" class="gs-track-main" data-global-track="${escapeHtml(track.id)}">${gsRow('<span class="gs-kind is-track">行业赛道</span>',track.label,'',`${count} 家可比公司 · 项目总录筛选`,track.pillarLabel)}</button><button type="button" class="gs-track-atlas" data-jump-sector-track="${escapeHtml(track.id)}" title="打开行业图谱对标">图谱 ↗</button></div>`).join('')
+  +topFacetHits.map(({facet,count})=>`<div class="gs-track-row"><button type="button" class="gs-track-main" data-global-ai-facet="${escapeHtml(facet.id)}">${gsRow('<span class="gs-kind is-ai-facet">AI细分</span>',facet.label,'',`${count} 家 · 细颗粒度筛选`,'人工智能 · 大模型与垂直AI应用')}</button><button type="button" class="gs-track-atlas" data-jump-sector-facet="${escapeHtml(facet.id)}" title="打开行业图谱 AI 细分对标">图谱 ↗</button></div>`).join('')
   +execHits.map(({d,x})=>`<a href="${escapeHtml(p0DossierUrl(d.roundId))}#execution" data-global-round="${escapeHtml(d.roundId)}">${gsRow('<span class="exec-ref-tag">执行参考</span>',`${x.title} · ${d.issuer}`,d.code,'新股执行档案',x.fact)}</a>`).join('')
   +txs.map(t=>{const st=[txStatusMap[t.stage?.status]||t.stage?.label||'',t.progressDate||t.stage?.date||''].filter(Boolean).join(' · ');return `<a href="${escapeHtml(transactionUrl(t.id))}" data-global-tx="${escapeHtml(t.id)}">${gsRow('<span class="gs-kind is-tx">交易</span>',t.name,t.code,st,t.mechanism||'')}</a>`;}).join('')
   +rounds.map(r=>{const kindLbl=r.route==='bookbuilding'?'招股':r.route==='paused_offer'?'搁置':'新股';const metaLbl=r.route==='bookbuilding'?r.statusLabel+' · '+r.date:r.route==='paused_offer'?r.statusLabel:'已上市 · '+(r.listingDate||r.date);const ecm=feeRowEcmMeta(r);const sub=[ecm.ecmTracks.map(t=>t.shortLabel).slice(0,2).join(' / '),ecm.niche].filter(Boolean).join(' · ');return `<a href="${escapeHtml(p0DossierUrl(r.id))}" data-global-round="${escapeHtml(r.id)}">${gsRow(`<span class="gs-kind is-ipo">${kindLbl}</span>`,r.name,r.code,metaLbl,sub)}</a>`;}).join('')
   +csMatches.map(p=>`<button type="button" data-open-cornerstone="${escapeHtml(p.id)}">${gsRow('<span class="gs-kind">基石</span>',p.name,'',`${p.archetypeLabel}${p.deals?.length?' · '+p.deals.length+'宗':''}`,p.deals?.length?'参投：'+p.deals.slice(0,4).map(d=>d.issuer).join('、'):'')}</button>`).join('')
   +issuers.map(r=>{const regLbl=recordRegimeMeta(r).badges.map(b=>b.label).join(' · ');const ecm=effectiveIndustryMeta(r);const sub=[ecm.ecmTracks.map(t=>t.shortLabel).slice(0,2).join(' / '),ecm.niche].filter(Boolean).join(' · ');return `<button type="button" data-global-issuer="${escapeHtml(r.id)}">${gsRow('<span class="gs-kind">发行人</span>',nameParts(r).primary,r.hkexListingStockCode||'',[regLbl,statusLabel(r.status)].filter(Boolean).join(' · '),sub)}</button>`;}).join('')
-  +pracPeople.map(p=>{const st=resolveTcStatus(p);const tcLbl=st==='solo'?'收购守则·独立签署':p.tcRestrictionKind==='supervised_ro'?'收购守则·须与另一RO合作':st==='coadviser'?'收购守则·须合作签署':'第六类 RO';const roles=[p.isSp?'SP':'',tcLbl].filter(Boolean).join(' · ');const enClean=formatPractitionerEnName(p.nameEn);const nm=p.nameZh?`${p.nameZh} · ${enClean}`:enClean;return `<button type="button" data-open-person="${escapeHtml(p.ce)}">${gsRow('<span class="gs-kind">持牌RO</span>',nm,p.ce,roles,p.primaryFirmNameZh||p.primaryFirmNameEn||'')}</button>`;}).join('')
-  +pracReps.map(r=>{const enClean=formatPractitionerEnName(r.nameEn);const nm=r.nameZh?`${r.nameZh} · ${enClean}`:enClean;const firmNm=resolveRepFirmDisplayName(r.firms?.[0]);return `<button type="button" data-open-person="${escapeHtml(r.ce)}">${gsRow('<span class="gs-kind">持牌代表</span>',nm,r.ce,repTrancheShortLabel(r.tranche),firmNm)}</button>`;}).join('')
+  +pracPeople.map(p=>{const st=resolveTcStatus(p);const tcLbl=st==='solo'?'TCRO-Solo':p.tcRestrictionKind==='supervised_ro'?'TCRO-Joint（须与另一RO合作）':st==='coadviser'?'TCRO-Joint':'第六类 RO';const roles=[p.isSp?'SP':'',tcLbl].filter(Boolean).join(' · ');const enClean=formatPractitionerEnName(p.nameEn);const nm=p.nameZh?`${p.nameZh} · ${enClean}`:enClean;const firmNm=resolvePersonPrimaryFirmName(p,pracIdx);return `<button type="button" data-open-person="${escapeHtml(p.ce)}">${gsRow('<span class="gs-kind">持牌RO</span>',nm,p.ce,roles,firmNm)}</button>`;}).join('')
+  +pracReps.map(r=>{const enClean=formatPractitionerEnName(r.nameEn);const nm=r.nameZh?`${r.nameZh} · ${enClean}`:enClean;const st=resolveRepStatus(r);const isInactive=st==='unaffiliated'||st==='exited';const badgeLbl=st==='unaffiliated'?'暂未挂牌':st==='exited'?'已离任':'持牌代表';const metaLbl=st==='unaffiliated'?`暂未挂牌${r.endDate?` · 离任 ${r.endDate}`:''}`:st==='exited'?`退出第六类${r.endDate?` · 离任 ${r.endDate}`:''}`:repTrancheShortLabel(r.tranche);const fce=isInactive?(r.lastFirmCe||r.firms?.[0]||''):(r.firms?.[0]||r.lastFirmCe||'');const firmNm=fce?(isInactive?`原隶属 ${resolveRepFirmDisplayName(fce)}`:resolveRepFirmDisplayName(fce)):'—';return `<button type="button" data-open-person="${escapeHtml(r.ce)}">${gsRow(`<span class="gs-kind">${badgeLbl}</span>`,nm,r.ce,metaLbl,firmNm)}</button>`;}).join('')
   +pracFirms.map(f=>{const st=resolveTcStatus(f);const tl=st==='solo'?'收购守则·独立签署':st==='coadviser'?'收购守则·须合作签署':'第六类持牌法团';return `<button type="button" data-open-tc-firm="${escapeHtml(f.ce)}">${gsRow('<span class="gs-kind">持牌机构</span>',f.displayName||f.nameEn,f.ce,`${tl} · SP ${f.spCount} · RO ${f.roCount}`,f.nameEn)}</button>`;}).join('')
-  +firms.map(i=>`<button type="button" data-global-firm="${escapeHtml(i.sponsorId)}">${gsRow('<span class="gs-kind">保荐人</span>',i.displayName,'','保荐人龙虎榜 →')}</button>`).join('')
+  +firms.map(i=>{const fCe=i.ce||pracIdx?.firmBySponsorId?.get(i.sponsorId)?.ce||i.sponsorId;return `<div class="gs-track-row gs-firm-row"><button type="button" class="gs-track-main" data-global-firm="${escapeHtml(i.sponsorId)}">${gsRow('<span class="gs-kind">保荐人</span>',i.displayName,i.ce||'','保荐人龙虎榜')}</button><div class="gs-firm-jumps"><button type="button" class="gs-track-atlas" data-jump-sponsor-fees="${escapeHtml(i.sponsorId)}" title="查看该机构新股与发行费用">新股费用 ↗</button><button type="button" class="gs-track-atlas" data-open-practitioners="bench" data-prac-firm="${escapeHtml(fCe)}" title="查看该机构第六类持牌追踪">持牌追踪 ↗</button></div></div>`;}).join('')
   ||'<p class="search-empty-msg">未找到匹配的已收录资料</p>';
 }
 function p0CohortEntry(r,metric=state.cohortMetric){
@@ -20207,7 +20267,7 @@ function p0BindInteractions(){
    if(metricEl){e.preventDefault();activateCohortMetric(metricEl.dataset.cohortMetric,true);}
   }
  });
- document.addEventListener('click',e=>{const el=e.target.closest('button,a,[data-cohort-metric],[data-open-person],[data-open-firm-roster],[data-prac-firm]');if(!el)return;
+ document.addEventListener('click',e=>{const el=e.target.closest('button,a,[data-cohort-metric],[data-open-person],[data-open-firm-roster],[data-prac-firm],[data-prac-flow-bucket],[data-prac-corridor-peer]');if(!el)return;
  if(el.hasAttribute('data-close-person')&&(el.dataset.globalTx||el.dataset.globalFirm||el.dataset.pracFirm||el.dataset.openFirmRoster||el.dataset.openTcFirm)){closePractitionerProfile();}
  if(el.dataset.globalTx){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();closeSearch();closeDetail(false);openTransaction(el.dataset.globalTx,searchTrigger||document.getElementById('globalSearchOpen'));}
  if(el.dataset.globalRound){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();closeSearch();openOfferingDossier(el.dataset.globalRound);}
@@ -20323,7 +20383,19 @@ function p0BindInteractions(){
   return;
  }
  if(el.dataset.globalFirm){e.stopPropagation();closeSearch();closeDetail(false);state.spTab='list';state.firm=el.dataset.globalFirm;switchView('sponsorLeaderboard');}
- if(el.dataset.jumpSponsorFees){e.stopPropagation();closeSearch();closeDetail(false);state.feePhase='listed';p0Reset('fees');state.feeInstitution=el.dataset.jumpSponsorFees;state.feeSponsorRole=el.dataset.jumpSponsorRole||'all';state.feePage=1;renderFeeComparison();switchView('fees');}
+ if(el.dataset.jumpSponsorFees){
+  e.stopPropagation();closeSearch();closeDetail(false);closePractitionerProfile();
+  const slD=document.getElementById('slDrawer');
+  if(slD?.classList?.contains('is-open')){slD.classList.remove('is-open');slD.setAttribute('aria-hidden','true');}
+  const reqRole=el.dataset.jumpSponsorRole||el.dataset.feeRole||'all';
+  state.feePhase='listed';p0Reset('fees');
+  state.feeInstitution=el.dataset.jumpSponsorFees;
+  state.feeSponsorRole=reqRole;
+  state.feePage=1;
+  if(state.view!=='fees'){switchView('fees');}
+  else{renderFeeComparison();syncUrl('replace');}
+  return;
+ }
  if(el.dataset.jumpRelaunch){e.stopPropagation();closeSearch();closeDetail(false);state.feePhase='bookbuilding';state.feePage=1;renderFeeComparison();switchView('fees');return;}
  if(el.dataset.jumpView){e.stopPropagation();switchView(el.dataset.jumpView);}
  if(el.dataset.execSearch){e.stopPropagation();openSearch();input.value=el.dataset.execSearch;p0GlobalSearch();return;}
@@ -20378,39 +20450,146 @@ function p0BindInteractions(){
   e.stopPropagation();
   pracUiState.rosterRole=el.dataset.rosterRole;
   pracUiState.rosterLimit=60;
-  if(['all','regular','itp'].includes(pracUiState.rosterRole))ensurePractitionerRepsLoaded();
-  renderPractitionersView();
+  if(['all','regular','itp','homegrown'].includes(pracUiState.rosterRole))ensurePractitionerRepsLoaded();
+  updateBenchRosterRowsOnly();
   return;
  }
  if(el.hasAttribute('data-prac-roster-close')){
   e.stopPropagation();
   pracUiState.rosterFirmCe='';
-  renderPractitionersView();
+  updateBenchRosterPanel();
   return;
  }
  if(el.hasAttribute('data-prac-roster-more')){
   e.stopPropagation();
   pracUiState.rosterLimit=(pracUiState.rosterLimit||60)+60;
-  renderPractitionersView();
+  updateBenchRosterRowsOnly();
   return;
  }
  if(el.dataset.pracWindow){
   e.stopPropagation();
   pracUiState.turnoverWindow=['6m','12m','36m'].includes(el.dataset.pracWindow)?el.dataset.pracWindow:'12m';
-  renderPractitionersView();
+  pracUiState.corridorFocus=null;
+  if(state.pracTab==='bench'){
+   updateBenchFunnelOnly();
+   updateBenchTableOnly();
+  }else if(state.pracTab==='mobility'){
+   updateTab3MetabOnly();
+  }else{
+   renderPractitionersView();
+  }
+  return;
+ }
+ if(el.dataset.pracCorridorPeer){
+  e.stopPropagation();
+  const dir=el.dataset.pracCorridorDir==='out'?'out':'in';
+  const peerCe=el.dataset.pracCorridorPeer;
+  const peerName=el.dataset.pracCorridorName||peerCe;
+  const ces=(el.dataset.pracCorridorCes||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const cur=pracUiState.corridorFocus;
+  if(cur&&cur.kind==='corridor'&&cur.dir===dir&&cur.peerCe===peerCe){
+   pracUiState.corridorFocus=null;
+  }else{
+   pracUiState.corridorFocus={kind:'corridor',dir,peerCe,peerName,ces,label:`${dir==='in'?'来自':'去向'} ${peerName}`};
+   pracUiState.spotMoveLimit=40;
+   if(ces.length)ensurePractitionerRepsLoaded();
+  }
+  updateBenchSpotMovesOnly();
+  if(pracUiState.corridorFocus){
+   document.getElementById('pracSpotMovesMount')?.scrollIntoView?.({behavior:'smooth',block:'nearest'});
+  }
+  return;
+ }
+ if(el.dataset.pracFlowBucket){
+  e.stopPropagation();
+  const bucketKey=el.dataset.pracFlowBucket;
+  const label=el.dataset.pracFlowLabel||bucketKey;
+  const ces=(el.dataset.pracFlowCes||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const cur=pracUiState.corridorFocus;
+  if(cur&&cur.kind==='bucket'&&cur.bucketKey===bucketKey){
+   pracUiState.corridorFocus=null;
+  }else{
+   pracUiState.corridorFocus={kind:'bucket',bucketKey,label,ces};
+   pracUiState.spotMoveLimit=40;
+   if(ces.length)ensurePractitionerRepsLoaded();
+  }
+  updateBenchSpotMovesOnly();
+  if(pracUiState.corridorFocus){
+   document.getElementById('pracSpotMovesMount')?.scrollIntoView?.({behavior:'smooth',block:'nearest'});
+  }
+  return;
+ }
+ if(el.hasAttribute('data-prac-clear-corridor')){
+  e.stopPropagation();
+  pracUiState.corridorFocus=null;
+  updateBenchSpotMovesOnly();
+  return;
+ }
+ if(el.dataset.pracSpotScope){
+  e.stopPropagation();
+  pracUiState.spotMoveScope=el.dataset.pracSpotScope==='market'?'market':'firm';
+  pracUiState.corridorFocus=null;
+  pracUiState.spotMoveLimit=24;
+  updateBenchSpotMovesOnly();
+  return;
+ }
+ if(el.dataset.pracSpotWindow){
+  e.stopPropagation();
+  pracUiState.spotMoveWindow=['30d','3m','6m','12m'].includes(el.dataset.pracSpotWindow)?el.dataset.pracSpotWindow:'12m';
+  pracUiState.corridorFocus=null;
+  pracUiState.spotMoveLimit=24;
+  updateBenchSpotMovesOnly();
+  return;
+ }
+ if(el.dataset.pracSpotEvent){
+  e.stopPropagation();
+  pracUiState.spotMoveEvent=el.dataset.pracSpotEvent||'all';
+  pracUiState.corridorFocus=null;
+  pracUiState.spotMoveLimit=24;
+  updateBenchSpotMovesOnly();
+  return;
+ }
+ if(el.dataset.pracSpotRole){
+  e.stopPropagation();
+  pracUiState.spotMoveRole=el.dataset.pracSpotRole||'all';
+  pracUiState.corridorFocus=null;
+  pracUiState.spotMoveLimit=24;
+  updateBenchSpotMovesOnly();
+  return;
+ }
+ if(el.hasAttribute('data-prac-spot-more')){
+  e.stopPropagation();
+  pracUiState.spotMoveLimit=(pracUiState.spotMoveLimit||24)+30;
+  updateBenchSpotMovesOnly();
   return;
  }
  if(el.dataset.pracDirRole){
   e.stopPropagation();
   pracUiState.dirRole=el.dataset.pracDirRole;
   pracUiState.dirLimit=60;
-  renderPractitionersView();
+  if(['all','regular','itp','inactive'].includes(pracUiState.dirRole))ensurePractitionerRepsLoaded();
+  updateDirectoryTableOnly();
+  return;
+ }
+ if(el.dataset.pracDirThSort){
+  e.stopPropagation();
+  const k=el.dataset.pracDirThSort;
+  if(pracUiState.dirSort===k){pracUiState.dirSortDir=pracUiState.dirSortDir==='asc'?'desc':'asc';}
+  else{pracUiState.dirSort=k;pracUiState.dirSortDir=(k==='name'||k==='ce'||k==='firm')?'asc':'desc';}
+  pracUiState.dirLimit=60;
+  updateDirectoryTableOnly();
   return;
  }
  if(el.hasAttribute('data-prac-dir-more')){
   e.stopPropagation();
   pracUiState.dirLimit=(pracUiState.dirLimit||60)+60;
-  renderPractitionersView();
+  updateDirectoryTableOnly();
+  return;
+ }
+ if(el.hasAttribute('data-prac-dir-show-all')){
+  e.stopPropagation();
+  pracUiState.dirLimit=99999;
+  updateDirectoryTableOnly();
   return;
  }
  if(el.dataset.openPractitioners){
@@ -20430,11 +20609,12 @@ function p0BindInteractions(){
   const prevFirm=state.pracFirm;
   state.pracFirm=el.dataset.pracFirm;
   pracUiState.funnelMode='firm';
+  pracUiState.corridorFocus=null;
   if(prevFirm!==el.dataset.pracFirm)pracUiState.rosterFirmCe='';
   if(state.view!=='practitioners'||state.pracTab!=='bench'){
    openPractitionersView('bench', el.dataset.pracFirm);
   }else{
-   renderPractitionersView();
+   updateBenchSpotlight(prevFirm);
    syncUrl('replace');
    if(el.tagName==='TR'||el.classList?.contains('bench-firm-btn')){
     document.querySelector('#practitionersWorkbench .bench-spotlight')?.scrollIntoView?.({behavior:'smooth',block:'start'});
@@ -20445,25 +20625,42 @@ function p0BindInteractions(){
  if(el.dataset.pracFunnelMode){
   e.stopPropagation();
   pracUiState.funnelMode=el.dataset.pracFunnelMode;
-  renderPractitionersView();
+  pracUiState.corridorFocus=null;
+  updateBenchFunnelOnly();
   return;
  }
  if(el.dataset.pracLens){
   e.stopPropagation();
   pracUiState.repLens=el.dataset.pracLens==='all'?'all':'hk';
-  renderPractitionersView();
+  if(state.pracTab==='bench'){
+   updateBenchLensAndAll();
+  }else if(state.pracTab==='mobility'){
+   updateTab3MetabOnly();
+  }else{
+   renderPractitionersView();
+  }
   return;
  }
  if(el.dataset.pracScope){
   e.stopPropagation();
   pracUiState.benchScope=el.dataset.pracScope;
-  renderPractitionersView();
+  updateBenchTableOnly();
   return;
  }
  if(el.dataset.pracSort){
   e.stopPropagation();
-  pracUiState.benchSort=el.dataset.pracSort;
-  renderPractitionersView();
+  const k=el.dataset.pracSort;
+  if(pracUiState.benchSort===k){pracUiState.benchSortDir=pracUiState.benchSortDir==='asc'?'desc':'asc';}
+  else{pracUiState.benchSort=k;pracUiState.benchSortDir='desc';}
+  updateBenchTableOnly();
+  return;
+ }
+ if(el.dataset.pracBenchThSort){
+  e.stopPropagation();
+  const k=el.dataset.pracBenchThSort;
+  if(pracUiState.benchSort===k){pracUiState.benchSortDir=pracUiState.benchSortDir==='asc'?'desc':'asc';}
+  else{pracUiState.benchSort=k;pracUiState.benchSortDir=k==='name'?'asc':'desc';}
+  updateBenchTableOnly();
   return;
  }
  if(el.dataset.openTcFirm){
@@ -20474,13 +20671,42 @@ function p0BindInteractions(){
  if(el.dataset.pracTier){
   e.stopPropagation();
   pracUiState.tcTier=el.dataset.pracTier;
-  renderPractitionersView();
+  updateTakeoversTableOnly();
+  return;
+ }
+ if(el.dataset.pracTcThSort){
+  e.stopPropagation();
+  const k=el.dataset.pracTcThSort;
+  if(pracUiState.tcSort===k){pracUiState.tcSortDir=pracUiState.tcSortDir==='asc'?'desc':'asc';}
+  else{pracUiState.tcSort=k;pracUiState.tcSortDir=(k==='name'||k==='ce')?'asc':'desc';}
+  updateTakeoversTableOnly();
   return;
  }
  if(el.dataset.pracMoveKind){
   e.stopPropagation();
   pracUiState.moveKind=el.dataset.pracMoveKind;
-  renderPractitionersView();
+  pracUiState.moveLimit=40;
+  updateTab3MovesOnly();
+  return;
+ }
+ if(el.dataset.pracMoveWindow){
+  e.stopPropagation();
+  pracUiState.moveWindow=['30d','3m','6m','12m'].includes(el.dataset.pracMoveWindow)?el.dataset.pracMoveWindow:'12m';
+  pracUiState.moveLimit=40;
+  updateTab3MovesOnly();
+  return;
+ }
+ if(el.dataset.pracMoveRole){
+  e.stopPropagation();
+  pracUiState.moveRole=el.dataset.pracMoveRole||'all';
+  pracUiState.moveLimit=40;
+  updateTab3MovesOnly();
+  return;
+ }
+ if(el.hasAttribute('data-prac-move-more')){
+  e.stopPropagation();
+  pracUiState.moveLimit=(pracUiState.moveLimit||40)+40;
+  updateTab3MovesOnly();
   return;
  }
  });
@@ -20492,15 +20718,29 @@ let pracRepsSearchPrewarmed = false;
 const pracUiState = {
   benchScope: "sponsors",
   benchSort: "spCount",
+  benchSortDir: "desc",
   benchQuery: "",
   repLens: "hk",
   funnelMode: "firm",
   turnoverWindow: "12m",
+  corridorFocus: null,
+  spotMoveScope: "firm",
+  spotMoveWindow: "12m",
+  spotMoveEvent: "all",
+  spotMoveRole: "all",
+  spotMoveLimit: 24,
   tcTier: "all",
+  tcSort: "soloTcroCount",
+  tcSortDir: "desc",
   tcQuery: "",
   mobQuery: "",
   moveKind: "all",
+  moveWindow: "12m",
+  moveRole: "all",
+  moveLimit: 40,
   dirRole: "all",
+  dirSort: "tenureYrs",
+  dirSortDir: "desc",
   dirLimit: 60,
   rosterFirmCe: "",
   rosterRole: "all",
@@ -20511,6 +20751,46 @@ const pracUiState = {
 let pracIndexMemo = { data: null, idx: null };
 let pracRepsIndexMemo = { data: null, idx: null };
 let pracRepsLoadFailed = false;
+
+function bindImeSafeSearchInput(el, onCommit, delayMs = 100) {
+  if (!el || el._imeBound) return;
+  el._imeBound = true;
+  el._imeComposing = false;
+  let timer = 0;
+  const runNow = () => {
+    if (timer) {
+      clearTimeout(timer);
+      timer = 0;
+    }
+    onCommit(el.value);
+  };
+  const runDebounced = () => {
+    if (delayMs <= 0) {
+      runNow();
+      return;
+    }
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = 0;
+      onCommit(el.value);
+    }, delayMs);
+  };
+  el.addEventListener("compositionstart", () => {
+    el._imeComposing = true;
+    if (timer) {
+      clearTimeout(timer);
+      timer = 0;
+    }
+  });
+  el.addEventListener("compositionend", () => {
+    el._imeComposing = false;
+    runNow();
+  });
+  el.addEventListener("input", (e) => {
+    if (e.isComposing || el._imeComposing) return;
+    runDebounced();
+  });
+}
 
 function syncBodyScrollLock() {
   if (typeof document === "undefined" || !document.body) return false;
@@ -20548,6 +20828,74 @@ function practitionerDisplayNames(nameZh, nameEn) {
   return { primary: zh || en || "—", secondary: "", combined: zh || en || "—" };
 }
 
+function resolvePractitionerSfcUrl(obj, isFirm = false) {
+  if (!obj) return "";
+  if (obj.sfcUrl) return obj.sfcUrl;
+  const ce = String(obj.ce || "").trim();
+  if (!ce) return "";
+  return isFirm
+    ? `https://apps.sfc.hk/publicregWeb/corp/${encodeURIComponent(ce)}/details`
+    : `https://apps.sfc.hk/publicregWeb/indi/${encodeURIComponent(ce)}/details`;
+}
+
+function resolveFirmNameByCe(fce, atlas = state.practitionerAtlas, idx = getPractitionerIndex()) {
+  if (!fce) return "—";
+  const f = idx?.firmByCe?.get(fce);
+  if (f) return f.displayName || f.nameZh || f.nameEn || fce;
+  const atlasEntry = atlas?.firmNames?.[fce];
+  if (Array.isArray(atlasEntry)) return atlasEntry[0] || atlasEntry[1] || fce;
+  if (typeof atlasEntry === "string" && atlasEntry) return atlasEntry;
+  const repEntry = state.practitionerReps?.firmNames?.[fce];
+  if (Array.isArray(repEntry)) return repEntry[0] || repEntry[1] || fce;
+  if (typeof repEntry === "string" && repEntry) return repEntry;
+  return fce;
+}
+
+function resolvePersonPrimaryFirmName(p, idx = getPractitionerIndex()) {
+  if (!p) return "—";
+  if (p.primaryFirmCe) {
+    const f = idx?.firmByCe?.get(p.primaryFirmCe);
+    if (f) return f.displayName || f.nameZh || f.nameEn;
+    const entry = state.practitionerAtlas?.firmNames?.[p.primaryFirmCe];
+    if (Array.isArray(entry)) return entry[0] || entry[1] || p.primaryFirmCe;
+  }
+  return p.primaryFirmNameZh || p.primaryFirmNameEn || "—";
+}
+
+function resolvePersonConditions(p, atlas = state.practitionerAtlas) {
+  if (!p) return [];
+  if (Array.isArray(p.condIds) && Array.isArray(atlas?.condDict)) {
+    const out = [];
+    for (const cid of p.condIds) {
+      const pair = atlas.condDict[cid];
+      if (Array.isArray(pair)) {
+        out.push({ zh: pair[0] || "", en: pair[1] || "" });
+      } else if (pair && typeof pair === "object") {
+        out.push({ zh: pair.zh || "", en: pair.en || "" });
+      }
+    }
+    if (out.length) return out;
+  }
+  return Array.isArray(p.tcConditions) ? p.tcConditions : [];
+}
+
+function resolveStintFirmMeta(s, atlas = state.practitionerAtlas, idx = getPractitionerIndex()) {
+  const fce = s?.firmCe || "";
+  const fObj = fce ? idx?.firmByCe?.get(fce) : null;
+  const atlasPair = fce ? atlas?.firmNames?.[fce] : null;
+  const repPair = fce ? state.practitionerReps?.firmNames?.[fce] : null;
+  const firmNameZh = s?.firmNameZh || fObj?.displayName || fObj?.nameZh || (Array.isArray(atlasPair) ? atlasPair[0] : "") || (Array.isArray(repPair) ? repPair[0] : "") || "";
+  const firmNameEn = s?.firmNameEn || fObj?.nameEn || (Array.isArray(atlasPair) ? atlasPair[1] : "") || (Array.isArray(repPair) ? repPair[1] : "") || fce;
+  const sponsorId = s?.sponsorId || fObj?.sponsorId || (Array.isArray(atlasPair) ? atlasPair[2] : "") || "";
+  return { firmCe: fce, firmNameZh, firmNameEn, sponsorId };
+}
+
+function resolveRepStatus(r) {
+  if (!r) return "active";
+  if (r.status === "unaffiliated" || r.status === "exited" || r.status === "active") return r.status;
+  return Array.isArray(r.firms) && r.firms.length > 0 ? "active" : "unaffiliated";
+}
+
 function resolveTcStatus(obj) {
   if (!obj) return "none";
   if (obj.tcStatus === "solo" || obj.tcStatus === "coadviser" || obj.tcStatus === "none") return obj.tcStatus;
@@ -20556,36 +20904,65 @@ function resolveTcStatus(obj) {
   return "none";
 }
 
+function isPersonTcroJoint(p, firm = null) {
+  if (!p) return false;
+  if (firm && Array.isArray(firm.coadviserTcroCes) && firm.coadviserTcroCes.includes(p.ce)) return true;
+  return resolveTcStatus(p) === "coadviser" || p.tcRestrictionKind === "supervised_ro" || p.tcRestrictionKind === "corp_coadviser";
+}
+
 function tcStatusBadgeHtml(obj, isPerson = false) {
   const st = resolveTcStatus(obj);
+  const riLink = !isPerson && obj?.groupTcRi?.ce
+    ? ` <a class="prac-ri-link" href="https://apps.sfc.hk/publicregWeb/ri/${escapeHtml(obj.groupTcRi.ce)}/details" target="_blank" rel="noreferrer" title="${escapeHtml(obj.groupTcRi.name || obj.groupTcRi.ce)}">集团 ${escapeHtml(obj.groupTcRi.ce)} 另持牌 ↗</a>`
+    : "";
   if (st === "solo") {
-    return `<span class="tc-tier-pill is-solo">收购守则 · 独立签署</span>`;
+    return isPerson
+      ? `<span class="tc-tier-pill is-solo" title="具备独立就《收购守则》提供意见资格">TCRO-Solo</span>`
+      : `<span class="tc-tier-pill is-solo">收购守则 · 独立签署</span>${riLink}`;
   }
   if (isPerson && obj?.tcRestrictionKind === "supervised_ro") {
-    return `<span class="tc-tier-pill is-coadv" title="个人牌照附带须与另一名无此限制之负责人员合作执业条件">收购守则 · 须与另一RO合作</span>`;
+    return `<span class="tc-tier-pill is-coadv" title="个人牌照附带须与另一名无此限制之负责人员合作执业条件">TCRO-Joint · 须与另一RO合作</span>`;
   }
   if (st === "coadviser" || (isPerson && obj?.tcRestrictionKind === "corp_coadviser")) {
-    return `<span class="tc-tier-pill is-coadv">收购守则 · 须合作签署</span>`;
+    return isPerson
+      ? `<span class="tc-tier-pill is-coadv" title="须与另一名合资格顾问共同行事">TCRO-Joint</span>`
+      : `<span class="tc-tier-pill is-coadv">收购守则 · 须合作签署</span>${riLink}`;
+  }
+  if (!isPerson) {
+    return `<span class="tc-tier-pill is-none">无收购守则签字权</span>${riLink}`;
   }
   return `<span class="muted">—</span>`;
 }
 
 function repTrancheShortLabel(tranche) {
-  if (tranche === "itp_45d") return "短期访港 ITP（45日）";
-  if (tranche === "itp_30d") return "短期访港 ITP（30日）";
+  if (tranche === "itp_45d") return "流动人员 ITP（45日）";
+  if (tranche === "itp_30d") return "流动人员 ITP（30日）";
   if (tranche === "regular_non_sponsor") return "常规代表 · 限非保荐";
   return "常规代表";
 }
 
 function repTrancheFullLabel(tranche) {
-  if (tranche === "itp_45d") return "短期访港专业人员（ITP）· 每年访港执业上限 45 日，须由全职持牌人员陪同";
-  if (tranche === "itp_30d") return "短期访港专业人员（ITP）· 每年访港执业上限 30 日，须由全职持牌人员陪同";
+  if (tranche === "itp_45d") return "流动专业人员（ITP）· 每年访港执业上限 45 日，须由全职持牌人员陪同";
+  if (tranche === "itp_30d") return "流动专业人员（ITP）· 每年访港执业上限 30 日，须由全职持牌人员陪同";
   if (tranche === "regular_non_sponsor") return "常规持牌代表 · 牌照附带不得从事保荐人工作条件";
-  return "常规持牌代表 · 无短期访港天数限制";
+  return "常规持牌代表 · 无流动执业日数限制";
 }
 
 function isItpTranche(tranche) {
   return tranche === "itp_45d" || tranche === "itp_30d";
+}
+
+function refreshPractitionersAfterRepsLoad() {
+  if (state.view === "practitioners") {
+    const tab = ["bench", "takeovers", "mobility"].includes(state.pracTab) ? state.pracTab : "bench";
+    if (tab === "bench") {
+      if (pracUiState.rosterFirmCe) updateBenchRosterRowsOnly();
+      if (pracUiState.corridorFocus) updateBenchSpotMovesOnly();
+    } else if (tab === "mobility") {
+      updateDirectoryTableOnly();
+    }
+  }
+  if (state.person) renderPractitionerDrawerContent(state.person);
 }
 
 function ensurePractitionerAtlasLoaded() {
@@ -20599,7 +20976,7 @@ function ensurePractitionerAtlasLoaded() {
         state.practitionerAtlas = fresh;
         pracIndexMemo = { data: null, idx: null };
         if (typeof window !== "undefined") window.__yingsightPractitionerAtlasVersion = (window.__yingsightPractitionerAtlasVersion || 0) + 1;
-        if (state.view === "practitioners") renderPractitionersView();
+        if (state.view === "practitioners") renderPractitionersView(true);
         if (typeof window !== "undefined" && typeof window.__yingsightRefreshSponsorBench === "function") window.__yingsightRefreshSponsorBench();
         if (state.person) renderPractitionerDrawerContent(state.person);
       }
@@ -20609,7 +20986,7 @@ function ensurePractitionerAtlasLoaded() {
       state.practitionerAtlas = val;
       pracIndexMemo = { data: null, idx: null };
       if (typeof window !== "undefined") window.__yingsightPractitionerAtlasVersion = (window.__yingsightPractitionerAtlasVersion || 0) + 1;
-      if (state.view === "practitioners") renderPractitionersView();
+      if (state.view === "practitioners") renderPractitionersView(true);
       if (typeof window !== "undefined" && typeof window.__yingsightRefreshSponsorBench === "function") window.__yingsightRefreshSponsorBench();
       if (state.person) renderPractitionerDrawerContent(state.person);
       if (state.view === "dossiers" && state.data) hydrateActiveIssuerSheet();
@@ -20633,16 +21010,14 @@ function ensurePractitionerRepsLoaded() {
       if (fresh && Array.isArray(fresh.reps)) {
         state.practitionerReps = fresh;
         pracRepsIndexMemo = { data: null, idx: null };
-        if (state.view === "practitioners") renderPractitionersView();
-        if (state.person) renderPractitionerDrawerContent(state.person);
+        refreshPractitionersAfterRepsLoad();
       }
     },
   }).then((val) => {
     if (val && Array.isArray(val.reps)) {
       state.practitionerReps = val;
       pracRepsIndexMemo = { data: null, idx: null };
-      if (state.view === "practitioners") renderPractitionersView();
-      if (state.person) renderPractitionerDrawerContent(state.person);
+      refreshPractitionersAfterRepsLoad();
     } else {
       pracRepsLoadFailed = true;
     }
@@ -20658,53 +21033,166 @@ function ensurePractitionerRepsLoaded() {
 function getPractitionerIndex() {
   if (!state.practitionerAtlas) return null;
   if (pracIndexMemo.data === state.practitionerAtlas && pracIndexMemo.idx) return pracIndexMemo.idx;
-  const firms = state.practitionerAtlas.firms || [];
-  const people = state.practitionerAtlas.people || [];
+  const atlas = state.practitionerAtlas;
+  const firms = atlas.firms || [];
+  const people = atlas.people || [];
+  const firmNamesMap = atlas.firmNames || {};
   const firmByCe = new Map();
   const firmBySponsorId = new Map();
   const personByCe = new Map();
   const peopleByFirmCe = new Map();
-  const firmFullBlob = new Map();
-  const searchFirms = [];
-  const searchPeople = [];
-  for (const p of people) {
-    personByCe.set(p.ce, p);
-    const firmCes = Array.isArray(p.currentFirmCes) && p.currentFirmCes.length
-      ? p.currentFirmCes
-      : (p.primaryFirmCe ? [p.primaryFirmCe] : []);
-    for (const fce of firmCes) {
-      if (!peopleByFirmCe.has(fce)) peopleByFirmCe.set(fce, []);
-      peopleByFirmCe.get(fce).push(p);
-    }
-    searchPeople.push({
-      p,
-      blob: normalizeSearchText([p.ce, p.nameZh, p.nameEn, p.primaryFirmNameZh, p.primaryFirmNameEn].join(" ")),
-    });
-  }
-  for (const arr of peopleByFirmCe.values()) {
-    arr.sort((a, b) => (Number(b.isSp) - Number(a.isSp)) || (Number(resolveTcStatus(b) === "solo") - Number(resolveTcStatus(a) === "solo")) || ((b.tenureYrs || 0) - (a.tenureYrs || 0)));
-  }
+
   for (const f of firms) {
     firmByCe.set(f.ce, f);
     if (f.sponsorId) {
       const prev = firmBySponsorId.get(f.sponsorId);
       if (!prev || (f.spCount || 0) > (prev.spCount || 0)) firmBySponsorId.set(f.sponsorId, f);
     }
-    const baseBlob = normalizeSearchText([f.ce, f.displayName, f.nameZh, f.nameEn, f.nature].join(" "));
-    searchFirms.push({ f, blob: baseBlob });
-    const officerParts = [];
-    for (const pce of (f.spCes || [])) {
-      const p = personByCe.get(pce);
-      if (p) officerParts.push(p.ce, p.nameZh, p.nameEn);
-    }
-    for (const pce of (f.soloTcroCes || [])) {
-      const p = personByCe.get(pce);
-      if (p) officerParts.push(p.ce, p.nameZh, p.nameEn);
-    }
-    firmFullBlob.set(f.ce, officerParts.length ? `${baseBlob} ${normalizeSearchText(officerParts.join(" "))}` : baseBlob);
   }
-  const idx = { firmByCe, firmBySponsorId, personByCe, peopleByFirmCe, firmFullBlob, searchFirms, searchPeople };
-  pracIndexMemo = { data: state.practitionerAtlas, idx };
+
+  for (const p of people) {
+    personByCe.set(p.ce, p);
+    const firmCes = Array.isArray(p.currentFirmCes) && p.currentFirmCes.length
+      ? p.currentFirmCes
+      : (p.primaryFirmCe ? [p.primaryFirmCe] : []);
+    for (const fce of firmCes) {
+      let bucket = peopleByFirmCe.get(fce);
+      if (!bucket) { bucket = []; peopleByFirmCe.set(fce, bucket); }
+      bucket.push(p);
+    }
+  }
+  for (const arr of peopleByFirmCe.values()) {
+    arr.sort((a, b) => (Number(b.isSp) - Number(a.isSp)) || (Number(resolveTcStatus(b) === "solo") - Number(resolveTcStatus(a) === "solo")) || ((b.tenureYrs || 0) - (a.tenureYrs || 0)));
+  }
+
+  // Lazy-computed search & mobility indexes so cold bench render avoids eager Trad->Simp folding over 3,000+ objects
+  let _searchPeople = null;
+  let _searchFirms = null;
+  let _firmFullBlob = null;
+  let _firmTcBlob = null;
+  let _mobilityIndexed = null;
+  let _mobilityByFirmCe = null;
+
+  const ensureFirmBlobs = () => {
+    if (_searchFirms) return;
+    _searchFirms = [];
+    _firmFullBlob = new Map();
+    _firmTcBlob = new Map();
+    for (const f of firms) {
+      const instAlias = getInstitutionSearchBlob(f.sponsorId || f.ce || f.displayName || f.nameEn || "");
+      const baseBlob = normalizeSearchText([f.ce, f.displayName, f.nameZh, f.nameEn, f.nature, f.sponsorId, f.groupTcRi?.ce, f.groupTcRi?.name, instAlias].filter(Boolean).join(" "));
+      _searchFirms.push({ f, blob: baseBlob });
+      const officerParts = [];
+      const tcParts = [];
+      for (const pce of (f.spCes || [])) {
+        const p = personByCe.get(pce);
+        if (p) officerParts.push(p.ce, p.nameZh, p.nameEn);
+      }
+      for (const pce of (f.soloTcroCes || [])) {
+        const p = personByCe.get(pce);
+        if (p) {
+          officerParts.push(p.ce, p.nameZh, p.nameEn);
+          tcParts.push(p.ce, p.nameZh, p.nameEn);
+        }
+      }
+      for (const pce of (f.coadviserTcroCes || [])) {
+        const p = personByCe.get(pce);
+        if (p) {
+          officerParts.push(p.ce, p.nameZh, p.nameEn);
+          tcParts.push(p.ce, p.nameZh, p.nameEn);
+        }
+      }
+      _firmFullBlob.set(f.ce, officerParts.length ? `${baseBlob} ${normalizeSearchText(officerParts.join(" "))}` : baseBlob);
+      _firmTcBlob.set(f.ce, tcParts.length ? `${baseBlob} ${normalizeSearchText(tcParts.join(" "))}` : baseBlob);
+    }
+  };
+
+  const ensureSearchPeople = () => {
+    if (_searchPeople) return _searchPeople;
+    _searchPeople = [];
+    for (const p of people) {
+      const pfObj = p.primaryFirmCe ? firmByCe.get(p.primaryFirmCe) : null;
+      const pfPair = p.primaryFirmCe ? firmNamesMap[p.primaryFirmCe] : null;
+      const pfAlias = getInstitutionSearchBlob(pfObj?.sponsorId || p.primarySponsorId || p.primaryFirmCe || p.primaryFirmNameZh || p.primaryFirmNameEn || "");
+      const pTc = resolveTcStatus(p);
+      const pIsJoint = pTc !== "solo" && isPersonTcroJoint(p, pfObj);
+      const roleTokens = [
+        "ro 负责人员",
+        p.isSp ? "sp 保荐人主要人员 principal" : "",
+        pTc === "solo" ? "tcro tcro-solo tcro solo 独立签署 独签" : "",
+        pIsJoint ? "tcro tcro-joint tcro joint 合作签署 联席签署" : "",
+      ];
+      const pfParts = [
+        p.primaryFirmCe,
+        p.primaryFirmNameZh,
+        p.primaryFirmNameEn,
+        pfObj?.displayName,
+        pfObj?.nameZh,
+        pfObj?.nameEn,
+        pfObj?.sponsorId,
+        Array.isArray(pfPair) ? pfPair[0] : "",
+        Array.isArray(pfPair) ? pfPair[1] : "",
+        pfAlias,
+      ];
+      _searchPeople.push({
+        p,
+        blob: normalizeSearchText([p.ce, p.nameZh, p.nameEn, ...roleTokens, ...pfParts].filter(Boolean).join(" ")),
+      });
+    }
+    return _searchPeople;
+  };
+
+  const ensureMobilityLite = () => {
+    if (_mobilityIndexed) return;
+    _mobilityIndexed = [];
+    _mobilityByFirmCe = new Map();
+    for (const m of (atlas.mobility || [])) {
+      const fromName = m.fromFirmName || (m.fromFirmCe ? (firmByCe.get(m.fromFirmCe)?.displayName || firmNamesMap[m.fromFirmCe]?.[0] || firmNamesMap[m.fromFirmCe]?.[1] || m.fromFirmCe) : "");
+      const toName = m.toFirmName || (m.toFirmCe ? (firmByCe.get(m.toFirmCe)?.displayName || firmNamesMap[m.toFirmCe]?.[0] || firmNamesMap[m.toFirmCe]?.[1] || m.toFirmCe) : "");
+      const roleNorm = m.role || (m.isSp ? "sp" : "ro");
+      const dateMs = m.date ? Date.parse(`${m.date}T00:00:00Z`) : 0;
+      const item = {
+        m,
+        fromName,
+        toName,
+        roleNorm,
+        dateMs: Number.isFinite(dateMs) ? dateMs : 0,
+        _blob: null,
+        get blob() {
+          if (this._blob === null) {
+            this._blob = normalizeSearchText([m.ce, m.nameZh, m.nameEn, m.fromFirmCe, fromName, m.toFirmCe, toName].filter(Boolean).join(" "));
+          }
+          return this._blob;
+        },
+      };
+      _mobilityIndexed.push(item);
+      if (m.fromFirmCe) {
+        let a = _mobilityByFirmCe.get(m.fromFirmCe);
+        if (!a) { a = []; _mobilityByFirmCe.set(m.fromFirmCe, a); }
+        a.push(item);
+      }
+      if (m.toFirmCe && m.toFirmCe !== m.fromFirmCe) {
+        let b = _mobilityByFirmCe.get(m.toFirmCe);
+        if (!b) { b = []; _mobilityByFirmCe.set(m.toFirmCe, b); }
+        b.push(item);
+      }
+    }
+  };
+
+  const idx = {
+    firmByCe,
+    firmBySponsorId,
+    personByCe,
+    peopleByFirmCe,
+    rowHtmlCache: new Map(),
+    get searchFirms() { ensureFirmBlobs(); return _searchFirms; },
+    get firmFullBlob() { ensureFirmBlobs(); return _firmFullBlob; },
+    get firmTcBlob() { ensureFirmBlobs(); return _firmTcBlob; },
+    get searchPeople() { return ensureSearchPeople(); },
+    get mobilityIndexed() { ensureMobilityLite(); return _mobilityIndexed; },
+    get mobilityByFirmCe() { ensureMobilityLite(); return _mobilityByFirmCe; },
+  };
+  pracIndexMemo = { data: atlas, idx };
   return idx;
 }
 
@@ -20715,37 +21203,56 @@ function getPractitionerRepsIndex() {
   const firmNames = state.practitionerReps.firmNames || {};
   const repByCe = new Map();
   const repsByFirmCe = new Map();
-  const searchReps = [];
   for (const r of reps) {
     repByCe.set(r.ce, r);
-    const fNames = [];
     for (const fce of (r.firms || [])) {
-      if (!repsByFirmCe.has(fce)) repsByFirmCe.set(fce, []);
-      repsByFirmCe.get(fce).push(r);
-      const pair = firmNames[fce];
-      if (pair) fNames.push(pair[0], pair[1]);
+      let bucket = repsByFirmCe.get(fce);
+      if (!bucket) { bucket = []; repsByFirmCe.set(fce, bucket); }
+      bucket.push(r);
     }
-    searchReps.push({
-      r,
-      blob: normalizeSearchText([r.ce, r.nameZh, r.nameEn, ...(r.firms || []), ...fNames].join(" ")),
-    });
   }
   for (const arr of repsByFirmCe.values()) {
     arr.sort((a, b) => (Number(!isItpTranche(b.tranche)) - Number(!isItpTranche(a.tranche))) || ((b.tenureYrs || 0) - (a.tenureYrs || 0)));
   }
-  const idx = { repByCe, repsByFirmCe, firmNames, searchReps };
+  let _searchReps = null;
+  const ensureSearchReps = () => {
+    if (_searchReps) return _searchReps;
+    const atlasFirmNames = state.practitionerAtlas?.firmNames || {};
+    _searchReps = [];
+    for (const r of reps) {
+      const fNames = [];
+      const status = resolveRepStatus(r);
+      for (const fce of (r.firms || [])) {
+        const pair = firmNames[fce] || atlasFirmNames[fce];
+        if (Array.isArray(pair)) fNames.push(pair[0], pair[1]);
+        const b = getInstitutionSearchBlob(fce);
+        if (b) fNames.push(b);
+      }
+      if (r.lastFirmCe) {
+        fNames.push(r.lastFirmCe, getInstitutionSearchBlob(r.lastFirmCe));
+        const pair = firmNames[r.lastFirmCe] || atlasFirmNames[r.lastFirmCe];
+        if (Array.isArray(pair)) fNames.push(pair[0], pair[1]);
+      }
+      _searchReps.push({
+        r,
+        status,
+        blob: normalizeSearchText([r.ce, r.nameZh, r.nameEn, ...(r.firms || []), ...fNames].filter(Boolean).join(" ")),
+      });
+    }
+    return _searchReps;
+  };
+  const idx = {
+    repByCe,
+    repsByFirmCe,
+    firmNames,
+    get searchReps() { return ensureSearchReps(); },
+  };
   pracRepsIndexMemo = { data: state.practitionerReps, idx };
   return idx;
 }
 
 function resolveRepFirmDisplayName(fce) {
-  if (!fce) return "—";
-  const idx = getPractitionerIndex();
-  const f = idx?.firmByCe?.get(fce);
-  if (f) return f.displayName || f.nameZh || f.nameEn;
-  const pair = state.practitionerReps?.firmNames?.[fce];
-  if (pair) return pair[0] || pair[1] || fce;
-  return fce;
+  return resolveFirmNameByCe(fce, state.practitionerAtlas, getPractitionerIndex());
 }
 
 function resolvePractitionerFirm(idx, key) {
@@ -20794,49 +21301,151 @@ function resolveRoPipeline(benchOrSummary) {
 function resolveTurnoverWindow(benchOrSummary, winKey = "12m", isRegular = true) {
   const tw = benchOrSummary?.turnoverWindows?.[winKey];
   if (tw && typeof tw === "object") {
+    const isConsolidatedMarket = Boolean(tw.isConsolidatedMarket);
     const freshIn = isRegular ? (tw.freshRegularRepIn ?? tw.freshRepIn ?? 0) : (tw.freshRepIn || 0);
+    const freshRoIn = tw.freshRoIn || 0;
     const latRepIn = isRegular ? (tw.lateralRegularRepIn ?? tw.lateralRepIn ?? 0) : (tw.lateralRepIn || 0);
-    const repOut = isRegular ? (tw.regularRepOutToRivals ?? tw.repOutToRivals ?? 0) : (tw.repOutToRivals || 0);
+    const latRoIn = tw.lateralRoIn || 0;
+    const reentryOrExternalRoIn = tw.reentryOrExternalRoIn ?? latRoIn;
+    const reentryOrExternalRepIn = isRegular
+      ? (tw.reentryOrExternalRegularRepIn ?? tw.reentryOrExternalRepIn ?? latRepIn)
+      : (tw.reentryOrExternalRepIn ?? latRepIn);
+    const roOutToRivals = tw.roOutToRivals ?? tw.roOut ?? 0;
+    const roOutUnaffiliated = tw.roOutUnaffiliated || 0;
+    const roOutExited = tw.roOutExited || 0;
+    const roOutToNonTracked = tw.roOutToNonTracked || 0;
+    const repOutToRivals = isRegular ? (tw.regularRepOutToRivals ?? tw.repOutToRivals ?? 0) : (tw.repOutToRivals || 0);
+    const repOutUnaffiliated = isRegular ? (tw.regularRepOutUnaffiliated ?? tw.repOutUnaffiliated ?? 0) : (tw.repOutUnaffiliated || 0);
+    const repOutExited = isRegular ? (tw.regularRepOutExited ?? tw.repOutExited ?? 0) : (tw.repOutExited || 0);
+    const repOutToNonTracked = isRegular ? (tw.regularRepOutToNonTracked ?? tw.repOutToNonTracked ?? 0) : (tw.repOutToNonTracked || 0);
+    const outToRivalsTotal = roOutToRivals + repOutToRivals;
+    const outUnaffTotal = roOutUnaffiliated + repOutUnaffiliated;
+    const outExitedTotal = roOutExited + repOutExited;
+    const outNonTrackedTotal = roOutToNonTracked + repOutToNonTracked;
+    const totalOut = isConsolidatedMarket
+      ? (outUnaffTotal + outExitedTotal + outNonTrackedTotal)
+      : (outToRivalsTotal + outUnaffTotal + outExitedTotal);
+    const eliminatedIntraTransfers = isRegular
+      ? ((tw.eliminatedIntraRoTransfers || 0) + (tw.eliminatedIntraRegularRepTransfers ?? tw.eliminatedIntraRepTransfers ?? 0))
+      : ((tw.eliminatedIntraRoTransfers || 0) + (tw.eliminatedIntraRepTransfers || 0));
+    const repOut = isConsolidatedMarket ? (repOutUnaffiliated + repOutExited + repOutToNonTracked) : (repOutToRivals + repOutUnaffiliated + repOutExited);
+    const roOut = isConsolidatedMarket ? (roOutUnaffiliated + roOutExited + roOutToNonTracked) : (roOutToRivals + roOutUnaffiliated + roOutExited);
+    const inRoCes = tw.inRoCes || [];
+    const freshCes = isRegular ? (tw.freshRegCes || tw.freshAllCes || []) : (tw.freshAllCes || tw.freshRegCes || []);
+    const latRepInCes = isRegular ? (tw.latRegInCes || tw.latAllInCes || []) : (tw.latAllInCes || tw.latRegInCes || []);
+    const promoCes = tw.promoCes || [];
+    const outRivalCes = [
+      ...(tw.roOutRivalCes || []),
+      ...(isRegular ? (tw.repRegOutRivalCes || tw.repAllOutRivalCes || []) : (tw.repAllOutRivalCes || tw.repRegOutRivalCes || [])),
+    ];
+    const outUnaffCes = [
+      ...(tw.roOutUnaffCes || []),
+      ...(isRegular ? (tw.repRegOutUnaffCes || tw.repAllOutUnaffCes || []) : (tw.repAllOutUnaffCes || tw.repRegOutUnaffCes || [])),
+    ];
+    const outExitCes = [
+      ...(tw.roOutExitCes || []),
+      ...(isRegular ? (tw.repRegOutExitCes || tw.repAllOutExitCes || []) : (tw.repAllOutExitCes || tw.repRegOutExitCes || [])),
+    ];
     return {
+      isConsolidatedMarket,
+      eliminatedIntraTransfers,
       freshIn,
+      freshRoIn,
       freshItpExcluded: isRegular ? (tw.freshItpIn || 0) : 0,
       latRepIn,
+      reentryOrExternalRoIn,
+      reentryOrExternalRepIn,
       internalPromo: tw.internalPromo || 0,
-      latRoIn: tw.lateralRoIn || 0,
-      latSpIn: tw.lateralSpIn || 0,
+      latRoIn,
+      latSpIn: tw.lateralSpIn || tw.reentryOrExternalSpIn || 0,
+      roOutToRivals,
+      roOutUnaffiliated,
+      roOutExited,
+      roOutToNonTracked,
+      repOutToRivals,
+      repOutUnaffiliated,
+      repOutExited,
+      repOutToNonTracked,
+      outToRivalsTotal,
+      outUnaffTotal,
+      outExitedTotal,
+      outNonTrackedTotal,
       repOut,
-      roOut: tw.roOut || 0,
+      roOut,
+      totalOut,
       spOut: tw.spOut || 0,
       topInFrom: isRegular ? (tw.topRegularInFrom || tw.topInFrom || []) : (tw.topInFrom || []),
       topOutTo: isRegular ? (tw.topRegularOutTo || tw.topOutTo || []) : (tw.topOutTo || []),
+      inRoCes,
+      freshCes,
+      latRepInCes,
+      promoCes,
+      outRivalCes,
+      outUnaffCes,
+      outExitCes,
     };
   }
   const f = benchOrSummary?.turnover12m || {};
+  const repOut = isRegular ? (f.hkRepOutToRivals12m ?? f.repOutToRivals12m ?? 0) : (f.repOutToRivals12m || 0);
+  const roOut = f.roOut12m || 0;
   return {
+    isConsolidatedMarket: false,
+    eliminatedIntraTransfers: 0,
     freshIn: isRegular ? (f.freshHkRepIn12m ?? f.freshRepIn12m ?? 0) : (f.freshRepIn12m || 0),
+    freshRoIn: 0,
     freshItpExcluded: isRegular ? (f.freshItpIn12m || 0) : 0,
     latRepIn: isRegular ? (f.lateralHkRepIn12m ?? f.lateralRepIn12m ?? 0) : (f.lateralRepIn12m || 0),
+    reentryOrExternalRoIn: f.lateralRoIn12m || 0,
+    reentryOrExternalRepIn: isRegular ? (f.lateralHkRepIn12m ?? f.lateralRepIn12m ?? 0) : (f.lateralRepIn12m || 0),
     internalPromo: f.internalPromo12m || 0,
     latRoIn: f.lateralRoIn12m || 0,
     latSpIn: 0,
-    repOut: isRegular ? (f.hkRepOutToRivals12m ?? f.repOutToRivals12m ?? 0) : (f.repOutToRivals12m || 0),
-    roOut: f.roOut12m || 0,
+    roOutToRivals: roOut,
+    roOutUnaffiliated: 0,
+    roOutExited: 0,
+    roOutToNonTracked: 0,
+    repOutToRivals: repOut,
+    repOutUnaffiliated: 0,
+    repOutExited: 0,
+    repOutToNonTracked: 0,
+    outToRivalsTotal: roOut + repOut,
+    outUnaffTotal: 0,
+    outExitedTotal: 0,
+    outNonTrackedTotal: 0,
+    repOut,
+    roOut,
+    totalOut: roOut + repOut,
     spOut: 0,
     topInFrom: isRegular ? (f.topHkInFrom || f.topInFrom || []) : (f.topInFrom || []),
     topOutTo: isRegular ? (f.topHkOutTo || f.topOutTo || []) : (f.topOutTo || []),
+    inRoCes: [],
+    freshCes: [],
+    latRepInCes: [],
+    promoCes: [],
+    outRivalCes: [],
+    outUnaffCes: [],
+    outExitCes: [],
   };
 }
 
 function openPractitionersView(tab = "bench", firmKey = "") {
   const cleanTab = ["bench", "takeovers", "mobility"].includes(tab) ? tab : (tab === "practitioners" ? "mobility" : "bench");
+  const prevTab = state.pracTab;
+  const prevFirm = state.pracFirm;
   state.pracTab = cleanTab;
   if (firmKey) {
-    if (state.pracFirm !== firmKey) pracUiState.rosterFirmCe = "";
+    if (state.pracFirm !== firmKey) {
+      pracUiState.rosterFirmCe = "";
+      pracUiState.corridorFocus = null;
+    }
     state.pracFirm = firmKey;
   }
   if (cleanTab === "mobility") ensurePractitionerRepsLoaded();
   if (state.view !== "practitioners") {
     switchView("practitioners");
+  } else if (prevTab === cleanTab && cleanTab === "bench") {
+    updateBenchSpotlight(prevFirm);
+    syncUrl("replace");
   } else {
     renderPractitionersView();
     syncUrl("replace");
@@ -20847,19 +21456,32 @@ function openPractitionersView(tab = "bench", firmKey = "") {
 function openPractitionerFirmRoster(firmCe, role = "all") {
   const ce = String(firmCe || "").trim().toUpperCase();
   if (!ce) return;
+  const prevFirm = state.pracFirm;
+  const normRole = role === "solo" ? "tcro_solo" : (role || "all");
   state.pracFirm = ce;
   state.pracTab = "bench";
   pracUiState.funnelMode = "firm";
+  pracUiState.corridorFocus = null;
   pracUiState.rosterFirmCe = ce;
-  pracUiState.rosterRole = role || "all";
+  pracUiState.rosterRole = normRole;
   pracUiState.rosterQuery = "";
   pracUiState.rosterLimit = 60;
-  ensurePractitionerRepsLoaded();
+  if (["all", "regular", "itp", "homegrown"].includes(normRole)) ensurePractitionerRepsLoaded();
   if (state.view !== "practitioners") {
     switchView("practitioners");
   } else {
-    renderPractitionersView();
-    syncUrl("replace");
+    const root = document.getElementById("practitionersWorkbench") || document.getElementById("slPractitionerWorkbench");
+    if (root && root.dataset.pracShellTab === "bench" && state.practitionerAtlas) {
+      if (prevFirm !== ce) {
+        updateBenchSpotlight(prevFirm);
+      } else {
+        updateBenchRosterPanel();
+      }
+      syncUrl("replace");
+    } else {
+      renderPractitionersView();
+      syncUrl("replace");
+    }
   }
   requestAnimationFrame(() => {
     document.getElementById("pracFirmRosterPanel")?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
@@ -20913,6 +21535,8 @@ function syncSponsorWorkbenchTab() {
 const PRAC_DIST6_LABELS = ["<1年", "1–3年", "3–5年", "5–8年", "8–12年", "12年+"];
 const PRAC_DIST6_CLASSES = ["b0", "b1", "b2", "b3", "b4", "b5"];
 const PRAC_WINDOW_LABELS = { "6m": "近 6 个月", "12m": "近 12 个月", "36m": "近 3 年" };
+const PRAC_MOVE_WINDOW_DAYS = { "30d": 30, "3m": 92, "6m": 183, "12m": 366 };
+const PRAC_QUICK_ANCHOR_CES = ["AEN894", "AOK809", "AAK249", "AAD291", "ACC536", "AAB026", "BIN466", "AVM940", "BAU754"];
 
 function renderTenureStackedBar(dist6, totalCount, compact = false) {
   const arr = Array.isArray(dist6) && dist6.length === 6 ? dist6 : [0, 0, 0, 0, 0, 0];
@@ -20933,7 +21557,14 @@ function firmNatureBucket(nature) {
   return "hk_boutique";
 }
 
-function renderPractitionersView() {
+function renderSortableTh(label, sortKey, activeKey, activeDir, dataAttr, extraClass = "") {
+  const isActive = activeKey === sortKey;
+  const ariaSort = isActive ? (activeDir === "asc" ? "ascending" : "descending") : "none";
+  const ind = isActive ? (activeDir === "asc" ? "↑" : "↓") : "↕";
+  return `<th class="${extraClass ? `${extraClass} ` : ""}prac-th-sortable${isActive ? " is-sorted" : ""}" aria-sort="${ariaSort}"><button type="button" class="prac-th-sort-btn" ${dataAttr}="${escapeHtml(sortKey)}"><span>${escapeHtml(label)}</span><span class="prac-sort-ind" aria-hidden="true">${ind}</span></button></th>`;
+}
+
+function renderPractitionersView(forceShell = false) {
   const root = document.getElementById("practitionersWorkbench") || document.getElementById("slPractitionerWorkbench");
   if (!root) return;
   const tab = ["bench", "takeovers", "mobility"].includes(state.pracTab) ? state.pracTab : "bench";
@@ -20952,6 +21583,7 @@ function renderPractitionersView() {
     syncBodyScrollLock();
   }
   if (!state.practitionerAtlas) {
+    root.dataset.pracShellTab = "";
     root.innerHTML = `<div class="empty-state-row">正在载入香港证监会（SFC）第六类持牌机构、人员年资与执业变动数据…</div>`;
     ensurePractitionerAtlasLoaded();
     return;
@@ -20961,15 +21593,24 @@ function renderPractitionersView() {
   if (metaEl) {
     metaEl.textContent = `香港证监会公众纪录册截至 ${atlas.asOfDate || "—"} · ${atlas.stats?.firmCount || 146} 家第六类持牌机构 · ${(atlas.stats?.personCount || 0).toLocaleString("en-US")} 位负责人员 RO · ${(atlas.stats?.totalType6RepCount || 0).toLocaleString("en-US")} 席持牌代表`;
   }
+  const verStr = String((typeof window !== "undefined" && window.__yingsightPractitionerAtlasVersion) || 0);
+  const needNewShell = forceShell || root.dataset.pracShellTab !== tab || root.dataset.pracShellVer !== verStr;
   if (tab === "bench") {
-    renderPractitionerBenchTab(root, atlas);
+    if (needNewShell) mountPractitionerBenchShell(root, atlas, verStr);
+    else updateBenchLensAndAll();
     return;
   }
   if (tab === "takeovers") {
-    renderPractitionerTakeoversTab(root, atlas);
+    if (needNewShell) mountPractitionerTakeoversShell(root, atlas, verStr);
+    else updateTakeoversTableOnly();
     return;
   }
-  renderPractitionerDirectoryTab(root, atlas);
+  if (needNewShell) mountPractitionerDirectoryShell(root, atlas, verStr);
+  else {
+    updateDirectoryTableOnly();
+    updateTab3MovesOnly();
+    updateTab3MetabOnly();
+  }
 }
 
 function renderPractitionerWorkbench() {
@@ -20988,33 +21629,35 @@ function renderTrancheWorkforceBar(tr, totalRepCount, firmCe = "") {
   const pNon = (nonSpRep / tot) * 100;
   const pItp = (itpRep / tot) * 100;
   const itpPct = t.itpSharePct != null ? t.itpSharePct.toFixed(1) : pItp.toFixed(1);
-  const regBtn = firmCe
-    ? `<button type="button" class="prac-inline-count" data-open-firm-roster="${escapeHtml(firmCe)}" data-roster-role="regular">常规持牌代表 <b>${regTot}</b></button>`
-    : `常规持牌代表 <b>${regTot}</b>`;
+  const spBtn = firmCe
+    ? `<button type="button" class="prac-inline-count" data-open-firm-roster="${escapeHtml(firmCe)}" data-roster-role="regular"><i class="bench-dot is-hk-sp"></i>常规代表（保荐业务）<b>${spRep}</b></button>`
+    : `<span><i class="bench-dot is-hk-sp"></i>常规代表（保荐业务）<b>${spRep}</b></span>`;
+  const nonSpBtn = firmCe
+    ? `<button type="button" class="prac-inline-count" data-open-firm-roster="${escapeHtml(firmCe)}" data-roster-role="regular"><i class="bench-dot is-hk-fa"></i>常规代表（非保荐业务）<b>${nonSpRep}</b></button>`
+    : `<span><i class="bench-dot is-hk-fa"></i>常规代表（非保荐业务）<b>${nonSpRep}</b></span>`;
   const itpBtn = firmCe
-    ? `<button type="button" class="prac-inline-count" data-open-firm-roster="${escapeHtml(firmCe)}" data-roster-role="itp">短期访港 ITP <b>${itpRep}</b>（${itpPct}%）</button>`
-    : `短期访港 ITP <b>${itpRep}</b>（${itpPct}%）`;
+    ? `<button type="button" class="prac-inline-count" data-open-firm-roster="${escapeHtml(firmCe)}" data-roster-role="itp"><i class="bench-dot is-itp"></i>流动人员 ITP（45日/30日）<b>${itpRep}</b>（${itpPct}%）</button>`
+    : `<span><i class="bench-dot is-itp"></i>流动人员 ITP（45日/30日）<b>${itpRep}</b>（${itpPct}%）</span>`;
   return `<div class="bench-tranche-block" aria-label="第六类持牌代表结构拆解">
     <div class="bench-tranche-head">
       <strong>持牌代表结构（合共 ${tot} 席）</strong>
-      <span class="col-num">${regBtn}（保荐业务 ${spRep} · 非保荐业务 ${nonSpRep}） · ${itpBtn}</span>
     </div>
-    <div class="bench-tranche-bar" role="img" aria-label="常规持牌代表保荐业务 ${spRep} 席，常规代表非保荐业务 ${nonSpRep} 席，短期访港 ITP ${itpRep} 席">
+    <div class="bench-tranche-bar" role="img" aria-label="常规持牌代表保荐业务 ${spRep} 席，常规代表非保荐业务 ${nonSpRep} 席，流动人员 ITP ${itpRep} 席">
       ${spRep > 0 ? `<span class="bench-tranche-seg is-hk-sp" style="width:${pSp.toFixed(2)}%" title="常规持牌代表 · 保荐业务：${spRep} 席（${pSp.toFixed(1)}%）"></span>` : ""}
       ${nonSpRep > 0 ? `<span class="bench-tranche-seg is-hk-fa" style="width:${pNon.toFixed(2)}%" title="常规持牌代表 · 非保荐业务：${nonSpRep} 席（${pNon.toFixed(1)}%）"></span>` : ""}
-      ${itpRep > 0 ? `<span class="bench-tranche-seg is-itp" style="width:${pItp.toFixed(2)}%" title="短期访港牌照 ITP（45日/30日）：${itpRep} 席（${pItp.toFixed(1)}%）"></span>` : ""}
+      ${itpRep > 0 ? `<span class="bench-tranche-seg is-itp" style="width:${pItp.toFixed(2)}%" title="流动专业人员（ITP，45日/30日）：${itpRep} 席（${pItp.toFixed(1)}%）"></span>` : ""}
     </div>
     <div class="bench-tranche-legend">
-      <span><i class="bench-dot is-hk-sp"></i>常规代表（保荐业务）<b>${spRep}</b></span>
-      <span><i class="bench-dot is-hk-fa"></i>常规代表（非保荐业务）<b>${nonSpRep}</b></span>
-      <span><i class="bench-dot is-itp"></i>短期访港 ITP（45日/30日）<b>${itpRep}</b></span>
+      ${spBtn}
+      ${nonSpBtn}
+      ${itpBtn}
     </div>
   </div>`;
 }
 
 function sankeyRibbonPath(x0, y0, x1, y1, halfThickness) {
   const mx = (x0 + x1) / 2;
-  const h = Math.max(1.5, halfThickness);
+  const h = Math.max(2, halfThickness);
   return `M ${x0} ${(y0 - h).toFixed(1)} C ${mx} ${(y0 - h).toFixed(1)}, ${mx} ${(y1 - h).toFixed(1)}, ${x1} ${(y1 - h).toFixed(1)} L ${x1} ${(y1 + h).toFixed(1)} C ${mx} ${(y1 + h).toFixed(1)}, ${mx} ${(y0 + h).toFixed(1)}, ${x0} ${(y0 + h).toFixed(1)} Z`;
 }
 
@@ -21023,15 +21666,33 @@ function sankeyCenterCurve(x0, y0, x1, y1) {
   return `M ${x0} ${y0.toFixed(1)} C ${mx} ${y0.toFixed(1)}, ${mx} ${y1.toFixed(1)}, ${x1} ${y1.toFixed(1)}`;
 }
 
+function renderFlowCardSvg(opts) {
+  const { x, y, w, h, accent, bg = "#ffffff", kicker, valText, valClass = "", subText = "", bucketKey = "", label = "", ces = [], clickable = false, active = false } = opts;
+  const attrs = clickable
+    ? ` class="fn-bucket-card${active ? " is-active" : ""}" data-prac-flow-bucket="${escapeHtml(bucketKey)}" data-prac-flow-label="${escapeHtml(label || kicker)}" data-prac-flow-ces="${escapeHtml(ces.join(","))}" role="button" tabindex="0"`
+    : ` class="fn-card-static"`;
+  return `<g${attrs}>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${bg}" stroke="${active ? accent : "#d9d5ca"}" stroke-width="${active ? "2" : "1"}" />
+    <path d="M ${x + 5} ${y} L ${x + w - 5} ${y} Q ${x + w} ${y} ${x + w} ${y + 5} L ${x + w} ${y + 20} L ${x} ${y + 20} L ${x} ${y + 5} Q ${x} ${y} ${x + 5} ${y} Z" fill="${accent}" fill-opacity="0.11" />
+    <rect x="${x}" y="${y}" width="4" height="${h}" rx="2" fill="${accent}" />
+    <text x="${x + 12}" y="${y + 14}" class="fn-card-kicker">${escapeHtml(kicker)}</text>
+    <text x="${x + 12}" y="${y + (h >= 72 ? 44 : 39)}" class="fn-card-val ${valClass}">${escapeHtml(valText)}</text>
+    ${subText ? `<text x="${x + 12}" y="${y + (h >= 72 ? 62 : 54)}" class="fn-card-sub">${escapeHtml(subText)}</text>` : ""}
+  </g>`;
+}
+
 function renderFirmTurnoverFunnelSvg(opts) {
   const {
     title,
     roCount,
     spCount,
+    soloTcroCount = 0,
+    coadviserTcroCount = 0,
     repCount,
     rep5yPlusCount,
     roAvgYrs,
     repAvgYrs,
+    homegrownPct = null,
     tw,
     isMarket = false,
     repLens = "hk",
@@ -21041,40 +21702,139 @@ function renderFirmTurnoverFunnelSvg(opts) {
   const winLabel = PRAC_WINDOW_LABELS[winKey] || "近 12 个月";
   const f = tw || {};
   const freshIn = f.freshIn || 0;
+  const freshRoIn = f.freshRoIn || 0;
   const latRepIn = f.latRepIn || 0;
   const promoUp = f.internalPromo || 0;
   const latRoIn = f.latRoIn || 0;
   const latSpIn = f.latSpIn || 0;
-  const repOut = f.repOut || 0;
-  const roOut = f.roOut || 0;
-  const spOut = f.spOut || 0;
+  const reentryRoIn = f.reentryOrExternalRoIn ?? latRoIn;
+  const reentryRepIn = f.reentryOrExternalRepIn ?? latRepIn;
   const freshItpExcluded = f.freshItpExcluded || 0;
   const topInFrom = f.topInFrom || [];
   const topOutTo = f.topOutTo || [];
 
-  const maxFlow = Math.max(1, freshIn, latRepIn, promoUp, latRoIn, repOut, roOut);
-  const halfH = (v) => (v > 0 ? Math.max(2.2, Math.min(13, (v / maxFlow) * 12.5)) : 1.0);
-  const fOp = (v) => (v > 0 ? "0.17" : "0.05");
-  const sOp = (v) => (v > 0 ? "0.72" : "0.18");
+  const outRivals = f.outToRivalsTotal || 0;
+  const outUnaff = f.outUnaffTotal || 0;
+  const outExited = f.outExitedTotal || 0;
+  const outNonTracked = f.outNonTrackedTotal || 0;
+  const eliminatedIntra = f.eliminatedIntraTransfers || 0;
+
+  const marketFreshTotal = freshIn + freshRoIn;
+  const marketReentryTotal = reentryRoIn + reentryRepIn;
+  const totalIn = isMarket ? (marketFreshTotal + marketReentryTotal) : (freshIn + latRepIn + latRoIn);
+  const totalOut = isMarket ? (outUnaff + outExited + outNonTracked) : (outRivals + outUnaff + outExited);
+  const netDelta = totalIn - totalOut;
+  const lensTag = isRegular ? "常规持牌代表口径（不含流动人员 ITP）" : "全部持牌代表口径（含流动人员 ITP）";
+  const repPoolTitle = isRegular ? `常规持牌代表 ${repCount.toLocaleString("en-US")} 席` : `全部持牌代表 ${repCount.toLocaleString("en-US")} 席`;
+
+  const maxFlow = Math.max(1, freshIn, latRepIn, promoUp, latRoIn, outRivals, outUnaff, outExited, marketFreshTotal, marketReentryTotal, outNonTracked);
+  const halfH = (v) => (v > 0 ? Math.max(2.5, Math.min(13, (v / maxFlow) * 12.5)) : 1.5);
+  const fOp = (v) => (v > 0 ? "0.18" : "0.05");
+  const sOp = (v) => (v > 0 ? "0.75" : "0.18");
+
+  const focus = pracUiState.corridorFocus;
+  const isBucketActive = (bk) => Boolean(focus && focus.kind === "bucket" && focus.bucketKey === bk);
+  const isCorrActive = (dir, peerCe) => Boolean(focus && focus.kind === "corridor" && focus.dir === dir && focus.peerCe === peerCe);
 
   const inCorridorHtml = !isMarket && topInFrom.length
-    ? topInFrom.map((x) => `<button type="button" class="funnel-corridor-pill is-in" data-prac-firm="${escapeHtml(x.ce)}">← ${escapeHtml(x.name)} <b>${x.count}</b></button>`).join("")
+    ? topInFrom.map((x) => {
+        const ces = Array.isArray(x.ces) ? x.ces : [];
+        return `<button type="button" class="funnel-corridor-pill is-in${isCorrActive("in", x.ce) ? " is-active" : ""}" data-prac-corridor-dir="in" data-prac-corridor-peer="${escapeHtml(x.ce)}" data-prac-corridor-name="${escapeHtml(x.name)}" data-prac-corridor-ces="${escapeHtml(ces.join(","))}">自 ${escapeHtml(x.name)} <b>${x.count}</b></button>`;
+      }).join("")
     : "";
   const outCorridorHtml = !isMarket && topOutTo.length
-    ? topOutTo.map((x) => `<button type="button" class="funnel-corridor-pill is-out" data-prac-firm="${escapeHtml(x.ce)}">→ ${escapeHtml(x.name)} <b>${x.count}</b></button>`).join("")
+    ? topOutTo.map((x) => {
+        const ces = Array.isArray(x.ces) ? x.ces : [];
+        return `<button type="button" class="funnel-corridor-pill is-out${isCorrActive("out", x.ce) ? " is-active" : ""}" data-prac-corridor-dir="out" data-prac-corridor-peer="${escapeHtml(x.ce)}" data-prac-corridor-name="${escapeHtml(x.name)}" data-prac-corridor-ces="${escapeHtml(ces.join(","))}">往 ${escapeHtml(x.name)} <b>${x.count}</b></button>`;
+      }).join("")
     : "";
 
-  const totalIn = freshIn + latRepIn + latRoIn;
-  const totalOut = repOut + roOut;
-  const netDelta = totalIn - totalOut;
-  const lensTag = isRegular ? "常规持牌代表口径（不含 ITP）" : "全部持牌代表口径（含 ITP）";
-  const repPoolTitle = isRegular ? `常规持牌代表 ${repCount} 席` : `全部持牌代表 ${repCount} 席`;
+  // Build Left & Right columns + connecting ribbons based on Consolidated Market Mode vs Firm Mode
+  let leftRibbons = "";
+  let leftCards = "";
+  let rightRibbons = "";
+  let rightCards = "";
+
+  if (isMarket) {
+    leftRibbons = `
+      <path d="${sankeyRibbonPath(216, 93, 276, 185, halfH(marketFreshTotal))}" fill="#475569" fill-opacity="${fOp(marketFreshTotal)}" />
+      <path d="${sankeyCenterCurve(216, 93, 276, 185)}" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="${sOp(marketFreshTotal)}" />
+      <path d="${sankeyRibbonPath(216, 193, 276, 212, halfH(marketReentryTotal))}" fill="#1e4268" fill-opacity="${fOp(marketReentryTotal)}" />
+      <path d="${sankeyCenterCurve(216, 193, 276, 212)}" fill="none" stroke="#1e4268" stroke-width="1.6" stroke-opacity="${sOp(marketReentryTotal)}" />
+    `;
+    leftCards = `
+      ${renderFlowCardSvg({ x: 12, y: 52, w: 204, h: 82, accent: "#475569", kicker: "首次获批第六类牌照", valText: `+${marketFreshTotal.toLocaleString("en-US")} 人`, valClass: "is-fresh", subText: `首次获牌代表 ${freshIn}${freshRoIn > 0 ? ` · 新任 RO ${freshRoIn}` : ""}` })}
+      ${renderFlowCardSvg({ x: 12, y: 152, w: 204, h: 82, accent: "#1e4268", kicker: "历史重返 / 场外转入", valText: `+${marketReentryTotal.toLocaleString("en-US")} 人`, valClass: "is-lat", subText: `RO ${reentryRoIn} · 代表 ${reentryRepIn}（非146家内转）` })}
+    `;
+    if (outNonTracked > 0) {
+      rightRibbons = `
+        <path d="${sankeyRibbonPath(484, 72, 544, 66, halfH(outUnaff))}" fill="#9a3412" fill-opacity="${fOp(outUnaff)}" />
+        <path d="${sankeyCenterCurve(484, 72, 544, 66)}" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-opacity="${sOp(outUnaff)}" />
+        <path d="${sankeyRibbonPath(484, 190, 544, 142, halfH(outExited))}" fill="#64748b" fill-opacity="${fOp(outExited)}" />
+        <path d="${sankeyCenterCurve(484, 190, 544, 142)}" fill="none" stroke="#64748b" stroke-width="1.6" stroke-opacity="${sOp(outExited)}" />
+        <path d="${sankeyRibbonPath(484, 218, 544, 218, halfH(outNonTracked))}" fill="#b45309" fill-opacity="${fOp(outNonTracked)}" />
+        <path d="${sankeyCenterCurve(484, 218, 544, 218)}" fill="none" stroke="#b45309" stroke-width="1.6" stroke-opacity="${sOp(outNonTracked)}" />
+      `;
+      rightCards = `
+        ${renderFlowCardSvg({ x: 544, y: 34, w: 204, h: 64, accent: "#9a3412", kicker: "离任暂未挂牌（<180日）", valText: `-${outUnaff.toLocaleString("en-US")} 人`, valClass: "is-unaff", subText: `RO ${f.roOutUnaffiliated || 0} · 代表 ${f.repOutUnaffiliated || 0}` })}
+        ${renderFlowCardSvg({ x: 544, y: 110, w: 204, h: 64, accent: "#64748b", kicker: "退出第六类市场（≥180日 / 注销）", valText: `-${outExited.toLocaleString("en-US")} 人`, valClass: "is-exit", subText: `RO ${f.roOutExited || 0} · 代表 ${f.repOutExited || 0}` })}
+        ${renderFlowCardSvg({ x: 544, y: 186, w: 204, h: 64, accent: "#b45309", kicker: "转往非追踪机构", valText: `-${outNonTracked.toLocaleString("en-US")} 人`, valClass: "is-out", subText: `转出 146 家追踪边界以外` })}
+      `;
+    } else {
+      rightRibbons = `
+        <path d="${sankeyRibbonPath(484, 82, 544, 93, halfH(outUnaff))}" fill="#9a3412" fill-opacity="${fOp(outUnaff)}" />
+        <path d="${sankeyCenterCurve(484, 82, 544, 93)}" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-opacity="${sOp(outUnaff)}" />
+        <path d="${sankeyRibbonPath(484, 198, 544, 193, halfH(outExited))}" fill="#64748b" fill-opacity="${fOp(outExited)}" />
+        <path d="${sankeyCenterCurve(484, 198, 544, 193)}" fill="none" stroke="#64748b" stroke-width="1.6" stroke-opacity="${sOp(outExited)}" />
+      `;
+      rightCards = `
+        ${renderFlowCardSvg({ x: 544, y: 52, w: 204, h: 82, accent: "#9a3412", kicker: "离任暂未挂牌（<180日）", valText: `-${outUnaff.toLocaleString("en-US")} 人`, valClass: "is-unaff", subText: `RO ${f.roOutUnaffiliated || 0} · 代表 ${f.repOutUnaffiliated || 0} · 180日窗内` })}
+        ${renderFlowCardSvg({ x: 544, y: 152, w: 204, h: 82, accent: "#64748b", kicker: "退出第六类市场（≥180日 / 注销）", valText: `-${outExited.toLocaleString("en-US")} 人`, valClass: "is-exit", subText: `RO ${f.roOutExited || 0} · 代表 ${f.repOutExited || 0}` })}
+      `;
+    }
+  } else {
+    leftRibbons = `
+      <path d="${sankeyRibbonPath(216, 66, 276, 68, halfH(latRoIn))}" fill="#8c2d19" fill-opacity="${fOp(latRoIn)}" />
+      <path d="${sankeyCenterCurve(216, 66, 276, 68)}" fill="none" stroke="#8c2d19" stroke-width="1.6" stroke-opacity="${sOp(latRoIn)}" />
+      <path d="${sankeyRibbonPath(216, 142, 276, 188, halfH(freshIn))}" fill="#475569" fill-opacity="${fOp(freshIn)}" />
+      <path d="${sankeyCenterCurve(216, 142, 276, 188)}" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="${sOp(freshIn)}" />
+      <path d="${sankeyRibbonPath(216, 218, 276, 218, halfH(latRepIn))}" fill="#1e4268" fill-opacity="${fOp(latRepIn)}" />
+      <path d="${sankeyCenterCurve(216, 218, 276, 218)}" fill="none" stroke="#1e4268" stroke-width="1.6" stroke-opacity="${sOp(latRepIn)}" />
+    `;
+    leftCards = `
+      ${renderFlowCardSvg({ x: 12, y: 34, w: 204, h: 64, accent: "#8c2d19", kicker: "外部加入 RO / SP", valText: `+${latRoIn} 人`, valClass: "is-ro", subText: latSpIn > 0 ? `其中含保荐人主要人员 SP ${latSpIn} 人` : "外部转入或新任负责人员", bucketKey: "inRo", label: "外部加入 RO / SP", ces: f.inRoCes || [], clickable: latRoIn > 0, active: isBucketActive("inRo") })}
+      ${renderFlowCardSvg({ x: 12, y: 110, w: 204, h: 64, accent: "#475569", kicker: "首次获牌代表", valText: `+${freshIn} 人`, valClass: "is-fresh", subText: freshItpExcluded > 0 ? `不含流动人员 ITP 首次获牌 ${freshItpExcluded} 人` : "首次获批第六类持牌代表", bucketKey: "fresh", label: "首次获牌代表", ces: f.freshCes || [], clickable: freshIn > 0, active: isBucketActive("fresh") })}
+      ${renderFlowCardSvg({ x: 12, y: 186, w: 204, h: 64, accent: "#1e4268", kicker: "同业转入代表", valText: `+${latRepIn} 人`, valClass: "is-lat", subText: "自其他持牌机构转隶加入", bucketKey: "latRepIn", label: "同业转入代表", ces: f.latRepInCes || [], clickable: latRepIn > 0, active: isBucketActive("latRepIn") })}
+    `;
+    rightRibbons = `
+      <path d="${sankeyRibbonPath(484, 72, 544, 66, halfH(outRivals))}" fill="#b45309" fill-opacity="${fOp(outRivals)}" />
+      <path d="${sankeyCenterCurve(484, 72, 544, 66)}" fill="none" stroke="#b45309" stroke-width="1.6" stroke-opacity="${sOp(outRivals)}" />
+      <path d="${sankeyRibbonPath(484, 190, 544, 142, halfH(outUnaff))}" fill="#9a3412" fill-opacity="${fOp(outUnaff)}" />
+      <path d="${sankeyCenterCurve(484, 190, 544, 142)}" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-opacity="${sOp(outUnaff)}" />
+      <path d="${sankeyRibbonPath(484, 218, 544, 218, halfH(outExited))}" fill="#64748b" fill-opacity="${fOp(outExited)}" />
+      <path d="${sankeyCenterCurve(484, 218, 544, 218)}" fill="none" stroke="#64748b" stroke-width="1.6" stroke-opacity="${sOp(outExited)}" />
+    `;
+    rightCards = `
+      ${renderFlowCardSvg({ x: 544, y: 34, w: 204, h: 64, accent: "#b45309", kicker: "转往同业机构", valText: `-${outRivals} 人`, valClass: "is-out", subText: `RO ${f.roOutToRivals || 0} · 代表 ${f.repOutToRivals || 0}`, bucketKey: "outRival", label: "转往同业机构", ces: f.outRivalCes || [], clickable: outRivals > 0, active: isBucketActive("outRival") })}
+      ${renderFlowCardSvg({ x: 544, y: 110, w: 204, h: 64, accent: "#9a3412", kicker: "离任暂未挂牌（<180日）", valText: `-${outUnaff} 人`, valClass: "is-unaff", subText: `RO ${f.roOutUnaffiliated || 0} · 代表 ${f.repOutUnaffiliated || 0} · 转隶窗内`, bucketKey: "outUnaff", label: "离任暂未挂牌（<180日）", ces: f.outUnaffCes || [], clickable: outUnaff > 0, active: isBucketActive("outUnaff") })}
+      ${renderFlowCardSvg({ x: 544, y: 186, w: 204, h: 64, accent: "#64748b", kicker: "退出第六类市场（≥180日）", valText: `-${outExited} 人`, valClass: "is-exit", subText: `RO ${f.roOutExited || 0} · 代表 ${f.repOutExited || 0} · 逾期或注销`, bucketKey: "outExit", label: "退出第六类市场（≥180日）", ces: f.outExitCes || [], clickable: outExited > 0, active: isBucketActive("outExit") })}
+    `;
+  }
+
+  const summaryLine = isMarket
+    ? `市场边界流入 <b>+${totalIn.toLocaleString("en-US")}</b>（首次获批 ${marketFreshTotal.toLocaleString("en-US")} · 历史重返及场外转入 ${marketReentryTotal.toLocaleString("en-US")}） · 内部晋升 RO <b>+${promoUp.toLocaleString("en-US")}</b> · 市场离场及暂未挂牌 <b>-${totalOut.toLocaleString("en-US")}</b>（暂未挂牌 ${outUnaff} · 退出市场 ${outExited}${outNonTracked > 0 ? ` · 非追踪机构 ${outNonTracked}` : ""}） · 边界净变动 <b>${netDelta >= 0 ? `+${netDelta.toLocaleString("en-US")}` : netDelta.toLocaleString("en-US")}</b>${eliminatedIntra > 0 ? ` · 场内 146 家机构间流转 <b>${eliminatedIntra.toLocaleString("en-US")}</b> 人次已合并抵销` : ""}`
+    : `期间流入 <b>+${totalIn}</b>（外部 RO/SP ${latRoIn}${latSpIn > 0 ? `，含 SP ${latSpIn}` : ""} · 首次获牌 ${freshIn} · 同业转入 ${latRepIn}） · 内部晋升 RO <b>+${promoUp}</b> · 期间流出 <b>-${totalOut}</b>（转往同业 ${outRivals} · 暂未挂牌 ${outUnaff} · 退出市场 ${outExited}） · 净变动 <b>${netDelta >= 0 ? `+${netDelta}` : netDelta}</b>`;
+
+  const promoClickable = !isMarket && promoUp > 0;
+  const promoAttrs = promoClickable
+    ? ` class="fn-bucket-card${isBucketActive("promo") ? " is-active" : ""}" data-prac-flow-bucket="promo" data-prac-flow-label="内部晋升 RO" data-prac-flow-ces="${escapeHtml((f.promoCes || []).join(","))}" role="button" tabindex="0"`
+    : "";
 
   return `<div class="bench-funnel-panel">
     <div class="bench-funnel-head">
       <div>
-        <h4>${winLabel}第六类牌照人员流入、内部晋升与流出（${escapeHtml(title)} · ${lensTag}）</h4>
-        <small class="muted">期间流入 <b>+${totalIn}</b>（首次获牌 ${freshIn} · 同业转入及外部新任 ${latRepIn + latRoIn}${latSpIn > 0 ? `，含 SP ${latSpIn}` : ""}${freshItpExcluded > 0 ? ` · 不含 ITP 首次获牌 ${freshItpExcluded}` : ""}） · 内部晋升 Rep→RO <b>↑${promoUp}</b> · 同业转出 / 离任 <b>-${totalOut}</b> · 净变动 <b>${netDelta >= 0 ? `+${netDelta}` : netDelta}</b></small>
+        <h4>${winLabel}第六类牌照人员流入、内部晋升与离任去向（${escapeHtml(title)} · ${lensTag}）</h4>
+        <small class="muted">${summaryLine}</small>
       </div>
       <div class="bench-funnel-controls">
         <div class="tc-filter-pills" role="group" aria-label="统计时间窗口">
@@ -21084,83 +21844,250 @@ function renderFirmTurnoverFunnelSvg(opts) {
         </div>
         <div class="tc-filter-pills" role="group" aria-label="变动视图范围">
           <button type="button" class="tc-filter-pill${!isMarket ? " is-active" : ""}" data-prac-funnel-mode="firm">当前机构</button>
-          <button type="button" class="tc-filter-pill${isMarket ? " is-active" : ""}" data-prac-funnel-mode="market">全市场汇总</button>
+          <button type="button" class="tc-filter-pill${isMarket ? " is-active" : ""}" data-prac-funnel-mode="market">全市场合并口径</button>
         </div>
       </div>
     </div>
-    <svg class="bench-funnel-svg" viewBox="0 0 680 246" role="img" aria-label="${escapeHtml(title)}${winLabel}第六类持牌人员流入、内部晋升与转出流向图">
-      <!-- Column Kickers & Hairline Rules -->
-      <text x="12" y="16" class="fn-kicker">期间流入 · INFLOWS</text>
-      <text x="340" y="16" text-anchor="middle" class="fn-kicker">持牌池与内部晋升 · POOLS &amp; PROMOTION</text>
-      <text x="668" y="16" text-anchor="end" class="fn-kicker">同业转出与离任 · OUTFLOWS</text>
-      <line x1="12" y1="24" x2="668" y2="24" stroke="#e7e4db" stroke-width="1" />
+    <svg class="bench-funnel-svg" viewBox="0 0 760 286" role="img" aria-label="${escapeHtml(title)}${winLabel}第六类持牌人员流入、内部晋升与离任去向流向图">
+      <text x="14" y="16" class="fn-kicker">${isMarket ? "市场新增进入 · MARKET ENTRIES" : "期间流入（点击卡片定位人员）· INFLOWS"}</text>
+      <text x="380" y="16" text-anchor="middle" class="fn-kicker">${isMarket ? "全市场在任池与晋升 · CONSOLIDATED POOL" : "在任持牌池与内部晋升 · POOLS & PROMOTION"}</text>
+      <text x="746" y="16" text-anchor="end" class="fn-kicker">${isMarket ? "市场离场与暂未挂牌 · MARKET EXITS" : "期间转出与离任去向 · MECE OUTFLOWS"}</text>
+      <line x1="12" y1="24" x2="748" y2="24" stroke="#e2ded3" stroke-width="1" />
 
-      <!-- Sankey Filled Cubic Bezier Ribbons: Left -> Center -->
-      <path d="${sankeyRibbonPath(162, 62, 246, 62, halfH(latRoIn))}" fill="#8c2d19" fill-opacity="${fOp(latRoIn)}" />
-      <path d="${sankeyCenterCurve(162, 62, 246, 62)}" fill="none" stroke="#8c2d19" stroke-width="1.5" stroke-opacity="${sOp(latRoIn)}" />
+      ${leftRibbons}
+      ${rightRibbons}
 
-      <path d="${sankeyRibbonPath(162, 152, 246, 162, halfH(freshIn))}" fill="#64748b" fill-opacity="${fOp(freshIn)}" />
-      <path d="${sankeyCenterCurve(162, 152, 246, 162)}" fill="none" stroke="#64748b" stroke-width="1.5" stroke-opacity="${sOp(freshIn)}" />
+      <!-- Vertical Promotion Bridge -->
+      <path d="M ${(380 - Math.min(12, halfH(promoUp))).toFixed(1)} 160 L ${(380 - Math.min(12, halfH(promoUp))).toFixed(1)} 110 L ${(380 + Math.min(12, halfH(promoUp))).toFixed(1)} 110 L ${(380 + Math.min(12, halfH(promoUp))).toFixed(1)} 160 Z" fill="#1b7f5a" fill-opacity="${fOp(promoUp)}" />
+      <line x1="380" y1="158" x2="380" y2="112" stroke="#1b7f5a" stroke-width="1.8" stroke-opacity="${sOp(promoUp)}" />
+      <polygon points="380,104 374,113 386,113" fill="#1b7f5a" fill-opacity="${sOp(promoUp)}" />
+      <g${promoAttrs}>
+        <rect x="304" y="121" width="152" height="24" rx="12" fill="#eef8f3" stroke="${isBucketActive("promo") ? "#1b7f5a" : "#9bd4ba"}" stroke-width="${isBucketActive("promo") ? "2" : "1"}" />
+        <text x="380" y="137" text-anchor="middle" class="fn-promo-lbl">内部晋升 RO +${promoUp.toLocaleString("en-US")}</text>
+      </g>
 
-      <path d="${sankeyRibbonPath(162, 200, 246, 188, halfH(latRepIn))}" fill="#1e4268" fill-opacity="${fOp(latRepIn)}" />
-      <path d="${sankeyCenterCurve(162, 200, 246, 188)}" fill="none" stroke="#1e4268" stroke-width="1.5" stroke-opacity="${sOp(latRepIn)}" />
+      ${leftCards}
 
-      <!-- Sankey Filled Cubic Bezier Ribbons: Center -> Right -->
-      <path d="${sankeyRibbonPath(434, 62, 518, 62, halfH(roOut))}" fill="#b45309" fill-opacity="${fOp(roOut)}" />
-      <path d="${sankeyCenterCurve(434, 62, 518, 62)}" fill="none" stroke="#b45309" stroke-width="1.5" stroke-opacity="${sOp(roOut)}" />
-
-      <path d="${sankeyRibbonPath(434, 175, 518, 175, halfH(repOut))}" fill="#b45309" fill-opacity="${fOp(repOut)}" />
-      <path d="${sankeyCenterCurve(434, 175, 518, 175)}" fill="none" stroke="#b45309" stroke-width="1.5" stroke-opacity="${sOp(repOut)}" />
-
-      <!-- Internal Promotion Bridge: Rep -> RO -->
-      <path d="M ${(340 - Math.min(11, halfH(promoUp))).toFixed(1)} 144 L ${(340 - Math.min(11, halfH(promoUp))).toFixed(1)} 95 L ${(340 + Math.min(11, halfH(promoUp))).toFixed(1)} 95 L ${(340 + Math.min(11, halfH(promoUp))).toFixed(1)} 144 Z" fill="#1b7f5a" fill-opacity="${fOp(promoUp)}" />
-      <line x1="340" y1="143" x2="340" y2="96" stroke="#1b7f5a" stroke-width="1.6" stroke-opacity="${sOp(promoUp)}" />
-      <polygon points="340,90 335,98 345,98" fill="#1b7f5a" fill-opacity="${sOp(promoUp)}" />
-      <rect x="268" y="109" width="144" height="22" rx="11" fill="#f3f8f5" stroke="#b7decb" stroke-width="1" />
-      <text x="340" y="124" text-anchor="middle" class="fn-promo-lbl">内部晋升 Rep → RO ↑${promoUp}</text>
-
-      <!-- Left Anchor Bars & Editorial Labels -->
-      <rect x="156" y="42" width="6" height="40" rx="2" fill="#8c2d19" />
-      <text x="148" y="53" text-anchor="end" class="fn-sub">外部加入 RO / SP</text>
-      <text x="148" y="70" text-anchor="end" class="fn-val is-ro">+${latRoIn} 人</text>
-      ${latSpIn > 0 ? `<text x="148" y="83" text-anchor="end" class="fn-sp-note">含 SP ${latSpIn} 人</text>` : ""}
-
-      <rect x="156" y="135" width="6" height="34" rx="2" fill="#64748b" />
-      <text x="148" y="148" text-anchor="end" class="fn-sub">首次获牌代表</text>
-      <text x="148" y="165" text-anchor="end" class="fn-val is-fresh">+${freshIn} 人</text>
-
-      <rect x="156" y="183" width="6" height="34" rx="2" fill="#1e4268" />
-      <text x="148" y="196" text-anchor="end" class="fn-sub">同业转入代表</text>
-      <text x="148" y="213" text-anchor="end" class="fn-val is-lat">+${latRepIn} 人</text>
-
-      <!-- Center Upper Node: RO / SP Pool (Minimal Hairline Card + Vertical Bar) -->
-      <rect x="246" y="38" width="188" height="48" rx="3" fill="#102a43" />
-      <text x="340" y="58" text-anchor="middle" class="fn-core-title">RO ${roCount} · SP ${spCount}</text>
-      <text x="340" y="75" text-anchor="middle" class="fn-core-sub">负责人员层 · 平均持牌 ${roAvgYrs != null ? `${roAvgYrs.toFixed(1)} 年` : "—"}</text>
+      <!-- Center Upper Node: RO / SP Pool -->
+      <rect x="276" y="34" width="208" height="70" rx="5" fill="#102a43" />
+      <text x="380" y="56" text-anchor="middle" class="fn-core-title">RO ${roCount.toLocaleString("en-US")} · SP ${spCount.toLocaleString("en-US")}</text>
+      <text x="380" y="74" text-anchor="middle" class="fn-core-sub">负责人员层 · 平均持牌 ${roAvgYrs != null ? `${roAvgYrs.toFixed(1)} 年` : "—"}</text>
+      <text x="380" y="92" text-anchor="middle" class="fn-core-sub">TCRO-Solo ${soloTcroCount} · TCRO-Joint ${coadviserTcroCount}</text>
 
       <!-- Center Lower Node: Rep Pool -->
-      <rect x="246" y="144" width="188" height="62" rx="3" fill="#faf9f5" stroke="#cbd5e1" stroke-width="1" />
-      <rect x="246" y="144" width="4" height="62" rx="2" fill="#1e4268" />
-      <rect x="430" y="144" width="4" height="62" rx="2" fill="#1e4268" />
-      <text x="340" y="166" text-anchor="middle" class="fn-rep-title">${repPoolTitle}</text>
-      <text x="340" y="183" text-anchor="middle" class="fn-rep-sub">平均持牌 ${repAvgYrs != null ? `${repAvgYrs.toFixed(1)} 年` : "—"}</text>
-      <text x="340" y="198" text-anchor="middle" class="fn-pool-tag">满 5 年常规代表 ${rep5yPlusCount} 人</text>
+      <rect x="276" y="160" width="208" height="90" rx="5" fill="#faf9f5" stroke="#cbd5e1" stroke-width="1" />
+      <rect x="276" y="160" width="208" height="4" rx="2" fill="#1e4268" />
+      <text x="380" y="185" text-anchor="middle" class="fn-rep-title">${repPoolTitle}</text>
+      <text x="380" y="203" text-anchor="middle" class="fn-rep-sub">平均持牌 ${repAvgYrs != null ? `${repAvgYrs.toFixed(1)} 年` : "—"} · 满 5 年 ${rep5yPlusCount.toLocaleString("en-US")} 人</text>
+      <rect x="304" y="216" width="152" height="22" rx="11" fill="#edf2f7" stroke="#cbd5e1" stroke-width="0.8" />
+      <text x="380" y="231" text-anchor="middle" class="fn-pool-tag">本系原生培养 ${homegrownPct != null ? `${homegrownPct.toFixed(1)}%` : "—"}</text>
 
-      <!-- Right Anchor Bars & Editorial Labels -->
-      <rect x="518" y="42" width="6" height="40" rx="2" fill="#b45309" />
-      <text x="532" y="53" class="fn-sub">RO 离任或转出</text>
-      <text x="532" y="70" class="fn-val is-out">-${roOut} 人</text>
+      ${rightCards}
 
-      <rect x="518" y="158" width="6" height="34" rx="2" fill="#b45309" />
-      <text x="532" y="171" class="fn-sub">代表转出至同业</text>
-      <text x="532" y="188" class="fn-val is-out">-${repOut} 人</text>
-
-      <text x="668" y="236" text-anchor="end" class="fn-note">注：转出记录基于香港证监会第六类公开登记册之机构间可观测变动；不含已不再持有第六类牌照之离任人员</text>
+      ${isMarket && eliminatedIntra > 0
+        ? `<rect x="218" y="258" width="324" height="22" rx="11" fill="#f5f3ec" stroke="#d9d5ca" stroke-width="1" /><text x="380" y="273" text-anchor="middle" class="fn-elim-note">场内 146 家机构间流转 ${eliminatedIntra.toLocaleString("en-US")} 人次已合并抵销</text>`
+        : `<text x="746" y="275" text-anchor="end" class="fn-note">注：流出按 MECE 三分法区分转往同业、180日窗内暂未挂牌及满180日退出市场；点击卡片或下方机构胶囊可就地定位对应人员</text>`}
     </svg>
     ${(inCorridorHtml || outCorridorHtml) ? `<div class="bench-corridor-bar">
-      ${inCorridorHtml ? `<div class="bench-corridor-group"><span class="muted">主要来源机构（点击切换）：</span>${inCorridorHtml}</div>` : ""}
-      ${outCorridorHtml ? `<div class="bench-corridor-group"><span class="muted">主要去向机构（点击切换）：</span>${outCorridorHtml}</div>` : ""}
+      ${inCorridorHtml ? `<div class="bench-corridor-group"><span class="muted">主要来源机构（点击定位人员）：</span>${inCorridorHtml}</div>` : ""}
+      ${outCorridorHtml ? `<div class="bench-corridor-group"><span class="muted">主要去向机构（点击定位人员）：</span>${outCorridorHtml}</div>` : ""}
     </div>` : ""}
+  </div>`;
+}
+
+function buildMovementRowHtml(item, activeFirmCe = "") {
+  const m = item.m || item;
+  const fromName = item.fromName || m.fromFirmName || resolveRepFirmDisplayName(m.fromFirmCe);
+  const toName = item.toName || m.toFirmName || resolveRepFirmDisplayName(m.toFirmCe);
+  const nm = practitionerDisplayNames(m.nameZh, m.nameEn);
+  const roleNorm = item.roleNorm || m.role || (m.isSp ? "sp" : "ro");
+  const kind = m.kind || "transfer";
+  let kindLbl = "跨行转隶";
+  let kindCls = "is-transfer";
+  if (kind === "promotion") { kindLbl = "内部晋升 RO"; kindCls = "is-promotion"; }
+  else if (kind === "unaffiliated") { kindLbl = "暂未挂牌"; kindCls = "is-unaff"; }
+  else if (kind === "exited") { kindLbl = "退出市场"; kindCls = "is-exit"; }
+
+  const roleTag = roleNorm === "sp"
+    ? `<span class="prac-role-tag is-sp">SP</span>`
+    : roleNorm === "ro"
+      ? `<span class="prac-role-tag is-ro">RO</span>`
+      : roleNorm === "itp"
+        ? `<span class="prac-role-tag is-itp">流动人员 ITP</span>`
+        : `<span class="prac-role-tag is-rep">常规代表</span>`;
+
+  let routeTxt = "";
+  if (kind === "promotion") {
+    routeTxt = `机构内晋升：<strong>${escapeHtml(toName || fromName || "—")}</strong>`;
+  } else if (kind === "unaffiliated") {
+    routeTxt = `原隶属 <strong>${escapeHtml(fromName || "—")}</strong> · 去向：<strong>暂未挂牌</strong>（180日转隶窗内${m.gapDays != null ? `，已过 ${m.gapDays} 日` : ""}）`;
+  } else if (kind === "exited") {
+    routeTxt = `原隶属 <strong>${escapeHtml(fromName || "—")}</strong> · 去向：<strong>退出第六类市场</strong>${m.gapDays != null ? `（已离任 ${m.gapDays} 日）` : ""}`;
+  } else if (activeFirmCe && m.fromFirmCe === activeFirmCe) {
+    routeTxt = `离任去向：转往 <strong>${escapeHtml(toName || "—")}</strong>${m.gapDays != null ? `（间隔 ${m.gapDays} 日）` : ""}`;
+  } else if (activeFirmCe && m.toFirmCe === activeFirmCe) {
+    routeTxt = `来源机构：自 <strong>${escapeHtml(fromName || "—")}</strong> 转入${m.gapDays != null ? `（间隔 ${m.gapDays} 日）` : ""}`;
+  } else {
+    routeTxt = `由 ${escapeHtml(fromName || "—")} 转入 <strong>${escapeHtml(toName || "—")}</strong>${m.gapDays != null ? `（间隔 ${m.gapDays} 日）` : ""}`;
+  }
+
+  return `<div class="prac-move-row">
+    <div class="prac-move-person">
+      <span class="prac-move-badge ${kindCls}">${kindLbl}</span>
+      <button type="button" class="prac-person-link" data-open-person="${escapeHtml(m.ce)}"><strong>${escapeHtml(nm.primary)}</strong>${nm.secondary ? `<span class="prac-en-sub">${escapeHtml(nm.secondary)}</span>` : ""} <span class="mono-code">${escapeHtml(m.ce)}</span></button>
+      ${roleTag}
+      ${resolveTcStatus(m) === "solo" ? '<span class="tc-tier-pill is-solo">TCRO-Solo</span>' : (resolveTcStatus(m) === "coadviser" ? '<span class="tc-tier-pill is-coadv">TCRO-Joint</span>' : "")}
+    </div>
+    <div class="prac-move-route">${routeTxt} <small class="col-num muted">${escapeHtml(m.date || "—")}</small></div>
+  </div>`;
+}
+
+function buildFallbackPersonRowForCe(ce, focus, activeFirm, idx, repsIdx) {
+  const p = idx?.personByCe?.get(ce);
+  const r = repsIdx?.repByCe?.get(ce);
+  if (!p && !r) {
+    return `<div class="prac-move-row">
+      <div class="prac-move-person">
+        <span class="prac-move-badge is-transfer">${escapeHtml(focus.label || "变动记录")}</span>
+        <button type="button" class="prac-person-link" data-open-person="${escapeHtml(ce)}"><span class="mono-code">${escapeHtml(ce)}</span></button>
+      </div>
+      <div class="prac-move-route muted">${!state.practitionerReps && !pracRepsLoadFailed ? "正在载入完整代表档案…" : "点击编号查看 SFC 公开执业档案"}</div>
+    </div>`;
+  }
+  const obj = p || r;
+  const nm = practitionerDisplayNames(obj.nameZh, obj.nameEn);
+  const st = p ? "active" : resolveRepStatus(r);
+  const roleTag = p
+    ? (p.isSp ? '<span class="prac-role-tag is-sp">SP</span> <span class="prac-role-tag is-ro">RO</span>' : '<span class="prac-role-tag is-ro">RO</span>')
+    : (isItpTranche(r.tranche) ? `<span class="prac-role-tag is-itp">${escapeHtml(repTrancheShortLabel(r.tranche))}</span>` : `<span class="prac-role-tag is-rep">${escapeHtml(repTrancheShortLabel(r.tranche))}</span>`);
+  let destText = "";
+  if (focus.kind === "corridor") {
+    destText = focus.dir === "in"
+      ? `来源机构：自 <strong>${escapeHtml(focus.peerName || focus.peerCe)}</strong> 转入 ${escapeHtml(activeFirm?.displayName || "")}`
+      : `离任去向：转往 <strong>${escapeHtml(focus.peerName || focus.peerCe)}</strong>`;
+  } else if (st === "unaffiliated") {
+    destText = `离任去向：<strong>暂未挂牌</strong>（离任 ${escapeHtml(r.endDate || "—")}）`;
+  } else if (st === "exited") {
+    destText = `离任去向：<strong>退出第六类市场</strong>（离任 ${escapeHtml(r.endDate || "—")}）`;
+  } else {
+    const curFirm = p ? resolvePersonPrimaryFirmName(p, idx) : resolveRepFirmDisplayName(r.firms?.[0] || r.lastFirmCe);
+    destText = `当前隶属：<strong>${escapeHtml(curFirm)}</strong>（${escapeHtml(focus.label || "")}）`;
+  }
+  return `<div class="prac-move-row">
+    <div class="prac-move-person">
+      <span class="prac-move-badge ${focus.bucketKey === "outUnaff" || st === "unaffiliated" ? "is-unaff" : focus.bucketKey === "outExit" || st === "exited" ? "is-exit" : focus.bucketKey === "promo" ? "is-promotion" : "is-transfer"}">${escapeHtml(focus.label || "定位人员")}</span>
+      <button type="button" class="prac-person-link" data-open-person="${escapeHtml(ce)}"><strong>${escapeHtml(nm.primary)}</strong>${nm.secondary ? `<span class="prac-en-sub">${escapeHtml(nm.secondary)}</span>` : ""} <span class="mono-code">${escapeHtml(ce)}</span></button>
+      ${roleTag}
+    </div>
+    <div class="prac-move-route">${destText}</div>
+  </div>`;
+}
+
+function renderSpotlightMovementPanel(activeFirm, atlas, idx) {
+  const focus = pracUiState.corridorFocus;
+  const scope = pracUiState.spotMoveScope || "firm";
+  const win = pracUiState.spotMoveWindow || "12m";
+  const ev = pracUiState.spotMoveEvent || "all";
+  const role = pracUiState.spotMoveRole || "all";
+  const limit = pracUiState.spotMoveLimit || 24;
+  const asOfMs = Date.parse(`${atlas.asOfDate || "2026-12-04"}T00:00:00Z`) || Date.now();
+  const cutoffMs = asOfMs - (PRAC_MOVE_WINDOW_DAYS[win] || 366) * 864e5;
+  const activeCe = activeFirm?.ce || "";
+
+  let rowsHtml = "";
+  let totalMatched = 0;
+
+  if (focus) {
+    const repsIdx = getPractitionerRepsIndex();
+    const ceSet = new Set(focus.ces || []);
+    const matchedMoves = [];
+    const seenInMoves = new Set();
+    const pool = activeCe ? (idx.mobilityByFirmCe.get(activeCe) || []) : (idx.mobilityIndexed || []);
+    for (const item of pool) {
+      const m = item.m;
+      if (focus.kind === "corridor") {
+        const hitDir = focus.dir === "in"
+          ? (m.toFirmCe === activeCe && m.fromFirmCe === focus.peerCe)
+          : (m.fromFirmCe === activeCe && m.toFirmCe === focus.peerCe);
+        if (!hitDir) continue;
+        if (ceSet.size > 0 && !ceSet.has(m.ce)) continue;
+        matchedMoves.push(item);
+        seenInMoves.add(m.ce);
+      } else if (ceSet.size > 0) {
+        if (!ceSet.has(m.ce)) continue;
+        matchedMoves.push(item);
+        seenInMoves.add(m.ce);
+      }
+    }
+    const extraCes = [...ceSet].filter((c) => !seenInMoves.has(c));
+    const distinctPeople = new Set(matchedMoves.map((it) => it.m.ce));
+    for (const c of extraCes) distinctPeople.add(c);
+    totalMatched = distinctPeople.size;
+    const shownMoves = matchedMoves.slice(0, limit);
+    const remainSlots = Math.max(0, limit - shownMoves.length);
+    const shownExtras = extraCes.slice(0, remainSlots);
+    rowsHtml = shownMoves.map((it) => buildMovementRowHtml(it, activeCe)).join("")
+      + shownExtras.map((c) => buildFallbackPersonRowForCe(c, focus, activeFirm, idx, repsIdx)).join("");
+  } else {
+    const pool = (scope === "firm" && activeCe) ? (idx.mobilityByFirmCe.get(activeCe) || []) : (idx.mobilityIndexed || []);
+    const list = [];
+    for (const item of pool) {
+      const m = item.m;
+      if (item.dateMs && item.dateMs < cutoffMs) continue;
+      if (ev === "in") {
+        if (scope === "firm" && activeCe) {
+          if (!(m.kind === "transfer" && m.toFirmCe === activeCe)) continue;
+        } else if (m.kind !== "transfer") continue;
+      } else if (ev === "out") {
+        if (scope === "firm" && activeCe) {
+          const isOut = (m.kind === "transfer" && m.fromFirmCe === activeCe) || m.kind === "unaffiliated" || m.kind === "exited";
+          if (!isOut) continue;
+        } else if (m.kind !== "unaffiliated" && m.kind !== "exited") continue;
+      } else if (ev === "promotion") {
+        if (m.kind !== "promotion") continue;
+      }
+      if (role !== "all" && item.roleNorm !== role) continue;
+      list.push(item);
+    }
+    totalMatched = list.length;
+    rowsHtml = list.slice(0, limit).map((it) => buildMovementRowHtml(it, scope === "firm" ? activeCe : "")).join("");
+  }
+
+  return `<div class="bench-spot-moves">
+    <div class="bench-spot-moves-head">
+      <div>
+        <h4>近期人员变动与离任去向${focus ? ` · <span class="prac-focus-tag">已定位：${escapeHtml(focus.label)}（${totalMatched} 人）</span>` : ""}</h4>
+        <small class="muted">${focus ? "仅展示所选流动路径或分桶对应人员，点击姓名查看完整第六类执业档案" : "追踪 SP、RO、常规持牌代表及流动人员 ITP 之转入、内部晋升 RO、离任去向与暂未挂牌记录"}</small>
+      </div>
+      ${focus ? `<button type="button" class="action-link-btn is-subtle" data-prac-clear-corridor>清除定位 ×</button>` : ""}
+    </div>
+    <div class="bench-spot-moves-filters">
+      <div class="tc-filter-pills" role="group" aria-label="变动范围">
+        <button type="button" class="tc-filter-pill${!focus && scope === "firm" ? " is-active" : ""}" data-prac-spot-scope="firm">当前机构变动</button>
+        <button type="button" class="tc-filter-pill${!focus && scope === "market" ? " is-active" : ""}" data-prac-spot-scope="market">全市场最新变动</button>
+      </div>
+      <div class="tc-filter-pills" role="group" aria-label="时间窗">
+        <button type="button" class="tc-filter-pill${!focus && win === "30d" ? " is-active" : ""}" data-prac-spot-window="30d">近 30 日</button>
+        <button type="button" class="tc-filter-pill${!focus && win === "3m" ? " is-active" : ""}" data-prac-spot-window="3m">近 3 个月</button>
+        <button type="button" class="tc-filter-pill${!focus && win === "6m" ? " is-active" : ""}" data-prac-spot-window="6m">近 6 个月</button>
+        <button type="button" class="tc-filter-pill${!focus && win === "12m" ? " is-active" : ""}" data-prac-spot-window="12m">近 12 个月</button>
+      </div>
+      <div class="tc-filter-pills" role="group" aria-label="事件类型">
+        <button type="button" class="tc-filter-pill${!focus && ev === "all" ? " is-active" : ""}" data-prac-spot-event="all">全部事件</button>
+        <button type="button" class="tc-filter-pill${!focus && ev === "in" ? " is-active" : ""}" data-prac-spot-event="in">新加入</button>
+        <button type="button" class="tc-filter-pill${!focus && ev === "out" ? " is-active" : ""}" data-prac-spot-event="out">离任及去向</button>
+        <button type="button" class="tc-filter-pill${!focus && ev === "promotion" ? " is-active" : ""}" data-prac-spot-event="promotion">内部晋升 RO</button>
+      </div>
+      <div class="tc-filter-pills" role="group" aria-label="人员角色">
+        <button type="button" class="tc-filter-pill${!focus && role === "all" ? " is-active" : ""}" data-prac-spot-role="all">全部角色</button>
+        <button type="button" class="tc-filter-pill${!focus && role === "sp" ? " is-active" : ""}" data-prac-spot-role="sp">SP</button>
+        <button type="button" class="tc-filter-pill${!focus && role === "ro" ? " is-active" : ""}" data-prac-spot-role="ro">RO</button>
+        <button type="button" class="tc-filter-pill${!focus && role === "regular" ? " is-active" : ""}" data-prac-spot-role="regular">常规代表</button>
+        <button type="button" class="tc-filter-pill${!focus && role === "itp" ? " is-active" : ""}" data-prac-spot-role="itp">流动人员 ITP</button>
+      </div>
+    </div>
+    <div class="prac-move-list bench-spot-moves-list">${rowsHtml || `<p class="muted prac-move-empty">当前筛选条件下暂无变动记录</p>`}</div>
+    ${totalMatched > limit ? `<div class="prac-roster-more"><button type="button" class="action-link-btn is-subtle" data-prac-spot-more>展开更多变动记录（已显示 ${Math.min(limit, totalMatched)} / ${totalMatched} 条）</button></div>` : ""}
   </div>`;
 }
 
@@ -21171,7 +22098,7 @@ function renderMarketMetabolismChart(firms) {
     .map((f) => {
       const tw = resolveTurnoverWindow(f.bench, winKey, isRegular);
       const inTot = tw.freshIn + tw.latRepIn + tw.latRoIn;
-      const outTot = tw.repOut + tw.roOut;
+      const outTot = tw.totalOut;
       return { f, tw, inTot, outTot, vol: inTot + outTot + tw.internalPromo };
     })
     .filter((x) => x.vol > 0)
@@ -21185,7 +22112,7 @@ function renderMarketMetabolismChart(firms) {
         <span><i class="bench-dot is-out"></i>转出 / 离任（左）</span>
         <span><i class="bench-dot is-b1"></i>首次获牌代表</span>
         <span><i class="bench-dot is-b4"></i>同业转入及外部新任（RO/代表）</span>
-        <span><i class="bench-dot is-promo"></i>↑ 内部晋升 RO</span>
+        <span><i class="bench-dot is-promo"></i>内部晋升 RO</span>
       </div>
       <div class="bench-funnel-controls">
         <div class="tc-filter-pills" role="group" aria-label="流动统计窗口">
@@ -21207,35 +22134,35 @@ function renderMarketMetabolismChart(firms) {
         <button type="button" class="bench-firm-btn metab-firm" data-prac-firm="${escapeHtml(f.ce)}">${escapeHtml(f.displayName || f.nameEn)}</button>
         <div class="metab-left"><span class="col-num metab-num is-out">${outTot > 0 ? `-${outTot}` : "0"}</span><div class="metab-track is-left"><span class="metab-bar is-out" style="width:${outW}%"></span></div></div>
         <div class="metab-axis" aria-hidden="true"></div>
-        <div class="metab-right"><div class="metab-track is-right"><span class="metab-bar is-fresh" style="width:${freshW}%"></span><span class="metab-bar is-lat" style="width:${latW}%"></span></div><span class="col-num metab-num">+${inTot}${tw.internalPromo ? ` · <em>↑${tw.internalPromo}</em>` : ""}</span></div>
+        <div class="metab-right"><div class="metab-track is-right"><span class="metab-bar is-fresh" style="width:${freshW}%"></span><span class="metab-bar is-lat" style="width:${latW}%"></span></div><span class="col-num metab-num">+${inTot}${tw.internalPromo ? ` · <em>+${tw.internalPromo}晋升</em>` : ""}</span></div>
       </div>`;
     }).join("")}
   </div>`;
 }
 
-function renderFirmRosterPanel(firm, idx) {
-  if (!firm || pracUiState.rosterFirmCe !== firm.ce) return "";
+function buildFirmRosterEntries(firm, idx) {
   const roList = idx.peopleByFirmCe.get(firm.ce) || [];
   const repsIdx = getPractitionerRepsIndex();
   const repList = repsIdx ? (repsIdx.repsByFirmCe.get(firm.ce) || []) : [];
-  const repsLoading = !state.practitionerReps && !pracRepsLoadFailed;
-
   const spSet = new Set(firm.spCes || []);
   const soloSet = new Set(firm.soloTcroCes || []);
+  const jointSet = new Set(firm.coadviserTcroCes || []);
   const regularReps = repList.filter((r) => !isItpTranche(r.tranche));
   const itpReps = repList.filter((r) => isItpTranche(r.tranche));
 
-  const role = pracUiState.rosterRole || "all";
+  const role = pracUiState.rosterRole === "solo" ? "tcro_solo" : (pracUiState.rosterRole || "all");
   const rq = normalizeSearchText(pracUiState.rosterQuery || "");
-
-  // Build unified normalized list for current tab
   const entries = [];
-  if (["all", "sp", "solo", "ro"].includes(role)) {
+
+  if (["all", "sp", "tcro_solo", "tcro_joint", "ro", "homegrown"].includes(role)) {
     for (const p of roList) {
       const isSp = spSet.has(p.ce) || p.isSp;
       const isSolo = soloSet.has(p.ce) || resolveTcStatus(p) === "solo";
+      const isJoint = !isSolo && (jointSet.has(p.ce) || isPersonTcroJoint(p, firm));
       if (role === "sp" && !isSp) continue;
-      if (role === "solo" && !isSolo) continue;
+      if (role === "tcro_solo" && !isSolo) continue;
+      if (role === "tcro_joint" && !isJoint) continue;
+      if (role === "homegrown" && !p.isHomegrown) continue;
       const nm = practitionerDisplayNames(p.nameZh, p.nameEn);
       entries.push({
         ce: p.ce,
@@ -21244,45 +22171,58 @@ function renderFirmRosterPanel(firm, idx) {
         roleBadges: [
           isSp ? `<span class="prac-role-tag is-sp">SP</span>` : "",
           `<span class="prac-role-tag is-ro">RO</span>`,
-          resolveTcStatus(p) === "solo"
-            ? `<span class="tc-tier-pill is-solo">独立签署</span>`
-            : p.tcRestrictionKind === "supervised_ro"
-              ? `<span class="tc-tier-pill is-coadv">须与另一RO合作</span>`
-              : resolveTcStatus(p) === "coadviser"
-                ? `<span class="tc-tier-pill is-coadv">须合作签署</span>`
-                : "",
+          isSolo ? `<span class="tc-tier-pill is-solo">TCRO-Solo</span>` : (isJoint ? `<span class="tc-tier-pill is-coadv">TCRO-Joint</span>` : ""),
+          p.isHomegrown ? `<span class="prac-role-tag is-homegrown">全程本系</span>` : "",
         ].filter(Boolean).join(" "),
         tenureYrs: p.tenureYrs,
         firstDate: p.firstType6Date || "",
-        blob: normalizeSearchText([p.ce, p.nameZh, p.nameEn].join(" ")),
+        blob: normalizeSearchText([p.ce, p.nameZh, p.nameEn, isSp ? "sp 保荐人主要人员" : "", "ro", isSolo ? "tcro tcro-solo tcro solo" : "", isJoint ? "tcro tcro-joint tcro joint" : ""].filter(Boolean).join(" ")),
       });
     }
   }
-  if (["all", "regular", "itp"].includes(role)) {
-    const srcReps = role === "regular" ? regularReps : role === "itp" ? itpReps : repList;
+  if (["all", "regular", "itp", "homegrown"].includes(role)) {
+    const srcReps = role === "regular"
+      ? regularReps
+      : role === "itp"
+        ? itpReps
+        : role === "homegrown"
+          ? repList.filter((r) => r.hg === 1 || r.isHomegrown === true)
+          : repList;
     for (const r of srcReps) {
       const nm = practitionerDisplayNames(r.nameZh, r.nameEn);
+      const isHg = r.hg === 1 || r.isHomegrown === true;
       entries.push({
         ce: r.ce,
         primaryName: nm.primary,
         secondaryName: nm.secondary,
-        roleBadges: isItpTranche(r.tranche)
-          ? `<span class="prac-role-tag is-itp">${escapeHtml(repTrancheShortLabel(r.tranche))}</span>`
-          : `<span class="prac-role-tag is-rep">${escapeHtml(repTrancheShortLabel(r.tranche))}</span>`,
+        roleBadges: [
+          isItpTranche(r.tranche)
+            ? `<span class="prac-role-tag is-itp">${escapeHtml(repTrancheShortLabel(r.tranche))}</span>`
+            : `<span class="prac-role-tag is-rep">${escapeHtml(repTrancheShortLabel(r.tranche))}</span>`,
+          isHg ? `<span class="prac-role-tag is-homegrown">全程本系</span>` : "",
+        ].filter(Boolean).join(" "),
         tenureYrs: r.tenureYrs,
         firstDate: r.firstDate || "",
         blob: normalizeSearchText([r.ce, r.nameZh, r.nameEn].join(" ")),
       });
     }
   }
+  const filtered = rq ? entries.filter((e) => matchesMultiTokenSearch(e.blob, rq)) : entries;
+  return { roList, repList, regularReps, itpReps, role, filtered };
+}
 
-  const filtered = rq ? entries.filter((e) => e.blob.includes(rq)) : entries;
+function renderFirmRosterPanel(firm, idx) {
+  if (!firm || pracUiState.rosterFirmCe !== firm.ce) return "";
+  const { roList, repList, regularReps, itpReps, role, filtered } = buildFirmRosterEntries(firm, idx);
+  const repsLoading = !state.practitionerReps && !pracRepsLoadFailed;
   const limit = pracUiState.rosterLimit || 60;
   const shown = filtered.slice(0, limit);
   const tr = firm.bench?.tranches || {};
+  const hg = firm.bench?.homegrown || null;
   const totalAll = roList.length + (firm.repCount || repList.length);
   const regCount = tr.hkFullTimeRepCount ?? regularReps.length;
   const itpCount = tr.itpRepCount ?? itpReps.length;
+  const hgCount = hg?.totalCount ?? (roList.filter((p) => p.isHomegrown).length + repList.filter((r) => r.hg === 1).length);
 
   return `<section class="prac-roster-panel" id="pracFirmRosterPanel" aria-label="${escapeHtml(firm.displayName || firm.nameEn)}持牌人员名册">
     <div class="prac-roster-head">
@@ -21296,14 +22236,16 @@ function renderFirmRosterPanel(firm, idx) {
       <div class="tc-filter-pills" role="group" aria-label="人员角色筛选">
         <button type="button" class="tc-filter-pill${role === "all" ? " is-active" : ""}" data-roster-role="all">全部 (${totalAll})</button>
         <button type="button" class="tc-filter-pill${role === "sp" ? " is-active" : ""}" data-roster-role="sp">SP (${firm.spCount || 0})</button>
-        <button type="button" class="tc-filter-pill${role === "solo" ? " is-active" : ""}" data-roster-role="solo">收购守则独签 (${firm.soloTcroCount || 0})</button>
         <button type="button" class="tc-filter-pill${role === "ro" ? " is-active" : ""}" data-roster-role="ro">RO (${firm.roCount || roList.length})</button>
+        <button type="button" class="tc-filter-pill${role === "tcro_solo" ? " is-active" : ""}" data-roster-role="tcro_solo">TCRO-Solo (${firm.soloTcroCount || 0})</button>
+        <button type="button" class="tc-filter-pill${role === "tcro_joint" ? " is-active" : ""}" data-roster-role="tcro_joint">TCRO-Joint (${firm.coadviserTcroCount || 0})</button>
         <button type="button" class="tc-filter-pill${role === "regular" ? " is-active" : ""}" data-roster-role="regular">常规代表 (${regCount})</button>
-        <button type="button" class="tc-filter-pill${role === "itp" ? " is-active" : ""}" data-roster-role="itp">短期访港 ITP (${itpCount})</button>
+        <button type="button" class="tc-filter-pill${role === "itp" ? " is-active" : ""}" data-roster-role="itp">流动人员 ITP (${itpCount})</button>
+        <button type="button" class="tc-filter-pill${role === "homegrown" ? " is-active" : ""}" data-roster-role="homegrown">全程本系 (${hgCount})</button>
       </div>
       <input type="search" id="pracRosterSearchInput" class="tc-search-input is-compact" value="${escapeHtml(pracUiState.rosterQuery)}" placeholder="搜本机构人员姓名或 CE#…" aria-label="检索机构持牌人员" />
     </div>
-    ${repsLoading && ["all", "regular", "itp"].includes(role) ? `<p class="muted prac-roster-loading">正在载入全量持牌代表名册（约 6,440 人）…</p>` : ""}
+    <div id="pracRosterLoadingNote">${repsLoading && ["all", "regular", "itp", "homegrown"].includes(role) ? `<p class="muted prac-roster-loading">正在载入全量持牌代表名册…</p>` : ""}</div>
     <div class="table-wrap prac-roster-table-wrap"><table class="tc-matrix-table prac-roster-table">
       <thead><tr>
         <th>姓名</th>
@@ -21312,20 +22254,74 @@ function renderFirmRosterPanel(firm, idx) {
         <th class="col-num">第六类累计年资</th>
         <th class="col-num">首次获牌日期</th>
       </tr></thead>
-      <tbody>
-        ${shown.map((e) => `<tr class="prac-person-row" data-open-person="${escapeHtml(e.ce)}">
-          <td>
-            <button type="button" class="prac-person-link" data-open-person="${escapeHtml(e.ce)}"><strong>${escapeHtml(e.primaryName)}</strong>${e.secondaryName ? `<span class="prac-en-sub">${escapeHtml(e.secondaryName)}</span>` : ""}</button>
-          </td>
-          <td><span class="mono-code">${escapeHtml(e.ce)}</span></td>
-          <td><div class="prac-role-cell">${e.roleBadges}</div></td>
-          <td class="col-num">${e.tenureYrs != null ? `${Number(e.tenureYrs).toFixed(1)} 年` : "—"}</td>
-          <td class="col-num">${escapeHtml(e.firstDate || "—")}</td>
-        </tr>`).join("") || `<tr><td colspan="5" class="empty-state-row">${repsLoading ? "正在载入持牌代表数据…" : "当前筛选下暂无匹配人员"}</td></tr>`}
+      <tbody id="pracRosterTableBody">
+        ${renderFirmRosterRowsHtml(shown, repsLoading)}
       </tbody>
     </table></div>
-    ${filtered.length > shown.length ? `<div class="prac-roster-more"><button type="button" class="action-link-btn is-subtle" data-prac-roster-more>展开更多（已显示 ${shown.length} / ${filtered.length} 人）</button></div>` : ""}
+    <div id="pracRosterMoreWrap">${filtered.length > shown.length ? `<div class="prac-roster-more"><button type="button" class="action-link-btn is-subtle" data-prac-roster-more>展开更多（已显示 ${shown.length} / ${filtered.length} 人）</button></div>` : ""}</div>
   </section>`;
+}
+
+function renderFirmRosterRowsHtml(shown, repsLoading) {
+  return shown.map((e) => `<tr class="prac-person-row" data-open-person="${escapeHtml(e.ce)}">
+    <td>
+      <button type="button" class="prac-person-link" data-open-person="${escapeHtml(e.ce)}"><strong>${escapeHtml(e.primaryName)}</strong>${e.secondaryName ? `<span class="prac-en-sub">${escapeHtml(e.secondaryName)}</span>` : ""}</button>
+    </td>
+    <td><span class="mono-code">${escapeHtml(e.ce)}</span></td>
+    <td><div class="prac-role-cell">${e.roleBadges}</div></td>
+    <td class="col-num">${e.tenureYrs != null ? `${Number(e.tenureYrs).toFixed(1)} 年` : "—"}</td>
+    <td class="col-num">${escapeHtml(e.firstDate || "—")}</td>
+  </tr>`).join("") || `<tr><td colspan="5" class="empty-state-row">${repsLoading ? "正在载入持牌代表数据…" : "当前筛选下暂无匹配人员"}</td></tr>`;
+}
+
+function updateBenchRosterPanel() {
+  const mount = document.getElementById("pracRosterMount");
+  if (!mount || !state.practitionerAtlas) return;
+  const idx = getPractitionerIndex();
+  const activeFirm = resolvePractitionerFirm(idx, state.pracFirm);
+  mount.innerHTML = renderFirmRosterPanel(activeFirm, idx);
+  const rInp = document.getElementById("pracRosterSearchInput");
+  if (rInp) {
+    bindImeSafeSearchInput(rInp, (val) => {
+      pracUiState.rosterQuery = val;
+      pracUiState.rosterLimit = 60;
+      updateBenchRosterRowsOnly();
+    }, 100);
+  }
+}
+
+function updateBenchRosterRowsOnly() {
+  const tbody = document.getElementById("pracRosterTableBody");
+  if (!tbody || !state.practitionerAtlas) {
+    updateBenchRosterPanel();
+    return;
+  }
+  const idx = getPractitionerIndex();
+  const activeFirm = resolvePractitionerFirm(idx, state.pracFirm);
+  if (!activeFirm || pracUiState.rosterFirmCe !== activeFirm.ce) {
+    updateBenchRosterPanel();
+    return;
+  }
+  const { role, filtered } = buildFirmRosterEntries(activeFirm, idx);
+  const repsLoading = !state.practitionerReps && !pracRepsLoadFailed;
+  const limit = pracUiState.rosterLimit || 60;
+  const shown = filtered.slice(0, limit);
+  tbody.innerHTML = renderFirmRosterRowsHtml(shown, repsLoading);
+  const loadEl = document.getElementById("pracRosterLoadingNote");
+  if (loadEl) {
+    loadEl.innerHTML = repsLoading && ["all", "regular", "itp", "homegrown"].includes(role)
+      ? `<p class="muted prac-roster-loading">正在载入全量持牌代表名册…</p>`
+      : "";
+  }
+  const moreEl = document.getElementById("pracRosterMoreWrap");
+  if (moreEl) {
+    moreEl.innerHTML = filtered.length > shown.length
+      ? `<div class="prac-roster-more"><button type="button" class="action-link-btn is-subtle" data-prac-roster-more>展开更多（已显示 ${shown.length} / ${filtered.length} 人）</button></div>`
+      : "";
+  }
+  document.querySelectorAll('#pracFirmRosterPanel [data-roster-role]').forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.rosterRole === role);
+  });
 }
 
 function renderInlinePersonLinks(ces, personByCe, maxShow, firmCe, rosterRole) {
@@ -21341,54 +22337,92 @@ function renderInlinePersonLinks(ces, personByCe, maxShow, firmCe, rosterRole) {
   }
   const rest = list.length - Math.min(list.length, maxShow);
   const moreBtn = rest > 0
-    ? `<button type="button" class="prac-inline-more" data-open-firm-roster="${escapeHtml(firmCe)}" data-roster-role="${escapeHtml(rosterRole)}">+${rest} 位 →</button>`
+    ? `<button type="button" class="prac-inline-more" data-open-firm-roster="${escapeHtml(firmCe)}" data-roster-role="${escapeHtml(rosterRole)}">+${rest} 位</button>`
     : "";
   return `<div class="prac-inline-people">${links.join('<span class="prac-sep" aria-hidden="true">·</span>')}${moreBtn ? ` ${moreBtn}` : ""}</div>`;
 }
 
-function renderPractitionerBenchTab(root, atlas) {
-  const idx = getPractitionerIndex();
+function renderBenchLensAndKpisHtml(atlas) {
+  const st = atlas.stats || {};
+  const bs = st.benchSummary || {};
+  const isRegular = pracUiState.repLens !== "all";
+  const mktSp = bs.sp || {};
+  const mktRepAll = bs.rep || {};
+  const mktRepReg = bs.repHk || mktRepAll;
+  const mktRepActive = isRegular ? mktRepReg : mktRepAll;
+  const mktTr = bs.tranches || {};
+  const mktPipe = resolveRoPipeline(bs);
+  const mktHg = bs.homegrown || null;
+
+  return `
+    <div class="bench-lens-bar" role="region" aria-label="持牌代表统计口径切换">
+      <div class="bench-lens-copy">
+        <strong>第六类持牌代表结构（香港证监会公众登记册）</strong>
+        <span class="muted">全市场在任代表共 <b>${(st.totalType6RepCount || 0).toLocaleString("en-US")}</b> 席，其中常规持牌代表 <b>${(mktTr.hkFullTimeRepCount || 0).toLocaleString("en-US")}</b> 席（含保荐业务资格 ${(mktTr.hkSponsorRepCount || 0).toLocaleString("en-US")} 席、非保荐业务 ${(mktTr.hkNonSponsorRepCount || 0).toLocaleString("en-US")} 席），流动专业人员（ITP）<b>${(mktTr.itpRepCount || 0).toLocaleString("en-US")}</b> 席（占 ${(mktTr.itpSharePct || 0).toFixed(1)}%）。</span>
+      </div>
+      <div class="tc-filter-pills" role="group" aria-label="代表口径选择">
+        <button type="button" class="tc-filter-pill${isRegular ? " is-active" : ""}" data-prac-lens="hk">常规持牌代表（不含流动人员 ITP）</button>
+        <button type="button" class="tc-filter-pill${!isRegular ? " is-active" : ""}" data-prac-lens="all">全部持牌代表（含流动人员 ITP）</button>
+      </div>
+    </div>
+    <div class="tc-pulse-grid bench-kpi-grid" role="region" aria-label="全市场第六类持牌年资概览">
+      <div class="tc-pulse-card is-static">
+        <span>保荐人主要人员 SP 年资</span>
+        <strong class="col-num">${mktSp.avgYrs != null ? `${mktSp.avgYrs.toFixed(1)} 年` : "—"}</strong>
+        <small>共 ${st.spCount || 0} 人 · 中位 ${mktSp.medianYrs != null ? `${mktSp.medianYrs.toFixed(1)}` : "—"} 年 · 本机构均值 ${mktSp.avgFirmYrs != null ? `${mktSp.avgFirmYrs.toFixed(1)}` : "—"} 年</small>
+      </div>
+      <div class="tc-pulse-card is-static">
+        <span>${isRegular ? "常规持牌代表年资（不含 ITP）" : "全部持牌代表年资（含 ITP）"}</span>
+        <strong class="col-num">${mktRepActive.avgYrs != null ? `${mktRepActive.avgYrs.toFixed(1)} 年` : "—"}</strong>
+        <small>共 ${(mktRepActive.count || 0).toLocaleString("en-US")} 席 · 中位 ${mktRepActive.medianYrs != null ? `${mktRepActive.medianYrs.toFixed(1)}` : "—"} 年 · 流动人员 ITP ${(mktTr.itpRepCount || 0).toLocaleString("en-US")} 席</small>
+      </div>
+      <div class="tc-pulse-card is-static">
+        <span>满 5 年常规持牌代表（未任 RO）</span>
+        <strong class="col-num">${(mktPipe.rep5yPlusCount || 0).toLocaleString("en-US")} 人</strong>
+        <small>≥8年 ${(mktPipe.rep8yPlusCount || 0).toLocaleString("en-US")} · 5–8年 ${(mktPipe.rep5to8yCount || 0).toLocaleString("en-US")} · 3–5年 ${(mktPipe.rep3to5yCount || 0).toLocaleString("en-US")}</small>
+      </div>
+      <div class="tc-pulse-card is-static">
+        <span>${mktHg ? "全市场原生培养占比" : "首次获批 RO 中位年资"}</span>
+        <strong class="col-num">${mktHg && mktHg.totalPct != null ? `${mktHg.totalPct.toFixed(1)}%` : (mktPipe.medianPromoTenureYrs != null ? `${mktPipe.medianPromoTenureYrs.toFixed(1)} 年` : "—")}</strong>
+        <small>${mktHg ? `全程本系 ${(mktHg.totalCount || 0).toLocaleString("en-US")} / ${(mktHg.totalBase || 0).toLocaleString("en-US")} 人 · 近 3 年内部晋升 RO ${(mktPipe.internalPromotions3y || 0).toLocaleString("en-US")} 人` : `近 3 年内部晋升 RO ${(mktPipe.internalPromotions3y || 0).toLocaleString("en-US")} 人`}</small>
+      </div>
+    </div>`;
+}
+
+function renderBenchFunnelHtml(activeFirm, atlas) {
+  if (!activeFirm) return "";
   const st = atlas.stats || {};
   const bs = st.benchSummary || {};
   const isRegular = pracUiState.repLens !== "all";
   const winKey = pracUiState.turnoverWindow || "12m";
-  const mktSp = bs.sp || {};
+  const fb = activeFirm.bench || {};
+  const fTr = fb.tranches || {};
+  const fRo = fb.ro || { count: activeFirm.roCount || 0, avgYrs: null };
+  const fRepAll = fb.rep || { count: activeFirm.repCount || 0, avgYrs: null };
+  const fRepReg = fb.repHk || fRepAll;
+  const fRepActive = isRegular ? fRepReg : fRepAll;
+  const fPipe = resolveRoPipeline(fb);
   const mktRo = bs.ro || {};
   const mktRepAll = bs.rep || {};
   const mktRepReg = bs.repHk || mktRepAll;
   const mktRepActive = isRegular ? mktRepReg : mktRepAll;
   const mktTr = bs.tranches || {};
   const mktPipe = resolveRoPipeline(bs);
-
-  const activeFirm = resolvePractitionerFirm(idx, state.pracFirm);
-  const fb = activeFirm?.bench || {};
-  const fTr = fb.tranches || { hkFullTimeRepCount: activeFirm?.repCount || 0, hkSponsorRepCount: activeFirm?.repCount || 0, hkNonSponsorRepCount: 0, itpRepCount: 0, itpSharePct: 0 };
-  const fSp = fb.sp || { count: activeFirm?.spCount || 0, avgYrs: null, medianYrs: null, avgFirmYrs: null, dist6: [0,0,0,0,0,0] };
-  const fRo = fb.ro || { count: activeFirm?.roCount || 0, avgYrs: null, medianYrs: null, avgFirmYrs: null, dist6: [0,0,0,0,0,0] };
-  const fRepAll = fb.rep || { count: activeFirm?.repCount || 0, avgYrs: null, medianYrs: null, avgFirmYrs: null, dist6: [0,0,0,0,0,0] };
-  const fRepReg = fb.repHk || fRepAll;
-  const fRepItp = fb.repItp || { count: fTr.itpRepCount || 0, avgYrs: null, medianYrs: null, avgFirmYrs: null, dist6: [0,0,0,0,0,0] };
-  const fRepActive = isRegular ? fRepReg : fRepAll;
-  const fPipe = resolveRoPipeline(fb);
-
-  const quickAnchorCes = ["AEN894", "AAK249", "AAD291", "ACC536", "AAB026", "BIN466", "AOK809", "AVM940", "BAU754"];
-  const quickPillsHtml = quickAnchorCes.map((qce) => {
-    const qf = idx.firmByCe.get(qce);
-    if (!qf) return "";
-    return `<button type="button" class="bench-quick-pill${activeFirm?.ce === qf.ce ? " is-active" : ""}" data-prac-firm="${escapeHtml(qf.ce)}">${escapeHtml(qf.displayName || qf.nameEn)}</button>`;
-  }).join("");
-
   const isMarketFunnel = pracUiState.funnelMode === "market";
-  const funnelHtml = activeFirm ? renderFirmTurnoverFunnelSvg(
+
+  return renderFirmTurnoverFunnelSvg(
     isMarketFunnel
       ? {
-          title: `全市场 ${st.firmCount || 146} 家机构汇总`,
+          title: `全市场 ${st.firmCount || 146} 家机构合并口径`,
           roCount: mktRo.count || st.personCount || 0,
           spCount: st.spCount || 0,
+          soloTcroCount: st.soloTcroCount || 0,
+          coadviserTcroCount: st.coadviserTcroCount || 0,
           repCount: isRegular ? (mktTr.hkFullTimeRepCount ?? mktRepReg.count ?? 0) : (st.totalType6RepCount || 0),
           rep5yPlusCount: mktPipe.rep5yPlusCount || 0,
           roAvgYrs: mktRo.avgYrs,
           repAvgYrs: mktRepActive.avgYrs,
+          homegrownPct: bs.homegrown?.totalPct ?? null,
           tw: resolveTurnoverWindow(bs, winKey, isRegular),
           isMarket: true,
           repLens: pracUiState.repLens,
@@ -21398,52 +22432,101 @@ function renderPractitionerBenchTab(root, atlas) {
           title: activeFirm.displayName || activeFirm.nameEn,
           roCount: activeFirm.roCount || 0,
           spCount: activeFirm.spCount || 0,
+          soloTcroCount: activeFirm.soloTcroCount || 0,
+          coadviserTcroCount: activeFirm.coadviserTcroCount || 0,
           repCount: isRegular ? (fTr.hkFullTimeRepCount ?? fRepReg.count ?? 0) : (activeFirm.repCount || 0),
           rep5yPlusCount: fPipe.rep5yPlusCount || 0,
           roAvgYrs: fRo.avgYrs,
           repAvgYrs: fRepActive.avgYrs,
+          homegrownPct: fb.homegrown?.totalPct ?? null,
           tw: resolveTurnoverWindow(fb, winKey, isRegular),
           isMarket: false,
           repLens: pracUiState.repLens,
           winKey,
         }
-  ) : "";
+  );
+}
 
+function buildSpotlightProse(activeFirm, fb, fSp, fRo, fTr, fRepAll, fRepReg, fPipe, mktSp) {
+  const name = activeFirm.displayName || activeFirm.nameEn;
   const spDelta = (fSp.avgYrs != null && mktSp.avgYrs != null) ? (fSp.avgYrs - mktSp.avgYrs) : null;
   const repMatureCount = (fRepReg.dist6?.[3] || 0) + (fRepReg.dist6?.[4] || 0) + (fRepReg.dist6?.[5] || 0);
   const repMaturePct = fRepReg.count > 0 ? Math.round((repMatureCount / fRepReg.count) * 100) : 0;
+  const hg = fb.homegrown || null;
+
+  const s1 = fSp.count > 0
+    ? `${name}现有保荐人主要人员 SP ${fSp.count} 位、负责人员 RO ${fRo.count} 位，SP 第六类累计持牌均值 ${fSp.avgYrs != null ? fSp.avgYrs.toFixed(1) : "—"} 年${spDelta != null ? `（${spDelta >= 0 ? `高于全市场均值 ${spDelta.toFixed(1)} 年` : `低于全市场均值 ${Math.abs(spDelta).toFixed(1)} 年`}）` : ""}，本机构在任均值 ${fSp.avgFirmYrs != null ? fSp.avgFirmYrs.toFixed(1) : "—"} 年。`
+    : `${name}当前持有第六类受规管活动牌照，在任负责人员 RO 共 ${fRo.count} 位、持牌代表共 ${fRepAll.count} 席。`;
+
+  let s2 = "";
+  if (fRepAll.count > 0) {
+    const regPart = fTr.hkNonSponsorRepCount > 0
+      ? `常规持牌代表 ${fTr.hkFullTimeRepCount} 席（其中从事保荐业务者 ${fTr.hkSponsorRepCount} 席，附非保荐条件者 ${fTr.hkNonSponsorRepCount} 席）`
+      : `常规持牌代表 ${fTr.hkFullTimeRepCount} 席`;
+    const itpPart = fTr.itpRepCount > 0
+      ? `，另配有流动专业人员（ITP）${fTr.itpRepCount} 席，占全部代表 ${(fTr.itpSharePct || 0).toFixed(1)}%`
+      : `，未配置流动专业人员（ITP）`;
+    s2 = `在执行层面，机构合共登记持牌代表 ${fRepAll.count} 席，包括${regPart}${itpPart}；常规代表平均持牌 ${fRepReg.avgYrs != null ? fRepReg.avgYrs.toFixed(1) : "—"} 年，其中满 5 年资深代表占 ${repMaturePct}%。`;
+  } else {
+    s2 = `当前未录得在任第六类持牌代表。`;
+  }
+
+  const hgPart = hg && hg.totalPct != null
+    ? `全机构全程本系原生培养占比为 ${hg.totalPct.toFixed(1)}%（${hg.totalCount}/${hg.totalBase} 人，RO 原生占比 ${hg.roPct != null ? `${hg.roPct.toFixed(1)}%` : "—"}），`
+    : "";
+  const s3 = `${hgPart}常规代表中尚未任 RO 且满 5 年者储备 ${fPipe.rep5yPlusCount} 人，近 3 年共录得内部晋升 RO ${fPipe.internalPromotions3y} 人。`;
+
+  return `${s1}${s2}${s3}`;
+}
+
+function renderBenchSpotlightHtml(atlas) {
+  const idx = getPractitionerIndex();
+  const bs = atlas.stats?.benchSummary || {};
+  const mktSp = bs.sp || {};
+  const isRegular = pracUiState.repLens !== "all";
+  const activeFirm = resolvePractitionerFirm(idx, state.pracFirm);
+  if (!activeFirm) return "";
+
+  const fb = activeFirm.bench || {};
+  const fTr = fb.tranches || { hkFullTimeRepCount: activeFirm.repCount || 0, hkSponsorRepCount: activeFirm.repCount || 0, hkNonSponsorRepCount: 0, itpRepCount: 0, itpSharePct: 0 };
+  const fSp = fb.sp || { count: activeFirm.spCount || 0, avgYrs: null, medianYrs: null, avgFirmYrs: null, dist6: [0, 0, 0, 0, 0, 0] };
+  const fRo = fb.ro || { count: activeFirm.roCount || 0, avgYrs: null, medianYrs: null, avgFirmYrs: null, dist6: [0, 0, 0, 0, 0, 0] };
+  const fRepAll = fb.rep || { count: activeFirm.repCount || 0, avgYrs: null, medianYrs: null, avgFirmYrs: null, dist6: [0, 0, 0, 0, 0, 0] };
+  const fRepReg = fb.repHk || fRepAll;
+  const fRepItp = fb.repItp || { count: fTr.itpRepCount || 0, avgYrs: null, medianYrs: null, avgFirmYrs: null, dist6: [0, 0, 0, 0, 0, 0] };
+  const fRepActive = isRegular ? fRepReg : fRepAll;
+  const fPipe = resolveRoPipeline(fb);
+  const fHg = fb.homegrown || null;
+
+  const quickPillsHtml = PRAC_QUICK_ANCHOR_CES.map((qce) => {
+    const qf = idx.firmByCe.get(qce);
+    if (!qf) return "";
+    return `<button type="button" class="bench-quick-pill${activeFirm.ce === qf.ce ? " is-active" : ""}" data-prac-firm="${escapeHtml(qf.ce)}">${escapeHtml(qf.displayName || qf.nameEn)}</button>`;
+  }).join("");
+
   const repRoRatio = fRo.count > 0 ? (fRepActive.count / fRo.count).toFixed(1) : "—";
   const pipeMax = Math.max(1, fPipe.rep8yPlusCount, fPipe.rep5to8yCount, fPipe.rep3to5yCount);
+  const spotlightDiagnosis = buildSpotlightProse(activeFirm, fb, fSp, fRo, fTr, fRepAll, fRepReg, fPipe, mktSp);
+  const firmSfcUrl = resolvePractitionerSfcUrl(activeFirm, true);
 
-  const spotlightDiagnosis = activeFirm ? [
-    fSp.count > 0
-      ? `保荐人主要人员 SP 共 ${fSp.count} 位，第六类累计持牌均值 ${fSp.avgYrs != null ? fSp.avgYrs.toFixed(1) : "—"} 年${spDelta != null ? `（较全市场均值 ${spDelta >= 0 ? "+" : ""}${spDelta.toFixed(1)} 年）` : ""}，本机构在任均值 ${fSp.avgFirmYrs != null ? fSp.avgFirmYrs.toFixed(1) : "—"} 年。`
-      : `该机构当前持有第六类受规管活动牌照（RO ${fRo.count} 位 · 持牌代表 ${fRepAll.count} 席）。`,
-    fRepAll.count > 0
-      ? `持牌代表合共 ${fRepAll.count} 席，其中常规持牌代表 ${fTr.hkFullTimeRepCount} 席（保荐业务 ${fTr.hkSponsorRepCount} · 非保荐业务 ${fTr.hkNonSponsorRepCount}，平均持牌 ${fRepReg.avgYrs != null ? fRepReg.avgYrs.toFixed(1) : "—"} 年，5 年及以上占 ${repMaturePct}%），短期访港牌照（ITP）${fTr.itpRepCount} 席（占比 ${(fTr.itpSharePct || 0).toFixed(1)}%）。常规代表中从未任 RO 且满 5 年者 ${fPipe.rep5yPlusCount} 人，近 3 年内部 Rep → RO 晋升 ${fPipe.internalPromotions3y} 人。`
-      : `当前未录得在任第六类持牌代表。`,
-  ].filter(Boolean).join("") : "";
-
-  const nonSpSoloCes = (activeFirm?.soloTcroCes || []).filter((c) => !(activeFirm?.spCes || []).includes(c));
-  const rosterHtml = renderFirmRosterPanel(activeFirm, idx);
-
-  const spotlightHtml = activeFirm ? `
-    <section class="bench-spotlight" aria-label="单家机构持牌梯队与变动分析">
+  return `
+    <section class="bench-spotlight" aria-label="单家机构持牌人员与变动分析">
       <div class="bench-spotlight-top">
         <div>
-          <div class="bench-spotlight-kicker">机构持牌概览 · 点击下方任意机构行切换，点击人数查看完整名册</div>
+          <div class="bench-spotlight-kicker">机构持牌概览 · 点击下方任意机构行切换，点击角色人数查看完整名册</div>
           <h3 class="bench-spotlight-title">
             ${escapeHtml(activeFirm.displayName || activeFirm.nameEn)}
             <span class="mono-code">${escapeHtml(activeFirm.ce)}</span>
-            ${resolveTcStatus(activeFirm) !== "none" ? tcStatusBadgeHtml(activeFirm) : ""}
+            ${tcStatusBadgeHtml(activeFirm)}
           </h3>
           <p class="muted bench-spotlight-en">${escapeHtml(activeFirm.nameEn)}${activeFirm.nature ? ` · ${escapeHtml(activeFirm.nature)}` : ""}</p>
         </div>
         <div class="bench-spotlight-actions">
           <button type="button" class="action-link-btn is-primary-outline" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="all">查看全部持牌人 (${(activeFirm.roCount || 0) + (activeFirm.repCount || 0)})</button>
+          ${activeFirm.sponsorId ? `<button type="button" class="action-link-btn is-subtle" data-jump-sponsor-fees="${escapeHtml(activeFirm.sponsorId)}">新股与费用 ↗</button>` : ""}
           ${activeFirm.sponsorId ? `<button type="button" class="action-link-btn is-subtle" data-global-firm="${escapeHtml(activeFirm.sponsorId)}">龙虎榜档案 ↗</button>` : ""}
           ${activeFirm.sponsorId ? `<button type="button" class="action-link-btn is-subtle" data-open-sponsor-pk="${escapeHtml(activeFirm.sponsorId)}">保荐人擂台对比 ↗</button>` : ""}
-          <a class="action-link-btn is-subtle" href="${escapeHtml(activeFirm.sfcUrl)}" target="_blank" rel="noreferrer">SFC 登记册 ↗</a>
+          <a class="action-link-btn is-subtle" href="${escapeHtml(firmSfcUrl)}" target="_blank" rel="noreferrer">SFC 登记册 ↗</a>
         </div>
       </div>
       <div class="bench-quick-strip" role="group" aria-label="快捷切换代表机构">
@@ -21452,11 +22535,13 @@ function renderPractitionerBenchTab(root, atlas) {
       <div class="bench-count-strip" role="group" aria-label="点击按角色查看该机构持牌人员名册">
         <button type="button" class="bench-count-pill" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="sp"><span>SP 主要人员</span><strong class="col-num">${fSp.count}</strong></button>
         <button type="button" class="bench-count-pill" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="ro"><span>RO 负责人员</span><strong class="col-num">${fRo.count}</strong></button>
+        <button type="button" class="bench-count-pill" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="tcro_solo"><span>TCRO-Solo</span><strong class="col-num">${activeFirm.soloTcroCount || 0}</strong></button>
+        <button type="button" class="bench-count-pill" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="tcro_joint"><span>TCRO-Joint</span><strong class="col-num">${activeFirm.coadviserTcroCount || 0}</strong></button>
         <button type="button" class="bench-count-pill" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="regular"><span>常规持牌代表</span><strong class="col-num">${fTr.hkFullTimeRepCount}</strong></button>
-        <button type="button" class="bench-count-pill" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="itp"><span>短期访港 ITP</span><strong class="col-num">${fTr.itpRepCount}</strong></button>
-        ${activeFirm.soloTcroCount > 0 ? `<button type="button" class="bench-count-pill" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="solo"><span>收购守则独签 RO</span><strong class="col-num">${activeFirm.soloTcroCount}</strong></button>` : ""}
+        <button type="button" class="bench-count-pill" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="itp"><span>流动人员 ITP</span><strong class="col-num">${fTr.itpRepCount}</strong></button>
+        <button type="button" class="bench-count-pill is-homegrown-pill" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="homegrown"><span>本系原生</span><strong class="col-num">${fHg ? `${fHg.totalCount} · ${fHg.totalPct != null ? `${fHg.totalPct.toFixed(1)}%` : "—"}` : "—"}</strong></button>
       </div>
-      ${rosterHtml}
+      <div id="pracRosterMount">${renderFirmRosterPanel(activeFirm, idx)}</div>
       ${renderTrancheWorkforceBar(fTr, fRepAll.count, activeFirm.ce)}
       <div class="bench-spotlight-grid">
         <div class="bench-col">
@@ -21475,11 +22560,8 @@ function renderPractitionerBenchTab(root, atlas) {
             ${renderTenureStackedBar(fRepReg.dist6, fRepReg.count)}
           </div>
           <div class="bench-tier-row is-itp-row">
-            <div class="bench-tier-meta"><button type="button" class="prac-inline-count" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="itp"><strong>短期访港 ITP（${fRepItp.count} 席 · ${(fTr.itpSharePct || 0).toFixed(0)}%）</strong></button><span class="col-num">${fRepItp.count > 0 ? `均值 <b>${fRepItp.avgYrs != null ? `${fRepItp.avgYrs.toFixed(1)}年` : "—"}</b> · 中位 ${fRepItp.medianYrs != null ? `${fRepItp.medianYrs.toFixed(1)}年` : "—"}` : "无短期访港牌照"}</span></div>
+            <div class="bench-tier-meta"><button type="button" class="prac-inline-count" data-open-firm-roster="${escapeHtml(activeFirm.ce)}" data-roster-role="itp"><strong>流动人员 ITP（${fRepItp.count} 席 · ${(fTr.itpSharePct || 0).toFixed(0)}%）</strong></button><span class="col-num">${fRepItp.count > 0 ? `均值 <b>${fRepItp.avgYrs != null ? `${fRepItp.avgYrs.toFixed(1)}年` : "—"}</b> · 中位 ${fRepItp.medianYrs != null ? `${fRepItp.medianYrs.toFixed(1)}年` : "—"}` : "无流动人员 ITP"}</span></div>
             ${renderTenureStackedBar(fRepItp.dist6, fRepItp.count)}
-          </div>
-          <div class="bench-dist-counts col-num">
-            <span>${isRegular ? "常规代表档位：" : "全部代表档位："}</span>${PRAC_DIST6_LABELS.map((l, i) => `<span>${l} <b>${fRepActive.dist6?.[i] || 0}</b></span>`).join(" · ")}
           </div>
         </div>
         <div class="bench-col">
@@ -21499,25 +22581,51 @@ function renderPractitionerBenchTab(root, atlas) {
             </div>
           </div>
           <dl class="bench-conv-kpis">
-            <div><dt>满 5 年常规代表</dt><dd class="col-num">${fPipe.rep5yPlusCount} 人<small>满 3 年共 ${fPipe.rep3yPlusTotal} 人</small></dd></div>
-            <div><dt>近 3 年内部 Rep → RO 晋升</dt><dd class="col-num">${fPipe.internalPromotions3y} 人<small>Rep:RO ${repRoRatio}x</small></dd></div>
-            <div><dt>首次获批 RO 中位年资</dt><dd class="col-num">${fPipe.medianPromoTenureYrs != null ? `${fPipe.medianPromoTenureYrs} 年` : "—"}<small>机构历史实证</small></dd></div>
+            <div><dt>满 5 年代表</dt><dd class="col-num">${fPipe.rep5yPlusCount} 人<small>满 3 年 ${fPipe.rep3yPlusTotal} 人</small></dd></div>
+            <div><dt>近 3 年晋升</dt><dd class="col-num">${fPipe.internalPromotions3y} 人<small>晋升 RO · 比 ${repRoRatio}x</small></dd></div>
+            <div><dt>首任 RO 年资</dt><dd class="col-num">${fPipe.medianPromoTenureYrs != null ? `${fPipe.medianPromoTenureYrs} 年` : "—"}<small>获批中位实证</small></dd></div>
           </dl>
           <div class="bench-itp-reserve-note">
-            <span>短期访港牌照（ITP）满 3 年代表：${fPipe.itp3yPlusCount || 0} 人</span>
+            <span>满 3 年流动专业人员（ITP）共 ${fPipe.itp3yPlusCount || 0} 人</span>
           </div>
         </div>
         <div class="bench-col">
-          <h4>梯队概览与主要签字人员</h4>
+          <h4>人员结构与执业概况</h4>
           <p class="bench-diag-copy">${escapeHtml(spotlightDiagnosis)}</p>
-          ${(activeFirm.spCes || []).length ? `<div class="bench-roster-block"><small class="muted">保荐人主要人员 SP（点击查执业档案）：</small>${renderInlinePersonLinks(activeFirm.spCes, idx.personByCe, 6, activeFirm.ce, "sp")}</div>` : ""}
-          ${nonSpSoloCes.length ? `<div class="bench-roster-block"><small class="muted">其他收购守则独立签署 RO：</small>${renderInlinePersonLinks(nonSpSoloCes, idx.personByCe, 4, activeFirm.ce, "solo")}</div>` : ""}
+          <div class="bench-roster-hint">
+            <small class="muted">点击上方 SP、RO、TCRO-Solo、TCRO-Joint、常规持牌代表、流动人员 ITP 或本系原生人数卡片，可就地展开人员名册并查阅个人执业档案。</small>
+          </div>
         </div>
       </div>
-      ${funnelHtml}
+      <div id="pracFunnelMount">${renderBenchFunnelHtml(activeFirm, atlas)}</div>
+      <div id="pracSpotMovesMount">${renderSpotlightMovementPanel(activeFirm, atlas, idx)}</div>
     </section>
-  ` : "";
+  `;
+}
 
+function renderBenchTableHeadHtml() {
+  const isRegular = pracUiState.repLens !== "all";
+  const winKey = pracUiState.turnoverWindow || "12m";
+  const winShort = winKey === "6m" ? "近6月" : winKey === "36m" ? "近3年" : "近12月";
+  const sk = pracUiState.benchSort || "spCount";
+  const sd = pracUiState.benchSortDir || "desc";
+  return `<tr>
+    ${renderSortableTh("机构与背景", "name", sk, sd, "data-prac-bench-th-sort")}
+    ${renderSortableTh("SP / RO / 代表", "spCount", sk, sd, "data-prac-bench-th-sort", "col-num")}
+    ${renderSortableTh("SP 年资", "spAvgYrs", sk, sd, "data-prac-bench-th-sort")}
+    ${renderSortableTh(isRegular ? "常规代表年资" : "全部代表年资", "repAvgYrs", sk, sd, "data-prac-bench-th-sort")}
+    ${renderSortableTh("原生培养", "homegrownPct", sk, sd, "data-prac-bench-th-sort", "col-num")}
+    ${renderSortableTh("满5年代表", "rep5yPlus", sk, sd, "data-prac-bench-th-sort", "col-num")}
+    ${renderSortableTh(`${winShort}变动`, "turnover", sk, sd, "data-prac-bench-th-sort", "col-num")}
+    ${renderSortableTh("近3年晋升", "promos3y", sk, sd, "data-prac-bench-th-sort", "col-num")}
+    ${renderSortableTh("收购守则资格", "tcStatus", sk, sd, "data-prac-bench-th-sort")}
+  </tr>`;
+}
+
+function getFilteredSortedBenchFirms(atlas) {
+  const idx = getPractitionerIndex();
+  const isRegular = pracUiState.repLens !== "all";
+  const winKey = pracUiState.turnoverWindow || "12m";
   const bq = normalizeSearchText(pracUiState.benchQuery || "");
   const filteredFirms = (atlas.firms || []).filter((f) => {
     if (pracUiState.benchScope === "sponsors" && !f.isSponsor) return false;
@@ -21525,118 +22633,135 @@ function renderPractitionerBenchTab(root, atlas) {
     if (pracUiState.benchScope === "intl" && firmNatureBucket(f.nature) !== "intl") return false;
     if (pracUiState.benchScope === "hk_boutique" && firmNatureBucket(f.nature) !== "hk_boutique") return false;
     if (!bq) return true;
-    return (idx.firmFullBlob.get(f.ce) || "").includes(bq);
+    return matchesMultiTokenSearch(idx.firmFullBlob.get(f.ce) || "", bq);
   });
 
   const sortKey = pracUiState.benchSort || "spCount";
+  const dirMul = pracUiState.benchSortDir === "asc" ? -1 : 1;
+  const tcRank = (f) => {
+    const s = resolveTcStatus(f);
+    return s === "solo" ? 2 : s === "coadviser" ? 1 : 0;
+  };
   filteredFirms.sort((a, b) => {
     const ba = a.bench || {}, bb = b.bench || {};
-    if (sortKey === "hkRepCount") return ((bb.tranches?.hkFullTimeRepCount ?? b.repCount) - (ba.tranches?.hkFullTimeRepCount ?? a.repCount)) || (b.spCount - a.spCount);
-    if (sortKey === "itpShare") return ((bb.tranches?.itpSharePct ?? -1) - (ba.tranches?.itpSharePct ?? -1)) || ((bb.tranches?.itpRepCount || 0) - (ba.tranches?.itpRepCount || 0));
-    if (sortKey === "rep5yPlus") return (resolveRoPipeline(bb).rep5yPlusCount - resolveRoPipeline(ba).rep5yPlusCount) || (b.repCount - a.repCount);
-    if (sortKey === "spAvgYrs") return ((bb.sp?.avgYrs ?? -1) - (ba.sp?.avgYrs ?? -1)) || (b.spCount - a.spCount);
-    if (sortKey === "repAvgYrs") {
+    let cmp = 0;
+    if (sortKey === "name") {
+      cmp = String(b.displayName || b.nameEn || "").localeCompare(String(a.displayName || a.nameEn || ""), "zh-Hans-CN");
+    } else if (sortKey === "hkRepCount") {
+      cmp = ((bb.tranches?.hkFullTimeRepCount ?? b.repCount) - (ba.tranches?.hkFullTimeRepCount ?? a.repCount)) || (b.spCount - a.spCount);
+    } else if (sortKey === "itpShare") {
+      cmp = ((bb.tranches?.itpSharePct ?? -1) - (ba.tranches?.itpSharePct ?? -1)) || ((bb.tranches?.itpRepCount || 0) - (ba.tranches?.itpRepCount || 0));
+    } else if (sortKey === "homegrownPct") {
+      cmp = ((bb.homegrown?.totalPct ?? -1) - (ba.homegrown?.totalPct ?? -1)) || ((bb.homegrown?.totalCount || 0) - (ba.homegrown?.totalCount || 0));
+    } else if (sortKey === "rep5yPlus") {
+      cmp = (resolveRoPipeline(bb).rep5yPlusCount - resolveRoPipeline(ba).rep5yPlusCount) || (b.repCount - a.repCount);
+    } else if (sortKey === "spAvgYrs") {
+      cmp = ((bb.sp?.avgYrs ?? -1) - (ba.sp?.avgYrs ?? -1)) || (b.spCount - a.spCount);
+    } else if (sortKey === "repAvgYrs") {
       const ra = isRegular ? (ba.repHk?.avgYrs ?? -1) : (ba.rep?.avgYrs ?? -1);
       const rb = isRegular ? (bb.repHk?.avgYrs ?? -1) : (bb.rep?.avgYrs ?? -1);
-      return (rb - ra) || (b.repCount - a.repCount);
-    }
-    if (sortKey === "turnover") {
+      cmp = (rb - ra) || (b.repCount - a.repCount);
+    } else if (sortKey === "turnover") {
       const twa = resolveTurnoverWindow(ba, winKey, isRegular);
       const twb = resolveTurnoverWindow(bb, winKey, isRegular);
-      const netA = (twa.freshIn + twa.latRepIn + twa.latRoIn) - (twa.repOut + twa.roOut);
-      const netB = (twb.freshIn + twb.latRepIn + twb.latRoIn) - (twb.repOut + twb.roOut);
-      return (netB - netA) || (b.repCount - a.repCount);
+      const netA = (twa.freshIn + twa.latRepIn + twa.latRoIn) - twa.totalOut;
+      const netB = (twb.freshIn + twb.latRepIn + twb.latRoIn) - twb.totalOut;
+      cmp = (netB - netA) || (b.repCount - a.repCount);
+    } else if (sortKey === "promos3y") {
+      cmp = (resolveRoPipeline(bb).internalPromotions3y - resolveRoPipeline(ba).internalPromotions3y) || (b.spCount - a.spCount);
+    } else if (sortKey === "tcStatus") {
+      cmp = (tcRank(b) - tcRank(a)) || ((b.soloTcroCount || 0) - (a.soloTcroCount || 0));
+    } else {
+      cmp = (b.spCount - a.spCount) || ((bb.tranches?.hkFullTimeRepCount ?? b.repCount) - (ba.tranches?.hkFullTimeRepCount ?? a.repCount)) || (b.roCount - a.roCount);
     }
-    if (sortKey === "promos3y") return (resolveRoPipeline(bb).internalPromotions3y - resolveRoPipeline(ba).internalPromotions3y) || (b.spCount - a.spCount);
-    return (b.spCount - a.spCount) || ((bb.tranches?.hkFullTimeRepCount ?? b.repCount) - (ba.tranches?.hkFullTimeRepCount ?? a.repCount)) || (b.roCount - a.roCount);
+    return cmp * dirMul;
   });
+  return filteredFirms;
+}
 
-  const tableRowsHtml = filteredFirms.map((f) => {
-    const b = f.bench || {};
-    const tr = b.tranches || {};
-    const regRep = tr.hkFullTimeRepCount ?? f.repCount;
-    const itpRep = tr.itpRepCount || 0;
-    const itpPct = tr.itpSharePct != null ? tr.itpSharePct.toFixed(0) : "0";
-    const repBench = isRegular ? (b.repHk || b.rep) : b.rep;
-    const pipe = resolveRoPipeline(b);
-    const tw = resolveTurnoverWindow(b, winKey, isRegular);
-    const inCnt = tw.freshIn + tw.latRepIn + tw.latRoIn;
-    const outCnt = tw.repOut + tw.roOut;
-    const isSel = activeFirm && f.ce === activeFirm.ce;
-    const activeRepCnt = isRegular ? regRep : f.repCount;
-    const ratio = f.roCount > 0 ? `${(activeRepCnt / f.roCount).toFixed(1)}x` : "—";
-    return `<tr class="bench-firm-row${isSel ? " is-selected" : ""}" data-prac-firm="${escapeHtml(f.ce)}">
-      <td class="prac-firm-cell">
-        <div class="prac-firm-line"><button type="button" class="bench-firm-btn" data-prac-firm="${escapeHtml(f.ce)}"><strong>${escapeHtml(f.displayName || f.nameEn)}</strong></button> <span class="mono-code">${escapeHtml(f.ce)}</span></div>
-        <small class="muted">${escapeHtml(f.nature || f.nameEn)}</small>
-      </td>
-      <td class="col-num prac-nowrap">
-        <div class="prac-triple-counts">
-          <button type="button" class="prac-count-btn" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="sp" title="查看 SP 名册"><b>${f.spCount}</b></button>
-          <span class="muted">/</span>
-          <button type="button" class="prac-count-btn" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="ro" title="查看 RO 名册">${f.roCount}</button>
-          <span class="muted">/</span>
-          <button type="button" class="prac-count-btn" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="${isRegular ? "regular" : "all"}" title="查看持牌代表名册"><b>${activeRepCnt}</b></button>
-        </div>
-        <small class="muted bench-sub-cell">${itpRep > 0 ? `ITP ${itpRep} (${itpPct}%) · ` : ""}${ratio}</small>
-      </td>
-      <td>
-        <div class="bench-cell-stat col-num prac-nowrap"><b>${b.sp?.avgYrs != null ? `${b.sp.avgYrs.toFixed(1)}年` : "—"}</b><small class="muted">${b.sp?.avgFirmYrs != null ? `本机构 ${b.sp.avgFirmYrs.toFixed(1)}y` : ""}</small></div>
-        ${renderTenureStackedBar(b.sp?.dist6, b.sp?.count, true)}
-      </td>
-      <td>
-        <div class="bench-cell-stat col-num prac-nowrap"><b>${repBench?.avgYrs != null ? `${repBench.avgYrs.toFixed(1)}年` : "—"}</b><small class="muted">${repBench?.medianYrs != null ? `中位 ${repBench.medianYrs.toFixed(1)}y` : ""}</small></div>
-        ${renderTenureStackedBar(repBench?.dist6, repBench?.count, true)}
-      </td>
-      <td class="col-num prac-nowrap">
-        <b>${pipe.rep5yPlusCount} 人</b>
-        <small class="muted bench-sub-cell">≥8年 ${pipe.rep8yPlusCount} · 5–8年 ${pipe.rep5to8yCount}</small>
-      </td>
-      <td class="col-num prac-nowrap">
-        <b>+${inCnt} / -${outCnt}</b>
-        <small class="muted bench-sub-cell">晋升 ↑${tw.internalPromo}${tw.latSpIn > 0 ? ` · SP入 ${tw.latSpIn}` : ""}</small>
-      </td>
-      <td class="col-num prac-nowrap"><b>${pipe.internalPromotions3y}</b><small class="muted bench-sub-cell">近3年</small></td>
-      <td class="prac-nowrap">${tcStatusBadgeHtml(f)}</td>
-    </tr>`;
+function getCachedBenchRowHtml(f, winKey, isRegular, idx) {
+  const cacheKey = `${winKey}|${isRegular ? "hk" : "all"}|${f.ce}`;
+  const hit = idx.rowHtmlCache.get(cacheKey);
+  if (hit !== undefined) return hit;
+  const b = f.bench || {};
+  const tr = b.tranches || {};
+  const hg = b.homegrown || null;
+  const regRep = tr.hkFullTimeRepCount ?? f.repCount;
+  const itpRep = tr.itpRepCount || 0;
+  const itpPct = tr.itpSharePct != null ? tr.itpSharePct.toFixed(0) : "0";
+  const repBench = isRegular ? (b.repHk || b.rep) : b.rep;
+  const pipe = resolveRoPipeline(b);
+  const tw = resolveTurnoverWindow(b, winKey, isRegular);
+  const inCnt = tw.freshIn + tw.latRepIn + tw.latRoIn;
+  const outCnt = tw.totalOut;
+  const activeRepCnt = isRegular ? regRep : f.repCount;
+  const ratio = f.roCount > 0 ? `${(activeRepCnt / f.roCount).toFixed(1)}x` : "—";
+  const html = `<tr class="bench-firm-row" data-prac-firm="${escapeHtml(f.ce)}">
+    <td class="prac-firm-cell">
+      <div class="prac-firm-line"><button type="button" class="bench-firm-btn" data-prac-firm="${escapeHtml(f.ce)}"><strong>${escapeHtml(f.displayName || f.nameEn)}</strong></button> <span class="mono-code">${escapeHtml(f.ce)}</span></div>
+      <small class="muted">${escapeHtml(f.nature || f.nameEn)}</small>
+    </td>
+    <td class="col-num prac-nowrap">
+      <div class="prac-triple-counts">
+        <button type="button" class="prac-count-btn" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="sp" title="查看 SP 名册"><b>${f.spCount}</b></button>
+        <span class="muted">/</span>
+        <button type="button" class="prac-count-btn" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="ro" title="查看 RO 名册">${f.roCount}</button>
+        <span class="muted">/</span>
+        <button type="button" class="prac-count-btn" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="${isRegular ? "regular" : "all"}" title="查看持牌代表名册"><b>${activeRepCnt}</b></button>
+      </div>
+      <small class="muted bench-sub-cell">${itpRep > 0 ? `ITP ${itpRep} (${itpPct}%) · ` : ""}${ratio}</small>
+    </td>
+    <td>
+      <div class="bench-cell-stat col-num prac-nowrap"><b>${b.sp?.avgYrs != null ? `${b.sp.avgYrs.toFixed(1)}年` : "—"}</b><small class="muted">${b.sp?.avgFirmYrs != null ? `本机构 ${b.sp.avgFirmYrs.toFixed(1)}y` : ""}</small></div>
+      ${renderTenureStackedBar(b.sp?.dist6, b.sp?.count, true)}
+    </td>
+    <td>
+      <div class="bench-cell-stat col-num prac-nowrap"><b>${repBench?.avgYrs != null ? `${repBench.avgYrs.toFixed(1)}年` : "—"}</b><small class="muted">${repBench?.medianYrs != null ? `中位 ${repBench.medianYrs.toFixed(1)}y` : ""}</small></div>
+      ${renderTenureStackedBar(repBench?.dist6, repBench?.count, true)}
+    </td>
+    <td class="col-num prac-nowrap">
+      <b>${hg && hg.totalPct != null ? `${hg.totalPct.toFixed(1)}%` : "—"}</b>
+      <small class="muted bench-sub-cell">${hg ? `${hg.totalCount}/${hg.totalBase} 人` : ""}</small>
+    </td>
+    <td class="col-num prac-nowrap">
+      <b>${pipe.rep5yPlusCount} 人</b>
+      <small class="muted bench-sub-cell">≥8年 ${pipe.rep8yPlusCount} · 5–8年 ${pipe.rep5to8yCount}</small>
+    </td>
+    <td class="col-num prac-nowrap">
+      <b>+${inCnt} / -${outCnt}</b>
+      <small class="muted bench-sub-cell">晋升 +${tw.internalPromo}${tw.latSpIn > 0 ? ` · SP入 ${tw.latSpIn}` : ""}</small>
+    </td>
+    <td class="col-num prac-nowrap"><b>${pipe.internalPromotions3y}</b><small class="muted bench-sub-cell">近3年</small></td>
+    <td class="prac-nowrap">${tcStatusBadgeHtml(f)}</td>
+  </tr>`;
+  idx.rowHtmlCache.set(cacheKey, html);
+  return html;
+}
+
+function renderBenchTableRowsHtml(atlas) {
+  const idx = getPractitionerIndex();
+  const isRegular = pracUiState.repLens !== "all";
+  const winKey = pracUiState.turnoverWindow || "12m";
+  const activeFirm = resolvePractitionerFirm(idx, state.pracFirm);
+  const filteredFirms = getFilteredSortedBenchFirms(atlas);
+  if (!filteredFirms.length) return '<tr><td colspan="9" class="empty-state-row">未找到匹配机构</td></tr>';
+  const activeCe = activeFirm?.ce || "";
+  return filteredFirms.map((f) => {
+    const raw = getCachedBenchRowHtml(f, winKey, isRegular, idx);
+    return f.ce === activeCe ? raw.replace('class="bench-firm-row"', 'class="bench-firm-row is-selected"') : raw;
   }).join("");
+}
 
+function mountPractitionerBenchShell(root, atlas, verStr) {
+  const st = atlas.stats || {};
+  const sortKey = pracUiState.benchSort || "spCount";
+  root.dataset.pracShellTab = "bench";
+  root.dataset.pracShellVer = verStr;
   root.innerHTML = `
-    <div class="bench-lens-bar" role="region" aria-label="持牌代表统计口径切换">
-      <div class="bench-lens-copy">
-        <strong>第六类持牌代表结构（香港证监会公众登记册）</strong>
-        <span class="muted">全市场 ${(st.totalType6RepCount || 0).toLocaleString("en-US")} 席 = 常规持牌代表 <b>${(mktTr.hkFullTimeRepCount || 0).toLocaleString("en-US")}</b>（保荐业务 ${(mktTr.hkSponsorRepCount || 0).toLocaleString("en-US")} · 非保荐业务 ${(mktTr.hkNonSponsorRepCount || 0).toLocaleString("en-US")}） + 短期访港 ITP <b>${(mktTr.itpRepCount || 0).toLocaleString("en-US")}</b>（${(mktTr.itpSharePct || 0).toFixed(1)}%）</span>
-      </div>
-      <div class="tc-filter-pills" role="group" aria-label="代表口径选择">
-        <button type="button" class="tc-filter-pill${isRegular ? " is-active" : ""}" data-prac-lens="hk">常规持牌代表（不含短期访港 ITP）</button>
-        <button type="button" class="tc-filter-pill${!isRegular ? " is-active" : ""}" data-prac-lens="all">全部持牌代表（含短期访港 ITP）</button>
-      </div>
-    </div>
-    <div class="tc-pulse-grid bench-kpi-grid" role="region" aria-label="全市场第六类持牌年资概览">
-      <div class="tc-pulse-card is-static">
-        <span>保荐人主要人员 SP 年资</span>
-        <strong class="col-num">${mktSp.avgYrs != null ? `${mktSp.avgYrs.toFixed(1)} 年` : "—"}</strong>
-        <small>共 ${st.spCount || 0} 人 · 中位 ${mktSp.medianYrs != null ? `${mktSp.medianYrs.toFixed(1)}` : "—"} 年 · 本机构均值 ${mktSp.avgFirmYrs != null ? `${mktSp.avgFirmYrs.toFixed(1)}` : "—"} 年</small>
-      </div>
-      <div class="tc-pulse-card is-static">
-        <span>${isRegular ? "常规持牌代表年资（不含 ITP）" : "全部持牌代表年资（含 ITP）"}</span>
-        <strong class="col-num">${mktRepActive.avgYrs != null ? `${mktRepActive.avgYrs.toFixed(1)} 年` : "—"}</strong>
-        <small>共 ${(mktRepActive.count || 0).toLocaleString("en-US")} 席 · 中位 ${mktRepActive.medianYrs != null ? `${mktRepActive.medianYrs.toFixed(1)}` : "—"} 年 · 短期访港 ITP ${(mktTr.itpRepCount || 0).toLocaleString("en-US")} 席</small>
-      </div>
-      <div class="tc-pulse-card is-static">
-        <span>满 5 年常规持牌代表（未任 RO）</span>
-        <strong class="col-num">${(mktPipe.rep5yPlusCount || 0).toLocaleString("en-US")} 人</strong>
-        <small>≥8年 ${(mktPipe.rep8yPlusCount || 0).toLocaleString("en-US")} · 5–8年 ${(mktPipe.rep5to8yCount || 0).toLocaleString("en-US")} · 3–5年 ${(mktPipe.rep3to5yCount || 0).toLocaleString("en-US")}</small>
-      </div>
-      <div class="tc-pulse-card is-static">
-        <span>首次获批 RO 中位年资</span>
-        <strong class="col-num">${mktPipe.medianPromoTenureYrs != null ? `${mktPipe.medianPromoTenureYrs.toFixed(1)} 年` : "—"}</strong>
-        <small>近 3 年内部 Rep → RO 晋升 ${(mktPipe.internalPromotions3y || 0).toLocaleString("en-US")} 人</small>
-      </div>
-    </div>
-    ${spotlightHtml}
+    <div id="pracBenchLensMount">${renderBenchLensAndKpisHtml(atlas)}</div>
+    <div id="pracSpotlightMount">${renderBenchSpotlightHtml(atlas)}</div>
     <div class="tc-toolbar">
-      <div class="tc-filter-pills">
+      <div class="tc-filter-pills" id="pracBenchScopePills">
         <button type="button" class="tc-filter-pill${pracUiState.benchScope === "sponsors" ? " is-active" : ""}" data-prac-scope="sponsors">保荐机构 (${st.sponsorFirmCount || 116})</button>
         <button type="button" class="tc-filter-pill${pracUiState.benchScope === "all" ? " is-active" : ""}" data-prac-scope="all">全部六号牌 (${st.firmCount || 146})</button>
         <button type="button" class="tc-filter-pill${pracUiState.benchScope === "cn" ? " is-active" : ""}" data-prac-scope="cn">中资机构</button>
@@ -21644,9 +22769,10 @@ function renderPractitionerBenchTab(root, atlas) {
         <button type="button" class="tc-filter-pill${pracUiState.benchScope === "hk_boutique" ? " is-active" : ""}" data-prac-scope="hk_boutique">港资及其他</button>
       </div>
       <div class="bench-toolbar-right">
-        <div class="tc-filter-pills" role="group" aria-label="排序指标">
+        <div class="tc-filter-pills" id="pracBenchSortPills" role="group" aria-label="排序指标">
           <button type="button" class="tc-filter-pill${sortKey === "spCount" ? " is-active" : ""}" data-prac-sort="spCount">按 SP</button>
           <button type="button" class="tc-filter-pill${sortKey === "hkRepCount" ? " is-active" : ""}" data-prac-sort="hkRepCount">按常规代表</button>
+          <button type="button" class="tc-filter-pill${sortKey === "homegrownPct" ? " is-active" : ""}" data-prac-sort="homegrownPct">按原生占比</button>
           <button type="button" class="tc-filter-pill${sortKey === "itpShare" ? " is-active" : ""}" data-prac-sort="itpShare">按 ITP 占比</button>
           <button type="button" class="tc-filter-pill${sortKey === "rep5yPlus" ? " is-active" : ""}" data-prac-sort="rep5yPlus">按满5年代表</button>
           <button type="button" class="tc-filter-pill${sortKey === "spAvgYrs" ? " is-active" : ""}" data-prac-sort="spAvgYrs">按 SP 年资</button>
@@ -21658,216 +22784,446 @@ function renderPractitionerBenchTab(root, atlas) {
       </div>
     </div>
     <div class="table-wrap"><table class="tc-matrix-table bench-matrix-table">
-      <thead><tr>
-        <th>机构与背景（点击展开上方分析）</th>
-        <th class="col-num">SP / RO / ${isRegular ? "常规代表" : "全部代表"}</th>
-        <th>SP 年资分布</th>
-        <th>${isRegular ? "常规代表年资分布" : "全部代表年资分布"}</th>
-        <th class="col-num">≥5年常规代表</th>
-        <th class="col-num">${PRAC_WINDOW_LABELS[winKey] || "近12月"}变动</th>
-        <th class="col-num">近3年晋升</th>
-        <th>收购守则资格</th>
-      </tr></thead>
-      <tbody>${tableRowsHtml || '<tr><td colspan="8" class="empty-state-row">未找到匹配机构</td></tr>'}</tbody>
+      <thead id="pracBenchTableHead">${renderBenchTableHeadHtml()}</thead>
+      <tbody id="pracBenchTableBody" data-bench-table-sig="${escapeHtml(`${pracUiState.benchScope}|${pracUiState.benchQuery}|${pracUiState.repLens}|${pracUiState.turnoverWindow}`)}">${renderBenchTableRowsHtml(atlas)}</tbody>
     </table></div>
-    <p class="snapshot-meta prac-footnote">${escapeHtml(atlas.pdpoScopeNote || "")} · 短期访港牌照（ITP，Itinerant Professionals）依据香港证监会《胜任能力指引》及个人牌照附带之访港执业日数上限（45 日/30 日）法定条件区分。</p>
+    <p class="snapshot-meta prac-footnote">${escapeHtml(atlas.pdpoScopeNote || "")} · 流动专业人员（ITP，Itinerant Professionals）依据香港证监会《胜任能力指引》及个人牌照附带之访港执业日数上限（45 日/30 日）法定条件区分。</p>
   `;
   const bInp = document.getElementById("pracBenchSearchInput");
   if (bInp) {
-    bInp.addEventListener("input", () => {
-      pracUiState.benchQuery = bInp.value;
-      renderPractitionersView();
-      const nextInp = document.getElementById("pracBenchSearchInput");
-      if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(nextInp.value.length, nextInp.value.length); }
-    });
+    bindImeSafeSearchInput(bInp, (val) => {
+      pracUiState.benchQuery = val;
+      updateBenchTableOnly();
+    }, 100);
   }
   const rInp = document.getElementById("pracRosterSearchInput");
   if (rInp) {
-    rInp.addEventListener("input", () => {
-      pracUiState.rosterQuery = rInp.value;
+    bindImeSafeSearchInput(rInp, (val) => {
+      pracUiState.rosterQuery = val;
       pracUiState.rosterLimit = 60;
-      renderPractitionersView();
-      const nextR = document.getElementById("pracRosterSearchInput");
-      if (nextR) { nextR.focus(); nextR.setSelectionRange(nextR.value.length, nextR.value.length); }
+      updateBenchRosterRowsOnly();
+    }, 100);
+  }
+}
+
+function updateBenchLensAndAll() {
+  const atlas = state.practitionerAtlas;
+  if (!atlas) return;
+  const lensMount = document.getElementById("pracBenchLensMount");
+  if (lensMount) lensMount.innerHTML = renderBenchLensAndKpisHtml(atlas);
+  updateBenchSpotlight();
+  updateBenchTableOnly();
+}
+
+function updateBenchSpotlight(prevFirmCe = "") {
+  const atlas = state.practitionerAtlas;
+  if (!atlas) return;
+  const spotMount = document.getElementById("pracSpotlightMount");
+  if (spotMount) {
+    spotMount.innerHTML = renderBenchSpotlightHtml(atlas);
+    const rInp = document.getElementById("pracRosterSearchInput");
+    if (rInp) {
+      bindImeSafeSearchInput(rInp, (val) => {
+        pracUiState.rosterQuery = val;
+        pracUiState.rosterLimit = 60;
+        updateBenchRosterRowsOnly();
+      }, 100);
+    }
+  }
+  // Toggle .is-selected on ONLY the two affected <tr> rows (O(1) DOM ops)
+  const tbody = document.getElementById("pracBenchTableBody");
+  if (tbody) {
+    const activeFirm = resolvePractitionerFirm(getPractitionerIndex(), state.pracFirm);
+    const nextCe = activeFirm?.ce || "";
+    const escAttr = (v) => (typeof CSS !== "undefined" && typeof CSS.escape === "function" ? CSS.escape(v) : String(v || "").replace(/"/g, '\\"'));
+    const oldRow = prevFirmCe
+      ? tbody.querySelector(`tr[data-prac-firm="${escAttr(prevFirmCe)}"]`)
+      : tbody.querySelector("tr.is-selected");
+    if (oldRow && oldRow.dataset.pracFirm !== nextCe) oldRow.classList.remove("is-selected");
+    if (nextCe) {
+      const nextRow = tbody.querySelector(`tr[data-prac-firm="${escAttr(nextCe)}"]`);
+      if (nextRow) nextRow.classList.add("is-selected");
+    }
+  }
+}
+
+function updateBenchFunnelOnly() {
+  const atlas = state.practitionerAtlas;
+  if (!atlas) return;
+  const idx = getPractitionerIndex();
+  const activeFirm = resolvePractitionerFirm(idx, state.pracFirm);
+  const fMount = document.getElementById("pracFunnelMount");
+  if (fMount) fMount.innerHTML = renderBenchFunnelHtml(activeFirm, atlas);
+  const mMount = document.getElementById("pracSpotMovesMount");
+  if (mMount) mMount.innerHTML = renderSpotlightMovementPanel(activeFirm, atlas, idx);
+}
+
+function updateBenchSpotMovesOnly() {
+  const atlas = state.practitionerAtlas;
+  if (!atlas) return;
+  const idx = getPractitionerIndex();
+  const activeFirm = resolvePractitionerFirm(idx, state.pracFirm);
+  const mMount = document.getElementById("pracSpotMovesMount");
+  if (mMount) mMount.innerHTML = renderSpotlightMovementPanel(activeFirm, atlas, idx);
+  const focus = pracUiState.corridorFocus;
+  const fMount = document.getElementById("pracFunnelMount");
+  if (fMount) {
+    fMount.querySelectorAll(".funnel-corridor-pill").forEach((pill) => {
+      const hit = Boolean(focus && focus.kind === "corridor" && pill.dataset.pracCorridorDir === focus.dir && pill.dataset.pracCorridorPeer === focus.peerCe);
+      pill.classList.toggle("is-active", hit);
+    });
+    fMount.querySelectorAll(".fn-bucket-card").forEach((card) => {
+      const hit = Boolean(focus && focus.kind === "bucket" && card.dataset.pracFlowBucket === focus.bucketKey);
+      card.classList.toggle("is-active", hit);
     });
   }
 }
 
-function renderPractitionerTakeoversTab(root, atlas) {
+function updateBenchTableOnly() {
+  const atlas = state.practitionerAtlas;
+  if (!atlas) return;
+  const thead = document.getElementById("pracBenchTableHead");
+  const tbody = document.getElementById("pracBenchTableBody");
+  if (thead) thead.innerHTML = renderBenchTableHeadHtml();
+  if (tbody) {
+    const sig = `${pracUiState.benchScope}|${pracUiState.benchQuery}|${pracUiState.repLens}|${pracUiState.turnoverWindow}`;
+    const filteredFirms = getFilteredSortedBenchFirms(atlas);
+    const canReorderInPlace = typeof document.createDocumentFragment === "function"
+      && tbody.dataset.benchTableSig === sig
+      && filteredFirms.length > 0
+      && tbody.children.length === filteredFirms.length;
+    if (canReorderInPlace) {
+      const rowByCe = new Map();
+      for (const tr of tbody.children) {
+        const ce = tr.dataset?.pracFirm;
+        if (ce) rowByCe.set(ce, tr);
+      }
+      if (rowByCe.size === filteredFirms.length) {
+        const frag = document.createDocumentFragment();
+        for (const f of filteredFirms) {
+          const tr = rowByCe.get(f.ce);
+          if (tr) frag.appendChild(tr);
+        }
+        tbody.appendChild(frag);
+      } else {
+        tbody.innerHTML = renderBenchTableRowsHtml(atlas);
+      }
+    } else {
+      tbody.innerHTML = renderBenchTableRowsHtml(atlas);
+      tbody.dataset.benchTableSig = sig;
+    }
+  }
+  document.querySelectorAll("#pracBenchScopePills [data-prac-scope]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.pracScope === pracUiState.benchScope);
+  });
+  document.querySelectorAll("#pracBenchSortPills [data-prac-sort]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.pracSort === pracUiState.benchSort);
+  });
+}
+
+function renderTakeoversHeadHtml() {
+  const sk = pracUiState.tcSort || "soloTcroCount";
+  const sd = pracUiState.tcSortDir || "desc";
+  return `<tr>
+    ${renderSortableTh("持牌法团与 CE#", "name", sk, sd, "data-prac-tc-th-sort")}
+    ${renderSortableTh("收购守则签署资格", "tcStatus", sk, sd, "data-prac-tc-th-sort")}
+    ${renderSortableTh("TCRO-Solo", "soloTcroCount", sk, sd, "data-prac-tc-th-sort", "col-num")}
+    ${renderSortableTh("TCRO-Joint", "coadviserTcroCount", sk, sd, "data-prac-tc-th-sort", "col-num")}
+    ${renderSortableTh("库内守则先例", "tcTxCount", sk, sd, "data-prac-tc-th-sort", "col-num")}
+    ${renderSortableTh("官方登记", "ce", sk, sd, "data-prac-tc-th-sort", "col-num")}
+  </tr>`;
+}
+
+function renderTakeoversRowsHtml(atlas) {
   const idx = getPractitionerIndex();
-  const st = atlas.stats || {};
   const q = normalizeSearchText(pracUiState.tcQuery || "");
   const allFirms = atlas.firms || [];
-  const soloCount = st.soloTcFirmCount ?? allFirms.filter((f) => resolveTcStatus(f) === "solo").length;
-  const coadvCount = st.coadviserTcFirmCount ?? allFirms.filter((f) => resolveTcStatus(f) === "coadviser").length;
-
   const firms = allFirms.filter((f) => {
     const fSt = resolveTcStatus(f);
     if (pracUiState.tcTier === "solo" && fSt !== "solo") return false;
     if (pracUiState.tcTier === "coadv" && fSt !== "coadviser") return false;
+    if (pracUiState.tcTier === "none" && fSt !== "none") return false;
     if (pracUiState.tcTier === "has_tc_tx" && !(f.tcTxCount > 0)) return false;
     if (!q) return true;
-    const firmBlob = normalizeSearchText([f.ce, f.displayName, f.nameZh, f.nameEn].join(" "));
-    if (firmBlob.includes(q)) return true;
-    return (f.soloTcroCes || []).concat(f.spCes || []).some((pce) => {
-      const p = idx.personByCe.get(pce);
-      return p && normalizeSearchText([p.ce, p.nameZh, p.nameEn].join(" ")).includes(q);
-    });
+    return matchesMultiTokenSearch(idx.firmTcBlob.get(f.ce) || idx.firmFullBlob.get(f.ce) || "", q);
   });
 
-  const rowsHtml = firms.slice(0, 146).map((f) => {
-    const fSt = resolveTcStatus(f);
-    const condSummary = f.corpTcConditions?.[0]?.zh
-      || f.corpTcConditions?.[0]?.en
-      || (fSt === "solo" ? "香港证监会公开登记册未见附加限制条件" : fSt === "coadviser" ? "须与另一名合资格顾问共同行事" : "一般第六类持牌条件");
+  const sk = pracUiState.tcSort || "soloTcroCount";
+  const dirMul = pracUiState.tcSortDir === "asc" ? -1 : 1;
+  const tcRank = (f) => {
+    const s = resolveTcStatus(f);
+    return s === "solo" ? 2 : s === "coadviser" ? 1 : 0;
+  };
+  firms.sort((a, b) => {
+    let cmp = 0;
+    if (sk === "name") cmp = String(b.displayName || b.nameEn || "").localeCompare(String(a.displayName || a.nameEn || ""), "zh-Hans-CN");
+    else if (sk === "ce") cmp = String(b.ce || "").localeCompare(String(a.ce || ""));
+    else if (sk === "tcStatus") cmp = (tcRank(b) - tcRank(a)) || ((b.soloTcroCount || 0) - (a.soloTcroCount || 0));
+    else if (sk === "coadviserTcroCount") cmp = ((b.coadviserTcroCount || 0) - (a.coadviserTcroCount || 0)) || ((b.soloTcroCount || 0) - (a.soloTcroCount || 0));
+    else if (sk === "tcTxCount") cmp = ((b.tcTxCount || 0) - (a.tcTxCount || 0)) || ((b.soloTcroCount || 0) - (a.soloTcroCount || 0));
+    else cmp = ((b.soloTcroCount || 0) - (a.soloTcroCount || 0)) || (tcRank(b) - tcRank(a)) || ((b.tcTxCount || 0) - (a.tcTxCount || 0));
+    return cmp * dirMul;
+  });
+
+  return firms.map((f) => {
+    const soloCnt = f.soloTcroCount || 0;
+    const jointCnt = f.coadviserTcroCount || 0;
+    const sfcUrl = resolvePractitionerSfcUrl(f, true);
+    const txCell = f.tcTxCount > 0 ? `<b>${f.tcTxCount}</b> 宗` : `<span class="muted">—</span>`;
     return `<tr class="bench-firm-row" data-prac-firm="${escapeHtml(f.ce)}">
       <td class="prac-firm-cell">
         <div class="prac-firm-line"><button type="button" class="bench-firm-btn" data-prac-firm="${escapeHtml(f.ce)}"><strong>${escapeHtml(f.displayName || f.nameEn)}</strong></button> <span class="mono-code">${escapeHtml(f.ce)}</span></div>
         <small class="muted">${escapeHtml(f.nameEn)}</small>
       </td>
       <td class="prac-nowrap">${tcStatusBadgeHtml(f)}</td>
-      <td>${renderInlinePersonLinks(f.soloTcroCes, idx.personByCe, 3, f.ce, "solo")}</td>
-      <td class="col-num prac-nowrap">
-        <div class="prac-triple-counts">
-          <button type="button" class="prac-count-btn" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="sp" title="查看 SP"><b>${f.spCount}</b></button>
-          <span class="muted">/</span>
-          <button type="button" class="prac-count-btn" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="ro" title="查看 RO">${f.roCount}</button>
-          <span class="muted">/</span>
-          <button type="button" class="prac-count-btn" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="all" title="查看持牌代表">${f.repCount}</button>
-        </div>
-      </td>
-      <td class="col-num prac-nowrap">${f.tcTxCount > 0 ? `<b>${f.tcTxCount}</b> 宗` : (f.txCount > 0 ? `${f.txCount} 宗` : "—")}</td>
-      <td class="prac-cond-cell"><small class="muted">${escapeHtml(condSummary.slice(0, 56))}${condSummary.length > 56 ? "…" : ""}</small> <a class="prac-ext-link" href="${escapeHtml(f.sfcUrl)}" target="_blank" rel="noreferrer">SFC ↗</a></td>
+      <td class="col-num prac-nowrap">${soloCnt > 0 ? `<button type="button" class="prac-tcro-pill is-solo" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="tcro_solo" title="点击查看 ${escapeHtml(f.displayName || f.nameEn)} TCRO-Solo 负责人员名册"><b>${soloCnt}</b> 位</button>` : `<span class="muted">0</span>`}</td>
+      <td class="col-num prac-nowrap">${jointCnt > 0 ? `<button type="button" class="prac-tcro-pill is-joint" data-open-firm-roster="${escapeHtml(f.ce)}" data-roster-role="tcro_joint" title="点击查看 ${escapeHtml(f.displayName || f.nameEn)} TCRO-Joint 负责人员名册"><b>${jointCnt}</b> 位</button>` : `<span class="muted">0</span>`}</td>
+      <td class="col-num prac-nowrap">${txCell}</td>
+      <td class="col-num prac-nowrap"><a class="prac-ext-link" href="${escapeHtml(sfcUrl)}" target="_blank" rel="noreferrer">SFC ↗</a></td>
     </tr>`;
-  }).join("");
+  }).join("") || '<tr><td colspan="6" class="empty-state-row">未找到匹配机构或负责人员</td></tr>';
+}
 
+function mountPractitionerTakeoversShell(root, atlas, verStr) {
+  const st = atlas.stats || {};
+  const allFirms = atlas.firms || [];
+  const soloCount = st.soloTcFirmCount ?? allFirms.filter((f) => resolveTcStatus(f) === "solo").length;
+  const coadvCount = st.coadviserTcFirmCount ?? allFirms.filter((f) => resolveTcStatus(f) === "coadviser").length;
+  const noneCount = Math.max(0, allFirms.length - soloCount - coadvCount);
+  const precCount = st.firmsWithTcPrecedents ?? allFirms.filter((f) => (f.tcTxCount || 0) > 0).length;
+
+  root.dataset.pracShellTab = "takeovers";
+  root.dataset.pracShellVer = verStr;
   root.innerHTML = `
-    <div class="tc-pulse-grid" role="region" aria-label="收购守则签署资格汇总">
-      <button type="button" class="tc-pulse-card${pracUiState.tcTier === "solo" ? " is-active" : ""}" data-prac-tier="${pracUiState.tcTier === "solo" ? "all" : "solo"}">
-        <span>收购守则 · 独立签署机构</span>
+    <div class="tc-pulse-grid" id="pracTcPulseMount" role="region" aria-label="收购守则签署资格汇总">
+      <button type="button" class="tc-pulse-card${pracUiState.tcTier === "solo" ? " is-active" : ""}" data-prac-tier="${pracUiState.tcTier === "solo" ? "all" : "solo"}" data-tc-card-key="solo">
+        <span>独立签署机构</span>
         <strong class="col-num">${soloCount} 家</strong>
-        <small>共 ${st.soloTcroCount || 0} 位具备独立签署资格 RO</small>
+        <small>共 ${st.soloTcroCount || 0} 位 TCRO-Solo 负责人员</small>
       </button>
-      <button type="button" class="tc-pulse-card${pracUiState.tcTier === "coadv" ? " is-active" : ""}" data-prac-tier="${pracUiState.tcTier === "coadv" ? "all" : "coadv"}">
-        <span>收购守则 · 须合作签署机构</span>
+      <button type="button" class="tc-pulse-card${pracUiState.tcTier === "coadv" ? " is-active" : ""}" data-prac-tier="${pracUiState.tcTier === "coadv" ? "all" : "coadv"}" data-tc-card-key="coadv">
+        <span>须合作签署机构</span>
         <strong class="col-num">${coadvCount} 家</strong>
-        <small>须与另一名合资格顾问共同行事</small>
+        <small>共 ${st.coadviserTcroCount || 0} 位 TCRO-Joint 负责人员</small>
       </button>
-      <button type="button" class="tc-pulse-card${pracUiState.tcTier === "has_tc_tx" ? " is-active" : ""}" data-prac-tier="${pracUiState.tcTier === "has_tc_tx" ? "all" : "has_tc_tx"}">
-        <span>库内收购守则交易署名机构</span>
-        <strong class="col-num">${st.firmsWithTcPrecedents || 0} 家</strong>
+      <button type="button" class="tc-pulse-card${pracUiState.tcTier === "has_tc_tx" ? " is-active" : ""}" data-prac-tier="${pracUiState.tcTier === "has_tc_tx" ? "all" : "has_tc_tx"}" data-tc-card-key="has_tc_tx">
+        <span>库内守则先例机构</span>
+        <strong class="col-num">${precCount} 家</strong>
         <small>对应交易与重组先例库公开署名</small>
       </button>
-      <div class="tc-pulse-card is-static">
+      <button type="button" class="tc-pulse-card${pracUiState.tcTier === "all" ? " is-active" : ""}" data-prac-tier="all" data-tc-card-key="all">
         <span>纳入追踪第六类机构</span>
         <strong class="col-num">${allFirms.length} 家</strong>
         <small>SFC 登记册截至 ${escapeHtml(atlas.asOfDate || "—")}</small>
-      </div>
+      </button>
     </div>
     <div class="tc-toolbar">
-      <div class="tc-filter-pills">
+      <div class="tc-filter-pills" id="pracTcFilterPills">
         <button type="button" class="tc-filter-pill${pracUiState.tcTier === "all" ? " is-active" : ""}" data-prac-tier="all">全部 (${allFirms.length})</button>
         <button type="button" class="tc-filter-pill${pracUiState.tcTier === "solo" ? " is-active" : ""}" data-prac-tier="solo">独立签署 (${soloCount})</button>
         <button type="button" class="tc-filter-pill${pracUiState.tcTier === "coadv" ? " is-active" : ""}" data-prac-tier="coadv">须合作签署 (${coadvCount})</button>
-        <button type="button" class="tc-filter-pill${pracUiState.tcTier === "has_tc_tx" ? " is-active" : ""}" data-prac-tier="has_tc_tx">库内有先例</button>
+        <button type="button" class="tc-filter-pill${pracUiState.tcTier === "none" ? " is-active" : ""}" data-prac-tier="none">无收购守则签字权 (${noneCount})</button>
+        <button type="button" class="tc-filter-pill${pracUiState.tcTier === "has_tc_tx" ? " is-active" : ""}" data-prac-tier="has_tc_tx">库内守则先例 (${precCount})</button>
       </div>
-      <input type="search" id="tcAtlasSearchInput" class="tc-search-input" value="${escapeHtml(pracUiState.tcQuery)}" placeholder="搜机构名、CE# 或独立签署 RO 姓名…" aria-label="检索收购守则签署机构或负责人" />
+      <input type="search" id="tcAtlasSearchInput" class="tc-search-input" value="${escapeHtml(pracUiState.tcQuery)}" placeholder="搜机构名、CE# 或收购守则签署 RO 姓名…" aria-label="检索收购守则签署机构或负责人" />
     </div>
     <div class="table-wrap"><table class="tc-matrix-table prac-tc-table">
-      <thead><tr>
-        <th>持牌法团与 CE#</th>
-        <th>收购守则签署资格</th>
-        <th>独立签署负责人员（点击查履历）</th>
-        <th class="col-num">SP / RO / 代表</th>
-        <th class="col-num">库内先例</th>
-        <th>法定牌照条件与官方核验</th>
-      </tr></thead>
-      <tbody>${rowsHtml || '<tr><td colspan="6" class="empty-state-row">未找到匹配机构或负责人员</td></tr>'}</tbody>
+      <thead id="tcAtlasTableHead">${renderTakeoversHeadHtml()}</thead>
+      <tbody id="tcAtlasTableBody">${renderTakeoversRowsHtml(atlas)}</tbody>
     </table></div>
-    <p class="snapshot-meta prac-footnote">${escapeHtml(atlas.pdpoScopeNote || "")} · 来源：${escapeHtml(atlas.sourceLabel || "香港证监会公众纪录册")}（${escapeHtml(atlas.asOfDate || "")}）</p>
+    <p class="snapshot-meta prac-footnote">${escapeHtml(atlas.pdpoScopeNote || "")} · 来源：${escapeHtml(atlas.sourceLabel || "香港证监会公众纪录册")}（${escapeHtml(atlas.asOfDate || "")}） · 点击 TCRO-Solo 或 TCRO-Joint 人数胶囊即可展开对应负责人员名册。</p>
   `;
   const tcInp = document.getElementById("tcAtlasSearchInput");
   if (tcInp) {
-    tcInp.addEventListener("input", () => {
-      pracUiState.tcQuery = tcInp.value;
-      renderPractitionersView();
-      const nextInp = document.getElementById("tcAtlasSearchInput");
-      if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(nextInp.value.length, nextInp.value.length); }
-    });
+    bindImeSafeSearchInput(tcInp, (val) => {
+      pracUiState.tcQuery = val;
+      updateTakeoversTableOnly();
+    }, 100);
   }
 }
 
-function renderPractitionerDirectoryTab(root, atlas) {
+function updateTakeoversTableOnly() {
+  const atlas = state.practitionerAtlas;
+  if (!atlas) return;
+  const thead = document.getElementById("tcAtlasTableHead");
+  const tbody = document.getElementById("tcAtlasTableBody");
+  if (thead) thead.innerHTML = renderTakeoversHeadHtml();
+  if (tbody) tbody.innerHTML = renderTakeoversRowsHtml(atlas);
+  document.querySelectorAll("#pracTcPulseMount [data-tc-card-key]").forEach((btn) => {
+    const k = btn.dataset.tcCardKey;
+    btn.classList.toggle("is-active", pracUiState.tcTier === k);
+    btn.dataset.pracTier = k === "all" ? "all" : (pracUiState.tcTier === k ? "all" : k);
+  });
+  document.querySelectorAll("#pracTcFilterPills [data-prac-tier]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.pracTier === pracUiState.tcTier);
+  });
+}
+
+function renderDirHeadHtml() {
+  const sk = pracUiState.dirSort || "tenureYrs";
+  const sd = pracUiState.dirSortDir || "desc";
+  return `<tr>
+    ${renderSortableTh("姓名", "name", sk, sd, "data-prac-dir-th-sort")}
+    ${renderSortableTh("CE 编号", "ce", sk, sd, "data-prac-dir-th-sort")}
+    ${renderSortableTh("牌照类别与状态", "role", sk, sd, "data-prac-dir-th-sort")}
+    ${renderSortableTh("当前 / 原隶属机构", "firm", sk, sd, "data-prac-dir-th-sort")}
+    ${renderSortableTh("第六类年资", "tenureYrs", sk, sd, "data-prac-dir-th-sort", "col-num")}
+    ${renderSortableTh("首次获牌日", "firstDate", sk, sd, "data-prac-dir-th-sort", "col-num")}
+  </tr>`;
+}
+
+function collectDirectoryRows(atlas) {
   const idx = getPractitionerIndex();
   const repsIdx = getPractitionerRepsIndex();
-  const repsLoading = !state.practitionerReps && !pracRepsLoadFailed;
-  if (repsLoading) ensurePractitionerRepsLoaded();
-  const st = atlas.stats || {};
   const mq = normalizeSearchText(pracUiState.mobQuery || "");
   const dirRole = pracUiState.dirRole || "all";
-  const dirLimit = pracUiState.dirLimit || 60;
-
-  // Unified search across ALL ROs/SPs + Reps (~7,400 practitioners)
+  const sk = pracUiState.dirSort || "tenureYrs";
+  const dirMul = pracUiState.dirSortDir === "asc" ? -1 : 1;
   const dirRows = [];
   const seenCe = new Set();
-  if (["all", "sp", "ro"].includes(dirRole)) {
-    for (const item of idx.searchPeople) {
-      const p = item.p;
-      if (dirRole === "sp" && !p.isSp) continue;
-      if (mq && !item.blob.includes(mq)) continue;
-      seenCe.add(p.ce);
-      const nm = practitionerDisplayNames(p.nameZh, p.nameEn);
-      dirRows.push({
-        ce: p.ce,
-        primaryName: nm.primary,
-        secondaryName: nm.secondary,
-        roleHtml: `${p.isSp ? '<span class="prac-role-tag is-sp">SP</span> ' : ""}<span class="prac-role-tag is-ro">RO</span>${resolveTcStatus(p) === "solo" ? ' <span class="tc-tier-pill is-solo">独立签署</span>' : ""}`,
-        firmName: p.primaryFirmNameZh || p.primaryFirmNameEn || "—",
-        firmCe: p.primaryFirmCe || "",
-        tenureYrs: p.tenureYrs,
-        firstDate: p.firstType6Date || "—",
-      });
-      if (!mq && dirRows.length >= dirLimit) break;
-    }
+  const roleCounts = { all: 0, sp: 0, tcro_all: 0, tcro_solo: 0, tcro_joint: 0, ro: 0, regular: 0, itp: 0, inactive: 0 };
+
+  for (const item of idx.searchPeople) {
+    const p = item.p;
+    const pTc = resolveTcStatus(p);
+    const pfObj = p.primaryFirmCe ? idx.firmByCe.get(p.primaryFirmCe) : null;
+    const isJoint = pTc !== "solo" && isPersonTcroJoint(p, pfObj);
+    if (mq && !matchesMultiTokenSearch(item.blob, mq)) continue;
+    seenCe.add(p.ce);
+    roleCounts.all += 1;
+    roleCounts.ro += 1;
+    if (p.isSp) roleCounts.sp += 1;
+    if (pTc === "solo") { roleCounts.tcro_solo += 1; roleCounts.tcro_all += 1; }
+    else if (isJoint) { roleCounts.tcro_joint += 1; roleCounts.tcro_all += 1; }
+
+    const include = dirRole === "all"
+      || dirRole === "ro"
+      || (dirRole === "sp" && p.isSp)
+      || (dirRole === "tcro_all" && (pTc === "solo" || isJoint))
+      || (dirRole === "tcro_solo" && pTc === "solo")
+      || (dirRole === "tcro_joint" && isJoint);
+    if (!include) continue;
+    const nm = practitionerDisplayNames(p.nameZh, p.nameEn);
+    const firmName = resolvePersonPrimaryFirmName(p, idx);
+    dirRows.push({
+      ce: p.ce,
+      primaryName: nm.primary,
+      secondaryName: nm.secondary,
+      roleRank: p.isSp ? 5 : pTc === "solo" ? 4 : isJoint ? 3.5 : 3,
+      roleHtml: [
+        p.isSp ? '<span class="prac-role-tag is-sp">SP</span>' : "",
+        '<span class="prac-role-tag is-ro">RO</span>',
+        pTc === "solo" ? '<span class="tc-tier-pill is-solo">TCRO-Solo</span>' : (isJoint ? '<span class="tc-tier-pill is-coadv">TCRO-Joint</span>' : ""),
+        p.isHomegrown ? '<span class="prac-role-tag is-homegrown">全程本系</span>' : "",
+      ].filter(Boolean).join(" "),
+      firmName,
+      firmCe: p.primaryFirmCe || "",
+      isInactive: false,
+      endDate: "",
+      tenureYrs: p.tenureYrs,
+      firstDate: p.firstType6Date || "—",
+    });
   }
-  if (repsIdx && ["all", "regular", "itp"].includes(dirRole)) {
-    const cap = mq ? dirLimit + 1 : dirLimit;
+
+  if (repsIdx) {
     for (const item of repsIdx.searchReps) {
-      if (dirRows.length >= cap) break;
       const r = item.r;
       if (seenCe.has(r.ce)) continue;
-      const isItp = isItpTranche(r.tranche);
-      if (dirRole === "regular" && isItp) continue;
-      if (dirRole === "itp" && !isItp) continue;
-      if (mq && !item.blob.includes(mq)) continue;
+      if (mq && !matchesMultiTokenSearch(item.blob, mq)) continue;
       seenCe.add(r.ce);
+      const status = item.status || resolveRepStatus(r);
+      const isInactive = status === "unaffiliated" || status === "exited";
+      const isItp = isItpTranche(r.tranche);
+      roleCounts.all += 1;
+      if (isInactive) roleCounts.inactive += 1;
+      else if (isItp) roleCounts.itp += 1;
+      else roleCounts.regular += 1;
+
+      const include = dirRole === "all"
+        || (dirRole === "regular" && !isInactive && !isItp)
+        || (dirRole === "itp" && !isInactive && isItp)
+        || (dirRole === "inactive" && isInactive);
+      if (!include) continue;
       const nm = practitionerDisplayNames(r.nameZh, r.nameEn);
-      const primaryFce = r.firms?.[0] || "";
+      const primaryFce = isInactive ? (r.lastFirmCe || r.firms?.[0] || "") : (r.firms?.[0] || r.lastFirmCe || "");
+      const firmName = resolveRepFirmDisplayName(primaryFce);
+      const statusBadge = status === "unaffiliated"
+        ? '<span class="prac-role-tag is-unaff">暂未挂牌</span>'
+        : status === "exited"
+          ? '<span class="prac-role-tag is-exit">已离任 / 退出</span>'
+          : (isItp
+              ? `<span class="prac-role-tag is-itp">${escapeHtml(repTrancheShortLabel(r.tranche))}</span>`
+              : `<span class="prac-role-tag is-rep">${escapeHtml(repTrancheShortLabel(r.tranche))}</span>`);
       dirRows.push({
         ce: r.ce,
         primaryName: nm.primary,
         secondaryName: nm.secondary,
-        roleHtml: isItp
-          ? `<span class="prac-role-tag is-itp">${escapeHtml(repTrancheShortLabel(r.tranche))}</span>`
-          : `<span class="prac-role-tag is-rep">${escapeHtml(repTrancheShortLabel(r.tranche))}</span>`,
-        firmName: resolveRepFirmDisplayName(primaryFce),
+        roleRank: isInactive ? 0.5 : isItp ? 1 : 2,
+        roleHtml: `${statusBadge}${r.hg === 1 ? ' <span class="prac-role-tag is-homegrown">全程本系</span>' : ""}`,
+        firmName: isInactive && primaryFce ? `原隶属 ${firmName}${r.endDate ? `（${r.endDate}）` : ""}` : firmName,
         firmCe: primaryFce,
+        isInactive,
+        endDate: r.endDate || "",
         tenureYrs: r.tenureYrs,
         firstDate: r.firstDate || "—",
       });
     }
   }
 
-  const hasMoreDir = dirRows.length > dirLimit;
-  const shownDir = dirRows.slice(0, dirLimit);
-  const totalDirectoryCount = (atlas.people?.length || 0) + (state.practitionerReps?.reps?.length || st.totalType6RepCount || 0);
-
-  const moves = (atlas.mobility || []).filter((m) => {
-    if (pracUiState.moveKind !== "all" && m.kind !== pracUiState.moveKind) return false;
-    if (!mq) return true;
-    return normalizeSearchText([m.ce, m.nameZh, m.nameEn, m.fromFirmName, m.toFirmName].join(" ")).includes(mq);
+  dirRows.sort((a, b) => {
+    let cmp = 0;
+    if (sk === "name") cmp = String(b.primaryName || "").localeCompare(String(a.primaryName || ""), "zh-Hans-CN");
+    else if (sk === "ce") cmp = String(b.ce || "").localeCompare(String(a.ce || ""));
+    else if (sk === "role") cmp = (b.roleRank - a.roleRank) || ((b.tenureYrs || 0) - (a.tenureYrs || 0));
+    else if (sk === "firm") cmp = String(b.firmName || "").localeCompare(String(a.firmName || ""), "zh-Hans-CN");
+    else if (sk === "firstDate") cmp = String(b.firstDate || "").localeCompare(String(a.firstDate || ""));
+    else cmp = ((b.tenureYrs ?? -1) - (a.tenureYrs ?? -1)) || (b.roleRank - a.roleRank);
+    return cmp * dirMul;
   });
 
+  return { dirRows, roleCounts };
+}
+
+function renderDirTableRowsHtml(shownDir, idx) {
+  return shownDir.map((r) => `<tr class="prac-person-row" data-open-person="${escapeHtml(r.ce)}">
+    <td><button type="button" class="prac-person-link" data-open-person="${escapeHtml(r.ce)}"><strong>${escapeHtml(r.primaryName)}</strong>${r.secondaryName ? `<span class="prac-en-sub">${escapeHtml(r.secondaryName)}</span>` : ""}</button></td>
+    <td><span class="mono-code">${escapeHtml(r.ce)}</span></td>
+    <td><div class="prac-role-cell">${r.roleHtml}</div></td>
+    <td>${!r.isInactive && r.firmCe && idx.firmByCe.has(r.firmCe) ? `<button type="button" class="bench-firm-btn" data-prac-firm="${escapeHtml(r.firmCe)}">${escapeHtml(r.firmName)}</button>` : escapeHtml(r.firmName)}</td>
+    <td class="col-num prac-nowrap">${r.tenureYrs != null ? `${Number(r.tenureYrs).toFixed(1)} 年` : "—"}</td>
+    <td class="col-num prac-nowrap">${escapeHtml(r.firstDate)}</td>
+  </tr>`).join("") || '<tr><td colspan="6" class="empty-state-row">未找到匹配的持牌或离任人员</td></tr>';
+}
+
+function renderTab3MovesHtml(atlas) {
+  const idx = getPractitionerIndex();
+  const mq = normalizeSearchText(pracUiState.mobQuery || "");
+  const mk = pracUiState.moveKind || "all";
+  const mw = pracUiState.moveWindow || "12m";
+  const mr = pracUiState.moveRole || "all";
+  const limit = pracUiState.moveLimit || 40;
+  const asOfMs = Date.parse(`${atlas.asOfDate || "2026-12-04"}T00:00:00Z`) || Date.now();
+  const cutoffMs = asOfMs - (PRAC_MOVE_WINDOW_DAYS[mw] || 366) * 864e5;
+
+  const moves = (idx.mobilityIndexed || []).filter((item) => {
+    if (item.dateMs && item.dateMs < cutoffMs) return false;
+    if (mk !== "all" && item.m.kind !== mk) return false;
+    if (mr !== "all" && item.roleNorm !== mr) return false;
+    if (mq && !matchesMultiTokenSearch(item.blob, mq)) return false;
+    return true;
+  });
+
+  const rowsHtml = moves.slice(0, limit).map((it) => buildMovementRowHtml(it, "")).join("");
+  const moreHtml = moves.length > limit
+    ? `<div class="prac-roster-more"><button type="button" class="action-link-btn is-subtle" data-prac-move-more>展开更多变动（已显示 ${limit} / ${moves.length} 条）</button></div>`
+    : "";
+  return (rowsHtml || '<p class="muted prac-move-empty">暂无匹配变动记录</p>') + moreHtml;
+}
+
+function mountPractitionerDirectoryShell(root, atlas, verStr) {
+  const repsLoading = !state.practitionerReps && !pracRepsLoadFailed;
+  if (repsLoading) ensurePractitionerRepsLoaded();
+  const st = atlas.stats || {};
   const rawGap = st.transferGapBuckets || {};
   const gapBuckets = {
     d0_30: rawGap["0_30d"] || 0,
@@ -21876,66 +23232,38 @@ function renderPractitionerDirectoryTab(root, atlas) {
     d121_179: rawGap["121_179d"] || 0,
     d180p: rawGap["180d_plus"] || 0,
   };
-
-  const moveRowsHtml = moves.slice(0, 40).map((m) => {
-    const kindLbl = m.kind === "transfer" ? "跨行转隶" : m.kind === "promotion" ? "Rep → RO 晋升" : "离任记录";
-    const kindCls = m.kind === "transfer" ? "is-transfer" : m.kind === "promotion" ? "is-promotion" : "is-cessation";
-    const nm = practitionerDisplayNames(m.nameZh, m.nameEn);
-    const routeTxt = m.kind === "transfer"
-      ? `${escapeHtml(m.fromFirmName || "—")} → <strong>${escapeHtml(m.toFirmName || "—")}</strong>${m.gapDays != null ? `（间隔 ${m.gapDays} 日）` : ""}`
-      : m.kind === "promotion"
-        ? `<strong>${escapeHtml(m.toFirmName || "—")}</strong>`
-        : `离开 ${escapeHtml(m.fromFirmName || "—")}（已过 ${m.gapDays} 日）`;
-    return `<div class="prac-move-row">
-      <div class="prac-move-person">
-        <span class="prac-move-badge ${kindCls}">${kindLbl}</span>
-        <button type="button" class="prac-person-link" data-open-person="${escapeHtml(m.ce)}"><strong>${escapeHtml(nm.primary)}</strong> <span class="mono-code">${escapeHtml(m.ce)}</span></button>
-        ${m.isSp ? '<span class="prac-role-tag is-sp">SP</span>' : ""}${resolveTcStatus(m) === "solo" ? '<span class="tc-tier-pill is-solo">独立签署</span>' : ""}
-      </div>
-      <div class="prac-move-route">${routeTxt} <small class="col-num muted">${escapeHtml(m.date)}</small></div>
-    </div>`;
-  }).join("");
-
+  const totalDirectoryCount = (atlas.people?.length || 0) + (state.practitionerReps?.reps?.length || st.totalType6RepCount || 0);
+  const dirRole = pracUiState.dirRole || "all";
   const winLabel = PRAC_WINDOW_LABELS[pracUiState.turnoverWindow || "12m"] || "近 12 个月";
 
+  root.dataset.pracShellTab = "mobility";
+  root.dataset.pracShellVer = verStr;
   root.innerHTML = `
     <section class="prac-panel-card prac-dir-card" aria-label="全量第六类持牌人员检索">
       <div class="prac-dir-head">
         <div>
-          <h3>全量第六类持牌人员检索（RO / SP / 常规代表 / 短期访港 ITP）</h3>
-          <small class="muted">覆盖约 ${totalDirectoryCount.toLocaleString("en-US")} 名现役第六类持牌人员，支持按中文名、英文名、CE 编号或机构名称实时检索</small>
+          <h3>全量第六类持牌与近期离任人员检索（RO / SP / TCRO / 常规代表 / 流动人员 ITP）</h3>
+          <small class="muted" id="pracDirCountMeta">覆盖约 ${totalDirectoryCount.toLocaleString("en-US")} 名现役及近期暂未挂牌/离任人员，支持多词组合（如「华泰 tcro」「中金 sp」）、简繁体中文名、英文名或 CE# 检索</small>
         </div>
-        <input type="search" id="pracMobSearchInput" class="tc-search-input" value="${escapeHtml(pracUiState.mobQuery)}" placeholder="输入中文姓名、英文姓名、CE#（如 APW782）或机构…" aria-label="检索全量第六类持牌人员" />
+        <input type="search" id="pracMobSearchInput" class="tc-search-input" value="${escapeHtml(pracUiState.mobQuery)}" placeholder="搜姓名、CE#、机构或组合词（如 华泰 tcro / 中金 sp / 应之杰）…" aria-label="检索全量第六类持牌人员" />
       </div>
-      <div class="tc-filter-pills prac-dir-pills" role="group" aria-label="按牌照类别筛选">
+      <div class="tc-filter-pills prac-dir-pills" id="pracDirRolePills" role="group" aria-label="按牌照类别筛选">
         <button type="button" class="tc-filter-pill${dirRole === "all" ? " is-active" : ""}" data-prac-dir-role="all">全部持牌人员</button>
         <button type="button" class="tc-filter-pill${dirRole === "sp" ? " is-active" : ""}" data-prac-dir-role="sp">保荐人主要人员 SP</button>
+        <button type="button" class="tc-filter-pill${dirRole === "tcro_all" ? " is-active" : ""}" data-prac-dir-role="tcro_all">全部 TCRO（Solo+Joint）</button>
+        <button type="button" class="tc-filter-pill${dirRole === "tcro_solo" ? " is-active" : ""}" data-prac-dir-role="tcro_solo">TCRO-Solo</button>
+        <button type="button" class="tc-filter-pill${dirRole === "tcro_joint" ? " is-active" : ""}" data-prac-dir-role="tcro_joint">TCRO-Joint</button>
         <button type="button" class="tc-filter-pill${dirRole === "ro" ? " is-active" : ""}" data-prac-dir-role="ro">负责人员 RO</button>
         <button type="button" class="tc-filter-pill${dirRole === "regular" ? " is-active" : ""}" data-prac-dir-role="regular">常规持牌代表</button>
-        <button type="button" class="tc-filter-pill${dirRole === "itp" ? " is-active" : ""}" data-prac-dir-role="itp">短期访港 ITP</button>
+        <button type="button" class="tc-filter-pill${dirRole === "itp" ? " is-active" : ""}" data-prac-dir-role="itp">流动人员 ITP</button>
+        <button type="button" class="tc-filter-pill${dirRole === "inactive" ? " is-active" : ""}" data-prac-dir-role="inactive">暂未挂牌 / 离任</button>
       </div>
-      ${repsLoading ? `<p class="muted prac-roster-loading">正在载入全量 6,440 位持牌代表名册（RO / SP 已即时可查）…</p>` : ""}
+      <div id="pracDirLoadingMount">${repsLoading ? `<p class="muted prac-roster-loading">正在载入全量持牌代表与近期暂未挂牌/离任名册（RO / SP 已即时可查）…</p>` : ""}</div>
       <div class="table-wrap prac-roster-table-wrap"><table class="tc-matrix-table prac-roster-table">
-        <thead><tr>
-          <th>姓名</th>
-          <th>CE 编号</th>
-          <th>牌照类别</th>
-          <th>当前隶属机构</th>
-          <th class="col-num">第六类年资</th>
-          <th class="col-num">首次获牌日</th>
-        </tr></thead>
-        <tbody>
-          ${shownDir.map((r) => `<tr class="prac-person-row" data-open-person="${escapeHtml(r.ce)}">
-            <td><button type="button" class="prac-person-link" data-open-person="${escapeHtml(r.ce)}"><strong>${escapeHtml(r.primaryName)}</strong>${r.secondaryName ? `<span class="prac-en-sub">${escapeHtml(r.secondaryName)}</span>` : ""}</button></td>
-            <td><span class="mono-code">${escapeHtml(r.ce)}</span></td>
-            <td><div class="prac-role-cell">${r.roleHtml}</div></td>
-            <td>${r.firmCe && idx.firmByCe.has(r.firmCe) ? `<button type="button" class="bench-firm-btn" data-prac-firm="${escapeHtml(r.firmCe)}">${escapeHtml(r.firmName)}</button>` : escapeHtml(r.firmName)}</td>
-            <td class="col-num prac-nowrap">${r.tenureYrs != null ? `${Number(r.tenureYrs).toFixed(1)} 年` : "—"}</td>
-            <td class="col-num prac-nowrap">${escapeHtml(r.firstDate)}</td>
-          </tr>`).join("") || '<tr><td colspan="6" class="empty-state-row">未找到匹配的持牌人员</td></tr>'}
-        </tbody>
+        <thead id="pracDirTableHead"></thead>
+        <tbody id="pracDirTableBody"></tbody>
       </table></div>
-      ${(hasMoreDir || (!mq && totalDirectoryCount > shownDir.length)) ? `<div class="prac-roster-more"><button type="button" class="action-link-btn is-subtle" data-prac-dir-more>显示更多人员（当前 ${shownDir.length} 位）</button></div>` : ""}
+      <div id="pracDirMoreWrap"></div>
     </section>
 
     <div class="prac-fadeout-strip">
@@ -21956,32 +23284,125 @@ function renderPractitionerDirectoryTab(root, atlas) {
     <div class="prac-mobility-grid">
       <section class="prac-panel-card">
         <div class="prac-move-head">
-          <h3>近期负责人员变动（RO / SP）</h3>
-          <div class="tc-filter-pills">
+          <h3>全市场人员流动与离任追踪（SP / RO / 代表 / ITP）</h3>
+        </div>
+        <div class="prac-tab3-move-filters" id="pracTab3MoveFilters">
+          <div class="tc-filter-pills" role="group" aria-label="流动时间窗">
+            <button type="button" class="tc-filter-pill${pracUiState.moveWindow === "30d" ? " is-active" : ""}" data-prac-move-window="30d">近 30 日</button>
+            <button type="button" class="tc-filter-pill${pracUiState.moveWindow === "3m" ? " is-active" : ""}" data-prac-move-window="3m">近 3 个月</button>
+            <button type="button" class="tc-filter-pill${pracUiState.moveWindow === "6m" ? " is-active" : ""}" data-prac-move-window="6m">近 6 个月</button>
+            <button type="button" class="tc-filter-pill${pracUiState.moveWindow === "12m" ? " is-active" : ""}" data-prac-move-window="12m">近 12 个月</button>
+          </div>
+          <div class="tc-filter-pills" role="group" aria-label="事件类型">
             <button type="button" class="tc-filter-pill${pracUiState.moveKind === "all" ? " is-active" : ""}" data-prac-move-kind="all">全部 (${(atlas.mobility || []).length})</button>
             <button type="button" class="tc-filter-pill${pracUiState.moveKind === "transfer" ? " is-active" : ""}" data-prac-move-kind="transfer">跨行转隶</button>
-            <button type="button" class="tc-filter-pill${pracUiState.moveKind === "promotion" ? " is-active" : ""}" data-prac-move-kind="promotion">Rep → RO 晋升</button>
+            <button type="button" class="tc-filter-pill${pracUiState.moveKind === "unaffiliated" ? " is-active" : ""}" data-prac-move-kind="unaffiliated">离任暂未挂牌</button>
+            <button type="button" class="tc-filter-pill${pracUiState.moveKind === "exited" ? " is-active" : ""}" data-prac-move-kind="exited">退出市场</button>
+            <button type="button" class="tc-filter-pill${pracUiState.moveKind === "promotion" ? " is-active" : ""}" data-prac-move-kind="promotion">内部晋升 RO</button>
+          </div>
+          <div class="tc-filter-pills" role="group" aria-label="角色筛选">
+            <button type="button" class="tc-filter-pill${pracUiState.moveRole === "all" ? " is-active" : ""}" data-prac-move-role="all">全部角色</button>
+            <button type="button" class="tc-filter-pill${pracUiState.moveRole === "sp" ? " is-active" : ""}" data-prac-move-role="sp">SP</button>
+            <button type="button" class="tc-filter-pill${pracUiState.moveRole === "ro" ? " is-active" : ""}" data-prac-move-role="ro">RO</button>
+            <button type="button" class="tc-filter-pill${pracUiState.moveRole === "regular" ? " is-active" : ""}" data-prac-move-role="regular">常规代表</button>
+            <button type="button" class="tc-filter-pill${pracUiState.moveRole === "itp" ? " is-active" : ""}" data-prac-move-role="itp">流动人员 ITP</button>
           </div>
         </div>
-        <div class="prac-move-list">${moveRowsHtml || '<p class="muted">暂无匹配变动记录</p>'}</div>
+        <div id="pracTab3MoveList" class="prac-move-list"></div>
       </section>
       <section class="prac-panel-card">
-        <h3>${winLabel}机构第六类人员净变动（左：转出与离任 · 右：首次获牌、同业转入及外部新任）</h3>
-        ${renderMarketMetabolismChart(atlas.firms)}
+        <h3 id="pracTab3MetabTitle">${winLabel}机构第六类人员净变动（左：转出与离任 · 右：首次获牌、同业转入及外部新任）</h3>
+        <div id="pracTab3MetabMount">${renderMarketMetabolismChart(atlas.firms)}</div>
       </section>
     </div>
     <p class="snapshot-meta prac-footnote">${escapeHtml(atlas.pdpoScopeNote || "")} · 依据香港证监会指引及《证券及期货条例》第 123(1)(c) 条，个人停止隶属持牌法团后须于 180 日内提交转隶申请，逾期未申请将触发牌照撤销。</p>
   `;
+
+  updateDirectoryTableOnly();
+  updateTab3MovesOnly();
+
   const mobInp = document.getElementById("pracMobSearchInput");
   if (mobInp) {
-    mobInp.addEventListener("input", () => {
-      pracUiState.mobQuery = mobInp.value;
+    bindImeSafeSearchInput(mobInp, (val) => {
+      pracUiState.mobQuery = val;
       pracUiState.dirLimit = 60;
-      renderPractitionersView();
-      const nextInp = document.getElementById("pracMobSearchInput");
-      if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(nextInp.value.length, nextInp.value.length); }
-    });
+      pracUiState.moveLimit = 40;
+      updateDirectoryTableOnly();
+      updateTab3MovesOnly();
+    }, 100);
   }
+}
+
+function updateDirectoryTableOnly() {
+  const atlas = state.practitionerAtlas;
+  if (!atlas) return;
+  const idx = getPractitionerIndex();
+  const repsLoading = !state.practitionerReps && !pracRepsLoadFailed;
+  const { dirRows, roleCounts } = collectDirectoryRows(atlas);
+  const limit = pracUiState.dirLimit || 60;
+  const shown = dirRows.slice(0, limit);
+  const thead = document.getElementById("pracDirTableHead");
+  const tbody = document.getElementById("pracDirTableBody");
+  const moreWrap = document.getElementById("pracDirMoreWrap");
+  const loadMount = document.getElementById("pracDirLoadingMount");
+  const metaEl = document.getElementById("pracDirCountMeta");
+  if (thead) thead.innerHTML = renderDirHeadHtml();
+  if (tbody) tbody.innerHTML = renderDirTableRowsHtml(shown, idx);
+  if (metaEl) {
+    const qActive = Boolean((pracUiState.mobQuery || "").trim());
+    metaEl.textContent = qActive
+      ? `当前检索命中 ${dirRows.length.toLocaleString("en-US")} 人（已显示 ${shown.length.toLocaleString("en-US")} 人） · 支持多词组合（如「华泰 tcro」「中金 sp」）与简繁检索`
+      : `当前筛选共 ${dirRows.length.toLocaleString("en-US")} 人（已载入全量 ${roleCounts.all.toLocaleString("en-US")} 人） · 支持多词组合（如「华泰 tcro」「中金 sp」）、简繁体中文名、英文名或 CE# 检索`;
+  }
+  if (loadMount) {
+    loadMount.innerHTML = repsLoading
+      ? `<p class="muted prac-roster-loading">正在载入全量持牌代表与近期暂未挂牌/离任名册（RO / SP / TCRO 已即时可查）…</p>`
+      : "";
+  }
+  if (moreWrap) {
+    moreWrap.innerHTML = dirRows.length > shown.length
+      ? `<div class="prac-roster-more"><button type="button" class="action-link-btn is-subtle" data-prac-dir-more>展开更多（已显示 ${shown.length} / ${dirRows.length} 人）</button> <button type="button" class="action-link-btn is-primary-outline" data-prac-dir-show-all>显示全部匹配人员 (${dirRows.length})</button></div>`
+      : "";
+  }
+  const pillLabels = {
+    all: `全部持牌人员 (${roleCounts.all.toLocaleString("en-US")})`,
+    sp: `保荐人主要人员 SP (${roleCounts.sp.toLocaleString("en-US")})`,
+    tcro_all: `全部 TCRO（Solo+Joint · ${roleCounts.tcro_all.toLocaleString("en-US")}）`,
+    tcro_solo: `TCRO-Solo (${roleCounts.tcro_solo.toLocaleString("en-US")})`,
+    tcro_joint: `TCRO-Joint (${roleCounts.tcro_joint.toLocaleString("en-US")})`,
+    ro: `负责人员 RO (${roleCounts.ro.toLocaleString("en-US")})`,
+    regular: `常规持牌代表 (${roleCounts.regular.toLocaleString("en-US")})`,
+    itp: `流动人员 ITP (${roleCounts.itp.toLocaleString("en-US")})`,
+    inactive: `暂未挂牌 / 离任 (${roleCounts.inactive.toLocaleString("en-US")})`,
+  };
+  document.querySelectorAll("#pracDirRolePills [data-prac-dir-role]").forEach((btn) => {
+    const r = btn.dataset.pracDirRole;
+    btn.classList.toggle("is-active", r === pracUiState.dirRole);
+    if (pillLabels[r]) btn.textContent = pillLabels[r];
+  });
+}
+
+function updateTab3MovesOnly() {
+  const atlas = state.practitionerAtlas;
+  if (!atlas) return;
+  const listEl = document.getElementById("pracTab3MoveList");
+  if (listEl) listEl.innerHTML = renderTab3MovesHtml(atlas);
+  const filtersEl = document.getElementById("pracTab3MoveFilters");
+  if (filtersEl) {
+    filtersEl.querySelectorAll("[data-prac-move-window]").forEach((b) => b.classList.toggle("is-active", b.dataset.pracMoveWindow === pracUiState.moveWindow));
+    filtersEl.querySelectorAll("[data-prac-move-kind]").forEach((b) => b.classList.toggle("is-active", b.dataset.pracMoveKind === pracUiState.moveKind));
+    filtersEl.querySelectorAll("[data-prac-move-role]").forEach((b) => b.classList.toggle("is-active", b.dataset.pracMoveRole === pracUiState.moveRole));
+  }
+}
+
+function updateTab3MetabOnly() {
+  const atlas = state.practitionerAtlas;
+  if (!atlas) return;
+  const winLabel = PRAC_WINDOW_LABELS[pracUiState.turnoverWindow || "12m"] || "近 12 个月";
+  const tEl = document.getElementById("pracTab3MetabTitle");
+  if (tEl) tEl.textContent = `${winLabel}机构第六类人员净变动（左：转出与离任 · 右：首次获牌、同业转入及外部新任）`;
+  const mEl = document.getElementById("pracTab3MetabMount");
+  if (mEl) mEl.innerHTML = renderMarketMetabolismChart(atlas.firms);
 }
 
 function openPractitionerProfile(ce, trigger = null, options = {}) {
@@ -22019,8 +23440,26 @@ function closePractitionerProfile() {
   pracUiState.triggerEl?.focus?.({ preventScroll: true });
 }
 
+function normalizeStintsList(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.map((s) => {
+    if (Array.isArray(s)) {
+      const [firmCe, role, startDate, endDate, gapDays] = s;
+      return {
+        firmCe: firmCe || "",
+        role: role === "RO" ? "RO" : "Rep",
+        startDate: startDate || "",
+        endDate: endDate || null,
+        gapDays: gapDays ?? null,
+      };
+    }
+    return s;
+  });
+}
+
 function computeUnionLicensedYears(stints, asOfMs) {
-  const intervals = (stints || [])
+  const norm = normalizeStintsList(stints);
+  const intervals = norm
     .map((s) => [Date.parse(`${s.startDate}T00:00:00Z`), s.endDate ? Date.parse(`${s.endDate}T00:00:00Z`) : asOfMs])
     .filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && b >= a)
     .sort((a, b) => a[0] - b[0]);
@@ -22034,24 +23473,29 @@ function computeUnionLicensedYears(stints, asOfMs) {
 }
 
 function renderGanttStintsHtml(stints, asOfMs) {
-  if (!stints.length) return '<p class="muted">暂无历史记录</p>';
-  const minMs = Math.min(...stints.map((s) => Date.parse(`${s.startDate}T00:00:00Z`) || asOfMs));
+  const norm = normalizeStintsList(stints);
+  if (!norm.length) return '<p class="muted">暂无历史记录</p>';
+  const atlas = state.practitionerAtlas;
+  const idx = getPractitionerIndex();
+  const minMs = Math.min(...norm.map((s) => Date.parse(`${s.startDate}T00:00:00Z`) || asOfMs));
   const spanMs = Math.max(864e5 * 365, asOfMs - minMs);
-  return stints.slice().reverse().map((s) => {
+  return norm.slice().reverse().map((s) => {
+    const meta = resolveStintFirmMeta(s, atlas, idx);
     const sMs = Date.parse(`${s.startDate}T00:00:00Z`) || minMs;
     const eMs = s.endDate ? (Date.parse(`${s.endDate}T00:00:00Z`) || asOfMs) : asOfMs;
     const leftPct = Math.max(0, Math.min(96, ((sMs - minMs) / spanMs) * 100));
     const widthPct = Math.max(3, Math.min(100 - leftPct, ((eMs - sMs) / spanMs) * 100));
     const yrs = Math.max(0.1, (eMs - sMs) / (864e5 * 365.25)).toFixed(1);
-    const firmLink = s.sponsorId
-      ? `<button type="button" class="sponsor-jump-link" data-close-person data-global-firm="${escapeHtml(s.sponsorId)}">${escapeHtml(s.firmNameZh || s.firmNameEn)}</button>`
-      : s.firmCe && getPractitionerIndex()?.firmByCe?.has(s.firmCe)
-        ? `<button type="button" class="sponsor-jump-link" data-close-person data-prac-firm="${escapeHtml(s.firmCe)}">${escapeHtml(s.firmNameZh || s.firmNameEn)}</button>`
-        : `<strong>${escapeHtml(s.firmNameZh || s.firmNameEn)}</strong>`;
+    const displayFirm = meta.firmNameZh || meta.firmNameEn || meta.firmCe || "—";
+    const firmLink = meta.sponsorId
+      ? `<button type="button" class="sponsor-jump-link" data-close-person data-global-firm="${escapeHtml(meta.sponsorId)}">${escapeHtml(displayFirm)}</button>`
+      : meta.firmCe && idx?.firmByCe?.has(meta.firmCe)
+        ? `<button type="button" class="sponsor-jump-link" data-close-person data-prac-firm="${escapeHtml(meta.firmCe)}">${escapeHtml(displayFirm)}</button>`
+        : `<strong>${escapeHtml(displayFirm)}</strong>`;
     return `<div class="prac-gantt-row">
       <div class="prac-gantt-head">
-        <div>${firmLink} <span class="mono-code">${escapeHtml(s.firmCe || "")}</span></div>
-        <div><span class="prac-role-tag ${s.role === "RO" ? "is-ro" : "is-rep"}">${s.role === "RO" ? "负责人员 RO" : "持牌代表 Rep"}</span> <span class="col-num">${escapeHtml(s.startDate)} → ${escapeHtml(s.endDate || "至今")}（${yrs}年）</span></div>
+        <div>${firmLink} <span class="mono-code">${escapeHtml(meta.firmCe || "")}</span></div>
+        <div><span class="prac-role-tag ${s.role === "RO" ? "is-ro" : "is-rep"}">${s.role === "RO" ? "负责人员 RO" : "持牌代表 Rep"}</span> <span class="col-num">${escapeHtml(s.startDate)} 至 ${escapeHtml(s.endDate || "至今")}（${yrs}年）</span></div>
       </div>
       <div class="prac-gantt-bar-wrap"><span class="prac-gantt-bar${s.role === "Rep" ? " is-rep" : ""}" style="left:${leftPct.toFixed(1)}%;width:${widthPct.toFixed(1)}%"></span></div>
       ${s.gapDays != null && s.gapDays > 0 ? `<small class="muted">与前任机构间隔 ${s.gapDays} 自然日</small>` : ""}
@@ -22067,15 +23511,15 @@ function renderPractitionerDrawerContent(ce) {
     ensurePractitionerAtlasLoaded();
     return;
   }
+  const atlas = state.practitionerAtlas;
   const idx = getPractitionerIndex();
   const p = idx?.personByCe?.get(ce);
-  const asOfMs = Date.parse(`${state.practitionerAtlas.asOfDate || "2026-12-04"}T00:00:00Z`);
+  const asOfMs = Date.parse(`${atlas.asOfDate || "2026-12-04"}T00:00:00Z`);
 
   if (!p) {
-    // Check full Rep directory (lazy-loaded practitioner_reps.json)
     const repsIdx = getPractitionerRepsIndex();
     if (!state.practitionerReps && !pracRepsLoadFailed) {
-      mount.innerHTML = `<div class="empty-state-row">正在检索 ${escapeHtml(ce)} 的第六类持牌代表档案…</div>`;
+      mount.innerHTML = `<div class="empty-state-row">正在检索 ${escapeHtml(ce)} 的第六类持牌代表及离任档案…</div>`;
       ensurePractitionerRepsLoaded();
       return;
     }
@@ -22085,49 +23529,62 @@ function renderPractitionerDrawerContent(ce) {
       return;
     }
     const nm = practitionerDisplayNames(rep.nameZh, rep.nameEn);
+    const repStatus = resolveRepStatus(rep);
+    const isInactive = repStatus === "unaffiliated" || repStatus === "exited";
     const normStints = (rep.stints || []).map((t) => {
-      const [fce, role, startDate, endDate] = t;
-      const fObj = idx?.firmByCe?.get(fce);
-      const pair = repsIdx?.firmNames?.[fce];
-      return {
-        firmCe: fce,
-        firmNameZh: fObj?.displayName || pair?.[0] || "",
-        firmNameEn: fObj?.nameEn || pair?.[1] || fce,
-        sponsorId: fObj?.sponsorId || "",
-        role: role === "RO" ? "RO" : "Rep",
-        startDate: startDate || "",
-        endDate: endDate || null,
-        gapDays: null,
-      };
+      if (Array.isArray(t)) {
+        const [fce, role, startDate, endDate] = t;
+        return { firmCe: fce, role: role === "RO" ? "RO" : "Rep", startDate: startDate || "", endDate: endDate || null, gapDays: null };
+      }
+      return t;
     });
     const expYears = normStints.length ? computeUnionLicensedYears(normStints, asOfMs) : (rep.tenureYrs != null ? Number(rep.tenureYrs).toFixed(1) : "—");
-    const distinctFirms = new Set(normStints.map((s) => s.firmCe).filter(Boolean)).size || (rep.firms || []).length;
-    const primaryFce = rep.firms?.[0] || "";
+    const distinctFirms = new Set(normStints.map((s) => s.firmCe).filter(Boolean)).size || (rep.firms || []).length || (rep.lastFirmCe ? 1 : 0);
+    const primaryFce = isInactive ? (rep.lastFirmCe || rep.firms?.[0] || "") : (rep.firms?.[0] || rep.lastFirmCe || "");
     const primaryFirmDisplay = resolveRepFirmDisplayName(primaryFce);
-    const sfcUrl = `https://apps.sfc.hk/publicregWeb/indi/${encodeURIComponent(rep.ce)}/details`;
+    const sfcUrl = resolvePractitionerSfcUrl(rep, false);
     const isItp = isItpTranche(rep.tranche);
+    const isHg = rep.hg === 1 || rep.isHomegrown === true;
+
+    const statusTagHtml = repStatus === "unaffiliated"
+      ? `<span class="prac-role-tag is-unaff">暂未挂牌 · 180日转隶窗内</span>`
+      : repStatus === "exited"
+        ? `<span class="prac-role-tag is-exit">已离任 / 退出第六类</span>`
+        : `<span class="prac-role-tag ${isItp ? "is-itp" : "is-rep"}">${escapeHtml(repTrancheShortLabel(rep.tranche))}</span>`;
+
+    const statusKpiTitle = repStatus === "unaffiliated"
+      ? "暂未挂牌"
+      : repStatus === "exited"
+        ? "已退出第六类"
+        : repTrancheShortLabel(rep.tranche);
+    const statusKpiSub = repStatus === "unaffiliated"
+      ? `原隶属 ${primaryFirmDisplay} · 离任 ${rep.endDate || "—"}`
+      : repStatus === "exited"
+        ? `原隶属 ${primaryFirmDisplay} · 离任 ${rep.endDate || "—"}`
+        : (isItp ? "流动专业人员（ITP）条件" : "常规代表 · 非 ITP");
 
     mount.innerHTML = `
       <div class="prac-drawer-body">
         <div class="prac-drawer-head">
           <div>
             <h3 class="prac-drawer-title">${escapeHtml(nm.combined)}</h3>
-            <p class="muted prac-drawer-sub"><span class="mono-code">${escapeHtml(rep.ce)}</span> · ${primaryFce && idx.firmByCe.has(primaryFce) ? `<button type="button" class="sponsor-jump-link" data-close-person data-prac-firm="${escapeHtml(primaryFce)}">${escapeHtml(primaryFirmDisplay)}</button>` : escapeHtml(primaryFirmDisplay)}</p>
+            <p class="muted prac-drawer-sub"><span class="mono-code">${escapeHtml(rep.ce)}</span> · ${isInactive ? "原隶属 " : ""}${primaryFce && idx.firmByCe.has(primaryFce) ? `<button type="button" class="sponsor-jump-link" data-close-person data-prac-firm="${escapeHtml(primaryFce)}">${escapeHtml(primaryFirmDisplay)}</button>` : escapeHtml(primaryFirmDisplay)}${isInactive && rep.endDate ? ` · 离任于 ${escapeHtml(rep.endDate)}` : ""}</p>
           </div>
           <div class="prac-chip-wrap">
-            <span class="prac-role-tag ${isItp ? "is-itp" : "is-rep"}">${escapeHtml(repTrancheShortLabel(rep.tranche))}</span>
+            ${statusTagHtml}
+            ${isHg ? '<span class="prac-role-tag is-homegrown">全程本系</span>' : ""}
             <a class="action-link-btn is-subtle" href="${escapeHtml(sfcUrl)}" target="_blank" rel="noreferrer">SFC 官方登记册 ↗</a>
           </div>
         </div>
         <dl class="deal-kpis prac-drawer-kpis">
           <div><dt>第六类累计持牌年资</dt><dd class="col-num">${escapeHtml(expYears)} 年<small>首获 ${escapeHtml(rep.firstDate || "—")} · 仅计实际持牌时段</small></dd></div>
-          <div><dt>牌照状态</dt><dd>${escapeHtml(repTrancheShortLabel(rep.tranche))}<small>${isItp ? "短期访港 ITP 条件" : "常规代表 · 非 ITP"}</small></dd></div>
+          <div><dt>牌照状态</dt><dd>${escapeHtml(statusKpiTitle)}<small>${escapeHtml(statusKpiSub)}</small></dd></div>
           <div><dt>历任持牌机构</dt><dd class="col-num">${distinctFirms} 家<small>共 ${normStints.length} 段第六类记录</small></dd></div>
-          <div><dt>当前隶属</dt><dd>${escapeHtml(primaryFirmDisplay)}<small>${escapeHtml(primaryFce || "—")}</small></dd></div>
+          <div><dt>执业履历属性</dt><dd>${isHg ? "全程本系执业" : "跨机构履历"}<small>${isHg ? "历任记录均属同一集团体系" : `历任 ${distinctFirms} 家持牌法团`}</small></dd></div>
         </dl>
         <section class="prac-drawer-section">
           <h4>第六类牌照类别说明</h4>
-          <div class="prac-cond-box">${escapeHtml(repTrancheFullLabel(rep.tranche))}。详见香港证监会公众纪录册个人登记页面。</div>
+          <div class="prac-cond-box">${repStatus === "unaffiliated" ? `该人员当前持有香港证监会有效个人牌照，但尚未隶属任何持牌法团（依据《证券及期货条例》第 123(1)(c) 条，须于停止隶属后 180 日内提交转隶申请）。` : repStatus === "exited" ? `该人员过往曾于香港证监会持牌法团出任第六类受规管活动持牌人员，当前已无在任第六类挂牌记录。` : `${escapeHtml(repTrancheFullLabel(rep.tranche))}。`}详见香港证监会公众纪录册个人登记页面。</div>
         </section>
         <section class="prac-drawer-section">
           <h4>第六类执业时间轴</h4>
@@ -22138,17 +23595,29 @@ function renderPractitionerDrawerContent(ce) {
     return;
   }
 
-  const stints = p.stints || [];
-  const expYears = computeUnionLicensedYears(stints, asOfMs);
-  const distinctFirms = new Set(stints.map((s) => s.firmCe || s.firmNameEn)).size;
+  let rawStints = p.stints;
+  let stintsLoading = false;
+  if (!Array.isArray(rawStints) || !rawStints.length) {
+    const extStints = state.practitionerReps?.roStints?.[p.ce] || getPractitionerRepsIndex()?.repByCe?.get(p.ce)?.stints;
+    if (Array.isArray(extStints) && extStints.length) {
+      rawStints = extStints;
+    } else if (!state.practitionerReps && !pracRepsLoadFailed) {
+      stintsLoading = true;
+      ensurePractitionerRepsLoaded();
+    }
+  }
+  const stints = normalizeStintsList(rawStints);
+  const expYears = stints.length ? computeUnionLicensedYears(stints, asOfMs) : (p.tenureYrs != null ? Number(p.tenureYrs).toFixed(1) : "—");
+  const distinctFirms = stints.length ? new Set(stints.map((s) => s.firmCe || s.firmNameEn).filter(Boolean)).size : (p.firmCount || (p.currentFirmCes?.length || 1));
   const nm = practitionerDisplayNames(p.nameZh, p.nameEn);
   const pSt = resolveTcStatus(p);
-
   const primaryFirmObj = p.primaryFirmCe ? idx?.firmByCe?.get(p.primaryFirmCe) : null;
+  const primaryFirmLabel = resolvePersonPrimaryFirmName(p, idx);
+  const personConds = resolvePersonConditions(p, atlas);
   const firmConds = primaryFirmObj?.corpTcConditions || [];
   let condHtml = "";
-  if ((p.tcConditions || []).length) {
-    condHtml = p.tcConditions.map((c) => `<div class="prac-cond-box"><div>${escapeHtml(c.zh || c.en)}</div>${c.zh && c.en ? `<small class="muted">${escapeHtml(c.en)}</small>` : ""}</div>`).join("");
+  if (personConds.length) {
+    condHtml = personConds.map((c) => `<div class="prac-cond-box"><div>${escapeHtml(c.zh || c.en)}</div>${c.zh && c.en ? `<small class="muted">${escapeHtml(c.en)}</small>` : ""}</div>`).join("");
   } else if (pSt !== "solo" && firmConds.length) {
     condHtml = `<div class="prac-cond-box"><strong>个人牌照未附独立条件，但受所属持牌法团条件约束：</strong>${firmConds.map((c) => `<div style="margin-top:4px">${escapeHtml(c.zh || c.en)}</div>${c.zh && c.en ? `<small class="muted">${escapeHtml(c.en)}</small>` : ""}`).join("")}</div>`;
   } else if (pSt !== "solo") {
@@ -22157,48 +23626,57 @@ function renderPractitionerDrawerContent(ce) {
     condHtml = `<div class="prac-cond-box">香港证监会公众纪录册未见个人或所属法团附加《收购守则》合作条件（具备独立就《公司收购、合并及股份回購守则》提供意见资格）。</div>`;
   }
 
+  const tcAuthorityText = pSt === "solo"
+    ? "TCRO-Solo · 独立签署"
+    : p.tcRestrictionKind === "supervised_ro"
+      ? "TCRO-Joint · 须与另一 RO 合作"
+      : pSt === "coadviser" || p.tcRestrictionKind === "corp_coadviser"
+        ? "TCRO-Joint · 须合作签署"
+        : "一般第六类 RO";
+
+  const isHg = Boolean(p.isHomegrown);
+  const personSfcUrl = resolvePractitionerSfcUrl(p, false);
+  const signedIds = Array.isArray(p.signedTxIds) ? p.signedTxIds : [];
+  if (signedIds.length > 0 && !state.transactionData && typeof ensureTransactionsLoaded === "function") {
+    ensureTransactionsLoaded().then(() => {
+      if (state.person === p.ce) renderPractitionerDrawerContent(p.ce);
+    }).catch(() => {});
+  }
   const txCasesById = new Map((state.transactionData?.cases || []).map((t) => [t.id, t]));
-  const signedHtml = (p.signedTxIds || []).length
-    ? `<section class="prac-drawer-section"><h4>库内署名通函与并购先例（${p.signedTxIds.length} 宗）</h4><div class="prac-chip-wrap">${p.signedTxIds.slice(0, 12).map((tid) => {
+  const signedHtml = signedIds.length > 0
+    ? `<section class="prac-drawer-section"><h4>库内通函具名签字先例（${signedIds.length} 宗 · 独立财务顾问函件等公开具名）</h4><div class="prac-chip-wrap">${signedIds.slice(0, 16).map((tid) => {
         const t = txCasesById.get(tid);
-        return `<button type="button" class="prac-chip" data-close-person data-global-tx="${escapeHtml(tid)}">${escapeHtml(t ? `${t.name} (${t.code})` : tid)} →</button>`;
+        return `<button type="button" class="prac-chip" data-close-person data-global-tx="${escapeHtml(tid)}">${escapeHtml(t ? `${t.name} (${t.code})` : tid)} ↗</button>`;
       }).join("")}</div></section>`
     : "";
-
-  const tcAuthorityText = pSt === "solo"
-    ? "独立签署"
-    : p.tcRestrictionKind === "supervised_ro"
-      ? "须与另一 RO 合作"
-      : pSt === "coadviser" || p.tcRestrictionKind === "corp_coadviser"
-        ? "须合作签署"
-        : "一般第六类 RO";
 
   mount.innerHTML = `
     <div class="prac-drawer-body">
       <div class="prac-drawer-head">
         <div>
           <h3 class="prac-drawer-title">${escapeHtml(nm.combined)}</h3>
-          <p class="muted prac-drawer-sub"><span class="mono-code">${escapeHtml(p.ce)}</span> · ${primaryFirmObj ? `<button type="button" class="sponsor-jump-link" data-close-person data-prac-firm="${escapeHtml(primaryFirmObj.ce)}">${escapeHtml(primaryFirmObj.displayName || p.primaryFirmNameZh || p.primaryFirmNameEn)}</button>` : escapeHtml(p.primaryFirmNameZh || p.primaryFirmNameEn || "—")}</p>
+          <p class="muted prac-drawer-sub"><span class="mono-code">${escapeHtml(p.ce)}</span> · ${primaryFirmObj ? `<button type="button" class="sponsor-jump-link" data-close-person data-prac-firm="${escapeHtml(primaryFirmObj.ce)}">${escapeHtml(primaryFirmLabel)}</button>` : escapeHtml(primaryFirmLabel)}</p>
         </div>
         <div class="prac-chip-wrap">
           ${p.isSp ? '<span class="prac-role-tag is-sp">保荐人主要人员 SP</span>' : '<span class="prac-role-tag is-ro">负责人员 RO</span>'}
           ${pSt !== "none" || p.tcRestrictionKind === "supervised_ro" ? tcStatusBadgeHtml(p, true) : ""}
-          <a class="action-link-btn is-subtle" href="${escapeHtml(p.sfcUrl)}" target="_blank" rel="noreferrer">SFC 官方登记册 ↗</a>
+          ${isHg ? '<span class="prac-role-tag is-homegrown">全程本系</span>' : ""}
+          <a class="action-link-btn is-subtle" href="${escapeHtml(personSfcUrl)}" target="_blank" rel="noreferrer">SFC 官方登记册 ↗</a>
         </div>
       </div>
       <dl class="deal-kpis prac-drawer-kpis">
         <div><dt>第六类累计持牌年资</dt><dd class="col-num">${escapeHtml(expYears)} 年<small>首获 ${escapeHtml(p.firstType6Date || "—")} · 仅计实际持牌时段</small></dd></div>
         <div><dt>收购守则签署资格</dt><dd>${escapeHtml(tcAuthorityText)}<small>${p.firstRoDate ? `首任 RO ${p.firstRoDate}` : "公开登记"}</small></dd></div>
         <div><dt>历任持牌机构</dt><dd class="col-num">${distinctFirms} 家<small>共 ${stints.length} 段第六类记录</small></dd></div>
-        <div><dt>库内署名先例</dt><dd class="col-num">${(p.signedTxIds || []).length} 宗<small>收购守则 ${p.signedTcTxCount || 0} 宗</small></dd></div>
+        <div><dt>执业履历属性</dt><dd>${isHg ? "全程本系执业" : "跨机构履历"}<small>${isHg ? `历任 ${distinctFirms} 家均属同一集团` : `跨机构履历 · 历任 ${distinctFirms} 家`}</small></dd></div>
       </dl>
       <section class="prac-drawer-section">
         <h4>香港证监会第六类牌照条件原文</h4>
         ${condHtml}
       </section>
       <section class="prac-drawer-section">
-        <h4>第六类执业轨迹与 Rep → RO 晋升时间轴</h4>
-        <div class="prac-gantt-list">${renderGanttStintsHtml(stints, asOfMs)}</div>
+        <h4>第六类执业轨迹与晋升时间轴</h4>
+        <div class="prac-gantt-list">${stintsLoading ? '<p class="muted">正在载入完整执业时间轴…</p>' : renderGanttStintsHtml(stints, asOfMs)}</div>
       </section>
       ${signedHtml}
     </div>
@@ -22223,9 +23701,10 @@ function renderSponsorDrawerPracBox(sponsorId, mountEl) {
   const fb = f.bench || {};
   const tr = fb.tranches || {};
   const pipe = resolveRoPipeline(fb);
+  const hg = fb.homegrown || null;
   const nonSpSolo = (f.soloTcroCes || []).filter((c) => !(f.spCes || []).includes(c));
   const benchLine = (fb.sp?.avgYrs != null || fb.repHk?.avgYrs != null || fb.rep?.avgYrs != null)
-    ? `<div class="sl-drawer-bench-line"><span>常规代表 <b>${tr.hkFullTimeRepCount ?? f.repCount} 席</b>${tr.itpRepCount > 0 ? `（另短期访港 ITP ${tr.itpRepCount} 席）` : ""}</span> · <span>SP 均值 <b>${fb.sp?.avgYrs != null ? `${fb.sp.avgYrs.toFixed(1)}年` : "—"}</b></span> · <span>常规代表均值 <b>${(fb.repHk?.avgYrs ?? fb.rep?.avgYrs) != null ? `${(fb.repHk?.avgYrs ?? fb.rep?.avgYrs).toFixed(1)}年` : "—"}</b></span> · <span>满5年常规代表 <b>${pipe.rep5yPlusCount} 人</b></span> <button type="button" class="sponsor-jump-link" data-open-practitioners="bench" data-prac-firm="${escapeHtml(f.ce)}">持牌追踪详情 ↗</button></div>`
+    ? `<div class="sl-drawer-bench-line"><span>常规代表 <b>${tr.hkFullTimeRepCount ?? f.repCount} 席</b>${tr.itpRepCount > 0 ? `（另流动人员 ITP ${tr.itpRepCount} 席）` : ""}</span> · <span>SP 均值 <b>${fb.sp?.avgYrs != null ? `${fb.sp.avgYrs.toFixed(1)}年` : "—"}</b></span> · <span>常规代表均值 <b>${(fb.repHk?.avgYrs ?? fb.rep?.avgYrs) != null ? `${(fb.repHk?.avgYrs ?? fb.rep?.avgYrs).toFixed(1)}年` : "—"}</b></span>${hg && hg.totalPct != null ? ` · <span>原生培养 <b>${hg.totalPct.toFixed(1)}%</b></span>` : ""} · <span>满5年常规代表 <b>${pipe.rep5yPlusCount} 人</b></span> <button type="button" class="sponsor-jump-link" data-open-practitioners="bench" data-prac-firm="${escapeHtml(f.ce)}">持牌追踪详情 ↗</button></div>`
     : `<div class="sl-drawer-bench-line"><button type="button" class="sponsor-jump-link" data-open-practitioners="bench" data-prac-firm="${escapeHtml(f.ce)}">持牌追踪详情 ↗</button></div>`;
   mountEl.innerHTML = `<div class="sl-drawer-prac-box">
     <div class="sl-drawer-prac-head">
@@ -22234,7 +23713,7 @@ function renderSponsorDrawerPracBox(sponsorId, mountEl) {
     </div>
     ${benchLine}
     ${(f.spCes || []).length ? `<div class="prac-sub-group"><small class="muted">保荐人主要人员 SP（${f.spCount} 位）：</small>${renderInlinePersonLinks(f.spCes, idx.personByCe, 6, f.ce, "sp")}</div>` : ""}
-    ${nonSpSolo.length ? `<div class="prac-sub-group"><small class="muted">其他收购守则独立签署 RO：</small>${renderInlinePersonLinks(nonSpSolo, idx.personByCe, 4, f.ce, "solo")}</div>` : ""}
+    ${nonSpSolo.length ? `<div class="prac-sub-group"><small class="muted">其他收购守则独立签署 RO：</small>${renderInlinePersonLinks(nonSpSolo, idx.personByCe, 4, f.ce, "tcro_solo")}</div>` : ""}
   </div>`;
 }
 
@@ -22304,6 +23783,9 @@ function getSponsorLicensingSummary(ces, sponsorId, isBenchmark = false) {
       primaryCe: "",
       spCount: bs.sp?.count || atlas.stats?.spCount || 0,
       roCount: bs.ro?.count || atlas.stats?.personCount || 0,
+      soloTcroCount: atlas.stats?.soloTcroCount || 0,
+      coadviserTcroCount: atlas.stats?.coadviserTcroCount || 0,
+      homegrownPct: bs.homegrown?.totalPct ?? null,
       repCount: tot,
       hkFullTimeRepCount: tr.hkFullTimeRepCount || 0,
       itpRepCount: tr.itpRepCount || 0,
@@ -22312,12 +23794,13 @@ function getSponsorLicensingSummary(ces, sponsorId, isBenchmark = false) {
       repRegularAvgYrs: bs.repHk?.avgYrs ?? bs.rep?.avgYrs ?? null,
       spDist6: bs.sp?.dist6 || null,
       repRegularDist6: bs.repHk?.dist6 || bs.rep?.dist6 || null,
-      inflow12m: tw.freshIn + tw.latRepIn + tw.latRoIn,
+      inflow12m: tw.isConsolidatedMarket ? (tw.freshIn + tw.freshRoIn + tw.reentryOrExternalRoIn + tw.reentryOrExternalRepIn) : (tw.freshIn + tw.latRepIn + tw.latRoIn),
       internalPromo12m: tw.internalPromo,
-      outflow12m: tw.repOut + tw.roOut,
+      outflow12m: tw.totalOut,
       lateralSpIn12m: tw.latSpIn,
       spOut12m: tw.spOut,
       tcStatus: "none",
+      groupTcRi: null,
     };
   }
   const idx = getPractitionerIndex();
@@ -22338,6 +23821,7 @@ function getSponsorLicensingSummary(ces, sponsorId, isBenchmark = false) {
   if (!matched.length) return null;
 
   let spCount = 0, roCount = 0, repCount = 0, hkFullTimeRepCount = 0, itpRepCount = 0;
+  let soloTcroCount = 0, coadviserTcroCount = 0, hgCount = 0, hgBase = 0;
   let spYrsWeighted = 0, spYrsDenom = 0, repYrsWeighted = 0, repYrsDenom = 0;
   const spDist6 = [0, 0, 0, 0, 0, 0];
   const repRegularDist6 = [0, 0, 0, 0, 0, 0];
@@ -22349,6 +23833,12 @@ function getSponsorLicensingSummary(ces, sponsorId, isBenchmark = false) {
     const tr = b.tranches || {};
     spCount += f.spCount || 0;
     roCount += f.roCount || 0;
+    soloTcroCount += f.soloTcroCount || 0;
+    coadviserTcroCount += f.coadviserTcroCount || 0;
+    if (b.homegrown && b.homegrown.totalBase > 0) {
+      hgCount += b.homegrown.totalCount || 0;
+      hgBase += b.homegrown.totalBase || 0;
+    }
     repCount += f.repCount || 0;
     hkFullTimeRepCount += tr.hkFullTimeRepCount ?? (f.repCount || 0);
     itpRepCount += tr.itpRepCount || 0;
@@ -22370,7 +23860,7 @@ function getSponsorLicensingSummary(ces, sponsorId, isBenchmark = false) {
     const tw = resolveTurnoverWindow(b, "12m", true);
     inflow12m += tw.freshIn + tw.latRepIn + tw.latRoIn;
     internalPromo12m += tw.internalPromo;
-    outflow12m += tw.repOut + tw.roOut;
+    outflow12m += tw.totalOut;
     lateralSpIn12m += tw.latSpIn;
     spOut12m += tw.spOut;
     const fSt = resolveTcStatus(f);
@@ -22382,6 +23872,9 @@ function getSponsorLicensingSummary(ces, sponsorId, isBenchmark = false) {
     primaryCe: matched[0].ce,
     spCount,
     roCount,
+    soloTcroCount,
+    coadviserTcroCount,
+    homegrownPct: hgBase > 0 ? Number(((hgCount / hgBase) * 100).toFixed(1)) : (matched[0]?.bench?.homegrown?.totalPct ?? null),
     repCount,
     hkFullTimeRepCount,
     itpRepCount,
@@ -22396,6 +23889,7 @@ function getSponsorLicensingSummary(ces, sponsorId, isBenchmark = false) {
     lateralSpIn12m,
     spOut12m,
     tcStatus,
+    groupTcRi: matched.find((x) => x.groupTcRi)?.groupTcRi || null,
   };
 }
 
@@ -24439,7 +25933,7 @@ function p0RoundFeeTerms(r){
   }
 
   // ══════════════════════════════════════════════════════════════════════════
-  // MODULE 2B: Sortable Roster Columns (国配 / 公开认购 & 基石财务买方)
+  // MODULE 2B: Sortable Roster Columns (国配 / 公开认购 & 财务买方占比)
   // ══════════════════════════════════════════════════════════════════════════
   function getFeeSortValue(row, sortKey) {
     if (!row || row.route !== "listed_offering") return null;
@@ -24459,7 +25953,7 @@ function p0RoundFeeTerms(r){
     if (!hasData()) return [];
     return [
       ["国配 / 公开认购", "intlSub", "", false],
-      ["基石财务买方", "globalMandate", "", false],
+      ["财务买方占比", "globalMandate", "", false],
     ];
   }
 
@@ -24467,7 +25961,7 @@ function p0RoundFeeTerms(r){
     if (!hasData() || !row || row.route !== "listed_offering") return "";
     const deal = getDeal(row.id);
     if (!deal) {
-      return `<td class="col-num fee-micro-col" data-label="国配 / 公开认购"><span class="data-missing">—</span></td><td class="col-num fee-micro-col" data-label="基石财务买方"><span class="data-missing">—</span></td>`;
+      return `<td class="col-num fee-micro-col" data-label="国配 / 公开认购"><span class="data-missing">—</span></td><td class="col-num fee-micro-col" data-label="财务买方占比"><span class="data-missing">—</span></td>`;
     }
 
     const intlSub = num(deal.intl?.subMultiple);
@@ -24479,7 +25973,7 @@ function p0RoundFeeTerms(r){
 
     let mandateCell = "";
     if (!hasCornerstones(deal)) {
-      mandateCell = `<td class="col-num fee-micro-col" data-label="基石财务买方"><span class="fee-micro-zero-tag">无基石</span></td>`;
+      mandateCell = `<td class="col-num fee-micro-col" data-label="财务买方占比"><span class="fee-micro-zero-tag">无基石</span></td>`;
     } else {
       const csOnly = deal.mandate.csOnly;
       const gPct = num(csOnly.byGroupPct?.inst_buyers) ?? 0;
@@ -24487,8 +25981,8 @@ function p0RoundFeeTerms(r){
         const p = num(csOnly.byGroupPct?.[gid]) || 0;
         return p > 0.2 ? `<i style="width:${p.toFixed(1)}%;background:${GROUP_META[gid].color}"></i>` : "";
       }).join("");
-      const tip = `财务买方 ${fmtPct(csOnly.byGroupPct?.inst_buyers, 1)} · 产业资本 ${fmtPct(csOnly.byGroupPct?.strategic_corp, 1)} · 国资产投 ${fmtPct(csOnly.byGroupPct?.state_policy, 1)} · 专户/SPV ${fmtPct(csOnly.byGroupPct?.conduit_spv, 1)}`;
-      mandateCell = `<td class="col-num fee-micro-col" data-label="基石财务买方" title="${esc(tip)}"><strong>${gPct.toFixed(0)}%</strong><span class="fee-micro-mbar" aria-hidden="true">${miniSegs}</span></td>`;
+      const tip = `财务买方占比（基石部分）：财务买方 ${fmtPct(csOnly.byGroupPct?.inst_buyers, 1)} · 产业资本 ${fmtPct(csOnly.byGroupPct?.strategic_corp, 1)} · 国资产投 ${fmtPct(csOnly.byGroupPct?.state_policy, 1)} · 专户/SPV ${fmtPct(csOnly.byGroupPct?.conduit_spv, 1)}`;
+      mandateCell = `<td class="col-num fee-micro-col" data-label="财务买方占比" title="${esc(tip)}"><strong>${gPct.toFixed(0)}%</strong><span class="fee-micro-mbar" aria-hidden="true">${miniSegs}</span></td>`;
     }
     return bookCell + mandateCell;
   }
@@ -24691,6 +26185,7 @@ function p0RoundFeeTerms(r){
     let activeConcKey = "";
 
     document.addEventListener("pointerover", (e) => {
+      if (state.view !== "dossiers" && state.view !== "fees" && state.view !== "sectors") return;
       const target = e.target;
       if (!target || typeof target.closest !== "function") return;
 
@@ -24736,6 +26231,7 @@ function p0RoundFeeTerms(r){
     }, { passive: true });
 
     document.addEventListener("mouseover", (e) => {
+      if (state.view !== "sectors" && state.view !== "fees" && state.view !== "tracker") return;
       const qDot = e.target?.closest?.("[data-quad-dot-round]");
       if (qDot) showQuadPopover(qDot, false);
     });
@@ -26680,50 +28176,25 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         } else {
           prewarmViewBundles(viewName);
         }
-      }, 110);
+      }, 220);
       return;
-    }
-    if (target?.closest?.("[data-global-firm]")) {
-      schedulePrewarm(() => {
-        if (typeof window.__yingsightLoadSponsorPayload === "function") window.__yingsightLoadSponsorPayload().catch(() => {});
-      }, 120);
-      return;
-    }
-    const dirRow = target?.closest?.("tr[data-dir-record-id]");
-    if (dirRow?.dataset?.dirRecordId && state.data) {
-      const id = dirRow.dataset.dirRecordId;
-      schedulePrewarm(() => {
-        const ctx = resolveIssuerHubContext({ issuerId: id });
-        if (ctx.selectedRound && !state.dossierData) ensureDossiersLoaded();
-      }, 90);
     }
   };
   if (finePointer) {
     document.addEventListener("pointerover", (e) => {
       if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      if (!e.target?.closest?.(".nav-item[data-view]")) return;
       handleNavPrewarmTarget(e.target);
     }, { passive: true });
     document.addEventListener("pointerout", (e) => {
-      if (e.target?.closest?.(".nav-item[data-view], [data-global-firm], tr[data-dir-record-id]")) cancelPrewarm();
+      if (e.target?.closest?.(".nav-item[data-view]")) cancelPrewarm();
     }, { passive: true });
   }
   document.addEventListener("focusin", (e) => {
+    if (!e.target?.closest?.(".nav-item[data-view]")) return;
     handleNavPrewarmTarget(e.target);
   }, { passive: true });
   window.addEventListener("yingsight:view", cancelPrewarm);
-  const navConn = typeof navigator !== "undefined" ? navigator.connection : null;
-  const lowMemSponsor = Boolean(typeof navigator !== "undefined" && navigator.deviceMemory && navigator.deviceMemory <= 2);
-  if (!navConn?.saveData && !["slow-2g", "2g"].includes(navConn?.effectiveType) && !lowMemSponsor && !["sponsorLeaderboard", "sponsorPk"].includes(state.view)) {
-    const runIdleWarm = () => {
-      if (sponsorWarmQueued || typeof window.__yingsightLoadSponsorPayload !== "function") return;
-      sponsorWarmQueued = true;
-      window.__yingsightLoadSponsorPayload().catch(() => {});
-    };
-    setTimeout(() => {
-      if (typeof requestIdleCallback === "function") requestIdleCallback(runIdleWarm, { timeout: 7000 });
-      else runIdleWarm();
-    }, 4500);
-  }
 }
 
 /* === BEGIN YINGSIGHT_SECTOR_ATLAS === */

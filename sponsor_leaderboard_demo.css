@@ -1651,6 +1651,7 @@
   border-radius: 5px;
   background: #fafbfc;
   box-shadow: none;
+  contain: layout style;
   transition:
     border-color 120ms ease,
     background-color 120ms ease,
@@ -1688,6 +1689,7 @@
   font-size: 11px;
   font-weight: 600;
   color: var(--sl-accent);
+  white-space: nowrap;
 }
 
 .sponsor-league .spk-card-tag {
@@ -1699,6 +1701,7 @@
   border: 1px solid var(--line);
   border-radius: 3px;
   background: var(--sl-surface);
+  white-space: nowrap;
 }
 
 .sponsor-league .spk-card strong {
@@ -1719,7 +1722,7 @@
 
 .sponsor-league .spk-card-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.85fr) minmax(0, 0.75fr) minmax(0, 1.5fr);
   gap: 0;
   margin-top: 12px;
   border-top: 1px solid var(--line);
@@ -1752,6 +1755,7 @@
   color: var(--muted);
   font-size: 10px;
   line-height: 1.3;
+  word-break: keep-all;
 }
 
 .sponsor-league .spk-card-fee {
@@ -1766,6 +1770,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.sponsor-league .spk-card-fee span {
+  white-space: nowrap;
+}
+
 .sponsor-league .spk-card-fee b {
   color: var(--ink);
   font-weight: 700;
@@ -1777,6 +1785,240 @@
 
 .sponsor-league .spk-card-fee .spk-card-paused {
   color: var(--st-warn-fg, #854d0e);
+}
+
+/* Executive Licensing Visual Block inside #spkCardA / #spkCardB */
+.sponsor-league .spk-card .spk-lic-strip {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sl-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.sponsor-league .spk-card .spk-rep-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sponsor-league .spk-card .spk-rep-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.sponsor-league .spk-card .spk-rep-bar-title {
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.sponsor-league .spk-card .spk-rep-bar-counts {
+  font-size: 11px;
+  color: #486581;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sponsor-league .spk-card .spk-rep-bar-counts b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sponsor-league .spk-card .spk-rep-bar-track {
+  display: flex;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e6ebf1;
+  gap: 1px;
+}
+
+.sponsor-league .spk-card .spk-rep-bar-track.is-empty {
+  background: #edf0f4;
+}
+
+.sponsor-league .spk-card .spk-rep-seg {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+}
+
+.sponsor-league .spk-card .spk-rep-seg.is-regular {
+  background: #1e3a5f;
+}
+
+.sponsor-league .spk-card .spk-rep-seg.is-itp {
+  background: #d97706;
+}
+
+.sponsor-league .spk-card .spk-lic-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sponsor-league .spk-card .spk-lic-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--sl-soft);
+  border-radius: 4px;
+  background: var(--sl-surface);
+}
+
+.sponsor-league .spk-card .spk-lic-kpi-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.sponsor-league .spk-card .spk-lic-kpi-val {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 720;
+  color: var(--ink);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sponsor-league .spk-card .spk-lic-kpi-val .is-in {
+  color: #0f766e;
+}
+
+.sponsor-league .spk-card .spk-lic-kpi-val .is-out {
+  color: #9f1239;
+}
+
+.sponsor-league .spk-card .spk-lic-kpi-sub {
+  display: block;
+  margin-top: 1px;
+  min-height: 0;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  font-size: 10px;
+  line-height: 1.25;
+  color: #627d98;
+  white-space: nowrap;
+}
+
+.sponsor-league .spk-card .spk-lic-kpi .spk-mini-bar {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  margin-top: 3px;
+}
+
+.sponsor-league .spk-card .spk-lic-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-top: 1px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--line);
+}
+
+.sponsor-league .spk-card .spk-lic-foot-left {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sponsor-league .spk-card .spk-lic-tc-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sponsor-league .spk-card .spk-tcro-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid #d9e2ec;
+  background: #f4f7fa;
+  font-size: 10.5px;
+  color: #334e68;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sponsor-league .spk-card .spk-tcro-chip b {
+  font-weight: 700;
+  color: #102a43;
+}
+
+.sponsor-league .spk-card .spk-tcro-chip.is-solo {
+  border-color: #cbd9e8;
+  background: #eef4fa;
+  color: #1e3a5f;
+}
+
+.sponsor-league .spk-card .spk-tcro-chip.is-joint {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.sponsor-league .spk-card .spk-lic-foot-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sponsor-league .spk-card .spk-ri-note,
+.sponsor-league .spk-ri-note {
+  display: inline;
+  margin-top: 0;
+  min-height: 0;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: #627d98;
+  white-space: nowrap;
+}
+
+.sponsor-league .tc-tier-pill.is-none {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.sponsor-league .spk-card .spk-lic-link {
+  border: 0;
+  background: transparent;
+  padding: 2px 4px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--sl-accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sponsor-league .spk-card .spk-lic-link:hover {
+  text-decoration: underline;
+  color: #102a43;
 }
 
 .sponsor-league .spk-vs {
@@ -2594,6 +2836,32 @@
     -webkit-line-clamp: 2;
     font-size: 10.5px;
     line-height: 1.4;
+  }
+
+  .sponsor-league .spk-card .spk-lic-kpi-sub {
+    display: block;
+    overflow: visible;
+    min-height: 0;
+    -webkit-line-clamp: unset;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .sponsor-league .spk-card .spk-ri-note {
+    display: inline;
+    overflow: visible;
+    min-height: 0;
+    -webkit-line-clamp: unset;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .sponsor-league .spk-card .spk-lic-kpi {
+    padding: 6px 7px;
+  }
+
+  .sponsor-league .spk-card .spk-lic-kpi-val {
+    font-size: 13px;
   }
 
   .sponsor-league .spk-card-grid {
