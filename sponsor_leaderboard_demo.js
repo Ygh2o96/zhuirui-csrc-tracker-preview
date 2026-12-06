@@ -67,8 +67,8 @@ const metricLabels = {
   listingMarketCapPerSponsorPrincipalHkdBn: "SP人均上市市值",
   econTotalHkdM: "总经济（保荐+估佣）",
   econPerSponsorPrincipalHkdM: "SP人均经济",
-  econPerHkExecStaffHkdM: "驻港常驻人均经济（不含ITP）",
-  econPerExecutionStaffHkdM: "全口径Rep人均经济（含ITP）",
+  econPerHkExecStaffHkdM: "人均投行经济（不含ITP·常规代表+非SP RO）",
+  econPerExecutionStaffHkdM: "人均投行经济（含ITP·全部代表+非SP RO）",
 };
 
 const creditLabels = {
@@ -1137,13 +1137,36 @@ function execEconSubLabel(row) {
 function hkExecEconSubLabel(row) {
   if (!row || !isNumber(row.econPerHkExecStaffHkdM)) return "";
   const parts = formatEconSplitParts(row.spFeePerHkExecHkdM, row.commPerHkExecHkdM);
-  if (row.firmScope === "benchmark") return parts ? `同组中位 · ${parts}` : "同组机构中位数（剔除ITP）";
-  const itpPart = isNumber(row.itpRepCount) && row.itpRepCount > 0 ? ` · 已剔除 ${compactNumber(row.itpRepCount, 0)} 席ITP` : " · 无ITP";
+  if (row.firmScope === "benchmark") return parts ? `同组中位 · ${parts}` : "同组机构中位数（不含ITP）";
+  const itpPart = isNumber(row.itpRepCount) && row.itpRepCount > 0 ? ` · 不含 ${compactNumber(row.itpRepCount, 0)} 席ITP` : " · 无ITP";
   const nonSpC = isNumber(row.execNonSpRoCount) ? row.execNonSpRoCount : row.nonSpRoCount;
   const staffBreak = isNumber(row.hkFullTimeRepCount) && isNumber(nonSpC)
-    ? `${compactNumber(row.hkExecStaffCount, 0)}人驻港（${compactNumber(row.hkFullTimeRepCount, 0)} 驻港Rep + ${compactNumber(nonSpC, 0)} 非SP RO${itpPart}）`
-    : isNumber(row.hkExecStaffCount) ? `${compactNumber(row.hkExecStaffCount, 0)}人驻港${itpPart}` : "";
+    ? `${compactNumber(row.hkExecStaffCount, 0)}人（${compactNumber(row.hkFullTimeRepCount, 0)} 常规代表 + ${compactNumber(nonSpC, 0)} 非SP RO${itpPart}）`
+    : isNumber(row.hkExecStaffCount) ? `${compactNumber(row.hkExecStaffCount, 0)}人${itpPart}` : "";
   return [parts, staffBreak].filter(Boolean).join(" · ");
+}
+
+function sponsorLicensingSummary(row) {
+  if (!row || typeof window === "undefined" || typeof window.__yingsightGetSponsorLicensingSummary !== "function") return null;
+  const ces = row.type6LegalEntityCerefs || row.sponsorPrincipalLegalEntityCerefs || [];
+  return window.__yingsightGetSponsorLicensingSummary(ces, row.sponsorId, row.firmScope === "benchmark");
+}
+
+function renderMiniTenureBarHtml(dist6, total) {
+  const arr = Array.isArray(dist6) && dist6.length === 6 ? dist6 : null;
+  const tot = total || (arr ? arr.reduce((a, b) => a + b, 0) : 0);
+  if (!arr || !tot) return "";
+  const cls = ["b0", "b1", "b2", "b3", "b4", "b5"];
+  const labels = ["<1年", "1–3年", "3–5年", "5–8年", "8–12年", "12年+"];
+  const segs = arr.map((c, i) => c > 0 ? `<span class="bench-seg is-${cls[i]}" style="width:${((c / tot) * 100).toFixed(1)}%" title="${labels[i]}：${c}人"></span>` : "").join("");
+  return `<span class="bench-stack-bar is-compact spk-mini-bar" aria-hidden="true">${segs}</span>`;
+}
+
+function renderTcStatusPillHtml(lic) {
+  if (!lic) return '<span class="muted">—</span>';
+  if (lic.tcStatus === "solo") return '<span class="tc-tier-pill is-solo">独立签署</span>';
+  if (lic.tcStatus === "coadviser") return '<span class="tc-tier-pill is-coadv">须合作签署</span>';
+  return '<span class="muted">—</span>';
 }
 
 function personnelPerProject(count, projects) {
@@ -2193,7 +2216,7 @@ function metricDisplay(row) {
   if (state.metric === "econPerHkExecStaffHkdM") {
     return {
       main: formatHkdMillionsPerPerson(row.econPerHkExecStaffHkdM, "人"),
-      sub: hkExecEconSubLabel(row) || "暂无期内定价样本或驻港人数",
+      sub: hkExecEconSubLabel(row) || "暂无期内定价样本或常规代表人数",
     };
   }
   if (state.metric === "econPerExecutionStaffHkdM") {
@@ -2861,8 +2884,8 @@ function renderDrawerInsights(row) {
         <div class="drawer-fee-grid">
           <div><span>归属总经济</span><strong>${escapeHtml(formatHkdMillionsShort(row.econTotalHkdM))}</strong>${totalEconBreak ? `<small>${escapeHtml(totalEconBreak)}</small>` : ""}</div>
           <div><span>SP 人均经济</span><strong>${escapeHtml(formatHkdMillionsPerPerson(row.econPerSponsorPrincipalHkdM, "SP"))}</strong>${spEconBreak ? `<small>${escapeHtml(spEconBreak)}</small>` : ""}</div>
-          <div><span>驻港常驻人均经济（不含ITP）</span><strong>${escapeHtml(formatHkdMillionsPerPerson(row.econPerHkExecStaffHkdM, "人"))}</strong>${isNumber(row.econPerHkExecStaffHkdM) ? `<small>${escapeHtml(hkExecEconSubLabel(row))}</small>` : ""}</div>
-          <div><span>全口径 Rep 人均经济（含ITP）</span><strong>${escapeHtml(formatHkdMillionsPerPerson(row.econPerExecutionStaffHkdM, "人"))}</strong>${execEconBreak ? `<small>${escapeHtml(execEconBreak)}</small>` : ""}</div>
+          <div><span>人均投行经济（不含ITP）</span><strong>${escapeHtml(formatHkdMillionsPerPerson(row.econPerHkExecStaffHkdM, "人"))}</strong>${isNumber(row.econPerHkExecStaffHkdM) ? `<small>${escapeHtml(hkExecEconSubLabel(row))}</small>` : ""}</div>
+          <div><span>人均投行经济（含ITP）</span><strong>${escapeHtml(formatHkdMillionsPerPerson(row.econPerExecutionStaffHkdM, "人"))}</strong>${execEconBreak ? `<small>${escapeHtml(execEconBreak)}</small>` : ""}</div>
           <div><span>期内定价新股 / 募资</span><strong>${compactNumber(feeStats.n, 0)} 宗 · ${escapeHtml(formatOfferedHkdYi(feeStats.totalOfferedHkdBn))}</strong></div>
           <div><span>有效固定佣金率</span><strong>${escapeHtml(formatFeeBps(feeStats.effectiveFixedBps ?? feeStats.fixedMedianBps))}</strong>${commSub ? `<small>${escapeHtml(commSub)}</small>` : ""}</div>
           <div><span>有效最高总费率</span><strong>${escapeHtml(formatFeeBps(feeStats.effectiveUpperBps ?? feeStats.upperMedianBps))}</strong></div>
@@ -3011,7 +3034,7 @@ function rowHtml(row, rank, showMarketCap) {
     : `<span class="pill teal">${escapeHtml(row.sponsorNature || "待核")}</span>`;
   const effRowBps = feeStats ? (isNumber(feeStats.effectiveFixedBps) ? feeStats.effectiveFixedBps : feeStats.fixedMedianBps) : null;
   const perCapMini = isNumber(row.econPerSponsorPrincipalHkdM)
-    ? `<details data-app-group class="sl-econ-inline"><summary>SP人均 ${escapeHtml(formatHkdMillionsShort(row.econPerSponsorPrincipalHkdM))}${isNumber(row.econPerHkExecStaffHkdM) ? ` · 驻港Rep ${escapeHtml(formatHkdMillionsShort(row.econPerHkExecStaffHkdM))}` : (isNumber(row.econPerExecutionStaffHkdM) ? ` · Rep ${escapeHtml(formatHkdMillionsShort(row.econPerExecutionStaffHkdM))}` : "")} ▾</summary><div class="sl-econ-inline-body">SP：${escapeHtml(formatEconSplitParts(row.spFeePerSpHkdM, row.commPerSpHkdM))}${isNumber(row.econPerHkExecStaffHkdM) ? `<br>驻港常驻(不含ITP)：${escapeHtml(formatHkdMillionsPerPerson(row.econPerHkExecStaffHkdM, "人"))} · ${escapeHtml(formatEconSplitParts(row.spFeePerHkExecHkdM, row.commPerHkExecHkdM))}` : ""}${isNumber(row.econPerExecutionStaffHkdM) ? `<br>全口径Rep(含ITP)：${escapeHtml(formatHkdMillionsPerPerson(row.econPerExecutionStaffHkdM, "人"))} · ${escapeHtml(formatEconSplitParts(row.spFeePerExecHkdM, row.commPerExecHkdM))}` : ""}</div></details>`
+    ? `<details data-app-group class="sl-econ-inline"><summary>SP人均 ${escapeHtml(formatHkdMillionsShort(row.econPerSponsorPrincipalHkdM))}${isNumber(row.econPerHkExecStaffHkdM) ? ` · 不含ITP人均 ${escapeHtml(formatHkdMillionsShort(row.econPerHkExecStaffHkdM))}` : (isNumber(row.econPerExecutionStaffHkdM) ? ` · 含ITP人均 ${escapeHtml(formatHkdMillionsShort(row.econPerExecutionStaffHkdM))}` : "")} ▾</summary><div class="sl-econ-inline-body">SP：${escapeHtml(formatEconSplitParts(row.spFeePerSpHkdM, row.commPerSpHkdM))}${isNumber(row.econPerHkExecStaffHkdM) ? `<br>人均经济（不含ITP）：${escapeHtml(formatHkdMillionsPerPerson(row.econPerHkExecStaffHkdM, "人"))} · ${escapeHtml(formatEconSplitParts(row.spFeePerHkExecHkdM, row.commPerHkExecHkdM))}` : ""}${isNumber(row.econPerExecutionStaffHkdM) ? `<br>人均经济（含ITP）：${escapeHtml(formatHkdMillionsPerPerson(row.econPerExecutionStaffHkdM, "人"))} · ${escapeHtml(formatEconSplitParts(row.spFeePerExecHkdM, row.commPerExecHkdM))}` : ""}</div></details>`
     : "";
   const listedFeeSub = (isNumber(effRowBps)
     ? `<span class="sub-number sl-nowrap" title="有效固定佣金率（Σ固定佣金/Σ发行规模）${isNumber(feeStats?.fixedMedianBps) ? ` · 单数中位 ${formatFeeBps(feeStats.fixedMedianBps)}` : ""}">有效佣金 ${escapeHtml(formatFeeBps(effRowBps))}</span>`
@@ -3144,21 +3167,21 @@ function pkMetricRows(rowA, rowB) {
       coverage: spEconSubLabel,
     },
     {
-      label: "驻港常驻人均经济（不含ITP） / Econ per HK Rep",
+      label: "人均投行经济（不含ITP） / Econ per Regular Staff",
       key: "econPerHkExecStaffHkdM",
       value: (row) => row.econPerHkExecStaffHkdM,
       format: (value) => (isNumber(value) ? formatHkdMillionsPerPerson(value, "人") : "待披露"),
       higher: true,
-      note: "分母为驻港常驻Rep与非SP RO（剔除ITP） / Excl. ITP",
+      note: "分母为常规代表+非SP RO / Regular Rep + non-SP RO",
       coverage: hkExecEconSubLabel,
     },
     {
-      label: "全口径Rep人均经济（含ITP） / Econ per All Rep",
+      label: "人均投行经济（含ITP） / Econ per All Staff",
       key: "econPerExecutionStaffHkdM",
       value: (row) => row.econPerExecutionStaffHkdM,
       format: (value) => (isNumber(value) ? formatHkdMillionsPerPerson(value, "人") : "待披露"),
       higher: true,
-      note: "分母含全部Rep与非SP RO / All execution staff",
+      note: "分母为全部代表+非SP RO / All Rep + non-SP RO",
       coverage: execEconSubLabel,
     },
     { label: "公开申请中项目 / Public active deals", key: "activeCount", value: (row) => row.activeCount, format: compactCredit, higher: true, note: "按追踪表申请中分类", coverage: applicationBreakdown },
@@ -3180,6 +3203,32 @@ function pkMetricRows(rowA, rowB) {
       format: (value) => (isNumber(value) ? `${formatRatio(value)}名/项目` : "待披露"),
       higher: null,
       note: "执行配置 / Execution staffing",
+    },
+    {
+      label: "SP 平均持牌年资 / SP avg Type 6 tenure",
+      key: "spAvgTenureYrs",
+      value: (row) => sponsorLicensingSummary(row)?.spAvgYrs ?? null,
+      format: (value) => (isNumber(value) ? `${value.toFixed(1)} 年` : "—"),
+      higher: true,
+      note: "第六类累计持牌年资 / Cumulative Type 6",
+      coverage: (row) => {
+        const lic = sponsorLicensingSummary(row);
+        if (!lic || !lic.spCount) return "";
+        return `SP ${lic.spCount} 人 · RO ${lic.roCount} 人`;
+      },
+    },
+    {
+      label: "常规代表平均持牌年资 / Regular Rep avg tenure",
+      key: "repRegularAvgTenureYrs",
+      value: (row) => sponsorLicensingSummary(row)?.repRegularAvgYrs ?? null,
+      format: (value) => (isNumber(value) ? `${value.toFixed(1)} 年` : "—"),
+      higher: true,
+      note: "不含短期访港 ITP / Regular Reps",
+      coverage: (row) => {
+        const lic = sponsorLicensingSummary(row);
+        if (!lic) return "";
+        return `常规 ${lic.hkFullTimeRepCount} · 短期访港 ITP ${lic.itpRepCount} (${lic.itpSharePct}%)`;
+      },
     },
     {
       label: "申请中A+H A股估值 / Applying A+H A-share valuation",
@@ -3284,8 +3333,8 @@ function renderPkCard(row, sideLabel) {
       feeFoot = `<div class="spk-card-fee">
         ${isNumber(row.econTotalHkdM) ? `<span title="${escapeHtml(totalEconSubLabel(row))}">总经济 <b>${escapeHtml(formatHkdMillionsShort(row.econTotalHkdM))}</b></span>` : ""}
         ${isNumber(row.econPerSponsorPrincipalHkdM) ? `<span title="${escapeHtml(spSplit)}">SP人均 <b>${escapeHtml(formatHkdMillionsPerPerson(row.econPerSponsorPrincipalHkdM, "SP"))}</b>${spSplit ? `<i class="spk-econ-sub">（${escapeHtml(spSplit)}）</i>` : ""}</span>` : ""}
-        ${isNumber(row.econPerHkExecStaffHkdM) ? `<span title="${escapeHtml(hkExecEconSubLabel(row))}">驻港人均(不含ITP) <b>${escapeHtml(formatHkdMillionsPerPerson(row.econPerHkExecStaffHkdM, "人"))}</b></span>` : ""}
-        ${isNumber(row.econPerExecutionStaffHkdM) ? `<span title="${escapeHtml(execSplit)}">全口径Rep人均 <b>${escapeHtml(formatHkdMillionsPerPerson(row.econPerExecutionStaffHkdM, "人"))}</b></span>` : ""}
+        ${isNumber(row.econPerHkExecStaffHkdM) ? `<span title="${escapeHtml(hkExecEconSubLabel(row))}">人均(不含ITP) <b>${escapeHtml(formatHkdMillionsPerPerson(row.econPerHkExecStaffHkdM, "人"))}</b></span>` : ""}
+        ${isNumber(row.econPerExecutionStaffHkdM) ? `<span title="${escapeHtml(execSplit)}">人均(含ITP) <b>${escapeHtml(formatHkdMillionsPerPerson(row.econPerExecutionStaffHkdM, "人"))}</b></span>` : ""}
         ${feeStats && feeStats.n > 0 ? `<span>有效佣金率 <b>${escapeHtml(formatFeeBps(feeStats.effectiveFixedBps ?? feeStats.fixedMedianBps))}</b></span>` : ""}
         ${feeStats?.pausedN > 0 ? `<span class="spk-card-paused">搁置发售 <b>${compactNumber(feeStats.pausedN, 0)}</b> 宗</span>` : ""}
       </div>`;
@@ -3296,6 +3345,29 @@ function renderPkCard(row, sideLabel) {
       </div>`;
     }
   }
+  const lic = sponsorLicensingSummary(row);
+  const licStripHtml = lic ? `<div class="spk-lic-strip">
+    <div class="spk-lic-row">
+      <span>常规代表 / 短期访港 ITP</span>
+      <strong class="col-num">常规 ${compactNumber(lic.hkFullTimeRepCount, 0)} · ITP ${compactNumber(lic.itpRepCount, 0)} (${lic.itpSharePct}%)</strong>
+    </div>
+    <div class="spk-lic-row">
+      <span>SP / 常规代表平均年资</span>
+      <strong class="col-num">SP ${isNumber(lic.spAvgYrs) ? `${lic.spAvgYrs.toFixed(1)}年` : "—"} · 代表 ${isNumber(lic.repRegularAvgYrs) ? `${lic.repRegularAvgYrs.toFixed(1)}年` : "—"}</strong>
+    </div>
+    ${(lic.spDist6 || lic.repRegularDist6) ? `<div class="spk-lic-bars">
+      ${lic.spDist6 ? `<div class="spk-lic-bar-item"><small>SP 分布</small>${renderMiniTenureBarHtml(lic.spDist6, lic.spCount)}</div>` : ""}
+      ${lic.repRegularDist6 ? `<div class="spk-lic-bar-item"><small>常规代表</small>${renderMiniTenureBarHtml(lic.repRegularDist6, lic.hkFullTimeRepCount)}</div>` : ""}
+    </div>` : ""}
+    <div class="spk-lic-row">
+      <span>近 12 个月流入 / 晋升 / 转出</span>
+      <strong class="col-num">+${lic.inflow12m} / ↑${lic.internalPromo12m} / -${lic.outflow12m}</strong>
+    </div>
+    <div class="spk-lic-foot">
+      <span>收购守则：${renderTcStatusPillHtml(lic)}</span>
+      ${isRealFirm && lic.primaryCe ? `<button type="button" class="spk-lic-link" data-open-practitioners="bench" data-prac-firm="${escapeHtml(lic.primaryCe)}">持牌追踪详情 ↗</button>` : ""}
+    </div>
+  </div>` : "";
   return `<article class="spk-card${isRealFirm ? " is-clickable" : " is-benchmark"}"${attrs}>
     <div class="spk-card-head">
       <span>${escapeHtml(sideLabel)}</span>
@@ -3310,6 +3382,7 @@ function renderPkCard(row, sideLabel) {
       <div><b>${escapeHtml(capacity.main)}</b><span>${escapeHtml(capacity.sub)}</span></div>
     </div>
     ${feeFoot}
+    ${licStripHtml}
   </article>`;
 }
 
@@ -3923,6 +3996,7 @@ function openDrawer(sponsorId, updateLocation = true, filterOpts = null) {
   }, { once: true });
   els.drawer.classList.add("is-open");
   els.drawer.setAttribute("aria-hidden", "false");
+  if (typeof window !== "undefined") window.__yingsightSyncBodyScrollLock?.();
   if (scrollToDeals) {
     const scrollTarget = () => {
       const sec = els.drawerContent?.querySelector?.("#drawerDealsSection");
@@ -3951,6 +4025,7 @@ function closeDrawer(updateLocation=true) {
   activeDrawerFilterOpts = { category: "all", industry: "" };
   els.drawer.classList.remove("is-open");
   els.drawer.setAttribute("aria-hidden", "true");
+  if (typeof window !== "undefined") window.__yingsightSyncBodyScrollLock?.();
   p0SponsorTrigger?.focus({ preventScroll: true });
   p0SponsorTrigger = null;
   if (updateLocation !== false && typeof location !== "undefined" && typeof history !== "undefined") {
@@ -4159,7 +4234,7 @@ function bindPkControls() {
       renderPk();
       return;
     }
-    if (event.target.closest("a, select, input, summary, details[data-app-group]")) return;
+    if (event.target.closest("a, select, input, summary, details[data-app-group], [data-open-practitioners], [data-open-person]")) return;
     const target = event.target.closest("[data-pk-sponsor]");
     if (target?.dataset.pkSponsor) {
       openSponsorFromPk(target.dataset.pkSponsor);
@@ -4448,9 +4523,9 @@ if (viewRoot) {
   state.dateQuick = ytdKey;
 }
 const p0SponsorDefaults=Object.fromEntries(['search','preset','metric','sortKey','sortHeaderKey','sortDir','credit','stage','type','nature','sector','dateField','dateFrom','dateTo','dateQuick'].map(k=>[k,state[k]]));
-let p0SponsorRestoring=false,p0SponsorTrigger=null;
+let p0SponsorRestoring=false,p0SponsorTrigger=null,pendingPkSponsorA="";
 function p0SponsorUrl(){if(!viewRoot||typeof window==='undefined'||typeof history==='undefined'||p0SponsorRestoring||!(viewRoot.classList.contains('is-visible')||pkRoot?.classList?.contains('is-visible')))return;const p=new URLSearchParams(location.search);for(const [k,base] of Object.entries(p0SponsorDefaults)){if(state[k]!==base&&state[k]!=null&&state[k]!=='')p.set('s_'+k,state[k]);else p.delete('s_'+k);}for(const k of ['sponsorA','sponsorB','credit']){if(pkState[k])p.set('pk_'+k,pkState[k]);else p.delete('pk_'+k);}if(p0CompareIds.length)p.set('s_compare',p0CompareIds.join(','));else p.delete('s_compare');history.replaceState({...history.state,scrollY:window.scrollY},'',location.pathname+'?'+p);}
-function p0SponsorRead(){const p=new URLSearchParams(location.search);p0CompareIds=[...new Set((p.get('s_compare')||'').split(',').filter(Boolean))].slice(0,4);for(const [k,base] of Object.entries(p0SponsorDefaults))state[k]=p.has('s_'+k)?p.get('s_'+k):base;if(state.nature==='GHW参股34%')state.nature='港资';else if(state.nature!=='all'&&!CANONICAL_SPONSOR_NATURES.has(state.nature))state.nature='all';for(const k of ['sponsorA','sponsorB','credit'])if(p.has('pk_'+k))pkState[k]=p.get('pk_'+k);}
+function p0SponsorRead(){const p=new URLSearchParams(location.search);p0CompareIds=[...new Set((p.get('s_compare')||'').split(',').filter(Boolean))].slice(0,4);for(const [k,base] of Object.entries(p0SponsorDefaults))state[k]=p.has('s_'+k)?p.get('s_'+k):base;if(state.nature==='GHW参股34%')state.nature='港资';else if(state.nature!=='all'&&!CANONICAL_SPONSOR_NATURES.has(state.nature))state.nature='all';for(const k of ['sponsorA','sponsorB','credit'])if(p.has('pk_'+k))pkState[k]=p.get('pk_'+k);if(pendingPkSponsorA){p0CompareIds=[];pkState.sponsorA=pendingPkSponsorA;if(pkState.sponsorB===pendingPkSponsorA)pkState.sponsorB=`${BENCHMARK_PREFIX}all`;pendingPkSponsorA="";}}
 function p0SponsorEmpty(){const labels={search:'搜索',type:'类型',sector:'赛道',nature:'性质',stage:'阶段',dateFrom:'起始',dateTo:'截止'};return `<div class="empty-state-row"><p>未找到匹配当前筛选条件的项目</p><div>${Object.entries(labels).filter(([k])=>state[k]!==p0SponsorDefaults[k]).map(([k,l])=>`<button type="button" data-sponsor-clear="${k}">${l}：${escapeHtml(k==='sector'?sectorLabel(state.sector):state[k])} ×</button>`).join('')}</div><button type="button" data-sponsor-reset>清除全部筛选，恢复全量</button></div>`;}
 function p0SponsorReset(){Object.assign(state,p0SponsorDefaults);syncControls();render();renderPk();els.searchInput.focus();}
 async function p0SponsorRoute(){const p=new URLSearchParams(location.search),v=p.get('view');if(!['sponsors','sponsorLeaderboard','sponsorPk'].includes(v))return;await ensureInit();if(!state.data)return;p0SponsorRestoring=true;closeDrawer(false);p0SponsorRead();syncControls();if(v==='sponsorPk')renderPk();else render();const firm=p.get('firm');if(firm)openDrawer(firm,false);p0SponsorRestoring=false;}
@@ -4461,7 +4536,7 @@ viewRoot?.addEventListener('click',e=>{const el=e.target.closest('button');if(!e
 if(viewRoot)document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!els.drawer?.classList.contains('is-open'))return;const items=[...els.drawer.querySelectorAll('button,a[href],summary,input,select,[tabindex="0"]')].filter(x=>!x.hidden),first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}});
 let p0CompareIds=[],p0CompareOffset=0;
 function p0CompareBar(){const host=document.getElementById('institutionCompareBar');if(!host)return;host.hidden=!p0CompareIds.length;host.innerHTML=`<span>已选 ${p0CompareIds.length}/4 家</span>${p0CompareIds.map(id=>{const r=state.activeRows.find(x=>x.sponsorId===id);return `<button type="button" data-remove-firm="${escapeHtml(id)}">${escapeHtml(r?.displayNameZh||id)} ×</button>`}).join('')}<button type="button" data-sponsor-workbench="compare" ${p0CompareIds.length<2?'disabled':''}>并列比较 →</button><button type="button" data-clear-firms>清除</button>`;}
-function p0CompareTable(rows,selectors){const root=document.getElementById('institutionComparison');if(!root)return;const ids=p0CompareIds.length>=2?p0CompareIds:[pkState.sponsorA,pkState.sponsorB];const selected=ids.map(id=>pkComparableRow(id,rows,selectors)).filter(Boolean);if(selected.length<2){root.innerHTML='<p class="empty-state">请选择至少两家机构。</p>';return;}const narrow=globalThis.window?.matchMedia?.('(max-width:767px)')?.matches;const visible=narrow&&selected.length>2?selected.slice(p0CompareOffset,p0CompareOffset+2):selected;const metrics=pkMetricRows(visible[0],visible[1]).map(m=>m.key==='listedLifecycleAverageDays'?{...m,key:'listedLifecycleMedianDays',label:'A1→上市中位数',value:r=>r.listedLifecycleMedianDays,format:(v,r)=>formatDays(v,r.listedLifecycleN)}:m);const feeMap=new Map(visible.map(r=>[r.sponsorId,r.firmScope!=='benchmark'&&r.firmScope!=='rollup'?sponsorFeeStats(r.sponsorId):null]));const hasAnyFee=[...feeMap.values()].some(s=>s&&s.n>0);const feeCell=(r,fn)=>{if(r.firmScope==='benchmark')return '基准不适用';const s=feeMap.get(r.sponsorId);if(!s||!s.n)return `暂无2026定价IPO（在审 ${compactCredit(r.activeCount)} 宗）`;return fn(s);};const feeSubCell=(r,fn)=>{if(r.firmScope==='benchmark')return '基准不适用';const s=feeMap.get(r.sponsorId);if(!s||!s.n)return '无2026定价样本';return fn(s);};const extraFeeRows=hasAnyFee?`<tr><th scope="row">2026 定价新股（费用样本）</th>${visible.map(r=>`<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${escapeHtml(feeCell(r,s=>`${compactNumber(s.n,0)} 宗${isNumber(s.totalOfferedHkdBn)?` · ${formatOfferedHkdYi(s.totalOfferedHkdBn)}`:''}`))}</td>`).join('')}</tr><tr><th scope="row">2026 有效固定佣金率（Σ佣金/Σ规模）</th>${visible.map(r=>`<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${escapeHtml(feeSubCell(r,s=>isNumber(s.effectiveFixedBps??s.fixedMedianBps)?formatFeeBps(s.effectiveFixedBps??s.fixedMedianBps):'待核验'))}</td>`).join('')}</tr><tr><th scope="row">2026 有效最高总费率</th>${visible.map(r=>`<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${escapeHtml(feeSubCell(r,s=>isNumber(s.effectiveUpperBps??s.upperMedianBps)?formatFeeBps(s.effectiveUpperBps??s.upperMedianBps):'待核验'))}</td>`).join('')}</tr><tr><th scope="row">2026 所涉项目整单保荐费 · HKD</th>${visible.map(r=>`<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${escapeHtml(feeSubCell(r,s=>s.sponsorFeeSummary!=='—'?s.sponsorFeeSummary:'待披露'))}</td>`).join('')}</tr>`:'';const multiMode=p0CompareIds.length>=3;const matrixHead=multiMode?`<div class="spk-matrix-head"><div><h3>多机构并列矩阵（已选 ${selected.length} 家）</h3><span>同口径多机构执业与费用对照</span></div><button type="button" class="spk-matrix-reset" data-exit-multi-compare>切回双机构擂台</button></div>`:`<div class="spk-matrix-head"><div><h3>完整指标对照表</h3><span>A1→上市中位数 · 2026 承销费用与保荐费基准</span></div></div>`;const matrixSub=(m,r)=>["econTotalHkdM","econPerSponsorPrincipalHkdM","econPerHkExecStaffHkdM","econPerExecutionStaffHkdM","projectCount"].includes(m.key)&&typeof m.coverage==='function'?m.coverage(r):'';root.innerHTML=`<div class="spk-matrix-card">${matrixHead}`+(narrow&&selected.length>2?`<div class="institution-slot-switch">${selected.map((r,i)=>i<selected.length-1?`<button type="button" data-firm-pair="${i}" aria-pressed="${i===p0CompareOffset}">${escapeHtml(r.displayNameZh)} / ${escapeHtml(selected[i+1].displayNameZh)}</button>`:'').join('')}</div>`:'')+`<div class="spk-matrix-wrap"><table class="institution-compare-table"><thead><tr><th>指标</th>${visible.map(r=>`<th data-institution-id="${escapeHtml(r.sponsorId)}"${r.firmScope!=='benchmark'?` data-pk-sponsor="${escapeHtml(r.sponsorId)}" class="is-clickable-th" tabindex="0" role="button"`:''} title="${escapeHtml(r.displayNameEn)}">${escapeHtml(r.displayNameZh)}</th>`).join('')}</tr></thead><tbody>${metrics.map(m=>`<tr><th scope="row">${escapeHtml(m.label.split(' / ')[0])}</th>${visible.map(r=>{const sub=matrixSub(m,r);return `<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${renderQualifiedHtml(m.format(m.value(r),r))}${sub?`<small class="sl-econ-sub">${escapeHtml(sub)}</small>`:''}</td>`;}).join('')}</tr>`).join('')}${extraFeeRows}</tbody></table></div></div>`;}
+function p0CompareTable(rows,selectors){const root=document.getElementById('institutionComparison');if(!root)return;const ids=p0CompareIds.length>=2?p0CompareIds:[pkState.sponsorA,pkState.sponsorB];const selected=ids.map(id=>pkComparableRow(id,rows,selectors)).filter(Boolean);if(selected.length<2){root.innerHTML='<p class="empty-state">请选择至少两家机构。</p>';return;}const narrow=globalThis.window?.matchMedia?.('(max-width:767px)')?.matches;const visible=narrow&&selected.length>2?selected.slice(p0CompareOffset,p0CompareOffset+2):selected;const metrics=pkMetricRows(visible[0],visible[1]).map(m=>m.key==='listedLifecycleAverageDays'?{...m,key:'listedLifecycleMedianDays',label:'A1→上市中位数',value:r=>r.listedLifecycleMedianDays,format:(v,r)=>formatDays(v,r.listedLifecycleN)}:m);const feeMap=new Map(visible.map(r=>[r.sponsorId,r.firmScope!=='benchmark'&&r.firmScope!=='rollup'?sponsorFeeStats(r.sponsorId):null]));const licMap=new Map(visible.map(r=>[r.sponsorId,sponsorLicensingSummary(r)]));const hasAnyLic=[...licMap.values()].some(Boolean);const hasAnyFee=[...feeMap.values()].some(s=>s&&s.n>0);const feeCell=(r,fn)=>{if(r.firmScope==='benchmark')return '基准不适用';const s=feeMap.get(r.sponsorId);if(!s||!s.n)return `暂无2026定价IPO（在审 ${compactCredit(r.activeCount)} 宗）`;return fn(s);};const feeSubCell=(r,fn)=>{if(r.firmScope==='benchmark')return '基准不适用';const s=feeMap.get(r.sponsorId);if(!s||!s.n)return '无2026定价样本';return fn(s);};const extraLicRows=hasAnyLic?`<tr><th scope="row">常规代表 / 短期访港 ITP</th>${visible.map(r=>{const l=licMap.get(r.sponsorId);return `<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${l?`常规 <b>${compactNumber(l.hkFullTimeRepCount,0)}</b> · ITP <b>${compactNumber(l.itpRepCount,0)}</b> (${l.itpSharePct}%)<small class="sl-econ-sub">SP ${l.spCount} · RO ${l.roCount}</small>`:'—'}</td>`;}).join('')}</tr><tr><th scope="row">SP / 常规代表平均持牌年资</th>${visible.map(r=>{const l=licMap.get(r.sponsorId);return `<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${l?`SP <b>${isNumber(l.spAvgYrs)?`${l.spAvgYrs.toFixed(1)}年`:'—'}</b> · 代表 <b>${isNumber(l.repRegularAvgYrs)?`${l.repRegularAvgYrs.toFixed(1)}年`:'—'}</b>${renderMiniTenureBarHtml(l.repRegularDist6,l.hkFullTimeRepCount)}`:'—'}</td>`;}).join('')}</tr><tr><th scope="row">近 12 个月流入 / 内部晋升 / 转出</th>${visible.map(r=>{const l=licMap.get(r.sponsorId);return `<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${l?`<b>+${l.inflow12m}</b> / ↑<b>${l.internalPromo12m}</b> / <b>-${l.outflow12m}</b>${l.lateralSpIn12m?`<small class="sl-econ-sub">含 SP 转入 ${l.lateralSpIn12m}</small>`:''}`:'—'}</td>`;}).join('')}</tr><tr><th scope="row">收购守则签署资格与持牌详情</th>${visible.map(r=>{const l=licMap.get(r.sponsorId);return `<td data-institution-id="${escapeHtml(r.sponsorId)}">${renderTcStatusPillHtml(l)}${r.firmScope!=='benchmark'&&l?.primaryCe?` <button type="button" class="spk-lic-link" data-open-practitioners="bench" data-prac-firm="${escapeHtml(l.primaryCe)}">持牌追踪详情 ↗</button>`:''}</td>`;}).join('')}</tr>`:'';const extraFeeRows=hasAnyFee?`<tr><th scope="row">2026 定价新股（费用样本）</th>${visible.map(r=>`<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${escapeHtml(feeCell(r,s=>`${compactNumber(s.n,0)} 宗${isNumber(s.totalOfferedHkdBn)?` · ${formatOfferedHkdYi(s.totalOfferedHkdBn)}`:''}`))}</td>`).join('')}</tr><tr><th scope="row">2026 有效固定佣金率（Σ佣金/Σ规模）</th>${visible.map(r=>`<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${escapeHtml(feeSubCell(r,s=>isNumber(s.effectiveFixedBps??s.fixedMedianBps)?formatFeeBps(s.effectiveFixedBps??s.fixedMedianBps):'待核验'))}</td>`).join('')}</tr><tr><th scope="row">2026 有效最高总费率</th>${visible.map(r=>`<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${escapeHtml(feeSubCell(r,s=>isNumber(s.effectiveUpperBps??s.upperMedianBps)?formatFeeBps(s.effectiveUpperBps??s.upperMedianBps):'待核验'))}</td>`).join('')}</tr><tr><th scope="row">2026 所涉项目整单保荐费 · HKD</th>${visible.map(r=>`<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${escapeHtml(feeSubCell(r,s=>s.sponsorFeeSummary!=='—'?s.sponsorFeeSummary:'待披露'))}</td>`).join('')}</tr>`:'';const multiMode=p0CompareIds.length>=3;const matrixHead=multiMode?`<div class="spk-matrix-head"><div><h3>多机构并列矩阵（已选 ${selected.length} 家）</h3><span>同口径多机构执业、牌照与费用对照</span></div><button type="button" class="spk-matrix-reset" data-exit-multi-compare>切回双机构擂台</button></div>`:`<div class="spk-matrix-head"><div><h3>完整指标对照表</h3><span>A1→上市中位数 · 持牌配置与 2026 费用基准</span></div></div>`;const matrixSub=(m,r)=>["econTotalHkdM","econPerSponsorPrincipalHkdM","econPerHkExecStaffHkdM","econPerExecutionStaffHkdM","projectCount","spAvgTenureYrs","repRegularAvgTenureYrs"].includes(m.key)&&typeof m.coverage==='function'?m.coverage(r):'';root.innerHTML=`<div class="spk-matrix-card">${matrixHead}`+(narrow&&selected.length>2?`<div class="institution-slot-switch">${selected.map((r,i)=>i<selected.length-1?`<button type="button" data-firm-pair="${i}" aria-pressed="${i===p0CompareOffset}">${escapeHtml(r.displayNameZh)} / ${escapeHtml(selected[i+1].displayNameZh)}</button>`:'').join('')}</div>`:'')+`<div class="spk-matrix-wrap"><table class="institution-compare-table"><thead><tr><th>指标</th>${visible.map(r=>`<th data-institution-id="${escapeHtml(r.sponsorId)}"${r.firmScope!=='benchmark'?` data-pk-sponsor="${escapeHtml(r.sponsorId)}" class="is-clickable-th" tabindex="0" role="button"`:''} title="${escapeHtml(r.displayNameEn)}">${escapeHtml(r.displayNameZh)}</th>`).join('')}</tr></thead><tbody>${metrics.map(m=>`<tr><th scope="row">${escapeHtml(m.label.split(' / ')[0])}</th>${visible.map(r=>{const sub=matrixSub(m,r);return `<td data-institution-id="${escapeHtml(r.sponsorId)}" class="col-num">${renderQualifiedHtml(m.format(m.value(r),r))}${sub?`<small class="sl-econ-sub">${escapeHtml(sub)}</small>`:''}</td>`;}).join('')}</tr>`).join('')}${extraLicRows}${extraFeeRows}</tbody></table></div></div>`;}
 viewRoot?.addEventListener('change',e=>{const id=e.target.dataset.compareFirm;if(!id)return;if(e.target.checked&&!p0CompareIds.includes(id)&&p0CompareIds.length<4)p0CompareIds.push(id);else p0CompareIds=p0CompareIds.filter(x=>x!==id);p0CompareOffset=0;p0SponsorUrl();render();document.querySelector(`[data-compare-firm="${CSS.escape(id)}"]`)?.focus({preventScroll:true});});
 if(viewRoot)document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.removeFirm||el.hasAttribute('data-clear-firms')){p0CompareIds=el.dataset.removeFirm?p0CompareIds.filter(x=>x!==el.dataset.removeFirm):[];p0SponsorUrl();render();if(el.dataset.removeFirm)document.querySelector(`[data-compare-firm="${CSS.escape(el.dataset.removeFirm)}"]`)?.focus({preventScroll:true});else els.searchInput.focus();}if(el.hasAttribute('data-firm-pair')){p0CompareOffset=Number(el.dataset.firmPair);renderPk();document.querySelector(`[data-firm-pair="${p0CompareOffset}"]`)?.focus({preventScroll:true});}});
 if(viewRoot&&typeof window!=='undefined')window.addEventListener('resize',()=>{if(state.data&&pkRoot.classList.contains('is-visible'))renderPk();});
@@ -4484,6 +4559,23 @@ if (typeof window !== "undefined") {
     state.sortHeaderKey = metricKey;
     if (els.metricSelect) els.metricSelect.value = metricKey;
     if (state.data) render();
+  };
+  window.__yingsightOpenSponsorPk = (sponsorId) => {
+    if (sponsorId) {
+      pendingPkSponsorA = sponsorId;
+      p0CompareIds = [];
+      pkState.sponsorA = sponsorId;
+      if (pkState.sponsorB === sponsorId) pkState.sponsorB = `${BENCHMARK_PREFIX}all`;
+      lastPkRenderSig = "";
+    }
+    if (typeof window.__yingsightSwitchView === "function") {
+      window.__yingsightSwitchView("sponsorPk");
+    } else if (typeof location !== "undefined") {
+      location.href = `?view=sponsorPk${sponsorId ? `&pk_sponsorA=${encodeURIComponent(sponsorId)}` : ""}`;
+    }
+    ensureInit().then(() => {
+      if (state.data) renderPk(true);
+    });
   };
 }
 
