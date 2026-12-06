@@ -54,12 +54,13 @@
       }
     </script>
     <script>
-      window.__YS_DATA_VERSIONS = {"data/atlas_proceeds.json":"1a6fc3ed2d6f","data/csrc_tracker_public.json":"0a248c23745b","data/fee_roster.json":"161719786d65","data/ipo_microstructure.json":"eb2256c79a00","data/offering_dossiers.json":"56effa06be64","data/offering_fees.json":"5ba39bd14b7c","data/sponsor_leaderboard_demo.json":"76b39ae3084e","data/transaction_cases.json":"4d8c7d69932f"};
+      window.__YS_DATA_VERSIONS = {"data/atlas_proceeds.json":"1a6fc3ed2d6f","data/csrc_tracker_public.json":"0a248c23745b","data/fee_roster.json":"161719786d65","data/ipo_microstructure.json":"dda84f1d34dc","data/offering_dossiers.json":"56effa06be64","data/offering_fees.json":"5ba39bd14b7c","data/sponsor_leaderboard_demo.json":"76b39ae3084e","data/transaction_cases.json":"4d8c7d69932f"};
       (() => {
         if (typeof fetch !== "function" || location.protocol === "file:" || String(location.hostname || "").endsWith(".invalid")) return;
         const params = new URLSearchParams(location.search);
         const v = params.get("view") || "directory";
         const sectorMetric = params.get("sectorMetric") || "";
+        const hasRoundParam = Boolean(params.get("roundId") || params.get("dossierId"));
         const urls = v === "transactions" || v === "precedents"
           ? ["data/transaction_cases.json"]
           : ["sponsors", "sponsorLeaderboard", "sponsorPk"].includes(v)
@@ -68,7 +69,7 @@
               ? (sectorMetric === "mandate"
                   ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/atlas_proceeds.json", "data/ipo_microstructure.json"]
                   : ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/atlas_proceeds.json"])
-              : ["cornerstones", "investors", "dossier", "dossiers"].includes(v)
+              : ["cornerstones", "investors"].includes(v) || (["dossier", "dossiers", "issuer"].includes(v) && hasRoundParam)
                 ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/offering_dossiers.json"]
                 : ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json"];
         const versions = window.__YS_DATA_VERSIONS || {};
@@ -129,7 +130,7 @@
     </script>
     <link rel="stylesheet" href="sponsor_leaderboard_demo.css?v=3fffd36adb7ccc25" />
     <link rel="stylesheet" href="deal_diagram_kit.css?v=10031bd76b969c05" />
-    <link rel="stylesheet" href="styles.css?v=62e5521b87b100e2" />
+    <link rel="stylesheet" href="styles.css?v=f9e6f572afb6f9f7" />
   </head>
   <body>
     <a class="skip-link" href="#workspaceMain">跳至主内容</a>
@@ -254,7 +255,9 @@
                 <span>AP文件</span>
                 <select id="dirDocFilter" name="dirDocFilter" autocomplete="off">
                   <option value="all">全部状态</option>
+                  <option value="recent7">近7日最新动态</option>
                   <option value="recent30">近30日更新</option>
+                  <option value="imminent">招股中 / PHIP 聆讯后</option>
                   <option value="phip">PHIP 聆讯后</option>
                   <option value="ap_revised">修订 AP</option>
                   <option value="ap_first">首次 AP</option>
@@ -1005,8 +1008,8 @@
     </dialog>
 
     <template id="ddkScriptLoader"><script src="deal_diagram_kit.js?v=b68e7dd3368c36de"></script></template>
-    <script src="app.js?v=375d9d652fb901a6"></script>
-    <script defer src="sponsor_leaderboard_demo.js?v=750ec14439178cda"></script>
+    <script src="app.js?v=e86fe5b5815bef96"></script>
+    <script defer src="sponsor_leaderboard_demo.js?v=dd6ae85af27228f3"></script>
     <script async src="https://events.vercount.one/js"></script>
   </body>
 </html>

@@ -3571,7 +3571,7 @@ function projectLine(fact) {
   const jumpButton = matchedRound?.id
     ? `<button type="button" class="deal-jump-btn" data-global-round="${escapeHtml(matchedRound.id)}">${matchedRound.route === "paused_offer" ? "搁置发售剖析 →" : "发行与费用档案 →"}</button>`
     : fact.issuerId
-      ? `<button type="button" class="deal-jump-btn" data-open-regulatory="${escapeHtml(fact.issuerId)}">监管档案 →</button>`
+      ? `<button type="button" class="deal-jump-btn" data-global-issuer="${escapeHtml(fact.issuerId)}">发行人档案 →</button>`
       : "";
   const dealContextLine = (() => {
     if (fact.issuerListingDecision) return `${fact.issuerListingDecision.decisionDate} · ${fact.issuerListingDecision.labelZh}`;
@@ -3654,18 +3654,24 @@ function openDealFromDrawer(deal) {
   const txId = deal.dataset.globalTx;
   const roundId = deal.dataset.globalRound;
   const issuerId = deal.dataset.issuerId;
+  const originTrigger = p0SponsorTrigger || document.getElementById("globalSearchOpen");
   if (txId) {
     closeDrawer(false);
-    if (typeof openTransaction === "function") openTransaction(txId, p0SponsorTrigger || document.getElementById("globalSearchOpen"));
+    if (typeof openTransaction === "function") openTransaction(txId, originTrigger);
     return;
   }
   if (roundId) {
     closeDrawer(false);
-    if (typeof openOfferingDossier === "function") openOfferingDossier(roundId);
+    if (typeof window.__yingsightOpenIssuerHub === "function") window.__yingsightOpenIssuerHub(roundId, { trigger: originTrigger });
+    else if (typeof openOfferingDossier === "function") openOfferingDossier(roundId);
     return;
   }
   if (issuerId) {
     closeDrawer(false);
+    if (typeof window.__yingsightOpenIssuerHub === "function") {
+      window.__yingsightOpenIssuerHub(issuerId, { trigger: originTrigger });
+      return;
+    }
     if (typeof switchView === "function") switchView("tracker");
     if (typeof openDetail === "function") openDetail(issuerId);
   }
@@ -3944,7 +3950,7 @@ function bindControls() {
       );
       return;
     }
-    if (event.target.closest("button[data-jump-sponsor-fees], button[data-global-round], button[data-global-tx], button[data-open-regulatory]")) {
+    if (event.target.closest("button[data-jump-sponsor-fees], button[data-global-round], button[data-global-tx], button[data-global-issuer], button[data-open-regulatory]")) {
       closeDrawer(false);
       return;
     }

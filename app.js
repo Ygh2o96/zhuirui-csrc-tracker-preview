@@ -30,6 +30,7 @@ const PAGE_SIZE = 50;
 
 const defaults = {
   selectedId: null,
+  issuerId: "",
   roundId: "",
   returnTo: "",
   peek: "",
@@ -208,6 +209,7 @@ const trackedStateKeys = [
   'transactionB',
   'transactionDifferences',
 
+  "issuerId",
   "roundId",
   "returnTo",
   "peek",
@@ -8035,7 +8037,9 @@ function refreshActiveDossierLiveReturns() {
   const row = findAnyOfferingRound(round);
   const full = eligibleOfferingDossiers().find(d => d.roundId === round);
   const record = row ? state.data?.records?.find(r => r.id === row.issuerId) : null;
-  const notice = row?.route === "paused_offer" && record ? currentOfferingNotice(record) : null;
+  const notice = row?.route === "paused_offer" && record
+    ? (currentOfferingNotice(record) || offeringNoticeEvidence.find(item => item.research?.roundId === row.id || (item.issuerId === row.issuerId && item.stockCode === row.code)) || null)
+    : null;
   const facts = notice?.research || null;
   const profile = resolveIpoStructureProfile(round, { row, dossier: full, facts, record });
   if (!profile) return;
@@ -8282,34 +8286,736 @@ function renderDossier(d) {
   <details class="deal-sources-fold" id="sources"><summary><span>公告与招股章程原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-source-grid"><div class="consolidated-doc-row"><strong>招股章程（${d.prospectusDate}）</strong><div class="consolidated-page-links">${feeRosterSource(d.prospectusUrl, "招股书全文 ↗")}${src(d.prospectusUrl, 291, "承销佣金 p.")}${src(d.prospectusUrl, 292, "保荐费 p.")}${execPages.map(p => src(d.prospectusUrl, p, "合规与执行 p.")).join("")}</div></div><div class="consolidated-doc-row"><strong>定价及配发结果公告</strong><div class="consolidated-page-links">${feeRosterSource(d.allotmentUrl, "配发结果全文 ↗")}${src(d.allotmentUrl, 3, "净额与认购 p.")}${src(d.allotmentUrl, 6, "基石获配 p.")}${src(d.allotmentUrl, 7, "关连豁免 p.")}${src(d.allotmentUrl, 12, "获配名单 p.")}${src(d.allotmentUrl, 14, "TRS 结构 p.")}${src(d.allotmentUrl, 16, "公众流通 p.")}${feeRosterSource("https://www.hkexnews.hk/homeccasssearch.html", "港交所 CCASS ↗")}</div></div></div></div></details></article>`;
 }
 
+let unifiedGraphMemo = {
+  data: null,
+  roster: null,
+  fees: null,
+  dossiers: null,
+  tx: null,
+  index: null,
+};
+
+function getUnifiedGraphIndex() {
+  if (
+    unifiedGraphMemo.index &&
+    unifiedGraphMemo.data === state.data &&
+    unifiedGraphMemo.roster === state.feeRosterData &&
+    unifiedGraphMemo.fees === state.feeData &&
+    unifiedGraphMemo.dossiers === state.dossierData &&
+    unifiedGraphMemo.tx === state.transactionData
+  ) {
+    return unifiedGraphMemo.index;
+  }
+  const records = state.data?.records || [];
+  const recordById = new Map();
+  const recordByCode = new Map();
+  const peersByTrackId = new Map();
+  const peersByPillarId = new Map();
+  const trackCounts = new Map();
+  const facetCounts = new Map();
+  const completedDaysByType = new Map();
+
+  for (const r of records) {
+    if (!r || !r.id) continue;
+    recordById.set(r.id, r);
+    const code = String(r.hkexListingStockCode || "").trim();
+    if (code) recordByCode.set(code.padStart(5, "0"), r);
+    const eff = effectiveIndustryMeta(r);
+    for (const t of eff.ecmTracks) {
+      trackCounts.set(t.id, (trackCounts.get(t.id) || 0) + 1);
+      if (!peersByTrackId.has(t.id)) peersByTrackId.set(t.id, []);
+      peersByTrackId.get(t.id).push(r);
+    }
+    const pid = eff.primaryPillar?.id || eff.pillar?.id || "";
+    if (pid) {
+      if (!peersByPillarId.has(pid)) peersByPillarId.set(pid, []);
+      peersByPillarId.get(pid).push(r);
+    }
+    for (const f of eff.aiFacets) {
+      facetCounts.set(f.id, (facetCounts.get(f.id) || 0) + 1);
+    }
+    const nDays = r.calendarDaysA1ToNotice;
+    if (typeof nDays === "number" && Number.isFinite(nDays) && nDays > 0 && !isSpecialTimingRoute(r) && !r.hkexConfidentialFilingDate && !r.noticeSupersededByCurrentFiling) {
+      const tk = issuerTypeKey(r);
+      if (!completedDaysByType.has(tk)) completedDaysByType.set(tk, []);
+      completedDaysByType.get(tk).push(nDays);
+      if (!completedDaysByType.has("all")) completedDaysByType.set("all", []);
+      completedDaysByType.get("all").push(nDays);
+    }
+  }
+
+  const peerScore = (r) => {
+    const stage = hkexListingStage(r);
+    if (stage === "listed") {
+      const mcap = r.listingMarketCapSampleEligible && Number.isFinite(r.listingMarketCapHkdBn) ? r.listingMarketCapHkdBn : 0;
+      return 1e6 + mcap;
+    }
+    if (stage === "applying") {
+      const aCap = isAhCandidate(r) && Number.isFinite(r.aShareMarketCapAtA1RmbBn) ? r.aShareMarketCapAtA1RmbBn : 0;
+      return 1e4 + aCap;
+    }
+    return 0;
+  };
+  for (const arr of peersByTrackId.values()) arr.sort((a, b) => peerScore(b) - peerScore(a));
+  for (const arr of peersByPillarId.values()) arr.sort((a, b) => peerScore(b) - peerScore(a));
+
+  const completedMedianByType = new Map();
+  for (const [k, vals] of completedDaysByType.entries()) {
+    const mid = vals.length ? p0Quantile(vals, 0.5) : null;
+    completedMedianByType.set(k, { median: mid, n: vals.length });
+  }
+
+  const roundPriority = (r) => (r.route === "bookbuilding" ? 3 : r.route === "listed_offering" ? 2 : 1);
+  const roundDateOf = (r) => String(r.listingDate || r.expectedListingDate || r.prospectusDate || r.date || "");
+  const allRoundsList = [...liveBookbuildingOffers(), ...eligibleFeeRoster(), ...(state.feeRosterData?.paused || [])];
+  const roundById = new Map();
+  const roundsByIssuerId = new Map();
+  for (const r of allRoundsList) {
+    if (!r || !r.id) continue;
+    if (!roundById.has(r.id)) roundById.set(r.id, r);
+    if (r.issuerId) {
+      if (!roundsByIssuerId.has(r.issuerId)) roundsByIssuerId.set(r.issuerId, []);
+      const list = roundsByIssuerId.get(r.issuerId);
+      if (!list.some((x) => x.id === r.id)) list.push(r);
+    }
+  }
+  for (const list of roundsByIssuerId.values()) {
+    list.sort((a, b) => roundPriority(b) - roundPriority(a) || roundDateOf(b).localeCompare(roundDateOf(a)));
+  }
+
+  const feeByRoundId = new Map(eligibleOfferingFees().map((f) => [f.roundId, f]));
+  const dossierByRoundId = new Map(eligibleOfferingDossiers().map((d) => [d.roundId, d]));
+  const csOfferByRoundId = new Map(eligibleCornerstoneCoverage().map((o) => [o.roundId, o]));
+
+  const index = {
+    recordById,
+    recordByCode,
+    roundsByIssuerId,
+    roundById,
+    feeByRoundId,
+    dossierByRoundId,
+    csOfferByRoundId,
+    peersByTrackId,
+    peersByPillarId,
+    trackCounts,
+    facetCounts,
+    completedMedianByType,
+  };
+  unifiedGraphMemo = {
+    data: state.data,
+    roster: state.feeRosterData,
+    fees: state.feeData,
+    dossiers: state.dossierData,
+    tx: state.transactionData,
+    index,
+  };
+  return index;
+}
+
+const issuerHubContextCache = new Map();
+function resolveIssuerHubContext(target) {
+  const idx = getUnifiedGraphIndex();
+  const rawRound = typeof target === "string"
+    ? (target.startsWith("offering:") ? target : "")
+    : String(target?.roundId || "");
+  const rawIssuer = typeof target === "string"
+    ? (target.startsWith("offering:") ? "" : target)
+    : String(target?.issuerId || "");
+
+  let selectedRound = rawRound ? (idx.roundById.get(rawRound) || findAnyOfferingRound(rawRound)) : null;
+  let csOnlyOffer = rawRound ? (idx.csOfferByRoundId.get(rawRound) || null) : null;
+  let record = rawIssuer
+    ? (idx.recordById.get(rawIssuer) || (/^\d{4,5}$/.test(rawIssuer) ? idx.recordByCode.get(rawIssuer.padStart(5, "0")) : null))
+    : null;
+
+  if (!record && selectedRound?.issuerId) record = idx.recordById.get(selectedRound.issuerId) || null;
+  if (!record && csOnlyOffer?.issuerId) record = idx.recordById.get(csOnlyOffer.issuerId) || null;
+  if (!record && csOnlyOffer?.code) record = idx.recordByCode.get(String(csOnlyOffer.code).padStart(5, "0")) || null;
+
+  const issuerId = record?.id || selectedRound?.issuerId || csOnlyOffer?.issuerId || rawIssuer || "";
+  const allRounds = issuerId ? (idx.roundsByIssuerId.get(issuerId) || []) : (selectedRound ? [selectedRound] : []);
+  if (!selectedRound && !rawRound && allRounds.length) {
+    selectedRound = allRounds[0];
+  }
+  const activeRoundId = rawRound || selectedRound?.id || "";
+  const fullDossier = activeRoundId ? (idx.dossierByRoundId.get(activeRoundId) || null) : null;
+  const feeObj = activeRoundId ? (idx.feeByRoundId.get(activeRoundId) || null) : null;
+  if (!csOnlyOffer && activeRoundId) csOnlyOffer = idx.csOfferByRoundId.get(activeRoundId) || null;
+  const microDeal = activeRoundId ? (state.microstructureData?.deals?.[activeRoundId] || null) : null;
+  const txs = record ? txsForRecord(record) : [];
+  const effInd = record ? effectiveIndustryMeta(record) : null;
+
+  let sameTrackPeers = [];
+  let peerScopeLabel = "";
+  let peerScopeTrackId = "";
+  let peerScopePillarId = "";
+  let peerTotalCount = 0;
+  if (record && effInd) {
+    const primaryTrack = effInd.primaryTrack || effInd.ecmTracks?.[0] || null;
+    const primaryPillar = effInd.primaryPillar || effInd.pillar || null;
+    if (primaryTrack && idx.peersByTrackId.has(primaryTrack.id)) {
+      const pool = idx.peersByTrackId.get(primaryTrack.id).filter((p) => p.id !== record.id);
+      peerTotalCount = pool.length + 1;
+      peerScopeLabel = primaryTrack.label;
+      peerScopeTrackId = primaryTrack.id;
+      sameTrackPeers = pool.slice(0, 6);
+    } else if (primaryPillar && idx.peersByPillarId.has(primaryPillar.id)) {
+      const pool = idx.peersByPillarId.get(primaryPillar.id).filter((p) => p.id !== record.id);
+      peerTotalCount = pool.length + 1;
+      peerScopeLabel = primaryPillar.shortLabel || primaryPillar.label;
+      peerScopePillarId = primaryPillar.id;
+      sameTrackPeers = pool.slice(0, 6);
+    }
+  }
+
+  return {
+    issuerId,
+    activeRoundId,
+    explicitRound: Boolean(rawRound),
+    record,
+    selectedRound,
+    allRounds,
+    fullDossier,
+    feeObj,
+    csOnlyOffer,
+    microDeal,
+    txs,
+    effInd,
+    sameTrackPeers,
+    peerScopeLabel,
+    peerScopeTrackId,
+    peerScopePillarId,
+    peerTotalCount,
+  };
+}
+
+function renderHubRoundSwitcher(ctx) {
+  if (!ctx.allRounds || ctx.allRounds.length <= 1) return "";
+  const pills = ctx.allRounds.map((r) => {
+    const isActive = r.id === ctx.activeRoundId;
+    const tag = r.route === "bookbuilding" ? "招股中" : r.route === "paused_offer" ? "发售搁置" : "已上市";
+    const dt = r.listingDate || r.prospectusDate || r.date || "";
+    return `<button type="button" class="hub-round-pill${isActive ? " is-active" : ""}" data-hub-switch-round="${escapeHtml(r.id)}" aria-pressed="${isActive}">${escapeHtml(dt)} · ${escapeHtml(tag)}</button>`;
+  }).join("");
+  return `<div class="hub-round-switcher" role="group" aria-label="切换该发行人历史发行轮次"><span class="hub-round-lbl">发行轮次</span>${pills}</div>`;
+}
+
+function renderHubIndustryPivots(record, effInd) {
+  if (!record || !effInd) return "";
+  const primaryTrack = effInd.primaryTrack || effInd.ecmTracks?.[0] || null;
+  const primaryPillar = effInd.primaryPillar || effInd.pillar || null;
+  const chips = [
+    primaryPillar ? `<button type="button" class="ecm-track-chip is-primary" data-jump-sector-pillar="${escapeHtml(primaryPillar.id)}" title="打开行业图谱 · ${escapeHtml(primaryPillar.shortLabel || primaryPillar.label)}">${escapeHtml(primaryPillar.shortLabel || primaryPillar.label)} ↗</button>` : "",
+    ...(effInd.ecmTracks || []).slice(0, 2).map((t) => `<button type="button" class="ecm-track-chip" data-jump-sector-track="${escapeHtml(t.id)}" title="打开行业图谱 · ${escapeHtml(t.label)}">${escapeHtml(t.shortLabel || t.label)} ↗</button>`),
+    ...(effInd.aiFacets || []).slice(0, 2).map((f) => `<button type="button" class="ai-facet-chip is-compact" data-jump-sector-facet="${escapeHtml(f.id)}" title="打开 AI 细分图谱 · ${escapeHtml(f.label)}">${escapeHtml(f.shortLabel || f.label)} ↗</button>`),
+  ].filter(Boolean).join("");
+  if (!chips && !effInd.niche) return "";
+  return `<div class="hub-industry-bar"><div class="tag-list ecm-track-list">${chips}</div>${effInd.niche ? `<span class="hub-niche-note">${escapeHtml(effInd.niche)}</span>` : ""}</div>`;
+}
+
+function renderHubRegulatorySection(record) {
+  if (!record) return "";
+  const dayUnit = dayUnitLabel();
+  const listedPage = isHkexListed(record);
+  const dayFields = {
+    a1ToReceived: dayMetricField("a1ToReceived"),
+    currentA1ToReceived: dayMetricField("currentA1ToReceived"),
+    receivedToNotice: dayMetricField("receivedToNotice"),
+    a1ToNotice: dayMetricField("a1ToNotice"),
+    a1ToListing: dayMetricField("a1ToListing"),
+  };
+  const historicalAnchorLine = record.historicalTimelineAnchorDate && record.historicalTimelineAnchorDate !== record.a1Date
+    ? `<div class="timeline-row"><span>历史最早 A1</span><strong>${formatDate(record.historicalTimelineAnchorDate)}</strong></div>`
+    : "";
+  const noticePredatesKnownAnchor = (record.timelineFlags || []).includes("csrc_notice_before_timeline_anchor_possible_mismatch");
+  const anchorLbl = record.hkexConfidentialFilingDate === record.a1Date
+    ? (noticePredatesKnownAnchor ? "已观察密交 AP 日" : "密交 A1 锚点")
+    : "首轮 A1（备案锚点）";
+  const fullCircHtml = (record.fullCirculationNotices || [])
+    .filter((item) => /^https?:\/\//.test(item.sourceUrl || ""))
+    .map((item) => `<div class="timeline-row"><span>全流通备案通知书</span><strong><a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noreferrer" title="${escapeHtml(item.title || "")}">${escapeHtml(item.noticeDate || item.publishedDate || "查看通知书")} ↗</a></strong></div>`)
+    .join("");
+  const listedRows = listedPage
+    ? `${record.hkexProspectusDate ? `<div class="timeline-row"><span>${record.transactionDisclosures?.kind === "holding_company_substitution" ? "重组计划文件" : "招股章程"}</span><strong>${formatDate(record.hkexProspectusDate)}</strong></div>` : ""}<div class="timeline-row"><span>港交所挂牌日</span><strong>${formatDate(record.hkexListingDate)}</strong></div>`
+    : "";
+  const durationRows = listedPage
+    ? `<div><span>首次 A1 至备案通知</span><strong class="col-num">${formatDayNumber(durationValueForDisplay(record, "a1ToNotice"), dayUnit)}</strong></div><div><span>首次 A1 至挂牌</span><strong class="col-num">${formatDayNumber(durationValueForDisplay(record, "a1ToListing"), dayUnit)}</strong></div>`
+    : `<div><span>A1 至证监会接收</span><strong class="col-num">${formatDayNumber(durationValueForStats(record, { metric: "a1ToReceived" }), dayUnit)}</strong></div><div><span>接收至备案通知</span><strong class="col-num">${formatDayNumber(record[dayFields.receivedToNotice], dayUnit)}</strong></div><div><span>备案锚点至通知</span><strong class="col-num">${formatDayNumber(record[dayFields.a1ToNotice], dayUnit)}</strong></div>`;
+  const postingsHtml = renderHkexPostings(record);
+  const statusEvHtml = renderHkexStatusEvidence(record);
+  const appBasisHtml = record.csrcFilingApplicabilityReason && record.csrcFilingApplicability !== "pending"
+    ? `<details class="hub-inline-note"><summary>备案适用性依据（${escapeHtml({ required: "适用", not_required: "无需备案" }[record.csrcFilingApplicability] || "")}）</summary>${record.csrcFilingApplicabilityReasonZh ? `<p>${escapeHtml(record.csrcFilingApplicabilityReasonZh)}</p>` : ""}<p>${escapeHtml(record.csrcFilingApplicabilityReason)}</p></details>`
+    : "";
+
+  return `<section class="deal-section" id="regulatory-journey" aria-label="监管申报与备案全周期">
+    <header>
+      <h3>监管申报与备案全周期</h3>
+      <button type="button" class="action-link-btn" data-focus-in-pace="${escapeHtml(record.id)}">在监管节奏队列定位 ↗</button>
+    </header>
+    ${p0RegulatoryTimeline(record, { includeLiveTail: true })}
+    <div class="hub-reg-grid">
+      <div class="hub-reg-card">
+        <h4>港交所与证监会关键日期</h4>
+        <div class="timeline">
+          ${submissionDateRows(record) || `
+            <div class="timeline-row"><span>${escapeHtml(anchorLbl)}</span><strong>${formatDate(record.a1Date)}</strong></div>
+            ${record.hkexConfidentialFilingDate && record.hkexConfidentialFilingDate !== record.a1Date ? `<div class="timeline-row"><span>密交递交</span><strong>${formatDate(record.hkexConfidentialFilingDate)}</strong></div>` : ""}
+            ${historicalAnchorLine}
+            ${record.currentA1Date && record.currentA1Date !== record.a1Date ? `<div class="timeline-row"><span>当前轮 A1</span><strong>${formatDate(record.currentA1Date)}</strong></div>` : ""}
+          `}
+          <div class="timeline-row"><span>${record.csrcReceivedDateIsAsOf ? "首轮接收状态" : "首轮接收"}</span><strong>${renderReceivedDateValue(record.csrcFirstReceivedDate || record.csrcReceivedDate, record.csrcReceivedDateIsAsOf)}</strong></div>
+          ${record.csrcCurrentReceivedDate && record.csrcCurrentReceivedDate !== (record.csrcFirstReceivedDate || record.csrcReceivedDate) ? `<div class="timeline-row"><span>${isLaterCycleReceived(record) ? "后续备案轮次接收" : "当前接收"}</span><strong>${renderReceivedDateValue(record.csrcCurrentReceivedDate, record.csrcCurrentReceivedDateIsAsOf)}</strong></div>` : ""}
+          <div class="timeline-row"><span>${record.noticeSupersededByCurrentFiling ? "历史备案通知书" : "备案通知书"}</span><strong>${renderNoticeCell(record)}</strong></div>
+          ${renderIssuerFullCirculationSubmissions(record)}
+          ${fullCircHtml}
+          ${(() => {
+            const h = record.issuerDisclosedHearing;
+            if (!h) return "";
+            const hUrl = String(h.issuerAnnouncementUrl || "");
+            const rawDate = String(h.hearingDate || "").trim();
+            const mDate = rawDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            let hDateTxt = "—";
+            if (mDate) {
+              const y = Number(mDate[1]), mo = Number(mDate[2]), da = Number(mDate[3]);
+              const dt = new Date(Date.UTC(y, mo - 1, da));
+              if (dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === da) {
+                hDateTxt = rawDate;
+              }
+            }
+            const valHtml = /^https?:\/\//i.test(hUrl)
+              ? `<a href="${escapeHtml(hUrl)}" target="_blank" rel="noreferrer">${escapeHtml(hDateTxt)} ↗</a>`
+              : escapeHtml(hDateTxt);
+            return `<div class="timeline-row"><span>港交所上市聆讯</span><strong>${valHtml}</strong></div>`;
+          })()}
+          ${listedRows}
+        </div>
+      </div>
+      <div class="hub-reg-card">
+        <h4>阶段耗时（${escapeHtml(dayUnit)}）与公开文件</h4>
+        <div class="detail-days">${durationRows}</div>
+        ${statusEvHtml}
+        ${postingsHtml}
+        ${appBasisHtml}
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderHubFeedbackSection(record) {
+  const items = record?.feedbackItems || [];
+  if (!items.length) return "";
+  const cards = items.map((item) => {
+    const text = String(item.questionText || "");
+    const lead = text.slice(0, 260);
+    const rest = text.slice(260);
+    const body = rest
+      ? `<p>${escapeHtml(lead)}…</p><details class="hub-feedback-more"><summary>展开问询全文</summary><p>${escapeHtml(text)}</p></details>`
+      : `<p>${escapeHtml(text)}</p>`;
+    return `<article class="feedback-card"><strong>${escapeHtml(item.publishedDate || "")} · ${escapeHtml(item.title || "补充材料要求")}</strong>${body}</article>`;
+  }).join("");
+  return `<section class="deal-section" id="feedback" aria-label="证监会补充材料问询">
+    <header><h3>证监会补充材料问询（${items.length} 轮）</h3></header>
+    <div class="hub-feedback-list">${cards}</div>
+  </section>`;
+}
+
+function renderHubRelatedTransactionsSection(txs) {
+  if (!txs || !txs.length) return "";
+  const cards = txs.slice(0, 8).map((tx) => {
+    const amt = typeof transactionAmount === "function" ? transactionAmount(tx.consideration) : "—";
+    const stageLbl = tx.stage?.label || "";
+    const dateTxt = tx.progressDate || tx.stage?.date || "";
+    const advisors = (tx.mandates || []).slice(0, 3).map((m) => m.firm || m.name).filter(Boolean).join(" · ");
+    return `<article class="hub-tx-card">
+      <div class="hub-tx-head">
+        <strong>${escapeHtml(tx.name || "关联交易先例")}</strong>
+        <button type="button" class="action-link-btn" data-global-tx="${escapeHtml(tx.id)}">2D 交易拆解 →</button>
+      </div>
+      <div class="hub-tx-meta">
+        ${stageLbl ? `<span class="hub-tx-pill">${escapeHtml(stageLbl)}</span>` : ""}
+        ${dateTxt ? `<span class="col-num">${escapeHtml(dateTxt)}</span>` : ""}
+        ${amt && amt !== "—" ? `<span class="col-num">对价 ${escapeHtml(amt)}</span>` : ""}
+      </div>
+      ${tx.mechanism ? `<p class="hub-tx-desc">${escapeHtml(tx.mechanism)}</p>` : ""}
+      ${advisors ? `<small class="hub-tx-adv">签署机构：${escapeHtml(advisors)}</small>` : ""}
+    </article>`;
+  }).join("");
+  return `<section class="deal-section" id="related-transactions" aria-label="关联交易与重组先例">
+    <header><h3>关联交易、重组与再融资先例（${txs.length} 宗）</h3></header>
+    <div class="hub-tx-grid">${cards}</div>
+  </section>`;
+}
+
+function hubIssuerStageDisplay(record, doc = latestHkexDoc(record)) {
+  const stage = hkexListingStage(record);
+  const spRoute = record?.specialListingRoute || "";
+  if (stage === "listed") {
+    if (spRoute === "rto") {
+      return {
+        hint: "已挂牌",
+        pillCls: "is-listed",
+        pillHtml: `RTO 反向收购${record.transactionCompletionDate ? ` · ${escapeHtml(record.transactionCompletionDate)}` : ""}`,
+        peerBadge: "已上市",
+      };
+    }
+    return {
+      hint: "已挂牌",
+      pillCls: "is-listed",
+      pillHtml: `已上市 ${escapeHtml(record.hkexListingDate || "")}`,
+      peerBadge: "已上市",
+    };
+  }
+  const rawHk = String(record?.hkexPublicStatus || "").trim();
+  const hkLbl = String(record?.hkexApplicationStatusLabelZh || "").trim();
+  const isHkInactive = /^(lapsed|withdrawn|returned|rejected|terminated|失效|撤回|发回|發回|拒绝|拒絕|终止|終止)$/i.test(rawHk)
+    || /失效|撤回|发回|發回|拒绝|拒絕|终止|終止/.test(hkLbl);
+  const isNoPublicAp = /no public application/i.test(rawHk)
+    || /未见公开申请|密交/.test(hkLbl)
+    || Boolean(record?.hkexConfidentialFilingDate && !(record?.hkexPublishedApplications || []).length);
+
+  if (isHkInactive) {
+    const isWithdrawn = /withdrawn|撤回/i.test(rawHk) || /撤回/.test(hkLbl);
+    const isReturned = /returned|发回|發回/i.test(rawHk) || /发回|發回/.test(hkLbl);
+    const isRejected = /rejected|拒绝|拒絕/i.test(rawHk) || /拒绝|拒絕/.test(hkLbl);
+    const isTerminated = /terminated|终止|終止/i.test(rawHk) || /终止|終止/.test(hkLbl);
+    const baseHk = hkLbl || (
+      isWithdrawn ? "申请已撤回"
+        : isReturned ? "申请已被发回"
+          : isRejected ? "申请已被拒绝"
+            : isTerminated ? "申请已终止"
+              : "申请已失效"
+    );
+    const inactivePeerBadge = isWithdrawn ? "AP已撤回"
+      : isReturned ? "AP被发回"
+        : isRejected ? "AP被拒绝"
+          : isTerminated ? "AP已终止"
+            : "AP已失效";
+    const txt = stage === "applying" ? `${baseHk} · 证监会：${statusLabel(record.status)}` : baseHk;
+    return {
+      hint: txt,
+      pillCls: "is-paused",
+      pillHtml: escapeHtml(txt),
+      peerBadge: stage === "applying" ? inactivePeerBadge : "已搁置",
+    };
+  }
+  if (stage !== "applying") {
+    const txt = `${hkLbl || "搁置 / 待续"} · 暂归搁置队列`;
+    return {
+      hint: txt,
+      pillCls: "is-paused",
+      pillHtml: escapeHtml(txt),
+      peerBadge: "已搁置",
+    };
+  }
+  if (isNoPublicAp) {
+    const txt = `${hkLbl || "未见公开 AP"} · 证监会：${statusLabel(record.status)}`;
+    return {
+      hint: txt,
+      pillCls: "is-applying",
+      pillHtml: escapeHtml(txt),
+      peerBadge: "备案推进",
+    };
+  }
+  if (doc?.kind === "phip") {
+    return {
+      hint: "在审申报",
+      pillCls: "is-bookbuilding",
+      pillHtml: `PHIP 聆讯后 · ${escapeHtml(doc.date || "")}`,
+      peerBadge: "在审",
+    };
+  }
+  return {
+    hint: "在审申报",
+    pillCls: "is-applying",
+    pillHtml: `在审 AP · ${escapeHtml(statusLabel(record.status))}`,
+    peerBadge: "在审",
+  };
+}
+
+function renderHubSameTrackPeersSection(ctx) {
+  if (!ctx.sameTrackPeers || !ctx.sameTrackPeers.length) return "";
+  const jumpBtn = ctx.peerScopeTrackId
+    ? `<button type="button" class="action-link-btn" data-jump-sector-track="${escapeHtml(ctx.peerScopeTrackId)}">行业图谱查看全部 ${ctx.peerTotalCount} 家 ↗</button>`
+    : ctx.peerScopePillarId
+      ? `<button type="button" class="action-link-btn" data-jump-sector-pillar="${escapeHtml(ctx.peerScopePillarId)}">行业图谱查看同板块 ${ctx.peerTotalCount} 家 ↗</button>`
+      : "";
+  const cards = ctx.sameTrackPeers.map((peer) => {
+    const names = nameParts(peer);
+    const stage = hkexListingStage(peer);
+    const code = peer.hkexListingStockCode ? `${peer.hkexListingStockCode}.HK` : "";
+    let metric = "";
+    if (stage === "listed" && peer.listingMarketCapSampleEligible && Number.isFinite(peer.listingMarketCapHkdBn)) {
+      metric = `上市市值 HKD ${rmbYiFormatter.format(peer.listingMarketCapHkdBn * 10)}亿`;
+    } else if (isAhCandidate(peer) && Number.isFinite(peer.aShareMarketCapAtA1RmbBn) && peer.aShareMarketCapAtA1RmbBn > 0) {
+      metric = `A股 CNY ${rmbYiFormatter.format(peer.aShareMarketCapAtA1RmbBn * 10)}亿`;
+    } else {
+      const a1 = peer.a1Date || peer.currentA1Date;
+      const el = a1 ? p0Elapsed(a1, "calendar") : null;
+      metric = stage === "applying" && typeof el === "number" ? `A1 在途 ${formatDayValue(el)}d` : statusLabel(peer.status);
+    }
+    const sp = sponsorDisplayEntries(peer).slice(0, 2).map((s) => s.shortName).join(" / ");
+    const peerStageBadge = hubIssuerStageDisplay(peer).peerBadge;
+    return `<button type="button" class="hub-peer-card" data-open-issuer="${escapeHtml(peer.id)}">
+      <div class="hub-peer-top"><strong>${escapeHtml(names.primary)}</strong>${code ? `<span class="mono-code">${escapeHtml(code)}</span>` : `<span class="hub-peer-stage">${escapeHtml(peerStageBadge)}</span>`}</div>
+      <div class="hub-peer-metric col-num">${escapeHtml(metric)}</div>
+      ${sp ? `<small class="hub-peer-sp">${escapeHtml(sp)}</small>` : ""}
+    </button>`;
+  }).join("");
+  return `<section class="deal-section" id="same-track-peers" aria-label="同赛道可比公司">
+    <header><h3>同赛道可比发行人 · ${escapeHtml(ctx.peerScopeLabel)}</h3>${jumpBtn}</header>
+    <div class="hub-peer-grid">${cards}</div>
+  </section>`;
+}
+
+function renderStandaloneIssuerSheet(ctx) {
+  const record = ctx.record;
+  if (!record) return "";
+  const names = nameParts(record);
+  const stage = hkexListingStage(record);
+  const doc = latestHkexDoc(record);
+  const spRoute = record.specialListingRoute || "";
+  const regimeMeta = recordRegimeMeta(record);
+  const typeInfo = issuerTypeInfo(record);
+  const idx = getUnifiedGraphIndex();
+
+  const stMeta = hubIssuerStageDisplay(record, doc);
+  const stagePill = `<span class="deal-status-pill ${stMeta.pillCls}">${stMeta.pillHtml}</span>`;
+
+  const eyebrowParts = [
+    stagePill,
+    record.hkexListingStockCode ? `<span class="mono-code">${escapeHtml(record.hkexListingStockCode)}.HK</span>` : "",
+    record.aShareCode ? `<span class="mono-code is-ashare">A股 ${escapeHtml(record.aShareCode)}</span>` : "",
+    escapeHtml(typeInfo.primary),
+    ...regimeMeta.badges.map((b) => `<button type="button" class="dir-regime-tag ${escapeHtml(b.cls)}" data-hub-regime-jump="${escapeHtml(b.key)}" title="按「${escapeHtml(b.label)}」筛选项目总录">${escapeHtml(b.label)}</button>`),
+  ].filter(Boolean).join(" · ");
+
+  const sponsorLine = record.sponsorAppointmentStatus === "waived"
+    ? "<span>获豁免委聘保荐人</span>"
+    : sponsorDisplayEntries(record).map((entry) => {
+        const spId = sponsorIdForName(entry.fullName) || sponsorIdForName(entry.shortName);
+        return spId
+          ? renderSponsorJumpChip(entry.shortName, spId, entry.fullName)
+          : `<span title="${escapeHtml(entry.fullName)}">${escapeHtml(entry.shortName)}</span>`;
+      }).join(" · ") || '<span class="muted">保荐人待披露</span>';
+
+  const stat = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+  let kpisHtml = "";
+
+  if (spRoute) {
+    const routeNames = { rto: "反向收购 (LR 14.06B)", de_spac: "De-SPAC 并购上市", introduction: "介绍上市（无募资）", gem_to_main_transfer: "GEM 转主板", hdr: "预托证券 (HDR)" };
+    const mcapTxt = record.listingMarketCapSampleEligible && Number.isFinite(record.listingMarketCapHkdBn)
+      ? `HKD ${rmbYiFormatter.format(record.listingMarketCapHkdBn * 10)}亿`
+      : (record.transactionCompletionDate ? `交割 ${escapeHtml(record.transactionCompletionDate)}` : "—");
+    const econFee = record.listingFeeTerms?.fee || record.listingFeeTerms?.feeApprox;
+    const feeTxt = econFee ? `${econFee.currency} ${offeringNumber(econFee.value)}` : (spRoute === "introduction" || spRoute === "gem_to_main_transfer" ? "不适用（无公开发售）" : "见交易先例");
+    kpisHtml = `<dl class="deal-kpis">${stat("上市路径", escapeHtml(routeNames[spRoute] || spRoute))}${stat("挂牌 / 交割日期", escapeHtml(listingOrCompletionDate(record) || record.currentA1Date || "—"))}${stat("上市日总市值 / 规模", mcapTxt)}${stat("披露保荐 / 顾问费", escapeHtml(feeTxt))}</dl>`;
+  } else if (stage === "listed") {
+    const mcapTxt = record.listingMarketCapSampleEligible && Number.isFinite(record.listingMarketCapHkdBn)
+      ? `HKD ${rmbYiFormatter.format(record.listingMarketCapHkdBn * 10)}亿<small>${escapeHtml(record.listingMarketCapTradeDate || record.hkexListingDate || "")}</small>`
+      : "待核实";
+    const oGross = record.listingEconomics?.offered?.gross;
+    const grossTxt = oGross?.value
+      ? `${escapeHtml(record.listingEconomics.offered.currency || "HKD")} ${escapeHtml(listingDecimal(oGross.value))}<small>首发募资总额</small>`
+      : (record.hkexProspectusDate ? `招股书 ${escapeHtml(record.hkexProspectusDate)}` : "已挂牌");
+    const rateVal = record.listingFeeTerms?.rate?.value;
+    const spFeeObj = record.listingFeeTerms?.fee || record.listingFeeTerms?.feeApprox;
+    const feeTxt = Number.isFinite(rateVal)
+      ? `${(rateVal * 100).toFixed(2)}%<small>${spFeeObj ? `保荐费 ${escapeHtml(spFeeObj.currency)} ${escapeHtml(offeringNumber(spFeeObj.value))}` : "固定承销佣金"}</small>`
+      : (spFeeObj ? `${escapeHtml(spFeeObj.currency)} ${escapeHtml(offeringNumber(spFeeObj.value))}<small>招股书保荐费</small>` : "见招股章程");
+    const dList = durationValueForDisplay(record, "a1ToListing");
+    const dNot = durationValueForDisplay(record, "a1ToNotice");
+    const paceTxt = typeof dList === "number"
+      ? `${escapeHtml(formatDayNumber(dList, dayUnitLabel()))}<small>${typeof dNot === "number" ? `A1→备案 ${escapeHtml(formatDayNumber(dNot, dayUnitLabel()))}` : "首次 A1 至挂牌"}</small>`
+      : `${escapeHtml(record.hkexListingDate || "—")}<small>港交所挂牌日</small>`;
+    kpisHtml = `<dl class="deal-kpis">${stat("上市日总市值", mcapTxt)}${stat("首发募资 / 招股", grossTxt)}${stat("承销费率与保荐费", feeTxt)}${stat("A1 至挂牌周期", paceTxt)}</dl>`;
+  } else {
+    const a1Anchor = record.a1Date || record.currentA1Date;
+    const elapsedCal = a1Anchor ? p0Elapsed(a1Anchor, "calendar") : null;
+    const bench = idx.completedMedianByType.get(issuerTypeKey(record)) || idx.completedMedianByType.get("all");
+    const fmtMed = (v) => (Number.isInteger(v) ? String(v) : Number(v).toFixed(1));
+    const elapsedSub = bench && bench.n >= 5 && bench.median
+      ? `同类已办结中位 ${fmtMed(bench.median)}d（n=${bench.n}）`
+      : (record.currentA1Date && record.currentA1Date !== record.a1Date ? `续表 A1 ${record.currentA1Date}` : `首轮 A1 ${a1Anchor || "—"}`);
+    const capOrRound = isAhCandidate(record) && Number.isFinite(record.aShareMarketCapAtA1RmbBn) && record.aShareMarketCapAtA1RmbBn > 0
+      ? `CNY ${rmbYiFormatter.format(record.aShareMarketCapAtA1RmbBn * 10)}亿<small>A1 日 A 股参考市值</small>`
+      : `${doc.roundCount > 1 ? `第 ${doc.roundCount} 轮递表` : "首轮递表"}<small>${escapeHtml(doc.count ? `${doc.count} 份港交所公开文件` : (record.hkexConfidentialFilingDate ? `密交日 ${record.hkexConfidentialFilingDate}` : "公开申报"))}</small>`;
+    const fbCount = (record.feedbackItems || []).length;
+    const fcCount = (record.fullCirculationNotices || []).length + (record.fullCirculationStatusItems || []).length;
+    const regSub = fcCount > 0 ? "含 H 股全流通备案记录" : ((record.regulatoryTags || []).slice(0, 2).join(" · ") || "常规境外上市备案");
+    kpisHtml = `<dl class="deal-kpis">${stat("当前监管节点", `${escapeHtml(statusLabel(record.status))}<small>${escapeHtml(doc.labelZh)} · ${escapeHtml(doc.date || record.csrcCurrentReceivedDate || record.csrcFirstReceivedDate || "—")}</small>`)}${stat("自首轮 A1 已历时长", `${typeof elapsedCal === "number" ? `${escapeHtml(formatDayValue(elapsedCal))} 自然日` : "—"}<small>${escapeHtml(elapsedSub)}</small>`)}${stat(isAhCandidate(record) ? "A 股参考市值" : "申报轮次与文件", capOrRound)}${stat("证监会问询与备案", `${fbCount ? `公开问询 ${fbCount} 轮` : "暂无公开补正"}<small>${escapeHtml(regSub)}</small>`)}</dl>`;
+  }
+
+  const econBlock = [renderListingEconomics(record), renderListingFeeTerms(record), renderTransactionDisclosures(record)].filter(Boolean).join("");
+  const listedEconSection = econBlock
+    ? `<section class="deal-section" id="listed-economics" aria-label="首发经济条款与费用"><header><h3>首发募资、承销费率与专项披露</h3></header><div class="hub-econ-stack">${econBlock}</div></section>`
+    : "";
+  const regSection = renderHubRegulatorySection(record);
+  const fbSection = renderHubFeedbackSection(record);
+  const txSection = renderHubRelatedTransactionsSection(ctx.txs);
+  const peerSection = renderHubSameTrackPeersSection(ctx);
+  const sourceLinksHtml = (record.sourceLinks || [])
+    .filter((s) => /^https?:\/\//i.test(String(s.url || "")))
+    .map((s) => renderDocumentLink(s))
+    .join("");
+  const sourcesSection = sourceLinksHtml
+    ? `<details class="deal-sources-fold" id="sources"><summary><span>港交所与证监会公开原件</span><small>展开备查链接</small></summary><div class="deal-sources-fold-body"><div class="consolidated-page-links">${sourceLinksHtml}</div></div></details>`
+    : "";
+
+  const anchors = `<nav class="deal-anchors">${listedEconSection ? '<a href="#listed-economics">首发与费用</a>' : ""}<a href="#regulatory-journey">监管全周期</a>${fbSection ? '<a href="#feedback">证监会问询</a>' : ""}${txSection ? '<a href="#related-transactions">关联交易</a>' : ""}${peerSection ? '<a href="#same-track-peers">同赛道可比</a>' : ""}${sourcesSection ? '<a href="#sources">原件备查</a>' : ""}</nav>`;
+
+  return `<article class="deal-sheet is-issuer-hub-sheet" data-issuer-hub="${escapeHtml(record.id)}">
+    <header class="deal-header">
+      <div>
+        <p class="hub-eyebrow">${eyebrowParts}</p>
+        <h2>${escapeHtml(names.primary)}</h2>
+        ${names.secondary ? `<p class="hub-subtitle">${escapeHtml(names.secondary)}</p>` : ""}
+        ${renderHubIndustryPivots(record, ctx.effInd)}
+      </div>
+      <div class="deal-header-meta">
+        <div class="deal-sponsors-line">${sponsorLine}</div>
+      </div>
+    </header>
+    ${kpisHtml}
+    ${anchors}
+    ${listedEconSection}
+    ${regSection}
+    ${fbSection}
+    ${txSection}
+    ${peerSection}
+    ${sourcesSection}
+  </article>`;
+}
+
+function enrichRoundDossierHtml(baseHtml, ctx) {
+  if (!baseHtml) return baseHtml;
+  const switcherHtml = renderHubRoundSwitcher(ctx);
+  let out = baseHtml;
+  if (ctx.record && ctx.effInd) {
+    const indHtml = renderHubIndustryPivots(ctx.record, ctx.effInd);
+    if (indHtml && !out.includes("hub-industry-bar")) {
+      out = out.replace("</header>", `${indHtml}</header>`);
+    }
+  }
+  if (ctx.record) {
+    const regHtml = renderHubRegulatorySection(ctx.record);
+    const bareTimelineRe = /<section class="deal-section" id="(?:listed|book|paused)-timeline">[\s\S]*?<\/section>/;
+    if (bareTimelineRe.test(out)) {
+      out = out.replace(bareTimelineRe, regHtml);
+    } else if (!out.includes('id="regulatory-journey"')) {
+      const srcIdx = out.lastIndexOf('<details class="deal-sources-fold"');
+      if (srcIdx >= 0) out = out.slice(0, srcIdx) + regHtml + out.slice(srcIdx);
+      else out = out.replace(/<\/article>\s*$/, `${regHtml}</article>`);
+    }
+  }
+  const extraParts = [
+    ctx.record ? renderHubFeedbackSection(ctx.record) : "",
+    renderHubRelatedTransactionsSection(ctx.txs),
+    renderHubSameTrackPeersSection(ctx),
+  ].filter(Boolean).join("");
+  if (extraParts) {
+    const srcIdx = out.lastIndexOf('<details class="deal-sources-fold"');
+    if (srcIdx >= 0) out = out.slice(0, srcIdx) + extraParts + out.slice(srcIdx);
+    else out = out.replace(/<\/article>\s*$/, `${extraParts}</article>`);
+  }
+  out = out.replace(/href="#(?:listed|book|paused)-timeline"/g, 'href="#regulatory-journey"');
+  out = out.replace(/<nav class="deal-anchors">([\s\S]*?)<\/nav>/, (fullNav, inner) => {
+    const validIds = new Set([...out.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    const cleaned = inner.replace(/<a href="#([^"]+)">[\s\S]*?<\/a>/g, (linkHtml, targetId) => (validIds.has(targetId) ? linkHtml : ""));
+    return `<nav class="deal-anchors">${cleaned}</nav>`;
+  });
+  return switcherHtml + out;
+}
+
+function hydrateActiveIssuerSheet() {
+  if (state.view !== "dossiers") return;
+  const root = document.getElementById("dossierCards");
+  if (!root) return;
+  const openDetailIds = [...root.querySelectorAll("details[open][id]")].map((d) => d.id);
+  const savedY = typeof window !== "undefined" ? window.scrollY : 0;
+  renderedViewSig.dossiers = "";
+  renderDossiers();
+  for (const id of openDetailIds) {
+    const d = document.getElementById(id);
+    if (d && d.tagName === "DETAILS") d.open = true;
+  }
+  if (savedY > 0 && typeof window !== "undefined") {
+    try { window.scrollTo({ top: savedY, left: 0, behavior: "instant" }); } catch { window.scrollTo(0, savedY); }
+  }
+}
+
 function renderDossiers() {
  const root=document.getElementById('dossierCards');if(!root)return;
  renderedViewSig.dossiers=computeViewSig("dossiers");
- const round=state.roundId||state.dossierId,row=findAnyOfferingRound(round),full=eligibleOfferingDossiers().find(d=>d.roundId===round);
+ const round=state.roundId||state.dossierId;
+ const ctx=resolveIssuerHubContext({issuerId:state.issuerId,roundId:round});
+ const row=ctx.selectedRound,full=ctx.fullDossier;
  document.querySelector('#dossiersView .offering-toolbar').hidden=true;document.querySelector('#dossiersView .offering-toolbar').style.display='none';document.getElementById('dossierCount').hidden=true;
  const info=p0FromUrlInfo();
  const validOrigin=Boolean(info&&info.view!=='dossiers');
  const backLabel=validOrigin
   ?(info.view==='directory'?'← 返回项目总录（已保留筛选）'
+    :info.view==='sectors'?'← 返回行业图谱'
     :info.view==='pausedOfferings'?'← 返回发售搁置工作台'
     :info.view==='cornerstones'?'← 返回基石画像'
     :info.view==='tracker'?'← 返回监管节奏'
+    :info.view==='precedents'?'← 返回交易与重组'
     :info.view==='sponsorLeaderboard'||info.view==='sponsorPk'?'← 返回保荐人榜单'
     :'← 返回新股与费用（已保留筛选）')
-  :(row?.route==='paused_offer'?'← 返回发售搁置工作台':'← 返回新股与费用');
- document.getElementById('dossierReturn').innerHTML=`<button type="button" data-return-context>${backLabel}</button><span>${row?`本轮招股 ${row.prospectusDate||'—'}`:''}</span>`;
- root.innerHTML=full&&!full.disclosureStates?renderDossier(full):row?p0StandardDossier(row):eligibleCornerstoneCoverage().some(o=>o.roundId===round)?p0CornerstoneOnlyDossier(eligibleCornerstoneCoverage().find(o=>o.roundId===round)):'<div class="empty-state-row">未找到该发行轮次。<button type="button" data-return-context>返回发行总表</button></div>';
+  :(ctx.explicitRound&&row?(row.route==='paused_offer'?'← 返回发售搁置工作台':'← 返回新股与费用'):'← 返回项目总录');
+ const rightHint=row
+  ? `本轮招股 ${row.prospectusDate||'—'}`
+  : ctx.record
+    ? `${hubIssuerStageDisplay(ctx.record).hint} · Esc 返回`
+    : '';
+ document.getElementById('dossierReturn').innerHTML=`<button type="button" data-return-context>${backLabel}</button><span>${escapeHtml(rightHint)}</span>`;
+ let bodyHtml='';
+ if(full&&!full.disclosureStates)bodyHtml=enrichRoundDossierHtml(renderDossier(full),ctx);
+ else if(row)bodyHtml=enrichRoundDossierHtml(p0StandardDossier(row),ctx);
+ else if(ctx.csOnlyOffer)bodyHtml=enrichRoundDossierHtml(p0CornerstoneOnlyDossier(ctx.csOnlyOffer),ctx);
+ else if(ctx.record)bodyHtml=renderStandaloneIssuerSheet(ctx);
+ else bodyHtml='<div class="empty-state-row">未找到该发行人或发行轮次。<button type="button" data-return-context>返回项目总录</button></div>';
+ root.innerHTML=bodyHtml;
  if((full||row?.route==='listed_offering')&&typeof ensureCornerstoneQuotesLoaded==='function')ensureCornerstoneQuotesLoaded();
+}
+
+function openIssuerHub(target, options = {}) {
+  const isRoundStr = typeof target === "string" && target.startsWith("offering:");
+  const explicitRound = typeof target === "string" ? (isRoundStr ? target : "") : String(target?.roundId || "");
+  const explicitIssuer = typeof target === "string" ? (isRoundStr ? "" : target) : String(target?.issuerId || "");
+  const section = options.section || "";
+  if (options.trigger) p0SaveLocation(options.trigger);
+  if (explicitRound) {
+    state.roundId = explicitRound;
+    state.dossierId = explicitRound;
+    const ctx = state.data ? resolveIssuerHubContext({ roundId: explicitRound }) : null;
+    state.issuerId = ctx?.issuerId || explicitIssuer || "";
+  } else {
+    state.issuerId = explicitIssuer;
+    state.roundId = "";
+    state.dossierId = "";
+  }
+  state.dossierSection = section;
+  state.peek = "";
+  closeDetail(false);
+  const slDrawerEl = document.getElementById("slDrawer");
+  if (slDrawerEl?.classList?.contains("is-open")) {
+    slDrawerEl.classList.remove("is-open");
+    slDrawerEl.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  switchView("dossiers", true, { replaceHistory: Boolean(options.replace) });
+  document.querySelector("#dossierReturn button")?.focus({ preventScroll: true });
+  return true;
 }
 
 function openOfferingDossier(roundId, section="") {
   if(!state.data||!state.feeRosterData||!state.dossierData){
-   state.roundId=roundId;state.dossierId=roundId;state.dossierSection=section;state.peek='';
+   state.roundId=roundId;state.dossierId=roundId;state.issuerId="";state.dossierSection=section;state.peek='';
    closeDetail(false);switchView('dossiers');
    return true;
   }
   if(!findAnyOfferingRound(roundId)&&!eligibleCornerstoneCoverage().some(o=>o.roundId===roundId))return false;
-  state.roundId=roundId;state.dossierId=roundId;state.dossierSection=section;state.peek='';
+  state.roundId=roundId;state.dossierId=roundId;state.issuerId=findAnyOfferingRound(roundId)?.issuerId||"";state.dossierSection=section;state.peek='';
   closeDetail(false);switchView('dossiers');
   document.querySelector('#dossierReturn button')?.focus({preventScroll:true});return true;
 }
@@ -9098,7 +9804,7 @@ function p0CornerstoneCoverageSection(row){
 }
 
 /* === BEGIN PUBLIC_CORNERSTONE_REGISTRY === */
-const publicCornerstoneRegistry = [{"id":"amr-action-fund","name":"AMR Action Fund","type":"fundamental_pe","label":"生物科技风险投资基金","names":["AMR Action Fund, L.P.","AMR Action Fund, SCSp"],"description":"美国及卢森堡两只基金共用投资顾问；据丹诺医药招股书，两只基金对彼此持有的丹诺股份共享表决与处分权。各自的获配与普通合伙人分列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0514/2026051400013.pdf#page=283","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0514/2026051400013.pdf#page=289","exactAllocations":["offering:06872:2026-05-14:cornerstone:1","offering:06872:2026-05-14:cornerstone:2"],"exactAllocationProofs":{"offering:06872:2026-05-14:cornerstone:1":{"exactLabel":"AMR Action Fund, L.P.","shares":1520000,"legalNames":["AMR Action Fund, L.P."],"amountHkd":"115064000.00"},"offering:06872:2026-05-14:cornerstone:2":{"exactLabel":"AMR Action Fund, SCSp","shares":527600,"legalNames":["AMR Action Fund, SCSp"],"amountHkd":"39939320.00"}}},{"id":"transsion","name":"传音控股","type":"strategic","label":"产业投资","description":"A+H上市公司 · 智能终端与移动互联网（688036.SH／02636.HK）；传音国际经深圳市泰衡诺科技有限公司持有。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/1104/2026110402294_c.pdf","contextSource":"https://www.transsion.com/zh-CN/about","names":["Shenzhen Transsion Holdings Co., Ltd.","深圳传音控股股份有限公司","深圳傳音控股股份有限公司"],"exactAllocations":["offering:02681:2026-10-30:cornerstone:3"]},{"id":"gf-fund","name":"广发基金","type":"public_fund","label":"内地公募管理人","description":"广发基金管理有限公司 · 旗下境内及香港管理实体","source":"https://www.gffunds.com.cn/gywm/gsjj/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000027.pdf#page=271","names":["GF Fund Management Co., Ltd.","GF International Investment Management Limited","廣發基金管理有限公司","广发基金管理有限公司","廣發國際資產管理有限公司","广发国际资产管理有限公司"],"displayAliases":["GF Fund","GF Fund HK","GF Fund Management","GF Fund Management (Hong Kong) Co., Limited"],"exactAllocations":["offering:09856:2026-09-14:cornerstone:16"]},{"id":"fullgoal","name":"富国基金","type":"public_fund","label":"内地公募管理人","description":"富国基金管理有限公司 · 富国香港为其全资子公司","source":"https://www.fullgoal.com.cn/main/AboutFuguo/CompanyProfile/index.html","contextSource":"https://www.fullgoal.com.hk/hken/enAboutUs/index.html","names":["Fullgoal Fund Management Co., Ltd.","Fullgoal Fund Management Company Limited","Fullgoal Asset Management (HK) Limited","富國基金管理有限公司","富国基金管理有限公司","富國資產管理（香港）有限公司","富国资产管理（香港）有限公司"]},{"id":"e-fund","name":"易方达基金","type":"public_fund","label":"内地公募管理人","description":"易方达基金管理有限公司 · 旗下境内及香港管理实体","source":"https://www.efunds.com.hk/sc/aboutus/","contextSource":"https://www.efunds.com.hk/uploadfiles/files/2026_02_13/_61WakUfaMo.pdf","names":["E Fund Management Co., Ltd.","E Fund Management (Hong Kong) Co., Ltd.","E Fund Management (Hong Kong) Co., Limited","易方達基金管理有限公司","易方达基金管理有限公司","易方達資產管理（香港）有限公司","易方达资产管理（香港）有限公司"],"displayAliases":["E Fund","易方达"]},{"id":"ubs-am-sg","name":"瑞银资产管理","type":"international","label":"国际资产管理","description":"新加坡签约管理实体为 UBS Asset Management (Singapore) Ltd.，由 UBS Asset Management AG 全资持有。逐宗保留招股书披露的基金、专户和管理角色。","source":"https://eservices.mas.gov.sg/fid/institution/detail/773-UBS-ASSET-MANAGEMENT-SINGAPORE-LTD","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/12005367/2026013000021.pdf","names":["UBS Asset Management (Singapore) Ltd."],"displayAliases":["UBS Asset Management","瑞银资产管理（新加坡）","UBS AM Singapore"]},{"id":"icbc-wealth","name":"工银理财","type":"bank_wm","label":"银行理财","description":"中国工商银行全资理财子公司。","source":"https://www.icbc.com.cn/icbc/gxk_1/12861.htm","contextSource":"https://www.icbc.com.cn/icbc/%E9%87%8D%E8%A6%81%E5%85%AC%E5%91%8A/%E5%85%B3%E4%BA%8E%E5%8F%98%E6%9B%B4%E9%83%A8%E5%88%86%E7%90%86%E8%B4%A2%E4%BA%A7%E5%93%81%E7%AE%A1%E7%90%86%E4%BA%BA%E7%9A%84%E5%85%AC%E5%91%8A.htm","names":["ICBC Wealth Management Co., Ltd.","工银理财有限责任公司","工銀理財有限責任公司"]},{"id":"gic","name":"GIC（新加坡政府投资公司）","type":"sovereign","label":"主权财富管理机构","description":"新加坡政府全资拥有，受托管理新加坡外汇储备。","source":"https://www.gic.com.sg/who-we-are/faqs/","contextSource":"https://www.gic.com.sg/who-we-are/our-governance/","names":["GIC Private Limited"]},{"id":"taikang-life","name":"泰康人寿","type":"insurance","label":"保险机构","description":"泰康保险集团全资寿险子公司。","source":"https://images.taikang.com/informationFile/2025/01/15/ff74c243-e42d-43ca-9310-94d25f7dfdda.pdf","contextSource":"https://www.taikang.com/about/company-introduction","names":["Taikang Life Insurance Co., Ltd","Taikang Life Insurance Co., Ltd.","泰康人寿保险有限责任公司"]},{"id":"taikang-group","name":"泰康保险集团","type":"insurance","label":"保险集团","description":"业务涵盖保险、资产管理、医养，旗下泰康人寿为全资寿险子公司。","source":"https://www.taikang.com/about/company-introduction","contextSource":"https://images.taikang.com/informationFile/2025/01/15/ff74c243-e42d-43ca-9310-94d25f7dfdda.pdf","names":["Taikang Insurance Group Inc.","泰康保险集团股份有限公司"]},{"id":"hhlra","name":"高瓴","type":"asset_mgmt","label":"私募资产管理","description":"HHLR Advisors 与 Hillhouse Investment Management 由同一方控制。各发行的基金及专户按原件分别列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf","contextSource":"https://reports.adviserinfo.sec.gov/reports/ADV/166112/PDF/166112.pdf","names":["HHLR Advisors, Ltd."]},{"id":"3w","name":"3W Fund Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理公司，为私募基金提供投资顾问与管理服务。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf","contextSource":"https://www.sec.gov/Archives/edgar/data/1700194/000092963818000308/a71439_sc13g.htm","names":["3W Fund Management Limited"]},{"id":"jpm-am-ap","name":"摩根资产管理（亚太）","type":"international","label":"国际资产管理","description":"摩根资产管理旗下亚太投资管理机构。","source":"https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/hk/en/literature/offering-document/offerdoc_jf.pdf","contextSource":"https://www.sfc.hk/en/regulatory-functions/corporates/takeovers-and-mergers/exempt-status/fund-managers","names":["JPMorgan Asset Management (Asia Pacific) Limited","摩根資產管理（亞太）有限公司"]},{"id":"eastspring-sg","name":"瀚亚投资（新加坡）","type":"international","label":"国际资产管理","description":"保诚集团旗下的瀚亚投资机构，获新加坡金融管理局基金管理许可。","source":"https://eservices.mas.gov.sg/fid/institution/detail/808-EASTSPRING-INVESTMENTS-SINGAPORE-LIMITED","contextSource":"https://www.eastspring.com/hkdocs/kfs/ei_asiaesgbondfund_kfs_en.pdf","names":["Eastspring Investments (Singapore) Limited"]},{"id":"eastspring-hk","name":"瀚亚投资（香港）","type":"international","label":"国际资产管理","description":"英国保诚集团全资附属公司。","source":"https://www.eastspring.com/hk/zh-cht/funddetails/eastspring-investments-asian-equity-fund-a/lu0163747925","contextSource":"https://www.eastspring.com/hk/zh-cht/funddetails/eastspring-investments-asian-equity-fund-a/lu0163747925","names":["Eastspring Investments (Hong Kong) Limited","瀚亞投資(香港)有限公司"]},{"id":"tencent","name":"腾讯控股","type":"strategic","label":"产业投资","description":"港股上市的互联网及科技集团；Huang River 为腾讯控股全资投资载体。","source":"https://www.tencent.com/zh-cn/investors/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0120/2026012000025.pdf#page=339","names":["Tencent Holdings Limited","Huang River Investment Limited"]},{"id":"byd","name":"比亚迪","type":"strategic","label":"产业投资","description":"A+H 上市的新能源汽车产业集团；Golden Link Worldwide 经比亚迪香港由集团全资控制。","source":"https://www.byd.com/eu/blog/Hello-we-are-BYD.html","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100700007.pdf#page=225","names":["BYD Company Limited","BYD (H.K.) Co., Limited","Golden Link Worldwide Limited"]},{"id":"longsys","name":"江波龙","type":"strategic","label":"产业投资","description":"A+H 上市的存储产品产业集团，江波龙投资有限公司为其全资子公司。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100700007.pdf#page=215","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000025.pdf#page=269","names":["Shenzhen Longsys Electronics Co., Ltd.","Longsys Investment Co., Limited","深圳市江波龙电子股份有限公司"]},{"id":"greenwoods-hk","name":"香港景林","type":"asset_mgmt","label":"香港私募资管","description":"景林资产管理香港有限公司，主要投资大中华区企业；与上海景林互为关联公司，获配按对应法人及账户分列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900048_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901954.pdf","names":["Greenwoods Asset Management Hong Kong Limited","景林資產管理香港有限公司","景林资产管理香港有限公司"]},{"id":"greenwoods-sh","name":"上海景林","type":"asset_mgmt","label":"内地私募资管","description":"上海景林资产管理有限公司，在中国证券投资基金业协会登记为私募基金管理人；通过掉期参与的逐笔保留交易对手和经济敞口。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0312/2026031200004_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf","names":["Shanghai Greenwoods Asset Management Co., Ltd.","上海景林資產管理有限公司","上海景林资产管理有限公司"]},{"id":"perseverance-sg","name":"Perseverance Asset Management（新加坡）","type":"asset_mgmt","label":"私募资产管理","description":"新加坡持牌基金管理公司，与上海高毅为关联机构；认购按具名基金及独立账户披露。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0512/2025051200005.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900048_c.pdf","names":["Perseverance Asset Management International (Singapore) Pte. Ltd."],"displayAliases":["Perseverance Asset Management"]},{"id":"wt-am","name":"WT Asset Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理机构，旗下投资基金和独立管理账户逐笔列示。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0908/11833388/2025090800058_c.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0908/11833388/2025090800058_c.pdf","names":["WT Asset Management Limited"]},{"id":"gbadfm","name":"大湾区发展基金管理","type":"asset_mgmt","label":"香港资产管理","description":"大湾区发展基金管理有限公司，招股书披露可代表独立管理账户认购；账户、管理人及出资人分开标示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","names":["Greater Bay Area Development Fund Management Limited","大灣區發展基金管理有限公司","大湾区发展基金管理有限公司"]},{"id":"boyu-sg","name":"博裕投资","type":"asset_mgmt","label":"私募投资管理","description":"博裕集团管理私募投资；认购可由管理实体或旗下基金载体进行，逐笔列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040800017.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=2","names":["Boyu Capital Management (Singapore) Pte. Ltd.","Wildlife Willow Limited"],"exactAllocations":["offering:00625:2026-08-24:cornerstone:1"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:1":{"exactLabel":"Exclusive Depot","shares":24239000,"amountHkd":"1177045840.00","legalNames":["Exclusive Depot Limited"]}}},{"id":"pinpoint-hk","name":"Pinpoint Asset Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌独立资产管理机构，为开曼基金等提供投资顾问服务。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/12010168/2026020300025.pdf","names":["Pinpoint Asset Management Limited"]},{"id":"millennium-sg","name":"Millennium Capital Management（新加坡）","type":"asset_mgmt","label":"私募资产管理","description":"新加坡持牌的 Millennium 集团投管机构；Integrated Core Strategies (Asia) 在招股书中为该机构酌情管理的基石投资主体。","source":"https://eservices.mas.gov.sg/fid/institution/detail/1739-MILLENNIUM-CAPITAL-MANAGEMENT-SINGAPORE-PTE-LTD","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf","names":["Millennium Capital Management (Singapore) Pte. Ltd.","Integrated Core Strategies (Asia) Pte. Ltd."]},{"id":"harvest","name":"嘉实基金","type":"public_fund","label":"内地公募基金集团","description":"嘉实国际资产管理有限公司为嘉实基金在香港设立的全资持牌子公司，逐笔列示签约主体。","source":"https://www.jsfund.cn/main/a/20250911/483972.shtml","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800031.pdf","names":["Harvest Fund Management Co., Ltd.","Harvest Global Investments Limited","嘉實基金管理有限公司","嘉实基金管理有限公司","嘉實國際資產管理有限公司","嘉实国际资产管理有限公司"]},{"id":"china-amc","name":"华夏基金","type":"public_fund","label":"内地公募基金集团","description":"华夏基金管理有限公司是内地公募基金管理人，华夏基金（香港）有限公司为其全资子公司。","source":"https://www.chinaamc.com/guanyu/gailan/index.shtml","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102900011.pdf","names":["China Asset Management Co., Ltd.","China Asset Management (Hong Kong) Limited","華夏基金管理有限公司","华夏基金管理有限公司","華夏基金(香港)有限公司","华夏基金(香港)有限公司"]},{"id":"china-universal","name":"汇添富基金","type":"public_fund","label":"内地公募基金集团","description":"汇添富基金管理股份有限公司旗下的汇添富资产管理（香港）有限公司，为全资持牌资管子公司。","source":"https://www.99fund.com/main/gywm/gsjs/index.shtml","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0617/12205755/2026061700067_c.pdf","names":["China Universal Asset Management Co., Ltd.","China Universal Asset Management (Hong Kong) Company Limited","匯添富基金管理股份有限公司","汇添富基金管理股份有限公司","匯添富資產管理(香港)有限公司","汇添富资产管理(香港)有限公司"]},{"id":"value-partners-hk","name":"惠理基金管理香港","type":"asset_mgmt","label":"香港资产管理","description":"惠理基金管理香港有限公司，属港股上市的惠理集团（00806.HK）。","source":"https://www.valuepartners-group.com/tc/investment-solutions/institutional-funds/value-partners-multi-asset-fund-tc/","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500912.pdf","names":["Value Partners Hong Kong Limited","惠理基金管理香港有限公司"]},{"id":"value-partners-vpl","name":"惠理基金管理","type":"asset_mgmt","label":"香港资产管理","description":"惠理集团（00806.HK）旗下的独立法定管理实体，公开披露为惠理基金管理公司。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500912.pdf","contextSource":"https://www.valuepartners-group.com/sc/about-us-sc/overview-sc/","names":["Value Partners Limited","惠理基金管理公司"]},{"id":"dacheng","name":"大成基金","type":"public_fund","label":"内地公募基金集团","description":"大成国际为大成基金管理有限公司的全资香港持牌资管子公司，可参与公募、私募及全权委托组合；逐笔区分基金或账户。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700016_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0108/2026010801352.pdf","names":["Da Cheng International Asset Management Company Limited","Dacheng Fund Management Company Limited","大成基金管理有限公司"]},{"id":"bosera-international","name":"博时国际","type":"public_fund","label":"公募基金系香港资管","description":"博时基金及招商基金分别持股55%及45%的香港持牌管理机构。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0430/2025043003531.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0120/2026012000025.pdf","names":["Bosera Asset Management (International) Co., Limited"]},{"id":"ivyrock-hk","name":"常春藤资产管理（香港）","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理机构，在基石协议中可作为投资者的酌情资产管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100037.pdf","names":["IvyRock Asset Management (HK) Limited","常春藤資產管理(香港)有限公司","常春藤资产管理(香港)有限公司"]},{"id":"temasek","name":"淡马锡","type":"sovereign","label":"政府全资投资公司","description":"新加坡政府全资持有的商业投资公司，拥有自身投资资产。太白投资为其间接全资子公司。","source":"https://www.temasek.com.sg/zh/about-us/faqs","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=265","names":["Temasek Holdings (Private) Limited","Taibai Investments Pte. Ltd."],"exactAllocations":["offering:09980:2026-01-26:cornerstone:2"],"exactAllocationProofs":{"offering:09980:2026-01-26:cornerstone:2":{"exactLabel":"Taibai Investments Pte. Ltd.","shares":1760600,"amountHkd":"436628800.00","legalNames":["Taibai Investments Pte. Ltd."]}}},{"id":"true-light-i","name":"True Light Fund I","type":"asset_mgmt","label":"私募投资基金","description":"True Light Investments H 为基金投资载体，管理人 True Light Capital 由淡马锡间接全资持有；该基金亦有其他投资者。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=482","names":["True Light Investments H Pte. Ltd."],"exactAllocations":["offering:03308:2026-07-22:cornerstone:2","offering:09980:2026-01-26:cornerstone:3"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:2":{"exactLabel":"True Light","shares":473900,"amountHkd":"464422000.00","legalNames":["True Light Investments H Pte. Ltd."]},"offering:09980:2026-01-26:cornerstone:3":{"exactLabel":"True Light Investments H Pte. Ltd.","shares":440100,"amountHkd":"109144800.00","legalNames":["True Light Investments H Pte. Ltd."]}}},{"id":"psbc-wealth","name":"中邮理财","type":"bank_wm","label":"银行理财","description":"中国邮政储蓄银行全资理财子公司；如通过QDII认购，按发行文件列示对应通道。","source":"https://www.psbc.com/cn/gsfw/tyjr/tylc_801/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502076.pdf#page=7","names":["PSBC Wealth Management Co., Ltd.","中郵理財有限責任公司","中邮理财有限责任公司"]},{"id":"cloudalpha","name":"CloudAlpha Capital","type":"asset_mgmt","label":"香港对冲基金管理","description":"总部在香港，管理以科技股为重点的股票多空基金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100035.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["CloudAlpha Capital Management Limited","CloudAlpha Capital"]},{"id":"mirae-securities-hk","name":"未来资产证券（香港）","type":"securities","label":"外资券商系资管","description":"韩国上市券商未来资产证券（006800.KS）的全资香港子公司，在所引机构认购中作为酌情管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf","names":["Mirae Asset Securities (HK) Limited","Mirae Asset Securities HK"]},{"id":"mirae-securities-kr","name":"未来资产证券（韩国）","type":"securities","label":"外资证券公司","description":"于韩国交易所上市的证券公司（006800.KS），香港资管子公司与韩国上市法人分别记录。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900025.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","names":["Mirae Asset Securities Co., Ltd.","Mirae Asset Securities Co., Ltd"]},{"id":"ninety-one-asia","name":"晋达投资（亚洲）","type":"international","label":"国际资产管理","description":"晋达旗下在新加坡获基金管理牌照的投资管理机构。","source":"https://eservices.mas.gov.sg/fid/institution/detail/415561-NINETY-ONE-ASIA-PTE-LIMITED","contextSource":"https://ninetyone.com/zh/hong-kong/newsroom/ninety-one-appoints-andrea-ng-as-head-of-southeast-asia-advisor-business","names":["Ninety One Asia Pte. Limited"]},{"id":"first-sentier-hk","name":"首源投资（香港）","type":"international","label":"国际资产管理","description":"首源投资的香港机构，最终所属集团为三菱日联金融集团；不据此推断个别投资资金。","source":"https://www.firstsentierinvestors.com/hk/en/retail/footer/important-information.html","contextSource":"https://www.firstsentierinvestors.com/content/dam/cfsgam/uploadedFiles/Content/UploadedLiterature/manual/Asia/PdfForms/fsi-hkut-application-form.pdf","names":["First Sentier Investors (Hong Kong) Limited","首源投資（香港）有限公司","首源投资（香港）有限公司"]},{"id":"rime-capital","name":"RIME Capital","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌管理机构，在招股书披露的认购中管理独立基金组合。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900025.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092801977.pdf","names":["RIME Capital Limited"]},{"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf","names":[],"exactAllocations":["offering:02475:2026-06-30:cornerstone:4","offering:03661:2026-06-17:cornerstone:13"],"exactAllocationProofs":{"offering:02475:2026-06-30:cornerstone:4":{"code":"02475","allocationId":"offering:02475:2026-06-30:cornerstone:4","exactLabel":"HHLRA (CPP Investments SMA)","shares":1857300,"amountHkd":"117529944.00","legalNames":["HHLR Advisors, Ltd."],"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf"},"offering:03661:2026-06-17:cornerstone:13":{"code":"03661","allocationId":"offering:03661:2026-06-17:cornerstone:13","exactLabel":"HHLRA (CPP Investments SMA)","shares":919500,"amountHkd":"78341400.00","legalNames":["HHLR Advisors, Ltd."],"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502076.pdf#page=6","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf"}}},{"id":"cpf","name":"正大食品（Charoen Pokphand Foods）","type":"strategic","label":"产业投资","description":"泰国上市综合农牧食品集团（SET: CPF）。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900023.pdf","names":["Charoen Pokphand Foods Public Company Limited"]},{"id":"jsc-qizhi","name":"环泉启智","type":"asset_mgmt","label":"国资背景私募基金","description":"环泉启智（北京）股权投资基金间接全资持有认购载体；普通合伙人由北京金融控股集团控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=302","names":["JSC International Investment Fund SPC (acting for and on behalf of Qizhi SP)"]},{"id":"aspex-master","name":"Aspex Master Fund","type":"asset_mgmt","label":"香港管理的私募基金","description":"开曼基金，由获香港证监会第9类牌照的 Aspex Management (HK) Limited 全权管理。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0203/12010169/2026020300037_c.pdf","names":["Aspex Master Fund","Aspex Management (HK) Limited"]},{"id":"qia-rayyan","name":"卡塔尔投资局","type":"sovereign","label":"主权投资机构","description":"Al-Rayyan Holding LLC 为卡塔尔投资局间接持有的投资载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0126/2026012600003.pdf#page=329","names":["Al-Rayyan Holding LLC"]},{"id":"blackrock-managed-03308","name":"贝莱德管理体系 · 联合获配","type":"international","label":"国际资产管理","description":"相关基金、机构或账户按该发行轮次合列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=290","names":[],"exactAllocations":["offering:03308:2026-07-22:cornerstone:6"]},{"id":"blackrock-managed-07666","name":"贝莱德管理体系 · 联合获配","type":"international","label":"国际资产管理","description":"相关基金、机构或账户按该发行轮次合列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500020_c.pdf#page=242","names":[],"exactAllocations":["offering:07666:2026-05-05:cornerstone:1"]},{"id":"tiger-global","name":"老虎环球基金（Tiger Global）","type":"asset_mgmt","label":"私募投资管理","description":"Internet Fund IIIA 的最终控股股东是 Tiger Global Singapore。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=3","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102409.pdf#page=6","exactAllocations":["offering:00625:2026-08-24:cornerstone:2"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:2":{"exactLabel":"Internet Fund IIIA","shares":8564400,"amountHkd":"415887264.00","legalNames":["Internet Fund IIIA Pte. Ltd."]}}},{"id":"general-atlantic","name":"泛大西洋投资集团（General Atlantic）","type":"asset_mgmt","label":"成长型私募投资","description":"General Atlantic 新加坡基金全资持有本轮签约载体。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=3","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102409.pdf#page=6","exactAllocations":["offering:00625:2026-08-24:cornerstone:3"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:3":{"exactLabel":"General Atlantic","shares":8079600,"amountHkd":"392345376.00","legalNames":["General Atlantic Singapore EDL Pte. Ltd."]}}},{"id":"jpm-imi-us","name":"摩根资产管理（美国）","type":"international","label":"国际资产管理","description":"J.P. Morgan Investment Management Inc. 为基金及独立委托账户提供投资管理。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/12005367/2026013000021.pdf","names":["J.P. Morgan Investment Management Inc."],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=289","exactAllocations":["offering:03308:2026-07-22:cornerstone:4"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:4":{"exactLabel":"JPMIMI","shares":1212400,"amountHkd":"1188152000.00","legalNames":[]}}},{"id":"fidelity-hk","name":"富达国际（香港）","type":"international","label":"国际资产管理","description":"FIL Investment Management (Hong Kong) Limited 为富达国际的香港主体；资金及账户安排按各轮披露。","source":"https://www.sfc.hk/en/Regulatory-functions/Products/List-of-Eligible-Collective-Investment-Schemes-under-new-CIES","names":["FIL Investment Management (Hong Kong) Limited"],"contextSource":"https://www.fidelityinternational.com/legal/documents/FF2/HK-en/pr.ff2.HK-en.HK.pdf"},{"id":"yonggang-fairshore-swap","name":"江苏永钢集团","type":"strategic","label":"产业资本","description":"钢铁冶炼、加工及销售企业；本笔基石由江苏永钢全额出资并承担全部投资盈亏。Aurora SF 为法律持股载体，由 Fairshore 管理，经华侨银行跨境掉期安排取得敞口。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102000017.pdf#page=290","names":[],"contextSource":"https://di.hkex.com.hk/di/NSForm2.aspx?fn=CS20261104E00396&lang=EN&sa1=cl&sa2=ns&sc=02384","exactAllocations":["offering:02384:2026-10-20:cornerstone:1"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:1":{"exactLabel":"Aurora SF","shares":13562000,"amountHkd":"1177181600.00","legalNames":["Aurora SF (sub-fund of EasternGate Investments VCC)"]}},"displayAliases":["江苏永钢","Jiangsu Yonggang Group Co., Ltd.","Aurora SF","Fairshore"]},{"id":"adia","name":"阿布扎比投资局（ADIA）","type":"sovereign","label":"主权投资机构","description":"由阿布扎比政府设立的独立投资机构。","source":"https://www.adia.ae/en/investments/governance","names":["Abu Dhabi Investment Authority"]},{"id":"schroders","name":"施罗德投资","type":"international","label":"国际资产管理","description":"施罗德旗下香港和新加坡分别持牌的投管主体；联合获配保留两名法律主体及披露总量。","source":"https://api.schroders.com/document-store/SISF-PRS-SGEN-2025-04-08.pdf","contextSource":"https://www.schroders.com/en-hk/hk/institutional/about-us/schroders-in-hong-kong/","names":["Schroder Investment Management (Singapore) Ltd","Schroder Investment Management (Singapore) Limited","Schroder Investment Management (Hong Kong) Limited"]},{"id":"janchor","name":"Janchor Partners","type":"asset_mgmt","label":"私募资产管理","description":"Janchor Partners Limited 管理其泛亚洲基金；获配主体及管理身份逐笔保留。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf#page=188","names":["Janchor Partners Limited","Janchor Partners Pan-Asian Master Fund"]},{"id":"cpe-gof2","name":"CPE Global Opportunities Fund II","type":"asset_mgmt","label":"私募基金","description":"基金旗下认购载体单列；其报价和获配以各轮披露为准。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf#page=188","names":["CPE Rosewood Investment Limited","CPE Global Opportunities Fund II, L.P."]},{"id":"xiamen-advanced","name":"厦门先进制造业基金","type":"asset_mgmt","label":"国资背景产业基金","description":"厦门先进制造业股权投资基金全资持有本轮认购载体；普通合伙人包括厦门海翼投资。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf#page=217","names":[],"exactAllocations":["offering:02726:2026-03-20:cornerstone:1"],"exactAllocationProofs":{"offering:02726:2026-03-20:cornerstone:1":{"exactLabel":"Xiamen Advanced Intelligent Manufacturing Industry Investment Limited","shares":10058500,"amountHkd":"767061210.00","legalNames":["Xiamen Advanced Intelligent Manufacturing Industry Investment Limited"]}}},{"id":"victory-giant","name":"胜宏科技","type":"strategic","label":"产业投资","description":"印制电路板企业（300476.SZ／02476.HK）；全资附属公司宏兴国际为本轮认购载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900019.pdf#page=319","contextSource":"https://static.cninfo.com.cn/finalpage/2026-05-18/1225314110.PDF","names":[],"exactAllocations":["offering:03200:2026-01-29:cornerstone:1"],"exactAllocationProofs":{"offering:03200:2026-01-29:cornerstone:1":{"exactLabel":"Hongxing International Technology Limited","shares":4884200,"amountHkd":"467906360.00","legalNames":["Hongxing International Technology Limited"]}}},{"id":"baillie-gifford","name":"柏基投资（Baillie Gifford）","type":"international","label":"国际资产管理","description":"英国持牌酌情管理机构，代表具名基金及投资信托参与；保留不同法律主体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400017.pdf#page=248","names":["Baillie Gifford Overseas Limited","Baillie Gifford & Co"]},{"id":"ngs-super","name":"NGS Super","type":"pension","label":"澳洲养老金基金","description":"服务教育及社区从业者的澳洲退休金基金；NGS Super Pty Limited 为受托人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400017.pdf#page=249","names":["NGS Super Pty Limited"],"exactAllocations":["offering:03308:2026-07-22:cornerstone:14"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:14":{"exactLabel":"NGS Super Fund","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"sinochem","name":"中国中化","type":"strategic","label":"国有产业集团","description":"中化香港是中国中化的全资境外投资控股平台；签约人为中化香港。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=342","names":[],"exactAllocations":["offering:02714:2026-01-29:cornerstone:4"],"exactAllocationProofs":{"offering:02714:2026-01-29:cornerstone:4":{"exactLabel":"Sinochem Hong Kong (Group) Company Limited","shares":12997400,"amountHkd":"506898600.00","legalNames":["Sinochem Hong Kong (Group) Company Limited"]}}},{"id":"yunfeng-capital","name":"云锋资本","type":"asset_mgmt","label":"私募股权投资","description":"New Alternative Limited 与 New Golden Future Limited 为云锋全资认购载体，逐轮保留获配主体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["New Alternative Limited","New Golden Future Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000007.pdf"},{"id":"yf-joint-03308","name":"云锋相关载体与 Interlux Fund","type":"asset_mgmt","label":"基金联合获配","description":"中际旭创以 YF Capital 同组披露：New Alternative Limited 由云锋全资拥有，Interlux Fund, L.P. 同列，按披露总金额列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=291","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0729/2026072901629.pdf#page=4","exactAllocations":["offering:03308:2026-07-22:cornerstone:7"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:7":{"exactLabel":"YF Capital","shares":1184750,"amountHkd":"1161055000.00","legalNames":[]}}},{"id":"hao-advisors","name":"Hao 资产管理","type":"asset_mgmt","label":"私募资产管理","description":"Hao Capital Management Limited 为 Hao Great China Focus Fund 的投资管理人；香港持牌机构 Hao Advisors 为投资顾问。中际旭创同列 Hao Great China Focus Fund 与 Hao Fund I。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/12050446/2026031300060.pdf#page=43","names":["Hao Great China Focus Fund"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=296","exactAllocations":["offering:03308:2026-07-22:cornerstone:23"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:23":{"exactLabel":"Hao Funds","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"indus-capital","name":"Indus Capital Partners","type":"international","label":"国际资产管理","description":"独立亚太股票投资管理机构；Indus Select Master Fund 与 Vitruvius SICAV–Asian Equity 按各轮披露合列。","source":"https://www.induscap.com/","names":["Indus Select Master Fund, Ltd.","Vitruvius SICAV-Asian Equity"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0126/9597262/2021012600191.pdf","exactAllocations":["offering:03308:2026-07-22:cornerstone:12"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:12":{"exactLabel":"Indus Funds","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"alibaba-alisoft","name":"阿里巴巴集团","type":"strategic","label":"产业投资","description":"旗下 Alibaba Investment Limited 为全资战略投资载体，Alisoft China Holding Limited 为间接全资云业务持股载体；逐笔保留签约主体。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf","names":["Alisoft China Holding Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1016/11405812/2024101600043.pdf","displayAliases":["Alibaba Group","Alibaba Investment","Alisoft"]},{"id":"deliante-tsai-family","name":"蔡衍明家族信托（Deliante）","type":"hk_family","label":"家族信托投资","description":"旺旺集团董事长蔡衍明设立家族信托，Deliante Holdings Co., Ltd. 为持有金融资产的投资载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["Deliante Holdings Co., Ltd."]},{"id":"hans-cnc-mason","name":"大族数控（香港麦瑟）","type":"strategic","label":"产业投资","description":"大族数控（301200.SZ／03200.HK）的全资子公司香港麦瑟，经营印制电路板检测设备及零部件。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["Hong Kong Mason Electronics Co., Ltd."]},{"id":"barings-hk","name":"霸菱资产管理（亚洲）","type":"international","label":"国际资产管理","description":"霸菱香港持牌投资管理主体，按实际获配逐宗列示。","source":"https://www.barings.com/globalassets/hong-kong-only/barings_firm_overview_en_hk.pdf","names":["Baring Asset Management (Asia) Limited"]},{"id":"aberdeen-asia","name":"安本投资（abrdn Asia）","type":"international","label":"国际资产管理","description":"新加坡注册的 Aberdeen Group 全资资产管理公司。","source":"https://www.aberdeeninvestments.com/docs?editionId=18ba1ac8-fafd-4e11-b285-57e763e8b55a","names":["abrdn Asia Limited"]},{"id":"bain-credit-03308","name":"贝恩资本信贷（BCC Asia Aggregator）","type":"international","label":"另类资产管理","description":"中际旭创披露的认购载体为 BCC Asia Aggregator, L.P.；Bain Capital Credit, LP 为投资顾问。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=293","names":[],"contextSource":"https://www.baincapitalcredit.com/about","exactAllocations":["offering:03308:2026-07-22:cornerstone:15"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:15":{"exactLabel":"Bain Capital","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"foresight-hk","name":"睿远基金（香港）","type":"asset_mgmt","label":"私募及公募基金管理","description":"披露的获配包括受管理的 SPC 独立投资组合和中国股票基金；各发行按公告的获配主体和合计金额列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":[],"contextSource":"https://www.sfc.hk/en/Regulatory-functions/Products/List-of-Eligible-Collective-Investment-Schemes-under-new-CIES","exactAllocations":["offering:02384:2026-10-20:cornerstone:7","offering:02475:2026-06-30:cornerstone:8","offering:06132:2026-06-12:cornerstone:1","offering:02476:2026-04-13:cornerstone:8","offering:01779:2026-05-28:cornerstone:7","offering:01779:2026-05-28:cornerstone:8","offering:01779:2026-05-28:cornerstone:9","offering:01779:2026-05-28:cornerstone:10"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:7":{"exactLabel":"Foresight Funds","shares":2712400,"amountHkd":"235436320.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 3 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP"]},"offering:02475:2026-06-30:cornerstone:8":{"exactLabel":"Foresight Funds","shares":8667800,"amountHkd":"548498384.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP","Foresight China Equity Fund"]},"offering:06132:2026-06-12:cornerstone:1":{"exactLabel":"Foresight Funds","shares":2395400,"amountHkd":"195943720.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP","Foresight International Series — Foresight China Equity Fund"]},"offering:02476:2026-04-13:cornerstone:8":{"exactLabel":"Foresight combined 3 portfolios","shares":1120300,"amountHkd":"235128564.00","legalNames":[]},"offering:01779:2026-05-28:cornerstone:7":{"exactLabel":"Foresight Global Superior Choice SPC — Vision Fund 1 SP","shares":474650,"amountHkd":"45594879.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:8":{"exactLabel":"Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","shares":258900,"amountHkd":"24869934.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:9":{"exactLabel":"Foresight Global Superior Choice SPC — Horizon Fund 1 SP","shares":40750,"amountHkd":"3914445.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:10":{"exactLabel":"Foresight Global Superior Choice SPC — Horizon Next Fund SP","shares":40750,"amountHkd":"3914445.00","legalNames":["Foresight Global Superior Choice SPC"]}}},{"id":"tairen-alpha","name":"Tairen Alpha Fund","type":"asset_mgmt","label":"私募投资基金","description":"开曼基金 Tairen Alpha Fund Limited，Tairen Capital Limited 担任管理人。","source":"https://reports.adviserinfo.sec.gov/reports/ADV/300911/PDF/300911.pdf","names":["Tairen Alpha Fund Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=296","exactAllocations":["offering:03308:2026-07-22:cornerstone:22"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:22":{"exactLabel":"Tairen","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"wellington-03308","name":"惠灵顿管理（Wellington）","type":"international","label":"国际资产管理","description":"美国注册投资顾问 Wellington Management Company LLP 在中际旭创一轮担任酌情投资顾问。","source":"https://www.wellington.com/en/legal/important-disclosure","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=292","exactAllocations":["offering:03308:2026-07-22:cornerstone:10"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:10":{"exactLabel":"Wellington","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"emerald-chuangke","name":"上海创客天地（Emerald Prime）","type":"asset_mgmt","label":"股权投资","description":"上海创客天地伊号企业发展中心（有限合伙）全资持有北京君正本轮认购载体 Emerald Prime Group Limited。","source":"https://di.hkex.com.hk/di/NSForm2.aspx?fn=CS20260903E00175","names":["Emerald Prime Group Limited"],"contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401907.pdf#page=6"},{"id":"blackrock-managed-09980","name":"贝莱德管理体系 · 东鹏饮料","type":"international","label":"国际资产管理","description":"东鹏饮料合计披露由贝莱德旗下机构酌情管理的基金和专户获配，各具名账户保留。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0126/2026012600003.pdf","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0202/2026020203212.pdf#page=5","exactAllocations":["offering:09980:2026-01-26:cornerstone:4"],"exactAllocationProofs":{"offering:09980:2026-01-26:cornerstone:4":{"exactLabel":"BlackRock Funds","shares":1886300,"amountHkd":"467802400.00","legalNames":["Government Employees Pension Fund","National Pension Service, Republic of Korea","The 32 Capital Master Fund SPC Ltd.","Pan Asia Opportunities Master Fund Ltd.","BLACKROCK STRATEGIC FUNDS — BlackRock Systematic Asia Pacific Equity Absolute Return Fund","BlackRock Global Equity Market Neutral Fund of BlackRock Funds","Baldr Bayes Fund Inc.","BlackRock Systematic Total Alpha Master Fund Ltd.","EMN BNH Fund, LP","Global Alpha Opportunities Master Fund Ltd.","SAE Liquidity Fund LP","Emerging Markets Alpha Master Fund Ltd.","BlackRock Global Funds — Emerging Markets Equity Income Fund","BlackRock Global Funds — Emerging Markets Sustainable Equity Fund","BlackRock Global Funds — Emerging Markets Fund","BlackRock Emerging Markets Fund, Inc.","BlackRock Emerging Markets Collective Fund","BlackRock Emerging Markets Fund","BLACKROCK STRATEGIC FUNDS — BlackRock Systematic Global Equity Absolute Return Fund","Public Sector Pension Investment Board","BlackRock Systematic China Absolute Return Master Fund Ltd.","All China Opportunities Fund"]}}},{"id":"shanghai-jingshi-xcmg","name":"上海经石（徐工产业资本）","type":"strategic","label":"产业资本","description":"上海经石为出资及承担盈亏的最终客户。徐工机械通过徐州徐工产业投资合伙企业间接持有绝大部分有限合伙权益。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062900135.pdf#page=260","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0707/2026070702043.pdf#page=5","names":[],"displayAliases":["上海经石","XCMG","徐工机械","Aurora SF","Fairshore"],"exactAllocations":["offering:07687:2026-06-29:cornerstone:2"],"exactAllocationProofs":{"offering:07687:2026-06-29:cornerstone:2":{"exactLabel":"Aurora SF (Arrangement)","shares":1336800,"amountHkd":"117531456.00","legalNames":["EasternGate Investments VCC — Aurora SF"]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"haikou-lanxin-zhitong","name":"海口澜鑫志同","type":"asset_mgmt","label":"投资合伙企业","description":"海口澜鑫志同投资中心合伙企业（有限合伙）全额出资并承担盈亏，主要关注医疗健康与消费领域。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0706/2026070602117.pdf#page=10","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0706/2026070602117.pdf#page=7","names":[],"displayAliases":["海口澜鑫","Haikou Lanxin Zhitong","Aurora SF","Fairshore"],"exactAllocations":["offering:02667:2026-06-26:cornerstone:2"],"exactAllocationProofs":{"offering:02667:2026-06-26:cornerstone:2":{"exactLabel":"Aurora SF","shares":9010500,"amountHkd":"49557750.00","legalNames":["EasternGate Investments VCC — Aurora SF"]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"binzhou-guotou-investment","name":"滨州国投","type":"strategic","label":"地方国资","description":"滨州国投投资管理集团有限公司全额出资并承担盈亏；滨州国有资本投资运营集团全资持有，由滨州市国资委最终控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["滨州国投投资管理集团有限公司","Binzhou Guotou","Aurora SF","Fairshore"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:3"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:3":{"exactLabel":"Aurora SF","shares":13219000,"amountHkd":"46002120.00","legalNames":[]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"nexchip-industrial","name":"晶合集成","type":"strategic","label":"产业资本","description":"合肥晶合集成电路股份有限公司（688249.SH）是全额出资并承担盈亏的最终客户，招股书披露由合肥市国资委实际控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf#page=275","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202072.pdf#page=6","names":[],"displayAliases":["Nexchip Semiconductor Corporation","合肥晶合集成","Aurora SF","Fairshore"],"exactAllocations":["offering:03296:2026-04-15:cornerstone:11"],"exactAllocationProofs":{"offering:03296:2026-04-15:cornerstone:11":{"exactLabel":"Aurora SF (Arrangement)","shares":2521600,"amountHkd":"195928320.00","legalNames":[]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"beijing-yian-befar-scheme","name":"北京益安管理的投资计划","type":"asset_mgmt","label":"私募投资计划","description":"本笔由北京益安管理的投资计划全额出资并承担投资盈亏；华泰资本投资以非酌情方式持有股份。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=219","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["北京益安","Beijing Yian"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:1"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:1":{"exactLabel":"Beijing Yian and HTCI (Beijing Yian OTC swaps)","shares":33774000,"amountHkd":"117533520.00","legalNames":["Huatai Capital Investment Limited"]}}},{"id":"luhua-daosheng","name":"鲁花道生集团","type":"strategic","label":"产业资本","description":"鲁花控股全资投资平台，本笔由鲁花道生全额出资并承担投资盈亏；华泰资本投资以非酌情方式持有股份。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=220","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["鲁花控股","Luhua Daosheng"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:2"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:2":{"exactLabel":"Luhua Daosheng and HTCI (Luhua Daosheng OTC swaps)","shares":13509000,"amountHkd":"47011320.00","legalNames":["Huatai Capital Investment Limited"]}}},{"id":"qube-master-fund","name":"Qube Master Fund","type":"hedge_multi","label":"多策略投资基金","names":[],"description":"基石签约主体为 Qube Master Fund Ltd。领益智造另披露 Qube Research & Technologies Hong Kong Limited 为该基金次级投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502292.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf#page=356","exactAllocations":["offering:01688:2026-06-17:cornerstone:4","offering:00470:2026-02-03:cornerstone:7","offering:06809:2026-01-30:cornerstone:18"],"exactAllocationProofs":{"offering:01688:2026-06-17:cornerstone:4":{"exactLabel":"Qube Master Fund Ltd","shares":23094720,"amountHkd":"235104249.60","legalNames":["Qube Master Fund Ltd"]},"offering:00470:2026-02-03:cornerstone:7":{"exactLabel":"Qube Master Fund Ltd","shares":3404100,"amountHkd":"155907780.00","legalNames":["Qube Master Fund Ltd"]},"offering:06809:2026-01-30:cornerstone:18":{"exactLabel":"Qube Master Fund Ltd","shares":364700,"amountHkd":"38982783.00","legalNames":["Qube Master Fund Ltd"]}}},{"id":"jump-trading-pacific","name":"Jump Trading Pacific","type":"hedge_multi","label":"金融交易机构","names":[],"description":"Jump Trading Pacific Pte. Ltd. 为这五宗新股的基石签约认购主体，属 Jump Trading Group。创想三维及兆威机电的招股书明确披露该笔以自营方式认购。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102701391.pdf#page=8","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf#page=280","exactAllocations":["offering:02384:2026-10-20:cornerstone:18","offering:03388:2026-05-20:cornerstone:9","offering:02476:2026-04-13:cornerstone:33","offering:02692:2026-02-27:cornerstone:7","offering:09981:2026-02-05:cornerstone:3"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:18":{"exactLabel":"Jump Trading","shares":1356200,"amountHkd":"117718160.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:03388:2026-05-20:cornerstone:9":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":1665450,"amountHkd":"31310460.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:02476:2026-04-13:cornerstone:33":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":560100,"amountHkd":"117553788.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:02692:2026-02-27:cornerstone:7":{"exactLabel":"Jump Trading","shares":328900,"amountHkd":"23443992.00","legalNames":["JUMP TRADING PACIFIC PTE. LTD."]},"offering:09981:2026-02-05:cornerstone:3":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":1164200,"amountHkd":"23388778.00","legalNames":["Jump Trading Pacific Pte. Ltd."]}}},{"id":"rbc-global-asia","name":"加拿大皇家银行环球资产管理（RBC GAM）","type":"international","label":"国际资产管理","names":[],"description":"加皇环球资产管理（亚洲）有限公司为加拿大皇家银行资管业务成员，担任这两宗发行披露基金的酌情分顾问。每宗分别列示基金及获配，国际另配与基石分开。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0519/2026051901261.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051200017.pdf#page=225","exactAllocations":["offering:07688:2026-05-12:cornerstone:1","offering:02714:2026-01-29:cornerstone:7"],"exactAllocationProofs":{"offering:07688:2026-05-12:cornerstone:1":{"exactLabel":"RBC Global Asset Management (Asia) Limited","shares":6536200,"amountHkd":"172490318.00","legalNames":[]},"offering:02714:2026-01-29:cornerstone:7":{"exactLabel":"RBC Global Asset Management (Asia) Limited","shares":5998800,"amountHkd":"233953200.00","legalNames":["RBC Global Asset Management (Asia) Limited"]}}},{"id":"glencore-group","name":"嘉能可（Glencore）","type":"strategic","label":"产业战投 / 商业集团","names":[],"description":"嘉能可旗下全资商品贸易公司 Glencore International AG 为两宗发行的基石获配主体。Merdeka Gold Resources 获配的是香港预托证券，金浔资源获配的是 H 股，后者分两档禁售。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502338.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100041.pdf#page=364","exactAllocations":["offering:06228:2026-06-17:cornerstone:3","offering:03636:2025-12-31:cornerstone:1"],"exactAllocationProofs":{"offering:06228:2026-06-17:cornerstone:3":{"exactLabel":"Glencore International AG","shares":5892100,"amountHkd":"156729860.00","legalNames":["Glencore International AG"]},"offering:03636:2025-12-31:cornerstone:1":{"exactLabel":"Glencore International AG","shares":7780800,"amountHkd":"233424000.00","legalNames":["Glencore International AG"]}}},{"id":"zhipu","name":"智谱（02513）","type":"strategic","label":"产业战投 / 商业集团","description":"智谱为港股上市的通用大模型公司。海致科技本次基石由智谱间接全资持有的新加坡实体签约。海致科技随后公告与智谱签订战略合作框架，覆盖模型训练及应用落地。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=423","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0224/2026022400401_c.pdf#page=1","exactAllocations":["offering:02706:2026-02-05:cornerstone:2"],"exactAllocationProofs":{"offering:02706:2026-02-05:cornerstone:2":{"exactLabel":"JINGSHENG HENGXING TECHNOLOGY PTE. LTD.","shares":1152400,"amountHkd":"31183944.00","legalNames":["JINGSHENG HENGXING TECHNOLOGY PTE. LTD."]}}},{"id":"zhejiang-jinshuo","name":"浙江锦铄贸易（Kamshin）","type":"strategic","label":"产业战投 / 商业集团","description":"招股书披露，获配主体 Kamshin Oriental (HK) Limited 主营电子元器件批发及大宗化工品贸易，由浙江锦铄贸易有限公司全资持有。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500055.pdf#page=276","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201542.pdf#page=6","exactAllocations":["offering:06935:2026-11-05:cornerstone:2"],"exactAllocationProofs":{"offering:06935:2026-11-05:cornerstone:2":{"exactLabel":"Kamshin","shares":2208800,"amountHkd":"54999120.00","legalNames":["Kamshin Oriental (HK) Limited"]}}},{"id":"net-a-go-tech","name":"网誉科技（01483）","type":"strategic","label":"产业战投 / 商业集团","description":"香港上市商业集团，持续经营环保维护、媒体广告及营销与贸易业务。裕祥控股集团为其全资持有的基石认购载体。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700017.pdf#page=397","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400435_c.pdf#page=34","exactAllocations":["offering:02715:2026-02-27:cornerstone:6"],"exactAllocationProofs":{"offering:02715:2026-02-27:cornerstone:6":{"exactLabel":"New Fortune Holdings Group Limited","shares":1933600,"amountHkd":"29700096.00","legalNames":["New Fortune Holdings Group Limited"]}}},{"id":"yield-royal","name":"Yield Royal（Gallantlion Resources）","type":"strategic","label":"产业战投 / 商业集团","description":"Yield Royal 为新加坡国际大宗商品贸易及投资公司，由 Gallantlion Resources 全资持有。基石获配与另一同控制人载体 Richapple 的普通国配分别列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900047.pdf#page=229","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041602158.pdf#page=16","names":[],"exactAllocations":["offering:03277:2026-04-09:cornerstone:14"],"exactAllocationProofs":{"offering:03277:2026-04-09:cornerstone:14":{"exactLabel":"Yield Royal Investment Holding (Singapore) PTE. LTD.","shares":1472900,"amountHkd":"58739252.00","legalNames":["Yield Royal Investment Holding (Singapore) PTE. LTD."]}}},{"id":"sinsanwa","name":"深三和集团（香港）","type":"strategic","label":"产业战投 / 商业集团","description":"深三和集团（香港）有限公司主要经营食品贸易，营运据点在深圳和香港。本笔由该公司认购。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200032_c.pdf#page=228","names":[],"exactAllocations":["offering:06067:2026-06-12:cornerstone:11"],"exactAllocationProofs":{"offering:06067:2026-06-12:cornerstone:11":{"exactLabel":"Sinsanwa Holdings (H.K.) Co., Limited","shares":5567500,"amountHkd":"49996150.00","legalNames":["Sinsanwa Holdings (H.K.) Co., Limited"]}}}];
+const publicCornerstoneRegistry = [{"id":"amr-action-fund","name":"AMR Action Fund","type":"fundamental_pe","label":"生物科技风险投资基金","names":["AMR Action Fund, L.P.","AMR Action Fund, SCSp"],"description":"美国及卢森堡两只基金共用投资顾问；据丹诺医药招股书，两只基金对彼此持有的丹诺股份共享表决与处分权。各自的获配与普通合伙人分列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0514/2026051400013.pdf#page=283","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0514/2026051400013.pdf#page=289","exactAllocations":["offering:06872:2026-05-14:cornerstone:1","offering:06872:2026-05-14:cornerstone:2"],"exactAllocationProofs":{"offering:06872:2026-05-14:cornerstone:1":{"exactLabel":"AMR Action Fund, L.P.","shares":1520000,"legalNames":["AMR Action Fund, L.P."],"amountHkd":"115064000.00"},"offering:06872:2026-05-14:cornerstone:2":{"exactLabel":"AMR Action Fund, SCSp","shares":527600,"legalNames":["AMR Action Fund, SCSp"],"amountHkd":"39939320.00"}}},{"id":"transsion","name":"传音控股","type":"strategic","label":"产业投资","description":"A+H上市公司 · 智能终端与移动互联网（688036.SH／02636.HK）；传音国际经深圳市泰衡诺科技有限公司持有。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/1104/2026110402294_c.pdf","contextSource":"https://www.transsion.com/zh-CN/about","names":["Shenzhen Transsion Holdings Co., Ltd.","深圳传音控股股份有限公司","深圳傳音控股股份有限公司"],"exactAllocations":["offering:02681:2026-10-30:cornerstone:3"]},{"id":"gf-fund","name":"广发基金","type":"public_fund","label":"内地公募管理人","description":"广发基金管理有限公司 · 旗下境内及香港管理实体","source":"https://www.gffunds.com.cn/gywm/gsjj/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000027.pdf#page=271","names":["GF Fund Management Co., Ltd.","GF International Investment Management Limited","廣發基金管理有限公司","广发基金管理有限公司","廣發國際資產管理有限公司","广发国际资产管理有限公司"],"displayAliases":["GF Fund","GF Fund HK","GF Fund Management","GF Fund Management (Hong Kong) Co., Limited"],"exactAllocations":["offering:09856:2026-09-14:cornerstone:16"]},{"id":"fullgoal","name":"富国基金","type":"public_fund","label":"内地公募管理人","description":"富国基金管理有限公司 · 富国香港为其全资子公司","source":"https://www.fullgoal.com.cn/main/AboutFuguo/CompanyProfile/index.html","contextSource":"https://www.fullgoal.com.hk/hken/enAboutUs/index.html","names":["Fullgoal Fund Management Co., Ltd.","Fullgoal Fund Management Company Limited","Fullgoal Asset Management (HK) Limited","富國基金管理有限公司","富国基金管理有限公司","富國資產管理（香港）有限公司","富国资产管理（香港）有限公司"]},{"id":"e-fund","name":"易方达基金","type":"public_fund","label":"内地公募管理人","description":"易方达基金管理有限公司 · 旗下境内及香港管理实体","source":"https://www.efunds.com.hk/sc/aboutus/","contextSource":"https://www.efunds.com.hk/uploadfiles/files/2026_02_13/_61WakUfaMo.pdf","names":["E Fund Management Co., Ltd.","E Fund Management (Hong Kong) Co., Ltd.","E Fund Management (Hong Kong) Co., Limited","易方達基金管理有限公司","易方达基金管理有限公司","易方達資產管理（香港）有限公司","易方达资产管理（香港）有限公司"],"displayAliases":["E Fund","易方达"]},{"id":"ubs-am-sg","name":"瑞银资产管理","type":"international","label":"国际资产管理","description":"新加坡签约管理实体为 UBS Asset Management (Singapore) Ltd.，由 UBS Asset Management AG 全资持有。逐宗保留招股书披露的基金、专户和管理角色。","source":"https://eservices.mas.gov.sg/fid/institution/detail/773-UBS-ASSET-MANAGEMENT-SINGAPORE-LTD","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/12005367/2026013000021.pdf","names":["UBS Asset Management (Singapore) Ltd."],"displayAliases":["UBS Asset Management","瑞银资产管理（新加坡）","UBS AM Singapore"]},{"id":"icbc-wealth","name":"工银理财","type":"bank_wm","label":"银行理财","description":"中国工商银行全资理财子公司。","source":"https://www.icbc.com.cn/icbc/gxk_1/12861.htm","contextSource":"https://www.icbc.com.cn/icbc/%E9%87%8D%E8%A6%81%E5%85%AC%E5%91%8A/%E5%85%B3%E4%BA%8E%E5%8F%98%E6%9B%B4%E9%83%A8%E5%88%86%E7%90%86%E8%B4%A2%E4%BA%A7%E5%93%81%E7%AE%A1%E7%90%86%E4%BA%BA%E7%9A%84%E5%85%AC%E5%91%8A.htm","names":["ICBC Wealth Management Co., Ltd.","工银理财有限责任公司","工銀理財有限責任公司"]},{"id":"gic","name":"GIC（新加坡政府投资公司）","type":"sovereign","label":"主权财富管理机构","description":"新加坡政府全资拥有，受托管理新加坡外汇储备。","source":"https://www.gic.com.sg/who-we-are/faqs/","contextSource":"https://www.gic.com.sg/who-we-are/our-governance/","names":["GIC Private Limited"]},{"id":"taikang-life","name":"泰康人寿","type":"insurance","label":"保险机构","description":"泰康保险集团全资寿险子公司。","source":"https://images.taikang.com/informationFile/2025/01/15/ff74c243-e42d-43ca-9310-94d25f7dfdda.pdf","contextSource":"https://www.taikang.com/about/company-introduction","names":["Taikang Life Insurance Co., Ltd","Taikang Life Insurance Co., Ltd.","泰康人寿保险有限责任公司"]},{"id":"taikang-group","name":"泰康保险集团","type":"insurance","label":"保险集团","description":"业务涵盖保险、资产管理、医养，旗下泰康人寿为全资寿险子公司。","source":"https://www.taikang.com/about/company-introduction","contextSource":"https://images.taikang.com/informationFile/2025/01/15/ff74c243-e42d-43ca-9310-94d25f7dfdda.pdf","names":["Taikang Insurance Group Inc.","泰康保险集团股份有限公司"]},{"id":"hhlra","name":"高瓴","type":"asset_mgmt","label":"私募资产管理","description":"HHLR Advisors 与 Hillhouse Investment Management 由同一方控制。各发行的基金及专户按原件分别列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf","contextSource":"https://reports.adviserinfo.sec.gov/reports/ADV/166112/PDF/166112.pdf","names":["HHLR Advisors, Ltd."]},{"id":"3w","name":"3W Fund Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理公司，为私募基金提供投资顾问与管理服务。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf","contextSource":"https://www.sec.gov/Archives/edgar/data/1700194/000092963818000308/a71439_sc13g.htm","names":["3W Fund Management Limited"]},{"id":"jpm-am-ap","name":"摩根资产管理（亚太）","type":"international","label":"国际资产管理","description":"摩根资产管理旗下亚太投资管理机构。","source":"https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/hk/en/literature/offering-document/offerdoc_jf.pdf","contextSource":"https://www.sfc.hk/en/regulatory-functions/corporates/takeovers-and-mergers/exempt-status/fund-managers","names":["JPMorgan Asset Management (Asia Pacific) Limited","摩根資產管理（亞太）有限公司"]},{"id":"eastspring-sg","name":"瀚亚投资（新加坡）","type":"international","label":"国际资产管理","description":"保诚集团旗下的瀚亚投资机构，获新加坡金融管理局基金管理许可。","source":"https://eservices.mas.gov.sg/fid/institution/detail/808-EASTSPRING-INVESTMENTS-SINGAPORE-LIMITED","contextSource":"https://www.eastspring.com/hkdocs/kfs/ei_asiaesgbondfund_kfs_en.pdf","names":["Eastspring Investments (Singapore) Limited"]},{"id":"eastspring-hk","name":"瀚亚投资（香港）","type":"international","label":"国际资产管理","description":"英国保诚集团全资附属公司。","source":"https://www.eastspring.com/hk/zh-cht/funddetails/eastspring-investments-asian-equity-fund-a/lu0163747925","contextSource":"https://www.eastspring.com/hk/zh-cht/funddetails/eastspring-investments-asian-equity-fund-a/lu0163747925","names":["Eastspring Investments (Hong Kong) Limited","瀚亞投資(香港)有限公司"]},{"id":"tencent","name":"腾讯控股","type":"strategic","label":"产业投资","description":"港股上市的互联网及科技集团；Huang River 为腾讯控股全资投资载体。","source":"https://www.tencent.com/zh-cn/investors/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0120/2026012000025.pdf#page=339","names":["Tencent Holdings Limited","Huang River Investment Limited"]},{"id":"byd","name":"比亚迪","type":"strategic","label":"产业投资","description":"A+H 上市的新能源汽车产业集团；Golden Link Worldwide 经比亚迪香港由集团全资控制。","source":"https://www.byd.com/eu/blog/Hello-we-are-BYD.html","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100700007.pdf#page=225","names":["BYD Company Limited","BYD (H.K.) Co., Limited","Golden Link Worldwide Limited"]},{"id":"longsys","name":"江波龙","type":"strategic","label":"产业投资","description":"A+H 上市的存储产品产业集团，江波龙投资有限公司为其全资子公司。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100700007.pdf#page=215","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000025.pdf#page=269","names":["Shenzhen Longsys Electronics Co., Ltd.","Longsys Investment Co., Limited","深圳市江波龙电子股份有限公司"]},{"id":"greenwoods-hk","name":"香港景林","type":"asset_mgmt","label":"香港私募资管","description":"景林资产管理香港有限公司，主要投资大中华区企业；与上海景林互为关联公司，获配按对应法人及账户分列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900048_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901954.pdf","names":["Greenwoods Asset Management Hong Kong Limited","景林資產管理香港有限公司","景林资产管理香港有限公司"]},{"id":"greenwoods-sh","name":"上海景林","type":"asset_mgmt","label":"内地私募资管","description":"上海景林资产管理有限公司，在中国证券投资基金业协会登记为私募基金管理人；通过掉期参与的逐笔保留交易对手和经济敞口。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0312/2026031200004_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0212/2026021201492.pdf","names":["Shanghai Greenwoods Asset Management Co., Ltd.","上海景林資產管理有限公司","上海景林资产管理有限公司"]},{"id":"perseverance-sg","name":"Perseverance Asset Management（新加坡）","type":"asset_mgmt","label":"私募资产管理","description":"新加坡持牌基金管理公司，与上海高毅为关联机构；认购按具名基金及独立账户披露。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0512/2025051200005.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900048_c.pdf","names":["Perseverance Asset Management International (Singapore) Pte. Ltd."],"displayAliases":["Perseverance Asset Management"]},{"id":"wt-am","name":"WT Asset Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理机构，旗下投资基金和独立管理账户逐笔列示。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0908/11833388/2025090800058_c.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0908/11833388/2025090800058_c.pdf","names":["WT Asset Management Limited"]},{"id":"gbadfm","name":"大湾区发展基金管理","type":"asset_mgmt","label":"香港资产管理","description":"大湾区发展基金管理有限公司，招股书披露可代表独立管理账户认购；账户、管理人及出资人分开标示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400053.pdf","names":["Greater Bay Area Development Fund Management Limited","大灣區發展基金管理有限公司","大湾区发展基金管理有限公司"]},{"id":"boyu-sg","name":"博裕投资","type":"asset_mgmt","label":"私募投资管理","description":"博裕集团管理私募投资；认购可由管理实体或旗下基金载体进行，逐笔列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040800017.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=2","names":["Boyu Capital Management (Singapore) Pte. Ltd.","Wildlife Willow Limited"],"exactAllocations":["offering:00625:2026-08-24:cornerstone:1"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:1":{"exactLabel":"Exclusive Depot","shares":24239000,"amountHkd":"1177045840.00","legalNames":["Exclusive Depot Limited"]}}},{"id":"pinpoint-hk","name":"Pinpoint Asset Management","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌独立资产管理机构，为开曼基金等提供投资顾问服务。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/12010168/2026020300025.pdf","names":["Pinpoint Asset Management Limited"]},{"id":"millennium-sg","name":"Millennium Capital Management（新加坡）","type":"asset_mgmt","label":"私募资产管理","description":"新加坡持牌的 Millennium 集团投管机构；Integrated Core Strategies (Asia) 在招股书中为该机构酌情管理的基石投资主体。","source":"https://eservices.mas.gov.sg/fid/institution/detail/1739-MILLENNIUM-CAPITAL-MANAGEMENT-SINGAPORE-PTE-LTD","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf","names":["Millennium Capital Management (Singapore) Pte. Ltd.","Integrated Core Strategies (Asia) Pte. Ltd."]},{"id":"harvest","name":"嘉实基金","type":"public_fund","label":"内地公募基金集团","description":"嘉实国际资产管理有限公司为嘉实基金在香港设立的全资持牌子公司，逐笔列示签约主体。","source":"https://www.jsfund.cn/main/a/20250911/483972.shtml","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800031.pdf","names":["Harvest Fund Management Co., Ltd.","Harvest Global Investments Limited","嘉實基金管理有限公司","嘉实基金管理有限公司","嘉實國際資產管理有限公司","嘉实国际资产管理有限公司"]},{"id":"china-amc","name":"华夏基金","type":"public_fund","label":"内地公募基金集团","description":"华夏基金管理有限公司是内地公募基金管理人，华夏基金（香港）有限公司为其全资子公司。","source":"https://www.chinaamc.com/guanyu/gailan/index.shtml","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102900011.pdf","names":["China Asset Management Co., Ltd.","China Asset Management (Hong Kong) Limited","華夏基金管理有限公司","华夏基金管理有限公司","華夏基金(香港)有限公司","华夏基金(香港)有限公司"]},{"id":"china-universal","name":"汇添富基金","type":"public_fund","label":"内地公募基金集团","description":"汇添富基金管理股份有限公司旗下的汇添富资产管理（香港）有限公司，为全资持牌资管子公司。","source":"https://www.99fund.com/main/gywm/gsjs/index.shtml","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0617/12205755/2026061700067_c.pdf","names":["China Universal Asset Management Co., Ltd.","China Universal Asset Management (Hong Kong) Company Limited","匯添富基金管理股份有限公司","汇添富基金管理股份有限公司","匯添富資產管理(香港)有限公司","汇添富资产管理(香港)有限公司"]},{"id":"value-partners-hk","name":"惠理基金管理香港","type":"asset_mgmt","label":"香港资产管理","description":"惠理基金管理香港有限公司，属港股上市的惠理集团（00806.HK）。","source":"https://www.valuepartners-group.com/tc/investment-solutions/institutional-funds/value-partners-multi-asset-fund-tc/","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500912.pdf","names":["Value Partners Hong Kong Limited","惠理基金管理香港有限公司"]},{"id":"value-partners-vpl","name":"惠理基金管理","type":"asset_mgmt","label":"香港资产管理","description":"惠理集团（00806.HK）旗下的独立法定管理实体，公开披露为惠理基金管理公司。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2025/0905/2025090500912.pdf","contextSource":"https://www.valuepartners-group.com/sc/about-us-sc/overview-sc/","names":["Value Partners Limited","惠理基金管理公司"]},{"id":"dacheng","name":"大成基金","type":"public_fund","label":"内地公募基金集团","description":"大成国际为大成基金管理有限公司的全资香港持牌资管子公司，可参与公募、私募及全权委托组合；逐笔区分基金或账户。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700016_c.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0108/2026010801352.pdf","names":["Da Cheng International Asset Management Company Limited","Dacheng Fund Management Company Limited","大成基金管理有限公司"]},{"id":"bosera-international","name":"博时国际","type":"public_fund","label":"公募基金系香港资管","description":"博时基金及招商基金分别持股55%及45%的香港持牌管理机构。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0430/2025043003531.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0120/2026012000025.pdf","names":["Bosera Asset Management (International) Co., Limited"]},{"id":"ivyrock-hk","name":"常春藤资产管理（香港）","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌资产管理机构，在基石协议中可作为投资者的酌情资产管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100037.pdf","names":["IvyRock Asset Management (HK) Limited","常春藤資產管理(香港)有限公司","常春藤资产管理(香港)有限公司"]},{"id":"temasek","name":"淡马锡","type":"sovereign","label":"政府全资投资公司","description":"新加坡政府全资持有的商业投资公司，拥有自身投资资产。太白投资为其间接全资子公司。","source":"https://www.temasek.com.sg/zh/about-us/faqs","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=265","names":["Temasek Holdings (Private) Limited","Taibai Investments Pte. Ltd."],"exactAllocations":["offering:09980:2026-01-26:cornerstone:2"],"exactAllocationProofs":{"offering:09980:2026-01-26:cornerstone:2":{"exactLabel":"Taibai Investments Pte. Ltd.","shares":1760600,"amountHkd":"436628800.00","legalNames":["Taibai Investments Pte. Ltd."]}}},{"id":"true-light-i","name":"True Light Fund I","type":"asset_mgmt","label":"私募投资基金","description":"True Light Investments H 为基金投资载体，管理人 True Light Capital 由淡马锡间接全资持有；该基金亦有其他投资者。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=482","names":["True Light Investments H Pte. Ltd."],"exactAllocations":["offering:03308:2026-07-22:cornerstone:2","offering:09980:2026-01-26:cornerstone:3"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:2":{"exactLabel":"True Light","shares":473900,"amountHkd":"464422000.00","legalNames":["True Light Investments H Pte. Ltd."]},"offering:09980:2026-01-26:cornerstone:3":{"exactLabel":"True Light Investments H Pte. Ltd.","shares":440100,"amountHkd":"109144800.00","legalNames":["True Light Investments H Pte. Ltd."]}}},{"id":"psbc-wealth","name":"中邮理财","type":"bank_wm","label":"银行理财","description":"中国邮政储蓄银行全资理财子公司；如通过QDII认购，按发行文件列示对应通道。","source":"https://www.psbc.com/cn/gsfw/tyjr/tylc_801/","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502076.pdf#page=7","names":["PSBC Wealth Management Co., Ltd.","中郵理財有限責任公司","中邮理财有限责任公司"]},{"id":"cloudalpha","name":"CloudAlpha Capital","type":"asset_mgmt","label":"香港对冲基金管理","description":"总部在香港，管理以科技股为重点的股票多空基金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100035.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["CloudAlpha Capital Management Limited","CloudAlpha Capital"]},{"id":"mirae-securities-hk","name":"未来资产证券（香港）","type":"securities","label":"外资券商系资管","description":"韩国上市券商未来资产证券（006800.KS）的全资香港子公司，在所引机构认购中作为酌情管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf","names":["Mirae Asset Securities (HK) Limited","Mirae Asset Securities HK"]},{"id":"mirae-securities-kr","name":"未来资产证券（韩国）","type":"securities","label":"外资证券公司","description":"于韩国交易所上市的证券公司（006800.KS），香港资管子公司与韩国上市法人分别记录。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900025.pdf","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf","names":["Mirae Asset Securities Co., Ltd.","Mirae Asset Securities Co., Ltd"]},{"id":"ninety-one-asia","name":"晋达投资（亚洲）","type":"international","label":"国际资产管理","description":"晋达旗下在新加坡获基金管理牌照的投资管理机构。","source":"https://eservices.mas.gov.sg/fid/institution/detail/415561-NINETY-ONE-ASIA-PTE-LIMITED","contextSource":"https://ninetyone.com/zh/hong-kong/newsroom/ninety-one-appoints-andrea-ng-as-head-of-southeast-asia-advisor-business","names":["Ninety One Asia Pte. Limited"]},{"id":"first-sentier-hk","name":"首源投资（香港）","type":"international","label":"国际资产管理","description":"首源投资的香港机构，最终所属集团为三菱日联金融集团；不据此推断个别投资资金。","source":"https://www.firstsentierinvestors.com/hk/en/retail/footer/important-information.html","contextSource":"https://www.firstsentierinvestors.com/content/dam/cfsgam/uploadedFiles/Content/UploadedLiterature/manual/Asia/PdfForms/fsi-hkut-application-form.pdf","names":["First Sentier Investors (Hong Kong) Limited","首源投資（香港）有限公司","首源投资（香港）有限公司"]},{"id":"rime-capital","name":"RIME Capital","type":"asset_mgmt","label":"香港私募资管","description":"香港持牌管理机构，在招股书披露的认购中管理独立基金组合。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900025.pdf","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092801977.pdf","names":["RIME Capital Limited"]},{"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf","names":[],"exactAllocations":["offering:02475:2026-06-30:cornerstone:4","offering:03661:2026-06-17:cornerstone:13"],"exactAllocationProofs":{"offering:02475:2026-06-30:cornerstone:4":{"code":"02475","allocationId":"offering:02475:2026-06-30:cornerstone:4","exactLabel":"HHLRA (CPP Investments SMA)","shares":1857300,"amountHkd":"117529944.00","legalNames":["HHLR Advisors, Ltd."],"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf#page=266","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf"},"offering:03661:2026-06-17:cornerstone:13":{"code":"03661","allocationId":"offering:03661:2026-06-17:cornerstone:13","exactLabel":"HHLRA (CPP Investments SMA)","shares":919500,"amountHkd":"78341400.00","legalNames":["HHLR Advisors, Ltd."],"id":"cpp-sma-hhlra","name":"加拿大养老基金投资公司（HHLRA 管理专户）","type":"pension","label":"养老金专户","description":"HHLRA作为CPP Investments独立账户的投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502076.pdf#page=6","contextSource":"https://www.cppinvestments.com/wp-content/uploads/2024/12/PVPGs-2024-Nov-2024-FINAL-SIMPLIFIED-CHINESE.pdf"}}},{"id":"cpf","name":"正大食品（Charoen Pokphand Foods）","type":"strategic","label":"产业投资","description":"泰国上市综合农牧食品集团（SET: CPF）。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900023.pdf","names":["Charoen Pokphand Foods Public Company Limited"]},{"id":"jsc-qizhi","name":"环泉启智","type":"asset_mgmt","label":"国资背景私募基金","description":"环泉启智（北京）股权投资基金间接全资持有认购载体；普通合伙人由北京金融控股集团控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=302","names":["JSC International Investment Fund SPC (acting for and on behalf of Qizhi SP)"]},{"id":"aspex-master","name":"Aspex Master Fund","type":"asset_mgmt","label":"香港管理的私募基金","description":"开曼基金，由获香港证监会第9类牌照的 Aspex Management (HK) Limited 全权管理。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0203/12010169/2026020300037_c.pdf","names":["Aspex Master Fund","Aspex Management (HK) Limited"]},{"id":"qia-rayyan","name":"卡塔尔投资局","type":"sovereign","label":"主权投资机构","description":"Al-Rayyan Holding LLC 为卡塔尔投资局间接持有的投资载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0126/2026012600003.pdf#page=329","names":["Al-Rayyan Holding LLC"]},{"id":"blackrock-managed-03308","name":"贝莱德管理体系 · 联合获配","type":"international","label":"国际资产管理","description":"相关基金、机构或账户按该发行轮次合列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=290","names":[],"exactAllocations":["offering:03308:2026-07-22:cornerstone:6"]},{"id":"blackrock-managed-07666","name":"贝莱德管理体系 · 联合获配","type":"international","label":"国际资产管理","description":"相关基金、机构或账户按该发行轮次合列。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0505/2026050500020_c.pdf#page=242","names":[],"exactAllocations":["offering:07666:2026-05-05:cornerstone:1"]},{"id":"tiger-global","name":"老虎环球基金（Tiger Global）","type":"asset_mgmt","label":"私募投资管理","description":"Internet Fund IIIA 的最终控股股东是 Tiger Global Singapore。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=3","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102409.pdf#page=6","exactAllocations":["offering:00625:2026-08-24:cornerstone:2"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:2":{"exactLabel":"Internet Fund IIIA","shares":8564400,"amountHkd":"415887264.00","legalNames":["Internet Fund IIIA Pte. Ltd."]}}},{"id":"general-atlantic","name":"泛大西洋投资集团（General Atlantic）","type":"asset_mgmt","label":"成长型私募投资","description":"General Atlantic 新加坡基金全资持有本轮签约载体。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/12295410/2026082400054.pdf#page=3","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102409.pdf#page=6","exactAllocations":["offering:00625:2026-08-24:cornerstone:3"],"exactAllocationProofs":{"offering:00625:2026-08-24:cornerstone:3":{"exactLabel":"General Atlantic","shares":8079600,"amountHkd":"392345376.00","legalNames":["General Atlantic Singapore EDL Pte. Ltd."]}}},{"id":"jpm-imi-us","name":"摩根资产管理（美国）","type":"international","label":"国际资产管理","description":"J.P. Morgan Investment Management Inc. 为基金及独立委托账户提供投资管理。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/12005367/2026013000021.pdf","names":["J.P. Morgan Investment Management Inc."],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=289","exactAllocations":["offering:03308:2026-07-22:cornerstone:4"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:4":{"exactLabel":"JPMIMI","shares":1212400,"amountHkd":"1188152000.00","legalNames":[]}}},{"id":"fidelity-hk","name":"富达国际（香港）","type":"international","label":"国际资产管理","description":"FIL Investment Management (Hong Kong) Limited 为富达国际的香港主体；资金及账户安排按各轮披露。","source":"https://www.sfc.hk/en/Regulatory-functions/Products/List-of-Eligible-Collective-Investment-Schemes-under-new-CIES","names":["FIL Investment Management (Hong Kong) Limited"],"contextSource":"https://www.fidelityinternational.com/legal/documents/FF2/HK-en/pr.ff2.HK-en.HK.pdf"},{"id":"yonggang-fairshore-swap","name":"江苏永钢集团","type":"strategic","label":"产业资本","description":"钢铁冶炼、加工及销售企业；本笔基石由江苏永钢全额出资并承担全部投资盈亏。Aurora SF 为法律持股载体，由 Fairshore 管理，经华侨银行跨境掉期安排取得敞口。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102000017.pdf#page=290","names":[],"contextSource":"https://di.hkex.com.hk/di/NSForm2.aspx?fn=CS20261104E00396&lang=EN&sa1=cl&sa2=ns&sc=02384","exactAllocations":["offering:02384:2026-10-20:cornerstone:1"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:1":{"exactLabel":"Aurora SF","shares":13562000,"amountHkd":"1177181600.00","legalNames":["Aurora SF (sub-fund of EasternGate Investments VCC)"]}},"displayAliases":["江苏永钢","Jiangsu Yonggang Group Co., Ltd.","Aurora SF","Fairshore"]},{"id":"adia","name":"阿布扎比投资局（ADIA）","type":"sovereign","label":"主权投资机构","description":"由阿布扎比政府设立的独立投资机构。","source":"https://www.adia.ae/en/investments/governance","names":["Abu Dhabi Investment Authority"]},{"id":"schroders","name":"施罗德投资","type":"international","label":"国际资产管理","description":"施罗德旗下香港和新加坡分别持牌的投管主体；联合获配保留两名法律主体及披露总量。","source":"https://api.schroders.com/document-store/SISF-PRS-SGEN-2025-04-08.pdf","contextSource":"https://www.schroders.com/en-hk/hk/institutional/about-us/schroders-in-hong-kong/","names":["Schroder Investment Management (Singapore) Ltd","Schroder Investment Management (Singapore) Limited","Schroder Investment Management (Hong Kong) Limited"]},{"id":"janchor","name":"Janchor Partners","type":"asset_mgmt","label":"私募资产管理","description":"Janchor Partners Limited 管理其泛亚洲基金；获配主体及管理身份逐笔保留。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf#page=188","names":["Janchor Partners Limited","Janchor Partners Pan-Asian Master Fund"]},{"id":"cpe-gof2","name":"CPE Global Opportunities Fund II","type":"asset_mgmt","label":"私募基金","description":"基金旗下认购载体单列；其报价和获配以各轮披露为准。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf#page=188","names":["CPE Rosewood Investment Limited","CPE Global Opportunities Fund II, L.P."]},{"id":"xiamen-advanced","name":"厦门先进制造业基金","type":"asset_mgmt","label":"国资背景产业基金","description":"厦门先进制造业股权投资基金全资持有本轮认购载体；普通合伙人包括厦门海翼投资。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000029.pdf#page=217","names":[],"exactAllocations":["offering:02726:2026-03-20:cornerstone:1"],"exactAllocationProofs":{"offering:02726:2026-03-20:cornerstone:1":{"exactLabel":"Xiamen Advanced Intelligent Manufacturing Industry Investment Limited","shares":10058500,"amountHkd":"767061210.00","legalNames":["Xiamen Advanced Intelligent Manufacturing Industry Investment Limited"]}}},{"id":"victory-giant","name":"胜宏科技","type":"strategic","label":"产业投资","description":"印制电路板企业（300476.SZ／02476.HK）；全资附属公司宏兴国际为本轮认购载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900019.pdf#page=319","contextSource":"https://static.cninfo.com.cn/finalpage/2026-05-18/1225314110.PDF","names":[],"exactAllocations":["offering:03200:2026-01-29:cornerstone:1"],"exactAllocationProofs":{"offering:03200:2026-01-29:cornerstone:1":{"exactLabel":"Hongxing International Technology Limited","shares":4884200,"amountHkd":"467906360.00","legalNames":["Hongxing International Technology Limited"]}}},{"id":"baillie-gifford","name":"柏基投资（Baillie Gifford）","type":"international","label":"国际资产管理","description":"英国持牌酌情管理机构，代表具名基金及投资信托参与；保留不同法律主体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400017.pdf#page=248","names":["Baillie Gifford Overseas Limited","Baillie Gifford & Co"]},{"id":"ngs-super","name":"NGS Super","type":"pension","label":"澳洲养老金基金","description":"服务教育及社区从业者的澳洲退休金基金；NGS Super Pty Limited 为受托人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400017.pdf#page=249","names":["NGS Super Pty Limited"],"exactAllocations":["offering:03308:2026-07-22:cornerstone:14"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:14":{"exactLabel":"NGS Super Fund","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"sinochem","name":"中国中化","type":"strategic","label":"国有产业集团","description":"中化香港是中国中化的全资境外投资控股平台；签约人为中化香港。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900024_c.pdf#page=342","names":[],"exactAllocations":["offering:02714:2026-01-29:cornerstone:4"],"exactAllocationProofs":{"offering:02714:2026-01-29:cornerstone:4":{"exactLabel":"Sinochem Hong Kong (Group) Company Limited","shares":12997400,"amountHkd":"506898600.00","legalNames":["Sinochem Hong Kong (Group) Company Limited"]}}},{"id":"yunfeng-capital","name":"云锋资本","type":"asset_mgmt","label":"私募股权投资","description":"New Alternative Limited 与 New Golden Future Limited 为云锋全资认购载体，逐轮保留获配主体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["New Alternative Limited","New Golden Future Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000007.pdf"},{"id":"yf-joint-03308","name":"云锋相关载体与 Interlux Fund","type":"asset_mgmt","label":"基金联合获配","description":"中际旭创以 YF Capital 同组披露：New Alternative Limited 由云锋全资拥有，Interlux Fund, L.P. 同列，按披露总金额列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=291","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0729/2026072901629.pdf#page=4","exactAllocations":["offering:03308:2026-07-22:cornerstone:7"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:7":{"exactLabel":"YF Capital","shares":1184750,"amountHkd":"1161055000.00","legalNames":[]}}},{"id":"hao-advisors","name":"Hao 资产管理","type":"asset_mgmt","label":"私募资产管理","description":"Hao Capital Management Limited 为 Hao Great China Focus Fund 的投资管理人；香港持牌机构 Hao Advisors 为投资顾问。中际旭创同列 Hao Great China Focus Fund 与 Hao Fund I。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0313/12050446/2026031300060.pdf#page=43","names":["Hao Great China Focus Fund"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=296","exactAllocations":["offering:03308:2026-07-22:cornerstone:23"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:23":{"exactLabel":"Hao Funds","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"indus-capital","name":"Indus Capital Partners","type":"international","label":"国际资产管理","description":"独立亚太股票投资管理机构；Indus Select Master Fund 与 Vitruvius SICAV–Asian Equity 按各轮披露合列。","source":"https://www.induscap.com/","names":["Indus Select Master Fund, Ltd.","Vitruvius SICAV-Asian Equity"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0126/9597262/2021012600191.pdf","exactAllocations":["offering:03308:2026-07-22:cornerstone:12"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:12":{"exactLabel":"Indus Funds","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"alibaba-alisoft","name":"阿里巴巴集团","type":"strategic","label":"产业投资","description":"旗下 Alibaba Investment Limited 为全资战略投资载体，Alisoft China Holding Limited 为间接全资云业务持股载体；逐笔保留签约主体。","source":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0930/2026093002173.pdf","names":["Alisoft China Holding Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1016/11405812/2024101600043.pdf","displayAliases":["Alibaba Group","Alibaba Investment","Alisoft"]},{"id":"deliante-tsai-family","name":"蔡衍明家族信托（Deliante）","type":"hk_family","label":"家族信托投资","description":"旺旺集团董事长蔡衍明设立家族信托，Deliante Holdings Co., Ltd. 为持有金融资产的投资载体。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["Deliante Holdings Co., Ltd."]},{"id":"hans-cnc-mason","name":"大族数控（香港麦瑟）","type":"strategic","label":"产业投资","description":"大族数控（301200.SZ／03200.HK）的全资子公司香港麦瑟，经营印制电路板检测设备及零部件。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":["Hong Kong Mason Electronics Co., Ltd."]},{"id":"barings-hk","name":"霸菱资产管理（亚洲）","type":"international","label":"国际资产管理","description":"霸菱香港持牌投资管理主体，按实际获配逐宗列示。","source":"https://www.barings.com/globalassets/hong-kong-only/barings_firm_overview_en_hk.pdf","names":["Baring Asset Management (Asia) Limited"]},{"id":"aberdeen-asia","name":"安本投资（abrdn Asia）","type":"international","label":"国际资产管理","description":"新加坡注册的 Aberdeen Group 全资资产管理公司。","source":"https://www.aberdeeninvestments.com/docs?editionId=18ba1ac8-fafd-4e11-b285-57e763e8b55a","names":["abrdn Asia Limited"]},{"id":"bain-credit-03308","name":"贝恩资本信贷（BCC Asia Aggregator）","type":"international","label":"另类资产管理","description":"中际旭创披露的认购载体为 BCC Asia Aggregator, L.P.；Bain Capital Credit, LP 为投资顾问。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=293","names":[],"contextSource":"https://www.baincapitalcredit.com/about","exactAllocations":["offering:03308:2026-07-22:cornerstone:15"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:15":{"exactLabel":"Bain Capital","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"foresight-hk","name":"睿远基金（香港）","type":"asset_mgmt","label":"私募及公募基金管理","description":"披露的获配包括受管理的 SPC 独立投资组合和中国股票基金；各发行按公告的获配主体和合计金额列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf","names":[],"contextSource":"https://www.sfc.hk/en/Regulatory-functions/Products/List-of-Eligible-Collective-Investment-Schemes-under-new-CIES","exactAllocations":["offering:02384:2026-10-20:cornerstone:7","offering:02475:2026-06-30:cornerstone:8","offering:06132:2026-06-12:cornerstone:1","offering:02476:2026-04-13:cornerstone:8","offering:01779:2026-05-28:cornerstone:7","offering:01779:2026-05-28:cornerstone:8","offering:01779:2026-05-28:cornerstone:9","offering:01779:2026-05-28:cornerstone:10"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:7":{"exactLabel":"Foresight Funds","shares":2712400,"amountHkd":"235436320.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 3 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP"]},"offering:02475:2026-06-30:cornerstone:8":{"exactLabel":"Foresight Funds","shares":8667800,"amountHkd":"548498384.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP","Foresight China Equity Fund"]},"offering:06132:2026-06-12:cornerstone:1":{"exactLabel":"Foresight Funds","shares":2395400,"amountHkd":"195943720.00","legalNames":["Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","Foresight Global Superior Choice SPC — Vision Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Fund 1 SP","Foresight Global Superior Choice SPC — Horizon Next Fund SP","Foresight International Series — Foresight China Equity Fund"]},"offering:02476:2026-04-13:cornerstone:8":{"exactLabel":"Foresight combined 3 portfolios","shares":1120300,"amountHkd":"235128564.00","legalNames":[]},"offering:01779:2026-05-28:cornerstone:7":{"exactLabel":"Foresight Global Superior Choice SPC — Vision Fund 1 SP","shares":474650,"amountHkd":"45594879.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:8":{"exactLabel":"Foresight Global Superior Choice SPC — Global Superior Choice Fund 1 SP","shares":258900,"amountHkd":"24869934.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:9":{"exactLabel":"Foresight Global Superior Choice SPC — Horizon Fund 1 SP","shares":40750,"amountHkd":"3914445.00","legalNames":["Foresight Global Superior Choice SPC"]},"offering:01779:2026-05-28:cornerstone:10":{"exactLabel":"Foresight Global Superior Choice SPC — Horizon Next Fund SP","shares":40750,"amountHkd":"3914445.00","legalNames":["Foresight Global Superior Choice SPC"]}}},{"id":"tairen-alpha","name":"Tairen Alpha Fund","type":"asset_mgmt","label":"私募投资基金","description":"开曼基金 Tairen Alpha Fund Limited，Tairen Capital Limited 担任管理人。","source":"https://reports.adviserinfo.sec.gov/reports/ADV/300911/PDF/300911.pdf","names":["Tairen Alpha Fund Limited"],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=296","exactAllocations":["offering:03308:2026-07-22:cornerstone:22"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:22":{"exactLabel":"Tairen","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"wellington-03308","name":"惠灵顿管理（Wellington）","type":"international","label":"国际资产管理","description":"美国注册投资顾问 Wellington Management Company LLP 在中际旭创一轮担任酌情投资顾问。","source":"https://www.wellington.com/en/legal/important-disclosure","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0722/2026072200013.pdf#page=292","exactAllocations":["offering:03308:2026-07-22:cornerstone:10"],"exactAllocationProofs":{"offering:03308:2026-07-22:cornerstone:10":{"exactLabel":"Wellington","shares":789850,"amountHkd":"774053000.00","legalNames":[]}}},{"id":"emerald-chuangke","name":"上海创客天地（Emerald Prime）","type":"asset_mgmt","label":"股权投资","description":"上海创客天地伊号企业发展中心（有限合伙）全资持有北京君正本轮认购载体 Emerald Prime Group Limited。","source":"https://di.hkex.com.hk/di/NSForm2.aspx?fn=CS20260903E00175","names":["Emerald Prime Group Limited"],"contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401907.pdf#page=6"},{"id":"blackrock-managed-09980","name":"贝莱德管理体系 · 东鹏饮料","type":"international","label":"国际资产管理","description":"东鹏饮料合计披露由贝莱德旗下机构酌情管理的基金和专户获配，各具名账户保留。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0126/2026012600003.pdf","names":[],"contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0202/2026020203212.pdf#page=5","exactAllocations":["offering:09980:2026-01-26:cornerstone:4"],"exactAllocationProofs":{"offering:09980:2026-01-26:cornerstone:4":{"exactLabel":"BlackRock Funds","shares":1886300,"amountHkd":"467802400.00","legalNames":["Government Employees Pension Fund","National Pension Service, Republic of Korea","The 32 Capital Master Fund SPC Ltd.","Pan Asia Opportunities Master Fund Ltd.","BLACKROCK STRATEGIC FUNDS — BlackRock Systematic Asia Pacific Equity Absolute Return Fund","BlackRock Global Equity Market Neutral Fund of BlackRock Funds","Baldr Bayes Fund Inc.","BlackRock Systematic Total Alpha Master Fund Ltd.","EMN BNH Fund, LP","Global Alpha Opportunities Master Fund Ltd.","SAE Liquidity Fund LP","Emerging Markets Alpha Master Fund Ltd.","BlackRock Global Funds — Emerging Markets Equity Income Fund","BlackRock Global Funds — Emerging Markets Sustainable Equity Fund","BlackRock Global Funds — Emerging Markets Fund","BlackRock Emerging Markets Fund, Inc.","BlackRock Emerging Markets Collective Fund","BlackRock Emerging Markets Fund","BLACKROCK STRATEGIC FUNDS — BlackRock Systematic Global Equity Absolute Return Fund","Public Sector Pension Investment Board","BlackRock Systematic China Absolute Return Master Fund Ltd.","All China Opportunities Fund"]}}},{"id":"shanghai-jingshi-xcmg","name":"上海经石（徐工产业资本）","type":"strategic","label":"产业资本","description":"上海经石为出资及承担盈亏的最终客户。徐工机械通过徐州徐工产业投资合伙企业间接持有绝大部分有限合伙权益。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062900135.pdf#page=260","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0707/2026070702043.pdf#page=5","names":[],"displayAliases":["上海经石","XCMG","徐工机械","Aurora SF","Fairshore"],"exactAllocations":["offering:07687:2026-06-29:cornerstone:2"],"exactAllocationProofs":{"offering:07687:2026-06-29:cornerstone:2":{"exactLabel":"Aurora SF (Arrangement)","shares":1336800,"amountHkd":"117531456.00","legalNames":["EasternGate Investments VCC — Aurora SF"]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"haikou-lanxin-zhitong","name":"海口澜鑫志同","type":"asset_mgmt","label":"投资合伙企业","description":"海口澜鑫志同投资中心合伙企业（有限合伙）全额出资并承担盈亏，主要关注医疗健康与消费领域。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0706/2026070602117.pdf#page=10","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0706/2026070602117.pdf#page=7","names":[],"displayAliases":["海口澜鑫","Haikou Lanxin Zhitong","Aurora SF","Fairshore"],"exactAllocations":["offering:02667:2026-06-26:cornerstone:2"],"exactAllocationProofs":{"offering:02667:2026-06-26:cornerstone:2":{"exactLabel":"Aurora SF","shares":9010500,"amountHkd":"49557750.00","legalNames":["EasternGate Investments VCC — Aurora SF"]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"binzhou-guotou-investment","name":"滨州国投","type":"strategic","label":"地方国资","description":"滨州国投投资管理集团有限公司全额出资并承担盈亏；滨州国有资本投资运营集团全资持有，由滨州市国资委最终控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=221","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["滨州国投投资管理集团有限公司","Binzhou Guotou","Aurora SF","Fairshore"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:3"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:3":{"exactLabel":"Aurora SF","shares":13219000,"amountHkd":"46002120.00","legalNames":[]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"nexchip-industrial","name":"晶合集成","type":"strategic","label":"产业资本","description":"合肥晶合集成电路股份有限公司（688249.SH）是全额出资并承担盈亏的最终客户，招股书披露由合肥市国资委实际控制。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500011.pdf#page=275","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042202072.pdf#page=6","names":[],"displayAliases":["Nexchip Semiconductor Corporation","合肥晶合集成","Aurora SF","Fairshore"],"exactAllocations":["offering:03296:2026-04-15:cornerstone:11"],"exactAllocationProofs":{"offering:03296:2026-04-15:cornerstone:11":{"exactLabel":"Aurora SF (Arrangement)","shares":2521600,"amountHkd":"195928320.00","legalNames":[]}},"verifiedVehicle":"EasternGate Investments VCC — Aurora SF"},{"id":"beijing-yian-befar-scheme","name":"北京益安管理的投资计划","type":"asset_mgmt","label":"私募投资计划","description":"本笔由北京益安管理的投资计划全额出资并承担投资盈亏；华泰资本投资以非酌情方式持有股份。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=219","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["北京益安","Beijing Yian"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:1"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:1":{"exactLabel":"Beijing Yian and HTCI (Beijing Yian OTC swaps)","shares":33774000,"amountHkd":"117533520.00","legalNames":["Huatai Capital Investment Limited"]}}},{"id":"luhua-daosheng","name":"鲁花道生集团","type":"strategic","label":"产业资本","description":"鲁花控股全资投资平台，本笔由鲁花道生全额出资并承担投资盈亏；华泰资本投资以非酌情方式持有股份。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000101.pdf#page=220","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070901273.pdf#page=5","names":[],"displayAliases":["鲁花控股","Luhua Daosheng"],"exactAllocations":["offering:06745:2026-06-30:cornerstone:2"],"exactAllocationProofs":{"offering:06745:2026-06-30:cornerstone:2":{"exactLabel":"Luhua Daosheng and HTCI (Luhua Daosheng OTC swaps)","shares":13509000,"amountHkd":"47011320.00","legalNames":["Huatai Capital Investment Limited"]}}},{"id":"qube-master-fund","name":"Qube Master Fund","type":"hedge_multi","label":"多策略投资基金","names":[],"description":"基石签约主体为 Qube Master Fund Ltd。领益智造另披露 Qube Research & Technologies Hong Kong Limited 为该基金次级投资管理人。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502292.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0203/2026020300009.pdf#page=356","exactAllocations":["offering:01688:2026-06-17:cornerstone:4","offering:00470:2026-02-03:cornerstone:7","offering:06809:2026-01-30:cornerstone:18"],"exactAllocationProofs":{"offering:01688:2026-06-17:cornerstone:4":{"exactLabel":"Qube Master Fund Ltd","shares":23094720,"amountHkd":"235104249.60","legalNames":["Qube Master Fund Ltd"]},"offering:00470:2026-02-03:cornerstone:7":{"exactLabel":"Qube Master Fund Ltd","shares":3404100,"amountHkd":"155907780.00","legalNames":["Qube Master Fund Ltd"]},"offering:06809:2026-01-30:cornerstone:18":{"exactLabel":"Qube Master Fund Ltd","shares":364700,"amountHkd":"38982783.00","legalNames":["Qube Master Fund Ltd"]}}},{"id":"jump-trading-pacific","name":"Jump Trading Pacific","type":"hedge_multi","label":"金融交易机构","names":[],"description":"Jump Trading Pacific Pte. Ltd. 为这五宗新股的基石签约认购主体，属 Jump Trading Group。创想三维及兆威机电的招股书明确披露该笔以自营方式认购。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102701391.pdf#page=8","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf#page=280","exactAllocations":["offering:02384:2026-10-20:cornerstone:18","offering:03388:2026-05-20:cornerstone:9","offering:02476:2026-04-13:cornerstone:33","offering:02692:2026-02-27:cornerstone:7","offering:09981:2026-02-05:cornerstone:3"],"exactAllocationProofs":{"offering:02384:2026-10-20:cornerstone:18":{"exactLabel":"Jump Trading","shares":1356200,"amountHkd":"117718160.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:03388:2026-05-20:cornerstone:9":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":1665450,"amountHkd":"31310460.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:02476:2026-04-13:cornerstone:33":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":560100,"amountHkd":"117553788.00","legalNames":["Jump Trading Pacific Pte. Ltd."]},"offering:02692:2026-02-27:cornerstone:7":{"exactLabel":"Jump Trading","shares":328900,"amountHkd":"23443992.00","legalNames":["JUMP TRADING PACIFIC PTE. LTD."]},"offering:09981:2026-02-05:cornerstone:3":{"exactLabel":"Jump Trading Pacific Pte. Ltd.","shares":1164200,"amountHkd":"23388778.00","legalNames":["Jump Trading Pacific Pte. Ltd."]}}},{"id":"rbc-global-asia","name":"加拿大皇家银行环球资产管理（RBC GAM）","type":"international","label":"国际资产管理","names":[],"description":"加皇环球资产管理（亚洲）有限公司为加拿大皇家银行资管业务成员，担任这两宗发行披露基金的酌情分顾问。每宗分别列示基金及获配，国际另配与基石分开。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0519/2026051901261.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051200017.pdf#page=225","exactAllocations":["offering:07688:2026-05-12:cornerstone:1","offering:02714:2026-01-29:cornerstone:7"],"exactAllocationProofs":{"offering:07688:2026-05-12:cornerstone:1":{"exactLabel":"RBC Global Asset Management (Asia) Limited","shares":6536200,"amountHkd":"172490318.00","legalNames":[]},"offering:02714:2026-01-29:cornerstone:7":{"exactLabel":"RBC Global Asset Management (Asia) Limited","shares":5998800,"amountHkd":"233953200.00","legalNames":["RBC Global Asset Management (Asia) Limited"]}}},{"id":"glencore-group","name":"嘉能可（Glencore）","type":"strategic","label":"产业战投 / 商业集团","names":[],"description":"嘉能可旗下全资商品贸易公司 Glencore International AG 为两宗发行的基石获配主体。Merdeka Gold Resources 获配的是香港预托证券，金浔资源获配的是 H 股，后者分两档禁售。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0625/2026062502338.pdf#page=5","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100041.pdf#page=364","exactAllocations":["offering:06228:2026-06-17:cornerstone:3","offering:03636:2025-12-31:cornerstone:1"],"exactAllocationProofs":{"offering:06228:2026-06-17:cornerstone:3":{"exactLabel":"Glencore International AG","shares":5892100,"amountHkd":"156729860.00","legalNames":["Glencore International AG"]},"offering:03636:2025-12-31:cornerstone:1":{"exactLabel":"Glencore International AG","shares":7780800,"amountHkd":"233424000.00","legalNames":["Glencore International AG"]}}},{"id":"zhipu","name":"智谱（02513）","type":"strategic","label":"产业战投 / 商业集团","description":"智谱为港股上市的通用大模型公司。海致科技本次基石由智谱间接全资持有的新加坡实体签约。海致科技随后公告与智谱签订战略合作框架，覆盖模型训练及应用落地。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf#page=423","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0224/2026022400401_c.pdf#page=1","exactAllocations":["offering:02706:2026-02-05:cornerstone:2"],"exactAllocationProofs":{"offering:02706:2026-02-05:cornerstone:2":{"exactLabel":"JINGSHENG HENGXING TECHNOLOGY PTE. LTD.","shares":1152400,"amountHkd":"31183944.00","legalNames":["JINGSHENG HENGXING TECHNOLOGY PTE. LTD."]}}},{"id":"zhejiang-jinshuo","name":"浙江锦铄贸易（Kamshin）","type":"strategic","label":"产业战投 / 商业集团","description":"招股书披露，获配主体 Kamshin Oriental (HK) Limited 主营电子元器件批发及大宗化工品贸易，由浙江锦铄贸易有限公司全资持有。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500055.pdf#page=276","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201542.pdf#page=6","exactAllocations":["offering:06935:2026-11-05:cornerstone:2"],"exactAllocationProofs":{"offering:06935:2026-11-05:cornerstone:2":{"exactLabel":"Kamshin","shares":2208800,"amountHkd":"54999120.00","legalNames":["Kamshin Oriental (HK) Limited"]}}},{"id":"net-a-go-tech","name":"网誉科技（01483）","type":"strategic","label":"产业战投 / 商业集团","description":"香港上市商业集团，持续经营环保维护、媒体广告及营销与贸易业务。裕祥控股集团为其全资持有的基石认购载体。","names":[],"source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700017.pdf#page=397","contextSource":"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400435_c.pdf#page=34","exactAllocations":["offering:02715:2026-02-27:cornerstone:6"],"exactAllocationProofs":{"offering:02715:2026-02-27:cornerstone:6":{"exactLabel":"New Fortune Holdings Group Limited","shares":1933600,"amountHkd":"29700096.00","legalNames":["New Fortune Holdings Group Limited"]}}},{"id":"yield-royal","name":"Yield Royal（Gallantlion Resources）","type":"strategic","label":"产业战投 / 商业集团","description":"Yield Royal 为新加坡国际大宗商品贸易及投资公司，由 Gallantlion Resources 全资持有。基石获配与另一同控制人载体 Richapple 的普通国配分别列示。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900047.pdf#page=229","contextSource":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041602158.pdf#page=16","names":[],"exactAllocations":["offering:03277:2026-04-09:cornerstone:14"],"exactAllocationProofs":{"offering:03277:2026-04-09:cornerstone:14":{"exactLabel":"Yield Royal Investment Holding (Singapore) PTE. LTD.","shares":1472900,"amountHkd":"58739252.00","legalNames":["Yield Royal Investment Holding (Singapore) PTE. LTD."]}}},{"id":"sinsanwa","name":"深三和集团（香港）","type":"strategic","label":"产业战投 / 商业集团","description":"深三和集团（香港）有限公司主要经营食品贸易，营运据点在深圳和香港。本笔由该公司认购。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0612/2026061200032_c.pdf#page=228","names":[],"exactAllocations":["offering:06067:2026-06-12:cornerstone:11"],"exactAllocationProofs":{"offering:06067:2026-06-12:cornerstone:11":{"exactLabel":"Sinsanwa Holdings (H.K.) Co., Limited","shares":5567500,"amountHkd":"49996150.00","legalNames":["Sinsanwa Holdings (H.K.) Co., Limited"]}}},{"id":"dt-capital","name":"德同资本（DT Capital）","type":"fundamental_pe","label":"PE/VC 与旗舰私募","description":"Atlas Venture 是 DT Ligent 合伙基金全资持有的认购载体，由普通合伙人德同资本管理；不计作管理人自有资金。","source":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400007.pdf#page=292","names":[],"exactAllocations":["offering:09856:2026-09-14:cornerstone:24"],"exactAllocationProofs":{"offering:09856:2026-09-14:cornerstone:24":{"exactLabel":"Atlas Venture Limited","shares":2378700,"amountHkd":"78401952.00","legalNames":["Atlas Venture Limited"]}}}];
 /* === END PUBLIC_CORNERSTONE_REGISTRY === */
 const publicCornerstoneKey=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[.,，。]/g,"").replace(/\s+/g," ").trim();
 const publicCornerstoneRegistryByName=new Map(publicCornerstoneRegistry.flatMap(e=>e.names.map(n=>[publicCornerstoneKey(n),e])));
@@ -12188,7 +12894,7 @@ function recordMatchesTrackerExclusion(record, exKey) {
   return recordMatchesRegimeFilter(record, exKey);
 }
 
-function getBaseFilteredRecords(options = {}) {
+function getBaseFilteredRecords(options) {
   const rawQuery = state.query;
   const hasQuery = Boolean(String(rawQuery || "").trim());
   const ignoreDates = Boolean(options && options.ignoreDates);
@@ -13973,6 +14679,7 @@ function renderDetail(record) {
         <div class="muted">${escapeHtml(names.secondary)}</div>
       </div>
       <div class="detail-header-actions">
+        <button type="button" class="dossier-jump-btn" data-open-issuer="${escapeHtml(record.id)}">完整发行人档案 →</button>
         ${matchedRound ? `<a class="dossier-jump-btn" href="${escapeHtml(p0DossierUrl(matchedRound.id))}" data-global-round="${escapeHtml(matchedRound.id)}">${matchedRound.route === "paused_offer" ? "搁置发售档案" : "发行与费用档案"} (${escapeHtml(matchedRound.code)}) →</a>` : ""}
         ${matchedTx ? `<a class="dossier-jump-btn is-tx" href="${escapeHtml(transactionUrl(matchedTx.id))}" data-global-tx="${escapeHtml(matchedTx.id)}">交易先例 →</a>` : ""}
       </div>
@@ -14153,21 +14860,47 @@ function directoryActivityDate(record) {
   return maxDate;
 }
 
-function directoryRecent30Cutoff() {
+let dirCutoffMemo = { asOf: "", d7: "", d30: "" };
+function directoryRecentCutoff(days = 30) {
   const asOf = state.data?.meta?.generatedAt?.slice(0, 10) || P0_WAITING.asOf;
-  const ts = Date.parse(`${asOf}T00:00:00Z`);
-  if (!Number.isFinite(ts)) return "";
-  return new Date(ts - 30 * 864e5).toISOString().slice(0, 10);
+  if (dirCutoffMemo.asOf !== asOf) {
+    const ts = Date.parse(`${asOf}T00:00:00Z`);
+    dirCutoffMemo = Number.isFinite(ts)
+      ? {
+          asOf,
+          d7: new Date(ts - 7 * 864e5).toISOString().slice(0, 10),
+          d30: new Date(ts - 30 * 864e5).toISOString().slice(0, 10),
+        }
+      : { asOf, d7: "", d30: "" };
+  }
+  return days <= 7 ? dirCutoffMemo.d7 : dirCutoffMemo.d30;
+}
+
+function directoryRecent30Cutoff() {
+  return directoryRecentCutoff(30);
+}
+
+function isDirectoryRecent7(record) {
+  const cutoff = directoryRecentCutoff(7);
+  return Boolean(cutoff) && directoryActivityDate(record) >= cutoff;
 }
 
 function isDirectoryRecent30(record) {
-  const cutoff = directoryRecent30Cutoff();
+  const cutoff = directoryRecentCutoff(30);
   return Boolean(cutoff) && directoryActivityDate(record) >= cutoff;
+}
+
+function isDirectoryImminent(record) {
+  const doc = latestHkexDoc(record);
+  if (doc.kind === "bookbuilding") return true;
+  return hkexListingStage(record) === "applying" && doc.kind === "phip";
 }
 
 function directoryRecordMatchesDocStatus(record, docFilter) {
   if (!docFilter || docFilter === "all") return true;
+  if (docFilter === "recent7") return isDirectoryRecent7(record);
   if (docFilter === "recent30") return isDirectoryRecent30(record);
+  if (docFilter === "imminent") return isDirectoryImminent(record);
   if (docFilter === "listed") return hkexListingStage(record) === "listed";
   if (docFilter === "paused_offer") return Boolean(currentOfferingNotice(record));
   const docs = (record.hkexPublishedApplications || []).flatMap(a => a.documents || []);
@@ -14178,7 +14911,15 @@ function directoryRecordMatchesDocStatus(record, docFilter) {
   return true;
 }
 
+let dirFilteredMemo = { key: "", data: null, roster: null, rows: [] };
 function getDirectoryFilteredRecords() {
+  const cacheKey = [
+    state.dirStage, state.dirType, state.dirDocStatus, state.dirIndustry,
+    state.dirSponsor, String(state.dirQuery || "").trim(), state.dirSort, state.dirSortDir,
+  ].join("|");
+  if (dirFilteredMemo.data === state.data && dirFilteredMemo.roster === state.feeRosterData && dirFilteredMemo.key === cacheKey) {
+    return dirFilteredMemo.rows;
+  }
   const all = state.data?.records || [];
   const rawQ = String(state.dirQuery || "").trim();
   const rows = all.filter(r => {
@@ -14224,7 +14965,9 @@ function getDirectoryFilteredRecords() {
       : zhNumCollator.compare(String(ka), String(kb));
     return cmp !== 0 ? cmp * dir : enBaseCollator.compare(a.nm, b.nm);
   });
-  return keyed.map(x => x.r);
+  const sorted = keyed.map(x => x.r);
+  dirFilteredMemo = { key: cacheKey, data: state.data, roster: state.feeRosterData, rows: sorted };
+  return sorted;
 }
 
 function populateDirectoryFilters() {
@@ -14235,28 +14978,57 @@ function populateDirectoryFilters() {
   if (spEl) populateSelect("dirSponsorFilter", getUniqueOptions(r => sponsorLabels(r)), state.dirSponsor, "全部保荐人", "dirSponsor");
 }
 
+let dirPulseStatsMemo = { data: null, roster: null, stats: null };
+let dirPulseRenderKey = "";
+function getDirectoryPulseStats() {
+  if (dirPulseStatsMemo.data === state.data && dirPulseStatsMemo.roster === state.feeRosterData && dirPulseStatsMemo.stats) {
+    return dirPulseStatsMemo.stats;
+  }
+  const all = state.data?.records || [];
+  const counts = hkexListingStageCounts(all);
+  let recent7 = 0, recent30 = 0, imminent = 0, bookCount = 0, phipCount = 0;
+  let ahAll = 0, ahApplying = 0, ahListed = 0;
+  let c18a = 0, c18c = 0, pausedCount = 0;
+  for (const r of all) {
+    if (isDirectoryRecent7(r)) recent7++;
+    if (isDirectoryRecent30(r)) recent30++;
+    const doc = latestHkexDoc(r);
+    const st = hkexListingStage(r);
+    if (doc.kind === "bookbuilding") { imminent++; bookCount++; }
+    else if (st === "applying" && doc.kind === "phip") { imminent++; phipCount++; }
+    if (issuerTypeKey(r) === "a_h") {
+      ahAll++;
+      if (st === "applying") ahApplying++;
+      else if (st === "listed") ahListed++;
+    }
+    const reg = recordRegimeMeta(r);
+    if (reg.is18A) c18a++;
+    if (reg.is18C) c18c++;
+    if (currentOfferingNotice(r)) pausedCount++;
+  }
+  const stats = { counts, recent7, recent30, imminent, bookCount, phipCount, ahAll, ahApplying, ahListed, c18a, c18c, pausedCount };
+  dirPulseStatsMemo = { data: state.data, roster: state.feeRosterData, stats };
+  return stats;
+}
+
 function renderDirectoryPulse() {
   const root = document.getElementById("directoryPulseStrip");
   if (!root || !state.data?.records) return;
-  const all = state.data.records;
-  const counts = hkexListingStageCounts(all);
-  const recent30 = all.filter(isDirectoryRecent30).length;
-  const ahAll = all.filter(r => issuerTypeKey(r) === "a_h");
-  const ahApplying = ahAll.filter(r => hkexListingStage(r) === "applying").length;
-  const ahListed = ahAll.filter(r => hkexListingStage(r) === "listed").length;
-  const pausedCount = all.filter(r => currentOfferingNotice(r)).length;
-  const isAllClean = state.dirType === "all" && state.dirDocStatus === "all";
-
-  const cards = [
-    { key: "applying", label: "在审申请 (AP)", val: counts.applying, sub: "港交所活跃申报 / 审核中", active: state.dirStage === "applying" && isAllClean },
-    { key: "recent30", label: "近30日递表 / 更新", val: recent30, sub: "新交表、PHIP 聆讯与挂牌", active: state.dirDocStatus === "recent30" },
-    { key: "ah", label: "A+H 申报与上市", val: ahAll.length, sub: `在审 ${ahApplying} · 已上市 ${ahListed}`, active: state.dirType === "a_h" && state.dirStage === "all" && state.dirDocStatus === "all" },
-    { key: "listed", label: "已挂牌上市", val: counts.listed, sub: "2023-03 以来港股主板新股", active: state.dirStage === "listed" && isAllClean },
-    { key: "paused", label: "发售搁置 ↗", val: pausedCount, sub: "跳转发售搁置专题工作台", active: false },
-    { key: "other", label: "搁置 / 撤回", val: counts.other, sub: "申请失效、撤回或发回", active: state.dirStage === "other" && isAllClean }
-  ];
-
-  root.innerHTML = cards.map(c => `<button type="button" class="stat-cell is-clickable dir-pulse-card${c.active ? " is-active" : ""}" data-dir-pulse="${c.key}" aria-pressed="${c.active}"><span class="stat-label">${c.label}</span><strong class="stat-val col-num">${formatNumber(c.val, "integer")}</strong><small class="stat-sub">${c.sub}</small></button>`).join("");
+  const st = getDirectoryPulseStats();
+  const nextKey = `${state.data?.meta?.generatedAt || ""}|${state.feeRosterData ? 1 : 0}|${state.dirStage}|${state.dirType}|${state.dirDocStatus}`;
+  if (dirPulseRenderKey !== nextKey) {
+    dirPulseRenderKey = nextKey;
+    const isCleanStage = state.dirStage === "all" && state.dirType === "all";
+    const cards = [
+      { key: "recent7", label: "近7日最新动态", val: st.recent7, sub: "新递表、PHIP、备案与挂牌", active: state.dirDocStatus === "recent7" && isCleanStage },
+      { key: "recent30", label: "近30日活跃更新", val: st.recent30, sub: "月内新交表与新挂牌项目", active: state.dirDocStatus === "recent30" && isCleanStage },
+      { key: "imminent", label: "招股中 / PHIP 聆讯后", val: st.imminent, sub: `招股 ${st.bookCount} · PHIP 待发 ${st.phipCount}`, active: state.dirDocStatus === "imminent" && isCleanStage },
+      { key: "ah", label: "A+H 申报与上市", val: st.ahAll, sub: `在审 ${st.ahApplying} · 已上市 ${st.ahListed}`, active: state.dirType === "a_h" && state.dirStage === "all" && state.dirDocStatus === "all" },
+      { key: "chapter18", label: "18A 生科 & 18C 特专", val: st.c18a + st.c18c, sub: `18A ${st.c18a} · 18C ${st.c18c}`, active: state.dirType === "chapter18" && state.dirStage === "all" && state.dirDocStatus === "all" },
+      { key: "paused", label: "发售搁置观察 ↗", val: st.pausedCount, sub: "跳转发售搁置与重启对比", active: false }
+    ];
+    root.innerHTML = cards.map(c => `<button type="button" class="stat-cell is-clickable dir-pulse-card${c.active ? " is-active" : ""}" data-dir-pulse="${c.key}" aria-pressed="${c.active}"><span class="stat-label">${c.label}</span><strong class="stat-val col-num">${formatNumber(c.val, "integer")}</strong><small class="stat-sub">${c.sub}</small></button>`).join("");
+  }
 
   document.querySelectorAll("[data-dir-stage]").forEach(btn => {
     const active = btn.dataset.dirStage === state.dirStage;
@@ -14264,7 +15036,7 @@ function renderDirectoryPulse() {
     btn.setAttribute("aria-pressed", String(active));
   });
   document.querySelectorAll("[data-dir-stage-count]").forEach(el => {
-    el.textContent = formatNumber(counts[el.dataset.dirStageCount] || 0, "integer");
+    el.textContent = formatNumber(st.counts[el.dataset.dirStageCount] || 0, "integer");
   });
 }
 
@@ -14324,10 +15096,7 @@ function renderDirectory() {
   const startIndex = (state.dirPage - 1) * PAGE_SIZE;
   const pageRows = rows.slice(startIndex, startIndex + PAGE_SIZE);
   const endIndex = startIndex + pageRows.length;
-  const roundByIssuer = new Map([
-    ...eligibleFeeRoster().map(r => [r.issuerId, r]),
-    ...liveBookbuildingOffers().map(r => [r.issuerId, r])
-  ]);
+  const idx = getUnifiedGraphIndex();
   const specialRouteBadgeLabels = {
     rto: "RTO 反向收购",
     de_spac: "De-SPAC",
@@ -14340,7 +15109,7 @@ function renderDirectory() {
     const names = nameParts(record);
     const stage = hkexListingStage(record);
     const doc = latestHkexDoc(record);
-    const matchedRound = roundByIssuer.get(record.id);
+    const matchedRound = idx.roundsByIssuerId.get(record.id)?.[0] || null;
     const matchedTx = txForRecord(record);
     const regimeMeta = recordRegimeMeta(record);
     const spRoute = record.specialListingRoute || "";
@@ -14497,7 +15266,7 @@ function bindDirectoryControls() {
       return;
     }
     const roundBtn = e.target.closest("[data-dir-round]");
-    if (roundBtn) { e.stopPropagation(); openOfferingDossier(roundBtn.dataset.dirRound); return; }
+    if (roundBtn) { e.stopPropagation(); openIssuerHub(roundBtn.dataset.dirRound, { section: "fees", trigger: roundBtn }); return; }
     const txBtn = e.target.closest("[data-dir-tx]");
     if (txBtn) { e.stopPropagation(); openTransaction(txBtn.dataset.dirTx, txBtn); return; }
     const pulse = e.target.closest("[data-dir-pulse]");
@@ -14508,17 +15277,18 @@ function bindDirectoryControls() {
       state.dirStage = "all"; state.dirType = "all"; state.dirDocStatus = "all"; state.dirPage = 1;
       if (!wasActive) {
         if (k === "applying" || k === "listed" || k === "other") state.dirStage = k;
-        else if (k === "recent30") state.dirDocStatus = "recent30";
+        else if (k === "recent7" || k === "recent30" || k === "imminent") state.dirDocStatus = k;
         else if (k === "ah") state.dirType = "a_h";
+        else if (k === "chapter18") state.dirType = "chapter18";
       }
       renderDirectory(); syncUrl(); return;
     }
     const stageBtn = e.target.closest("[data-dir-stage]");
     if (stageBtn) { state.dirStage = stageBtn.dataset.dirStage; state.dirPage = 1; renderDirectory(); syncUrl(); return; }
     const pageBtn = e.target.closest("[data-dir-page]");
-    if (pageBtn && !pageBtn.disabled) { state.dirPage = Number(pageBtn.dataset.dirPage); renderDirectory(); syncUrl(); window.scrollTo(0, 0); return; }
+    if (pageBtn && !pageBtn.disabled) { state.dirPage = Number(pageBtn.dataset.dirPage); renderDirectory(); syncUrl(); try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch { window.scrollTo(0, 0); } return; }
     const row = e.target.closest("tr[data-dir-record-id]");
-    if (row) openDetail(row.dataset.dirRecordId, true, row);
+    if (row) openIssuerHub(row.dataset.dirRecordId, { trigger: row });
   });
 
   root.addEventListener("keydown", e => {
@@ -14527,7 +15297,7 @@ function bindDirectoryControls() {
     const row = e.target.closest("tr[data-dir-record-id]");
     if (!row) return;
     e.preventDefault();
-    openDetail(row.dataset.dirRecordId, true, row);
+    openIssuerHub(row.dataset.dirRecordId, { trigger: row });
   });
 }
 
@@ -16235,8 +17005,8 @@ function bindTransactionControls(){
     if(atlas)atlas.open=true;
     return;
    }
-   if(b.dataset.txJumpRound){openOfferingDossier(b.dataset.txJumpRound);return;}
-   if(b.dataset.txJumpIssuer){openDetail(b.dataset.txJumpIssuer);return;}
+   if(b.dataset.txJumpRound){openIssuerHub(b.dataset.txJumpRound,{trigger:b});return;}
+   if(b.dataset.txJumpIssuer){openIssuerHub(b.dataset.txJumpIssuer,{trigger:b});return;}
    if(b.dataset.txAtlasCase){openTransaction(b.dataset.txAtlasCase,b);return;}
    if(b.dataset.txCat){
     const targetCat=b.dataset.txCat;
@@ -16456,6 +17226,8 @@ function computeViewSig(view) {
         state.feeRosterData ? 1 : 0,
         state.dossierData ? 1 : 0,
         state.microstructureData ? 1 : 0,
+        state.transactionData?.cases?.length || 0,
+        state.issuerId || "",
         state.roundId || state.dossierId,
         history.state?.fromUrl || "",
       ].join("|");
@@ -16507,8 +17279,16 @@ function isDataReadyForView(view) {
     return Boolean(state.data && !state.dataIsFallback && state.feeData && state.feeRosterData);
   }
   if (view === "pausedOfferings") return Boolean(state.data && !state.dataIsFallback && state.feeData);
-  if (view === "cornerstones" || view === "dossiers") {
+  if (view === "cornerstones") {
     return Boolean(state.data && !state.dataIsFallback && state.feeData && state.feeRosterData && state.dossierData);
+  }
+  if (view === "dossiers") {
+    const hasCore = Boolean(state.data && !state.dataIsFallback && state.feeData && state.feeRosterData);
+    if (!hasCore) return false;
+    const rid = state.roundId || state.dossierId;
+    if (state.issuerId) return true;
+    if (rid && findAnyOfferingRound(rid)) return true;
+    return Boolean(state.dossierData);
   }
   return Boolean(state.data && !state.dataIsFallback);
 }
@@ -16632,10 +17412,12 @@ function renderSingleView(view, force = false) {
 let activeViewNavToken = 0;
 
 function switchView(view, updateLocation=true, options={}) {
-  const aliases={ap:"directory",pace:"tracker",sectors:"sectors",atlas:"sectors",paused:"pausedOfferings",offerings:"pausedOfferings",investors:"cornerstones",sponsors:"sponsorLeaderboard",dossier:"dossiers",transactions:"precedents"};view=aliases[view]||view;
+  const aliases={ap:"directory",pace:"tracker",sectors:"sectors",atlas:"sectors",paused:"pausedOfferings",offerings:"pausedOfferings",investors:"cornerstones",sponsors:"sponsorLeaderboard",dossier:"dossiers",issuer:"dossiers",transactions:"precedents"};view=aliases[view]||view;
   if(["signals","research"].includes(view))view="tracker";
   const previous=window.location.pathname+window.location.search;
-  const moved=p0CanonicalLocationView()!==view||(view==='dossiers'&&(new URLSearchParams(location.search).get('roundId')||new URLSearchParams(location.search).get('dossierId'))!==(state.roundId||state.dossierId));
+  const locParams=new URLSearchParams(location.search);
+  const moved=p0CanonicalLocationView()!==view
+    ||(view==='dossiers'&&((locParams.get('roundId')||locParams.get('dossierId')||'')!==(state.roundId||state.dossierId||'')||(locParams.get('issuer')||locParams.get('id')||'')!==(state.issuerId||'')));
   if(updateLocation&&moved)p0SaveLocation();
   state.view=viewTitles[view]?view:"directory";
   const panelId=state.view==="pausedOfferings"?"offeringsView":state.view==="sectors"?"sectorAtlasView":`${state.view}View`;
@@ -16644,12 +17426,18 @@ function switchView(view, updateLocation=true, options={}) {
     p.classList.toggle('is-visible',visible);
     if(p.id==='offeringsView')p.hidden=!visible;
   });
-  const active=state.view==="dossiers"?"fees":state.view==="sponsorPk"?"sponsorLeaderboard":state.view;
+  const active=state.view==="dossiers"?(state.roundId&&!state.issuerId?"fees":"directory"):state.view==="sponsorPk"?"sponsorLeaderboard":state.view;
   document.querySelectorAll('.nav-item').forEach(n=>{n.classList.toggle('is-active',n.dataset.view===active);if(n.dataset.view===active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});
   document.getElementById('viewTitle').textContent=state.view==='tracker'&&state.data?trackerTitle():(viewTitles[state.view]||'追瑞');
   document.getElementById('mobileViewTitle').textContent=active==="directory"?'项目总录':active==="sectors"?'行业图谱':active==="fees"?'新股与费用':active==="pausedOfferings"?'发售搁置':active==="cornerstones"?'基石画像':active==="sponsorLeaderboard"?(state.view==="sponsorPk"?'保荐人擂台':'保荐人龙虎榜'):active==="precedents"?'交易与重组':'监管节奏';
   document.getElementById('listingStagePanel').style.display=state.view==='tracker'?'':'none';
-  if(updateLocation){syncUrl(moved?'push':'replace',state.view==='dossiers'?previous:'');if(moved)window.scrollTo(0,0);}
+  if(updateLocation){
+    const prevExternalFrom = state.view==='dossiers' && p0CanonicalLocationView()==='dossiers'
+      ? (history.state?.fromUrl || '')
+      : previous;
+    syncUrl(moved && !options?.replaceHistory ? 'push' : 'replace', state.view==='dossiers'?prevExternalFrom:'');
+    if(moved){try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch{window.scrollTo(0,0);}}
+  }
   else updateDocumentSeoMeta();
   renderChrome();
   const token = ++activeViewNavToken;
@@ -16664,8 +17452,12 @@ function switchView(view, updateLocation=true, options={}) {
     } else if (state.view === "sectors") {
       if (!state.atlasProceedsData) ensureAtlasProceedsLoaded();
       if (!state.microstructureData) ensureMicrostructureLoaded();
-    } else if (state.view === "dossiers" && !state.microstructureData) {
-      ensureMicrostructureLoaded();
+    } else if (state.view === "dossiers") {
+      const ctxNow = resolveIssuerHubContext({ issuerId: state.issuerId, roundId: state.roundId || state.dossierId });
+      const needRoundEnrichment = Boolean(ctxNow.selectedRound || ctxNow.explicitRound);
+      if (needRoundEnrichment && !state.dossierData) ensureDossiersLoaded().then(() => { if (token === activeViewNavToken && state.view === "dossiers") hydrateActiveIssuerSheet(); });
+      if (needRoundEnrichment && !state.microstructureData) ensureMicrostructureLoaded();
+      if (!state.transactionData) ensureTransactionsLoaded().then(() => { if (token === activeViewNavToken && state.view === "dossiers") hydrateActiveIssuerSheet(); });
     }
     refreshStaleBundleForView(state.view);
     if (state.view === "dossiers" && state.dossierSection) {
@@ -16745,9 +17537,10 @@ function applyStateFromUrl() {
   const p=new URLSearchParams(window.location.search);
   for(const k of trackedStateKeys) state[k]=defaults[k];
   for(const k of trackedStateKeys) if(p.has(k)) state[k]=["page","feePage","dirPage","csPage","transactionPage"].includes(k)?Math.max(1,Math.floor(Number(p.get(k))||1)):(k==="cohortCollapsed"||k==="paceConfidentialOnly")?p.get(k)==="true":p.get(k);
-  const alias={ap:"directory",pace:"tracker",sectors:"sectors",atlas:"sectors",paused:"pausedOfferings",offerings:"pausedOfferings",investors:"cornerstones",sponsors:"sponsorLeaderboard",dossier:"dossiers",transactions:"precedents"};state.view=alias[state.view]||state.view;
+  const alias={ap:"directory",pace:"tracker",sectors:"sectors",atlas:"sectors",paused:"pausedOfferings",offerings:"pausedOfferings",investors:"cornerstones",sponsors:"sponsorLeaderboard",dossier:"dossiers",issuer:"dossiers",transactions:"precedents"};state.view=alias[state.view]||state.view;
   if(p.has("group"))state.feePhase={paused:"paused",priced:"listed",other:"other"}[p.get("group")]||state.feePhase;
   state.roundId=p.get("roundId")||p.get("dossierId")||"";state.dossierId=state.roundId;
+  state.issuerId=p.get("issuer")||p.get("issuerId")||(p.get("view")==="issuer"?(p.get("id")||""):"");
   if(p.get("structure")==="AH")state.structure="a_h";
   if(p.has("exclude")&&!p.has("excludeTypes"))state.excludeTypes=p.get("exclude");
   if(p.has("focus"))state.feeRoundId=p.get("focus");
@@ -16799,6 +17592,13 @@ function updateDocumentSeoMeta() {
       canonicalUrl = `${baseOrigin}?view=dossier&roundId=${encodeURIComponent(rid)}`;
       const row = typeof findAnyOfferingRound === "function" ? findAnyOfferingRound(rid) : null;
       if (row?.name) nextTitle = `${row.name}${row.code ? ` (${row.code}.HK)` : ""} · 新股发行档案 | 追瑞 YingSight`;
+    } else if (state.issuerId) {
+      canonicalUrl = `${baseOrigin}?view=dossier&issuer=${encodeURIComponent(state.issuerId)}`;
+      const rec = state.data?.records ? getUnifiedGraphIndex().recordById.get(state.issuerId) : null;
+      if (rec) {
+        const nm = nameParts(rec).primary || rec.issuerName;
+        nextTitle = `${nm}${rec.hkexListingStockCode ? ` (${rec.hkexListingStockCode}.HK)` : ""} · 发行人与监管档案 | 追瑞 YingSight`;
+      }
     }
   } else if (state.view === "precedents" && state.transactionId) {
     canonicalUrl = `${baseOrigin}?view=transactions&transactionId=${encodeURIComponent(state.transactionId)}`;
@@ -16834,12 +17634,16 @@ function syncUrl(mode="replace", fromUrl="") {
   const p=new URLSearchParams(window.location.search);
   for(const k of trackedStateKeys){p.delete(k);const v=state[k];if(v!==defaults[k]&&v!==""&&v!==null&&v!==undefined)p.set(k,String(v));}
   p.set("view",({directory:"directory",tracker:"pace",sectors:"sectors",pausedOfferings:"paused",cornerstones:"cornerstones",sponsorLeaderboard:"sponsors",dossiers:"dossier",precedents:"transactions"})[state.view]||state.view);
-  if(state.view==="dossiers"){p.set("roundId",state.roundId||state.dossierId);p.delete("dossierId");}
-  else {p.delete("roundId");p.delete("dossierId");}
+  if(state.view==="dossiers"){
+    const rid=state.roundId||state.dossierId;
+    if(rid){p.set("roundId",rid);p.delete("dossierId");p.delete("issuer");p.delete("issuerId");}
+    else if(state.issuerId){p.set("issuer",state.issuerId);p.delete("roundId");p.delete("dossierId");p.delete("issuerId");}
+  }
+  else {p.delete("roundId");p.delete("dossierId");p.delete("issuer");p.delete("issuerId");}
   for(const k of ["group","focus","compare","mode","from","to"])p.delete(k);
   const next=window.location.pathname+"?"+p;
   const current=window.history.state||{};
-  const inDetail=Boolean(state.view==="dossiers"||state.roundId||state.dossierId||state.transactionId||state.transactionMode==="compare"||state.csId||state.peek||state.firm);
+  const inDetail=Boolean(state.view==="dossiers"||state.roundId||state.dossierId||state.issuerId||state.transactionId||state.transactionMode==="compare"||state.csId||state.peek||state.firm);
   if(mode==="push")window.history.pushState({fromUrl:inDetail?fromUrl:"",scrollY:0,triggerSelector:p0LastTrigger},"",next);
   else window.history.replaceState({...current,fromUrl:inDetail?(current.fromUrl||""):"",scrollY:window.scrollY},"",next);
   updateDocumentSeoMeta();
@@ -17133,6 +17937,7 @@ if (typeof window !== "undefined") {
     state,
     syncUrl,
     openDetail,
+    openIssuerHub,
     openOfferingDossier,
     switchView,
     effectiveIndustryMeta,
@@ -17371,9 +18176,8 @@ function applyMicrostructurePayload(val) {
   } else if (state.view === "fees" && isOfferingFeesReady()) {
     renderedViewSig.fees = "";
     renderFeeComparison();
-  } else if (state.view === "dossiers" && isCornerstonesReady()) {
-    renderedViewSig.dossiers = "";
-    renderDossiers();
+  } else if (state.view === "dossiers" && state.data) {
+    hydrateActiveIssuerSheet();
   }
   return true;
 }
@@ -17458,8 +18262,15 @@ async function ensureDataForView(view) {
     return;
   }
   if (view === "dossiers") {
-    await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded()]);
-    ensureMicrostructureLoaded();
+    const rid = state.roundId || state.dossierId;
+    if (state.issuerId && !rid) {
+      await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded()]);
+      ensureTransactionsLoaded();
+    } else {
+      await Promise.all([ensureTrackerLoaded(), ensureFeesAndRosterLoaded(), ensureDossiersLoaded()]);
+      ensureMicrostructureLoaded();
+      ensureTransactionsLoaded();
+    }
     return;
   }
   if (view === "cornerstones") {
@@ -17752,14 +18563,14 @@ async function loadData(forceReload = false) {
     if (isAutomatedVm) {
       await ensureAllCoreDataLoaded();
       switchView(state.view, false);
-      if (state.peek) openDetail(state.peek, false);
+      if (state.peek && state.view !== "dossiers") openDetail(state.peek, false);
       return;
     }
     const targetView = viewTitles[state.view] ? state.view : "directory";
     await ensureDataForView(targetView);
-    if (state.peek && (!state.data || state.dataIsFallback)) await ensureTrackerLoaded();
+    if (state.peek && targetView !== "dossiers" && (!state.data || state.dataIsFallback)) await ensureTrackerLoaded();
     switchView(targetView, false, { skipFetchOnError: true });
-    if (state.peek) openDetail(state.peek, false);
+    if (state.peek && targetView !== "dossiers") openDetail(state.peek, false);
     scheduleIdleDataWarmup(targetView);
   } finally {
     if (failSafeTimer) clearTimeout(failSafeTimer);
@@ -18047,7 +18858,7 @@ document.getElementById("clearOfferingSearch").addEventListener("click", () => {
 document.getElementById("returnToTracker")?.addEventListener("click", () => switchView("tracker"));
 document.getElementById("offeringCards").addEventListener("click", event => {
   const button = event.target.closest("[data-offering-detail]");
-  if (button) openDetail(button.dataset.offeringDetail);
+  if (button) openIssuerHub(button.dataset.offeringDetail, { trigger: button });
 });
 
 document.getElementById("feeSearch").addEventListener("input", event => {
@@ -18204,7 +19015,7 @@ function p0HandleFeeCompareClick(el) {
  focus?.focus({preventScroll:true});return true;
 }
 
-function p0CanonicalLocationView(){const v=new URLSearchParams(location.search).get('view')||'directory';return({ap:'directory',directory:'directory',pace:'tracker',sectors:'sectors',atlas:'sectors',paused:'pausedOfferings',cornerstones:'cornerstones',investors:'cornerstones',sponsors:'sponsorLeaderboard',dossier:'dossiers',offerings:'pausedOfferings',transactions:'precedents'})[v]||v;}
+function p0CanonicalLocationView(){const v=new URLSearchParams(location.search).get('view')||'directory';return({ap:'directory',directory:'directory',pace:'tracker',sectors:'sectors',atlas:'sectors',paused:'pausedOfferings',cornerstones:'cornerstones',investors:'cornerstones',sponsors:'sponsorLeaderboard',dossier:'dossiers',issuer:'dossiers',offerings:'pausedOfferings',transactions:'precedents'})[v]||v;}
 function p0SaveLocation(el=document.activeElement){p0LastTrigger=el?.dataset?.txOpen?('#'+(el.dataset.txOrigin==='comparison'?'transactionComparison':'transactionCards')+' [data-tx-open="'+CSS.escape(el.dataset.txOpen)+'"]'):el?.dataset?.compareTransaction?('#transactionCards [data-compare-transaction="'+CSS.escape(el.dataset.compareTransaction)+'"]'):el?.dataset?.dirRecordId?`#directoryRows [data-dir-record-id="${CSS.escape(el.dataset.dirRecordId)}"]`:el?.dataset?.csId?`#cornerstoneListWrap [data-cs-id="${CSS.escape(el.dataset.csId)}"]`:el?.dataset?.recordId&&el.closest?.('#trackerRows')?`#trackerRows [data-record-id="${CSS.escape(el.dataset.recordId)}"]`:el?.dataset?.roundId?`${el.closest?.('#feeSelection')?'#feeSelection ':el.closest?.('#feeComparison')?'#feeComparison ':''}[data-round-id="${CSS.escape(el.dataset.roundId)}"]`:el?.id?`#${CSS.escape(el.id)}`:el?.dataset?.recordId?`[data-record-id="${CSS.escape(el.dataset.recordId)}"]`:'';history.replaceState({...history.state,scrollY:window.scrollY,triggerSelector:p0LastTrigger},'',location.href);}
 function p0DossierUrl(roundId){const p=new URLSearchParams(location.search);for(const k of trackedStateKeys){p.delete(k);const v=state[k];if(v!==defaults[k]&&v!==''&&v!==null&&v!==undefined)p.set(k,String(v));}for(const k of ['group','focus','compare','from','to'])p.delete(k);p.set('view','dossier');p.set('roundId',roundId);p.delete('dossierId');return location.pathname+'?'+p;}
 function p0FeeAmount(row,basis='offered'){if(row.route==='paused_offer'||row.route==='bookbuilding')return null;const v=row[basis]?.gross?.value;return v==null?null:Number(v);}
@@ -18248,33 +19059,37 @@ function p0FromUrlInfo(){
  const raw=history.state?.fromUrl;if(!raw)return null;
  try{
   const u=new URL(raw,location.href),p=u.searchParams,rawView=p.get('view')||'directory';
-  const view=({ap:'directory',directory:'directory',pace:'tracker',sectors:'sectors',atlas:'sectors',paused:'pausedOfferings',cornerstones:'cornerstones',sponsors:'sponsorLeaderboard',dossier:'dossiers',offerings:'pausedOfferings',transactions:'precedents'})[rawView]||rawView;
+  const view=({ap:'directory',directory:'directory',pace:'tracker',sectors:'sectors',atlas:'sectors',paused:'pausedOfferings',cornerstones:'cornerstones',sponsors:'sponsorLeaderboard',dossier:'dossiers',issuer:'dossiers',offerings:'pausedOfferings',transactions:'precedents'})[rawView]||rawView;
   return {raw,params:p,view};
  }catch{return null;}
 }
 function p0Return(){
  const info=p0FromUrlInfo();
  if(info&&info.view!=='dossiers'){history.back();return;}
- const round=state.roundId||state.dossierId,row=findAnyOfferingRound(round);
- state.roundId='';state.dossierId='';
+ const round=state.roundId||state.dossierId;
+ const row=round?(getUnifiedGraphIndex().roundById.get(round)||findAnyOfferingRound(round)):null;
+ const wasIssuerOnly=Boolean(state.issuerId&&!round);
+ state.roundId='';state.dossierId='';state.issuerId='';
+ if(wasIssuerOnly){switchView('directory');return;}
  if(row?.route==='bookbuilding'){state.feePhase='bookbuilding';switchView('fees');return;}
- switchView(row?.route==='paused_offer'?'pausedOfferings':'fees');
+ switchView(row?.route==='paused_offer'?'pausedOfferings':row?'fees':'directory');
 }
 function restoreFromUrl() {
   const prevView = state.view;
   const prevRound = state.roundId || state.dossierId || "";
+  const prevIssuer = state.issuerId || "";
   const hashId = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
 
   closeDetail(false);
   applyStateFromUrl();
 
   const nextRound = state.roundId || state.dossierId || "";
+  const nextIssuer = state.issuerId || "";
   const sameDossierHash = Boolean(
     hashId &&
     state.view === "dossiers" &&
     prevView === "dossiers" &&
-    nextRound &&
-    nextRound === prevRound &&
+    ((nextRound && nextRound === prevRound) || (nextIssuer && nextIssuer === prevIssuer)) &&
     document.getElementById(hashId)
   );
   if (sameDossierHash) {
@@ -18290,7 +19105,7 @@ function restoreFromUrl() {
 
   if (state.data) syncControls();
   switchView(state.view, false);
-  if (state.peek) openDetail(state.peek, false);
+  if (state.peek && state.view !== "dossiers") openDetail(state.peek, false);
 
   if (hashId) {
     requestAnimationFrame(() => {
@@ -18304,9 +19119,9 @@ function restoreFromUrl() {
   }
 
   const y = history.state?.scrollY || 0, selector = history.state?.triggerSelector;
-  window.scrollTo(0, y);
+  try { window.scrollTo({ top: y, left: 0, behavior: "instant" }); } catch { window.scrollTo(0, y); }
   requestAnimationFrame(() => {
-    window.scrollTo(0, y);
+    try { window.scrollTo({ top: y, left: 0, behavior: "instant" }); } catch { window.scrollTo(0, y); }
     if (selector) document.querySelector(selector)?.focus({ preventScroll: true });
   });
 }
@@ -18519,7 +19334,10 @@ function p0DossierDisclosures(d){
 }
 
 function p0StandardDossier(row) {
-  const record = state.data.records.find(r => r.id === row.issuerId), notice = row.route === "paused_offer" ? currentOfferingNotice(record) : null;
+  const record = state.data.records.find(r => r.id === row.issuerId);
+  const notice = row.route === "paused_offer"
+    ? (currentOfferingNotice(record) || offeringNoticeEvidence.find(item => item.research?.roundId === row.id || (item.issuerId === row.issuerId && item.stockCode === row.code)) || null)
+    : null;
   const dossier = eligibleOfferingDossiers().find(d => d.roundId === row.id && d.disclosureStates);
   const feeObj = eligibleOfferingFees().find(x => x.roundId === row.id) || null;
   const spEff = p0EffectiveSponsorFee(row);
@@ -18634,57 +19452,112 @@ function p0StandardDossier(row) {
 }
 
 let globalSearchVersion = 0;
+let globalSearchIndexMemo = { data: null, roster: null, fees: null, dossiers: null, tx: null, idx: null };
+function getGlobalSearchIndex() {
+  if (
+    globalSearchIndexMemo.idx &&
+    globalSearchIndexMemo.data === state.data &&
+    globalSearchIndexMemo.roster === state.feeRosterData &&
+    globalSearchIndexMemo.fees === state.feeData &&
+    globalSearchIndexMemo.dossiers === state.dossierData &&
+    globalSearchIndexMemo.tx === state.transactionData
+  ) {
+    return globalSearchIndexMemo.idx;
+  }
+  const graph = getUnifiedGraphIndex();
+  const taxIdx = getEcmTaxonomyIndex();
+  const aiFacetExtraTerms = {
+    llm_infra: "基础模型 基础大模型 大模型 LLM AGI MaaS 基座模型",
+    video_3d_aigc: "视频生成 文生视频 图生视频 多模态 3D生成 空间智能 海螺AI Hailuo CogVideoX",
+    voice_avatar: "语音 数字人 语音交互 AIGC 虚拟人",
+    ai_drug: "AI制药 AI医药 AIDD 分子发现 药物发现 晶泰 英矽智能",
+    ai_med: "AI医疗 AI医药 医疗大模型 AI诊断 影像诊断 数字疗法 智慧医疗",
+    ent_agent: "AI Agent 智能体 企业Agent OCR 文档智能 决策智能 RPA",
+    ai_mkt_ecom: "AI营销 AI广告 出海营销 AI电商",
+    ai_social_edu: "AI陪伴 AI社交 AI教育 自适应学习 Talkie Soul",
+    ai_industrial: "工业AI 视觉检测 智能制造 行业AI",
+  };
+  const facets = (taxIdx?.aiFacets || []).map((f) => ({
+    facet: f,
+    count: graph.facetCounts.get(f.id) || 0,
+    blob: normalizeSearchText([f.label, f.shortLabel, aiFacetExtraTerms[f.id] || ""].join(" ")),
+  }));
+  const tracks = (taxIdx?.tracks || []).map((t) => ({
+    track: t,
+    count: graph.trackCounts.get(t.id) || 0,
+    blob: normalizeSearchText([t.label, t.shortLabel, t.pillarLabel, t.pillarShortLabel, ...(t.defaultSearchTerms || [])].join(" ")),
+  }));
+  const rounds = [...liveBookbuildingOffers(), ...eligibleFeeRoster()].map((r) => ({
+    r,
+    blob: feeRosterSearchText(r),
+  }));
+  const dossiers = eligibleOfferingDossiers();
+  const docBlobs = dossiers.map((d) => ({
+    d,
+    blob: normalizeSearchText(["执行参考", ...(d.execution || []).flatMap((x) => [x.title, x.fact, x.action]), ...(d.float?.accounts || []).flatMap((a) => [a.displayName, a.structure, a.legalHolder, a.economicParty])].join(" ")),
+  }));
+  const execEntries = [
+    ...dossiers.flatMap((d) => (d.execution || []).map((x) => ({ d, x, blob: normalizeSearchText(`执行参考 ${x.title} ${x.fact} ${x.action} ${d.issuer} ${d.code}`) }))),
+    ...Object.values(IPO_PILOT_PROFILES).flatMap((p) => (p.executionItems || []).map((x) => ({ d: { roundId: p.roundId, issuer: p.issuer, code: p.code }, x, blob: normalizeSearchText(`执行参考 ${x.title} ${x.fact} ${x.action} ${p.issuer} ${p.code}`) }))),
+  ];
+  const cornerstones = (state.dossierData && state.data && state.feeRosterData ? buildCornerstoneProfiles() : []).map((p) => ({
+    p,
+    blob: normalizeSearchText([p.name, p.roleLabel, p.profile, ...(p.searchNames || []), ...p.signatories.map((s) => s.name), ...(p.allocations || []).map((a) => a.label), ...(p.relationships || []).map((r) => `${r.role} ${r.name}`)].join(" ")),
+  }));
+  const txEntries = (state.transactionData?.cases || []).map((t) => ({
+    t,
+    blob: getTransactionSearchBlob(t),
+  }));
+  const issuerEntries = (state.data?.records || []).map((r) => ({ r, blob: getRecordText(r) }));
+  const idx = { facets, tracks, rounds, docBlobs, execEntries, cornerstones, txEntries, issuerEntries };
+  globalSearchIndexMemo = {
+    data: state.data,
+    roster: state.feeRosterData,
+    fees: state.feeData,
+    dossiers: state.dossierData,
+    tx: state.transactionData,
+    idx,
+  };
+  return idx;
+}
+
+let globalSearchKbIdx = -1;
+function updateGlobalSearchKbHighlight(root, nextIdx) {
+  const items = [...root.querySelectorAll("a, button")];
+  if (!items.length) { globalSearchKbIdx = -1; return; }
+  const clamped = ((nextIdx % items.length) + items.length) % items.length;
+  globalSearchKbIdx = clamped;
+  items.forEach((el, i) => el.classList.toggle("is-kb-active", i === clamped));
+  items[clamped]?.scrollIntoView?.({ block: "nearest" });
+}
+
 function p0GlobalSearch(){
- const rawQ=document.getElementById('globalSearchInput').value,q=normalizeSearchText(rawQ),root=document.getElementById('globalSearchResults');if(!q){root.innerHTML='';return;}
+ const rawQ=document.getElementById('globalSearchInput').value,q=normalizeSearchText(rawQ),root=document.getElementById('globalSearchResults');
+ globalSearchKbIdx=-1;
+ if(!q){root.innerHTML='';return;}
  const myVer=++globalSearchVersion;
  if(!state.data||!state.feeRosterData||!state.dossierData||!state.transactionData){
   ensureAllCoreDataLoaded().then(()=>{if(myVer===globalSearchVersion&&document.getElementById('globalSearchInput')?.value===rawQ)p0GlobalSearch();});
  }
- const idx=getEcmTaxonomyIndex();
+ const sIdx=getGlobalSearchIndex();
+ const graph=getUnifiedGraphIndex();
  const qParts=q.split(' ').filter(Boolean);
  const textMatchesQ=txt=>txt.includes(q)||(qParts.length>1&&qParts.every(tok=>txt.includes(tok)));
- const trackHits=[];
- const facetHits=[];
- if(idx){
-  const records=state.data?.records||[];
-  const trackCountMap=new Map();
-  const facetCountMap=new Map();
-  for(const rec of records){
-   const m=effectiveIndustryMeta(rec);
-   for(const t of m.ecmTracks)trackCountMap.set(t.id,(trackCountMap.get(t.id)||0)+1);
-   for(const f of m.aiFacets)facetCountMap.set(f.id,(facetCountMap.get(f.id)||0)+1);
-  }
-  const aiFacetExtraTerms={
-   llm_infra:'基础模型 基础大模型 大模型 LLM AGI MaaS 基座模型',
-   video_3d_aigc:'视频生成 文生视频 图生视频 多模态 3D生成 空间智能 海螺AI Hailuo CogVideoX',
-   voice_avatar:'语音 数字人 语音交互 AIGC 虚拟人',
-   ai_drug:'AI制药 AI医药 AIDD 分子发现 药物发现 晶泰 英矽智能',
-   ai_med:'AI医疗 AI医药 医疗大模型 AI诊断 影像诊断 数字疗法 智慧医疗',
-   ent_agent:'AI Agent 智能体 企业Agent OCR 文档智能 决策智能 RPA',
-   ai_mkt_ecom:'AI营销 AI广告 出海营销 AI电商',
-   ai_social_edu:'AI陪伴 AI社交 AI教育 自适应学习 Talkie Soul',
-   ai_industrial:'工业AI 视觉检测 智能制造 行业AI'
-  };
-  for(const f of idx.aiFacets){
-   const blob=normalizeSearchText([f.label,f.shortLabel,aiFacetExtraTerms[f.id]||''].join(' '));
-   if(textMatchesQ(blob))facetHits.push({facet:f,count:facetCountMap.get(f.id)||0});
-  }
-  for(const t of idx.tracks){
-   const blob=normalizeSearchText([t.label,t.shortLabel,t.pillarLabel,t.pillarShortLabel,...(t.defaultSearchTerms||[])].join(' '));
-   if(textMatchesQ(blob))trackHits.push({track:t,count:trackCountMap.get(t.id)||0});
-  }
- }
- const topTrackHits=trackHits.slice(0,3);
- const topFacetHits=facetHits.slice(0,2);
- const txs=(state.transactionData?.cases||[]).filter(t=>transactionMatches(t,{...defaults,transactionQuery:rawQ})).slice(0,5);
- const liveHits=liveBookbuildingOffers().filter(r=>feeRosterSearchText(r).includes(q));
- const rounds=[...liveHits,...eligibleFeeRoster().filter(r=>feeRosterSearchText(r).includes(q))].slice(0,6),docs=eligibleOfferingDossiers().filter(d=>normalizeSearchText(['执行参考',...d.execution.flatMap(x=>[x.title,x.fact,x.action]),...d.float.accounts.flatMap(a=>[a.displayName,a.structure,a.legalHolder,a.economicParty])].join(' ')).includes(q));
- const pilotExecHits=Object.values(IPO_PILOT_PROFILES).flatMap(p=>(p.executionItems||[]).filter(x=>normalizeSearchText(`执行参考 ${x.title} ${x.fact} ${x.action} ${p.issuer} ${p.code}`).includes(q)).map(x=>({d:{roundId:p.roundId,issuer:p.issuer,code:p.code},x})));
- const execHits=[...eligibleOfferingDossiers().flatMap(d=>d.execution.filter(x=>normalizeSearchText(`执行参考 ${x.title} ${x.fact} ${x.action} ${d.issuer} ${d.code}`).includes(q)).map(x=>({d,x}))),...pilotExecHits].slice(0,6);
- const seen=new Set(rounds.map(r=>r.id));for(const d of docs)if(!seen.has(d.roundId)){const r=eligibleFeeRoster().find(r=>r.id===d.roundId);if(r)rounds.push(r);}
- const csMatches=buildCornerstoneProfiles().filter(p=>normalizeSearchText([p.name,p.roleLabel,p.profile,...(p.searchNames||[]),...p.signatories.map(s=>s.name),...(p.allocations||[]).map(a=>a.label),...(p.relationships||[]).map(r=>`${r.role} ${r.name}`)].join(' ')).includes(q)).slice(0,4);
- const issuers=(state.data?.records||[]).filter(r=>recordMatchesSearchQuery(r,rawQ)&&!rounds.some(o=>o.issuerId===r.id)).slice(0,6);
- const firms=(sponsorLookupMaps().allFirms||[]).filter(i=>i.searchBlob.includes(q)).slice(0,4);
+ const topTrackHits=[];for(const item of sIdx.tracks){if(textMatchesQ(item.blob)){topTrackHits.push(item);if(topTrackHits.length>=3)break;}}
+ const topFacetHits=[];for(const item of sIdx.facets){if(textMatchesQ(item.blob)){topFacetHits.push(item);if(topFacetHits.length>=2)break;}}
+ const qTxTokens=String(rawQ||'').trim().split(/\s+/).filter(Boolean).map(tok=>normalizeTransactionText(tok));
+ const txs=[];for(const item of sIdx.txEntries){if(qTxTokens.length&&qTxTokens.every(tok=>item.blob.includes(tok))){txs.push(item.t);if(txs.length>=5)break;}}
+ const rounds=[];for(const item of sIdx.rounds){if(textMatchesQ(item.blob)){rounds.push(item.r);if(rounds.length>=6)break;}}
+ const execHits=[];for(const item of sIdx.execEntries){if(textMatchesQ(item.blob)){execHits.push(item);if(execHits.length>=6)break;}}
+ const seenRounds=new Set(rounds.map(r=>r.id));
+ for(const item of sIdx.docBlobs){if(rounds.length>=6)break;if(textMatchesQ(item.blob)&&!seenRounds.has(item.d.roundId)){const r=graph.roundById.get(item.d.roundId);if(r){rounds.push(r);seenRounds.add(r.id);}}}
+ const csMatches=[];for(const item of sIdx.cornerstones){if(textMatchesQ(item.blob)){csMatches.push(item.p);if(csMatches.length>=4)break;}}
+ const roundIssuerSet=new Set(rounds.map(o=>o.issuerId).filter(Boolean));
+ const qReg=normalizeQueryWithRegimeSuffixes(rawQ);
+ const qRegParts=qReg.split(' ').filter(Boolean);
+ const matchIssuerBlob=blob=>blob.includes(qReg)||(qRegParts.length>1&&qRegParts.every(tok=>blob.includes(tok)));
+ const issuers=[];for(const item of sIdx.issuerEntries){if(!roundIssuerSet.has(item.r.id)&&matchIssuerBlob(item.blob)){issuers.push(item.r);if(issuers.length>=6)break;}}
+ const firms=[];for(const i of (sponsorLookupMaps().allFirms||[])){if(i.searchBlob.includes(q)){firms.push(i);if(firms.length>=4)break;}}
  const txStatusMap={active:'进行中',approved:'股东批准',closed:'已完成',implemented:'已实施',terminated:'已终止'};
  const gsRow=(kindHtml,titleText,codeText,metaText,subText='')=>`<span class="gs-row-top"><span class="gs-title-wrap">${kindHtml}<span class="gs-title">${escapeHtml(titleText)}</span>${codeText?`<span class="gs-code">${escapeHtml(codeText)}</span>`:''}</span>${metaText?`<span class="gs-meta">${escapeHtml(metaText)}</span>`:''}</span>${subText?`<small>${escapeHtml(subText)}</small>`:''}`;
  root.innerHTML=topTrackHits.map(({track,count})=>`<div class="gs-track-row"><button type="button" class="gs-track-main" data-global-track="${escapeHtml(track.id)}">${gsRow('<span class="gs-kind is-track">行业赛道</span>',track.label,'',`${count} 家可比公司 · 项目总录筛选 →`,track.pillarLabel)}</button><button type="button" class="gs-track-atlas" data-jump-sector-track="${escapeHtml(track.id)}" title="打开行业图谱对标">图谱 ↗</button></div>`).join('')
@@ -18693,7 +19566,7 @@ function p0GlobalSearch(){
   +txs.map(t=>{const st=[txStatusMap[t.stage?.status]||t.stage?.label||'',t.progressDate||t.stage?.date||''].filter(Boolean).join(' · ');return `<a href="${escapeHtml(transactionUrl(t.id))}" data-global-tx="${escapeHtml(t.id)}">${gsRow('<span class="gs-kind is-tx">交易</span>',t.name,t.code,st,t.mechanism||'')}</a>`;}).join('')
   +rounds.map(r=>{const kindLbl=r.route==='bookbuilding'?'招股':r.route==='paused_offer'?'搁置':'新股';const metaLbl=r.route==='bookbuilding'?r.statusLabel+' · '+r.date:r.route==='paused_offer'?r.statusLabel:'已上市 · '+(r.listingDate||r.date);const ecm=feeRowEcmMeta(r);const sub=[ecm.ecmTracks.map(t=>t.shortLabel).slice(0,2).join(' / '),ecm.niche].filter(Boolean).join(' · ');return `<a href="${escapeHtml(p0DossierUrl(r.id))}" data-global-round="${escapeHtml(r.id)}">${gsRow(`<span class="gs-kind is-ipo">${kindLbl}</span>`,r.name,r.code,metaLbl,sub)}</a>`;}).join('')
   +csMatches.map(p=>`<button type="button" data-open-cornerstone="${escapeHtml(p.id)}">${gsRow('<span class="gs-kind">基石</span>',p.name,'',`${p.archetypeLabel}${p.deals?.length?' · '+p.deals.length+'宗':''}`,p.deals?.length?'参投：'+p.deals.slice(0,4).map(d=>d.issuer).join('、'):'')}</button>`).join('')
-  +issuers.map(r=>{const regLbl=recordRegimeMeta(r).badges.map(b=>b.label).join(' · ');const ecm=effectiveIndustryMeta(r);const sub=[ecm.ecmTracks.map(t=>t.shortLabel).slice(0,2).join(' / '),ecm.niche].filter(Boolean).join(' · ');return `<button type="button" data-global-issuer="${escapeHtml(r.id)}">${gsRow('<span class="gs-kind">项目</span>',nameParts(r).primary,r.hkexListingStockCode||'',[regLbl,statusLabel(r.status)].filter(Boolean).join(' · '),sub)}</button>`;}).join('')
+  +issuers.map(r=>{const regLbl=recordRegimeMeta(r).badges.map(b=>b.label).join(' · ');const ecm=effectiveIndustryMeta(r);const sub=[ecm.ecmTracks.map(t=>t.shortLabel).slice(0,2).join(' / '),ecm.niche].filter(Boolean).join(' · ');return `<button type="button" data-global-issuer="${escapeHtml(r.id)}">${gsRow('<span class="gs-kind">发行人</span>',nameParts(r).primary,r.hkexListingStockCode||'',[regLbl,statusLabel(r.status)].filter(Boolean).join(' · '),sub)}</button>`;}).join('')
   +firms.map(i=>`<button type="button" data-global-firm="${escapeHtml(i.sponsorId)}">${gsRow('<span class="gs-kind">保荐人</span>',i.displayName,'','保荐人龙虎榜 →')}</button>`).join('')
   ||'<p class="search-empty-msg">未找到匹配的已收录资料</p>';
 }
@@ -18746,10 +19619,31 @@ function p0FoldedCohort(records) {
  return `<p class="cohort-key cohort-summary" title="${v.start} 至 ${v.end} · ${state.dayCountMode==='business'?'工作日':'自然日'}"><span>近三个月 · ${escapeHtml(({a1ToReceived:'接收中位',a1ToNotice:'签发中位',receivedToNotice:'签发中位',a1ToListing:'挂牌中位'})[state.cohortMetric]||'中位用时')} ${t(v.completeMedian,v.completeN,5)}</span><span>在途中位已等待 ${t(v.waitingMedian,v.waitingN)}</span></p>`;
 }
 function p0BindInteractions(){
- const dialog=document.getElementById('globalSearchDialog'),input=document.getElementById('globalSearchInput');let searchTrigger=null;
+ const dialog=document.getElementById('globalSearchDialog'),input=document.getElementById('globalSearchInput'),resultsRoot=document.getElementById('globalSearchResults');let searchTrigger=null,searchRaf=0,imeComposing=false;
  const openSearch=()=>{searchTrigger=document.activeElement;dialog.showModal();input.focus();};
  const closeSearch=()=>{if(dialog.open)dialog.close();searchTrigger?.focus({preventScroll:true});};
- document.getElementById('globalSearchOpen').addEventListener('click',openSearch);document.getElementById('globalSearchClose').addEventListener('click',closeSearch);dialog.addEventListener('close',()=>searchTrigger?.focus({preventScroll:true}));input.addEventListener('input',p0GlobalSearch);
+ const scheduleSearch=()=>{
+  if(imeComposing)return;
+  if(typeof window.requestAnimationFrame!=='function'){p0GlobalSearch();return;}
+  if(searchRaf)window.cancelAnimationFrame(searchRaf);
+  searchRaf=window.requestAnimationFrame(()=>{searchRaf=0;p0GlobalSearch();});
+ };
+ document.getElementById('globalSearchOpen').addEventListener('click',openSearch);
+ document.getElementById('globalSearchClose').addEventListener('click',closeSearch);
+ dialog.addEventListener('close',()=>searchTrigger?.focus({preventScroll:true}));
+ input.addEventListener('compositionstart',()=>{imeComposing=true;});
+ input.addEventListener('compositionend',()=>{imeComposing=false;scheduleSearch();});
+ input.addEventListener('input',scheduleSearch);
+ input.addEventListener('keydown',e=>{
+  if(e.isComposing||imeComposing)return;
+  if(e.key==='ArrowDown'){e.preventDefault();updateGlobalSearchKbHighlight(resultsRoot,globalSearchKbIdx+1);return;}
+  if(e.key==='ArrowUp'){e.preventDefault();updateGlobalSearchKbHighlight(resultsRoot,globalSearchKbIdx<=0?-1:globalSearchKbIdx-1);return;}
+  if(e.key==='Enter'){
+   const items=[...resultsRoot.querySelectorAll('a, button')];
+   const active=items[globalSearchKbIdx>=0?globalSearchKbIdx:0];
+   if(active){e.preventDefault();active.click();}
+  }
+ });
  const activateCohortMetric=(metric,preferCard=false)=>{
   if(!metric)return;
   state.cohortMetric=metric;
@@ -18766,6 +19660,9 @@ function p0BindInteractions(){
  };
  document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();return;}
+  if(e.key==='Escape'&&state.view==='dossiers'&&!dialog?.open&&!document.getElementById('detailModal')?.classList?.contains('is-open')&&!document.getElementById('slDrawer')?.classList?.contains('is-open')){
+   e.preventDefault();p0Return();return;
+  }
   if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();document.getElementById(state.view==='directory'?'dirSearch':state.view==='fees'?'feeSearch':state.view==='pausedOfferings'?'offeringSearch':state.view==='cornerstones'?'csSearch':state.view==='precedents'?'transactionSearch':state.view==='sponsorLeaderboard'?'slSearchInput':'issuerSearch')?.focus();return;}
   if((e.key==='Enter'||e.key===' ')&&e.target?.closest){
    const metricEl=e.target.closest('.pace-q-box[data-cohort-metric]');
@@ -18775,7 +19672,27 @@ function p0BindInteractions(){
  document.addEventListener('click',e=>{const el=e.target.closest('button,a,[data-cohort-metric]');if(!el)return;
  if(el.dataset.globalTx){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();closeSearch();closeDetail(false);openTransaction(el.dataset.globalTx,searchTrigger||document.getElementById('globalSearchOpen'));}
  if(el.dataset.globalRound){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();closeSearch();openOfferingDossier(el.dataset.globalRound);}
- if(el.dataset.globalIssuer){closeSearch();if(state.view!=='directory'&&state.view!=='tracker'&&state.view!=='sectors')switchView('directory');openDetail(el.dataset.globalIssuer);}
+ if(el.dataset.globalIssuer){e.stopPropagation();closeSearch();openIssuerHub(el.dataset.globalIssuer,{trigger:searchTrigger||el});return;}
+ if(el.dataset.openIssuer){e.stopPropagation();closeSearch();openIssuerHub(el.dataset.openIssuer,{trigger:el});return;}
+ if(el.dataset.hubSwitchRound){e.stopPropagation();openIssuerHub(el.dataset.hubSwitchRound,{trigger:el,replace:true});return;}
+ if(el.dataset.hubRegimeJump){
+  e.stopPropagation();
+  state.dirStage='all';state.dirType=el.dataset.hubRegimeJump;state.dirDocStatus='all';state.dirPage=1;
+  switchView('directory');return;
+ }
+ if(el.dataset.focusInPace){
+  e.stopPropagation();
+  const id=el.dataset.focusInPace;
+  const rec=getUnifiedGraphIndex().recordById.get(id);
+  if(rec){
+   const st=hkexListingStage(rec);
+   state.hkexStage=st==='listed'?'listed':st==='other'?'other':'applying';
+   state.status='all';state.query='';state.structure='all';state.industry='all';state.sponsor='all';state.cohort='';state.excludeTypes='';
+  }
+  switchView('tracker');
+  focusRecordInTable(id,null,null,false,el);
+  return;
+ }
  if(el.dataset.ecmTrackFilter){
   e.stopPropagation();
   const targetVal=el.dataset.ecmTrackFilter;
@@ -18873,7 +19790,15 @@ function p0BindInteractions(){
  if(el.dataset.execSearch){e.stopPropagation();openSearch();input.value=el.dataset.execSearch;p0GlobalSearch();return;}
  if(el.dataset.openCornerstone){e.stopPropagation();closeSearch();closeDetail(false);openCornerstoneProfile(el.dataset.openCornerstone,el);}
  if(el.dataset.sameSize){if(p0HasFeeOrigin()){history.back();return;}state.feePhase='listed';state.feeQuery='';state.feeIndustry='all';state.feeInstitution='all';state.feeSponsorRole='all';state.feeCurrency='all';state.feeType='all';state.feeDateFrom='';state.feeDateTo='';state.feeMin='';state.feeMax='';state.sizeBand='600_900';state.shoeBasis='offered';state.feeRoundId=el.dataset.sameSize;state.feePage=1;switchView('fees');}
- if(el.dataset.openRegulatory){switchView('tracker');openDetail(el.dataset.openRegulatory);}
+ if(el.dataset.openRegulatory){
+  e.stopPropagation();
+  if(state.view==='dossiers'){
+   const regEl=document.getElementById('regulatory-journey');
+   if(regEl){regEl.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  }
+  openIssuerHub(el.dataset.openRegulatory,{section:'regulatory-journey',trigger:el});
+  return;
+ }
  if(el.dataset.cohortMetric){activateCohortMetric(el.dataset.cohortMetric,el.classList.contains('pace-q-box'));}
  if(el.hasAttribute('data-cohort-month')){state.cohort=state.cohort===el.dataset.cohortMonth?'':el.dataset.cohortMonth;state.page=1;renderRows();syncUrl();document.querySelector('.tracker-table thead')?.focus({preventScroll:true});}
  if(el.hasAttribute('data-cohort-collapse')){state.cohortCollapsed=!state.cohortCollapsed;renderRows();syncUrl();const target=state.cohortCollapsed?document.querySelector('.tracker-table thead'):document.querySelector('[data-cohort-collapse]');target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'});}
@@ -18886,7 +19811,14 @@ function p0PausedOverview(f){const stat=(label,value,exact="")=>`<div><dt>${labe
 function p0HasFeeOrigin(){try{return new URL(history.state?.fromUrl||"",location.href).searchParams.get("view")==="fees";}catch{return false;}}
 
 const p0ElapsedCache=new Map();
-function p0Elapsed(start,mode,asOf){const end=asOf||state.data?.meta?.generatedAt?.slice(0,10)||P0_WAITING.asOf;if(!start||start>end)return null;if(end===P0_WAITING.asOf&&P0_WAITING.dates[start])return P0_WAITING.dates[start][mode];const key=start+':'+end+':'+mode;if(p0ElapsedCache.has(key))return p0ElapsedCache.get(key);const from=Date.parse(start+'T00:00:00Z'),to=Date.parse(end+'T00:00:00Z');if(!Number.isFinite(from)||!Number.isFinite(to))return null;let n=0;if(mode==='calendar')n=(to-from)/864e5;else{const c=P0_WAITING.calendar,holidays=new Set(c.holidays),workdays=new Set(c.workdays);for(let y=Number(start.slice(0,4));y<=Number(end.slice(0,4));y++)if(!c.years.includes(y))return null;for(let t=from+864e5;t<=to;t+=864e5){const d=new Date(t),iso=d.toISOString().slice(0,10);if(!holidays.has(iso)&&(workdays.has(iso)||![0,6].includes(d.getUTCDay())))n++;}}p0ElapsedCache.set(key,n);return n;}
+let p0WaitingCalendarCache=null;
+function getP0WaitingCalendarSets(){
+ if(p0WaitingCalendarCache)return p0WaitingCalendarCache;
+ const c=P0_WAITING.calendar||{holidays:[],workdays:[],years:[]};
+ p0WaitingCalendarCache={years:new Set(c.years||[]),holidays:new Set(c.holidays||[]),workdays:new Set(c.workdays||[])};
+ return p0WaitingCalendarCache;
+}
+function p0Elapsed(start,mode,asOf){const end=asOf||state.data?.meta?.generatedAt?.slice(0,10)||P0_WAITING.asOf;if(!start||start>end)return null;if(end===P0_WAITING.asOf&&P0_WAITING.dates[start])return P0_WAITING.dates[start][mode];const key=start+':'+end+':'+mode;if(p0ElapsedCache.has(key))return p0ElapsedCache.get(key);const from=Date.parse(start+'T00:00:00Z'),to=Date.parse(end+'T00:00:00Z');if(!Number.isFinite(from)||!Number.isFinite(to))return null;let n=0;if(mode==='calendar')n=(to-from)/864e5;else{const cal=getP0WaitingCalendarSets();for(let y=Number(start.slice(0,4));y<=Number(end.slice(0,4));y++)if(!cal.years.has(y))return null;for(let t=from+864e5;t<=to;t+=864e5){const d=new Date(t),iso=d.toISOString().slice(0,10);if(!cal.holidays.has(iso)&&(cal.workdays.has(iso)||![0,6].includes(d.getUTCDay())))n++;}}p0ElapsedCache.set(key,n);return n;}
 
 const POST_PROSPECTUS_FEE_SUPPLEMENTS = {
   "offering:06802:2026-09-22": {
@@ -23061,41 +23993,62 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     if (typeof window.__yingsightPrewarmSponsors === "function") window.__yingsightPrewarmSponsors();
     else if (typeof window.__yingsightLoadSponsorPayload === "function") window.__yingsightLoadSponsorPayload().catch(() => {});
   };
+  window.__yingsightOpenIssuerHub = openIssuerHub;
+  const finePointer = typeof window.matchMedia === "function" ? window.matchMedia("(hover: hover) and (pointer: fine)").matches : true;
+  let prewarmTimer = 0;
+  const cancelPrewarm = () => { if (prewarmTimer) { clearTimeout(prewarmTimer); prewarmTimer = 0; } };
+  const schedulePrewarm = (fn, delayMs = 110) => {
+    cancelPrewarm();
+    prewarmTimer = window.setTimeout(() => { prewarmTimer = 0; fn(); }, delayMs);
+  };
   const handleNavPrewarmTarget = (target) => {
     const nav = target?.closest?.(".nav-item[data-view]");
     if (nav?.dataset?.view) {
-      if (["sponsorLeaderboard", "sponsorPk"].includes(nav.dataset.view)) {
-        triggerFastSponsorWarm();
-      } else {
-        prewarmViewBundles(nav.dataset.view);
-      }
+      const viewName = nav.dataset.view;
+      schedulePrewarm(() => {
+        if (["sponsorLeaderboard", "sponsorPk"].includes(viewName)) {
+          if (typeof window.__yingsightLoadSponsorPayload === "function") window.__yingsightLoadSponsorPayload().catch(() => {});
+        } else {
+          prewarmViewBundles(viewName);
+        }
+      }, 110);
       return;
     }
     if (target?.closest?.("[data-global-firm]")) {
-      triggerFastSponsorWarm();
+      schedulePrewarm(() => {
+        if (typeof window.__yingsightLoadSponsorPayload === "function") window.__yingsightLoadSponsorPayload().catch(() => {});
+      }, 120);
+      return;
+    }
+    const dirRow = target?.closest?.("tr[data-dir-record-id]");
+    if (dirRow?.dataset?.dirRecordId && state.data) {
+      const id = dirRow.dataset.dirRecordId;
+      schedulePrewarm(() => {
+        const ctx = resolveIssuerHubContext({ issuerId: id });
+        if (ctx.selectedRound && !state.dossierData) ensureDossiersLoaded();
+      }, 90);
     }
   };
-  document.addEventListener("pointerover", (e) => {
-    handleNavPrewarmTarget(e.target);
-  }, { passive: true });
+  if (finePointer) {
+    document.addEventListener("pointerover", (e) => {
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      handleNavPrewarmTarget(e.target);
+    }, { passive: true });
+    document.addEventListener("pointerout", (e) => {
+      if (e.target?.closest?.(".nav-item[data-view], [data-global-firm], tr[data-dir-record-id]")) cancelPrewarm();
+    }, { passive: true });
+  }
   document.addEventListener("focusin", (e) => {
     handleNavPrewarmTarget(e.target);
   }, { passive: true });
+  window.addEventListener("yingsight:view", cancelPrewarm);
   const navConn = typeof navigator !== "undefined" ? navigator.connection : null;
   const lowMemSponsor = Boolean(typeof navigator !== "undefined" && navigator.deviceMemory && navigator.deviceMemory <= 2);
   if (!navConn?.saveData && !["slow-2g", "2g"].includes(navConn?.effectiveType) && !lowMemSponsor && !["sponsorLeaderboard", "sponsorPk"].includes(state.view)) {
     const runIdleWarm = () => {
       if (sponsorWarmQueued || typeof window.__yingsightLoadSponsorPayload !== "function") return;
-      window.__yingsightLoadSponsorPayload().then(() => {
-        const finalizeDom = () => {
-          if (!sponsorWarmQueued && typeof window.__yingsightPrewarmSponsors === "function") {
-            sponsorWarmQueued = true;
-            window.__yingsightPrewarmSponsors();
-          }
-        };
-        if (typeof requestIdleCallback === "function") requestIdleCallback(finalizeDom, { timeout: 6000 });
-        else setTimeout(finalizeDom, 900);
-      }).catch(() => {});
+      sponsorWarmQueued = true;
+      window.__yingsightLoadSponsorPayload().catch(() => {});
     };
     setTimeout(() => {
       if (typeof requestIdleCallback === "function") requestIdleCallback(runIdleWarm, { timeout: 7000 });

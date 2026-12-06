@@ -275,8 +275,7 @@ button:disabled {
   position: sticky;
   top: 0;
   z-index: 80;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(8px);
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
 }
 
@@ -2640,8 +2639,7 @@ button.cohort-month:hover {
   align-items: center;
   justify-content: space-between;
   padding: 12px 0;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(6px);
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
   margin-bottom: 14px;
 }
@@ -11021,7 +11019,6 @@ ul.offering-cornerstone-members li p {
   box-shadow: 0 0 0 2.5px rgba(200, 75, 60, 0.14);
   flex: none;
   animation: clarifyBreath 3.4s ease-in-out infinite;
-  will-change: opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -12211,12 +12208,10 @@ ul.offering-cornerstone-members li p {
 
 .cs-synoptic-band:hover {
   opacity: 1 !important;
-  filter: brightness(1.07);
 }
 
 .cs-synoptic-cursor {
   transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
   pointer-events: none;
 }
 
@@ -13543,21 +13538,19 @@ ul.offering-cornerstone-members li p {
 
 .sector-atlas-view .sa-syn-band {
   cursor: pointer;
-  transition: opacity 150ms ease, filter 150ms ease;
+  transition: opacity 150ms ease;
 }
 
 .sector-atlas-view .sa-syn-svg:hover .sa-syn-band {
-  opacity: 0.94;
+  opacity: 0.9;
 }
 
 .sector-atlas-view .sa-syn-band:hover {
   opacity: 1 !important;
-  filter: brightness(1.08);
 }
 
 .sector-atlas-view .sa-syn-cursor {
   transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
   pointer-events: none;
 }
 
@@ -21366,5 +21359,254 @@ button.ipo-inv-chip:hover {
   .ipo-irr-short {
     padding: 1px 4px;
     font-size: 9.5px;
+  }
+}
+
+/* ==========================================================================
+   Phase 1: Unified Issuer Hub (.is-issuer-hub-sheet) & Global Search KB Focus
+   ========================================================================== */
+.hub-round-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--bg-soft, #faf9f5);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.hub-round-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.hub-round-pill {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.hub-round-pill.is-active {
+  background: #1d3550;
+  border-color: #1d3550;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.hub-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hub-subtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.hub-industry-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.hub-niche-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.deal-status-pill.is-applying {
+  background: #eef4fa;
+  color: #1d4b75;
+  border: 1px solid #c5daed;
+}
+
+.hub-reg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.hub-reg-card {
+  padding: 14px 16px;
+  background: #fbfbf9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.hub-reg-card h4 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.hub-inline-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hub-inline-note summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.hub-econ-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.hub-feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-tx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.hub-tx-card {
+  padding: 12px 14px;
+  background: #fbfbf9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hub-tx-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hub-tx-head strong {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.hub-tx-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hub-tx-pill {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #edf3f8;
+  color: #1d3550;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.hub-tx-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.hub-tx-adv {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.hub-peer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hub-peer-card {
+  text-align: left;
+  padding: 11px 13px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.hub-peer-card:hover,
+.hub-peer-card:focus-visible {
+  border-color: #1d3550;
+  background: #f8fafc;
+  outline: none;
+}
+
+.hub-peer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hub-peer-top strong {
+  font-size: 13px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hub-peer-stage {
+  font-size: 11px;
+  color: var(--muted);
+  flex: none;
+}
+
+.hub-peer-metric {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1d3550;
+}
+
+.hub-peer-sp {
+  font-size: 11px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#globalSearchResults .is-kb-active {
+  background: #eef4fa;
+  outline: 1.5px solid #1d3550;
+  outline-offset: -1.5px;
+}
+
+@media (max-width: 767px) {
+  .hub-reg-grid,
+  .hub-peer-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
