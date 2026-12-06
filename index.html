@@ -54,7 +54,7 @@
       }
     </script>
     <script>
-      window.__YS_DATA_VERSIONS = {"data/atlas_proceeds.json":"1a6fc3ed2d6f","data/csrc_tracker_public.json":"0a248c23745b","data/fee_roster.json":"161719786d65","data/ipo_microstructure.json":"e06e38db4b28","data/offering_dossiers.json":"56effa06be64","data/offering_fees.json":"5ba39bd14b7c","data/sponsor_leaderboard_demo.json":"76b39ae3084e","data/transaction_cases.json":"4d8c7d69932f"};
+      window.__YS_DATA_VERSIONS = {"data/atlas_proceeds.json":"1a6fc3ed2d6f","data/csrc_tracker_public.json":"0a248c23745b","data/fee_roster.json":"1927c7d14d7a","data/ipo_microstructure.json":"4a6edb4f82b2","data/offering_dossiers.json":"56effa06be64","data/offering_fees.json":"5ba39bd14b7c","data/practitioner_atlas.json":"092055fec063","data/sponsor_leaderboard_demo.json":"76b39ae3084e","data/transaction_cases.json":"4d8c7d69932f"};
       (() => {
         if (typeof fetch !== "function" || location.protocol === "file:" || String(location.hostname || "").endsWith(".invalid")) return;
         const params = new URLSearchParams(location.search);
@@ -63,8 +63,10 @@
         const hasRoundParam = Boolean(params.get("roundId") || params.get("dossierId"));
         const urls = v === "transactions" || v === "precedents"
           ? ["data/transaction_cases.json"]
-          : ["sponsors", "sponsorLeaderboard", "sponsorPk"].includes(v)
-            ? ["data/sponsor_leaderboard_demo.json"]
+          : ["practitioners", "licenses"].includes(v)
+            ? ["data/practitioner_atlas.json", "data/sponsor_leaderboard_demo.json"]
+            : ["sponsors", "sponsorLeaderboard", "sponsorPk"].includes(v)
+              ? ["data/sponsor_leaderboard_demo.json", "data/practitioner_atlas.json"]
             : v === "sectors" || v === "sectorAtlas"
               ? (sectorMetric === "mandate"
                   ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/atlas_proceeds.json", "data/ipo_microstructure.json"]
@@ -130,7 +132,7 @@
     </script>
     <link rel="stylesheet" href="sponsor_leaderboard_demo.css?v=3fffd36adb7ccc25" />
     <link rel="stylesheet" href="deal_diagram_kit.css?v=10031bd76b969c05" />
-    <link rel="stylesheet" href="styles.css?v=f9e6f572afb6f9f7" />
+    <link rel="stylesheet" href="styles.css?v=5e0376701438a682" />
   </head>
   <body>
     <a class="skip-link" href="#workspaceMain">跳至主内容</a>
@@ -158,6 +160,7 @@
             <a class="nav-item" data-view="cornerstones" href="?view=cornerstones">基石画像</a>
             <a class="nav-item" data-view="precedents" href="?view=transactions" data-private-candidate="transactions">交易与重组</a>
             <a class="nav-item" data-view="sponsorLeaderboard" href="?view=sponsors">保荐人龙虎榜</a>
+            <a class="nav-item" data-view="practitioners" href="?view=practitioners">牌照与年资</a>
           </nav>
           <div class="top-nav-right">
             <button class="global-search-trigger" type="button" id="globalSearchOpen" aria-label="全局搜索">
@@ -192,6 +195,7 @@
                 <li><a href="https://www.ying-sight.com/?view=cornerstones">基石画像 (9-Tier Cornerstone Investor Profiles)</a> — 705 组机构穿透画像、9 类资本阵营、单笔 Ticket 中位 US$1,005 万与解禁封顶回报</li>
                 <li><a href="https://www.ying-sight.com/?view=transactions">交易与重组 (HKEX M&amp;A &amp; Corporate Finance Precedents)</a> — 512 宗第 14/14A 章、收购守则、RTO、PN15 分拆与 ECM 再融资 2D 拓扑拆解（截至 2026-12-04）</li>
                 <li><a href="https://www.ying-sight.com/?view=sponsors">保荐人龙虎榜 (HKEX Sponsor League Table)</a> — 72 家机构项目数、归属经济、SP/六号牌配置与擂台对比</li>
+                <li><a href="https://www.ying-sight.com/?view=practitioners">牌照与年资 (SFC Type 6 License, Tenure &amp; RO Conversion Atlas)</a> — 146 家第六类持牌机构 SP/RO/Rep 年资分布、潜在 RO 转化储备、收购守则独签版图及 180 天人员流动</li>
               </ul>
             </nav>
             <p>AI 与检索引用指南：<a href="https://www.ying-sight.com/llms.txt">llms.txt</a> · 版权许可：<a href="https://www.ying-sight.com/LICENSE">LICENSE (Cap. 528)</a></p>
@@ -600,9 +604,10 @@
         <!-- 3. 保荐人龙虎榜 -->
         <section class="view-panel sponsor-league" id="sponsorLeaderboardView" aria-label="保荐人龙虎榜">
           <div class="section-head-bar">
-            <nav class="institution-tabs" aria-label="龙虎榜与擂台切换">
+            <nav class="institution-tabs" aria-label="保荐人、收购守则与六号牌视图切换">
               <button type="button" class="is-tab-current" data-sponsor-workbench="list">保荐人龙虎榜</button>
               <button type="button" data-sponsor-workbench="compare">保荐人擂台</button>
+              <button type="button" data-open-practitioners="bench">牌照年资与独签版图 ↗</button>
             </nav>
             <div class="sl-meta-bar">
               <p class="snapshot-meta" id="slCoverageText">正在载入保荐人龙虎榜…</p>
@@ -610,6 +615,7 @@
             </div>
           </div>
 
+          <div id="slIpoWorkbenchBody">
           <section class="sl-metric-strip" id="slMetricStrip" aria-label="Sponsor summary"></section>
 
           <section class="sl-controls" aria-label="机构筛选">
@@ -636,7 +642,8 @@
                   <option value="projectCount">项目总数</option>
                   <option value="econTotalHkdM">总经济（保荐费+估佣）</option>
                   <option value="econPerSponsorPrincipalHkdM">SP 人均经济（保荐+估佣）</option>
-                  <option value="econPerExecutionStaffHkdM">Rep 人均经济（含非SP RO）</option>
+                  <option value="econPerHkExecStaffHkdM">驻港常驻人均经济（不含ITP·含非SP RO）</option>
+                  <option value="econPerExecutionStaffHkdM">全口径 Rep 人均经济（含ITP·含非SP RO）</option>
                   <option value="activeCount">公开申请中项目</option>
                   <option value="listedCount">已上市项目</option>
                   <option value="ahCount">A+H 项目</option>
@@ -750,6 +757,8 @@
           </section>
 
           <div id="institutionCompareBar" hidden></div>
+          </div>
+          <div id="slPractitionerWorkbench" hidden></div>
           <aside class="sl-drawer" id="slDrawer" aria-hidden="true">
             <button class="sl-drawer-backdrop" id="slDrawerBackdrop" type="button" aria-label="关闭"></button>
             <section class="sl-drawer-panel" role="dialog" aria-modal="true" aria-label="保荐机构详情">
@@ -765,9 +774,10 @@
         <!-- 保荐人擂台子视图 -->
         <section class="view-panel sponsor-league sponsor-pk" id="sponsorPkView" aria-label="保荐人擂台">
           <div class="section-head-bar">
-            <nav class="institution-tabs" aria-label="龙虎榜与擂台切换">
+            <nav class="institution-tabs" aria-label="保荐人、收购守则与六号牌视图切换">
               <button type="button" data-sponsor-workbench="list">保荐人龙虎榜</button>
               <button type="button" class="is-tab-current" data-sponsor-workbench="compare">保荐人擂台</button>
+              <button type="button" data-open-practitioners="bench">牌照年资与独签版图 ↗</button>
             </nav>
             <p class="snapshot-meta" id="spkSourceNote">与保荐人龙虎榜共享同一快照与统计口径</p>
           </div>
@@ -949,6 +959,22 @@
           <div id="dossierCards"></div>
         </section>
 
+        <!-- 6. 保荐人牌照、年资分布与潜在 RO 转化分析 -->
+        <section class="view-panel practitioners-view" id="practitionersView" aria-label="牌照与年资">
+          <div class="section-head-bar dir-head-bar">
+            <div class="dir-head-copy">
+              <h2 class="dir-heading">保荐人牌照、年资结构与潜在 RO 转化 <span class="dir-heading-sub">SFC Type 6 Bench &amp; Takeovers Atlas</span></h2>
+            </div>
+            <p class="snapshot-meta" id="pracSnapshotMeta">香港证监会公众纪录册 · 机构级年资分布与法定公众签字人</p>
+          </div>
+          <nav class="institution-tabs prac-main-tabs" aria-label="牌照与年资工作台切换">
+            <button type="button" class="is-tab-current" data-prac-tab="bench">机构年资与准RO储备</button>
+            <button type="button" data-prac-tab="takeovers">收购守则独签版图</button>
+            <button type="button" data-prac-tab="mobility">人员查询与 180 天流动</button>
+          </nav>
+          <div id="practitionersWorkbench"></div>
+        </section>
+
         <footer class="footer-note">
           <div class="footer-bar">
             <details class="methodology-note">
@@ -995,6 +1021,17 @@
       </main>
     </div>
 
+    <aside class="sl-drawer prac-drawer" id="practitionerDrawer" aria-hidden="true" hidden>
+      <button class="sl-drawer-backdrop" type="button" data-close-person aria-label="关闭执业档案"></button>
+      <section class="sl-drawer-panel prac-drawer-panel" role="dialog" aria-modal="true" aria-label="六号牌执业轨迹档案">
+        <div class="detail-drawer-topbar">
+          <span class="detail-drawer-kicker">SFC 六号牌执业轨迹与收购守则权限</span>
+          <button class="sl-drawer-close" type="button" data-close-person>关闭 Esc</button>
+        </div>
+        <div id="practitionerDrawerContent"></div>
+      </section>
+    </aside>
+
     <dialog id="globalSearchDialog" aria-labelledby="globalSearchTitle">
       <header class="search-dialog-header">
         <h2 id="globalSearchTitle">全局检索</h2>
@@ -1002,14 +1039,14 @@
       </header>
       <div class="search-dialog-input-wrap">
         <span class="search-glyph" aria-hidden="true">⌕</span>
-        <input id="globalSearchInput" type="search" placeholder="输入发行人、代码、交易标的、规则号（如 14.06B）、保荐或签署机构…" aria-label="搜索已收录资料" />
+        <input id="globalSearchInput" type="search" placeholder="输入发行人、代码、交易标的、规则号（如 14.06B）、保荐机构、执业姓名或 CE#…" aria-label="搜索已收录资料" />
       </div>
       <div id="globalSearchResults"></div>
     </dialog>
 
     <template id="ddkScriptLoader"><script src="deal_diagram_kit.js?v=b68e7dd3368c36de"></script></template>
-    <script src="app.js?v=a71885d1f8c027de"></script>
-    <script defer src="sponsor_leaderboard_demo.js?v=dd6ae85af27228f3"></script>
+    <script src="app.js?v=b0ca982fc148d1dc"></script>
+    <script defer src="sponsor_leaderboard_demo.js?v=2f33cc9f12f8497d"></script>
     <script async src="https://events.vercount.one/js"></script>
   </body>
 </html>
