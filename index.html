@@ -54,7 +54,7 @@
       }
     </script>
     <script>
-      window.__YS_DATA_VERSIONS = {"data/atlas_proceeds.json":"520ad16450d3","data/csrc_tracker_public.json":"0a248c23745b","data/fee_roster.json":"1927c7d14d7a","data/ipo_microstructure.json":"1e07a4903e88","data/offering_dossiers.json":"ad39583226ea","data/offering_fees.json":"5ba39bd14b7c","data/practitioner_atlas.json":"1daa80feba15","data/practitioner_reps.json":"2cb0d9bb082c","data/sponsor_leaderboard_demo.json":"76b39ae3084e","data/transaction_cases.json":"8976025fede4"};
+      window.__YS_DATA_VERSIONS = {"data/atlas_proceeds.json":"520ad16450d3","data/csrc_tracker_public.json":"0a248c23745b","data/fee_roster.json":"1927c7d14d7a","data/ipo_microstructure.json":"4d0a299abacc","data/offering_dossiers.json":"ad39583226ea","data/offering_fees.json":"5ba39bd14b7c","data/practitioner_atlas.json":"fece8c1b107d","data/practitioner_reps.json":"a6904063c751","data/sponsor_leaderboard_demo.json":"76b39ae3084e","data/transaction_cases.json":"8976025fede4"};
       (() => {
         if (typeof fetch !== "function" || location.protocol === "file:" || String(location.hostname || "").endsWith(".invalid")) return;
         const params = new URLSearchParams(location.search);
@@ -66,7 +66,7 @@
           : ["practitioners", "licenses"].includes(v)
             ? ["data/practitioner_atlas.json"]
             : ["sponsors", "sponsorLeaderboard", "sponsorPk"].includes(v)
-              ? ["data/sponsor_leaderboard_demo.json", "data/offering_fees.json", "data/fee_roster.json", "data/practitioner_atlas.json", "data/csrc_tracker_public.json", "data/transaction_cases.json"]
+              ? ["data/sponsor_leaderboard_demo.json", "data/offering_fees.json", "data/fee_roster.json"]
             : v === "sectors" || v === "sectorAtlas"
               ? (sectorMetric === "mandate"
                   ? ["data/csrc_tracker_public.json", "data/offering_fees.json", "data/fee_roster.json", "data/atlas_proceeds.json", "data/ipo_microstructure.json"]
@@ -138,7 +138,7 @@
     </script>
     <link rel="stylesheet" href="sponsor_leaderboard_demo.css?v=0d48e92b9e5a671b" />
     <link rel="stylesheet" href="deal_diagram_kit.css?v=10031bd76b969c05" />
-    <link rel="stylesheet" href="styles.css?v=097f76f9866ae8ae" />
+    <link rel="stylesheet" href="styles.css?v=2848a36bf162dcbc" />
   </head>
   <body>
     <a class="skip-link" href="#workspaceMain">跳至主内容</a>
@@ -1050,7 +1050,7 @@
     </dialog>
 
     <template id="ddkScriptLoader"><script src="deal_diagram_kit.js?v=b68e7dd3368c36de"></script></template>
-    <script src="app.js?v=b7cffdba101fdd8f"></script>
+    <script src="app.js?v=af51d8e556fcfe2a"></script>
     <script defer src="sponsor_leaderboard_demo.js?v=9a5b4518317afb88"></script>
     <script async src="https://events.vercount.one/js"></script>
   </body>
