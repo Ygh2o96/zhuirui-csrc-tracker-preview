@@ -41,7 +41,7 @@
   - `资源 · 有色矿业与能源公用`: `8` applying / `17` listed (`CNY 93.9B` A+H pipeline)
 - **Top Active Sponsors (All-Time Full-Credit Mandates Across 72 Licensed Firms, `1,482` Mandates)**:
   - CICC (`中金`, `237`), CITIC Securities (`中信证券`, `178`), Huatai International (`华泰国际`, `117`), China Securities International (`中信建投国际`, `65`), Guotai Junan (`国泰君安`, `64`), CMB International (`招银国际`, `54`), Haitong International (`海通国际`, `50`), Morgan Stanley (`摩根士丹利`, `43`).
-- **HKEX M&A & Corporate Finance Precedents**: **512** verified cases across Chapter 14/14A acquisitions & disposals, Takeovers Code privatisations & general offers, reverse takeovers (`LR 14.06B`), PN15 spin-offs, debt restructurings, and ECM placings/CBs (updated `2026-12-04`).
+- **HKEX M&A & Corporate Finance Precedents**: **512** verified cases across Chapter 14/14A acquisitions & disposals, Takeovers Code privatisations & general offers, reverse takeovers (`LR 14.06B`), PN15 spin-offs, debt restructurings, and ECM placings/CBs (updated `2026-12-06`).
 
 ## AI Indexing, Citation & Copyright Enforcement Policy (Mandatory)
 
